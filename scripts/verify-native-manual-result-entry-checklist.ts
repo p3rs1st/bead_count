@@ -223,6 +223,7 @@ const assertions = [
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
+  "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent before real native execution",
   "this checklist is a result-entry aid and not native/manual completion evidence",
@@ -376,6 +377,16 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     manualCase.resultEntry.applyCommand.includes(`MANUAL_NATIVE_RESULTS_PATH=${manualCase.resultEntry.suggestedCandidateFile}`),
     `${manualCase.id} apply command must target suggested candidate`,
   );
+  const notesReviewGuardrails = [
+    `Copy ${manualCase.notesTemplate} to ${manualCase.resultEntry.canonicalNotesFile} only after real-device execution, then replace every TODO.`,
+    "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+    "The canonical notes file must include exactly one Reviewed evidence files section.",
+    "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+    "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+    "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+    "Candidate captureCommands must match the queue commands exactly before running readiness.",
+    `Run ${manualCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.`,
+  ];
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -405,6 +416,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     requiredOutcomeNotes: manualCase.requiredOutcomeNotes,
     evidenceToList: manualCase.resultEntry.evidenceToList,
     queueArtifactEvidence: manualCase.resultEntry.queueArtifactEvidence,
+    notesReviewGuardrails,
   };
 });
 
@@ -528,6 +540,9 @@ const markdownLines = [
     "",
     "Queue artifact evidence:",
     ...manualCase.queueArtifactEvidence.map((artifact) => `- ${artifact}`),
+    "",
+    "Notes review guardrails:",
+    ...manualCase.notesReviewGuardrails.map((guardrail) => `- ${guardrail}`),
     "",
     "Candidate checks:",
     "```bash",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T15:22:21.619Z",
+  "generatedAt": "2026-08-01T15:29:47.343Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "46a2bd3765b0db320c14281ea4e9373b6dbf75cead19140222f9fbcdd2a4a2dd"
+      "sha256": "16254f7d255d72f07ea686a56ea6c3a81b75d9afaea056342e412b42b5f63610"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "127b63589835e91e84d02cac686e48394113bc6c66ae739cde26ea06ddb905f8"
+      "sha256": "493e83bb3281d5400b9dc8f664548d6f3a4e8f84ef5ce63f5285cd78ed2354d2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "4ac0f8e8d4b601b60d57e8f26612b8c74dcaef1ec55a498d953a27b90473e2b1"
+      "sha256": "f8294d2599abe90f897624eaea90b1a31f524bd6ee700c16ec8567c7d56d175d"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "95797487133f83cd219ac5c3bc1cd13781134997e9b40c25b507a67ca0236f71"
+      "sha256": "68fe8794ea6d8120cef4590573116c046618140c21750c17921e100eee9f68e0"
     }
   ],
   "passed": true,
@@ -166,6 +166,16 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -264,6 +274,16 @@
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -399,6 +419,16 @@
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -621,6 +651,16 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -748,6 +788,16 @@
         "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
         "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -868,6 +918,16 @@
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -994,6 +1054,16 @@
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     },
     {
@@ -1113,6 +1183,16 @@
         "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
         "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
         "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
+      ],
+      "notesReviewGuardrails": [
+        "Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt only after real-device execution, then replace every TODO.",
+        "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+        "The canonical notes file must include exactly one Reviewed evidence files section.",
+        "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+        "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+        "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+        "Candidate captureCommands must match the queue commands exactly before running readiness.",
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
       ]
     }
   ],
@@ -1123,6 +1203,7 @@
     "every candidate skeleton result still contains TODO placeholders and pending status",
     "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
     "every capture command remains represented in both next-actions and result-entry guidance",
+    "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
     "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
     "default completed candidate and temp result artifacts remain absent before real native execution",
     "this checklist is a result-entry aid and not native/manual completion evidence"

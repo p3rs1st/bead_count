@@ -100,6 +100,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
 
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
@@ -175,6 +185,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
 Candidate checks:
 ```bash
@@ -276,6 +296,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
 Candidate checks:
 ```bash
@@ -435,6 +465,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
@@ -528,6 +568,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
 
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
@@ -616,6 +666,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
 Candidate checks:
 ```bash
@@ -709,6 +769,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
@@ -795,6 +865,16 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+
+Notes review guardrails:
+- Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt only after real-device execution, then replace every TODO.
+- The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
+- The canonical notes file must include exactly one Reviewed evidence files section.
+- Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.
+- Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.
+- Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
+- Candidate captureCommands must match the queue commands exactly before running readiness.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
 Candidate checks:
 ```bash

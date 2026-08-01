@@ -1356,6 +1356,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
+  "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent before real native execution",
   "this checklist is a result-entry aid and not native/manual completion evidence",
@@ -5686,6 +5687,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     requiredOutcomeNotes: string[];
     evidenceToList: string[];
     queueArtifactEvidence: string[];
+    notesReviewGuardrails: string[];
   }>;
   assertions: string[];
   limitation: string;
@@ -13319,6 +13321,20 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   assert.deepEqual(manualCase.evidenceToList, queueCase.resultEntry.evidenceToList, `${manualCase.id} evidence list mismatch`);
   assert.deepEqual(manualCase.evidenceToList, skeletonCase.evidence, `${manualCase.id} skeleton evidence mismatch`);
   assert.deepEqual(manualCase.queueArtifactEvidence, queueCase.resultEntry.queueArtifactEvidence, `${manualCase.id} queue artifacts mismatch`);
+  assert.deepEqual(
+    manualCase.notesReviewGuardrails,
+    [
+      `Copy ${queueCase.notesTemplate} to ${queueCase.resultEntry.canonicalNotesFile} only after real-device execution, then replace every TODO.`,
+      "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
+      "The canonical notes file must include exactly one Reviewed evidence files section.",
+      "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
+      "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
+      "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+      "Candidate captureCommands must match the queue commands exactly before running readiness.",
+      `Run ${queueCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.`,
+    ],
+    `${manualCase.id} notes review guardrails mismatch`,
+  );
   assert(manualCase.evidenceToList.includes(manualCase.canonicalNotesFile), `${manualCase.id} evidence must include canonical notes`);
   for (const artifact of manualCase.queueArtifactEvidence) {
     assert(manualCase.evidenceToList.includes(artifact), `${manualCase.id} evidence must include queue artifact: ${artifact}`);
@@ -13328,8 +13344,9 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   assert(
     new RegExp(`### \\d+\\. ${manualCase.id}`).test(nativeManualResultEntryChecklistText) &&
       nativeManualResultEntryChecklistText.includes(manualCase.nextCaptureCommand) &&
-      nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile),
-    `${manualCase.id} result-entry markdown must include case heading, next command, and canonical notes`,
+      nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile) &&
+      manualCase.notesReviewGuardrails.every((guardrail) => nativeManualResultEntryChecklistText.includes(guardrail)),
+    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, and notes review guardrails`,
   );
 }
 assert.deepEqual(
