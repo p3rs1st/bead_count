@@ -114,6 +114,7 @@ const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
 const LOGCAT_FILTER = /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i;
+const FOCUS_FILTER = /mCurrentFocus|mFocusedApp/;
 
 const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
   const result = spawnSync(command, args, {
@@ -147,6 +148,29 @@ const filteredLogcatResult = (args: string[], timeout = 15000): RunResult => {
   return {
     ...result,
     command: `${result.command} # filtered by verifier: ${LOGCAT_FILTER}`,
+    stdout,
+    stdoutTail: tail(stdout),
+  };
+};
+
+const filteredOutputResult = (result: RunResult, filter: RegExp): RunResult => {
+  const stdout = result.stdout
+    .split(/\r?\n/)
+    .filter((line) => filter.test(line))
+    .join("\n");
+  return {
+    ...result,
+    command: `${result.command} # filtered by verifier: ${filter}`,
+    stdout,
+    stdoutTail: tail(stdout),
+  };
+};
+
+const headOutputResult = (result: RunResult, lines: number): RunResult => {
+  const stdout = result.stdout.split(/\r?\n/).slice(0, lines).join("\n");
+  return {
+    ...result,
+    command: `${result.command} # first ${lines} lines selected by verifier`,
     stdout,
     stdoutTail: tail(stdout),
   };
@@ -339,8 +363,8 @@ if (!apkPresent) {
   const install = runCommand(ADB, ["-s", selectedSerial, "install", "-r", "-d", apkPath], 180000);
   const launch = shell(`am start -W -n ${MAIN_ACTIVITY}`, 30000);
   const packagePath = shell(`pm path ${PACKAGE_NAME}`);
-  const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
-  const topActivity = shell("dumpsys activity top | head -120", 15000);
+  const currentFocus = filteredOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "window"], 15000), FOCUS_FILTER);
+  const topActivity = headOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "activity", "top"], 15000), 120);
   const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
   const logcat = filteredLogcatResult(["-s", selectedSerial, "logcat", "-d", "-t", "250"], 15000);
   const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "native-app-launch-prep.png");
