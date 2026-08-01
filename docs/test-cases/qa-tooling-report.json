@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T17:56:41.846Z",
+  "generatedAt": "2026-08-01T18:04:30.093Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-qa-tooling.ts",
-      "sha256": "70fa60056eb22ce6654c0a3d0a74c4de4a7a6094994970c67b3377b06ee24f18"
+      "sha256": "93036313cc7f84550505472252ec24ecddc269b109532143a0698233adb74708"
     },
     {
       "file": "package.json",
@@ -19,12 +19,14 @@
   "bytedcli": {
     "available": true,
     "path": "/home/liucaiyu/.npm-global/bin/bytedcli",
-    "pathSource": "candidate",
+    "pathSource": "PATH",
     "pathProbe": {
-      "command": "command -v bytedcli || true",
+      "command": "command -v bytedcli",
       "exitCode": 0,
       "signal": null,
-      "stdoutTail": [],
+      "stdoutTail": [
+        "/home/liucaiyu/.npm-global/bin/bytedcli"
+      ],
       "stderrTail": []
     }
   },

@@ -28,16 +28,25 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const commandPath = (name: string) =>
+  (process.env.PATH ?? "")
+    .split(path.delimiter)
+    .filter(Boolean)
+    .map((directory) => path.join(directory, name))
+    .find((candidatePath) => existsSync(candidatePath));
 
-const run = (command: string): CommandProbe => {
-  const result = spawnSync("bash", ["-lc", command], {
+const run = (command: string, args: string[]): CommandProbe => {
+  const result = spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout: 20000,
   });
 
   return {
-    command,
+    command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
     stdoutTail: tail(result.stdout),
@@ -46,14 +55,20 @@ const run = (command: string): CommandProbe => {
 };
 
 const commandText = (probe: CommandProbe) => [...probe.stdoutTail, ...probe.stderrTail].join("\n");
-const bytedcliPathProbe = run("command -v bytedcli || true");
-const bytedcliPathFromPath = bytedcliPathProbe.stdoutTail.at(-1);
+const bytedcliPathFromPath = commandPath("bytedcli");
+const bytedcliPathProbe = {
+  command: "command -v bytedcli",
+  exitCode: bytedcliPathFromPath ? 0 : 1,
+  signal: null,
+  stdoutTail: bytedcliPathFromPath ? [bytedcliPathFromPath] : [],
+  stderrTail: bytedcliPathFromPath ? [] : ["bytedcli is not available in PATH."],
+} satisfies CommandProbe;
 const bytedcliCandidatePath = bytedcliCandidatePaths.find((candidatePath) => candidatePath && existsSync(candidatePath));
 const bytedcliPath = bytedcliPathFromPath ?? bytedcliCandidatePath;
 const bytedcliAvailable = Boolean(bytedcliPath);
 const bytedcliCommand = bytedcliPath ?? "bytedcli";
 const bytedcliHelpProbe = bytedcliAvailable
-  ? run(`${bytedcliCommand} aitest --help`)
+  ? run(bytedcliCommand, ["aitest", "--help"])
   : {
       command: "bytedcli aitest --help",
       exitCode: null,
@@ -62,7 +77,7 @@ const bytedcliHelpProbe = bytedcliAvailable
       stderrTail: ["bytedcli is not available in PATH or known candidate paths."],
     };
 const aitestSkillListProbe = bytedcliAvailable
-  ? run(`${bytedcliCommand} aitest skill list`)
+  ? run(bytedcliCommand, ["aitest", "skill", "list"])
   : {
       command: "bytedcli aitest skill list",
       exitCode: null,
