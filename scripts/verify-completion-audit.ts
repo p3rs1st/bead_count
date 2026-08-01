@@ -3666,7 +3666,23 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     iosAutomatedReady: boolean;
     manualExpoStartReady: boolean;
   };
-  commands: Record<string, { available: boolean }>;
+  commands: Record<
+    string,
+    {
+      name?: string;
+      available: boolean;
+      path?: string;
+      source?: "PATH" | "candidate";
+      version?: string;
+      note?: string;
+    }
+  >;
+  adbDevices: {
+    checked: boolean;
+    connectedDeviceCount: number;
+    devices: string[];
+    note: string;
+  };
   environment: {
     ANDROID_HOME: string;
     ANDROID_SDK_ROOT: string;
@@ -4119,6 +4135,7 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   currentEnvironment: {
+    androidSdkRoot: string;
     adbExists: boolean;
     adbOnPath: boolean;
     recommendedAdbCommand: string;
@@ -12431,10 +12448,56 @@ if (manualPlanReport.manualCompletionAchieved) {
 }
 
 const nativeTooling = {
-  adb: Boolean(nativeReadinessReport.commands.adb?.available),
-  emulator: Boolean(nativeReadinessReport.commands.emulator?.available),
-  xcrun: commandAvailable("xcrun"),
+  adb: {
+    available: Boolean(nativeReadinessReport.commands.adb?.available),
+    path: nativeReadinessReport.commands.adb?.path,
+    source: nativeReadinessReport.commands.adb?.source,
+    version: nativeReadinessReport.commands.adb?.version,
+    onPath: nativeUnblockerReport.currentEnvironment.adbOnPath,
+    recommendedCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    connectedDeviceCount: nativeReadinessReport.adbDevices.connectedDeviceCount,
+    onlineDeviceCount: nativeUnblockerReport.adb.onlineDeviceCount,
+  },
+  emulator: {
+    available: Boolean(nativeReadinessReport.commands.emulator?.available),
+    path: nativeReadinessReport.commands.emulator?.path,
+    source: nativeReadinessReport.commands.emulator?.source,
+    version: nativeReadinessReport.commands.emulator?.version,
+    hardwareAccelerationAvailable: nativeUnblockerReport.acceleration.hardwareAcceleratedEmulatorAvailable,
+    kvmUnavailable: nativeUnblockerReport.acceleration.kvmUnavailable,
+    configuredAvds: nativeUnblockerReport.avd.names,
+  },
+  xcrun: {
+    available: commandAvailable("xcrun"),
+    reportAvailable: Boolean(nativeReadinessReport.commands.xcrun?.available),
+  },
+  localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
+  unblockerResult: nativeUnblockerReport.assessment.result,
+  unblockerReason: nativeUnblockerReport.assessment.reason,
 };
+assert.equal(nativeTooling.adb.available, true, "native tooling summary must expose adb availability");
+assert.equal(nativeTooling.emulator.available, true, "native tooling summary must expose emulator availability");
+assert.equal(nativeTooling.adb.onPath, false, "native tooling summary must preserve that adb is not on PATH in this shell");
+assert.equal(
+  nativeTooling.adb.recommendedCommand,
+  nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+  "native tooling summary must expose the recommended adb command",
+);
+assert.equal(
+  nativeTooling.localUnblockerAvailable,
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "native tooling summary must mirror native unblocker availability",
+);
+assert.equal(
+  nativeTooling.emulator.hardwareAccelerationAvailable,
+  false,
+  "native tooling summary must keep the current no-KVM emulator blocker visible",
+);
+assert.equal(
+  nativeTooling.adb.onlineDeviceCount,
+  0,
+  "native tooling summary must keep the current no-online-device blocker visible",
+);
 const manualNativeCovered = manualPlanReport.manualCompletionAchieved;
 
 const checklist: ChecklistItem[] = [
