@@ -218,6 +218,20 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runCommand = (command: string, args: string[], timeout = 15000) =>
+  spawnSync(command, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const parseAdbDevices = (output: string) =>
@@ -442,16 +456,7 @@ assert(
   "local fixture inputs must match the fixture staging report",
 );
 
-const adbProbe = spawnSync("bash", ["-lc", `${ADB} devices -l`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 15000,
-  env: {
-    ...process.env,
-    ANDROID_HOME: SDK_ROOT,
-    ANDROID_SDK_ROOT: SDK_ROOT,
-  },
-});
+const adbProbe = runCommand(ADB, ["devices", "-l"]);
 const adbDevices = parseAdbDevices(adbProbe.stdout);
 const onlineDevices = adbDevices.filter((device) => device.state === "device");
 const adbStateConsistentWithReports =
@@ -482,7 +487,7 @@ const report = {
   passed: true,
   status,
   adb: {
-    command: `${ADB} devices -l`,
+    command: commandString(ADB, ["devices", "-l"]),
     exitCode: adbProbe.status,
     signal: adbProbe.signal,
     stdoutTail: tail(adbProbe.stdout),
