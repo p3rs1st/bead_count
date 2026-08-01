@@ -148,6 +148,14 @@ const rejectedCommandInputs = [
     command: queueReport.allCaptureCommands[0].replace("CASE_ID=", "CASE_ID=duplicate CASE_ID="),
     expectedError: "capture command env assignment is duplicated: CASE_ID",
   },
+  {
+    name: "missing-capture-label",
+    command: queueReport.allCaptureCommands[0]
+      .split(/\s+/)
+      .filter((token) => !token.startsWith("CAPTURE_LABEL="))
+      .join(" "),
+    expectedError: "capture command must include CAPTURE_LABEL:",
+  },
 ] as const;
 const rejectedCommandResults = rejectedCommandInputs.map((input) => {
   let matchedError = "";
