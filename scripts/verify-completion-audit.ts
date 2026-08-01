@@ -13,6 +13,19 @@ type ChecklistItem = {
   gap?: string;
 };
 
+type NativeManualNextCaseAction = {
+  id: string;
+  category: string;
+  missingEvidenceCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
+  nextCaptureCommand: string;
+  notesTemplate: string;
+  readyForResultEntry: string;
+};
+
 type ObjectiveTraceabilityItem = {
   sourceText: string;
   mappedRequirements: string[];
@@ -20,6 +33,8 @@ type ObjectiveTraceabilityItem = {
   artifacts: string[];
   commands: string[];
   gaps: string[];
+  nativeCaseIds?: string[];
+  nextActions?: NativeManualNextCaseAction[];
 };
 
 type PackageJson = {
@@ -13299,6 +13314,36 @@ const combinedChecklistStatus = (items: ChecklistItem[]): ChecklistItem["status"
   }
   return "covered";
 };
+const blockerNativeCaseIdsByRequirement: Record<string, string[]> = {
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...expectedNativeDeviceCaseIds],
+  "测试所有功能": [...expectedNativeDeviceCaseIds],
+  "测试所有 UI": [...expectedNativeDeviceCaseIds],
+  "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
+};
+const nativeManualActionByCaseId = new Map<string, NativeManualNextCaseAction>(
+  nativeManualNextCaseActions.map((action) => [action.id, action]),
+);
+const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
+  (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => {
+    const action = nativeManualActionByCaseId.get(caseId);
+    assert(action, `${requirement} blocker references unknown native/manual case: ${caseId}`);
+    return {
+      id: action.id,
+      category: action.category,
+      missingEvidenceCount: action.missingEvidenceCount,
+      missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+      missingRequiredStepCount: action.missingRequiredStepCount,
+      missingExpectedResultCount: action.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+      nextCaptureCommand: action.nextCaptureCommand,
+      notesTemplate: action.notesTemplate,
+      readyForResultEntry: action.readyForResultEntry,
+    };
+  });
 assert.equal(
   new Set(objectiveTraceabilitySource.map((item) => item.sourceText)).size,
   objectiveTraceabilitySource.length,
@@ -13318,10 +13363,20 @@ for (const sourceItem of objectiveTraceabilitySource) {
 const objectiveTraceability: ObjectiveTraceabilityItem[] = objectiveTraceabilitySource.map((sourceItem) => {
   const mappedItems = sourceItem.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
   const gaps = uniqueStrings(mappedItems.flatMap((item) => (item.gap ? [item.gap] : [])));
+  const nativeCaseIds = uniqueStrings(sourceItem.mappedRequirements.flatMap((requirement) => blockerNativeCaseIdsByRequirement[requirement] ?? []));
+  const nextActions = nativeCaseIds.map((caseId) => {
+    const action = nativeManualActionByCaseId.get(caseId);
+    assert(action, `${sourceItem.sourceText} objective traceability references unknown native/manual case: ${caseId}`);
+    return action;
+  });
   const status = combinedChecklistStatus(mappedItems);
   assert(
     status === "covered" || gaps.length > 0,
     `${sourceItem.sourceText} objective traceability must expose a gap while not fully covered`,
+  );
+  assert(
+    status === "covered" || nextActions.length > 0,
+    `${sourceItem.sourceText} objective traceability must expose native/manual next actions while not fully covered`,
   );
   return {
     sourceText: sourceItem.sourceText,
@@ -13330,11 +13385,52 @@ const objectiveTraceability: ObjectiveTraceabilityItem[] = objectiveTraceability
     artifacts: uniqueStrings(mappedItems.flatMap((item) => item.artifacts)),
     commands: uniqueStrings(mappedItems.flatMap((item) => item.commands)),
     gaps,
+    ...(nativeCaseIds.length
+      ? {
+          nativeCaseIds,
+          nextActions,
+        }
+      : {}),
   };
 });
 const tracedChecklistRequirements = new Set(objectiveTraceability.flatMap((item) => item.mappedRequirements));
 for (const requirement of requiredChecklistRequirements) {
   assert(tracedChecklistRequirements.has(requirement), `objective traceability does not reference checklist requirement: ${requirement}`);
+}
+for (const traceabilityItem of objectiveTraceability) {
+  if (traceabilityItem.status === "covered") {
+    assert.equal(traceabilityItem.nativeCaseIds, undefined, `${traceabilityItem.sourceText} covered traceability must not expose native cases`);
+    assert.equal(traceabilityItem.nextActions, undefined, `${traceabilityItem.sourceText} covered traceability must not expose native actions`);
+    continue;
+  }
+  const expectedNativeCaseIds = uniqueStrings(
+    traceabilityItem.mappedRequirements.flatMap((requirement) => blockerNativeCaseIdsByRequirement[requirement] ?? []),
+  );
+  assert.deepEqual(
+    traceabilityItem.nativeCaseIds,
+    expectedNativeCaseIds,
+    `${traceabilityItem.sourceText} traceability native case ids must match mapped unfinished requirements`,
+  );
+  const traceabilityNextActions = traceabilityItem.nextActions ?? [];
+  assert.equal(
+    traceabilityNextActions.length,
+    expectedNativeCaseIds.length,
+    `${traceabilityItem.sourceText} traceability must expose one next action per native/manual case`,
+  );
+  for (const [index, caseId] of expectedNativeCaseIds.entries()) {
+    const action = traceabilityNextActions[index];
+    assert(action, `${traceabilityItem.sourceText} traceability is missing next action for ${caseId}`);
+    assert.equal(action.id, caseId, `${traceabilityItem.sourceText} traceability next action order changed for ${caseId}`);
+    assert(
+      action.nextCaptureCommand.includes(`CASE_ID=${caseId}`) && action.nextCaptureCommand.includes("npm run test:native-case-evidence"),
+      `${traceabilityItem.sourceText} traceability next action must expose a case capture command for ${caseId}`,
+    );
+    assert.equal(
+      action.readyForResultEntry,
+      "missing_evidence_files",
+      `${traceabilityItem.sourceText} traceability next action must remain blocked by missing evidence for ${caseId}`,
+    );
+  }
 }
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
@@ -13382,17 +13478,6 @@ assert(
   "completion checklist must not keep stale UI artifact screenshot/report matrix counts",
 );
 
-const blockerNativeCaseIdsByRequirement: Record<string, string[]> = {
-  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
-  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
-  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
-  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
-  "多次测试并保证功能正确性": [...expectedNativeDeviceCaseIds],
-  "测试所有功能": [...expectedNativeDeviceCaseIds],
-  "测试所有 UI": [...expectedNativeDeviceCaseIds],
-  "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
-};
-type NativeManualNextCaseAction = (typeof nativeManualNextCaseActions)[number];
 type CompletionBlocker = {
   requirement: string;
   status: ChecklistItem["status"];
@@ -13400,26 +13485,6 @@ type CompletionBlocker = {
   nativeCaseIds?: string[];
   nextActions?: NativeManualNextCaseAction[];
 };
-const nativeManualActionByCaseId = new Map<string, NativeManualNextCaseAction>(
-  nativeManualNextCaseActions.map((action) => [action.id, action]),
-);
-const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
-  (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => {
-    const action = nativeManualActionByCaseId.get(caseId);
-    assert(action, `${requirement} blocker references unknown native/manual case: ${caseId}`);
-    return {
-      id: action.id,
-      category: action.category,
-      missingEvidenceCount: action.missingEvidenceCount,
-      missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
-      missingRequiredStepCount: action.missingRequiredStepCount,
-      missingExpectedResultCount: action.missingExpectedResultCount,
-      missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
-      nextCaptureCommand: action.nextCaptureCommand,
-      notesTemplate: action.notesTemplate,
-      readyForResultEntry: action.readyForResultEntry,
-    };
-  });
 
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
