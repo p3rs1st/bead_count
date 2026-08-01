@@ -543,8 +543,8 @@ const requiredLiterals = [
   "rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources",
   "rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path",
   "invalid-JSON, symlink, directory, report-shaped",
-  "passed-evidence, passed stale app source fingerprint, passed blocked runtime language, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates",
-  "passed-evidence, passed stale app source fingerprint, passed blocked runtime language, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates",
+  "passed-evidence, passed stale app source fingerprint, passed blocked runtime language, passed missing reviewed evidence files, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates",
+  "passed-evidence, passed stale app source fingerprint, passed blocked runtime language, passed missing reviewed evidence files, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates",
   "report-shaped",
   "malformed-result",
   "verifies post-apply verification failures roll back",
@@ -1265,6 +1265,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
+  "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -1282,7 +1283,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing reviewed evidence files, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",

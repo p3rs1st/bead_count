@@ -60,6 +60,7 @@ type NegativeFixtureOptions = {
   observations: string;
   sourceRevision: string;
   build: string;
+  omittedReviewedEvidencePath?: string;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -290,7 +291,7 @@ const writeBaseEvidence = () => {
   writeUiHierarchyEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/current-ui.xml`, "current-ui");
   writeBaseUiHierarchyStatusEvidence();
 };
-const writeCaseNotes = (fingerprint: string) => {
+const writeCaseNotes = (fingerprint: string, omittedReviewedEvidencePath?: string) => {
   const evidence = [
     ...BASE_DEVICE_EVIDENCE,
     `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
@@ -303,7 +304,7 @@ const writeCaseNotes = (fingerprint: string) => {
     "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
     "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.",
     "Reviewed evidence files:",
-    ...evidence,
+    ...evidence.filter((evidencePath) => evidencePath !== omittedReviewedEvidencePath),
     "E1: Device or simulator platform and OS version",
     "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
     "E3: Screenshot and UI hierarchy of pattern detail counts",
@@ -353,7 +354,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   writeBaseEvidence();
   writeCaseCaptureEvidence("busy", options.foregroundSerial);
   writeCaseCaptureEvidence("detail", options.foregroundSerial);
-  writeCaseNotes(options.fingerprint);
+  writeCaseNotes(options.fingerprint, options.omittedReviewedEvidencePath);
 
   const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
   const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
@@ -424,5 +425,19 @@ export const writeNativeManualBlockedRuntimeLanguageFixture = (candidatePath: st
       "Invalid passed candidate fixture with complete native/manual queue artifacts. Still blocked because no real-device evidence was recorded; grid-color-count expected F2=40, B2=30, and C5=15 but this passed result must be rejected.",
     sourceRevision: "blocked-runtime-language-negative-fixture",
     build: "debug blocked-runtime-language-negative-fixture",
+  });
+};
+
+export const writeNativeManualMissingReviewedEvidenceFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes omit a declared evidence file from Reviewed evidence files.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes did not list every reviewed evidence file.",
+    sourceRevision: "missing-reviewed-evidence-negative-fixture",
+    build: "debug missing-reviewed-evidence-negative-fixture",
+    omittedReviewedEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
   });
 };

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T01:22:41.988Z",
+  "generatedAt": "2026-08-01T01:33:52.653Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "7ddf3a6a9aadec2728445212226890518fde4ed84ae777637ad13f5340e52ad8"
+      "sha256": "7f8b368c9173351ce2bbe30c069e941295c98105f4415f69b3cc6f84b53715fe"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e1e2afd3af8b21779f658fd4abf8fe2a0f6dd5737617873a59bc1aa1272bd6c3"
+      "sha256": "081d72290cc83e2a10cbf1f1fbd232bb3907396e7d4cf3843cdf9e512883d357"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,7 +59,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "7fa1732ebc3b03e572fe9f472753dc6b4a804b9b557851380aea4dcf56b8eeaf"
+      "sha256": "9c4990c361393b5ef01c68937c68ed8fa9ca3913efd34bff666115c6721df143"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -79,7 +79,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "875b612c5b574549340f77d24d22068bcea2fdb400f03a564882289c56ac544c"
+      "sha256": "9239a0e02335c39847b8a084fd04259b3c7a0f423ddd37288ad07a0b6cc9d388"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -304,6 +304,7 @@
       "reject-passed-candidate-with-serial-mismatched-capture-evidence",
       "reject-passed-candidate-with-stale-app-source-fingerprint",
       "reject-passed-candidate-with-blocked-runtime-language",
+      "reject-passed-candidate-with-missing-reviewed-evidence-path",
       "reject-missing-candidate"
     ]
   },
