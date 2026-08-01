@@ -75,6 +75,15 @@ type NegativeFixtureOptions = {
   flatPngEvidencePath?: string;
   omittedResultEvidencePath?: string;
 };
+type HumanVisualReviewFixtureOptions = {
+  omittedReviewedEvidencePath?: string;
+  sourceRevision: string;
+  build: string;
+  completionClaim: string;
+  observations: string;
+  evidenceReviewSummary: string;
+  reviewObservation: string;
+};
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/device-props.txt`,
@@ -101,6 +110,28 @@ const CASE_CAPTURE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-activity-top.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-ui.xml`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-ui-hierarchy-status.txt`,
+];
+const HUMAN_VISUAL_REVIEW_SCREEN_EVIDENCE = [
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory.png`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-focus.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-activity-top.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-ui.xml`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail.png`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-focus.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-activity-top.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-ui.xml`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.png`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-focus.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-activity-top.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.mp4`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-screenrecord-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui.xml`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui-hierarchy-status.txt`,
 ];
 const UNDECLARED_REVIEWED_EVIDENCE = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-unlisted.png`;
 const originalEvidence = new Map<string, Buffer | null>();
@@ -480,6 +511,27 @@ const writeRuntimeVideoEvidence = (label: string, serial = MEDIA_SERIAL) => {
   writeUiHierarchyStatusEvidence(uiPath, serial);
   writeGfxinfoEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-gfxinfo.txt`, serial);
 };
+const writeHumanVisualReviewScreenEvidence = () => {
+  for (const label of ["inventory", "pattern-detail"] as const) {
+    const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-${label}.png`;
+    const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-${label}-ui.xml`;
+    writeSubstantivePng(path.join(process.cwd(), mediaPath));
+    writeScreenshotStatusEvidence(mediaPath);
+    writeForegroundEvidence(mediaPath, MEDIA_SERIAL);
+    writeUiHierarchyEvidence(uiPath, `native-visual-review-${label}`);
+    writeUiHierarchyStatusEvidence(uiPath);
+  }
+  const screenshotPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.png`;
+  const videoPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.mp4`;
+  const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui.xml`;
+  writeSubstantivePng(path.join(process.cwd(), screenshotPath));
+  writeScreenshotStatusEvidence(screenshotPath);
+  writeValidMp4(path.join(process.cwd(), videoPath));
+  writeScreenrecordStatusEvidence(videoPath);
+  writeForegroundEvidence(screenshotPath, MEDIA_SERIAL);
+  writeUiHierarchyEvidence(uiPath, "native-visual-review-account-export");
+  writeUiHierarchyStatusEvidence(uiPath);
+};
 const writeBaseEvidence = () => {
   writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`, [
     "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
@@ -696,20 +748,76 @@ const writeRuntimeCaseNotes = (result: ManualResult, fingerprint: string) => {
   ]);
 };
 
-const writeHumanVisualReviewNotes = (result: ManualResult, fingerprint: string) => {
+const writeHumanVisualReviewNotes = (
+  result: ManualResult,
+  fingerprint: string,
+  options: {
+    omittedReviewedEvidencePath?: string;
+    sourceRevision: string;
+    build: string;
+    evidenceReviewSummary: string;
+    reviewObservation: string;
+  },
+) => {
   writeTextEvidence(HUMAN_VISUAL_REVIEW_NOTES_EVIDENCE, [
     "Reviewer: negative verifier",
     "Review date: 2026-07-30T00:09:00Z",
-    `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision missing-human-review-native-screen-negative-fixture, build debug missing-human-review-native-screen-negative-fixture, App source fingerprint: ${fingerprint}`,
-    "Evidence reviewed: base adb/device screenshots plus saved Web visual review reports; native visual-review screens are intentionally missing for this invalid fixture.",
-    "Saved Web screenshots and reports were reviewed, but native inventory, pattern detail, and account/export screen captures were not attached.",
+    `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${fingerprint}`,
+    options.evidenceReviewSummary,
+    options.reviewObservation,
     "Reviewed evidence files:",
-    ...result.evidence,
+    ...result.evidence.filter((evidencePath) => evidencePath !== options.omittedReviewedEvidencePath),
     ...(result.requiredEvidenceChecklist ?? []),
     ...(result.requiredStepChecklist ?? []),
     ...(result.expectedResultChecklist ?? []),
     ...(result.requiredOutcomeNotes ?? []).map((note, index) => `Q${index + 1}: ${note}`),
   ]);
+};
+
+const writeHumanVisualReviewNegativeFixture = (candidatePath: string, options: HumanVisualReviewFixtureOptions) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+  writeHumanVisualReviewScreenEvidence();
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === HUMAN_VISUAL_REVIEW_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === HUMAN_VISUAL_REVIEW_CASE_ID);
+  assert(draftResult, `${HUMAN_VISUAL_REVIEW_CASE_ID} draft result is missing`);
+  assert(targetResult, `${HUMAN_VISUAL_REVIEW_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim = options.completionClaim;
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:09:00Z/2026-07-30T00:10:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:09:00Z",
+    environment: passedEnvironment,
+    evidence: [
+      ...BASE_DEVICE_EVIDENCE,
+      ...VISUAL_REVIEW_REPORT_EVIDENCE,
+      HUMAN_VISUAL_REVIEW_NOTES_EVIDENCE,
+      ...HUMAN_VISUAL_REVIEW_SCREEN_EVIDENCE,
+    ],
+    observations: options.observations,
+  } satisfies ManualResult);
+  writeHumanVisualReviewNotes(targetResult, fingerprint, {
+    omittedReviewedEvidencePath: options.omittedReviewedEvidencePath,
+    sourceRevision: options.sourceRevision,
+    build: options.build,
+    evidenceReviewSummary: options.evidenceReviewSummary,
+    reviewObservation: options.reviewObservation,
+  });
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
 };
 
 const writeNativeManualNegativeFixture = (candidatePath: string, options: NegativeFixtureOptions) => {
@@ -809,10 +917,33 @@ export const writeNativeManualMissingHumanReviewNativeScreenFixture = (candidate
     observations:
       "Invalid passed candidate fixture with saved Web visual review reports and notes. This candidate must still be rejected because the human visual review omits native inventory, pattern detail, and account/export screen capture evidence from the native/manual execution queue.",
   } satisfies ManualResult);
-  writeHumanVisualReviewNotes(targetResult, fingerprint);
+  writeHumanVisualReviewNotes(targetResult, fingerprint, {
+    sourceRevision: "missing-human-review-native-screen-negative-fixture",
+    build: "debug missing-human-review-native-screen-negative-fixture",
+    evidenceReviewSummary:
+      "Evidence reviewed: base adb/device screenshots plus saved Web visual review reports; native visual-review screens are intentionally missing for this invalid fixture.",
+    reviewObservation:
+      "Saved Web screenshots and reports were reviewed, but native inventory, pattern detail, and account/export screen captures were not attached.",
+  });
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
   writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualMissingHumanReviewReviewedWebReportFixture = (candidatePath: string) => {
+  writeHumanVisualReviewNegativeFixture(candidatePath, {
+    sourceRevision: "missing-human-review-reviewed-web-report-negative-fixture",
+    build: "debug missing-human-review-reviewed-web-report-negative-fixture",
+    completionClaim:
+      "Invalid candidate fixture: human visual review is marked passed with complete queue evidence, but notes omit a saved Web visual review report from Reviewed evidence files.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Saved Web visual review reports and native visual-review screens were declared, but this candidate must still be rejected because the notes omit web-visual-review-report.json from Reviewed evidence files.",
+    evidenceReviewSummary:
+      "Evidence reviewed: base adb/device screenshots plus saved Web visual review reports and native visual-review screen captures.",
+    reviewObservation:
+      "Saved Web screenshots, reports, and native inventory, pattern detail, and account/export screen captures were declared, but the Reviewed evidence files section intentionally omits web-visual-review-report.json.",
+    omittedReviewedEvidencePath: "docs/test-cases/web-visual-review-report.json",
+  });
 };
 
 export const writeNativeManualSerialMismatchFixture = (candidatePath: string) => {
