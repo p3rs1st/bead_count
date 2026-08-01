@@ -5713,6 +5713,8 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       status: string;
       detail: string;
       recommendedAdbCommand: string;
+      recommendedAdbCommandSource: string;
+      diagnosticAdbCommand: string;
     },
     {
       phase: "prepare-device";
@@ -9360,6 +9362,7 @@ assert.deepEqual(
 );
 assert(
   nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-device-evidence") &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("adb devices -l") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-fixture-staging") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-app-launch-prep") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-case-evidence") &&
@@ -13693,8 +13696,18 @@ assert.equal(
 );
 assert.equal(
   nextActionConnectPhase.recommendedAdbCommand,
+  "adb",
+  "native manual next-actions connect phase must recommend adb through bootstrapped PATH",
+);
+assert.equal(
+  nextActionConnectPhase.recommendedAdbCommandSource,
+  "bootstrapped Android SDK platform-tools PATH",
+  "native manual next-actions connect phase must expose the bootstrapped adb source",
+);
+assert.equal(
+  nextActionConnectPhase.diagnosticAdbCommand,
   nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
-  "native manual next-actions connect phase must expose recommended adb command",
+  "native manual next-actions connect phase must preserve the diagnostic absolute adb command",
 );
 const nextActionPreparePhase = nativeManualNextActionsReport.recommendedSequence[1];
 assert.deepEqual(

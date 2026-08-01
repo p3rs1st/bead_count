@@ -50,8 +50,10 @@ Current local blocker reports remain useful context, but they do not satisfy the
 2. Confirm the target is online:
 
 ```bash
-/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l
+adb devices -l
 ```
+
+The generated native/manual helper scripts bootstrap `/data00/home/liucaiyu/Android/Sdk/platform-tools` onto `PATH` before adb-backed phases, so this runbook uses `adb` as the execution command.
 
 3. Build or reuse the debug APK recorded by `docs/test-cases/native-direct-build-attempt-report.json`. The default current-source APK path used by the launch helper is read from that report. To use another APK, set `APK_PATH=/absolute/path/to/app.apk`.
 

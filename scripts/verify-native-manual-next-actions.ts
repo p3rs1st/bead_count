@@ -137,6 +137,8 @@ type PackageJson = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
+const RECOMMENDED_ADB_COMMAND = "adb";
+const RECOMMENDED_ADB_COMMAND_SOURCE = "bootstrapped Android SDK platform-tools PATH";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-next-actions.ts",
   "package.json",
@@ -369,7 +371,9 @@ const recommendedSequence = [
     phase: "connect-target",
     status: nativeUnblockerReport.assessment.result,
     detail: nativeUnblockerReport.assessment.reason,
-    recommendedAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
+    recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
+    diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
   },
   {
     phase: "prepare-device",
@@ -395,6 +399,19 @@ const recommendedSequence = [
     finalizationCommands: queueReport.finalizationCommands,
   },
 ] as const;
+assert.deepEqual(
+  {
+    recommendedAdbCommand: recommendedSequence[0].recommendedAdbCommand,
+    recommendedAdbCommandSource: recommendedSequence[0].recommendedAdbCommandSource,
+    diagnosticAdbCommand: recommendedSequence[0].diagnosticAdbCommand,
+  },
+  {
+    recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
+    recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
+    diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+  },
+  "connect phase must recommend bootstrapped adb while preserving the diagnostic absolute adb command",
+);
 assert.equal(
   recommendedSequence[2].deviceEvidenceGate,
   captureCommandsReport.script.deviceEvidenceGate,

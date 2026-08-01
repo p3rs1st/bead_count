@@ -420,7 +420,7 @@ for (const fixture of plan.fixtures) {
 }
 
 const requiredCommands = [
-  "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+  "adb devices -l",
   "npm run test:native-device-evidence",
   "npm run test:native-fixture-staging",
   "npm run test:native-app-launch-prep",
@@ -475,6 +475,8 @@ const requiredLiterals = [
   "waits for Enter so the tester can put the native app on the matching screen before each adb-backed capture",
   "Use the phase-gated session helper when you want one resumable entry point for preparation, capture, and result finalization",
   "The default session helper invocation prints the current plan without running adb commands",
+  "The generated native/manual helper scripts bootstrap `/data00/home/liucaiyu/Android/Sdk/platform-tools` onto `PATH` before adb-backed phases",
+  "this runbook uses `adb` as the execution command",
   "The session plan also prints the result-entry checklist command and artifact paths",
   "review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization",
   "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",

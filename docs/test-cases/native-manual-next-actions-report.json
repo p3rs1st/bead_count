@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T21:23:38.197Z",
+  "generatedAt": "2026-08-01T21:33:07.422Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "7d5e62babc88430ca8975581e8173fa162e5e6b0e7be2741b5e09b77b93d510f"
+      "sha256": "ccd514a419e81962ce56e9cfbfee96d46d750396f8a471298b1549af85e60f0f"
     },
     {
       "file": "package.json",
@@ -11,31 +11,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "e3fe2dd73b741abe7ddcefb72bdedd8ca54464f4950afb2493c1e23c77bc2127"
+      "sha256": "2641399874089c710db2e08ea4c5a77d59d36f4fddda4ac504218ce2d1c2862c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "62e29b788144a463c82203afd944a1880c7ce2bb5666dc0756d7a78d66c19cd7"
+      "sha256": "dc46b5f81e9febb1d4175f61b42e1f81af7a0f3e046c58d9dbba1b370432eb37"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "3d22323599a53909f7905739346b2dc13d84502b264eecf43a3eaca7f0c60b3d"
+      "sha256": "584e0303fa359cc2afe340677ebb06d84583e5cbe9b0a63175db162aaaa3bff4"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "c895e378c2821840d82bfffcbc564f4dc6d725159600daffa91299df241478bc"
+      "sha256": "dc61a561fc0001587f70f56ef445365a4df2bf00aa2bb6fd863ad800e675e59d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "73165119fc686806b9b6df759a45809cba849512a34eb82e0d6bbd1cee3ec227"
+      "sha256": "fc78f9cdaaf9c2a01180f78168d9d8e30e0033e059c061a47b630b77df28cf70"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b4f9436fd14e323b66107c46a8631f71413384e0cf05c024923c21b0b1e8567f"
+      "sha256": "4ed6c631f1e15f93abed2391bcc1068ec6e3cafa361d8cbc5bf177944c12d979"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "f78491acb8f383d3d2b7fb99b933cbbb3ae86fe8aa409bb4c93e66b951664f2e"
+      "sha256": "acde7d630546def2143cdb964d3ec9c21e33597d6277afa8ab5555bfdab000d6"
     }
   ],
   "passed": true,
@@ -135,7 +135,9 @@
       "phase": "connect-target",
       "status": "no_current_local_native_unblocker_available",
       "detail": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
-      "recommendedAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb"
+      "recommendedAdbCommand": "adb",
+      "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
+      "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb"
     },
     {
       "phase": "prepare-device",
