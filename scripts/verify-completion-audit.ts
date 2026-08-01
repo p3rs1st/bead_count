@@ -1212,6 +1212,7 @@ const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
 const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight records current adb online-device state",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
+  "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
@@ -5214,6 +5215,11 @@ const nativeManualSessionPreflightReport = JSON.parse(
       prepareCommandCount: number;
       captureCommandCount: number;
       finalizationCommandCount: number;
+      parserNegativeChecks: Array<{
+        name: string;
+        exitCode: number | null;
+        stderrTail: string[];
+      }>;
     };
     fixtureStaging: {
       status: string;
@@ -11090,6 +11096,11 @@ assert.deepEqual(
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
+    parserNegativeChecks: nativeManualSessionScriptReport.parserNegativeChecks.map((check) => ({
+      name: check.name,
+      exitCode: check.exitCode,
+      stderrTail: check.stderrTail,
+    })),
   },
   "native manual session preflight session summary must mirror session script report",
 );

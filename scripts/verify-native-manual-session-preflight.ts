@@ -73,6 +73,12 @@ type SessionScriptReport = {
     finalizationCommandCount: number;
     caseCount: number;
   };
+  parserNegativeChecks: Array<{
+    name: string;
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
   limitation: string;
 };
 
@@ -203,6 +209,7 @@ const sourceSnapshotPaths = [
 const assertions = [
   "device session preflight records current adb online-device state",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
+  "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
@@ -405,6 +412,26 @@ assert.deepEqual(sessionScriptReport.script.phases, [
   "finalize",
   "all",
 ]);
+assert.deepEqual(
+  sessionScriptReport.parserNegativeChecks.map((check) => check.name),
+  ["unsupported-command", "duplicate-env-assignment"],
+  "session preflight requires session parser negative checks",
+);
+assert(
+  sessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "unsupported-command")
+    ?.stderrTail.some((line) => line.includes("Unsupported session command body")),
+  "session preflight requires unsupported-command parser rejection evidence",
+);
+assert(
+  sessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "duplicate-env-assignment")
+    ?.stderrTail.some((line) => line.includes("Session command env assignment is duplicated")),
+  "session preflight requires duplicate-env parser rejection evidence",
+);
+for (const check of sessionScriptReport.parserNegativeChecks) {
+  assert.notEqual(check.exitCode, 0, `session preflight parser negative check must fail: ${check.name}`);
+}
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
 assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1");
 assert.equal(captureCommandsReport.script.executionPreflightOnlyGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1");
@@ -559,6 +586,11 @@ const report = {
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
+      parserNegativeChecks: sessionScriptReport.parserNegativeChecks.map((check) => ({
+        name: check.name,
+        exitCode: check.exitCode,
+        stderrTail: check.stderrTail,
+      })),
     },
     fixtureStaging: {
       status: fixtureStagingReport.status,
