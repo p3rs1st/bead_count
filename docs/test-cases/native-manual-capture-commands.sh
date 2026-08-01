@@ -9,6 +9,16 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
+ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"
+ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+export ANDROID_SDK_ROOT ANDROID_HOME
+if [[ -d "$ANDROID_SDK_ROOT/platform-tools" ]]; then
+  case ":${PATH:-}:" in
+    *:"$ANDROID_SDK_ROOT/platform-tools":*) ;;
+    *) export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}" ;;
+  esac
+fi
+
 MATCHED_COMMAND_COUNT=0
 MATCHED_COMMANDS=()
 

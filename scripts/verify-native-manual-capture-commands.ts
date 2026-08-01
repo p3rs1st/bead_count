@@ -29,6 +29,8 @@ type QueueReport = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-capture-commands-report.json");
 const COMMAND_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-capture-commands.sh");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const PLATFORM_TOOLS_PATH = `${SDK_ROOT}/platform-tools`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-capture-commands.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -112,6 +114,16 @@ const scriptLines = [
   "",
   'REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"',
   'cd "$REPO_ROOT"',
+  "",
+  `ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`,
+  'ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"',
+  "export ANDROID_SDK_ROOT ANDROID_HOME",
+  'if [[ -d "$ANDROID_SDK_ROOT/platform-tools" ]]; then',
+  '  case ":${PATH:-}:" in',
+  '    *:"$ANDROID_SDK_ROOT/platform-tools":*) ;;',
+  '    *) export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}" ;;',
+  "  esac",
+  "fi",
   "",
   "MATCHED_COMMAND_COUNT=0",
   "MATCHED_COMMANDS=()",
@@ -396,8 +408,10 @@ assert(
     scriptText.includes("ensure_device_evidence_ready") &&
     scriptText.includes("npm run test:native-device-evidence") &&
     scriptText.includes("deviceEvidenceReady") &&
+    scriptText.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`) &&
+    scriptText.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     scriptText.includes("No native/manual capture commands matched filters"),
-  "capture command script must expose case and label filters, preflight execution, a device-evidence gate, optional per-capture confirmation, and reject zero-match filters",
+  "capture command script must expose case and label filters, preflight execution, a device-evidence gate, Android SDK PATH bootstrap, optional per-capture confirmation, and reject zero-match filters",
 );
 assert(
   !scriptText.includes('bash -lc "$command"'),
@@ -684,6 +698,12 @@ const report = {
     executionPreflightOnlyGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     perCaptureConfirmationGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     commandExecution: "parse command env assignments and run env ... npm run test:native-case-evidence without bash -lc",
+    androidSdkPathBootstrap: {
+      defaultAndroidSdkRoot: SDK_ROOT,
+      defaultPlatformToolsPath: PLATFORM_TOOLS_PATH,
+      behavior:
+        "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
+    },
     deviceEvidenceGate: "npm run test:native-device-evidence",
     deviceEvidenceReadyCheck: "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
@@ -731,6 +751,7 @@ const report = {
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
+    "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",

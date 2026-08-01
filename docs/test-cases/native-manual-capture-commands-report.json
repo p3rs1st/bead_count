@@ -1,26 +1,31 @@
 {
-  "generatedAt": "2026-08-01T20:39:57.677Z",
+  "generatedAt": "2026-08-01T20:55:18.432Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "ed2a2d3be965a072129d13cc1f05ad27330ed11d09ebbc82973f78df09c5d483"
+      "sha256": "02072d5819099bf5510d0a9fa8768356fa189f9ce3388096c8b03ce94564f3ad"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "efb49ce1101971cee4136469ae2e02357857755c47dda937e142a001e35d03d9"
+      "sha256": "cda8fadb7ccc3c9cb215fc8189b6222810bec2c48114d91dc088445b59c74cef"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "0856c76f19f9314c870c53d7278d32f6c4d3c4b7230f2e0d9afb080dfaeaa8d2",
-    "lineCount": 444,
+    "sha256": "69949a709da07a203bc87348928b8c6a8cb0e123d58ca39398c624f79444a2c9",
+    "lineCount": 454,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     "perCaptureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     "commandExecution": "parse command env assignments and run env ... npm run test:native-case-evidence without bash -lc",
+    "androidSdkPathBootstrap": {
+      "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+      "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+      "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
+    },
     "deviceEvidenceGate": "npm run test:native-device-evidence",
     "deviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "filters": [
@@ -431,6 +436,7 @@
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
+    "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",

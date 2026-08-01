@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T20:39:58.603Z",
+  "generatedAt": "2026-08-01T20:55:19.355Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "ae22f889c87c86e5b5dee15e61ac3a069963c465172c5618d63eaa350237ed14"
+      "sha256": "dacdae677d15223dcff43ab115569a6b4819a6e4199028e39de1882bfd8da26d"
     },
     {
       "file": "package.json",
@@ -11,23 +11,28 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "47cc625b3e8583402a7f48f623b420a48eb6e7db364e68b58ee4f7b0d79846de"
+      "sha256": "c296d04dfeb316d9a264352b82c30e14ad760f9b1c5f8c7530318e2e416176b1"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "34837967f3139b25ffb109bfcc251f5b4d9a44e3df26556ea27d65f200bff6d6"
+      "sha256": "b868c6579f1af0b8db94fd3fb976cf5ee383edca59ca96ddd615e20756245f71"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "adbe7c38429b7f75578e1fdb8d6b19afc9a2c840262e52574a15a29194274674",
-    "lineCount": 241,
+    "sha256": "f01d317e45c0e1a0ab8d459da61ae14282251278450187f3588a10ab9c8c6c83",
+    "lineCount": 251,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
     "commandExecution": "parse session commands and run npm/bash/git directly without bash -lc",
+    "androidSdkPathBootstrap": {
+      "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+      "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+      "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
+    },
     "phases": [
       "plan",
       "prepare",
@@ -228,6 +233,7 @@
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
     "generated session shell prints the result-entry checklist command and artifacts before finalization",
+    "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
     "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit"
   ],
   "limitation": "This verifier writes and dry-runs a native/manual device session shell for later connected-device execution. It does not execute adb-backed preparation, capture, picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows unless a user explicitly runs the generated shell with RUN_NATIVE_SESSION=1, and the generated report must not be treated as completion evidence."

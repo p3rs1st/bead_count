@@ -8,6 +8,16 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
+ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"
+ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+export ANDROID_SDK_ROOT ANDROID_HOME
+if [[ -d "$ANDROID_SDK_ROOT/platform-tools" ]]; then
+  case ":${PATH:-}:" in
+    *:"$ANDROID_SDK_ROOT/platform-tools":*) ;;
+    *) export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}" ;;
+  esac
+fi
+
 PHASE="${NATIVE_SESSION_PHASE:-plan}"
 
 validate_optional_session_gate() {

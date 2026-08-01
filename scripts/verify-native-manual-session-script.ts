@@ -88,6 +88,8 @@ type PackageJson = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-script-report.json");
 const SESSION_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-device-session.sh");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const PLATFORM_TOOLS_PATH = `${SDK_ROOT}/platform-tools`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-script.ts",
   "package.json",
@@ -106,6 +108,7 @@ const assertions = [
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
+  "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
 ] as const;
 
@@ -179,6 +182,16 @@ const sessionLines = [
   "",
   'REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"',
   'cd "$REPO_ROOT"',
+  "",
+  `ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`,
+  'ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"',
+  "export ANDROID_SDK_ROOT ANDROID_HOME",
+  'if [[ -d "$ANDROID_SDK_ROOT/platform-tools" ]]; then',
+  '  case ":${PATH:-}:" in',
+  '    *:"$ANDROID_SDK_ROOT/platform-tools":*) ;;',
+  '    *) export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}" ;;',
+  "  esac",
+  "fi",
   "",
   'PHASE="${NATIVE_SESSION_PHASE:-plan}"',
   "",
@@ -416,6 +429,11 @@ assert(sessionScript.includes(resultEntryChecklist.markdown), "session script mu
 assert(sessionScript.includes(resultEntryChecklist.report), "session script must print the result-entry checklist report path");
 assert(sessionScript.includes("must not be treated as completion evidence"), "session script must keep completion boundary visible");
 assert(sessionScript.includes("run_parsed_command"), "session script must parse known command forms before execution");
+assert(sessionScript.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`), "session script must default Android SDK root");
+assert(
+  sessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"'),
+  "session script must prepend Android platform-tools when present",
+);
 assert(!sessionScript.includes('bash -lc "$command"'), "session script must not execute command strings through bash -lc");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -601,6 +619,12 @@ const report = {
     executionGate: "RUN_NATIVE_SESSION=1",
     phaseVariable: "NATIVE_SESSION_PHASE",
     commandExecution: "parse session commands and run npm/bash/git directly without bash -lc",
+    androidSdkPathBootstrap: {
+      defaultAndroidSdkRoot: SDK_ROOT,
+      defaultPlatformToolsPath: PLATFORM_TOOLS_PATH,
+      behavior:
+        "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
+    },
     phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
     resultEntryChecklist,
   },

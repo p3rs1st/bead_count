@@ -1172,6 +1172,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
+  "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
@@ -1199,6 +1200,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
+  "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
 ] as const;
 const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
@@ -5027,6 +5029,11 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
     commandExecution: string;
+    androidSdkPathBootstrap: {
+      defaultAndroidSdkRoot: string;
+      defaultPlatformToolsPath: string;
+      behavior: string;
+    };
     deviceEvidenceGate: string;
     deviceEvidenceReadyCheck: string;
     filters: string[];
@@ -5121,6 +5128,11 @@ const nativeManualSessionScriptReport = JSON.parse(
     executionGate: string;
     phaseVariable: string;
     commandExecution: string;
+    androidSdkPathBootstrap: {
+      defaultAndroidSdkRoot: string;
+      defaultPlatformToolsPath: string;
+      behavior: string;
+    };
     phases: string[];
   };
   commandSummary: {
@@ -10653,6 +10665,16 @@ assert.equal(
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
   "native manual capture script per-capture confirmation gate changed unexpectedly",
 );
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.script.androidSdkPathBootstrap,
+  {
+    defaultAndroidSdkRoot: "/data00/home/liucaiyu/Android/Sdk",
+    defaultPlatformToolsPath: "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+    behavior:
+      "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
+  },
+  "native manual capture script Android SDK PATH bootstrap changed unexpectedly",
+);
 assert.equal(
   nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
   "npm run test:native-device-evidence",
@@ -11016,6 +11038,9 @@ assert(
     nativeManualCaptureCommandScript.includes("ensure_device_evidence_ready") &&
     nativeManualCaptureCommandScript.includes("npm run test:native-device-evidence") &&
     nativeManualCaptureCommandScript.includes("deviceEvidenceReady") &&
+    nativeManualCaptureCommandScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
+    nativeManualCaptureCommandScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
+    nativeManualCaptureCommandScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     nativeManualCaptureCommandScript.includes("Native device evidence is not ready before capture") &&
     nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&
     nativeManualCaptureCommandScript.includes("Capture provenance checklist") &&
@@ -11077,6 +11102,16 @@ assert.equal(
   nativeManualSessionScriptReport.script.phaseVariable,
   "NATIVE_SESSION_PHASE",
   "native manual session script phase variable changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.script.androidSdkPathBootstrap,
+  {
+    defaultAndroidSdkRoot: "/data00/home/liucaiyu/Android/Sdk",
+    defaultPlatformToolsPath: "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+    behavior:
+      "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
+  },
+  "native manual session script Android SDK PATH bootstrap changed unexpectedly",
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.script.phases,
@@ -11216,6 +11251,9 @@ assert(
     nativeManualSessionScript.includes("validate_optional_session_gate RUN_NATIVE_SESSION") &&
     nativeManualSessionScript.includes("validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     nativeManualSessionScript.includes("Native/manual session gate must be unset, 0, or 1") &&
+    nativeManualSessionScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
+    nativeManualSessionScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
+    nativeManualSessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     nativeManualSessionScript.includes("run_command") &&
     nativeManualSessionScript.includes("run_parsed_command") &&
     nativeManualSessionScript.includes("allowed_session_env_name") &&
