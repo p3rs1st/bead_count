@@ -8599,7 +8599,8 @@ const nativeCaseEvidenceCaptureSource = readText("scripts/capture-native-case-ev
 assert(
   nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO") &&
     nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO_SECONDS") &&
-    nativeCaseEvidenceCaptureSource.includes("screenrecord --time-limit") &&
+    nativeCaseEvidenceCaptureSource.includes('"shell", "screenrecord", "--time-limit"') &&
+    nativeCaseEvidenceCaptureSource.includes("runCommand(ADB") &&
     nativeCaseEvidenceCaptureSource.includes("pullExitCode") &&
     nativeCaseEvidenceCaptureSource.includes("videoIsSubstantive"),
   "native case evidence capture helper must support optional adb screenrecord evidence with pull status and MP4 validation",
