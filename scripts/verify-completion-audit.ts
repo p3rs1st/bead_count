@@ -4862,7 +4862,18 @@ const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cas
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   caseCount: number;
-  cases: Array<{ id: string; passed: boolean; expectedError: string }>;
+  sourceResults: string;
+  liveResultSha256: string;
+  cases: Array<{
+    id: string;
+    candidate: string;
+    exitCode: number;
+    signal: string | null;
+    expectedError: string;
+    stdoutTail: string[];
+    stderrTail: string[];
+    passed: boolean;
+  }>;
   finalApplyReport: string;
   limitation: string;
 };
@@ -10929,6 +10940,30 @@ assert.deepEqual(
   [],
   "native manual result apply negative cases must all pass",
 );
+assert.equal(
+  nativeManualResultApplyNegativeReport.sourceResults,
+  "docs/test-cases/manual-native-results.json",
+  "native manual result apply negative report source result path changed unexpectedly",
+);
+assert.equal(
+  nativeManualResultApplyNegativeReport.liveResultSha256,
+  sha256File("docs/test-cases/manual-native-results.json"),
+  "native manual result apply negative report live result hash must match current manual-native-results.json",
+);
+for (const caseResult of nativeManualResultApplyNegativeReport.cases) {
+  assert(caseResult.candidate.length > 0, `${caseResult.id} apply negative case must record its candidate path`);
+  assert.notEqual(caseResult.exitCode, 0, `${caseResult.id} apply negative case must reject the candidate`);
+  assert.equal(caseResult.signal, null, `${caseResult.id} apply negative case must exit without a signal`);
+  assert(caseResult.expectedError.length > 0, `${caseResult.id} apply negative case must record the expected error`);
+  assert(
+    caseResult.stdoutTail.some((line) => line.includes("test:native-result-apply")),
+    `${caseResult.id} apply negative case must record the apply command stdout`,
+  );
+  assert(
+    caseResult.stderrTail.some((line) => line.includes("Node.js")),
+    `${caseResult.id} apply negative case must record the rejecting process stderr`,
+  );
+}
 const requiredApplyNegativeCases = [
   "reject-live-result-target",
   "reject-generated-draft-path",
