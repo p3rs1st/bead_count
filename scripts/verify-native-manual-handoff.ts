@@ -130,6 +130,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-serial-mismatch-video-status-evidence",
   "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence",
   "reject-passed-candidate-with-stale-video-status-evidence",
+  "reject-passed-candidate-with-missing-human-review-native-screen-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -187,6 +188,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-serial-mismatch-video-status-evidence",
   "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence",
   "reject-passed-candidate-with-stale-video-status-evidence",
+  "reject-passed-candidate-with-missing-human-review-native-screen-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -1164,6 +1166,7 @@ assert(
     /passed serial mismatch video status evidence/.test(applyNegativeReport.limitation) &&
     /passed pull serial mismatch video status evidence/.test(applyNegativeReport.limitation) &&
     /passed stale video status evidence/.test(applyNegativeReport.limitation) &&
+    /passed missing human review native screen evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(applyNegativeReport.limitation) &&
@@ -1224,6 +1227,7 @@ assert(
     /passed serial mismatch video status evidence/.test(readinessNegativeReport.limitation) &&
     /passed pull serial mismatch video status evidence/.test(readinessNegativeReport.limitation) &&
     /passed stale video status evidence/.test(readinessNegativeReport.limitation) &&
+    /passed missing human review native screen evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(readinessNegativeReport.limitation) &&

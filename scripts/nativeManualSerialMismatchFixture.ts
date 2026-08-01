@@ -39,6 +39,7 @@ const DRAFT_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const CASE_ID = "native-pattern-generated-grid";
 const RUNTIME_CASE_ID = "native-runtime-responsiveness";
+const HUMAN_VISUAL_REVIEW_CASE_ID = "human-visual-review";
 const MEDIA_SERIAL = "emulator-5554";
 const FOREGROUND_SERIAL = "emulator-5580";
 const OFFLINE_STATUS_SERIAL = "emulator-5599";
@@ -82,6 +83,11 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/ui-hierarchy-status.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/current-ui.xml`,
 ];
+const HUMAN_VISUAL_REVIEW_NOTES_EVIDENCE = `${DEVICE_EVIDENCE_REPO_DIR}/${HUMAN_VISUAL_REVIEW_CASE_ID}-notes.txt`;
+const VISUAL_REVIEW_REPORT_EVIDENCE = [
+  "docs/test-cases/visual-review-report.json",
+  "docs/test-cases/web-visual-review-report.json",
+] as const;
 const CASE_CAPTURE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-screenshot-status.txt`,
@@ -690,6 +696,22 @@ const writeRuntimeCaseNotes = (result: ManualResult, fingerprint: string) => {
   ]);
 };
 
+const writeHumanVisualReviewNotes = (result: ManualResult, fingerprint: string) => {
+  writeTextEvidence(HUMAN_VISUAL_REVIEW_NOTES_EVIDENCE, [
+    "Reviewer: negative verifier",
+    "Review date: 2026-07-30T00:09:00Z",
+    `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision missing-human-review-native-screen-negative-fixture, build debug missing-human-review-native-screen-negative-fixture, App source fingerprint: ${fingerprint}`,
+    "Evidence reviewed: base adb/device screenshots plus saved Web visual review reports; native visual-review screens are intentionally missing for this invalid fixture.",
+    "Saved Web screenshots and reports were reviewed, but native inventory, pattern detail, and account/export screen captures were not attached.",
+    "Reviewed evidence files:",
+    ...result.evidence,
+    ...(result.requiredEvidenceChecklist ?? []),
+    ...(result.requiredStepChecklist ?? []),
+    ...(result.expectedResultChecklist ?? []),
+    ...(result.requiredOutcomeNotes ?? []).map((note, index) => `Q${index + 1}: ${note}`),
+  ]);
+};
+
 const writeNativeManualNegativeFixture = (candidatePath: string, options: NegativeFixtureOptions) => {
   cleanupNativeManualSerialMismatchFixture();
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
@@ -748,6 +770,46 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     captureCommands: options.omitCaptureCommands ? [] : draftResult.captureCommands,
     observations: options.observations,
   } satisfies ManualResult);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualMissingHumanReviewNativeScreenFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === HUMAN_VISUAL_REVIEW_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === HUMAN_VISUAL_REVIEW_CASE_ID);
+  assert(draftResult, `${HUMAN_VISUAL_REVIEW_CASE_ID} draft result is missing`);
+  assert(targetResult, `${HUMAN_VISUAL_REVIEW_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision missing-human-review-native-screen-negative-fixture, build debug missing-human-review-native-screen-negative-fixture, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: human visual review is marked passed with Web review reports but omits required native visual-review screen captures.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:09:00Z/2026-07-30T00:10:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:09:00Z",
+    environment: passedEnvironment,
+    evidence: [
+      ...BASE_DEVICE_EVIDENCE,
+      ...VISUAL_REVIEW_REPORT_EVIDENCE,
+      HUMAN_VISUAL_REVIEW_NOTES_EVIDENCE,
+    ],
+    observations:
+      "Invalid passed candidate fixture with saved Web visual review reports and notes. This candidate must still be rejected because the human visual review omits native inventory, pattern detail, and account/export screen capture evidence from the native/manual execution queue.",
+  } satisfies ManualResult);
+  writeHumanVisualReviewNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
   writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
