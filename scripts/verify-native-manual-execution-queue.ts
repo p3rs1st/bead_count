@@ -73,6 +73,7 @@ type ResultEntrySummary = {
   requiredFieldsToUpdate: string[];
   evidenceToList: string[];
   queueArtifactEvidence: string[];
+  initializationCommand: string;
   readinessCommand: string;
   applyCommand: string;
 };
@@ -85,6 +86,7 @@ const LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
 const DRAFT_RESULT_FILE = "docs/test-cases/manual-native-results.device-draft.json";
 const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
 const CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
+const CANDIDATE_INIT_COMMAND = `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-candidate-init`;
 const CAPTURE_COMMAND_SCRIPT_FILE = "docs/test-cases/native-manual-capture-commands.sh";
 const CAPTURE_COMMAND_DRY_RUN = `bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
 const CAPTURE_COMMAND_PREFLIGHT = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
@@ -389,6 +391,7 @@ const buildResultEntrySummary = (
     ],
     evidenceToList: [...evidence],
     queueArtifactEvidence,
+    initializationCommand: CANDIDATE_INIT_COMMAND,
     readinessCommand: `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-readiness`,
     applyCommand: `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-apply`,
   };
@@ -673,7 +676,7 @@ const candidateSkeleton = {
   summary: {
     ...draftResultFile.summary,
     completionClaim:
-      "Candidate skeleton only. Copy this file to manual-native-results.completed-candidate.json after real-device execution, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+      "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper after real-device execution starts, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
   },
   results: draftResultFile.results.map((result) => {
     const queueCase = caseQueue.find((manualCase) => manualCase.id === result.caseId);
@@ -690,7 +693,7 @@ const candidateSkeleton = {
       evidence: queueCase.resultEntry.evidenceToList,
       captureCommands: queueCase.allCaptureCommands,
       observations: [
-        `TODO: execute ${queueCase.title} on a real device or stable simulator before copying this skeleton into ${SUGGESTED_CANDIDATE_FILE}.`,
+        `TODO: execute ${queueCase.title} on a real device or stable simulator before initializing ${SUGGESTED_CANDIDATE_FILE} with ${CANDIDATE_INIT_COMMAND}.`,
         `Use notes template ${queueCase.notesTemplate} and write canonical notes ${queueCase.resultEntry.canonicalNotesFile}.`,
         `Keep ${queueCase.resultEntry.evidenceToList.length} evidence entries, including ${queueCase.resultEntry.queueArtifactEvidence.length} queue artifacts, after the files exist.`,
         "Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate.",
@@ -765,10 +768,10 @@ const checklistLines = [
     ),
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
-    `   - Result candidate: copy \`${action.resultEntry.candidateSkeletonFile}\` to \`${action.resultEntry.suggestedCandidateFile}\`, replace every TODO, and do not edit \`${action.resultEntry.liveResultFile}\` directly`,
+    `   - Result candidate: initialize \`${action.resultEntry.suggestedCandidateFile}\` with \`${action.resultEntry.initializationCommand}\`, replace every TODO, and do not edit \`${action.resultEntry.liveResultFile}\` directly`,
     `   - Canonical notes: \`${action.resultEntry.canonicalNotesFile}\``,
     `   - Evidence to list in candidate: ${action.resultEntry.evidenceToList.length} files including ${action.resultEntry.queueArtifactEvidence.length} queue artifacts`,
-    `   - Candidate checks: \`${action.resultEntry.readinessCommand}\` then \`${action.resultEntry.applyCommand}\``,
+    `   - Candidate commands: \`${action.resultEntry.initializationCommand}\`, then \`${action.resultEntry.readinessCommand}\`, then \`${action.resultEntry.applyCommand}\``,
     "   - Required evidence:",
     ...action.requiredEvidenceChecklist.map((item) => `     - ${item}`),
     "   - Steps to execute:",
@@ -815,7 +818,7 @@ const checklistLines = [
   "",
   "## Result Entry Summary",
   "",
-  `After a case is executed, copy \`${CANDIDATE_SKELETON_FILE}\` to \`${SUGGESTED_CANDIDATE_FILE}\`, replace every TODO with observed results, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live \`manual-native-results.json\` file is only written by the apply helper after validation.`,
+  `After native execution starts, initialize \`${SUGGESTED_CANDIDATE_FILE}\` with \`${CANDIDATE_INIT_COMMAND}\` instead of copying the skeleton by hand. Replace every TODO with observed results, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live \`manual-native-results.json\` file is only written by the apply helper after validation.`,
   "",
   ...caseQueue.flatMap((manualCase) => [
     `### ${manualCase.id}`,
@@ -833,6 +836,7 @@ const checklistLines = [
     "- Queue artifact evidence:",
     ...manualCase.resultEntry.queueArtifactEvidence.map((artifact) => `  - ${artifact}`),
     "- Candidate commands:",
+    `  - \`${manualCase.resultEntry.initializationCommand}\``,
     `  - \`${manualCase.resultEntry.readinessCommand}\``,
     `  - \`${manualCase.resultEntry.applyCommand}\``,
     "",

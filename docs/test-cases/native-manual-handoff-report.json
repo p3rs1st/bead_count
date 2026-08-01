@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T20:11:09.379Z",
+  "generatedAt": "2026-08-01T20:24:32.000Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "7929d6bcbd33736115a712ea23a468df42063d76ef0cb35a093f7a0bd1cd550a"
+      "sha256": "94b2d3e8b3444650be71b684d2e9e67566ca924fa6a0f0489ba31865f532e1c0"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -51,11 +51,11 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "ab83263bded1e0f0db9cce7d078cb6f56b238cc3cb5ee585d19893e4c91edd6c"
+      "sha256": "d476dd09abb5110b5be5dd0297b1bf454b74674da525cb305f139d036dc73bf9"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "16254f7d255d72f07ea686a56ea6c3a81b75d9afaea056342e412b42b5f63610"
+      "sha256": "299b1b7f4bf92e2b0f5ec52b52fc762cc35f7116996a2c2974c0fde4495c89c3"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -310,7 +310,7 @@
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",
     "candidateSafety": {
       "skeletonOverallStatus": "pending",
-      "skeletonCompletionClaim": "Candidate skeleton only. Copy this file to manual-native-results.completed-candidate.json after real-device execution, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+      "skeletonCompletionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper after real-device execution starts, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
       "skeletonRequiredCaseCount": 8,
       "skeletonPendingCaseCount": 8,
       "skeletonTodoCount": 37,

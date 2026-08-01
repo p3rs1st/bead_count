@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T20:11:51.699Z",
+  "generatedAt": "2026-08-01T20:25:14.313Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "ab83263bded1e0f0db9cce7d078cb6f56b238cc3cb5ee585d19893e4c91edd6c"
+      "sha256": "d476dd09abb5110b5be5dd0297b1bf454b74674da525cb305f139d036dc73bf9"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -963,6 +963,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -1137,6 +1138,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -1424,6 +1426,7 @@
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -1988,6 +1991,7 @@
           "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
           "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -2217,6 +2221,7 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -2457,6 +2462,7 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -2703,6 +2709,7 @@
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -2913,6 +2920,7 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -2929,7 +2937,7 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2073,
+    "lineCount": 2081,
     "caseCount": 8,
     "missingEvidence": 239,
     "missingRequiredEvidence": 54,
@@ -2966,7 +2974,7 @@
       "native-zoom-gesture": 4,
       "human-visual-review": 3
     },
-    "sha256": "c75abcd8220c80a9fd3f42017f1318dd3dd520b3a324c293a2a16182c5e91e09",
+    "sha256": "839131ad6fa589c4114bfc26c98f562816086152fd07782e0bdb5771d23f21a2",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
@@ -3163,6 +3171,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -3362,6 +3371,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -3683,6 +3693,7 @@
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -4296,6 +4307,7 @@
           "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
           "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -4549,6 +4561,7 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -4815,6 +4828,7 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -5085,6 +5099,7 @@
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
@@ -5319,6 +5334,7 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
+        "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },

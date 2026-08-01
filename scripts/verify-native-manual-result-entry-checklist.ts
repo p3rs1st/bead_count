@@ -56,6 +56,7 @@ type QueueCase = {
     requiredFieldsToUpdate: string[];
     evidenceToList: string[];
     queueArtifactEvidence: string[];
+    initializationCommand: string;
     readinessCommand: string;
     applyCommand: string;
   };
@@ -368,7 +369,15 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   assert.equal(nextAction.nextCaptureCommand, manualCase.nextCaptureCommand, `${manualCase.id} next-actions next command mismatch`);
   assert.equal(nextAction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} next-actions notes template mismatch`);
   assertPackageScripts(`${manualCase.id} capture`, manualCase.allCaptureCommands, packageJson);
-  assertPackageScripts(`${manualCase.id} candidate`, [manualCase.resultEntry.readinessCommand, manualCase.resultEntry.applyCommand], packageJson);
+  assertPackageScripts(
+    `${manualCase.id} candidate`,
+    [manualCase.resultEntry.initializationCommand, manualCase.resultEntry.readinessCommand, manualCase.resultEntry.applyCommand],
+    packageJson,
+  );
+  assert(
+    manualCase.resultEntry.initializationCommand.includes(`MANUAL_NATIVE_RESULTS_PATH=${manualCase.resultEntry.suggestedCandidateFile}`),
+    `${manualCase.id} initialization command must target suggested candidate`,
+  );
   assert(
     manualCase.resultEntry.readinessCommand.includes(`MANUAL_NATIVE_RESULTS_PATH=${manualCase.resultEntry.suggestedCandidateFile}`),
     `${manualCase.id} readiness command must target suggested candidate`,
@@ -407,6 +416,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     notesTemplate: manualCase.notesTemplate,
     nextCaptureCommand: manualCase.nextCaptureCommand,
     captureCommands: manualCase.allCaptureCommands,
+    initializationCommand: manualCase.resultEntry.initializationCommand,
     readinessCommand: manualCase.resultEntry.readinessCommand,
     applyCommand: manualCase.resultEntry.applyCommand,
     requiredFieldsToUpdate: manualCase.resultEntry.requiredFieldsToUpdate,
@@ -461,9 +471,15 @@ const candidateFlow = {
     "docs/test-cases/manual-native-results.completed-candidate.json",
   defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
   requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
-  initializationCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  initializationCommand:
+    queueReport.caseQueue[0]?.resultEntry.initializationCommand ??
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  readinessCommand:
+    queueReport.caseQueue[0]?.resultEntry.readinessCommand ??
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  applyCommand:
+    queueReport.caseQueue[0]?.resultEntry.applyCommand ??
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
 };
 assertPackageScripts(
   "candidate flow",
@@ -546,6 +562,7 @@ const markdownLines = [
     "",
     "Candidate checks:",
     "```bash",
+    manualCase.initializationCommand,
     manualCase.readinessCommand,
     manualCase.applyCommand,
     "```",

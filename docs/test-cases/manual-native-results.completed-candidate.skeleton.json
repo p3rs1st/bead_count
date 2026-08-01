@@ -3,7 +3,7 @@
   "updatedAt": "2026-08-01",
   "summary": {
     "overallStatus": "pending",
-    "completionClaim": "Candidate skeleton only. Copy this file to manual-native-results.completed-candidate.json after real-device execution, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+    "completionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper after real-device execution starts, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
     "testedBy": "TODO: tester name after real-device execution",
     "executionWindow": "TODO: execution window after real-device execution",
     "environments": [
@@ -67,7 +67,7 @@
         "Record the busy state, or explain why recognition completed too quickly to capture it.",
         "Record responsiveness notes during recognition."
       ],
-      "observations": "TODO: execute Native import of generated grid JPEG on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt. Keep 19 evidence entries, including 12 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native import of generated grid JPEG on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt. Keep 19 evidence entries, including 12 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
@@ -124,7 +124,7 @@
         "State that no silent hang occurred, or mark the case failed/blocked.",
         "Record responsiveness notes during image normalization or recognition."
       ],
-      "observations": "TODO: execute Native import of downloaded Pixelbeads WebP on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt. Keep 19 evidence entries, including 12 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native import of downloaded Pixelbeads WebP on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt. Keep 19 evidence entries, including 12 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "native-excel-import",
@@ -206,7 +206,7 @@
         "Record the empty Excel import failure notice and unchanged inventory.",
         "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
       ],
-      "observations": "TODO: execute Native inventory Excel import through DocumentPicker on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt. Keep 31 evidence entries, including 24 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native inventory Excel import through DocumentPicker on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt. Keep 31 evidence entries, including 24 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "native-backup-import",
@@ -345,7 +345,7 @@
         "Record the incomplete backup failure notice.",
         "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],
-      "observations": "TODO: execute Native backup ZIP import into another account on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt. Keep 61 evidence entries, including 54 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native backup ZIP import into another account on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt. Keep 61 evidence entries, including 54 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "native-export-share-sheets",
@@ -419,7 +419,7 @@
         "Confirm the pattern export native share sheet opened and returned to the app.",
         "Record the app completion notice after returning from export."
       ],
-      "observations": "TODO: execute Native inventory, backup, and pattern export share sheets on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt. Keep 31 evidence entries, including 24 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native inventory, backup, and pattern export share sheets on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt. Keep 31 evidence entries, including 24 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "native-runtime-responsiveness",
@@ -489,7 +489,7 @@
         "Mention visible busy state and disabled conflicting buttons.",
         "Record completion or failure feedback and observed delay or duration."
       ],
-      "observations": "TODO: execute Native long-action responsiveness on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt. Keep 28 evidence entries, including 21 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native long-action responsiveness on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt. Keep 28 evidence entries, including 21 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "native-zoom-gesture",
@@ -562,7 +562,7 @@
         "Confirm the close control remained usable.",
         "Record any native viewer clipping or overlap."
       ],
-      "observations": "TODO: execute Native full-screen pattern image pinch zoom and drag on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. Keep 31 evidence entries, including 24 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Native full-screen pattern image pinch zoom and drag on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. Keep 31 evidence entries, including 24 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     },
     {
       "caseId": "human-visual-review",
@@ -632,7 +632,7 @@
         "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
-      "observations": "TODO: execute Human review of saved Web screenshots and native screens on a real device or stable simulator before copying this skeleton into docs/test-cases/manual-native-results.completed-candidate.json. Use notes template docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt. Keep 29 evidence entries, including 20 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
+      "observations": "TODO: execute Human review of saved Web screenshots and native screens on a real device or stable simulator before initializing docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init. Use notes template docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt and write canonical notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt. Keep 29 evidence entries, including 20 queue artifacts, after the files exist. Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate."
     }
   ]
 }

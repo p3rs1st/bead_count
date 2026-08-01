@@ -4898,6 +4898,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       requiredFieldsToUpdate: string[];
       evidenceToList: string[];
       queueArtifactEvidence: string[];
+      initializationCommand: string;
       readinessCommand: string;
       applyCommand: string;
     };
@@ -4993,6 +4994,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       requiredFieldsToUpdate: string[];
       evidenceToList: string[];
       queueArtifactEvidence: string[];
+      initializationCommand: string;
       readinessCommand: string;
       applyCommand: string;
     };
@@ -5755,6 +5757,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     notesTemplate: string;
     nextCaptureCommand: string;
     captureCommands: string[];
+    initializationCommand: string;
     readinessCommand: string;
     applyCommand: string;
     requiredFieldsToUpdate: string[];
@@ -10118,8 +10121,10 @@ assert(
     nativeManualExecutionQueueChecklist.includes(`Fixture staging status: ${nativeFixtureStagingReport.status}`) &&
     nativeManualExecutionQueueChecklist.includes(`Device fixture directory: ${nativeFixtureStagingReport.deviceDirectory}`) &&
     nativeManualExecutionQueueChecklist.includes("## Result Entry Summary") &&
-    nativeManualExecutionQueueChecklist.includes("copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`") &&
-    nativeManualExecutionQueueChecklist.includes("replace every TODO with observed results") &&
+    nativeManualExecutionQueueChecklist.includes(
+      "initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`",
+    ) &&
+    nativeManualExecutionQueueChecklist.includes("Replace every TODO with observed results") &&
     nativeManualExecutionQueueChecklist.includes("The live `manual-native-results.json` file is only written by the apply helper after validation") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
@@ -10433,7 +10438,9 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     );
   }
   assert(
-    queueCase.resultEntry.readinessCommand ===
+    queueCase.resultEntry.initializationCommand ===
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init" &&
+      queueCase.resultEntry.readinessCommand ===
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness" &&
       queueCase.resultEntry.applyCommand ===
         "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -10500,6 +10507,7 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       nativeManualExecutionQueueChecklist.includes(`Candidate skeleton: \`${queueCase.resultEntry.candidateSkeletonFile}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Canonical notes: \`${queueCase.resultEntry.canonicalNotesFile}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Result candidate: \`${queueCase.resultEntry.suggestedCandidateFile}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`\`${queueCase.resultEntry.initializationCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Evidence entries to list: ${queueCase.resultEntry.evidenceToList.length}`) &&
       nativeManualExecutionQueueChecklist.includes(`Queue artifacts to list: ${queueCase.resultEntry.queueArtifactEvidence.length}`) &&
       nativeManualExecutionQueueChecklist.includes("   - Required evidence:") &&
@@ -13778,6 +13786,11 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   for (const artifact of manualCase.queueArtifactEvidence) {
     assert(manualCase.evidenceToList.includes(artifact), `${manualCase.id} evidence must include queue artifact: ${artifact}`);
   }
+  assert.equal(
+    manualCase.initializationCommand,
+    queueCase.resultEntry.initializationCommand,
+    `${manualCase.id} initialization command mismatch`,
+  );
   assert.equal(manualCase.readinessCommand, queueCase.resultEntry.readinessCommand, `${manualCase.id} readiness command mismatch`);
   assert.equal(manualCase.applyCommand, queueCase.resultEntry.applyCommand, `${manualCase.id} apply command mismatch`);
   assert(

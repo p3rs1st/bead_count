@@ -36,10 +36,10 @@ Capture manifest missing artifacts: 191
      - detail: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
    - Evidence to list in candidate: 19 files including 12 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition
@@ -81,10 +81,10 @@ Capture manifest missing artifacts: 191
      - result: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
    - Evidence to list in candidate: 19 files including 12 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of picker WebP state
@@ -134,10 +134,10 @@ Capture manifest missing artifacts: 191
      - empty-failure: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
    - Evidence to list in candidate: 31 files including 24 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy before Excel import showing target inventory
@@ -218,10 +218,10 @@ Capture manifest missing artifacts: 191
      - incomplete-failure: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
    - Evidence to list in candidate: 61 files including 54 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy before import showing target account
@@ -297,10 +297,10 @@ Capture manifest missing artifacts: 191
      - completion: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
    - Evidence to list in candidate: 31 files including 24 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of inventory export native share sheet
@@ -349,10 +349,10 @@ Capture manifest missing artifacts: 191
      - backup-export: missing (7 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
    - Evidence to list in candidate: 28 files including 21 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state
@@ -401,10 +401,10 @@ Capture manifest missing artifacts: 191
      - viewer-closed: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
    - Evidence to list in candidate: 31 files including 24 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of full-screen viewer opened
@@ -448,10 +448,10 @@ Capture manifest missing artifacts: 191
      - native-visual-review-account-export: missing (8 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
    - Evidence to list in candidate: 29 files including 20 queue artifacts
-   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Reviewer name
      - E2: Review date
@@ -641,7 +641,7 @@ Fixtures ready on device: no
 
 ## Result Entry Summary
 
-After a case is executed, copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO with observed results, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.
+After native execution starts, initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init` instead of copying the skeleton by hand. Replace every TODO with observed results, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.
 
 ### native-pattern-generated-grid
 
@@ -669,6 +669,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -698,6 +699,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -739,6 +741,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
   - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -810,6 +813,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -851,6 +855,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
   - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -889,6 +894,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -930,6 +936,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
@@ -967,6 +974,7 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
 - Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
