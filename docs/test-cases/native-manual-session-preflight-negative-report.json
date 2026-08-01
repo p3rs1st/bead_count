@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2026-08-01T12:53:10.414Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-session-preflight-negative.ts",
+      "sha256": "3d640ca9188bc17ee83f163a6b84dda5b77de031062289ee003d664dda6350cb"
+    },
+    {
+      "file": "scripts/verify-native-manual-session-preflight.ts",
+      "sha256": "c32e3b1d55d98bea0718624d4eb1bb051395fa9a109a9744bbcdf923954fc97e"
+    },
+    {
+      "file": "package.json",
+      "sha256": "d7f22ead5597158d8be779bea7e7bc96f679e61b2d4972a6e706d6722e002689"
+    },
+    {
+      "file": "docs/test-cases/native-manual-session-script-report.json",
+      "sha256": "170e943ee515bac1002d297e170c00b632d2eb9fdc7cc49063d4be346d85c0de"
+    },
+    {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "sha256": "9dcdf41265a32f0fe773a13866f2d58f27ebb754c8cc40e187d621e156547cb0"
+    },
+    {
+      "file": "docs/test-cases/native-manual-clean-state-report.json",
+      "sha256": "2df91f268a5c383b2e47a15840f424c593058d8ff8023f7aae4a5822e82d7083"
+    },
+    {
+      "file": "docs/test-cases/native-manual-session-preflight-report.json",
+      "sha256": "473250ea499605aae9405751f1bdee9f92022453968f8499ecde1d0ad85ba1b6"
+    }
+  ],
+  "passed": true,
+  "caseCount": 3,
+  "cases": [
+    {
+      "id": "reject-mutated-session-execution-gate",
+      "mutatedArtifact": "docs/test-cases/native-manual-session-script-report.json",
+      "expectedFailure": "RUN_NATIVE_SESSION=1",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-manual-session-preflight",
+        "> tsx scripts/verify-native-manual-session-preflight.ts"
+      ],
+      "stderrTail": [
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "+ actual - expected",
+        "+ 'RUN_NATIVE_SESSION=0'",
+        "- 'RUN_NATIVE_SESSION=1'",
+        "                      ^",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:221:8)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:417:75)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: true,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 'RUN_NATIVE_SESSION=0',",
+        "  expected: 'RUN_NATIVE_SESSION=1',",
+        "  operator: 'strictEqual'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-stale-fixture-hash",
+      "mutatedArtifact": "docs/test-cases/native-fixture-staging-report.json",
+      "expectedFailure": "local fixture inputs must match the fixture staging report",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-manual-session-preflight",
+        "> tsx scripts/verify-native-manual-session-preflight.ts"
+      ],
+      "stderrTail": [
+        "node:internal/modules/run_main:123",
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: local fixture inputs must match the fixture staging report",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:269:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:417:75)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-dirty-clean-state-report",
+      "mutatedArtifact": "docs/test-cases/native-manual-clean-state-report.json",
+      "expectedFailure": "default completed candidate must remain absent before real execution",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-manual-session-preflight",
+        "> tsx scripts/verify-native-manual-session-preflight.ts"
+      ],
+      "stderrTail": [
+        "node:internal/modules/run_main:123",
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: default completed candidate must remain absent before real execution",
+        "true !== false",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:240:8)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:417:75)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: true,",
+        "  expected: false,",
+        "  operator: 'strictEqual'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    }
+  ],
+  "restored": {
+    "sessionScriptReport": true,
+    "fixtureStagingReport": true,
+    "cleanStateReport": true
+  },
+  "finalPreflight": {
+    "exitCode": 0,
+    "status": "blocked_no_adb_device",
+    "manualCasesStillRequired": true
+  },
+  "assertions": [
+    "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
+    "session preflight negative verifier rejects stale fixture hashes",
+    "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
+    "session preflight negative verifier restores every mutated dependency report",
+    "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
+    "session preflight negative verifier does not create native/manual completion evidence"
+  ],
+  "limitation": "This negative verifier mutates only temporary in-place report contents, restores them, and confirms the native/manual session preflight rejects unsafe inputs. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence."
+}

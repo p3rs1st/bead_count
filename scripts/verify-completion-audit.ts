@@ -957,6 +957,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-next-actions.ts",
   "scripts/verify-native-manual-session-script.ts",
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -1018,6 +1019,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
   { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
   { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
+  { id: "native-manual-session-preflight-negative", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -1046,7 +1048,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 84,
+  ".json": 85,
   ".log": 8,
   ".md": 2,
   ".pid": 8,
@@ -1193,6 +1195,28 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
+] as const;
+const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
+  "scripts/verify-native-manual-session-preflight-negative.ts",
+  "scripts/verify-native-manual-session-preflight.ts",
+  "package.json",
+  "docs/test-cases/native-manual-session-script-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+  "docs/test-cases/native-manual-session-preflight-report.json",
+] as const;
+const expectedNativeManualSessionPreflightNegativeCaseIds = [
+  "reject-mutated-session-execution-gate",
+  "reject-stale-fixture-hash",
+  "reject-dirty-clean-state-report",
+] as const;
+const expectedNativeManualSessionPreflightNegativeAssertions = [
+  "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
+  "session preflight negative verifier rejects stale fixture hashes",
+  "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
+  "session preflight negative verifier restores every mutated dependency report",
+  "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
+  "session preflight negative verifier does not create native/manual completion evidence",
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -5035,6 +5059,35 @@ const nativeManualSessionPreflightReport = JSON.parse(
   nextAction: string;
   assertions: string[];
   manualCasesStillRequired: boolean;
+  limitation: string;
+};
+const nativeManualSessionPreflightNegativeReport = JSON.parse(
+  readText("docs/test-cases/native-manual-session-preflight-negative-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  caseCount: number;
+  cases: Array<{
+    id: string;
+    mutatedArtifact: string;
+    expectedFailure: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    passed: boolean;
+  }>;
+  restored: {
+    sessionScriptReport: boolean;
+    fixtureStagingReport: boolean;
+    cleanStateReport: boolean;
+  };
+  finalPreflight: {
+    exitCode: number | null;
+    status: string;
+    manualCasesStillRequired: boolean;
+  };
+  assertions: string[];
   limitation: string;
 };
 const nativeManualCandidateSkeleton = JSON.parse(
@@ -10515,6 +10568,67 @@ assert(
   "native manual session preflight limitation must keep execution and completion boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native manual session preflight negative report",
+  nativeManualSessionPreflightNegativeReport.sourceSnapshots,
+  expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles,
+);
+assert.equal(
+  nativeManualSessionPreflightNegativeReport.passed,
+  true,
+  "native manual session preflight negative report must pass",
+);
+assert.equal(
+  nativeManualSessionPreflightNegativeReport.caseCount,
+  expectedNativeManualSessionPreflightNegativeCaseIds.length,
+  "native manual session preflight negative case count changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightNegativeReport.cases.map((negativeCase) => negativeCase.id),
+  [...expectedNativeManualSessionPreflightNegativeCaseIds],
+  "native manual session preflight negative case ids changed unexpectedly",
+);
+assert(
+  nativeManualSessionPreflightNegativeReport.cases.every(
+    (negativeCase) =>
+      negativeCase.passed === true &&
+      negativeCase.exitCode !== 0 &&
+      negativeCase.signal === null &&
+      negativeCase.mutatedArtifact.startsWith("docs/test-cases/") &&
+      negativeCase.expectedFailure.length > 0,
+  ),
+  "native manual session preflight negative cases must all reject unsafe inputs without signals",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightNegativeReport.restored,
+  {
+    sessionScriptReport: true,
+    fixtureStagingReport: true,
+    cleanStateReport: true,
+  },
+  "native manual session preflight negative verifier must restore every mutated report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightNegativeReport.finalPreflight,
+  {
+    exitCode: 0,
+    status: nativeManualSessionPreflightReport.status,
+    manualCasesStillRequired: true,
+  },
+  "native manual session preflight negative verifier must refresh the normal no-device preflight report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightNegativeReport.assertions,
+  [...expectedNativeManualSessionPreflightNegativeAssertions],
+  "native manual session preflight negative assertion list changed unexpectedly",
+);
+assert(
+  /does not execute preparation/.test(nativeManualSessionPreflightNegativeReport.limitation) &&
+    /does not execute.*capture/.test(nativeManualSessionPreflightNegativeReport.limitation) &&
+    /does not execute.*result application/.test(nativeManualSessionPreflightNegativeReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualSessionPreflightNegativeReport.limitation),
+  "native manual session preflight negative limitation must keep execution and completion boundaries explicit",
+);
+assertSourceSnapshotsCurrent(
   "native manual execution queue negative report",
   nativeManualExecutionQueueNegativeReport.sourceSnapshots,
   expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles,
@@ -15167,6 +15281,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualNextActions",
   "nativeManualSessionScript",
   "nativeManualSessionPreflight",
+  "nativeManualSessionPreflightNegative",
   "nativeManualResultDraft",
   "nativeManualResultCandidateInit",
   "nativeManualResultApply",
@@ -15263,6 +15378,7 @@ const report = {
       nativeManualNextActions: nativeManualNextActionsReport.sourceSnapshots,
       nativeManualSessionScript: nativeManualSessionScriptReport.sourceSnapshots,
       nativeManualSessionPreflight: nativeManualSessionPreflightReport.sourceSnapshots,
+      nativeManualSessionPreflightNegative: nativeManualSessionPreflightNegativeReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultCandidateInit: nativeManualResultCandidateInitReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
@@ -15543,6 +15659,14 @@ const report = {
       nextAction: nativeManualSessionPreflightReport.nextAction,
     },
     nativeManualSessionPreflightLimitation: nativeManualSessionPreflightReport.limitation,
+    nativeManualSessionPreflightNegativeStatus: {
+      passed: nativeManualSessionPreflightNegativeReport.passed,
+      caseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+      caseIds: nativeManualSessionPreflightNegativeReport.cases.map((negativeCase) => negativeCase.id),
+      restored: nativeManualSessionPreflightNegativeReport.restored,
+      finalPreflight: nativeManualSessionPreflightNegativeReport.finalPreflight,
+    },
+    nativeManualSessionPreflightNegativeLimitation: nativeManualSessionPreflightNegativeReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeManualResultCandidateInitStatus: {

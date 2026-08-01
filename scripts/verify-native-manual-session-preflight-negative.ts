@@ -1,0 +1,225 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type NegativeCase = {
+  id: string;
+  mutatedArtifact: string;
+  expectedFailure: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdoutTail: string[];
+  stderrTail: string[];
+  passed: boolean;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-negative-report.json");
+const SESSION_SCRIPT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-script-report.json");
+const FIXTURE_STAGING_REPORT = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
+const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
+const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-session-preflight-negative.ts",
+  "scripts/verify-native-manual-session-preflight.ts",
+  "package.json",
+  "docs/test-cases/native-manual-session-script-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+  "docs/test-cases/native-manual-session-preflight-report.json",
+] as const;
+const assertions = [
+  "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
+  "session preflight negative verifier rejects stale fixture hashes",
+  "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
+  "session preflight negative verifier restores every mutated dependency report",
+  "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
+  "session preflight negative verifier does not create native/manual completion evidence",
+] as const;
+
+const tail = (text: string, lines = 24) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const writeJson = (filePath: string, value: unknown) => writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const originalTexts = {
+  sessionScriptReport: readFileSync(SESSION_SCRIPT_REPORT, "utf8"),
+  fixtureStagingReport: readFileSync(FIXTURE_STAGING_REPORT, "utf8"),
+  cleanStateReport: readFileSync(CLEAN_STATE_REPORT, "utf8"),
+  preflightReport: readFileSync(PREFLIGHT_REPORT, "utf8"),
+};
+const originalHashes = {
+  sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT),
+  fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
+  cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
+  preflightReport: sha256Path(PREFLIGHT_REPORT),
+};
+
+const restoreInputs = () => {
+  writeFileSync(SESSION_SCRIPT_REPORT, originalTexts.sessionScriptReport);
+  writeFileSync(FIXTURE_STAGING_REPORT, originalTexts.fixtureStagingReport);
+  writeFileSync(CLEAN_STATE_REPORT, originalTexts.cleanStateReport);
+  writeFileSync(PREFLIGHT_REPORT, originalTexts.preflightReport);
+};
+const runPreflight = () =>
+  spawnSync("npm", ["run", "test:native-manual-session-preflight"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+const runNegativeCase = (
+  id: string,
+  mutatedArtifact: string,
+  expectedFailure: string,
+  mutate: () => void,
+): NegativeCase => {
+  restoreInputs();
+  mutate();
+  const result = runPreflight();
+  const stderrTail = tail(result.stderr);
+  const stdoutTail = tail(result.stdout);
+  const passed =
+    result.status !== 0 &&
+    result.signal === null &&
+    (result.stderr.includes(expectedFailure) || result.stdout.includes(expectedFailure));
+  assert(passed, `${id} must fail with expected preflight rejection: ${expectedFailure}`);
+  return {
+    id,
+    mutatedArtifact,
+    expectedFailure,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail,
+    stderrTail,
+    passed,
+  };
+};
+
+const negativeCases: NegativeCase[] = [];
+try {
+  negativeCases.push(
+    runNegativeCase(
+      "reject-mutated-session-execution-gate",
+      "docs/test-cases/native-manual-session-script-report.json",
+      "RUN_NATIVE_SESSION=1",
+      () => {
+        const report = readJson<any>(SESSION_SCRIPT_REPORT);
+        report.script.executionGate = "RUN_NATIVE_SESSION=0";
+        writeJson(SESSION_SCRIPT_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
+      "reject-stale-fixture-hash",
+      "docs/test-cases/native-fixture-staging-report.json",
+      "local fixture inputs must match the fixture staging report",
+      () => {
+        const report = readJson<any>(FIXTURE_STAGING_REPORT);
+        assert(report.localFixtures.length > 0, "fixture staging report must contain local fixtures");
+        report.localFixtures[0].sha256 = "0".repeat(64);
+        writeJson(FIXTURE_STAGING_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
+      "reject-dirty-clean-state-report",
+      "docs/test-cases/native-manual-clean-state-report.json",
+      "default completed candidate must remain absent before real execution",
+      () => {
+        const report = readJson<any>(CLEAN_STATE_REPORT);
+        report.defaultCandidate.exists = true;
+        writeJson(CLEAN_STATE_REPORT, report);
+      },
+    ),
+  );
+} finally {
+  restoreInputs();
+}
+
+assert.deepEqual(
+  {
+    sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT),
+    fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
+    cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
+  },
+  {
+    sessionScriptReport: originalHashes.sessionScriptReport,
+    fixtureStagingReport: originalHashes.fixtureStagingReport,
+    cleanStateReport: originalHashes.cleanStateReport,
+  },
+  "session preflight negative verifier must restore mutated dependency reports",
+);
+
+const positiveReset = runPreflight();
+assert.equal(positiveReset.status, 0, `session preflight reset must pass after negative cases:\n${positiveReset.stderr}`);
+assert.equal(positiveReset.signal, null, "session preflight reset must exit without a signal");
+const finalPreflight = readJson<{ passed: boolean; status: string; manualCasesStillRequired: boolean }>(PREFLIGHT_REPORT);
+assert.equal(finalPreflight.passed, true, "session preflight reset report must pass");
+assert.equal(finalPreflight.status, "blocked_no_adb_device", "session preflight reset must preserve current no-device blocker");
+assert.equal(finalPreflight.manualCasesStillRequired, true, "session preflight reset must keep manual cases required");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  caseCount: negativeCases.length,
+  cases: negativeCases,
+  restored: {
+    sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT) === originalHashes.sessionScriptReport,
+    fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT) === originalHashes.fixtureStagingReport,
+    cleanStateReport: sha256Path(CLEAN_STATE_REPORT) === originalHashes.cleanStateReport,
+  },
+  finalPreflight: {
+    exitCode: positiveReset.status,
+    status: finalPreflight.status,
+    manualCasesStillRequired: finalPreflight.manualCasesStillRequired,
+  },
+  assertions,
+  limitation:
+    "This negative verifier mutates only temporary in-place report contents, restores them, and confirms the native/manual session preflight rejects unsafe inputs. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence.",
+};
+
+assert.equal(report.passed, true, "session preflight negative report must pass");
+assert.equal(report.caseCount, 3, "session preflight negative verifier must cover every planned negative case");
+assert.deepEqual(
+  report.cases.map((negativeCase) => negativeCase.passed),
+  [true, true, true],
+  "session preflight negative cases must all pass",
+);
+assert.deepEqual(
+  report.restored,
+  {
+    sessionScriptReport: true,
+    fixtureStagingReport: true,
+    cleanStateReport: true,
+  },
+  "session preflight negative verifier must restore dependency reports",
+);
+assert(
+  /does not execute preparation/.test(report.limitation) &&
+    /does not execute.*capture/.test(report.limitation) &&
+    /does not execute.*result application/.test(report.limitation) &&
+    /must not be treated as completion evidence/.test(report.limitation),
+  "session preflight negative limitation must keep execution and completion boundaries explicit",
+);
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual session preflight negative verification passed: ${negativeCases.length} rejected inputs.`);

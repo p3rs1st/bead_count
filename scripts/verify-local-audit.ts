@@ -63,6 +63,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-next-actions.ts",
   "scripts/verify-native-manual-session-script.ts",
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -451,6 +452,16 @@ const steps: Step[] = [
     purpose:
       "Verify current adb visibility, APK and fixture inputs, generated session gates, and clean-state boundaries before any device session execution.",
     requiredArtifacts: ["docs/test-cases/native-manual-session-preflight-report.json"],
+  },
+  {
+    id: "native-manual-session-preflight-negative",
+    command: "npm run test:native-manual-session-preflight-negative",
+    purpose:
+      "Confirm the native/manual session preflight rejects mutated session gates, stale fixture hashes, and dirty result clean-state inputs while restoring reports.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-session-preflight-negative-report.json",
+      "docs/test-cases/native-manual-session-preflight-report.json",
+    ],
   },
   {
     id: "native-case-evidence-queue-preflight",
