@@ -38,6 +38,9 @@ Current local blocker reports remain useful context, but they do not satisfy the
 - `docs/test-cases/native-manual-handoff-report.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
+- `docs/test-cases/native-manual-device-session.sh`
+- `docs/test-cases/native-manual-session-script-report.json`
+- `docs/test-cases/native-manual-session-preflight-report.json`
 
 ## Before Device Execution
 
@@ -124,7 +127,22 @@ When the target is prepared and the matching manual screens are ready, run the s
 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh
 ```
 
-11. When a manual case reaches a relevant screen, capture case-specific device artifacts:
+11. Use the phase-gated session helper when you want one resumable entry point for preparation, capture, and result finalization:
+
+```bash
+npm run test:native-manual-session-script
+bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh
+npm run test:native-manual-session-preflight
+```
+
+The default session helper invocation prints the current plan without running adb commands. `RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run. `NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`, and `NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1` before continuing from interactive capture into result finalization. The session helper still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows by itself; it only sequences the existing preparation, capture-helper, and result-application guardrails.
+
+12. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
@@ -364,6 +382,8 @@ npm run test:native-result-readiness-negative
 npm run test:native-result-apply-negative
 npm run test:native-case-evidence
 npm run test:native-manual-capture-commands
+npm run test:native-manual-session-script
+npm run test:native-manual-session-preflight
 npm run test:native-manual-runbook
 npm run test:native-manual-handoff
 npm run test:native-manual-execution-queue

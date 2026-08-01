@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T13:20:50.341Z",
+  "generatedAt": "2026-08-01T13:50:33.496Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "28cc3ca853f1c3ff988983dac984018c144cb9308cbe455090b3d69d3dbf6e9e"
+      "sha256": "ae19397f2d7a9334dc5009e53b9a2a3fed1d508234690a56f9800a33e9fe9315"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e8613574f1b51ad3adbe17828a93e7096b59215e7fbc0a93734f11d4df533ba1"
+      "sha256": "486755d63ae1b7ec35bceff553508c7f117001b8e31424735206ed1047f56e06"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -79,7 +79,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "d3887aa30d78bc7768b349ad960ffd24b5216b413dfa1c3e0f69d2a66ba953bd"
+      "sha256": "00e202c5e2f8e108f6ce497dd9b2e5530f90b49a1233a0bac9b96879c5aa7aaa"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -122,7 +122,7 @@
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",
     "report": "docs/test-cases/native-manual-runbook-report.json",
-    "commandCount": 22,
+    "commandCount": 30,
     "requiredCommands": [
       "npm run test:native-device-evidence",
       "npm run test:native-fixture-staging",
@@ -133,6 +133,14 @@
       "bash docs/test-cases/native-manual-capture-commands.sh",
       "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "npm run test:native-manual-session-script",
+      "bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-session-preflight",
       "npm run test:native-result-draft",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
