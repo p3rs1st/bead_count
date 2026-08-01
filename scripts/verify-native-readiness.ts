@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
@@ -47,23 +47,50 @@ const run = (cmd: string, args: string[]) =>
     encoding: "utf8",
     timeout: 15000,
   });
+const findLocalLibDirectories = (root: string): string[] => {
+  if (!existsSync(root)) {
+    return [];
+  }
+
+  const matches: string[] = [];
+  const visit = (dir: string) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+
+    for (const entry of entries) {
+      if (!entry.isDirectory()) {
+        continue;
+      }
+      const child = path.join(dir, entry.name);
+      if (child.includes(`${path.sep}usr${path.sep}lib${path.sep}x86_64-linux-gnu`)) {
+        matches.push(child);
+      }
+      visit(child);
+    }
+  };
+
+  visit(root);
+  return matches;
+};
 const androidSdkLocalLibraryPath = () => {
-  const result = spawnSync(
-    "bash",
-    ["-lc", "find /data00/home/liucaiyu/Android/Sdk/local-libs -type d -path '*/usr/lib/x86_64-linux-gnu*' 2>/dev/null | paste -sd: -"],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      timeout: 5000,
-    },
-  );
-  return result.stdout.trim();
+  return findLocalLibDirectories(path.join("/data00/home/liucaiyu/Android/Sdk", "local-libs")).join(":");
 };
 
 const commandPath = (name: string) => {
-  const result = spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" });
-  const stdout = result.stdout.trim();
-  return result.status === 0 && stdout ? stdout : undefined;
+  for (const directory of (process.env.PATH ?? "").split(path.delimiter)) {
+    if (!directory) {
+      continue;
+    }
+    const candidatePath = path.join(directory, name);
+    if (executableExists(candidatePath)) {
+      return candidatePath;
+    }
+  }
+  return undefined;
 };
 
 const firstLine = (value: string) => value.split(/\r?\n/).map((line) => line.trim()).find(Boolean);
