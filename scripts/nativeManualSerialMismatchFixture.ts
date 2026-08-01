@@ -62,6 +62,7 @@ type NegativeFixtureOptions = {
   build: string;
   omittedReviewedEvidencePath?: string;
   extraReviewedEvidencePath?: string;
+  duplicateReviewedEvidenceSection?: boolean;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -293,7 +294,12 @@ const writeBaseEvidence = () => {
   writeUiHierarchyEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/current-ui.xml`, "current-ui");
   writeBaseUiHierarchyStatusEvidence();
 };
-const writeCaseNotes = (fingerprint: string, omittedReviewedEvidencePath?: string, extraReviewedEvidencePath?: string) => {
+const writeCaseNotes = (
+  fingerprint: string,
+  omittedReviewedEvidencePath?: string,
+  extraReviewedEvidencePath?: string,
+  duplicateReviewedEvidenceSection?: boolean,
+) => {
   const evidence = [
     ...BASE_DEVICE_EVIDENCE,
     `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
@@ -308,6 +314,7 @@ const writeCaseNotes = (fingerprint: string, omittedReviewedEvidencePath?: strin
     "Reviewed evidence files:",
     ...evidence.filter((evidencePath) => evidencePath !== omittedReviewedEvidencePath),
     ...(extraReviewedEvidencePath ? [extraReviewedEvidencePath] : []),
+    ...(duplicateReviewedEvidenceSection ? ["Reviewed evidence files:", `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail.png`] : []),
     "E1: Device or simulator platform and OS version",
     "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
     "E3: Screenshot and UI hierarchy of pattern detail counts",
@@ -361,7 +368,12 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   if (options.extraReviewedEvidencePath) {
     writeSubstantivePng(path.join(process.cwd(), options.extraReviewedEvidencePath));
   }
-  writeCaseNotes(options.fingerprint, options.omittedReviewedEvidencePath, options.extraReviewedEvidencePath);
+  writeCaseNotes(
+    options.fingerprint,
+    options.omittedReviewedEvidencePath,
+    options.extraReviewedEvidencePath,
+    options.duplicateReviewedEvidenceSection,
+  );
 
   const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
   const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
@@ -460,5 +472,19 @@ export const writeNativeManualUndeclaredReviewedEvidenceFixture = (candidatePath
     sourceRevision: "undeclared-reviewed-evidence-negative-fixture",
     build: "debug undeclared-reviewed-evidence-negative-fixture",
     extraReviewedEvidencePath: UNDECLARED_REVIEWED_EVIDENCE,
+  });
+};
+
+export const writeNativeManualDuplicateReviewedEvidenceSectionFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes include duplicate Reviewed evidence files sections.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes duplicated the Reviewed evidence files section.",
+    sourceRevision: "duplicate-reviewed-evidence-section-negative-fixture",
+    build: "debug duplicate-reviewed-evidence-section-negative-fixture",
+    duplicateReviewedEvidenceSection: true,
   });
 };
