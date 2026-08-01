@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -98,6 +98,7 @@ const assertions = [
   "generated session shell defaults to plan-only dry-run mode",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
+  "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
@@ -128,13 +129,14 @@ const assertPackageScripts = (label: string, commands: readonly string[], packag
   }
 };
 const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-16);
-const runSessionScript = (env?: Record<string, string>, timeout = 30000) =>
-  spawnSync("bash", [SESSION_SCRIPT_PATH], {
+const runSessionScriptPath = (scriptPath: string, env?: Record<string, string>, timeout = 30000) =>
+  spawnSync("bash", [scriptPath], {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout,
     env: env ? { ...process.env, ...env } : process.env,
   });
+const runSessionScript = (env?: Record<string, string>, timeout = 30000) => runSessionScriptPath(SESSION_SCRIPT_PATH, env, timeout);
 
 const packageJson = readJson<PackageJson>("package.json");
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
@@ -500,6 +502,55 @@ const unknownPhase = runSessionScript({ NATIVE_SESSION_PHASE: "unknown" });
 assert.notEqual(unknownPhase.status, 0, "session script must reject unknown phases");
 assert(unknownPhase.stderr.includes("Unknown NATIVE_SESSION_PHASE"), "session script unknown phase error changed");
 
+const runMutatedSessionScript = (
+  name: string,
+  mutate: (script: string) => string,
+  env: Record<string, string>,
+) => {
+  const tempScriptPath = path.join(ARTIFACT_DIR, `.tmp-native-manual-device-session-${name}-${process.pid}.sh`);
+  try {
+    writeFileSync(tempScriptPath, mutate(sessionScript));
+    chmodSync(tempScriptPath, 0o755);
+    return runSessionScriptPath(tempScriptPath, env);
+  } finally {
+    rmSync(tempScriptPath, { force: true });
+  }
+};
+const unsupportedCommand = runMutatedSessionScript(
+  "unsupported-command",
+  (script) =>
+    script.replace(
+      "  run_command 'npm run test:native-device-evidence'",
+      "  run_command 'node scripts/not-supported-by-session-parser.js'",
+    ),
+  {
+    NATIVE_SESSION_PHASE: "prepare",
+    RUN_NATIVE_SESSION: "1",
+  },
+);
+assert.notEqual(unsupportedCommand.status, 0, "session parser must reject unsupported command bodies before execution");
+assert(
+  unsupportedCommand.stderr.includes("Unsupported session command body"),
+  "session parser unsupported-command rejection message changed",
+);
+const duplicateEnvAssignment = runMutatedSessionScript(
+  "duplicate-env",
+  (script) =>
+    script.replace(
+      "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'",
+      "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh'",
+    ),
+  {
+    NATIVE_SESSION_PHASE: "capture-preflight",
+    RUN_NATIVE_SESSION: "1",
+  },
+);
+assert.notEqual(duplicateEnvAssignment.status, 0, "session parser must reject duplicate env assignments before execution");
+assert(
+  duplicateEnvAssignment.stderr.includes("Session command env assignment is duplicated: RUN_NATIVE_CAPTURE_COMMANDS"),
+  "session parser duplicate-env rejection message changed",
+);
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -576,6 +627,20 @@ const report = {
       exitCode: unknownPhase.status,
       stdoutTail: outputTail(unknownPhase.stdout),
       stderrTail: outputTail(unknownPhase.stderr),
+    },
+  ],
+  parserNegativeChecks: [
+    {
+      name: "unsupported-command",
+      exitCode: unsupportedCommand.status,
+      stdoutTail: outputTail(unsupportedCommand.stdout),
+      stderrTail: outputTail(unsupportedCommand.stderr),
+    },
+    {
+      name: "duplicate-env-assignment",
+      exitCode: duplicateEnvAssignment.status,
+      stdoutTail: outputTail(duplicateEnvAssignment.stdout),
+      stderrTail: outputTail(duplicateEnvAssignment.stderr),
     },
   ],
   assertions,

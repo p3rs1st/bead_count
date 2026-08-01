@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T18:27:36.867Z",
+  "generatedAt": "2026-08-01T18:34:24.092Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "e7749fe806337669e6e9788c49c7f4e60ea3162251b42b07ab89be2052c7ca30"
+      "sha256": "e57f4fe23c3d817811736edab5ae4927bec5ed2e2b4b4b29a30a2f00442eb91f"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b1a4e00024c8d991c62381d34c3362b6c0aaf1cdab74423fe0b3daca9453d6db"
+      "sha256": "af176143ad5f26deadb384f8fa2d2bdd7076c9a330ccc2acb0658add8c23e37c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "f8eab9ca9e4709772104dc531c68656e2812ed186331ec8f6e966c1df31d5302"
+      "sha256": "300b0645b5d9a95d81291ca73d5b527f86cd4a00ceac36e2710326aec217ba10"
     }
   ],
   "passed": true,
@@ -180,10 +180,31 @@
       ]
     }
   ],
+  "parserNegativeChecks": [
+    {
+      "name": "unsupported-command",
+      "exitCode": 1,
+      "stdoutTail": [
+        "Preparing connected native target."
+      ],
+      "stderrTail": [
+        "Unsupported session command body: node scripts/not-supported-by-session-parser.js"
+      ]
+    },
+    {
+      "name": "duplicate-env-assignment",
+      "exitCode": 1,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Session command env assignment is duplicated: RUN_NATIVE_CAPTURE_COMMANDS"
+      ]
+    }
+  ],
   "assertions": [
     "generated session shell defaults to plan-only dry-run mode",
     "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
     "generated session shell executes parsed session commands directly without bash -lc",
+    "generated session shell rejects unsupported or duplicated parsed commands before execution",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",

@@ -1187,6 +1187,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell defaults to plan-only dry-run mode",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
+  "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
@@ -5086,6 +5087,12 @@ const nativeManualSessionScriptReport = JSON.parse(
     caseCount: number;
   };
   dryRunChecks: Array<{
+    name: string;
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  parserNegativeChecks: Array<{
     name: string;
     exitCode: number | null;
     stdoutTail: string[];
@@ -10874,6 +10881,26 @@ assert(
     ?.stderrTail.some((line) => line.includes("Unknown NATIVE_SESSION_PHASE")),
   "native manual session script unknown phase check must reject invalid phases",
 );
+assert.deepEqual(
+  nativeManualSessionScriptReport.parserNegativeChecks.map((check) => check.name),
+  ["unsupported-command", "duplicate-env-assignment"],
+  "native manual session parser negative checks changed unexpectedly",
+);
+assert(
+  nativeManualSessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "unsupported-command")
+    ?.stderrTail.some((line) => line.includes("Unsupported session command body")),
+  "native manual session parser must reject unsupported command bodies",
+);
+assert(
+  nativeManualSessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "duplicate-env-assignment")
+    ?.stderrTail.some((line) => line.includes("Session command env assignment is duplicated")),
+  "native manual session parser must reject duplicate env assignments",
+);
+for (const check of nativeManualSessionScriptReport.parserNegativeChecks) {
+  assert.notEqual(check.exitCode, 0, `native manual session parser negative check must fail: ${check.name}`);
+}
 assert(
   nativeManualSessionScript.includes("RUN_NATIVE_SESSION:-0") &&
     nativeManualSessionScript.includes("NATIVE_SESSION_PHASE") &&
