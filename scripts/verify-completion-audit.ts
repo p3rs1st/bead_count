@@ -3543,6 +3543,13 @@ const expectedWebVisualReviewChecks = [
 const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interaction-feedback-report.json")) as {
   passed: boolean;
   sourceSnapshots: SourceSnapshot[];
+  summary: {
+    contractCount: number;
+    longActionEntryPointCount: number;
+    sourceCheckCount: number;
+    reportReferenceCount: number;
+    checkedItemCount: number;
+  };
   contracts: Array<{
     id: string;
     requirement: string;
@@ -6114,6 +6121,37 @@ assertSourceSnapshotsCurrent(
   "interaction feedback report",
   interactionFeedbackReport.sourceSnapshots,
   expectedInteractionFeedbackSourceSnapshotFiles,
+);
+const interactionFeedbackComputedSummary = {
+  contractCount: interactionFeedbackReport.contracts.length,
+  longActionEntryPointCount: interactionFeedbackReport.longActionEntryPoints.length,
+  sourceCheckCount:
+    interactionFeedbackReport.contracts.reduce((total, contract) => total + contract.sourceCheckCount, 0) +
+    interactionFeedbackReport.longActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0),
+  reportReferenceCount:
+    interactionFeedbackReport.contracts.reduce(
+      (total, contract) => total + contract.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.reportCount, 0),
+      0,
+    ) +
+    interactionFeedbackReport.longActionEntryPoints.reduce(
+      (total, entryPoint) => total + entryPoint.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.reportCount, 0),
+      0,
+    ),
+  checkedItemCount:
+    interactionFeedbackReport.contracts.reduce(
+      (total, contract) => total + contract.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.checkedItems.length, 0),
+      0,
+    ) +
+    interactionFeedbackReport.longActionEntryPoints.reduce(
+      (total, entryPoint) =>
+        total + entryPoint.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.checkedItems.length, 0),
+      0,
+    ),
+};
+assert.deepEqual(
+  interactionFeedbackReport.summary,
+  interactionFeedbackComputedSummary,
+  "interaction feedback summary must match contract and long-action details",
 );
 assert.deepEqual(
   interactionFeedbackReport.contracts.map((contract) => contract.id),
@@ -14450,6 +14488,7 @@ const report = {
     webVisualReviewLimitation: webVisualReviewReport.limitation,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
     interactionFeedbackLongActionEntryPoints: interactionFeedbackReport.longActionEntryPoints.length,
+    interactionFeedbackSummary: interactionFeedbackReport.summary,
     interactionFeedbackLimitation: interactionFeedbackReport.limitation,
     interactiveAccessibility: {
       checkedElementCount: interactiveAccessibilityReport.checkedElementCount,

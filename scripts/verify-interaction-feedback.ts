@@ -11,6 +11,9 @@ type ReportEvidence = {
   reports: string[];
   checkedItems: string[];
 };
+type VerifiedReportEvidence = ReportEvidence & {
+  reportCount: number;
+};
 
 type FeedbackContract = {
   id: string;
@@ -1753,12 +1756,31 @@ const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {
     reportEvidence: verifyReportEvidence(entry.id, entry.reportEvidence),
   };
 });
+const countReportReferences = (items: Array<{ reportEvidence: VerifiedReportEvidence[] }>) =>
+  items.reduce(
+    (total, item) => total + item.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.reportCount, 0),
+    0,
+  );
+const countCheckedItems = (items: Array<{ reportEvidence: VerifiedReportEvidence[] }>) =>
+  items.reduce(
+    (total, item) => total + item.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.checkedItems.length, 0),
+    0,
+  );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
+  summary: {
+    contractCount: verifiedContracts.length,
+    longActionEntryPointCount: verifiedLongActionEntryPoints.length,
+    sourceCheckCount:
+      verifiedContracts.reduce((total, contract) => total + contract.sourceCheckCount, 0) +
+      verifiedLongActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0),
+    reportReferenceCount: countReportReferences(verifiedContracts) + countReportReferences(verifiedLongActionEntryPoints),
+    checkedItemCount: countCheckedItems(verifiedContracts) + countCheckedItems(verifiedLongActionEntryPoints),
+  },
   contracts: verifiedContracts,
   longActionEntryPoints: verifiedLongActionEntryPoints,
   limitation:
