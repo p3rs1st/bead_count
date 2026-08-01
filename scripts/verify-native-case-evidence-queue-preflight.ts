@@ -31,6 +31,7 @@ const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(),
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-12);
 const captureVideoErrorPattern = /CAPTURE_VIDEO=1 is required for [^\n]+/;
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const allowedEnvNames = new Set(["CASE_ID", "CAPTURE_LABEL", "CAPTURE_VIDEO", "CAPTURE_VALIDATE_ONLY"]);
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-case-evidence-queue-preflight.ts",
@@ -49,6 +50,30 @@ const parseCommandCaseId = (command: string) => {
   assert(match, `capture command must include CASE_ID: ${command}`);
   return match[1];
 };
+const parseCaptureCommand = (command: string) => {
+  const tokens = command.trim().split(/\s+/);
+  const npmIndex = tokens.findIndex((token, index) => token === "npm" && tokens[index + 1] === "run");
+  assert(npmIndex > 0, `capture command must use env assignments before npm run: ${command}`);
+  assert.deepEqual(tokens.slice(npmIndex), ["npm", "run", "test:native-case-evidence"], `unexpected capture command body: ${command}`);
+  const env: Record<string, string> = {};
+  for (const token of tokens.slice(0, npmIndex)) {
+    const match = /^([A-Z_][A-Z0-9_]*)=([A-Za-z0-9_-]+)$/.exec(token);
+    assert(match, `capture command env assignment must be a simple KEY=value token: ${command}`);
+    const [, name, value] = match;
+    assert(allowedEnvNames.has(name), `capture command env assignment is not allowed: ${name}`);
+    assert(!(name in env), `capture command env assignment is duplicated: ${name}`);
+    env[name] = value;
+  }
+  assert(env.CASE_ID, `capture command must include CASE_ID: ${command}`);
+  assert(env.CAPTURE_LABEL, `capture command must include CAPTURE_LABEL: ${command}`);
+  return env;
+};
+const commandWithoutCaptureVideo = (command: string) =>
+  command
+    .trim()
+    .split(/\s+/)
+    .filter((token) => token !== "CAPTURE_VIDEO=1")
+    .join(" ");
 
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
@@ -69,10 +94,15 @@ assert.deepEqual(
 );
 
 const runCaptureCommand = (command: string) =>
-  spawnSync("bash", ["-lc", `CAPTURE_VALIDATE_ONLY=1 ${command}`], {
+  spawnSync("npm", ["run", "test:native-case-evidence"], {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout: 30000,
+    env: {
+      ...process.env,
+      ...parseCaptureCommand(command),
+      CAPTURE_VALIDATE_ONLY: "1",
+    },
   });
 
 const positiveResults = queueReport.allCaptureCommands.map((command) => {
@@ -90,7 +120,7 @@ const positiveResults = queueReport.allCaptureCommands.map((command) => {
 const videoCommands = queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 "));
 assert.equal(videoCommands.length, 2, "native case queue preflight must cover the two required screenrecord commands");
 const missingVideoResults = videoCommands.map((command) => {
-  const commandWithoutVideo = command.replace(" CAPTURE_VIDEO=1", "");
+  const commandWithoutVideo = commandWithoutCaptureVideo(command);
   const result = runCaptureCommand(commandWithoutVideo);
   assert.notEqual(result.status, 0, `screenrecord queue command without CAPTURE_VIDEO=1 must fail: ${commandWithoutVideo}`);
   const combinedOutput = `${result.stdout}\n${result.stderr}`;
