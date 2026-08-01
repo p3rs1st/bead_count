@@ -71,6 +71,7 @@ type NegativeFixtureOptions = {
   omitCaptureCommands?: boolean;
   passedEnvironmentOverride?: string;
   flatPngEvidencePath?: string;
+  omittedResultEvidencePath?: string;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -635,7 +636,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     ...BASE_DEVICE_EVIDENCE,
     `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
     ...CASE_CAPTURE_EVIDENCE,
-  ];
+  ].filter((evidencePath) => evidencePath !== options.omittedResultEvidencePath);
   liveResults.summary.overallStatus = "blocked";
   liveResults.summary.completionClaim = options.completionClaim;
   liveResults.summary.testedBy = "TRAE CLI";
@@ -1126,4 +1127,18 @@ export const writeNativeManualWrongAppForegroundFixture = (candidatePath: string
     build: "debug wrong-app-foreground-negative-fixture",
   });
   writeWrongAppForegroundEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`);
+};
+
+export const writeNativeManualMissingForegroundFocusFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but it omits foreground focus evidence.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the busy foreground focus evidence is not declared.",
+    sourceRevision: "missing-foreground-focus-negative-fixture",
+    build: "debug missing-foreground-focus-negative-fixture",
+    omittedResultEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-focus.txt`,
+  });
 };

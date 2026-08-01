@@ -133,6 +133,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-stale-base-ui-hierarchy-status-evidence",
   "reject-passed-candidate-with-stale-case-screenshot-status-evidence",
   "reject-passed-candidate-with-wrong-app-foreground-evidence",
+  "reject-passed-candidate-with-missing-foreground-focus-evidence",
   "reject-missing-candidate",
 ] as const;
 const REQUIRED_READINESS_NEGATIVE_CASES = [
@@ -183,6 +184,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-stale-base-ui-hierarchy-status-evidence",
   "reject-passed-candidate-with-stale-case-screenshot-status-evidence",
   "reject-passed-candidate-with-wrong-app-foreground-evidence",
+  "reject-passed-candidate-with-missing-foreground-focus-evidence",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -1153,6 +1155,7 @@ assert(
     /passed stale base UI hierarchy status evidence/.test(applyNegativeReport.limitation) &&
     /passed stale case screenshot status evidence/.test(applyNegativeReport.limitation) &&
     /passed wrong app foreground evidence/.test(applyNegativeReport.limitation) &&
+    /passed missing foreground focus evidence/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -1206,6 +1209,7 @@ assert(
     /passed stale base UI hierarchy status evidence/.test(readinessNegativeReport.limitation) &&
     /passed stale case screenshot status evidence/.test(readinessNegativeReport.limitation) &&
     /passed wrong app foreground evidence/.test(readinessNegativeReport.limitation) &&
+    /passed missing foreground focus evidence/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );

@@ -15,6 +15,7 @@ import {
   writeNativeManualInvalidGfxinfoFixture,
   writeNativeManualInvalidUiHierarchyFixture,
   writeNativeManualInvalidVideoFixture,
+  writeNativeManualMissingForegroundFocusFixture,
   writeNativeManualMissingReviewedBaseDeviceEvidenceFixture,
   writeNativeManualMissingReviewedNotesEvidenceFixture,
   writeNativeManualMissingReviewedEvidenceFixture,
@@ -158,6 +159,7 @@ const passedWithStaleCaseScreenshotStatusCandidatePath = path.join(
   "passed-with-stale-case-screenshot-status-candidate.json",
 );
 const passedWithWrongAppForegroundCandidatePath = path.join(TEMP_DIR, "passed-with-wrong-app-foreground-candidate.json");
+const passedWithMissingForegroundFocusCandidatePath = path.join(TEMP_DIR, "passed-with-missing-foreground-focus-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
@@ -870,6 +872,15 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-passed-candidate-with-missing-foreground-focus-evidence",
+    candidatePath: passedWithMissingForegroundFocusCandidatePath,
+    expectedError: /candidate passed result evidence must include every required native\/manual execution queue artifact: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-focus\.txt/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeNativeManualMissingForegroundFocusFixture(passedWithMissingForegroundFocusCandidatePath);
+    },
+  },
+  {
     id: "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
     candidatePath: blockedByMissingArtifactFilesCandidatePath,
     expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
@@ -1045,7 +1056,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong app foreground evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
