@@ -14103,6 +14103,11 @@ assert.equal(
 assert(checklistSummary.evidenceCount >= checklistSummary.total, "completion checklist summary must count checklist evidence");
 assert(checklistSummary.artifactCount >= checklistSummary.total, "completion checklist summary must count checklist artifacts");
 assert(checklistSummary.commandCount >= checklistSummary.total, "completion checklist summary must count checklist commands");
+assert.equal(
+  promptToArtifactChecklist.length,
+  24,
+  "completion prompt-to-artifact checklist must keep one entry for each explicit objective phrase",
+);
 assert.equal(localAuditReport.passed, true, "completion report local audit summary must stay green");
 assert.equal(localAuditReport.steps.length, expectedLocalAuditSteps.length, "completion report local audit step count must stay complete");
 
@@ -14218,6 +14223,7 @@ const report = {
   blockerCategories,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
+  promptChecklistCount: promptToArtifactChecklist.length,
   checklistSummary,
   objective: {
     sourceText: objectiveSourceText,
