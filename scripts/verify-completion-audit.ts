@@ -574,6 +574,16 @@ const expectedVerificationDocSnippets = [
     id: "invalid-apply-candidate-guardrails",
     snippet: "invalid apply candidates, including symlink or directory paths",
   },
+  {
+    id: "native-session-two-step-preflight",
+    snippet:
+      "Run that preflight once before `NATIVE_SESSION_PHASE=prepare` as the local/session gate, then rerun it after prepare and before capture as the device-readiness gate.",
+  },
+  {
+    id: "native-handoff-canonical-recommended-session",
+    snippet:
+      "verifies that the plan, runbook, generated draft, capture helper, session helper, fixture staging, app launch prep, readiness helper, apply helper, local audit, completion audit, and canonical `recommendedSession` sequence agree before a tester-supplied result candidate is applied.",
+  },
 ] as const;
 const expectedVerificationDocCommandSequences = [
   {
