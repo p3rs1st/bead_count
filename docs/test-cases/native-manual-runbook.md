@@ -136,15 +136,15 @@ RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-command
 ```bash
 npm run test:native-manual-session-script
 bash docs/test-cases/native-manual-device-session.sh
+npm run test:native-manual-session-preflight
 NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
 NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh
 NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh
-npm run test:native-manual-session-preflight
 ```
 
-The default session helper invocation prints the current plan without running adb commands. `RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run. `NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`, and `NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1` before continuing from interactive capture into result finalization. The session helper still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows by itself; it only sequences the existing preparation, capture-helper, and result-application guardrails.
+The default session helper invocation prints the current plan without running adb commands. Run `npm run test:native-manual-session-preflight` after regenerating the session helper and before any `RUN_NATIVE_SESSION=1` phase so missing APK, fixture, adb, clean-state, or stale session inputs fail before device execution starts. `RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run. `NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`, and `NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1` before continuing from interactive capture into result finalization. The session helper still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows by itself; it only sequences the existing preparation, capture-helper, and result-application guardrails.
 
 The session plan also prints the result-entry checklist command and artifact paths so the tester can review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization. The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence.
 
