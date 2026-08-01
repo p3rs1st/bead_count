@@ -88,6 +88,10 @@ const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candid
 const blockedByCaptureManifestCandidatePath = path.join(TEMP_DIR, "blocked-by-capture-manifest-candidate.json");
 const blockedByMissingArtifactFilesCandidatePath = path.join(TEMP_DIR, "blocked-by-missing-artifact-files-candidate.json");
 const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
+const missingRequiredCaseWithCompleteQueueCandidatePath = path.join(
+  TEMP_DIR,
+  "missing-required-case-with-complete-queue-candidate.json",
+);
 const passedMissingQueueEvidenceCandidatePath = path.join(TEMP_DIR, "passed-missing-queue-evidence-candidate.json");
 const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
 const passedWithSerialMismatchCandidatePath = path.join(TEMP_DIR, "passed-with-serial-mismatch-candidate.json");
@@ -512,6 +516,20 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-candidate-missing-required-case-with-complete-queue",
+    candidatePath: missingRequiredCaseWithCompleteQueueCandidatePath,
+    expectedError: /manual native result candidate failed verification/,
+    expectedValidationError: /missing manual result entry for human-visual-review/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
+        results: Array<{ caseId: string }>;
+      };
+      liveResults.results = liveResults.results.filter((result) => result.caseId !== "human-visual-review");
+      writeFileSync(missingRequiredCaseWithCompleteQueueCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+    },
+  },
+  {
     id: "reject-passed-candidate-missing-execution-queue-evidence",
     candidatePath: passedMissingQueueEvidenceCandidatePath,
     expectedError: /candidate passed result evidence must include every required native\/manual execution queue artifact/,
@@ -877,7 +895,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

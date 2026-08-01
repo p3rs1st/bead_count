@@ -105,6 +105,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
+  "reject-candidate-missing-required-case-with-complete-queue",
   "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
@@ -143,6 +144,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
   "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "reject-incomplete-candidate-with-complete-queue",
+  "reject-candidate-missing-required-case-with-complete-queue",
   "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
@@ -1097,6 +1099,7 @@ assert(
   /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /candidate-skeleton/.test(applyNegativeReport.limitation) &&
     /directory/.test(applyNegativeReport.limitation) &&
+    /missing-required-case/.test(applyNegativeReport.limitation) &&
     /incomplete/.test(applyNegativeReport.limitation) &&
     /queue-incomplete/.test(applyNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(applyNegativeReport.limitation) &&
@@ -1140,6 +1143,7 @@ assert(
   /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
     /candidate-skeleton/.test(readinessNegativeReport.limitation) &&
     /directory/.test(readinessNegativeReport.limitation) &&
+    /missing-required-case/.test(readinessNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(readinessNegativeReport.limitation) &&
     /capture-artifact-file-missing/.test(readinessNegativeReport.limitation) &&
     /passed evidence missing required native\/manual execution queue artifacts/.test(readinessNegativeReport.limitation) &&
