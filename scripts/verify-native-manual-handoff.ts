@@ -25,6 +25,35 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type RecommendedSession = {
+  helper: {
+    file: string;
+    generatorCommand: string;
+    preflightCommand: string;
+    executionGate: string;
+    phaseVariable: string;
+    resultCandidateVariable: string;
+    allPhaseFinalizationGate: string;
+  };
+  commands: Array<{
+    phase: string;
+    command: string;
+    requiresConnectedDevice: boolean;
+    purpose: string;
+  }>;
+  recommendedConnectedDeviceSequence: string[];
+  guardedAllInOneCommand: string;
+  dryRunCommands: string[];
+  preflightCommand: string;
+  resultEntryChecklist: {
+    command: string;
+    markdown: string;
+    report: string;
+    purpose: string;
+  };
+  limitation: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
@@ -308,6 +337,7 @@ const runbookReport = readJson<{
 }>("docs/test-cases/native-manual-runbook-report.json");
 const nextActionsReport = readJson<{
   passed: boolean;
+  recommendedSession: RecommendedSession;
   recommendedSequence: [
     {
       phase: "connect-target";
@@ -608,6 +638,25 @@ assert.deepEqual(
     recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
   },
   "native manual handoff must consume bootstrapped adb guidance from next-actions",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+  [
+    "npm run test:native-manual-session-script",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-result-entry-checklist",
+    "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  ],
+  "native manual handoff must consume the two-step session preflight sequence from next-actions",
+);
+assert(
+  /before prepare as a local\/session gate/.test(nextActionsReport.recommendedSession.limitation) &&
+    /after prepare as the device-readiness gate before capture/.test(nextActionsReport.recommendedSession.limitation),
+  "native manual handoff must consume next-actions explanation of both session preflight roles",
 );
 assert.equal(runbookReport.plan, "docs/test-cases/manual-native-plan.json", "runbook report must point at the manual/native plan");
 assert.equal(runbookReport.caseCount, plan.cases.length, "runbook case count must match plan case count");
@@ -1540,6 +1589,7 @@ const report = {
     recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
   },
+  recommendedSession: nextActionsReport.recommendedSession,
   fixtureStaging: {
     file: "docs/test-cases/native-fixture-staging-report.json",
     deviceDirectory: fixtureStagingReport.deviceDirectory,

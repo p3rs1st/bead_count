@@ -4677,6 +4677,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     recommendedAdbCommandSource: string;
     diagnosticAdbCommand: string;
   };
+  recommendedSession: NativeManualRecommendedSession;
   fixtureStaging: {
     result: string;
     manualCasesStillRequired: boolean;
@@ -14104,6 +14105,16 @@ assert.deepEqual(
   },
   "native manual handoff connect-target guidance must mirror next-actions adb handoff guidance",
 );
+assert.deepEqual(
+  nativeManualHandoffReport.recommendedSession,
+  nativeManualNextActionsReport.recommendedSession,
+  "native manual handoff recommended session must mirror next-actions",
+);
+assert(
+  /before prepare as a local\/session gate/.test(nativeManualHandoffReport.recommendedSession.limitation) &&
+    /after prepare as the device-readiness gate before capture/.test(nativeManualHandoffReport.recommendedSession.limitation),
+  "native manual handoff recommended session must explain the two preflight roles",
+);
 assert.equal(
   nativeManualHandoffReport.fixtureStaging.result,
   nativeFixtureStagingReport.assessment.result,
@@ -15972,6 +15983,11 @@ assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession,
   nativeManualNextActionsReport.recommendedSession,
   "native manual blocker summary must expose the canonical session handoff from next-actions",
+);
+assert.deepEqual(
+  nativeManualBlockerSummary.recommendedSession,
+  nativeManualHandoffReport.recommendedSession,
+  "native manual blocker summary must expose the same canonical session handoff as the handoff report",
 );
 assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,

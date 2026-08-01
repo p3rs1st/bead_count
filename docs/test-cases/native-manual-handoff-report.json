@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:28:03.323Z",
+  "generatedAt": "2026-08-01T22:40:17.742Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "281a08d0db152521845f316685a2661906fb74058581641bb69d71b584c0e627"
+      "sha256": "01728df3cfa28041b6c5c0d83c075d3dda410dbcaaf51f9e0269ba715e38fb89"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "260a724c733f26b5969fa84e349612305261cc676545a11fda6a35ac00a8da2c"
+      "sha256": "f2da2a1fe9b0a657d9dbd22d29c83d4beda5370044df2e0fcb871feabe131bc7"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b269e97225379864445c736930dfcf416a7b95846c98f8dc0583268aab4f6c94"
+      "sha256": "41db14b90d7abb481fbec655208ec5b261ea0ccf0007eeea4c5f3c3b9f8951ac"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -172,6 +172,78 @@
     "recommendedAdbCommand": "adb",
     "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
     "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb"
+  },
+  "recommendedSession": {
+    "helper": {
+      "file": "docs/test-cases/native-manual-device-session.sh",
+      "generatorCommand": "npm run test:native-manual-session-script",
+      "preflightCommand": "npm run test:native-manual-session-preflight",
+      "executionGate": "RUN_NATIVE_SESSION=1",
+      "phaseVariable": "NATIVE_SESSION_PHASE",
+      "resultCandidateVariable": "MANUAL_NATIVE_RESULTS_PATH",
+      "allPhaseFinalizationGate": "RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1"
+    },
+    "commands": [
+      {
+        "phase": "plan",
+        "command": "bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": false,
+        "purpose": "Print the current native/manual status, session phases, and capture filters without executing device commands."
+      },
+      {
+        "phase": "prepare",
+        "command": "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Refresh device evidence, stage fixtures, launch the app, and refresh native/manual blocker reports after a device is connected."
+      },
+      {
+        "phase": "capture-preflight",
+        "command": "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Run adb-backed capture preflight without collecting the full evidence set."
+      },
+      {
+        "phase": "capture-interactive",
+        "command": "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Collect native/manual evidence with per-capture confirmation prompts."
+      },
+      {
+        "phase": "finalize",
+        "command": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": false,
+        "purpose": "Validate and apply a completed native/manual result candidate after real device execution."
+      },
+      {
+        "phase": "all",
+        "command": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Run prepare, interactive capture, and guarded finalization in one connected-device session."
+      }
+    ],
+    "recommendedConnectedDeviceSequence": [
+      "npm run test:native-manual-session-script",
+      "npm run test:native-manual-session-preflight",
+      "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-session-preflight",
+      "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-result-entry-checklist",
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
+    ],
+    "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "dryRunCommands": [
+      "npm run test:native-manual-session-script",
+      "bash docs/test-cases/native-manual-device-session.sh"
+    ],
+    "preflightCommand": "npm run test:native-manual-session-preflight",
+    "resultEntryChecklist": {
+      "command": "npm run test:native-manual-result-entry-checklist",
+      "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
+      "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    },
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
