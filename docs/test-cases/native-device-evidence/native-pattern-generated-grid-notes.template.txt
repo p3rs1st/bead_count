@@ -1,6 +1,6 @@
 Case: native-pattern-generated-grid
 Title: Native import of generated grid JPEG
-Capture label: busy
+Capture label: detail
 
 This is a template for real-device execution notes. Do not list this template as passed evidence.
 After executing the case, copy the completed observations into native-pattern-generated-grid-notes.txt and replace every TODO.
@@ -13,7 +13,7 @@ App source fingerprint: TODO copy the current value from docs/test-cases/manual-
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
 
 Representative capture command:
-- CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence
+- CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
 
 All capture commands for this case:
 - CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence

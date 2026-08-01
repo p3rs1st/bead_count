@@ -33,6 +33,7 @@ type ManualPlan = {
 type NativeCaseEvidenceCaptureReport = {
   passed: boolean;
   caseCount: number;
+  commandExamples: Record<string, string>;
   notesTemplates: Record<string, string>;
   limitation: string;
 };
@@ -91,6 +92,17 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
   }));
 const todoLineIncludes = (templateText: string, prefix: string, value: string) =>
   templateText.includes(`- TODO: ${prefix}: ${value}`);
+const captureLabelFromCommand = (command: string) => {
+  const match = command.match(/\bCAPTURE_LABEL=([^\s]+)/);
+  assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
+  return match[1];
+};
+const lineAfterHeader = (templateText: string, header: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const headerIndex = lines.findIndex((line) => line === header);
+  assert.notEqual(headerIndex, -1, `template must include header: ${header}`);
+  return lines[headerIndex + 1] ?? "";
+};
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -177,6 +189,21 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes("app package com.anonymous.bead_count"), `${manualCase.id} notes template must request app package`);
   assert(templateText.includes("App build/source revision:"), `${manualCase.id} notes template must request build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${manualCase.id} notes template must request app fingerprint`);
+  const representativeCaptureCommand = captureReport.commandExamples[manualCase.id];
+  assert(representativeCaptureCommand, `${manualCase.id} capture report must include a representative capture command`);
+  assert.equal(
+    lineAfterHeader(templateText, "Representative capture command:"),
+    `- ${representativeCaptureCommand}`,
+    `${manualCase.id} representative capture command must match the capture report command example`,
+  );
+  assert(
+    queueCase.allCaptureCommands.includes(representativeCaptureCommand),
+    `${manualCase.id} representative capture command must come from all capture commands`,
+  );
+  assert(
+    templateText.includes(`Capture label: ${captureLabelFromCommand(representativeCaptureCommand)}`),
+    `${manualCase.id} notes template capture label must match the representative capture command`,
+  );
   assert(
     templateText.includes(queueCase.nextCaptureCommand),
     `${manualCase.id} notes template must include the next capture command from the execution queue`,

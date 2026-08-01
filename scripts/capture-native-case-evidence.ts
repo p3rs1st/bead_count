@@ -513,7 +513,9 @@ if (validateOnly) {
 const captureVideoSeconds = parseCaptureVideoSeconds();
 const writeNotesTemplate = (manualCase: ManualCase) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);
-  writeFileSync(notesPath, buildNotesTemplate(manualCase, captureLabel, fixtureById));
+  const representativeLabel = representativeCaptureLabelByCase[manualCase.id];
+  assert(representativeLabel, `${manualCase.id} is missing a representative capture label`);
+  writeFileSync(notesPath, buildNotesTemplate(manualCase, representativeLabel, fixtureById));
   return path.relative(process.cwd(), notesPath);
 };
 const commandExamples = Object.fromEntries(
