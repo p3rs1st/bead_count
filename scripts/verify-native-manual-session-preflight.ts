@@ -202,7 +202,8 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-rep
 const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
-const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const PLATFORM_TOOLS = path.join(SDK_ROOT, "platform-tools");
+const ADB = path.join(PLATFORM_TOOLS, "adb");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight.ts",
   "package.json",
@@ -223,6 +224,7 @@ const assertions = [
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
+  "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
@@ -239,7 +241,7 @@ const buildSourceSnapshots = () =>
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
-const runCommand = (command: string, args: string[], timeout = 15000) =>
+const runCommand = (command: string, args: string[], timeout = 15000, envOverrides: Record<string, string> = {}) =>
   spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: "utf8",
@@ -248,6 +250,7 @@ const runCommand = (command: string, args: string[], timeout = 15000) =>
       ...process.env,
       ANDROID_HOME: SDK_ROOT,
       ANDROID_SDK_ROOT: SDK_ROOT,
+      ...envOverrides,
     },
   });
 const readJson = <T>(relativePath: string) =>
@@ -390,7 +393,7 @@ assert.equal(
 );
 const expectedAndroidSdkPathBootstrap = {
   defaultAndroidSdkRoot: SDK_ROOT,
-  defaultPlatformToolsPath: path.join(SDK_ROOT, "platform-tools"),
+  defaultPlatformToolsPath: PLATFORM_TOOLS,
   behavior:
     "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
 };
@@ -415,6 +418,17 @@ for (const [label, shellText] of [
     `${label} must bootstrap Android SDK platform-tools onto PATH`,
   );
 }
+const adbBootstrapProbe = runCommand("adb", ["version"], 15000, {
+  ANDROID_HOME: SDK_ROOT,
+  ANDROID_SDK_ROOT: SDK_ROOT,
+  PATH: `${PLATFORM_TOOLS}:${process.env.PATH ?? ""}`,
+});
+assert.equal(adbBootstrapProbe.status, 0, "bootstrapped adb version probe must succeed");
+assert.equal(adbBootstrapProbe.signal, null, "bootstrapped adb version probe must not be interrupted");
+assert(
+  /Android Debug Bridge version/.test(adbBootstrapProbe.stdout),
+  "bootstrapped adb version probe must report Android Debug Bridge version",
+);
 const finalizeFunction = sessionShell.match(/run_finalize\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
 const allPhase = sessionShell.match(/\n  all\)\n(?<body>[\s\S]*?)\n    ;;/)?.groups?.body ?? "";
 assert(
@@ -599,6 +613,15 @@ const report = {
     captureHelper: captureCommandsReport.script.androidSdkPathBootstrap,
     sessionShellContainsBootstrap: true,
     captureShellContainsBootstrap: true,
+    bootstrappedAdbVersionProbe: {
+      command: commandString("adb", ["version"]),
+      pathPrefix: PLATFORM_TOOLS,
+      exitCode: adbBootstrapProbe.status,
+      signal: adbBootstrapProbe.signal,
+      stdoutTail: tail(adbBootstrapProbe.stdout),
+      stderrTail: tail(adbBootstrapProbe.stderr),
+      runnable: adbBootstrapProbe.status === 0 && /Android Debug Bridge version/.test(adbBootstrapProbe.stdout),
+    },
   },
   sessionCommands: nextActionsReport.recommendedSession,
   resultCandidateSafety: {
@@ -744,6 +767,15 @@ assert.deepEqual(
     captureHelper: expectedAndroidSdkPathBootstrap,
     sessionShellContainsBootstrap: true,
     captureShellContainsBootstrap: true,
+    bootstrappedAdbVersionProbe: {
+      command: "adb version",
+      pathPrefix: PLATFORM_TOOLS,
+      exitCode: 0,
+      signal: null,
+      stdoutTail: tail(adbBootstrapProbe.stdout),
+      stderrTail: tail(adbBootstrapProbe.stderr),
+      runnable: true,
+    },
   },
   "session preflight must expose Android SDK PATH bootstrap readiness",
 );

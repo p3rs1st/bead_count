@@ -1223,6 +1223,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
+  "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
@@ -5194,6 +5195,15 @@ const nativeManualSessionPreflightReport = JSON.parse(
     };
     sessionShellContainsBootstrap: boolean;
     captureShellContainsBootstrap: boolean;
+    bootstrappedAdbVersionProbe: {
+      command: string;
+      pathPrefix: string;
+      exitCode: number | null;
+      signal: NodeJS.Signals | null;
+      stdoutTail: string[];
+      stderrTail: string[];
+      runnable: boolean;
+    };
   };
   sessionCommands: {
     helper: {
@@ -11382,8 +11392,37 @@ assert.deepEqual(
     captureHelper: nativeManualCaptureCommandsReport.script.androidSdkPathBootstrap,
     sessionShellContainsBootstrap: true,
     captureShellContainsBootstrap: true,
+    bootstrappedAdbVersionProbe: nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe,
   },
   "native manual session preflight must expose Android SDK PATH bootstrap readiness for session and capture helpers",
+);
+assert.deepEqual(
+  {
+    command: nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.command,
+    pathPrefix: nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.pathPrefix,
+    exitCode: nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.exitCode,
+    signal: nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.signal,
+    runnable: nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.runnable,
+  },
+  {
+    command: "adb version",
+    pathPrefix: "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+    exitCode: 0,
+    signal: null,
+    runnable: true,
+  },
+  "native manual session preflight must verify adb is runnable after Android SDK PATH bootstrap",
+);
+assert(
+  nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.stdoutTail.some((line) =>
+    /Android Debug Bridge version/.test(line),
+  ),
+  "native manual session preflight bootstrapped adb probe must include adb version output",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.androidSdkPathBootstrap.bootstrappedAdbVersionProbe.stderrTail,
+  [],
+  "native manual session preflight bootstrapped adb probe must not emit stderr",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands,

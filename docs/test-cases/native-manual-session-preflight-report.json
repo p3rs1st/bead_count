@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T21:03:14.085Z",
+  "generatedAt": "2026-08-01T21:10:04.647Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "59ac22fc158c14f67bbae4259c52e681ff1be0cd4f43ea864b50715f4f27849c"
+      "sha256": "8c8ef760176201dbfef516132dbb6a5d95a0511dda0356902a49b9cff303eea9"
     },
     {
       "file": "package.json",
@@ -15,35 +15,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "3a3a00665565531d6001f32d7ff4017405d8de6ef92e4ce507e23c82dd7aeb5f"
+      "sha256": "594026123854e02b586afd707218f9239c62fd216c1f26f2a954db488207328e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d3dafb312b656e6fa13d05aad9de1226709e060fb281398047eb1f78cad0833a"
+      "sha256": "2d332324e2bf8d5bf167fae5145323e1665c03c5d187b405b43cf6a4a42f649e"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "d7bd89d6d10e74e69449be258a3a65a84d20a5d21204a8d27fbc5db1dcb92edb"
+      "sha256": "5586b2af69e820bca4d2395c6942051ad0809c0e76772634951eb33388ceb293"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "3d9883112744281c0c5a839827419f848f8fda82226aa364e9767bf1603a9d81"
+      "sha256": "6b595d1de75b967933946f98b4a3b42dc5c1ee649fdb188ea04a5cb680fe21df"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "df12723c337d00301ac6a656ba64b4dac7d978b95903e141b2d02d42f1ac5309"
+      "sha256": "7f6d6883515c059b23270ad7705451ddac1696775caeb0fa84562d9fd5ab0fac"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3c428288dfa23e9f35ed3f6173a55e45c77ceced0ca92bbf73684121b0ef7f80"
+      "sha256": "e08539438c47ff591272ba6a96b3874eea5c8a83e052e7ea1d9a3e2f53fff7aa"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "98597875bef8adbdd61cf96c49e5022937607a979785b4babb6e2011175f7a07"
+      "sha256": "a4b0ef42204a90551ef9bb4550f9763fb2a800ee999f3b229a72c6f3f62bab70"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "7f1cc713295818c23c53cea15db26c0ba1c88d031d6d238afc9e84eb89f4479f"
+      "sha256": "fafe7b74de20c439fa3ad6c43382dd55d10fc40db8c9cd0283d5ec308f2f4bef"
     }
   ],
   "passed": true,
@@ -91,7 +91,21 @@
       "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
     },
     "sessionShellContainsBootstrap": true,
-    "captureShellContainsBootstrap": true
+    "captureShellContainsBootstrap": true,
+    "bootstrappedAdbVersionProbe": {
+      "command": "adb version",
+      "pathPrefix": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "Android Debug Bridge version 1.0.41",
+        "Version 37.0.0-14910828",
+        "Installed as /data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+        "Running on Linux 5.15.120.bsk.3-amd64 (x86_64)"
+      ],
+      "stderrTail": [],
+      "runnable": true
+    }
   },
   "sessionCommands": {
     "helper": {
@@ -438,6 +452,7 @@
     "device session preflight verifies the APK and local fixture inputs exist before device execution",
     "device session preflight mirrors the recommended phase-gated session commands from next actions",
     "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
+    "device session preflight verifies bootstrapped adb is runnable before device execution",
     "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
     "device session preflight keeps completed-candidate and temporary result boundaries explicit",
     "device session preflight reports blocked status while no adb device is online"
