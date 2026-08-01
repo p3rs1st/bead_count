@@ -125,6 +125,8 @@ run_capture_command() {
   local value
   local saw_case_id=0
   local saw_capture_label=0
+  local saw_capture_video=0
+  local capture_video_value=""
   declare -A seen_env=()
   for token in "${env_args[@]}"; do
     if [[ "$token" =~ ^([A-Z_][A-Z0-9_]*)=([A-Za-z0-9_-]+)$ ]]; then
@@ -146,6 +148,10 @@ run_capture_command() {
       echo "Capture command env assignment is not allowed: $name" >&2
       return 1
     fi
+    if [[ "$name" == "CAPTURE_VALIDATE_ONLY" ]]; then
+      echo "Capture command must not include CAPTURE_VALIDATE_ONLY: $command" >&2
+      return 1
+    fi
     if [[ -n "${seen_env[$name]:-}" ]]; then
       echo "Capture command env assignment is duplicated: $name" >&2
       return 1
@@ -158,9 +164,17 @@ run_capture_command() {
     if [[ "$name" == "CAPTURE_LABEL" ]]; then
       saw_capture_label=1
     fi
+    if [[ "$name" == "CAPTURE_VIDEO" ]]; then
+      saw_capture_video=1
+      capture_video_value="$value"
+    fi
   done
   if [[ "$saw_case_id" != "1" || "$saw_capture_label" != "1" ]]; then
     echo "Capture command must include CASE_ID and CAPTURE_LABEL: $command" >&2
+    return 1
+  fi
+  if [[ "$saw_capture_video" == "1" && "$capture_video_value" != "1" ]]; then
+    echo "Capture command CAPTURE_VIDEO must be 1: $command" >&2
     return 1
   fi
   env "${env_args[@]}" npm run test:native-case-evidence

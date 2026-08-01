@@ -229,6 +229,8 @@ const scriptLines = [
   "  local value",
   "  local saw_case_id=0",
   "  local saw_capture_label=0",
+  "  local saw_capture_video=0",
+  "  local capture_video_value=\"\"",
   "  declare -A seen_env=()",
   "  for token in \"${env_args[@]}\"; do",
   "    if [[ \"$token\" =~ ^([A-Z_][A-Z0-9_]*)=([A-Za-z0-9_-]+)$ ]]; then",
@@ -250,6 +252,10 @@ const scriptLines = [
   "      echo \"Capture command env assignment is not allowed: $name\" >&2",
   "      return 1",
   "    fi",
+  "    if [[ \"$name\" == \"CAPTURE_VALIDATE_ONLY\" ]]; then",
+  "      echo \"Capture command must not include CAPTURE_VALIDATE_ONLY: $command\" >&2",
+  "      return 1",
+  "    fi",
   "    if [[ -n \"${seen_env[$name]:-}\" ]]; then",
   "      echo \"Capture command env assignment is duplicated: $name\" >&2",
   "      return 1",
@@ -262,9 +268,17 @@ const scriptLines = [
   "    if [[ \"$name\" == \"CAPTURE_LABEL\" ]]; then",
   "      saw_capture_label=1",
   "    fi",
+  "    if [[ \"$name\" == \"CAPTURE_VIDEO\" ]]; then",
+  "      saw_capture_video=1",
+  "      capture_video_value=\"$value\"",
+  "    fi",
   "  done",
   "  if [[ \"$saw_case_id\" != \"1\" || \"$saw_capture_label\" != \"1\" ]]; then",
   "    echo \"Capture command must include CASE_ID and CAPTURE_LABEL: $command\" >&2",
+  "    return 1",
+  "  fi",
+  "  if [[ \"$saw_capture_video\" == \"1\" && \"$capture_video_value\" != \"1\" ]]; then",
+  "    echo \"Capture command CAPTURE_VIDEO must be 1: $command\" >&2",
   "    return 1",
   "  fi",
   "  env \"${env_args[@]}\" npm run test:native-case-evidence",
@@ -610,6 +624,51 @@ const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((chec
     stderrTail: outputTail(result.stderr),
   };
 });
+const runMutatedScriptPreflight = (mutate: (value: string) => string) => {
+  const originalScriptText = readFileSync(COMMAND_SCRIPT_PATH, "utf8");
+  const mutatedScriptText = mutate(originalScriptText);
+  assert.notEqual(mutatedScriptText, originalScriptText, "mutated capture command script must change the generated script");
+  try {
+    writeFileSync(COMMAND_SCRIPT_PATH, mutatedScriptText);
+    return runExecutionPreflightOnly({});
+  } finally {
+    writeFileSync(COMMAND_SCRIPT_PATH, originalScriptText);
+  }
+};
+const invalidCommandCheckInputs: Array<{
+  name: string;
+  expectedError: string;
+  mutate: (value: string) => string;
+}> = [
+  {
+    name: "invalid embedded capture video",
+    expectedError: "Capture command CAPTURE_VIDEO must be 1:",
+    mutate: (value) => value.replace("CAPTURE_VIDEO=1 npm run test:native-case-evidence", "CAPTURE_VIDEO=0 npm run test:native-case-evidence"),
+  },
+  {
+    name: "embedded validate-only in queued command",
+    expectedError: "Capture command must not include CAPTURE_VALIDATE_ONLY:",
+    mutate: (value) =>
+      value.replace(
+        "CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "CAPTURE_LABEL=busy CAPTURE_VALIDATE_ONLY=1 npm run test:native-case-evidence",
+      ),
+  },
+];
+const invalidCommandChecks = invalidCommandCheckInputs.map((check) => {
+  const result = runMutatedScriptPreflight(check.mutate);
+  assert.notEqual(result.status, 0, `${check.name} must fail during execution preflight`);
+  assert(result.stderr.includes(check.expectedError), `${check.name} must explain the invalid queued command`);
+  assert(!result.stdout.includes("Native/manual capture preflight finished without executing adb capture."));
+  return {
+    name: check.name,
+    expectedError: check.expectedError,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+});
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -660,6 +719,7 @@ const report = {
   invalidFilterChecks,
   invalidGateChecks,
   dependentGateChecks,
+  invalidCommandChecks,
   firstCommand: queueReport.allCaptureCommands[0],
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
@@ -676,6 +736,7 @@ const report = {
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
     "generated shell script requires RUN_NATIVE_CAPTURE_COMMANDS=1 before preflight-only or per-capture confirmation gates",
+    "generated shell script rejects invalid queued CAPTURE_VIDEO and embedded CAPTURE_VALIDATE_ONLY before adb-backed capture",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",
   ],

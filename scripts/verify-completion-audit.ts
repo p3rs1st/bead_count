@@ -1177,6 +1177,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
   "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
   "generated shell script requires RUN_NATIVE_CAPTURE_COMMANDS=1 before preflight-only or per-capture confirmation gates",
+  "generated shell script rejects invalid queued CAPTURE_VIDEO and embedded CAPTURE_VALIDATE_ONLY before adb-backed capture",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
 ] as const;
@@ -5084,6 +5085,14 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   dependentGateChecks: Array<{
     name: string;
     env: Record<string, string>;
+    expectedError: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  invalidCommandChecks: Array<{
+    name: string;
     expectedError: string;
     exitCode: number | null;
     signal: NodeJS.Signals | null;
@@ -10926,6 +10935,37 @@ for (const check of nativeManualCaptureCommandsReport.dependentGateChecks) {
     `${check.name} must explain the missing execution gate`,
   );
 }
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.invalidCommandChecks.map((check) => ({
+    name: check.name,
+    expectedError: check.expectedError,
+    exitCode: check.exitCode,
+  })),
+  [
+    {
+      name: "invalid embedded capture video",
+      expectedError: "Capture command CAPTURE_VIDEO must be 1:",
+      exitCode: 1,
+    },
+    {
+      name: "embedded validate-only in queued command",
+      expectedError: "Capture command must not include CAPTURE_VALIDATE_ONLY:",
+      exitCode: 1,
+    },
+  ],
+  "native manual capture invalid queued-command checks changed unexpectedly",
+);
+for (const check of nativeManualCaptureCommandsReport.invalidCommandChecks) {
+  assert.equal(check.signal, null, `${check.name} must exit without a signal`);
+  assert(
+    !check.stdoutTail.some((line) => line.includes("Native/manual capture preflight finished without executing adb capture.")),
+    `${check.name} must not report successful execution preflight`,
+  );
+  assert(
+    check.stderrTail.some((line) => line.includes(check.expectedError)),
+    `${check.name} must explain the invalid queued command`,
+  );
+}
 assert.equal(
   nativeManualCaptureCommandsReport.firstCommand,
   nativeManualExecutionQueueReport.allCaptureCommands[0],
@@ -10947,6 +10987,8 @@ assert(
     nativeManualCaptureCommandScript.includes("Native/manual capture gate must be unset, 0, or 1") &&
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1") &&
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1") &&
+    nativeManualCaptureCommandScript.includes("Capture command CAPTURE_VIDEO must be 1") &&
+    nativeManualCaptureCommandScript.includes("Capture command must not include CAPTURE_VALIDATE_ONLY") &&
     nativeManualCaptureCommandScript.includes("matches_filter") &&
     nativeManualCaptureCommandScript.includes("run_or_print") &&
     nativeManualCaptureCommandScript.includes("allowed_capture_env_name") &&

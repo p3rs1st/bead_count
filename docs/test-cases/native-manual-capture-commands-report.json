@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-01T19:47:55.819Z",
+  "generatedAt": "2026-08-01T20:00:27.857Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "e776ab57d70873a9776ff02b4dec221193c2a682d4d9fdf2ad3d51ac89c0f883"
+      "sha256": "ed2a2d3be965a072129d13cc1f05ad27330ed11d09ebbc82973f78df09c5d483"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "a3dc2d5406b0e61fd153564b9a4208830da1657e08d8debbd57ae3a36bc9548c"
+      "sha256": "e1ee0afb8d64bd24bc9a366023c4388c3e4d013d2141d07ff7970fbc3c6d5b47"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "ef255791b429de5e935dcf56364abb13ad114989e79198efa07378af32d657d4",
-    "lineCount": 430,
+    "sha256": "0856c76f19f9314c870c53d7278d32f6c4d3c4b7230f2e0d9afb080dfaeaa8d2",
+    "lineCount": 444,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -372,6 +372,54 @@
       ]
     }
   ],
+  "invalidCommandChecks": [
+    {
+      "name": "invalid embedded capture video",
+      "expectedError": "Capture command CAPTURE_VIDEO must be 1:",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-export-share-sheets/pattern-share-sheet.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-export-share-sheets/completion.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-runtime-responsiveness/recognition.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-import."
+      ],
+      "stderrTail": [
+        "Capture command CAPTURE_VIDEO must be 1: CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=0 npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "name": "embedded validate-only in queued command",
+      "expectedError": "Capture command must not include CAPTURE_VALIDATE_ONLY:",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "Capture: human-visual-review / native-visual-review-inventory",
+        "Capture: human-visual-review / native-visual-review-pattern-detail",
+        "Capture: human-visual-review / native-visual-review-account-export",
+        "Matched command count: 31",
+        "Preflighting matched native/manual capture commands before adb-backed execution.",
+        "Capture provenance checklist:",
+        "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+        "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+        "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+        "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+        "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "6. Run native result readiness before apply; capture output alone is not completion evidence."
+      ],
+      "stderrTail": [
+        "Capture command must not include CAPTURE_VALIDATE_ONLY: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy CAPTURE_VALIDATE_ONLY=1 npm run test:native-case-evidence"
+      ]
+    }
+  ],
   "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "assertions": [
@@ -388,6 +436,7 @@
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
     "generated shell script requires RUN_NATIVE_CAPTURE_COMMANDS=1 before preflight-only or per-capture confirmation gates",
+    "generated shell script rejects invalid queued CAPTURE_VIDEO and embedded CAPTURE_VALIDATE_ONLY before adb-backed capture",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"
   ],
