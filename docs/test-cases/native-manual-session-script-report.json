@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T23:39:40.995Z",
+  "generatedAt": "2026-08-01T23:52:44.730Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "69f88166a6b06d88ba090588ce3b94539d204aace1b5833e4aaddbf5229f6862"
+      "sha256": "e1a5b975e3e17996aa688246dc8f1e071e704c7de201baf7d7d4fad84949cf04"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5c1f692de7013774e5bc14c1b1838a2feedf09a7e1ee0f996b6eb41a7ab7346a"
+      "sha256": "e6a5cc44436d53fa832e87ac0a37aec2b8bf6bb72b087ac32980c456bd4c740a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "81782fefb715a56621fffdb9a2a7e0a997cb3c2d92eb85cbbb7548cb50d147a7"
+      "sha256": "83f8c54a99a5923359d1ebd138cb2f552d36281c312b1ae0a71550e4b38d7a4c"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "e86d17285c659446226501f3ec5290130ba3d620c28681f1ae84740e3152f56a",
-    "lineCount": 253,
+    "sha256": "d4ea5a7f826a843e134d4017592eb7ee5e17bf1ba43dfd3754a2d7fbffd08624",
+    "lineCount": 260,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -63,13 +63,6 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "Missing evidence files: 239",
-        "Required cases: 8",
-        "Capture commands: 31",
-        "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
-        "Phases:",
-        "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-        "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -78,7 +71,14 @@
         "Result-entry checklist markdown: docs/test-cases/native-manual-result-entry-checklist.md",
         "Result-entry checklist report: docs/test-cases/native-manual-result-entry-checklist-report.json",
         "Use the checklist while filling the completed candidate; it is not completion evidence.",
-        "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
+        "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.",
+        "Capture provenance checklist:",
+        "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+        "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+        "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+        "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+        "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "6. Run native result readiness before apply; capture output alone is not completion evidence."
       ],
       "stderrTail": []
     },
@@ -236,6 +236,7 @@
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
     "generated session shell prints the result-entry checklist command and artifacts before finalization",
+    "generated session shell prints the capture provenance checklist in plan mode",
     "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
     "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit"
   ],

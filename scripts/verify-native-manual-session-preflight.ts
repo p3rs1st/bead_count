@@ -45,6 +45,7 @@ type NextActionsReport = {
     guardedAllInOneCommand: string;
     dryRunCommands: string[];
     preflightCommand: string;
+    captureProvenanceChecklist: string[];
     resultEntryChecklist: {
       command: string;
       markdown: string;
@@ -383,6 +384,18 @@ assert.equal(
   nextActionsReport.recommendedSession.guardedAllInOneCommand,
   "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   "session preflight requires next-actions to expose the guarded all-in-one command",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.captureProvenanceChecklist,
+  [
+    "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+    "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+    "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+    "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+    "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+    "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+  ],
+  "session preflight requires next-actions to expose capture provenance checklist",
 );
 assert(
   /before prepare as a local\/session gate/.test(nextActionsReport.recommendedSession.limitation) &&

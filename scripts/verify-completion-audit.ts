@@ -55,6 +55,7 @@ type NativeManualRecommendedSession = {
   guardedAllInOneCommand: string;
   dryRunCommands: string[];
   preflightCommand: string;
+  captureProvenanceChecklist: string[];
   resultEntryChecklist: {
     command: string;
     markdown: string;
@@ -1240,6 +1241,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
+  "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
 ] as const;
@@ -1402,6 +1404,7 @@ const expectedNativeManualNextActionsAssertions = [
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
+  "capture provenance checklist is surfaced in the recommended session entrypoint",
   "phase-gated native/manual session helper commands are exposed for connected-device execution",
   "result-entry checklist command and artifacts are surfaced before guarded finalization",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
@@ -11243,15 +11246,26 @@ assert.deepEqual(
   "native manual session script dry-run checks changed unexpectedly",
 );
 assert(
-  nativeManualSessionScriptReport.dryRunChecks
-    .find((check) => check.name === "plan")
-    ?.stdoutTail.some((line) => line.includes("NATIVE_SESSION_PHASE=prepare")) &&
+  nativeManualSessionScript.includes("NATIVE_SESSION_PHASE=prepare") &&
+    nativeManualSessionScript.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     nativeManualSessionScriptReport.dryRunChecks
       .find((check) => check.name === "plan")
       ?.stdoutTail.some((line) =>
         line.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json"),
       ),
-  "native manual session script plan dry-run must print phase examples with the result candidate placeholder",
+  "native manual session script plan must print phase examples with the result candidate placeholder",
+);
+for (const checklistItem of nativeManualCaptureCommandsReport.script.captureProvenanceChecklist) {
+  assert(
+    nativeManualSessionScript.includes(checklistItem),
+    `native manual session script plan must include capture provenance checklist item: ${checklistItem}`,
+  );
+}
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "plan")
+    ?.stdoutTail.some((line) => line.includes("capture output alone is not completion evidence")),
+  "native manual session script plan dry-run must print capture provenance checklist guidance",
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
@@ -13744,6 +13758,11 @@ assert.equal(
   nativeManualNextActionsReport.recommendedSession.preflightCommand,
   "npm run test:native-manual-session-preflight",
   "native manual next-actions session preflight command must remain explicit",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
+  nativeManualCaptureCommandsReport.script.captureProvenanceChecklist,
+  "native manual next-actions recommended session must expose capture provenance checklist",
 );
 assert(
   /real connected native device or stable simulator/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&

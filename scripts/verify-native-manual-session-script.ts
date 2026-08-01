@@ -41,6 +41,7 @@ type NextActionsReport = {
       interactiveExecutionCommand: string;
       continuousExecutionCommand: string;
       filters: string[];
+      captureProvenanceChecklist: string[];
       commandCount: number;
       cases: Array<{
         id: string;
@@ -108,6 +109,7 @@ const assertions = [
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
+  "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
 ] as const;
@@ -171,6 +173,18 @@ const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
 const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
+assert.deepEqual(
+  capturePhase.captureProvenanceChecklist,
+  [
+    "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+    "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+    "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+    "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+    "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+    "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+  ],
+  "session script requires next-actions to expose capture provenance checklist",
+);
 const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
 const sessionLines = [
   "#!/usr/bin/env bash",
@@ -348,6 +362,8 @@ const sessionLines = [
   "  echo \"Use the checklist while filling the completed candidate; it is not completion evidence.\"",
   "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
+  "  echo \"Capture provenance checklist:\"",
+  ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
   "}",
   "",
   "run_prepare() {",
@@ -450,8 +466,11 @@ assert(
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
-    dryRun.stdout.includes("CAPTURE_CASE_ID"),
-  "session script plan dry-run must print status, bootstrapped adb guidance, phase examples, result candidate placeholder, result-entry checklist, and capture filters",
+    dryRun.stdout.includes("CAPTURE_CASE_ID") &&
+    dryRun.stdout.includes("Capture provenance checklist:") &&
+    dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
+    dryRun.stdout.includes("Run native result readiness before apply; capture output alone is not completion evidence."),
+  "session script plan dry-run must print status, bootstrapped adb guidance, phase examples, result candidate placeholder, result-entry checklist, capture filters, and provenance checklist",
 );
 
 const captureDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-dry-run" });

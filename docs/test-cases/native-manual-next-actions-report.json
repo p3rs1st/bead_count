@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T23:39:39.183Z",
+  "generatedAt": "2026-08-01T23:52:42.918Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "42b056f0a50274ec321fc37b9713900fb49084a660568351c69b0ab2e9701480"
+      "sha256": "b0c55a7073acfc0edf462e875591975fadb69f530ee63da574754480bfa41c50"
     },
     {
       "file": "package.json",
@@ -11,31 +11,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8fffb16dd3b97a2807e4af9c49704fa2520fbe0dfb2638b61d545d228e4297f1"
+      "sha256": "754810d2d4ea6c809b9aa7d43b83bb84b122b11393e373f63e3015d8b54824b8"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "81782fefb715a56621fffdb9a2a7e0a997cb3c2d92eb85cbbb7548cb50d147a7"
+      "sha256": "83f8c54a99a5923359d1ebd138cb2f552d36281c312b1ae0a71550e4b38d7a4c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "4a7fdee4a2a85bd0c3aa4889e60edb4b58647956743915b2758a3baaf81573cf"
+      "sha256": "cc29fe620dc3c9f04dd767bfd9115e00b7ec98d53c6c7703b86903b436806ace"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "0976d5c0a177c1ff3c16a229293fd4e8d331f09304211e21ad1b4684573321ca"
+      "sha256": "cdc59a4a998584d2795ba1813b66a5ec72bcbebb6f8eb1beaceeb18f3e54c53c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "ee75362971d8dd0f866fa40a1aed7285cbfbcb6879a66a217944a51144ebca50"
+      "sha256": "a18a65f23edd416f2a0dc8326bfb6d924e926d3d4c78952b5f8d472b7074f9f0"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "4dd1bc584ff5b3602efa444ae1da45d4ddbeca4dd66c24b3dc01a1c9fd14807d"
+      "sha256": "a5dadbe886da485979e1a1492d74f24515fdb7129e79b24e4b2d6655829b46b8"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "16719e6148ed43931ebc23730fbe957e1648b8d64d82c4298d340a386026eeec"
+      "sha256": "5a37810fa523626aef8333ecf5cb31efb5e9852634976ddaf67c18551080e550"
     }
   ],
   "passed": true,
@@ -123,6 +123,14 @@
       "bash docs/test-cases/native-manual-device-session.sh"
     ],
     "preflightCommand": "npm run test:native-manual-session-preflight",
+    "captureProvenanceChecklist": [
+      "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+      "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+      "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+      "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "6. Run native result readiness before apply; capture output alone is not completion evidence."
+    ],
     "resultEntryChecklist": {
       "command": "npm run test:native-manual-result-entry-checklist",
       "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
@@ -370,6 +378,7 @@
     "preparation, capture, and finalization npm scripts exist in package.json",
     "capture command shell helper remains dry-run gated before adb-backed execution",
     "capture provenance checklist is surfaced in the capture phase before connected-device execution",
+    "capture provenance checklist is surfaced in the recommended session entrypoint",
     "phase-gated native/manual session helper commands are exposed for connected-device execution",
     "result-entry checklist command and artifacts are surfaced before guarded finalization",
     "current local native execution remains blocked by the no-device/no-local-unblocker state",

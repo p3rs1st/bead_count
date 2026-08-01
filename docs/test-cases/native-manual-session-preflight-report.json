@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T23:39:43.891Z",
+  "generatedAt": "2026-08-01T23:52:47.649Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "feb3694275a358ac24d5371d4196daaa6e1020882cdbc3b3387862270b3cf75b"
+      "sha256": "f3b0325f2f19ffa0c857c78329e765bf7469e9fd76895cea90d770fc9a75995e"
     },
     {
       "file": "package.json",
@@ -11,39 +11,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "e86d17285c659446226501f3ec5290130ba3d620c28681f1ae84740e3152f56a"
+      "sha256": "d4ea5a7f826a843e134d4017592eb7ee5e17bf1ba43dfd3754a2d7fbffd08624"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "a63ff35b9528d087a17bd0e95e19585a4751ada5ae9a6e9268022593015c9b6f"
+      "sha256": "bd4b94e082af3bd4b56d6330f1006e0af3beaf0213278d8842aaf686a6069916"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5c1f692de7013774e5bc14c1b1838a2feedf09a7e1ee0f996b6eb41a7ab7346a"
+      "sha256": "e6a5cc44436d53fa832e87ac0a37aec2b8bf6bb72b087ac32980c456bd4c740a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "81782fefb715a56621fffdb9a2a7e0a997cb3c2d92eb85cbbb7548cb50d147a7"
+      "sha256": "83f8c54a99a5923359d1ebd138cb2f552d36281c312b1ae0a71550e4b38d7a4c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "ee75362971d8dd0f866fa40a1aed7285cbfbcb6879a66a217944a51144ebca50"
+      "sha256": "a18a65f23edd416f2a0dc8326bfb6d924e926d3d4c78952b5f8d472b7074f9f0"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "4dd1bc584ff5b3602efa444ae1da45d4ddbeca4dd66c24b3dc01a1c9fd14807d"
+      "sha256": "a5dadbe886da485979e1a1492d74f24515fdb7129e79b24e4b2d6655829b46b8"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "0976d5c0a177c1ff3c16a229293fd4e8d331f09304211e21ad1b4684573321ca"
+      "sha256": "cdc59a4a998584d2795ba1813b66a5ec72bcbebb6f8eb1beaceeb18f3e54c53c"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "16719e6148ed43931ebc23730fbe957e1648b8d64d82c4298d340a386026eeec"
+      "sha256": "5a37810fa523626aef8333ecf5cb31efb5e9852634976ddaf67c18551080e550"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "d46a6e535b1319bac4118b057b3061610fb0e9ee8d451201c2ed00c30f4fb4b2"
+      "sha256": "7faec4215477a206ce4f58601211e3a7c05f87bd1ff25e6363362fe436617f30"
     }
   ],
   "passed": true,
@@ -173,6 +173,14 @@
       "bash docs/test-cases/native-manual-device-session.sh"
     ],
     "preflightCommand": "npm run test:native-manual-session-preflight",
+    "captureProvenanceChecklist": [
+      "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+      "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+      "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+      "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "6. Run native result readiness before apply; capture output alone is not completion evidence."
+    ],
     "resultEntryChecklist": {
       "command": "npm run test:native-manual-result-entry-checklist",
       "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
@@ -372,8 +380,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "e86d17285c659446226501f3ec5290130ba3d620c28681f1ae84740e3152f56a",
-      "lineCount": 253,
+      "sha256": "d4ea5a7f826a843e134d4017592eb7ee5e17bf1ba43dfd3754a2d7fbffd08624",
+      "lineCount": 260,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
