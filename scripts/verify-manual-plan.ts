@@ -747,11 +747,17 @@ const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, 
     onlineSerials.includes(activitySerial),
     `${caseId} foreground activity evidence must use the same online adb device serial`,
   );
+  assert.equal(
+    activitySerial,
+    focusSerial,
+    `${caseId} foreground focus and activity evidence must use the same adb device serial for ${artifactStemPath}`,
+  );
+  return focusSerial;
 };
 
 const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
   if (!mediaPath.endsWith(".png")) {
-    return;
+    return null;
   }
   const statusPath = caseScreenshotStatusPath(mediaPath);
   assert(existsInRepo(statusPath), `${caseId} passed native screenshot evidence must include ${statusPath}`);
@@ -769,11 +775,12 @@ const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: str
     `${caseId} passed native screenshot evidence must use the same online adb device serial for ${mediaPath}`,
   );
   assertOutputFingerprint(caseId, statusText, mediaPath, "passed native screenshot evidence");
+  return serial;
 };
 
 const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
   if (!mediaPath.endsWith(".mp4")) {
-    return;
+    return null;
   }
   const statusPath = caseVideoStatusPath(mediaPath);
   assert(existsInRepo(statusPath), `${caseId} passed native video evidence must include ${statusPath}`);
@@ -800,6 +807,7 @@ const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, 
     `${caseId} passed native video evidence must use the same adb serial for screenrecord and pull ${mediaPath}`,
   );
   assertOutputFingerprint(caseId, statusText, mediaPath, "passed native video evidence");
+  return recordSerial;
 };
 
 const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: string, onlineSerials: string[]) => {
@@ -830,6 +838,7 @@ const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: stri
   );
   assertOutputFingerprint(caseId, statusText, hierarchyPath, "passed UI hierarchy evidence");
   assertUiHierarchyEvidence(caseId, hierarchyPath);
+  return dumpSerial;
 };
 
 const RESPONSIVENESS_EVIDENCE_LABELS = ["recognition", "backup-import", "backup-export"] as const;
@@ -926,10 +935,25 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       result.evidence.includes(expectedArtifacts.foregroundActivityPath),
       `${result.caseId} passed evidence must include ${expectedArtifacts.label} foreground activity from capture command: ${expectedArtifacts.foregroundActivityPath}`,
     );
-    assertCaseForegroundEvidence(
+    const mediaSerial = expectedArtifacts.needsVideo
+      ? assertCaseNativeVideoStatusEvidence(result.caseId, expectedArtifacts.mediaPath, onlineSerials)
+      : assertCaseNativeScreenshotStatusEvidence(result.caseId, expectedArtifacts.mediaPath, onlineSerials);
+    assert(mediaSerial, `${result.caseId} passed capture command must expose media adb serial for ${expectedArtifacts.label}`);
+    const uiSerial = assertCaseUiHierarchyStatusEvidence(result.caseId, expectedArtifacts.uiHierarchyPath, onlineSerials);
+    const foregroundSerial = assertCaseForegroundEvidence(
       result.caseId,
       expectedArtifacts.uiHierarchyPath.slice(0, -"-ui.xml".length),
       onlineSerials,
+    );
+    assert.equal(
+      uiSerial,
+      mediaSerial,
+      `${result.caseId} passed capture evidence must use the same adb serial for media and UI hierarchy: ${expectedArtifacts.label}`,
+    );
+    assert.equal(
+      foregroundSerial,
+      mediaSerial,
+      `${result.caseId} passed capture evidence must use the same adb serial for media and foreground: ${expectedArtifacts.label}`,
     );
   }
   if (result.caseId === "human-visual-review") {

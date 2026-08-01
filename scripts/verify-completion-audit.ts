@@ -11244,6 +11244,7 @@ const requiredManualNegativeCases = [
   "passed-case-screenshot-status-stale-sha",
   "passed-case-foreground-focus-missing",
   "passed-case-foreground-wrong-app",
+  "passed-case-foreground-serial-mismatch",
   "passed-fake-mp4-evidence",
   "passed-mp4-status-missing",
   "passed-mp4-status-wrong-output",
@@ -11305,6 +11306,7 @@ assert(
     manualPlanVerifierSource.includes("caseForegroundFocusPath") &&
     manualPlanVerifierSource.includes("caseForegroundActivityPath") &&
     manualPlanVerifierSource.includes("foreground evidence must show com.anonymous.bead_count") &&
+    manualPlanVerifierSource.includes("passed capture evidence must use the same adb serial for media and foreground") &&
     manualPlanVerifierSource.includes("passed capture command CASE_ID mismatch") &&
     manualPlanVerifierSource.includes("passed evidence must include ${expectedArtifacts.label}"),
   "manual plan verifier must derive required media, media-status, foreground, UI hierarchy, and UI-status evidence from each capture command before accepting passed native/manual results",

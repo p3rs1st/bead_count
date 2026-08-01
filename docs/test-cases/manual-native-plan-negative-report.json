@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-01T00:31:50.053Z",
+  "generatedAt": "2026-08-01T00:38:04.298Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "930965e7f9659d28b3c423f27029bdd247c0fefb206acd156fc94d03b0243984"
+      "sha256": "40e9e59dd64e83c1db8c62c1448d3763dabb3842e58fadfcc7478c73cfe9fe30"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "5502e82900d72cff95544917dd6bc21db80045ece72a24d39021510052c82e08"
+      "sha256": "946358aa4b0408fa49d6eae6823611ee7c57d6cbff028fe535fbebd3f66c99b6"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 88,
+  "caseCount": 89,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1638:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1662:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -1267,6 +1267,28 @@
         "  actual: false,",
         "  expected: true,",
         "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-case-foreground-serial-mismatch",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed capture evidence must use the same adb serial for media and foreground",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 'emulator-5580',",
+        "  expected: 'emulator-5554',",
+        "  operator: 'strictEqual'",
         "}",
         "Node.js v22.16.0"
       ],

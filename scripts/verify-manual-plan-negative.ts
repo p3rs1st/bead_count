@@ -1931,6 +1931,39 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-case-foreground-serial-mismatch",
+    expectedError: /passed capture evidence must use the same adb serial for media and foreground/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
+        [
+          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+          "exitCode=0",
+          "signal=null",
+          "",
+          "stdout:",
+          "List of devices attached",
+          "emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+          "emulator-5580          device product:sdk_gphone64_x86_64 model:Pixel_7 device:emu64x transport_id:2",
+          "",
+          "stderr:",
+          "",
+        ].join("\n"),
+      );
+      const focusPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-focus.txt");
+      const activityPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-activity-top.txt");
+      writeFileSync(focusPath, wrappedForegroundFocusEvidence("emulator-5580"));
+      writeFileSync(activityPath, wrappedForegroundActivityEvidence("emulator-5580"));
+    },
+  },
+  {
     id: "passed-fake-mp4-evidence",
     expectedError: /MP4 evidence has invalid first box size|MP4 evidence is missing ftyp signature/,
     mutate: (results) => {
