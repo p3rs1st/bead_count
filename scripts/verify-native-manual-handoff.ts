@@ -128,6 +128,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-wrong-output-video-status-evidence",
   "reject-passed-candidate-with-serial-mismatch-video-status-evidence",
+  "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -183,6 +184,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-wrong-output-video-status-evidence",
   "reject-passed-candidate-with-serial-mismatch-video-status-evidence",
+  "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -1158,6 +1160,7 @@ assert(
     /passed invalid video evidence/.test(applyNegativeReport.limitation) &&
     /passed wrong output video status evidence/.test(applyNegativeReport.limitation) &&
     /passed serial mismatch video status evidence/.test(applyNegativeReport.limitation) &&
+    /passed pull serial mismatch video status evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(applyNegativeReport.limitation) &&
@@ -1216,6 +1219,7 @@ assert(
     /passed invalid video evidence/.test(readinessNegativeReport.limitation) &&
     /passed wrong output video status evidence/.test(readinessNegativeReport.limitation) &&
     /passed serial mismatch video status evidence/.test(readinessNegativeReport.limitation) &&
+    /passed pull serial mismatch video status evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(readinessNegativeReport.limitation) &&
