@@ -108,8 +108,11 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const run = (command: string, timeout = 15000): RunResult => {
-  const result = spawnSync("bash", ["-lc", command], {
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
+  const result = spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout,
@@ -121,7 +124,7 @@ const run = (command: string, timeout = 15000): RunResult => {
     },
   });
   return {
-    command,
+    command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
     stdoutTail: tail(result.stdout),
@@ -144,8 +147,9 @@ const parseHeaderLocation = (result: RunResult) =>
     .match(/^location:\s*(.+)$/im)?.[1]
     ?.trim() ?? "unknown";
 
-const javaVersion = run("java -version");
-const sdkPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
+const sdkmanagerPath = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "sdkmanager");
+const javaVersion = runCommand("java", ["-version"]);
+const sdkPackages = runCommand(sdkmanagerPath, [`--sdk_root=${SDK_ROOT}`, "--list_installed"], 30000);
 const wrapperProperties = readIfExists(WRAPPER_PATH);
 const rootBuildGradle = readIfExists(ROOT_BUILD_PATH);
 const appBuildGradle = readIfExists(APP_BUILD_PATH);
@@ -171,20 +175,33 @@ const releaseApkMetadata = releaseApkMetadataText
 const debugBuildLog = readIfExists(DEBUG_BUILD_LOG_PATH);
 const releaseBuildLog = readIfExists(RELEASE_BUILD_LOG_PATH);
 const manifestMergerReport = readIfExists(MANIFEST_MERGER_REPORT_PATH);
-const gradleDistributionHeaderProbe = run(
-  `curl -I --max-time 20 --connect-timeout 10 -sS ${GRADLE_DISTRIBUTION_URL}`,
+const gradleDistributionHeaderProbe = runCommand(
+  "curl",
+  ["-I", "--max-time", "20", "--connect-timeout", "10", "-sS", GRADLE_DISTRIBUTION_URL],
   25000,
 );
-const gradleDistributionFollowProbe = run(
+const gradleDistributionFollowProbe = runCommand(
+  "curl",
   [
-    "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null",
-    "-w 'http_code=%{http_code}\\nurl_effective=%{url_effective}\\nremote_ip=%{remote_ip}\\ntime_total=%{time_total}\\n'",
-    `-sS ${GRADLE_DISTRIBUTION_URL}`,
-  ].join(" "),
+    "-L",
+    "--max-time",
+    "20",
+    "--connect-timeout",
+    "10",
+    "--range",
+    "0-0",
+    "-o",
+    "/dev/null",
+    "-w",
+    "http_code=%{http_code}\nurl_effective=%{url_effective}\nremote_ip=%{remote_ip}\ntime_total=%{time_total}\n",
+    "-sS",
+    GRADLE_DISTRIBUTION_URL,
+  ],
   25000,
 );
-const githubReleaseHeaderProbe = run(
-  `curl -I --max-time 20 --connect-timeout 10 -sS ${GRADLE_GITHUB_REDIRECT_TARGET}`,
+const githubReleaseHeaderProbe = runCommand(
+  "curl",
+  ["-I", "--max-time", "20", "--connect-timeout", "10", "-sS", GRADLE_GITHUB_REDIRECT_TARGET],
   25000,
 );
 const partialGradleZipBytes = fileSizeIfExists(GRADLE_PARTIAL_ZIP_PATH);
