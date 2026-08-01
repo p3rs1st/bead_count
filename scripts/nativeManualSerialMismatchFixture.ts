@@ -1,0 +1,384 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { deflateSync } from "node:zlib";
+
+type ManualResult = {
+  caseId: string;
+  status: "pending" | "blocked" | "failed" | "passed";
+  tester: string;
+  executedAt: string;
+  environment: string;
+  evidence: string[];
+  captureCommands?: string[];
+  requiredEvidenceChecklist?: string[];
+  requiredStepChecklist?: string[];
+  expectedResultChecklist?: string[];
+  requiredOutcomeNotes?: string[];
+  observations: string;
+};
+
+type ManualResults = {
+  schemaVersion: number;
+  updatedAt: string;
+  summary: {
+    overallStatus: "pending" | "blocked" | "failed" | "passed";
+    completionClaim: string;
+    testedBy: string;
+    executionWindow: string;
+    environments: string[];
+  };
+  results: ManualResult[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
+const DEVICE_EVIDENCE_REPO_DIR = "docs/test-cases/native-device-evidence";
+const DRAFT_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const CASE_ID = "native-pattern-generated-grid";
+const MEDIA_SERIAL = "emulator-5554";
+const FOREGROUND_SERIAL = "emulator-5580";
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
+const BASE_DEVICE_EVIDENCE = [
+  `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/current-ui.xml`,
+];
+const CASE_CAPTURE_EVIDENCE = [
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-focus.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-activity-top.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-ui.xml`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail.png`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-focus.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-activity-top.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-ui.xml`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-ui-hierarchy-status.txt`,
+];
+const originalEvidence = new Map<string, Buffer | null>();
+
+const crcTable = Array.from({ length: 256 }, (_, index) => {
+  let value = index;
+  for (let bit = 0; bit < 8; bit += 1) {
+    value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
+  }
+  return value >>> 0;
+});
+const crc32 = (buffer: Buffer) => {
+  let crc = 0xffffffff;
+  for (const byte of buffer) {
+    crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+};
+const rememberEvidencePath = (absolutePath: string) => {
+  if (!originalEvidence.has(absolutePath)) {
+    originalEvidence.set(absolutePath, existsSync(absolutePath) ? readFileSync(absolutePath) : null);
+  }
+};
+const pngChunk = (type: string, data: Buffer) => {
+  const typeBuffer = Buffer.from(type, "ascii");
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length, 0);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([typeBuffer, data])), 0);
+  return Buffer.concat([length, typeBuffer, data, crc]);
+};
+const writeSubstantivePng = (filePath: string) => {
+  rememberEvidencePath(filePath);
+  const width = 36;
+  const height = 36;
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  const rows = Array.from({ length: height }, (_, y) => {
+    const pixels = Buffer.alloc(width * 4);
+    for (let x = 0; x < width; x += 1) {
+      const offset = x * 4;
+      pixels[offset] = (x * 7 + y * 11) % 256;
+      pixels[offset + 1] = (x * 13 + 60) % 256;
+      pixels[offset + 2] = (y * 17 + 90) % 256;
+      pixels[offset + 3] = 255;
+    }
+    return Buffer.concat([Buffer.from([0]), pixels]);
+  });
+  writeFileSync(
+    filePath,
+    Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", deflateSync(Buffer.concat(rows))), pngChunk("IEND", Buffer.alloc(0))]),
+  );
+};
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    const absolutePath = path.join(process.cwd(), relativePath);
+    assert(existsSync(absolutePath), `app source fingerprint file is missing: ${relativePath}`);
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(absolutePath));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const outputFingerprintLines = (relativePath: string) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256Path(absolutePath)}`];
+};
+const devicePropsCommand = (serial: string) =>
+  `/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell 'getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi'`;
+const writeTextEvidence = (relativePath: string, lines: string[]) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  rememberEvidencePath(absolutePath);
+  mkdirSync(path.dirname(absolutePath), { recursive: true });
+  writeFileSync(absolutePath, `${lines.join("\n")}\n`);
+};
+const writeUiHierarchyEvidence = (relativePath: string, label: string) =>
+  writeTextEvidence(relativePath, [
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>',
+    '<hierarchy rotation="0">',
+    `  <node index="0" text="${label}" resource-id="com.anonymous.bead_count:id/${label}" content-desc="${label}" />`,
+    "</hierarchy>",
+  ]);
+const writeScreenshotStatusEvidence = (relativePath: string, serial = MEDIA_SERIAL) =>
+  writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenshot-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} exec-out screencap -p > ${relativePath}`,
+    "exitCode=0",
+    "signal=null",
+    ...outputFingerprintLines(relativePath),
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+const writeUiHierarchyStatusEvidence = (relativePath: string, serial = MEDIA_SERIAL) => {
+  const devicePath = `/sdcard/Download/bead-count-test-fixtures/${path.basename(relativePath)}`;
+  writeTextEvidence(`${relativePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell uiautomator dump ${devicePath}`,
+    "exitCode=0",
+    "signal=null",
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} pull ${devicePath} ${relativePath}`,
+    "pullExitCode=0",
+    "pullSignal=null",
+    ...outputFingerprintLines(relativePath),
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+};
+const writeBaseScreenshotStatusEvidence = () =>
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/screenshot-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} exec-out screencap -p > ${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`,
+    "exitCode=0",
+    "signal=null",
+    ...outputFingerprintLines(`${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`),
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+const writeBaseUiHierarchyStatusEvidence = () => {
+  const relativePath = `${DEVICE_EVIDENCE_REPO_DIR}/current-ui.xml`;
+  const devicePath = "/sdcard/Download/bead-count-test-fixtures/current-ui.xml";
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/ui-hierarchy-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} shell uiautomator dump ${devicePath}`,
+    "exitCode=0",
+    "signal=null",
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} pull ${devicePath} ${relativePath}`,
+    "pullExitCode=0",
+    "pullSignal=null",
+    ...outputFingerprintLines(relativePath),
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+};
+const writeForegroundEvidence = (relativeMediaPath: string) => {
+  const stem = relativeMediaPath.slice(0, -path.extname(relativeMediaPath).length);
+  writeTextEvidence(`${stem}-focus.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${FOREGROUND_SERIAL} shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "mCurrentFocus=Window{123 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+    "mFocusedApp=ActivityRecord{456 u0 com.anonymous.bead_count/.MainActivity t1}",
+    "",
+    "stderr:",
+  ]);
+  writeTextEvidence(`${stem}-activity-top.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${FOREGROUND_SERIAL} shell dumpsys activity top | head -120`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "ACTIVITY com.anonymous.bead_count/.MainActivity 123 pid=456",
+    "mResumedActivity: ActivityRecord{456 u0 com.anonymous.bead_count/.MainActivity t1}",
+    "",
+    "stderr:",
+  ]);
+};
+const writeCaseCaptureEvidence = (label: string) => {
+  const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}.png`;
+  const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}-ui.xml`;
+  writeSubstantivePng(path.join(process.cwd(), mediaPath));
+  writeScreenshotStatusEvidence(mediaPath);
+  writeForegroundEvidence(mediaPath);
+  writeUiHierarchyEvidence(uiPath, `${CASE_ID}-${label}`);
+  writeUiHierarchyStatusEvidence(uiPath);
+};
+const writeBaseEvidence = () => {
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`, [
+    "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "List of devices attached",
+    "emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+    "emulator-5580          device product:sdk_gphone64_x86_64 model:Pixel_7 device:emu64x transport_id:2",
+    "",
+    "stderr:",
+  ]);
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/device-props.txt`, [
+    `$ ${devicePropsCommand(MEDIA_SERIAL)}`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "Google",
+    "Pixel 6",
+    "15",
+    "35",
+    "x86_64",
+    "",
+    "stderr:",
+  ]);
+  writeSubstantivePng(path.join(process.cwd(), `${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`));
+  writeBaseScreenshotStatusEvidence();
+  writeUiHierarchyEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/current-ui.xml`, "current-ui");
+  writeBaseUiHierarchyStatusEvidence();
+};
+const writeCaseNotes = (fingerprint: string) => {
+  const evidence = [
+    ...BASE_DEVICE_EVIDENCE,
+    `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
+    ...CASE_CAPTURE_EVIDENCE,
+  ];
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`, [
+    "Tester: negative verifier",
+    "Executed at: 2026-07-30T00:00:00Z",
+    `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${fingerprint}`,
+    "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+    "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.",
+    "Reviewed evidence files:",
+    ...evidence,
+    "E1: Device or simulator platform and OS version",
+    "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
+    "E3: Screenshot and UI hierarchy of pattern detail counts",
+    "E4: Tester notes on responsiveness",
+    "S1: Run the Expo app on a native simulator or real device.",
+    "S2: Open Patterns and choose the generated grid JPEG from the image picker.",
+    "S3: Watch the import while recognition is running.",
+    "S4: Open the imported pattern detail after success.",
+    "R1: A visible busy label appears while selecting or recognizing the image.",
+    "R2: Recognition completes without an app freeze or native crash.",
+    "R3: The result shows success with method or note for grid-color-count.",
+    "R4: Recognized counts include F2=40, B2=30, and C5=15.",
+    "Q1: Record the observed recognition method, including grid-color-count if the case passed.",
+    "Q2: Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+    "Q3: Record the busy state, or explain why recognition completed too quickly to capture it.",
+    "Q4: Record responsiveness notes during recognition.",
+  ]);
+};
+const collectTemporaryEvidencePaths = () =>
+  [
+    ...BASE_DEVICE_EVIDENCE,
+    ...CASE_CAPTURE_EVIDENCE,
+    `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
+    `${DEVICE_EVIDENCE_REPO_DIR}/current-screen-screenshot-status.txt`,
+    `${DEVICE_EVIDENCE_REPO_DIR}/current-ui-hierarchy-status.txt`,
+  ].map((relativePath) => path.join(process.cwd(), relativePath));
+
+export const cleanupNativeManualSerialMismatchFixture = () => {
+  for (const absolutePath of collectTemporaryEvidencePaths()) {
+    if (!originalEvidence.has(absolutePath)) {
+      continue;
+    }
+    const original = originalEvidence.get(absolutePath);
+    if (original === null || original === undefined) {
+      rmSync(absolutePath, { force: true });
+    } else {
+      mkdirSync(path.dirname(absolutePath), { recursive: true });
+      writeFileSync(absolutePath, original);
+    }
+  }
+  originalEvidence.clear();
+};
+
+export const writeNativeManualSerialMismatchFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  const fingerprint = buildAppSourceFingerprint();
+  writeBaseEvidence();
+  writeCaseCaptureEvidence("busy");
+  writeCaseCaptureEvidence("detail");
+  writeCaseNotes(fingerprint);
+
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === CASE_ID);
+  assert(draftResult, `${CASE_ID} draft result is missing`);
+  assert(targetResult, `${CASE_ID} live result is missing`);
+
+  const passedEnvironment =
+    `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${fingerprint}`;
+  const passedEvidence = [
+    ...BASE_DEVICE_EVIDENCE,
+    `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
+    ...CASE_CAPTURE_EVIDENCE,
+  ];
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but foreground capture evidence uses a different adb serial.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:00:00Z",
+    environment: passedEnvironment,
+    evidence: passedEvidence,
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because foreground capture evidence uses a different adb serial.",
+  } satisfies ManualResult);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};

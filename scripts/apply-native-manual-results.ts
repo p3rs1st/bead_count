@@ -109,7 +109,13 @@ const buildSourceSnapshots = () =>
     sha256: sha256File(path.join(process.cwd(), relativePath)),
   }));
 
-const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const commandTail = (value: string) => {
+  const lines = value.trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length <= 24) {
+    return lines;
+  }
+  return [...lines.slice(0, 8), "...", ...lines.slice(-15)];
+};
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before applying manual results");
 const blockedQueueCases = queueReport.caseQueue

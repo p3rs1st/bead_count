@@ -1,17 +1,21 @@
 {
-  "generatedAt": "2026-08-01T00:38:36.620Z",
+  "generatedAt": "2026-08-01T00:59:08.809Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "aae5e2f050d2dc2d4ec09ab7235ac8bafe6bcdb1a44df0996819be1d3b4ffa18"
+      "sha256": "0cda096f5c1098272b339051d9af72d25eb6b0f771f6aeedb781948f584de84c"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "358c4f9c94ddbeefa628088a72bf026f68c9273e90785ead63c0c6d63535e657"
+      "sha256": "d7a113b4d5fccd6c428901f49a93a30e4ab8dd0d958b35816b94531ece0cf376"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
       "sha256": "946358aa4b0408fa49d6eae6823611ee7c57d6cbff028fe535fbebd3f66c99b6"
+    },
+    {
+      "file": "scripts/nativeManualSerialMismatchFixture.ts",
+      "sha256": "c22305bc8f9b1c3f882c1ae515a7e79d410ba844ba6680fd510c720a2265a910"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -33,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 23,
+  "caseCount": 24,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -476,6 +480,28 @@
       "passed": true
     },
     {
+      "id": "reject-passed-candidate-with-serial-mismatched-capture-evidence",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-serial-mismatch-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "manual native result candidate failed verification",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/blocked-by-missing-artifact-files-candidate.json",
       "exitCode": 1,
@@ -543,5 +569,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
 }

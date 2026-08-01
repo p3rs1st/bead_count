@@ -3,11 +3,16 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import {
+  cleanupNativeManualSerialMismatchFixture,
+  writeNativeManualSerialMismatchFixture,
+} from "./nativeManualSerialMismatchFixture";
 
 type NegativeCase = {
   id: string;
   candidatePath: string;
   expectedError: RegExp;
+  expectedValidationError?: RegExp;
   prepare?: () => void;
   forcePostcheckFailure?: boolean;
   expectRolledBackReport?: boolean;
@@ -33,6 +38,7 @@ const buildSourceSnapshots = () =>
     "scripts/verify-native-manual-result-apply-negative.ts",
     "scripts/apply-native-manual-results.ts",
     "scripts/verify-manual-plan.ts",
+    "scripts/nativeManualSerialMismatchFixture.ts",
     "docs/test-cases/manual-native-results.json",
     "docs/test-cases/manual-native-results.template.json",
     "docs/test-cases/manual-native-results.device-draft.json",
@@ -71,6 +77,7 @@ const blockedByMissingArtifactFilesCandidatePath = path.join(TEMP_DIR, "blocked-
 const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
 const passedMissingQueueEvidenceCandidatePath = path.join(TEMP_DIR, "passed-missing-queue-evidence-candidate.json");
 const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
+const passedWithSerialMismatchCandidatePath = path.join(TEMP_DIR, "passed-with-serial-mismatch-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
@@ -506,6 +513,16 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-passed-candidate-with-serial-mismatched-capture-evidence",
+    candidatePath: passedWithSerialMismatchCandidatePath,
+    expectedError: /manual native result candidate failed verification/,
+    expectedValidationError: /passed capture evidence must use the same adb serial for media and foreground/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeNativeManualSerialMismatchFixture(passedWithSerialMismatchCandidatePath);
+    },
+  },
+  {
     id: "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
     candidatePath: blockedByMissingArtifactFilesCandidatePath,
     expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
@@ -546,6 +563,7 @@ let caseResults: Array<{
 
 try {
   caseResults = negativeCases.map((negativeCase) => {
+    cleanupNativeManualSerialMismatchFixture();
     cleanupPlaceholderCaptureArtifacts();
     writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
     negativeCase.prepare?.();
@@ -580,6 +598,20 @@ try {
       assert.equal(applyReport.rolledBack, true, `${negativeCase.id} must record rollback`);
       assert(/rolled back/.test(applyReport.rejectionReason), `${negativeCase.id} must record rollback rejection reason`);
     }
+    if (negativeCase.expectedValidationError) {
+      const applyReport = JSON.parse(readFileSync(APPLY_REPORT_PATH, "utf8")) as {
+        validationStdoutTail?: string[];
+        validationStderrTail?: string[];
+      };
+      const validationOutput = [
+        ...(applyReport.validationStdoutTail ?? []),
+        ...(applyReport.validationStderrTail ?? []),
+      ].join("\n");
+      assert(
+        negativeCase.expectedValidationError.test(validationOutput),
+        `${negativeCase.id} apply report must include expected manual-plan validation error`,
+      );
+    }
 
     return {
       id: negativeCase.id,
@@ -594,6 +626,7 @@ try {
   });
 } finally {
   writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
+  cleanupNativeManualSerialMismatchFixture();
   cleanupPlaceholderCaptureArtifacts();
   rmSync(TEMP_DIR, { recursive: true, force: true });
 }
@@ -665,7 +698,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

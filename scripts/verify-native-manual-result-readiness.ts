@@ -106,7 +106,13 @@ const sourceSnapshotPaths = [
 const sha256File = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256RepoFile = (relativePath: string) => sha256File(path.join(process.cwd(), relativePath));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
-const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const commandTail = (value: string) => {
+  const lines = value.trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length <= 24) {
+    return lines;
+  }
+  return [...lines.slice(0, 8), "...", ...lines.slice(-15)];
+};
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const unique = (values: string[]) => Array.from(new Set(values));
 const isRepoRelativePath = (relativePath: string) =>

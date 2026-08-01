@@ -1262,6 +1262,7 @@ const requiredApplyNegativeCases = [
   "rollback-after-postcheck-failure",
   "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
+  "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -1279,7 +1280,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",

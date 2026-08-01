@@ -1025,6 +1025,7 @@ const expectedNativeManualResultReadinessNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-manual-plan.ts",
+  "scripts/nativeManualSerialMismatchFixture.ts",
   "docs/test-cases/manual-native-results.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -1044,6 +1045,7 @@ const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-manual-plan.ts",
+  "scripts/nativeManualSerialMismatchFixture.ts",
   "docs/test-cases/manual-native-results.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -8173,7 +8175,7 @@ assert.equal(
 );
 assert.equal(
   nativeManualRunbookReport.apply.negativeCaseCount,
-  23,
+  24,
   "native manual runbook result apply negative coverage count changed unexpectedly",
 );
 assert.equal(nativeManualRunbookReport.apply.status, nativeManualResultApplyReport.status, "native manual runbook apply status mismatch");
@@ -9942,6 +9944,7 @@ const requiredReadinessNegativeCases = [
   "reject-incomplete-candidate-with-complete-queue",
   "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
+  "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -9973,6 +9976,14 @@ assert(
       /candidate passed result evidence must be produced by the native\\\/manual execution queue/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence outside the execution queue",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-serial-mismatched-capture-evidence" &&
+      /manual native result candidate failed verification/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover passed capture evidence with mismatched adb serials",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -10013,6 +10024,7 @@ assert(
     /capture-artifact-file-missing/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence missing required native\/manual execution queue artifacts/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence outside the native\/manual execution queue/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed capture evidence with mismatched adb serials/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),
   "native manual result readiness negative limitation must keep invalid-candidate boundary explicit",
@@ -10468,6 +10480,7 @@ const requiredApplyNegativeCases = [
   "rollback-after-postcheck-failure",
   "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
+  "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -10500,13 +10513,21 @@ assert(
   ),
   "native manual result apply negative report must cover passed evidence outside the execution queue",
 );
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-serial-mismatched-capture-evidence" &&
+      /manual native result candidate failed verification/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover passed capture evidence with mismatched adb serials",
+);
 assert.equal(
   nativeManualResultApplyNegativeReport.finalApplyReport,
   "docs/test-cases/native-manual-result-apply-report.json",
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
