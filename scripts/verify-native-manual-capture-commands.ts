@@ -164,6 +164,22 @@ const scriptLines = [
   "  done",
   "}",
   "",
+  "ensure_device_evidence_ready() {",
+  "  echo \"Refreshing base native device evidence before capture.\"",
+  "  npm run test:native-device-evidence",
+  "  node <<'NODE'",
+  "const report = require('./docs/test-cases/native-device-evidence-report.json');",
+  "if (!report?.assessment?.deviceEvidenceReady) {",
+  "  const result = report?.assessment?.result || 'unknown_device_evidence_status';",
+  "  const reason = report?.assessment?.reason || 'native device evidence report did not explain the blocked state';",
+  "  console.error(`Native device evidence is not ready before capture: ${result}. ${reason}`);",
+  "  console.error('Foreground com.anonymous.bead_count on a connected device, then rerun capture.');",
+  "  process.exit(1);",
+  "}",
+  "console.log(`Native device evidence ready before capture on ${report.selectedSerial || 'unknown-serial'}.`);",
+  "NODE",
+  "}",
+  "",
   "execute_matched_commands() {",
   "  local command",
   "  for command in \"${MATCHED_COMMANDS[@]}\"; do",
@@ -218,6 +234,7 @@ const scriptLines = [
   '    echo "Native/manual capture preflight finished without executing adb capture."',
   "    exit 0",
   "  fi",
+  "  ensure_device_evidence_ready",
   "  execute_matched_commands",
   "fi",
   "echo \"Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results.\"",
@@ -240,8 +257,11 @@ assert(
     scriptText.includes("Ready to capture:") &&
     scriptText.includes("CAPTURE_VALIDATE_ONLY=1") &&
     scriptText.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
+    scriptText.includes("ensure_device_evidence_ready") &&
+    scriptText.includes("npm run test:native-device-evidence") &&
+    scriptText.includes("deviceEvidenceReady") &&
     scriptText.includes("No native/manual capture commands matched filters"),
-  "capture command script must expose case and label filters, preflight execution, optional per-capture confirmation, and reject zero-match filters",
+  "capture command script must expose case and label filters, preflight execution, a device-evidence gate, optional per-capture confirmation, and reject zero-match filters",
 );
 for (const checklistItem of captureProvenanceChecklist) {
   assert(scriptText.includes(checklistItem), `capture command script must include provenance checklist item: ${checklistItem}`);
@@ -386,6 +406,8 @@ const report = {
     executionGate: "RUN_NATIVE_CAPTURE_COMMANDS=1",
     executionPreflightOnlyGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     perCaptureConfirmationGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+    deviceEvidenceGate: "npm run test:native-device-evidence",
+    deviceEvidenceReadyCheck: "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
     captureProvenanceChecklist: captureProvenanceChecklistLines,
   },
@@ -426,6 +448,7 @@ const report = {
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
+    "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",

@@ -1162,6 +1162,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
+  "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
@@ -5005,6 +5006,8 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     executionGate: string;
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
+    deviceEvidenceGate: string;
+    deviceEvidenceReadyCheck: string;
     filters: string[];
     captureProvenanceChecklist: string[];
   };
@@ -10471,6 +10474,16 @@ assert.equal(
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
   "native manual capture script per-capture confirmation gate changed unexpectedly",
 );
+assert.equal(
+  nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
+  "npm run test:native-device-evidence",
+  "native manual capture script device evidence gate changed unexpectedly",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
+  "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
+  "native manual capture script device evidence readiness check changed unexpectedly",
+);
 assert.deepEqual(
   nativeManualCaptureCommandsReport.script.filters,
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
@@ -10679,6 +10692,10 @@ assert(
     nativeManualCaptureCommandScript.includes("Ready to capture:") &&
     nativeManualCaptureCommandScript.includes("CAPTURE_VALIDATE_ONLY=1") &&
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
+    nativeManualCaptureCommandScript.includes("ensure_device_evidence_ready") &&
+    nativeManualCaptureCommandScript.includes("npm run test:native-device-evidence") &&
+    nativeManualCaptureCommandScript.includes("deviceEvidenceReady") &&
+    nativeManualCaptureCommandScript.includes("Native device evidence is not ready before capture") &&
     nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&
     nativeManualCaptureCommandScript.includes("Capture provenance checklist") &&
     nativeManualCaptureCommandScript.includes("selected adb serial matches the device used for every artifact") &&

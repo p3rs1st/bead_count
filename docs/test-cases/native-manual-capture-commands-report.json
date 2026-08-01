@@ -1,25 +1,27 @@
 {
-  "generatedAt": "2026-08-01T15:42:25.194Z",
+  "generatedAt": "2026-08-01T15:49:30.585Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "8886fbad99dd22dc93c25c2ee8a08300a5bcd62b8d039b51eb29876edd8c8f10"
+      "sha256": "3298f8925918aac8ab9fdf2eaf2957c75a8a3b5f7020f8dc38eebafcc4e5cd5c"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "ede526e1d0ce5bd7ca30d703e2a7b7051016ee913b43bcbd62d30d18459d7b8e"
+      "sha256": "e68a01e87d7973d57af26351108d2f866cad6f9f7aa22000135aa21d3aaf4398"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "05433369549a843c2288ed0f28f634a39cd60af5e8001d7a5c27298e3032f94a",
-    "lineCount": 294,
+    "sha256": "5b5db138e35283f2ebc9b0c78ce21a4448435d085b4a1ca4bfb667a2778a68a0",
+    "lineCount": 311,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     "perCaptureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+    "deviceEvidenceGate": "npm run test:native-device-evidence",
+    "deviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "filters": [
       "CAPTURE_CASE_ID",
       "CAPTURE_LABEL_FILTER"
@@ -282,6 +284,7 @@
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
+    "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"

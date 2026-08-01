@@ -65,6 +65,22 @@ preflight_matched_commands() {
   done
 }
 
+ensure_device_evidence_ready() {
+  echo "Refreshing base native device evidence before capture."
+  npm run test:native-device-evidence
+  node <<'NODE'
+const report = require('./docs/test-cases/native-device-evidence-report.json');
+if (!report?.assessment?.deviceEvidenceReady) {
+  const result = report?.assessment?.result || 'unknown_device_evidence_status';
+  const reason = report?.assessment?.reason || 'native device evidence report did not explain the blocked state';
+  console.error(`Native device evidence is not ready before capture: ${result}. ${reason}`);
+  console.error('Foreground com.anonymous.bead_count on a connected device, then rerun capture.');
+  process.exit(1);
+}
+console.log(`Native device evidence ready before capture on ${report.selectedSerial || 'unknown-serial'}.`);
+NODE
+}
+
 execute_matched_commands() {
   local command
   for command in "${MATCHED_COMMANDS[@]}"; do
@@ -289,6 +305,7 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" == "1" ]]; then
     echo "Native/manual capture preflight finished without executing adb capture."
     exit 0
   fi
+  ensure_device_evidence_ready
   execute_matched_commands
 fi
 echo "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
