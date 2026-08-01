@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T17:44:43.172Z",
+  "generatedAt": "2026-08-01T17:51:50.827Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "dced0f3f32cad4e15b6ececd1f84d4a45cc016964ac3e685c39801185ba01330"
+      "sha256": "0fa08a5bdc30075e47ce5a17fb1d4aee3947e198f2423ea0ccac116cc800d7a5"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "4b95024516e10008db75fc6ad7389a558e15bb746f842fc698506303aa61166e"
+      "sha256": "18e3dd707c1dac0adbb9cbf7c35fffd3b4d791e83b4a861380187ea8920afbe1"
     }
   ],
   "passed": true,
@@ -213,7 +213,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "4b95024516e10008db75fc6ad7389a558e15bb746f842fc698506303aa61166e"
+    "sha256": "18e3dd707c1dac0adbb9cbf7c35fffd3b4d791e83b4a861380187ea8920afbe1"
   },
   "limitation": "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
 }

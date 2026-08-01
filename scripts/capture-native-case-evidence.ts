@@ -678,8 +678,8 @@ if (!selectedCaseId) {
     },
   };
 } else {
-  const shell = (command: string, timeout = 15000) => runCommand(ADB, ["-s", selectedSerial, "shell", command], timeout);
-  const packagePath = shell(`pm path ${PACKAGE_NAME}`);
+  const shellArgs = (...args: string[]) => ["-s", selectedSerial, "shell", ...args];
+  const packagePath = runCommand(ADB, shellArgs("pm", "path", PACKAGE_NAME), 15000);
   const currentFocus = filteredOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "window"], 15000), FOCUS_FILTER);
   const topActivity = headOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "activity", "top"], 15000), 120);
   const logcat = filteredLogcatResult(["-s", selectedSerial, "logcat", "-d", "-t", "300"], 15000);
@@ -691,7 +691,7 @@ if (!selectedCaseId) {
   const deviceUiHierarchyPath = `/sdcard/Download/bead-count-test-fixtures/${artifactStem}-ui.xml`;
   const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, `${artifactStem}-ui.xml`);
   const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
-  shell(`rm -f ${shellQuote(deviceUiHierarchyPath)}`, 5000);
+  runCommand(ADB, shellArgs("rm", "-f", deviceUiHierarchyPath), 5000);
   const uiDumpResult = runCommand(ADB, ["-s", selectedSerial, "shell", "uiautomator", "dump", deviceUiHierarchyPath], 15000);
   const uiPullResult =
     uiDumpResult.exitCode === 0
@@ -706,7 +706,7 @@ if (!selectedCaseId) {
           stderrTail: ["Skipped because uiautomator dump did not exit successfully."],
         };
   const uiHierarchy = uiHierarchyArtifact(uiHierarchyRelativePath);
-  const gfxinfoResult = shell(`dumpsys gfxinfo ${PACKAGE_NAME}`, 15000);
+  const gfxinfoResult = runCommand(ADB, shellArgs("dumpsys", "gfxinfo", PACKAGE_NAME), 15000);
   let video: VideoArtifact | undefined;
   let videoStatusArtifact: string | undefined;
   let videoArtifactPath: string | undefined;
@@ -719,7 +719,7 @@ if (!selectedCaseId) {
     } catch {
       // The target file usually does not exist before capture.
     }
-    shell(`rm -f ${shellQuote(deviceVideoPath)}`, 5000);
+    runCommand(ADB, shellArgs("rm", "-f", deviceVideoPath), 5000);
     const screenrecordResult = runCommand(
       ADB,
       ["-s", selectedSerial, "shell", "screenrecord", "--time-limit", String(captureVideoSeconds), deviceVideoPath],

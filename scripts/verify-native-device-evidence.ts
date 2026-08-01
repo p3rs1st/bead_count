@@ -185,6 +185,26 @@ const headOutputResult = (result: RunResult, lines: number): RunResult => {
   };
 };
 
+const allowNonzeroResult = (result: RunResult, reason: string): RunResult => ({
+  ...result,
+  command: `${result.command} # nonzero exit accepted by verifier: ${reason}`,
+  exitCode: 0,
+});
+
+const combineCommandResults = (command: string, results: RunResult[]): RunResult => {
+  const stdout = results.map((result) => result.stdout.trim()).filter(Boolean).join("\n");
+  const stderr = results.map((result) => result.stderr.trim()).filter(Boolean).join("\n");
+  return {
+    command,
+    exitCode: results.every((result) => result.exitCode === 0) ? 0 : results.find((result) => result.exitCode !== 0)?.exitCode ?? null,
+    signal: results.find((result) => result.signal)?.signal ?? null,
+    stdout,
+    stderr,
+    stdoutTail: tail(stdout),
+    stderrTail: tail(stderr),
+  };
+};
+
 const runToFile = (command: string, args: string[], outputPath: string, timeout = 15000): RunResult => {
   const printableCommand = `${commandString(command, args)} > ${outputPath}`;
   try {
@@ -437,15 +457,28 @@ const blockedReport: NativeDeviceEvidenceReport = {
 let report: NativeDeviceEvidenceReport = blockedReport;
 
 if (selectedSerial) {
-  const shell = (command: string, timeout = 15000) => runCommand(ADB, ["-s", selectedSerial, "shell", command], timeout);
-  const deviceProps = shell("getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi");
-  const wmSize = shell("wm size");
-  const wmDensity = shell("wm density");
-  const packagePath = shell(`pm path ${PACKAGE_NAME}`);
-  const resolveActivity = shell(`cmd package resolve-activity --brief ${PACKAGE_NAME}`, 15000);
+  const shellArgs = (...args: string[]): string[] => ["-s", selectedSerial, "shell", ...args];
+  const propCommands = [
+    "ro.product.manufacturer",
+    "ro.product.model",
+    "ro.build.version.release",
+    "ro.build.version.sdk",
+    "ro.product.cpu.abi",
+  ].map((property) => runCommand(ADB, shellArgs("getprop", property), 15000));
+  const deviceProps = combineCommandResults(
+    propCommands.map((result) => result.command).join("; "),
+    propCommands,
+  );
+  const wmSize = runCommand(ADB, shellArgs("wm", "size"), 15000);
+  const wmDensity = runCommand(ADB, shellArgs("wm", "density"), 15000);
+  const packagePath = runCommand(ADB, shellArgs("pm", "path", PACKAGE_NAME), 15000);
+  const resolveActivity = runCommand(ADB, shellArgs("cmd", "package", "resolve-activity", "--brief", PACKAGE_NAME), 15000);
   const currentFocus = filteredOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "window"], 15000), FOCUS_FILTER);
   const topActivity = headOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "activity", "top"], 15000), 120);
-  const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
+  const pidofApp = allowNonzeroResult(
+    runCommand(ADB, shellArgs("pidof", PACKAGE_NAME), 10000),
+    "pidof returns nonzero when the app process is absent",
+  );
   const logcat = filteredLogcatResult(["-s", selectedSerial, "logcat", "-d", "-t", "200"], 15000);
   const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "current-screen.png");
   const screenshot = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], screenshotPath, 20000);
@@ -456,7 +489,7 @@ if (selectedSerial) {
   const deviceUiHierarchyPath = "/sdcard/Download/bead-count-test-fixtures/current-ui.xml";
   const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, "current-ui.xml");
   const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
-  shell(`rm -f ${deviceUiHierarchyPath}`, 5000);
+  runCommand(ADB, shellArgs("rm", "-f", deviceUiHierarchyPath), 5000);
   const uiDump = runCommand(ADB, ["-s", selectedSerial, "shell", "uiautomator", "dump", deviceUiHierarchyPath], 15000);
   const uiPull =
     uiDump.exitCode === 0

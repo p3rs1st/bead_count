@@ -176,6 +176,12 @@ const headOutputResult = (result: RunResult, lines: number): RunResult => {
   };
 };
 
+const allowNonzeroResult = (result: RunResult, reason: string): RunResult => ({
+  ...result,
+  command: `${result.command} # nonzero exit accepted by verifier: ${reason}`,
+  exitCode: 0,
+});
+
 const runToFile = (command: string, args: string[], outputPath: string, timeout = 15000): RunResult => {
   const printableCommand = `${commandString(command, args)} > ${outputPath}`;
   try {
@@ -359,13 +365,15 @@ if (!apkPresent) {
     },
   };
 } else {
-  const shell = (command: string, timeout = 15000) => runCommand(ADB, ["-s", selectedSerial, "shell", command], timeout);
   const install = runCommand(ADB, ["-s", selectedSerial, "install", "-r", "-d", apkPath], 180000);
-  const launch = shell(`am start -W -n ${MAIN_ACTIVITY}`, 30000);
-  const packagePath = shell(`pm path ${PACKAGE_NAME}`);
+  const launch = runCommand(ADB, ["-s", selectedSerial, "shell", "am", "start", "-W", "-n", MAIN_ACTIVITY], 30000);
+  const packagePath = runCommand(ADB, ["-s", selectedSerial, "shell", "pm", "path", PACKAGE_NAME], 15000);
   const currentFocus = filteredOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "window"], 15000), FOCUS_FILTER);
   const topActivity = headOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "activity", "top"], 15000), 120);
-  const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
+  const pidofApp = allowNonzeroResult(
+    runCommand(ADB, ["-s", selectedSerial, "shell", "pidof", PACKAGE_NAME], 10000),
+    "pidof returns nonzero when the app process is absent",
+  );
   const logcat = filteredLogcatResult(["-s", selectedSerial, "logcat", "-d", "-t", "250"], 15000);
   const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "native-app-launch-prep.png");
   const screenshotResult = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], screenshotPath, 20000);
