@@ -128,6 +128,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
+  "reject-passed-candidate-with-invalid-device-props-evidence",
   "reject-missing-candidate",
 ] as const;
 const REQUIRED_READINESS_NEGATIVE_CASES = [
@@ -173,6 +174,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
+  "reject-passed-candidate-with-invalid-device-props-evidence",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -1138,6 +1140,7 @@ assert(
     /passed invalid video evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(applyNegativeReport.limitation) &&
+    /passed invalid device props evidence/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -1186,6 +1189,7 @@ assert(
     /passed invalid video evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(readinessNegativeReport.limitation) &&
+    /passed invalid device props evidence/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );
