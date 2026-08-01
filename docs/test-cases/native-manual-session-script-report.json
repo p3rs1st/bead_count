@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T12:53:08.698Z",
+  "generatedAt": "2026-08-01T12:59:24.464Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "f08205a4b65771e5eca63b2af85b15b983978ea1ce391cb5d1bf213d66285e80"
+      "sha256": "f47a9ff14244126b38c1532c8b1ab6862859d4cdc18f3de1fb3ff99d69a274cf"
     },
     {
       "file": "package.json",
@@ -11,18 +11,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "666d091aed5bec7baf79b108850537c213f2a622c79247904790c5ce7e186acf"
+      "sha256": "fe9b1f28d00f530dfe584a9a046e3be19fc3689c70e7a1334bf8b323a5988e28"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "89b59d27ce913a29ce59d9ffb8885ce0bf2a971f0f137f25e4e3bcb817057f77"
+      "sha256": "7cd52da57cf0b56276ee4e3ce671822ebc78a2f1a23cd8b7caf62408c6f3c83a"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "fd13d5fa8319ce11d645d51eb7c56ff7952b3834ca1c27c98a3f61ee30bcfadd",
+    "sha256": "68293982eed6ab1b911cf358a3edea051c83373feefea7dfc05d8f4967e61859",
     "lineCount": 109,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -89,6 +89,22 @@
       "stderrTail": []
     },
     {
+      "name": "capture-preflight-gated-dry-run",
+      "exitCode": 0,
+      "stdoutTail": [
+        "[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh"
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "capture-interactive-gated-dry-run",
+      "exitCode": 0,
+      "stdoutTail": [
+        "[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
+      ],
+      "stderrTail": []
+    },
+    {
       "name": "unknown-phase",
       "exitCode": 1,
       "stdoutTail": [],
@@ -99,7 +115,7 @@
   ],
   "assertions": [
     "generated session shell defaults to plan-only dry-run mode",
-    "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation or finalization commands",
+    "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",

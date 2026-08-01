@@ -1170,7 +1170,7 @@ const expectedNativeManualSessionScriptSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualSessionScriptAssertions = [
   "generated session shell defaults to plan-only dry-run mode",
-  "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation or finalization commands",
+  "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -10428,6 +10428,8 @@ assert.deepEqual(
   [
     { name: "plan", exitCode: 0 },
     { name: "capture-dry-run", exitCode: 0 },
+    { name: "capture-preflight-gated-dry-run", exitCode: 0 },
+    { name: "capture-interactive-gated-dry-run", exitCode: 0 },
     { name: "unknown-phase", exitCode: 1 },
   ],
   "native manual session script dry-run checks changed unexpectedly",
@@ -10446,6 +10448,18 @@ assert(
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "capture-preflight-gated-dry-run")
+    ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1")),
+  "native manual session script capture preflight must stay session-gated by default",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "capture-interactive-gated-dry-run")
+    ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1")),
+  "native manual session script capture interactive must stay session-gated by default",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
     .find((check) => check.name === "unknown-phase")
     ?.stderrTail.some((line) => line.includes("Unknown NATIVE_SESSION_PHASE")),
   "native manual session script unknown phase check must reject invalid phases",
@@ -10457,8 +10471,9 @@ assert(
     nativeManualSessionScript.includes("manual-native-results.json") &&
     nativeManualSessionScript.includes("must not be treated as completion evidence") &&
     nativeManualSessionScript.includes(nativeManualCaptureCommandsReport.script.file) &&
-    nativeManualSessionScript.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
-    nativeManualSessionScript.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"),
+    nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
+    nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
+    nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash"),
   "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",
 );
 for (const command of nativeManualNextActionsReport.recommendedSequence[1].commands) {

@@ -90,7 +90,7 @@ const sourceSnapshotPaths = [
 ] as const;
 const assertions = [
   "generated session shell defaults to plan-only dry-run mode",
-  "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation or finalization commands",
+  "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -192,15 +192,15 @@ const sessionLines = [
   "}",
   "",
   "run_capture_preflight() {",
-  `  RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${shellQuote(captureCommandsReport.script.file)}`,
+  `  run_command ${shellQuote(`RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${captureCommandsReport.script.file}`)}`,
   "}",
   "",
   "run_capture_interactive() {",
-  `  RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash ${shellQuote(captureCommandsReport.script.file)}`,
+  `  run_command ${shellQuote(`RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash ${captureCommandsReport.script.file}`)}`,
   "}",
   "",
   "run_capture_continuous() {",
-  `  RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${shellQuote(captureCommandsReport.script.file)}`,
+  `  run_command ${shellQuote(`RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${captureCommandsReport.script.file}`)}`,
   "}",
   "",
   "run_finalize() {",
@@ -279,6 +279,30 @@ assert(
   "session script capture dry-run must delegate to the capture helper dry-run",
 );
 
+const capturePreflightDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-preflight bash ${SESSION_SCRIPT_PATH}`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(capturePreflightDryRun.status, 0, `session script capture preflight dry-run must pass: ${capturePreflightDryRun.stderr}`);
+assert(
+  capturePreflightDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
+    !capturePreflightDryRun.stdout.includes("Native/manual capture command list finished"),
+  "session script capture preflight must require RUN_NATIVE_SESSION=1 before delegating to capture helper",
+);
+
+const captureInteractiveDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-interactive bash ${SESSION_SCRIPT_PATH}`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(captureInteractiveDryRun.status, 0, `session script capture interactive dry-run must pass: ${captureInteractiveDryRun.stderr}`);
+assert(
+  captureInteractiveDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
+    !captureInteractiveDryRun.stdout.includes("Native/manual capture command list finished"),
+  "session script capture interactive must require RUN_NATIVE_SESSION=1 before delegating to capture helper",
+);
+
 const unknownPhase = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=unknown bash ${SESSION_SCRIPT_PATH}`], {
   cwd: process.cwd(),
   encoding: "utf8",
@@ -319,6 +343,18 @@ const report = {
       exitCode: captureDryRun.status,
       stdoutTail: outputTail(captureDryRun.stdout),
       stderrTail: outputTail(captureDryRun.stderr),
+    },
+    {
+      name: "capture-preflight-gated-dry-run",
+      exitCode: capturePreflightDryRun.status,
+      stdoutTail: outputTail(capturePreflightDryRun.stdout),
+      stderrTail: outputTail(capturePreflightDryRun.stderr),
+    },
+    {
+      name: "capture-interactive-gated-dry-run",
+      exitCode: captureInteractiveDryRun.status,
+      stdoutTail: outputTail(captureInteractiveDryRun.stdout),
+      stderrTail: outputTail(captureInteractiveDryRun.stderr),
     },
     {
       name: "unknown-phase",

@@ -51,15 +51,15 @@ run_capture_dry_run() {
 }
 
 run_capture_preflight() {
-  RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash 'docs/test-cases/native-manual-capture-commands.sh'
+  run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
 }
 
 run_capture_interactive() {
-  RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash 'docs/test-cases/native-manual-capture-commands.sh'
+  run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh'
 }
 
 run_capture_continuous() {
-  RUN_NATIVE_CAPTURE_COMMANDS=1 bash 'docs/test-cases/native-manual-capture-commands.sh'
+  run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh'
 }
 
 run_finalize() {
