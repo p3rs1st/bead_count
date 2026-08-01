@@ -95,6 +95,23 @@ const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
 };
+const extractTemplateArtifactsForLabel = (templateText: string, label: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const labelIndex = lines.findIndex((line) => line === `- ${label}:`);
+  assert.notEqual(labelIndex, -1, `template must include artifact label: ${label}`);
+
+  const artifactLines: string[] = [];
+  for (const line of lines.slice(labelIndex + 1)) {
+    if (line === "" || (line.startsWith("- ") && !line.startsWith("  - "))) {
+      break;
+    }
+    if (line.startsWith("  - docs/test-cases/")) {
+      artifactLines.push(line.slice("  - ".length));
+    }
+  }
+
+  return artifactLines;
+};
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const captureReport = readJson<NativeCaseEvidenceCaptureReport>("docs/test-cases/native-case-evidence-capture-report.json");
@@ -176,6 +193,15 @@ const caseResults = requiredCases.map((manualCase) => {
   for (const entry of queueCase.captureEvidenceManifest) {
     assert(templateText.includes(`- ${entry.label}:`), `${manualCase.id} notes template must include artifact label: ${entry.label}`);
     assert(entry.expectedArtifacts.length > 0, `${manualCase.id}/${entry.label} queue manifest must list expected artifacts`);
+    assertUnique(`${manualCase.id}/${entry.label} queue expected artifacts`, entry.expectedArtifacts);
+    const templateArtifacts = extractTemplateArtifactsForLabel(templateText, entry.label);
+    assert(templateArtifacts.length > 0, `${manualCase.id}/${entry.label} template must list expected artifacts`);
+    assertUnique(`${manualCase.id}/${entry.label} template artifact prompts`, templateArtifacts);
+    assert.deepEqual(
+      templateArtifacts,
+      entry.expectedArtifacts,
+      `${manualCase.id}/${entry.label} template artifact prompts must match queue manifest`,
+    );
     for (const artifact of entry.expectedArtifacts) {
       assert(
         templateText.includes(artifact),

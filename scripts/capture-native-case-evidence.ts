@@ -200,6 +200,7 @@ const buildCaptureCommand = (caseId: string, label: string) =>
   } npm run test:native-case-evidence`;
 const buildArtifactStem = (caseId: string, label: string) =>
   caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
+const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
 const buildExpectedArtifactsForCapture = (caseId: string, label: string) => {
   const artifactStem = buildArtifactStem(caseId, label);
   const artifact = (fileName: string) => path.join("docs", "test-cases", "native-device-evidence", fileName);
@@ -227,13 +228,13 @@ const buildExpectedArtifactsForCapture = (caseId: string, label: string) => {
             : []),
         ];
 
-  return [
+  return unique([
     ...expectedArtifacts,
     artifact(`${artifactStem}-ui.xml`),
     artifact(`${artifactStem}-ui-hierarchy-status.txt`),
     ...foregroundArtifacts,
     ...(caseId === "native-runtime-responsiveness" ? [artifact(`${artifactStem}-gfxinfo.txt`)] : []),
-  ];
+  ]);
 };
 
 const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, ManualFixture>) => {
