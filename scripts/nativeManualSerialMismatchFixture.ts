@@ -68,6 +68,7 @@ type NegativeFixtureOptions = {
   thinEvidenceReviewedSummary?: boolean;
   omitNotesAppSourceFingerprint?: boolean;
   omitCaptureCommands?: boolean;
+  passedEnvironmentOverride?: string;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -413,6 +414,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   assert(targetResult, `${CASE_ID} live result is missing`);
 
   const passedEnvironment =
+    options.passedEnvironmentOverride ??
     `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${options.fingerprint}`;
   const passedEvidence = [
     ...BASE_DEVICE_EVIDENCE,
@@ -423,7 +425,9 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   liveResults.summary.completionClaim = options.completionClaim;
   liveResults.summary.testedBy = "TRAE CLI";
   liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
-  liveResults.summary.environments = [passedEnvironment];
+  liveResults.summary.environments = [
+    `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${options.fingerprint}`,
+  ];
   Object.assign(targetResult, {
     ...draftResult,
     status: "passed",
@@ -489,6 +493,21 @@ export const writeNativeManualMissingCaptureCommandsFixture = (candidatePath: st
     sourceRevision: "missing-capture-commands-negative-fixture",
     build: "debug missing-capture-commands-negative-fixture",
     omitCaptureCommands: true,
+  });
+};
+
+export const writeNativeManualEnvironmentMissingPackageFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete evidence, but its environment omits the app package.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual evidence artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because case environment provenance is incomplete.",
+    sourceRevision: "environment-missing-package-negative-fixture",
+    build: "debug environment-missing-package-negative-fixture",
+    passedEnvironmentOverride:
+      "Real Android device model Pixel 6, Android 15 SDK 35, source revision environment-missing-package-negative-fixture, build debug environment-missing-package-negative-fixture",
   });
 };
 
