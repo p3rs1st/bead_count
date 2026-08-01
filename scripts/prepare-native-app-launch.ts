@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 type RunResult = {
   command: string;
@@ -111,8 +111,10 @@ const buildSourceSnapshots = () =>
     sha256: sha256File(relativePath),
   }));
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
 
-const run = (command: string, timeout = 15000): RunResult => {
+const runShell = (command: string, timeout = 15000): RunResult => {
   const result = spawnSync("bash", ["-lc", command], {
     cwd: process.cwd(),
     encoding: "utf8",
@@ -133,6 +135,74 @@ const run = (command: string, timeout = 15000): RunResult => {
     stdoutTail: tail(result.stdout),
     stderrTail: tail(result.stderr),
   };
+};
+
+const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
+  const result = spawnSync(command, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command: commandString(command, args),
+    exitCode: result.status,
+    signal: result.signal,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
+const runToFile = (command: string, args: string[], outputPath: string, timeout = 15000): RunResult => {
+  const printableCommand = `${commandString(command, args)} > ${outputPath}`;
+  try {
+    const stdout = execFileSync(command, args, {
+      cwd: process.cwd(),
+      encoding: "buffer",
+      timeout,
+      env: {
+        ...process.env,
+        ANDROID_HOME: SDK_ROOT,
+        ANDROID_SDK_ROOT: SDK_ROOT,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    writeFileSync(outputPath, stdout);
+    return {
+      command: printableCommand,
+      exitCode: 0,
+      signal: null,
+      stdout: "",
+      stderr: "",
+      stdoutTail: [],
+      stderrTail: [],
+    };
+  } catch (error) {
+    const result = error as {
+      status?: number | null;
+      signal?: NodeJS.Signals | null;
+      stdout?: Buffer | string;
+      stderr?: Buffer | string;
+    };
+    const stdout = Buffer.isBuffer(result.stdout) ? result.stdout.toString("utf8") : (result.stdout ?? "");
+    const stderr = Buffer.isBuffer(result.stderr) ? result.stderr.toString("utf8") : (result.stderr ?? "");
+    return {
+      command: printableCommand,
+      exitCode: result.status ?? null,
+      signal: result.signal ?? null,
+      stdout,
+      stderr,
+      stdoutTail: tail(stdout),
+      stderrTail: tail(stderr),
+    };
+  }
 };
 
 const writeCommand = (fileName: string, result: RunResult) => {
@@ -213,7 +283,7 @@ const apkSource = process.env.APK_PATH ? "APK_PATH" : "native-direct-build-attem
 const apkPresent = existsSync(apkPath);
 const apkBytes = apkPresent ? statSync(apkPath).size : 0;
 const adbExists = existsSync(ADB);
-const adbDevicesResult = run(`${ADB} devices -l`);
+const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdout);
 const onlineDevices = adbDevices.filter((device) => device.state === "device");
 const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial || "";
@@ -273,17 +343,19 @@ if (!apkPresent) {
     },
   };
 } else {
-  const adbPrefix = `${ADB} -s ${selectedSerial}`;
-  const shell = (command: string, timeout = 15000) => run(`${adbPrefix} shell ${command}`, timeout);
-  const install = run(`${adbPrefix} install -r -d ${shellQuote(apkPath)}`, 180000);
+  const shell = (command: string, timeout = 15000) => runCommand(ADB, ["-s", selectedSerial, "shell", command], timeout);
+  const install = runCommand(ADB, ["-s", selectedSerial, "install", "-r", "-d", apkPath], 180000);
   const launch = shell(`am start -W -n ${MAIN_ACTIVITY}`, 30000);
   const packagePath = shell(`pm path ${PACKAGE_NAME}`);
   const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
   const topActivity = shell("dumpsys activity top | head -120", 15000);
   const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
-  const logcat = run(`${adbPrefix} logcat -d -t 250 | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
+  const logcat = runShell(
+    `${commandString(ADB, ["-s", selectedSerial, "logcat", "-d", "-t", "250"])} | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`,
+    15000,
+  );
   const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "native-app-launch-prep.png");
-  const screenshotResult = run(`${adbPrefix} exec-out screencap -p > ${shellQuote(screenshotPath)}`, 20000);
+  const screenshotResult = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], screenshotPath, 20000);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshot = pngArtifact(screenshotRelativePath);
   const packageInstalled = /^package:/m.test(packagePath.stdout);
