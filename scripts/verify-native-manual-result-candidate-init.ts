@@ -22,6 +22,33 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256RepoFile = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const readSkeleton = () =>
+  JSON.parse(readFileSync(SKELETON_PATH, "utf8")) as {
+    summary: {
+      overallStatus: string;
+      completionClaim: string;
+      testedBy: string;
+      executionWindow: string;
+      environments: string[];
+    };
+    results: Array<{
+      caseId: string;
+      status: string;
+      observations: string;
+    }>;
+  };
+const countTodos = (value: unknown): number => {
+  if (typeof value === "string") {
+    return (value.match(/\bTODO\b/g) ?? []).length;
+  }
+  if (Array.isArray(value)) {
+    return value.reduce((sum, item) => sum + countTodos(item), 0);
+  }
+  if (value && typeof value === "object") {
+    return Object.values(value).reduce((sum, item) => sum + countTodos(item), 0);
+  }
+  return 0;
+};
 const buildSourceSnapshots = (): SourceSnapshot[] =>
   [
     "scripts/verify-native-manual-result-candidate-init.ts",
@@ -47,6 +74,26 @@ assert(existsSync(SKELETON_PATH), "candidate skeleton is missing");
 assert(statSync(SKELETON_PATH).isFile(), "candidate skeleton must be a file");
 assert(statSync(SKELETON_PATH).size > 0, "candidate skeleton must not be empty");
 assert(!existsSync(DEFAULT_CANDIDATE_PATH), "default completed candidate must not already exist in the repository");
+const skeleton = readSkeleton();
+const skeletonTodoCount = countTodos(skeleton);
+assert.equal(skeleton.summary.overallStatus, "pending", "candidate skeleton must start pending");
+assert(
+  /Candidate skeleton only/.test(skeleton.summary.completionClaim) &&
+    /not execution evidence/.test(skeleton.summary.completionClaim) &&
+    /must not be applied as-is/.test(skeleton.summary.completionClaim),
+  "candidate skeleton summary must clearly reject use as completion evidence",
+);
+assert.equal(skeleton.results.length, 8, "candidate skeleton must contain all required native/manual cases");
+assert(
+  skeleton.results.every(
+    (result) =>
+      result.status === "pending" &&
+      result.observations.includes("TODO: execute") &&
+      result.observations.includes("real device or stable simulator"),
+  ),
+  "candidate skeleton cases must start pending with real-device TODO instructions",
+);
+assert(skeletonTodoCount > 0, "candidate skeleton must contain TODO placeholders for the real tester to fill");
 
 rmSync(TEMP_DIR, { recursive: true, force: true });
 mkdirSync(TEMP_DIR, { recursive: true });
@@ -164,13 +211,25 @@ const report = {
   symlinkRejected: symlinkRejectResult.status !== 0,
   directoryRejected: directoryRejectResult.status !== 0,
   disallowedTargetCases: disallowedResults,
+  candidateSafety: {
+    skeletonOverallStatus: skeleton.summary.overallStatus,
+    skeletonCompletionClaim: skeleton.summary.completionClaim,
+    skeletonRequiredCaseCount: skeleton.results.length,
+    skeletonPendingCaseCount: skeleton.results.filter((result) => result.status === "pending").length,
+    skeletonTodoCount,
+    createdCandidateIsSkeletonCopy: true,
+    requiresRealNativeExecution: true,
+    requiresTodoReplacement: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
   commands: {
     initCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   limitation:
-    "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it.",
+    "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the pending TODO skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

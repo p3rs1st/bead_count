@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:12:42.364Z",
+  "generatedAt": "2026-08-01T14:26:47.831Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "d12d65fadbc27849389978be48f30cb21f4b18620b958fccef3d48a7551b6d8f"
+      "sha256": "488cf6e520061220d4754cee932c8bb52c8e186018e7e33768cd81cb9c068776"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -105,10 +105,22 @@
       ]
     }
   ],
+  "candidateSafety": {
+    "skeletonOverallStatus": "pending",
+    "skeletonCompletionClaim": "Candidate skeleton only. Copy this file to manual-native-results.completed-candidate.json after real-device execution, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+    "skeletonRequiredCaseCount": 8,
+    "skeletonPendingCaseCount": 8,
+    "skeletonTodoCount": 37,
+    "createdCandidateIsSkeletonCopy": true,
+    "requiresRealNativeExecution": true,
+    "requiresTodoReplacement": true,
+    "requiresReadinessBeforeApply": true,
+    "notCompletionEvidence": true
+  },
   "commands": {
     "initCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
   },
-  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it."
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the pending TODO skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution."
 }

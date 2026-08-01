@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:12:42.958Z",
+  "generatedAt": "2026-08-01T14:26:48.426Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "ae19397f2d7a9334dc5009e53b9a2a3fed1d508234690a56f9800a33e9fe9315"
+      "sha256": "77a117fa30bd4edc06c4bf881d2c00f7aacd5c729ef379c496064fecde340a1f"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "9b6914d67f9e107ec47ec7e068f478e14be2ec3ac43118ddeddfc3cf5fe5218e"
+      "sha256": "7f354ab076602379e5b6d85d29f28bfff921b5b5310b4827f0007f89d731c037"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -67,7 +67,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "d12d65fadbc27849389978be48f30cb21f4b18620b958fccef3d48a7551b6d8f"
+      "sha256": "488cf6e520061220d4754cee932c8bb52c8e186018e7e33768cd81cb9c068776"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -79,7 +79,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "00e202c5e2f8e108f6ce497dd9b2e5530f90b49a1233a0bac9b96879c5aa7aaa"
+      "sha256": "76fe37163c8e307f6c6fa40c736a9a9864970721cf280582bdcb10d6a6a28b41"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -279,6 +279,18 @@
   },
   "apply": {
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",
+    "candidateSafety": {
+      "skeletonOverallStatus": "pending",
+      "skeletonCompletionClaim": "Candidate skeleton only. Copy this file to manual-native-results.completed-candidate.json after real-device execution, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+      "skeletonRequiredCaseCount": 8,
+      "skeletonPendingCaseCount": 8,
+      "skeletonTodoCount": 37,
+      "createdCandidateIsSkeletonCopy": true,
+      "requiresRealNativeExecution": true,
+      "requiresTodoReplacement": true,
+      "requiresReadinessBeforeApply": true,
+      "notCompletionEvidence": true
+    },
     "file": "docs/test-cases/native-manual-result-apply-report.json",
     "readinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
     "readinessNegativeReport": "docs/test-cases/native-manual-result-readiness-negative-report.json",

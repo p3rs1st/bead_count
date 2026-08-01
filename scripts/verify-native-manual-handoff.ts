@@ -394,6 +394,18 @@ const candidateInitReport = readJson<{
   symlinkRejected: boolean;
   directoryRejected: boolean;
   disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
+  candidateSafety: {
+    skeletonOverallStatus: string;
+    skeletonCompletionClaim: string;
+    skeletonRequiredCaseCount: number;
+    skeletonPendingCaseCount: number;
+    skeletonTodoCount: number;
+    createdCandidateIsSkeletonCopy: boolean;
+    requiresRealNativeExecution: boolean;
+    requiresTodoReplacement: boolean;
+    requiresReadinessBeforeApply: boolean;
+    notCompletionEvidence: boolean;
+  };
   commands: {
     initCommand: string;
     readinessCommand: string;
@@ -1086,6 +1098,41 @@ assert(
   candidateInitReport.disallowedTargetCases.every((testCase) => testCase.exitCode !== 0),
   "candidate init verifier must reject every unsafe target",
 );
+assert.equal(candidateInitReport.candidateSafety.skeletonOverallStatus, "pending", "candidate init verifier must preserve pending skeleton status");
+assert.equal(
+  candidateInitReport.candidateSafety.skeletonRequiredCaseCount,
+  plan.cases.length,
+  "candidate init verifier must preserve required native/manual case count",
+);
+assert.equal(
+  candidateInitReport.candidateSafety.skeletonPendingCaseCount,
+  plan.cases.length,
+  "candidate init verifier must keep initialized skeleton cases pending",
+);
+assert(candidateInitReport.candidateSafety.skeletonTodoCount > plan.cases.length, "candidate init verifier must record unresolved TODO placeholders");
+assert.deepEqual(
+  {
+    createdCandidateIsSkeletonCopy: candidateInitReport.candidateSafety.createdCandidateIsSkeletonCopy,
+    requiresRealNativeExecution: candidateInitReport.candidateSafety.requiresRealNativeExecution,
+    requiresTodoReplacement: candidateInitReport.candidateSafety.requiresTodoReplacement,
+    requiresReadinessBeforeApply: candidateInitReport.candidateSafety.requiresReadinessBeforeApply,
+    notCompletionEvidence: candidateInitReport.candidateSafety.notCompletionEvidence,
+  },
+  {
+    createdCandidateIsSkeletonCopy: true,
+    requiresRealNativeExecution: true,
+    requiresTodoReplacement: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
+  "candidate init verifier must expose safe candidate initialization flags",
+);
+assert(
+  /Candidate skeleton only/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim) &&
+    /not execution evidence/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim) &&
+    /must not be applied as-is/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim),
+  "candidate init verifier must keep skeleton completion claim explicit",
+);
 assert(
   candidateInitReport.commands.initCommand ===
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init" &&
@@ -1096,10 +1143,11 @@ assert(
   "candidate init verifier must expose the candidate init, readiness, and apply commands",
 );
 assert(
-  /copies the skeleton/.test(candidateInitReport.limitation) &&
+  /copies the pending TODO skeleton/.test(candidateInitReport.limitation) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
-    /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation),
+    /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
+    /after real native execution/.test(candidateInitReport.limitation),
   "candidate init report limitation must keep safe initialization boundaries explicit",
 );
 
@@ -1409,6 +1457,7 @@ const report = {
   },
   apply: {
     candidateInitReport: "docs/test-cases/native-manual-result-candidate-init-report.json",
+    candidateSafety: candidateInitReport.candidateSafety,
     file: "docs/test-cases/native-manual-result-apply-report.json",
     readinessReport: "docs/test-cases/native-manual-result-readiness-report.json",
     readinessNegativeReport: "docs/test-cases/native-manual-result-readiness-negative-report.json",

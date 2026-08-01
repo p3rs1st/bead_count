@@ -291,6 +291,18 @@ const candidateInitReport = readJson<{
   defaultCandidateExists: boolean;
   overwriteRejected: boolean;
   disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
+  candidateSafety: {
+    skeletonOverallStatus: string;
+    skeletonCompletionClaim: string;
+    skeletonRequiredCaseCount: number;
+    skeletonPendingCaseCount: number;
+    skeletonTodoCount: number;
+    createdCandidateIsSkeletonCopy: boolean;
+    requiresRealNativeExecution: boolean;
+    requiresTodoReplacement: boolean;
+    requiresReadinessBeforeApply: boolean;
+    notCompletionEvidence: boolean;
+  };
   commands: {
     initCommand: string;
     readinessCommand: string;
@@ -554,6 +566,9 @@ const requiredLiterals = [
   "native-manual-evidence-gaps-report.json",
   "npm run test:native-manual-evidence-gaps",
   "native-manual-result-candidate-init-report.json",
+  "pending TODO skeleton",
+  "initialized candidate is still not completion evidence",
+  "overallStatus: pending",
   "refuses to overwrite files",
   "refuses to overwrite files, symlinks, or directories",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
@@ -1222,11 +1237,47 @@ assert(
     candidateInitReport.disallowedTargetCases.every((testCase) => testCase.exitCode !== 0),
   "candidate init verifier must reject unsafe target paths",
 );
+assert.equal(candidateInitReport.candidateSafety.skeletonOverallStatus, "pending", "candidate init verifier must preserve pending skeleton status");
+assert.equal(
+  candidateInitReport.candidateSafety.skeletonRequiredCaseCount,
+  plan.cases.length,
+  "candidate init verifier must preserve required native/manual case count",
+);
+assert.equal(
+  candidateInitReport.candidateSafety.skeletonPendingCaseCount,
+  plan.cases.length,
+  "candidate init verifier must keep initialized skeleton cases pending",
+);
+assert(candidateInitReport.candidateSafety.skeletonTodoCount > plan.cases.length, "candidate init verifier must record unresolved TODO placeholders");
+assert.deepEqual(
+  {
+    createdCandidateIsSkeletonCopy: candidateInitReport.candidateSafety.createdCandidateIsSkeletonCopy,
+    requiresRealNativeExecution: candidateInitReport.candidateSafety.requiresRealNativeExecution,
+    requiresTodoReplacement: candidateInitReport.candidateSafety.requiresTodoReplacement,
+    requiresReadinessBeforeApply: candidateInitReport.candidateSafety.requiresReadinessBeforeApply,
+    notCompletionEvidence: candidateInitReport.candidateSafety.notCompletionEvidence,
+  },
+  {
+    createdCandidateIsSkeletonCopy: true,
+    requiresRealNativeExecution: true,
+    requiresTodoReplacement: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
+  "candidate init verifier must expose safe candidate initialization flags",
+);
 assert(
-  /copies the skeleton/.test(candidateInitReport.limitation) &&
+  /Candidate skeleton only/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim) &&
+    /not execution evidence/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim) &&
+    /must not be applied as-is/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim),
+  "candidate init verifier must keep skeleton completion claim explicit",
+);
+assert(
+  /copies the pending TODO skeleton/.test(candidateInitReport.limitation) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
-    /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation),
+    /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
+    /after real native execution/.test(candidateInitReport.limitation),
   "candidate init limitation must keep initialization boundary explicit",
 );
 assert.equal(applyReport.passed, true, "native manual result apply report must pass");

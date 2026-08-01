@@ -5241,6 +5241,18 @@ const nativeManualResultCandidateInitReport = JSON.parse(
     stdoutTail: string[];
     stderrTail: string[];
   }>;
+  candidateSafety: {
+    skeletonOverallStatus: string;
+    skeletonCompletionClaim: string;
+    skeletonRequiredCaseCount: number;
+    skeletonPendingCaseCount: number;
+    skeletonTodoCount: number;
+    createdCandidateIsSkeletonCopy: boolean;
+    requiresRealNativeExecution: boolean;
+    requiresTodoReplacement: boolean;
+    requiresReadinessBeforeApply: boolean;
+    notCompletionEvidence: boolean;
+  };
   commands: {
     initCommand: string;
     readinessCommand: string;
@@ -10993,6 +11005,48 @@ for (const testCase of nativeManualResultCandidateInitReport.disallowedTargetCas
     `${testCase.id} candidate init unsafe target must record rejecting process stderr`,
   );
 }
+assert.equal(
+  nativeManualResultCandidateInitReport.candidateSafety.skeletonOverallStatus,
+  "pending",
+  "native manual result candidate init safety summary must preserve pending skeleton status",
+);
+assert.equal(
+  nativeManualResultCandidateInitReport.candidateSafety.skeletonRequiredCaseCount,
+  expectedNativeDeviceCaseIds.length,
+  "native manual result candidate init safety summary must preserve required native/manual case count",
+);
+assert.equal(
+  nativeManualResultCandidateInitReport.candidateSafety.skeletonPendingCaseCount,
+  expectedNativeDeviceCaseIds.length,
+  "native manual result candidate init safety summary must keep all skeleton cases pending",
+);
+assert(
+  nativeManualResultCandidateInitReport.candidateSafety.skeletonTodoCount > expectedNativeDeviceCaseIds.length,
+  "native manual result candidate init safety summary must record unresolved TODO placeholders",
+);
+assert.deepEqual(
+  {
+    createdCandidateIsSkeletonCopy: nativeManualResultCandidateInitReport.candidateSafety.createdCandidateIsSkeletonCopy,
+    requiresRealNativeExecution: nativeManualResultCandidateInitReport.candidateSafety.requiresRealNativeExecution,
+    requiresTodoReplacement: nativeManualResultCandidateInitReport.candidateSafety.requiresTodoReplacement,
+    requiresReadinessBeforeApply: nativeManualResultCandidateInitReport.candidateSafety.requiresReadinessBeforeApply,
+    notCompletionEvidence: nativeManualResultCandidateInitReport.candidateSafety.notCompletionEvidence,
+  },
+  {
+    createdCandidateIsSkeletonCopy: true,
+    requiresRealNativeExecution: true,
+    requiresTodoReplacement: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
+  "native manual result candidate init safety flags must keep candidate initialization from becoming completion evidence",
+);
+assert(
+  /Candidate skeleton only/.test(nativeManualResultCandidateInitReport.candidateSafety.skeletonCompletionClaim) &&
+    /not execution evidence/.test(nativeManualResultCandidateInitReport.candidateSafety.skeletonCompletionClaim) &&
+    /must not be applied as-is/.test(nativeManualResultCandidateInitReport.candidateSafety.skeletonCompletionClaim),
+  "native manual result candidate init safety claim must reject skeleton-as-evidence use",
+);
 assert(
   nativeManualResultCandidateInitReport.commands.initCommand ===
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init" &&
@@ -11003,10 +11057,11 @@ assert(
   "native manual result candidate init report must expose init, readiness, and apply commands",
 );
 assert(
-  /copies the skeleton/.test(nativeManualResultCandidateInitReport.limitation) &&
+  /copies the pending TODO skeleton/.test(nativeManualResultCandidateInitReport.limitation) &&
     /refuses to overwrite/.test(nativeManualResultCandidateInitReport.limitation) &&
     /symlinks, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
-    /leaves the real suggested completed-candidate file absent/.test(nativeManualResultCandidateInitReport.limitation),
+    /leaves the real suggested completed-candidate file absent/.test(nativeManualResultCandidateInitReport.limitation) &&
+    /after real native execution/.test(nativeManualResultCandidateInitReport.limitation),
   "native manual result candidate init limitation must keep safe initialization boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
@@ -15947,6 +16002,7 @@ const report = {
       defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
       overwriteRejected: nativeManualResultCandidateInitReport.overwriteRejected,
       disallowedTargetCount: nativeManualResultCandidateInitReport.disallowedTargetCases.length,
+      candidateSafety: nativeManualResultCandidateInitReport.candidateSafety,
     },
     nativeManualResultCandidateInitLimitation: nativeManualResultCandidateInitReport.limitation,
     nativeManualResultApplyStatus: {
