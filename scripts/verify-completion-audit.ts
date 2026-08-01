@@ -1401,6 +1401,7 @@ const expectedNativeManualNextActionsAssertions = [
   "every capture command in the next action report comes from the generated queue",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
+  "capture provenance checklist is surfaced in the capture phase before connected-device execution",
   "phase-gated native/manual session helper commands are exposed for connected-device execution",
   "result-entry checklist command and artifacts are surfaced before guarded finalization",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
@@ -5761,6 +5762,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       deviceEvidenceGate: string;
       deviceEvidenceReadyCheck: string;
       filters: string[];
+      captureProvenanceChecklist: string[];
       commandCount: number;
       cases: Array<{
         id: string;
@@ -13823,6 +13825,11 @@ assert.deepEqual(
   nextActionCapturePhase.filters,
   nativeManualCaptureCommandsReport.script.filters,
   "native manual next-actions capture filters must mirror capture helper filters",
+);
+assert.deepEqual(
+  nextActionCapturePhase.captureProvenanceChecklist,
+  nativeManualCaptureCommandsReport.script.captureProvenanceChecklist,
+  "native manual next-actions capture provenance checklist must mirror capture helper guidance",
 );
 assert.equal(
   nextActionCapturePhase.commandCount,

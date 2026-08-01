@@ -73,6 +73,7 @@ type CaptureCommandsReport = {
     deviceEvidenceGate: string;
     deviceEvidenceReadyCheck: string;
     filters: string[];
+    captureProvenanceChecklist: string[];
   };
   caseCount: number;
   commandCount: number;
@@ -155,6 +156,7 @@ const assertions = [
   "every capture command in the next action report comes from the generated queue",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
+  "capture provenance checklist is surfaced in the capture phase before connected-device execution",
   "phase-gated native/manual session helper commands are exposed for connected-device execution",
   "result-entry checklist command and artifacts are surfaced before guarded finalization",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
@@ -294,6 +296,18 @@ assert.deepEqual(
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   "capture helper filters changed unexpectedly",
 );
+assert.deepEqual(
+  captureCommandsReport.script.captureProvenanceChecklist,
+  [
+    "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+    "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+    "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+    "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+    "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+    "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+  ],
+  "capture helper provenance checklist changed unexpectedly",
+);
 assert(
   /must not be treated as completion evidence/.test(captureCommandsReport.limitation),
   "capture helper limitation must keep completion boundary explicit",
@@ -388,6 +402,7 @@ const recommendedSequence = [
     deviceEvidenceGate: captureCommandsReport.script.deviceEvidenceGate,
     deviceEvidenceReadyCheck: captureCommandsReport.script.deviceEvidenceReadyCheck,
     filters: captureCommandsReport.script.filters,
+    captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
     commandCount: captureCommandsReport.commandCount,
     cases,
   },
@@ -421,6 +436,11 @@ assert.equal(
   recommendedSequence[2].deviceEvidenceReadyCheck,
   captureCommandsReport.script.deviceEvidenceReadyCheck,
   "capture phase must expose the capture helper device evidence readiness check",
+);
+assert.deepEqual(
+  recommendedSequence[2].captureProvenanceChecklist,
+  captureCommandsReport.script.captureProvenanceChecklist,
+  "capture phase must expose the capture helper provenance checklist",
 );
 const recommendedSession = {
   helper: {
