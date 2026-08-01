@@ -12629,7 +12629,10 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/mobile-busy-interactions-report.json",
     ],
     commands: ["npm run test:web-run-report", "npm run test:ui-artifacts", "npm run test:interaction-feedback", "npm run test:interactive-accessibility"],
-    status: "covered",
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "Native picker, share-sheet, gesture, and runtime usability still need device or simulator observation before app-level convenience is fully verified.",
   },
   {
     requirement: "导入拼豆图纸并自动识别数量",
@@ -13106,7 +13109,8 @@ const expectedChecklistMatrix = {
     commandCount: 2,
   },
   "方便使用：常用流程可快捷完成且状态清晰": {
-    status: "covered",
+    status: "partial",
+    gap: "Native picker, share-sheet, gesture, and runtime usability still need device or simulator observation before app-level convenience is fully verified.",
     evidenceCount: 6,
     artifactCount: 11,
     commandCount: 4,
@@ -13370,6 +13374,7 @@ const combinedChecklistStatus = (items: ChecklistItem[]): ChecklistItem["status"
   return "covered";
 };
 const blockerNativeCaseIdsByRequirement: Record<string, string[]> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...expectedNativeDeviceCaseIds],
   "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
   "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
   "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
@@ -13896,6 +13901,11 @@ const checklistSummary = {
   completionAchieved: blockerCount === 0,
 };
 const requiredUnfinishedNativeBlockers = [
+  {
+    requirement: "方便使用：常用流程可快捷完成且状态清晰",
+    gap: "Native picker, share-sheet, gesture, and runtime usability still need device or simulator observation before app-level convenience is fully verified.",
+    nativeCaseIds: [...expectedNativeDeviceCaseIds],
+  },
   {
     requirement: "导入拼豆图纸并自动识别数量",
     gap: "Native ImagePicker import still needs a simulator or real-device run.",
