@@ -956,6 +956,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-next-actions.ts",
   "scripts/verify-native-manual-session-script.ts",
+  "scripts/verify-native-manual-session-preflight.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -1016,6 +1017,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
   { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
+  { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -1044,7 +1046,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 83,
+  ".json": 84,
   ".log": 8,
   ".md": 2,
   ".pid": 8,
@@ -1171,6 +1173,26 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
+] as const;
+const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
+  "scripts/verify-native-manual-session-preflight.ts",
+  "package.json",
+  "docs/test-cases/native-manual-session-script-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+  "docs/test-cases/native-direct-build-attempt-report.json",
+] as const;
+const expectedNativeManualSessionPreflightAssertions = [
+  "device session preflight records current adb online-device state",
+  "device session preflight requires the phase-gated session shell and capture helper gates",
+  "device session preflight verifies the APK and local fixture inputs exist before device execution",
+  "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
+  "device session preflight keeps completed-candidate and temporary result boundaries explicit",
+  "device session preflight reports blocked status while no adb device is online",
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -4924,6 +4946,95 @@ const nativeManualSessionScriptReport = JSON.parse(
     stderrTail: string[];
   }>;
   assertions: string[];
+  limitation: string;
+};
+const nativeManualSessionPreflightReport = JSON.parse(
+  readText("docs/test-cases/native-manual-session-preflight-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "blocked_no_adb_device" | "device_connected_prepare_required" | "ready_for_native_manual_capture";
+  adb: {
+    command: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    devices: Array<{ serial: string; state: string; raw: string }>;
+    onlineDeviceCount: number;
+    reportCountsAligned: boolean;
+  };
+  gates: {
+    sessionExecutionGate: string;
+    sessionPhaseVariable: string;
+    sessionPhases: string[];
+    captureExecutionGate: string;
+    capturePreflightGate: string;
+    captureConfirmationGate: string;
+  };
+  inputs: {
+    apk: {
+      path: string;
+      applicationId: string;
+      presentInReport: boolean;
+      presentNow: boolean;
+      bytesInReport: number;
+      bytesNow: number;
+    };
+    localFixtureCount: number;
+    localFixtures: Array<{
+      id: string;
+      localPath: string;
+      devicePath: string;
+      presentInReport: boolean;
+      presentNow: boolean;
+      bytesInReport: number;
+      bytesNow: number;
+      sha256InReport: string;
+      sha256Now: string;
+    }>;
+  };
+  dependencyReports: {
+    nextActions: {
+      status: string;
+      caseCount: number;
+      captureCommandCount: number;
+      missingEvidence: number;
+    };
+    sessionScript: {
+      file: string;
+      defaultMode: string;
+      prepareCommandCount: number;
+      captureCommandCount: number;
+      finalizationCommandCount: number;
+    };
+    fixtureStaging: {
+      status: string;
+      fixturesReadyOnDevice: boolean;
+      result: string;
+    };
+    appLaunchPrep: {
+      status: string;
+      launchReady: boolean;
+      packageInstalled: boolean;
+      mainActivityForeground: boolean;
+      result: string;
+    };
+    deviceEvidence: {
+      status: string;
+      baseEvidenceReady: boolean;
+      result: string;
+    };
+    cleanState: {
+      defaultCandidateExists: boolean;
+      knownTempEntryCount: number;
+      residualTempEntryCount: number;
+      readyForApply: boolean;
+      applied: boolean;
+      topLevelTempEntries: string[];
+    };
+  };
+  nextAction: string;
+  assertions: string[];
+  manualCasesStillRequired: boolean;
   limitation: string;
 };
 const nativeManualCandidateSkeleton = JSON.parse(
@@ -10316,6 +10427,94 @@ assert(
   "native manual session script limitation must keep execution and completion boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native manual session preflight report",
+  nativeManualSessionPreflightReport.sourceSnapshots,
+  expectedNativeManualSessionPreflightSourceSnapshotFiles,
+);
+assert.equal(nativeManualSessionPreflightReport.passed, true, "native manual session preflight report must pass");
+assert.equal(
+  nativeManualSessionPreflightReport.status,
+  "blocked_no_adb_device",
+  "native manual session preflight must preserve current no-device blocker",
+);
+assert.equal(nativeManualSessionPreflightReport.adb.onlineDeviceCount, 0, "native manual session preflight must record no online adb devices");
+assert.equal(nativeManualSessionPreflightReport.adb.reportCountsAligned, true, "native manual session preflight adb count must match dependency reports");
+assert.deepEqual(
+  nativeManualSessionPreflightReport.gates,
+  {
+    sessionExecutionGate: nativeManualSessionScriptReport.script.executionGate,
+    sessionPhaseVariable: nativeManualSessionScriptReport.script.phaseVariable,
+    sessionPhases: nativeManualSessionScriptReport.script.phases,
+    captureExecutionGate: nativeManualCaptureCommandsReport.script.executionGate,
+    capturePreflightGate: nativeManualCaptureCommandsReport.script.executionPreflightOnlyGate,
+    captureConfirmationGate: nativeManualCaptureCommandsReport.script.perCaptureConfirmationGate,
+  },
+  "native manual session preflight gates must mirror session and capture helper reports",
+);
+assert.equal(nativeManualSessionPreflightReport.inputs.apk.presentNow, true, "native manual session preflight must keep APK input available");
+assert(nativeManualSessionPreflightReport.inputs.apk.bytesNow > 0, "native manual session preflight APK input must be non-empty");
+assert.equal(
+  nativeManualSessionPreflightReport.inputs.localFixtureCount,
+  nativeFixtureStagingReport.localFixtures.length,
+  "native manual session preflight fixture count must mirror fixture staging report",
+);
+assert(
+  nativeManualSessionPreflightReport.inputs.localFixtures.every(
+    (fixture) => fixture.presentNow && fixture.bytesNow > 0 && fixture.sha256Now === fixture.sha256InReport,
+  ),
+  "native manual session preflight fixture inputs must be present and match staging hashes",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.dependencyReports.nextActions,
+  {
+    status: nativeManualNextActionsReport.status,
+    caseCount: nativeManualNextActionsReport.totals.caseCount,
+    captureCommandCount: nativeManualNextActionsReport.totals.captureCommandCount,
+    missingEvidence: nativeManualNextActionsReport.totals.missingEvidence,
+  },
+  "native manual session preflight next-action summary must mirror next-actions report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.dependencyReports.sessionScript,
+  {
+    file: nativeManualSessionScriptReport.script.file,
+    defaultMode: nativeManualSessionScriptReport.script.defaultMode,
+    prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
+    captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
+    finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
+  },
+  "native manual session preflight session summary must mirror session script report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.dependencyReports.cleanState,
+  {
+    defaultCandidateExists: false,
+    knownTempEntryCount: nativeManualCleanStateReport.knownTempEntries.length,
+    residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+    readyForApply: false,
+    applied: false,
+    topLevelTempEntries: [],
+  },
+  "native manual session preflight clean-state summary must keep result boundaries explicit",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.assertions,
+  [...expectedNativeManualSessionPreflightAssertions],
+  "native manual session preflight assertion list changed unexpectedly",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.manualCasesStillRequired,
+  true,
+  "native manual session preflight must not replace manual cases",
+);
+assert(
+  /does not execute preparation/.test(nativeManualSessionPreflightReport.limitation) &&
+    /does not execute.*capture/.test(nativeManualSessionPreflightReport.limitation) &&
+    /does not execute.*result application/.test(nativeManualSessionPreflightReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualSessionPreflightReport.limitation),
+  "native manual session preflight limitation must keep execution and completion boundaries explicit",
+);
+assertSourceSnapshotsCurrent(
   "native manual execution queue negative report",
   nativeManualExecutionQueueNegativeReport.sourceSnapshots,
   expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles,
@@ -14967,6 +15166,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualExecutionQueueNegative",
   "nativeManualNextActions",
   "nativeManualSessionScript",
+  "nativeManualSessionPreflight",
   "nativeManualResultDraft",
   "nativeManualResultCandidateInit",
   "nativeManualResultApply",
@@ -15062,6 +15262,7 @@ const report = {
       nativeManualExecutionQueueNegative: nativeManualExecutionQueueNegativeReport.sourceSnapshots,
       nativeManualNextActions: nativeManualNextActionsReport.sourceSnapshots,
       nativeManualSessionScript: nativeManualSessionScriptReport.sourceSnapshots,
+      nativeManualSessionPreflight: nativeManualSessionPreflightReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultCandidateInit: nativeManualResultCandidateInitReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
@@ -15331,6 +15532,17 @@ const report = {
       })),
     },
     nativeManualSessionScriptLimitation: nativeManualSessionScriptReport.limitation,
+    nativeManualSessionPreflightStatus: {
+      passed: nativeManualSessionPreflightReport.passed,
+      status: nativeManualSessionPreflightReport.status,
+      onlineDeviceCount: nativeManualSessionPreflightReport.adb.onlineDeviceCount,
+      reportCountsAligned: nativeManualSessionPreflightReport.adb.reportCountsAligned,
+      apkPresentNow: nativeManualSessionPreflightReport.inputs.apk.presentNow,
+      localFixtureCount: nativeManualSessionPreflightReport.inputs.localFixtureCount,
+      cleanState: nativeManualSessionPreflightReport.dependencyReports.cleanState,
+      nextAction: nativeManualSessionPreflightReport.nextAction,
+    },
+    nativeManualSessionPreflightLimitation: nativeManualSessionPreflightReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeManualResultCandidateInitStatus: {

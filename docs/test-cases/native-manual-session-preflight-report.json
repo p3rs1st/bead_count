@@ -1,0 +1,282 @@
+{
+  "generatedAt": "2026-08-01T12:37:37.784Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-session-preflight.ts",
+      "sha256": "c32e3b1d55d98bea0718624d4eb1bb051395fa9a109a9744bbcdf923954fc97e"
+    },
+    {
+      "file": "package.json",
+      "sha256": "e4804f26738843fa2cee08c93e11d321305be7f252744324651ba1fe14368763"
+    },
+    {
+      "file": "docs/test-cases/native-manual-session-script-report.json",
+      "sha256": "b47fa54927526c132f399a009915b6ae4770654ff1bb2ebb249efa61bdf0ddb9"
+    },
+    {
+      "file": "docs/test-cases/native-manual-next-actions-report.json",
+      "sha256": "42b38501bb3559d6da9f4038bd0da45abd0e3bfd325b6fe86f8e8b425daa5e99"
+    },
+    {
+      "file": "docs/test-cases/native-manual-capture-commands-report.json",
+      "sha256": "5926af8d680ac1388bed5778d656f9084c6594bb28c1c69cb997beac754b3b04"
+    },
+    {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "sha256": "3bf0c744599ddc1177e79ed1972c78f5c82128ad27087faff81c4ffd7b0c42b1"
+    },
+    {
+      "file": "docs/test-cases/native-app-launch-prep-report.json",
+      "sha256": "f96b93809875a695af3399cf16e6b5d048f20b0fc31618be503e0c6b808c0dcd"
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence-report.json",
+      "sha256": "03107ecd168ce76a345698de9ba7a71c5e782cc22dd561da0b311c1344a3fe49"
+    },
+    {
+      "file": "docs/test-cases/native-manual-clean-state-report.json",
+      "sha256": "64d3a039e530ed2c184fc6c196d525b27ce37ebdf36be0305a0107c81798d39b"
+    },
+    {
+      "file": "docs/test-cases/native-direct-build-attempt-report.json",
+      "sha256": "db9c6d498a195a8170d19eb8570411d523e9e8cd211e92e4c57b6a639c8e0bdb"
+    }
+  ],
+  "passed": true,
+  "status": "blocked_no_adb_device",
+  "adb": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+    "exitCode": 0,
+    "signal": null,
+    "stdoutTail": [
+      "List of devices attached"
+    ],
+    "stderrTail": [],
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "reportCountsAligned": true
+  },
+  "gates": {
+    "sessionExecutionGate": "RUN_NATIVE_SESSION=1",
+    "sessionPhaseVariable": "NATIVE_SESSION_PHASE",
+    "sessionPhases": [
+      "plan",
+      "prepare",
+      "capture-dry-run",
+      "capture-preflight",
+      "capture-interactive",
+      "capture-continuous",
+      "finalize",
+      "all"
+    ],
+    "captureExecutionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
+    "capturePreflightGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
+    "captureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"
+  },
+  "inputs": {
+    "apk": {
+      "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+      "applicationId": "com.anonymous.bead_count",
+      "presentInReport": true,
+      "presentNow": true,
+      "bytesInReport": 136872173,
+      "bytesNow": 136872173
+    },
+    "localFixtureCount": 13,
+    "localFixtures": [
+      {
+        "id": "generated-grid-pattern",
+        "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 47482,
+        "bytesNow": 47482,
+        "sha256InReport": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+        "sha256Now": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0"
+      },
+      {
+        "id": "pixelbeads-cute-cat-webp",
+        "localPath": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 290564,
+        "bytesNow": 290564,
+        "sha256InReport": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+        "sha256Now": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6"
+      },
+      {
+        "id": "web-import-deltas",
+        "localPath": "docs/test-cases/ui/web-import-deltas.xlsx",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 16224,
+        "bytesNow": 16224,
+        "sha256InReport": "3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1",
+        "sha256Now": "3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1"
+      },
+      {
+        "id": "web-missing-amount-deltas",
+        "localPath": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 16333,
+        "bytesNow": 16333,
+        "sha256InReport": "6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890",
+        "sha256Now": "6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890"
+      },
+      {
+        "id": "web-empty-deltas",
+        "localPath": "docs/test-cases/ui/web-empty-deltas.xlsx",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 15909,
+        "bytesNow": 15909,
+        "sha256InReport": "9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30",
+        "sha256Now": "9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30"
+      },
+      {
+        "id": "web-import-backup",
+        "localPath": "docs/test-cases/ui/web-import-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 112594,
+        "bytesNow": 112594,
+        "sha256InReport": "6c2b8249d91381df2dad64f908e8206333c98e46f696933b832abead8d8e7715",
+        "sha256Now": "6c2b8249d91381df2dad64f908e8206333c98e46f696933b832abead8d8e7715"
+      },
+      {
+        "id": "web-incomplete-backup",
+        "localPath": "docs/test-cases/ui/web-incomplete-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 239,
+        "bytesNow": 239,
+        "sha256InReport": "ed3eafa46a92a0026d928ac94e7988254e13dfdbebc896a06b47421d3bb83e09",
+        "sha256Now": "ed3eafa46a92a0026d928ac94e7988254e13dfdbebc896a06b47421d3bb83e09"
+      },
+      {
+        "id": "web-missing-pattern-image-backup",
+        "localPath": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 1298,
+        "bytesNow": 1298,
+        "sha256InReport": "ddbe7291c481e9fb458e935c3da3a95261bb70015e65e0a0b4ad3ce3935254cb",
+        "sha256Now": "ddbe7291c481e9fb458e935c3da3a95261bb70015e65e0a0b4ad3ce3935254cb"
+      },
+      {
+        "id": "web-dirty-backup",
+        "localPath": "docs/test-cases/ui/web-dirty-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 225035,
+        "bytesNow": 225035,
+        "sha256InReport": "1ac3ecda857fa4338327f6181c6f579fdcd761d719c0928685ef9f7f2479c432",
+        "sha256Now": "1ac3ecda857fa4338327f6181c6f579fdcd761d719c0928685ef9f7f2479c432"
+      },
+      {
+        "id": "web-invalid-backup",
+        "localPath": "docs/test-cases/ui/web-invalid-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 16,
+        "bytesNow": 16,
+        "sha256InReport": "30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb",
+        "sha256Now": "30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb"
+      },
+      {
+        "id": "web-corrupt-manifest-backup",
+        "localPath": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 157,
+        "bytesNow": 157,
+        "sha256InReport": "87407084974819e532d2a223ac965a7981976d5623fac8e704bb5699caf2a404",
+        "sha256Now": "87407084974819e532d2a223ac965a7981976d5623fac8e704bb5699caf2a404"
+      },
+      {
+        "id": "web-missing-manifest-backup",
+        "localPath": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 141,
+        "bytesNow": 141,
+        "sha256InReport": "6c9431aaa7f7a7a64cedb9f53d4d150915b9e3394c8a1e66b69a1cdc6ae9a6b6",
+        "sha256Now": "6c9431aaa7f7a7a64cedb9f53d4d150915b9e3394c8a1e66b69a1cdc6ae9a6b6"
+      },
+      {
+        "id": "web-incompatible-backup",
+        "localPath": "docs/test-cases/ui/web-incompatible-backup.zip",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 236,
+        "bytesNow": 236,
+        "sha256InReport": "8f66c14f3c3b45de7ca738af14e059fbae200ac0eddfe9c2f03b4d2cd7a83bc3",
+        "sha256Now": "8f66c14f3c3b45de7ca738af14e059fbae200ac0eddfe9c2f03b4d2cd7a83bc3"
+      }
+    ]
+  },
+  "dependencyReports": {
+    "nextActions": {
+      "status": "missing_native_manual_evidence",
+      "caseCount": 8,
+      "captureCommandCount": 31,
+      "missingEvidence": 239
+    },
+    "sessionScript": {
+      "file": "docs/test-cases/native-manual-device-session.sh",
+      "defaultMode": "plan-only",
+      "prepareCommandCount": 5,
+      "captureCommandCount": 31,
+      "finalizationCommandCount": 8
+    },
+    "fixtureStaging": {
+      "status": "blocked",
+      "fixturesReadyOnDevice": false,
+      "result": "no_adb_device_online_for_native_fixture_staging"
+    },
+    "appLaunchPrep": {
+      "status": "blocked",
+      "launchReady": false,
+      "packageInstalled": false,
+      "mainActivityForeground": false,
+      "result": "no_adb_device_online_for_native_app_launch"
+    },
+    "deviceEvidence": {
+      "status": "blocked",
+      "result": "no_adb_device_online_for_native_device_evidence"
+    },
+    "cleanState": {
+      "defaultCandidateExists": false,
+      "knownTempEntryCount": 4,
+      "residualTempEntryCount": 0,
+      "readyForApply": false,
+      "applied": false,
+      "topLevelTempEntries": []
+    }
+  },
+  "nextAction": "Connect a real Android device or stable emulator, then rerun native device evidence, fixture staging, app launch prep, and this preflight before executing the session shell.",
+  "assertions": [
+    "device session preflight records current adb online-device state",
+    "device session preflight requires the phase-gated session shell and capture helper gates",
+    "device session preflight verifies the APK and local fixture inputs exist before device execution",
+    "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
+    "device session preflight keeps completed-candidate and temporary result boundaries explicit",
+    "device session preflight reports blocked status while no adb device is online"
+  ],
+  "manualCasesStillRequired": true,
+  "limitation": "This preflight only checks current adb visibility, local APK and fixture inputs, generated session gates, and clean-state boundaries. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence."
+}

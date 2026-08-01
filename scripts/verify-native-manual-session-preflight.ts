@@ -1,0 +1,417 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
+type NextActionsReport = {
+  passed: boolean;
+  status: string;
+  currentBlockers: {
+    onlineDeviceCount: number;
+    manualCasesStillRequired: boolean;
+  };
+  totals: {
+    caseCount: number;
+    captureCommandCount: number;
+    missingEvidence: number;
+  };
+};
+
+type SessionScriptReport = {
+  passed: boolean;
+  status: string;
+  script: {
+    file: string;
+    defaultMode: string;
+    executionGate: string;
+    phaseVariable: string;
+    phases: string[];
+  };
+  commandSummary: {
+    prepareCommandCount: number;
+    captureCommandCount: number;
+    finalizationCommandCount: number;
+    caseCount: number;
+  };
+  limitation: string;
+};
+
+type CaptureCommandsReport = {
+  passed: boolean;
+  script: {
+    file: string;
+    defaultMode: string;
+    executionGate: string;
+    executionPreflightOnlyGate: string;
+    perCaptureConfirmationGate: string;
+  };
+  commandCount: number;
+};
+
+type FixtureStagingReport = {
+  passed: boolean;
+  status: "blocked" | "staged";
+  adb: {
+    onlineDeviceCount: number;
+    selectedSerial: string;
+  };
+  localFixtures: Array<{
+    id: string;
+    localPath: string;
+    present: boolean;
+    bytes: number;
+    sha256: string;
+    devicePath: string;
+  }>;
+  assessment: {
+    fixturesReadyOnDevice: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+};
+
+type AppLaunchPrepReport = {
+  passed: boolean;
+  status: "blocked" | "launched";
+  apk: {
+    path: string;
+    present: boolean;
+    bytes: number;
+  };
+  adb: {
+    onlineDeviceCount: number;
+    selectedSerial: string;
+  };
+  app: {
+    packageInstalled: boolean;
+    mainActivityForeground: boolean;
+  };
+  assessment: {
+    launchReady: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+};
+
+type DeviceEvidenceReport = {
+  passed: boolean;
+  status: "blocked" | "captured";
+  adb: {
+    onlineDeviceCount: number;
+    selectedSerial: string;
+  };
+  assessment: {
+    baseEvidenceReady: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+};
+
+type CleanStateReport = {
+  passed: boolean;
+  defaultCandidate: {
+    path: string;
+    exists: boolean;
+  };
+  knownTempEntries: Array<{ path: string; exists: boolean }>;
+  residualTempEntries: Array<{ path: string }>;
+  guardrailReports: {
+    readiness: {
+      readyForApply: boolean;
+    };
+    apply: {
+      applied: boolean;
+    };
+  };
+};
+
+type DirectBuildReport = {
+  passed: boolean;
+  observedAttempt?: {
+    gradleBuild?: {
+      apk?: {
+        path: string;
+        presentAtGeneration: boolean;
+        bytes: number;
+        applicationId: string;
+      };
+    };
+  };
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-session-preflight.ts",
+  "package.json",
+  "docs/test-cases/native-manual-session-script-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+  "docs/test-cases/native-direct-build-attempt-report.json",
+] as const;
+const assertions = [
+  "device session preflight records current adb online-device state",
+  "device session preflight requires the phase-gated session shell and capture helper gates",
+  "device session preflight verifies the APK and local fixture inputs exist before device execution",
+  "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
+  "device session preflight keeps completed-candidate and temporary result boundaries explicit",
+  "device session preflight reports blocked status while no adb device is online",
+] as const;
+
+const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const readJson = <T>(relativePath: string) =>
+  JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const parseAdbDevices = (output: string) =>
+  output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of devices"))
+    .map((line) => {
+      const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
+      return { serial, state, raw: line };
+    });
+
+const packageJson = readJson<PackageJson>("package.json");
+const sessionScriptReport = readJson<SessionScriptReport>("docs/test-cases/native-manual-session-script-report.json");
+const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
+const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
+const fixtureStagingReport = readJson<FixtureStagingReport>("docs/test-cases/native-fixture-staging-report.json");
+const appLaunchPrepReport = readJson<AppLaunchPrepReport>("docs/test-cases/native-app-launch-prep-report.json");
+const deviceEvidenceReport = readJson<DeviceEvidenceReport>("docs/test-cases/native-device-evidence-report.json");
+const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
+const directBuildReport = readJson<DirectBuildReport>("docs/test-cases/native-direct-build-attempt-report.json");
+
+assert.equal(packageJson.scripts["test:native-manual-session-script"], "tsx scripts/verify-native-manual-session-script.ts");
+assert.equal(packageJson.scripts["test:native-manual-session-preflight"], "tsx scripts/verify-native-manual-session-preflight.ts");
+assert.equal(sessionScriptReport.passed, true, "session preflight requires a passing session script report");
+assert.equal(nextActionsReport.passed, true, "session preflight requires a passing next-actions report");
+assert.equal(captureCommandsReport.passed, true, "session preflight requires a passing capture command report");
+assert.equal(fixtureStagingReport.passed, true, "session preflight requires a generated fixture staging report");
+assert.equal(appLaunchPrepReport.passed, true, "session preflight requires a generated app launch prep report");
+assert.equal(deviceEvidenceReport.passed, true, "session preflight requires a generated device evidence report");
+assert.equal(cleanStateReport.passed, true, "session preflight requires a passing clean-state report");
+assert.equal(directBuildReport.passed, true, "session preflight requires a passing native direct build report");
+assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
+assert.equal(sessionScriptReport.script.file, "docs/test-cases/native-manual-device-session.sh");
+assert(existsSync(path.join(process.cwd(), sessionScriptReport.script.file)), "session shell must exist");
+assert.equal(sessionScriptReport.script.defaultMode, "plan-only");
+assert.equal(sessionScriptReport.script.executionGate, "RUN_NATIVE_SESSION=1");
+assert.equal(sessionScriptReport.script.phaseVariable, "NATIVE_SESSION_PHASE");
+assert.deepEqual(sessionScriptReport.script.phases, [
+  "plan",
+  "prepare",
+  "capture-dry-run",
+  "capture-preflight",
+  "capture-interactive",
+  "capture-continuous",
+  "finalize",
+  "all",
+]);
+assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
+assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1");
+assert.equal(captureCommandsReport.script.executionPreflightOnlyGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1");
+assert.equal(captureCommandsReport.script.perCaptureConfirmationGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1");
+assert.equal(sessionScriptReport.commandSummary.caseCount, nextActionsReport.totals.caseCount);
+assert.equal(sessionScriptReport.commandSummary.captureCommandCount, captureCommandsReport.commandCount);
+assert.equal(nextActionsReport.currentBlockers.manualCasesStillRequired, true);
+assert.equal(cleanStateReport.defaultCandidate.exists, false, "default completed candidate must remain absent before real execution");
+assert.equal(cleanStateReport.guardrailReports.readiness.readyForApply, false, "readiness must remain false before real execution");
+assert.equal(cleanStateReport.guardrailReports.apply.applied, false, "apply must remain a no-op before real execution");
+assert.deepEqual(cleanStateReport.knownTempEntries.filter((entry) => entry.exists), [], "known native/manual temp entries must be absent");
+assert.deepEqual(cleanStateReport.residualTempEntries, [], "residual native/manual temp entries must be absent");
+
+const directBuildApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
+assert(directBuildApk?.path, "direct build report must expose an APK path");
+const apkPresentNow = existsSync(directBuildApk.path);
+const apkBytesNow = apkPresentNow ? statSync(directBuildApk.path).size : 0;
+assert(apkPresentNow, "direct build APK must still exist for a future device session");
+assert(apkBytesNow > 0, "direct build APK must be non-empty for a future device session");
+const localFixtureInputs = fixtureStagingReport.localFixtures.map((fixture) => {
+  const presentNow = existsSync(path.join(process.cwd(), fixture.localPath));
+  const bytesNow = presentNow ? statSync(path.join(process.cwd(), fixture.localPath)).size : 0;
+  return {
+    id: fixture.id,
+    localPath: fixture.localPath,
+    devicePath: fixture.devicePath,
+    presentInReport: fixture.present,
+    presentNow,
+    bytesInReport: fixture.bytes,
+    bytesNow,
+    sha256InReport: fixture.sha256,
+    sha256Now: presentNow ? sha256File(fixture.localPath) : "",
+  };
+});
+assert(localFixtureInputs.length > 0, "session preflight must list local fixture inputs");
+assert(localFixtureInputs.every((fixture) => fixture.presentNow && fixture.bytesNow > 0), "all local fixture inputs must exist");
+assert(
+  localFixtureInputs.every((fixture) => fixture.sha256Now === fixture.sha256InReport),
+  "local fixture inputs must match the fixture staging report",
+);
+
+const adbProbe = spawnSync("bash", ["-lc", `${ADB} devices -l`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 15000,
+  env: {
+    ...process.env,
+    ANDROID_HOME: SDK_ROOT,
+    ANDROID_SDK_ROOT: SDK_ROOT,
+  },
+});
+const adbDevices = parseAdbDevices(adbProbe.stdout);
+const onlineDevices = adbDevices.filter((device) => device.state === "device");
+const adbStateConsistentWithReports =
+  onlineDevices.length === fixtureStagingReport.adb.onlineDeviceCount &&
+  onlineDevices.length === appLaunchPrepReport.adb.onlineDeviceCount &&
+  onlineDevices.length === deviceEvidenceReport.adb.onlineDeviceCount &&
+  onlineDevices.length === nextActionsReport.currentBlockers.onlineDeviceCount;
+const devicePreparationComplete =
+  onlineDevices.length > 0 &&
+  fixtureStagingReport.status === "staged" &&
+  appLaunchPrepReport.status === "launched" &&
+  deviceEvidenceReport.status === "captured";
+const status =
+  onlineDevices.length === 0
+    ? "blocked_no_adb_device"
+    : devicePreparationComplete
+      ? "ready_for_native_manual_capture"
+      : "device_connected_prepare_required";
+
+const topLevelTempEntries = readdirSync(ARTIFACT_DIR)
+  .filter((entry) => entry.startsWith(".tmp-") || entry.startsWith("manual-native-results.json.tmp-"))
+  .sort();
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status,
+  adb: {
+    command: `${ADB} devices -l`,
+    exitCode: adbProbe.status,
+    signal: adbProbe.signal,
+    stdoutTail: tail(adbProbe.stdout),
+    stderrTail: tail(adbProbe.stderr),
+    devices: adbDevices,
+    onlineDeviceCount: onlineDevices.length,
+    reportCountsAligned: adbStateConsistentWithReports,
+  },
+  gates: {
+    sessionExecutionGate: sessionScriptReport.script.executionGate,
+    sessionPhaseVariable: sessionScriptReport.script.phaseVariable,
+    sessionPhases: sessionScriptReport.script.phases,
+    captureExecutionGate: captureCommandsReport.script.executionGate,
+    capturePreflightGate: captureCommandsReport.script.executionPreflightOnlyGate,
+    captureConfirmationGate: captureCommandsReport.script.perCaptureConfirmationGate,
+  },
+  inputs: {
+    apk: {
+      path: directBuildApk.path,
+      applicationId: directBuildApk.applicationId,
+      presentInReport: directBuildApk.presentAtGeneration,
+      presentNow: apkPresentNow,
+      bytesInReport: directBuildApk.bytes,
+      bytesNow: apkBytesNow,
+    },
+    localFixtureCount: localFixtureInputs.length,
+    localFixtures: localFixtureInputs,
+  },
+  dependencyReports: {
+    nextActions: {
+      status: nextActionsReport.status,
+      caseCount: nextActionsReport.totals.caseCount,
+      captureCommandCount: nextActionsReport.totals.captureCommandCount,
+      missingEvidence: nextActionsReport.totals.missingEvidence,
+    },
+    sessionScript: {
+      file: sessionScriptReport.script.file,
+      defaultMode: sessionScriptReport.script.defaultMode,
+      prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
+      captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
+      finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
+    },
+    fixtureStaging: {
+      status: fixtureStagingReport.status,
+      fixturesReadyOnDevice: fixtureStagingReport.assessment.fixturesReadyOnDevice,
+      result: fixtureStagingReport.assessment.result,
+    },
+    appLaunchPrep: {
+      status: appLaunchPrepReport.status,
+      launchReady: appLaunchPrepReport.assessment.launchReady,
+      packageInstalled: appLaunchPrepReport.app.packageInstalled,
+      mainActivityForeground: appLaunchPrepReport.app.mainActivityForeground,
+      result: appLaunchPrepReport.assessment.result,
+    },
+    deviceEvidence: {
+      status: deviceEvidenceReport.status,
+      baseEvidenceReady: deviceEvidenceReport.assessment.baseEvidenceReady,
+      result: deviceEvidenceReport.assessment.result,
+    },
+    cleanState: {
+      defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
+      knownTempEntryCount: cleanStateReport.knownTempEntries.length,
+      residualTempEntryCount: cleanStateReport.residualTempEntries.length,
+      readyForApply: cleanStateReport.guardrailReports.readiness.readyForApply,
+      applied: cleanStateReport.guardrailReports.apply.applied,
+      topLevelTempEntries,
+    },
+  },
+  nextAction:
+    status === "blocked_no_adb_device"
+      ? "Connect a real Android device or stable emulator, then rerun native device evidence, fixture staging, app launch prep, and this preflight before executing the session shell."
+      : status === "device_connected_prepare_required"
+        ? "Rerun native device evidence, fixture staging, and app launch prep for the selected device before capture execution."
+        : "Use the generated session shell with matching NATIVE_SESSION_PHASE and RUN_NATIVE_SESSION gates, then fill and validate a completed manual result candidate.",
+  assertions,
+  manualCasesStillRequired: true,
+  limitation:
+    "This preflight only checks current adb visibility, local APK and fixture inputs, generated session gates, and clean-state boundaries. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence.",
+};
+
+assert.equal(report.passed, true, "native manual session preflight report must pass");
+assert.equal(report.manualCasesStillRequired, true, "session preflight must not replace manual native cases");
+assert.equal(report.dependencyReports.nextActions.caseCount, 8, "session preflight must preserve all required native/manual cases");
+assert.equal(report.dependencyReports.nextActions.captureCommandCount, 31, "session preflight must preserve all native/manual capture commands");
+assert.equal(report.dependencyReports.nextActions.missingEvidence, 239, "session preflight must preserve current missing evidence count");
+assert.equal(report.dependencyReports.cleanState.defaultCandidateExists, false, "session preflight must keep default candidate absent");
+assert.deepEqual(report.dependencyReports.cleanState.topLevelTempEntries, [], "session preflight must keep temp files absent");
+assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep APK input available");
+assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
+assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");
+if (report.status === "blocked_no_adb_device") {
+  assert.equal(report.adb.onlineDeviceCount, 0, "blocked_no_adb_device must mean no current online adb devices");
+}
+assert(
+  /does not execute preparation/.test(report.limitation) &&
+    /does not execute.*capture/.test(report.limitation) &&
+    /does not execute.*result application/.test(report.limitation) &&
+    /must not be treated as completion evidence/.test(report.limitation),
+  "session preflight limitation must keep execution and completion boundaries explicit",
+);
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual session preflight generated: ${report.status}.`);
