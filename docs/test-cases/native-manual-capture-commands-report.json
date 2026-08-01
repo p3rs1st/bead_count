@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-01T19:40:57.876Z",
+  "generatedAt": "2026-08-01T19:47:55.819Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "712ff6cfb52b1e0294e3501388fca88a4ab4b74f561cf3af78f10b5c7e411fb0"
+      "sha256": "e776ab57d70873a9776ff02b4dec221193c2a682d4d9fdf2ad3d51ac89c0f883"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "cf3f6dcc50ab06725f6a2ce855ddbb1c06fd8ad12ba66f59c43ffda2be35fc9e"
+      "sha256": "a3dc2d5406b0e61fd153564b9a4208830da1657e08d8debbd57ae3a36bc9548c"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "b02da7542c89b195b1d2781610a4a338e80bbdcf9d6be534c1514c3802d56896",
-    "lineCount": 422,
+    "sha256": "ef255791b429de5e935dcf56364abb13ad114989e79198efa07378af32d657d4",
+    "lineCount": 430,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -344,6 +344,34 @@
       ]
     }
   ],
+  "dependentGateChecks": [
+    {
+      "name": "preflight gate without execution gate",
+      "env": {
+        "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY": "1"
+      },
+      "expectedError": "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1"
+      ]
+    },
+    {
+      "name": "confirmation gate without execution gate",
+      "env": {
+        "RUN_NATIVE_CAPTURE_CONFIRM_EACH": "1"
+      },
+      "expectedError": "RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1"
+      ]
+    }
+  ],
   "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "assertions": [
@@ -359,6 +387,7 @@
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
+    "generated shell script requires RUN_NATIVE_CAPTURE_COMMANDS=1 before preflight-only or per-capture confirmation gates",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"
   ],

@@ -1176,6 +1176,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
   "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
+  "generated shell script requires RUN_NATIVE_CAPTURE_COMMANDS=1 before preflight-only or per-capture confirmation gates",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
 ] as const;
@@ -5072,6 +5073,15 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     stderrTail: string[];
   }>;
   invalidGateChecks: Array<{
+    name: string;
+    env: Record<string, string>;
+    expectedError: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  dependentGateChecks: Array<{
     name: string;
     env: Record<string, string>;
     expectedError: string;
@@ -10885,6 +10895,37 @@ for (const check of nativeManualCaptureCommandsReport.invalidGateChecks) {
     `${check.name} must explain the invalid gate value`,
   );
 }
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.dependentGateChecks.map((check) => ({
+    name: check.name,
+    env: check.env,
+    expectedError: check.expectedError,
+    exitCode: check.exitCode,
+  })),
+  [
+    {
+      name: "preflight gate without execution gate",
+      env: { RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1" },
+      expectedError: "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1",
+      exitCode: 1,
+    },
+    {
+      name: "confirmation gate without execution gate",
+      env: { RUN_NATIVE_CAPTURE_CONFIRM_EACH: "1" },
+      expectedError: "RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1",
+      exitCode: 1,
+    },
+  ],
+  "native manual capture dependent gate checks changed unexpectedly",
+);
+for (const check of nativeManualCaptureCommandsReport.dependentGateChecks) {
+  assert.equal(check.signal, null, `${check.name} must exit without a signal`);
+  assert.deepEqual(check.stdoutTail, [], `${check.name} must fail before printing capture commands`);
+  assert(
+    check.stderrTail.some((line) => line.includes(check.expectedError)),
+    `${check.name} must explain the missing execution gate`,
+  );
+}
 assert.equal(
   nativeManualCaptureCommandsReport.firstCommand,
   nativeManualExecutionQueueReport.allCaptureCommands[0],
@@ -10904,6 +10945,8 @@ assert(
     nativeManualCaptureCommandScript.includes("Native/manual capture filter must be a simple value") &&
     nativeManualCaptureCommandScript.includes("validate_gate_values") &&
     nativeManualCaptureCommandScript.includes("Native/manual capture gate must be unset, 0, or 1") &&
+    nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1") &&
+    nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1") &&
     nativeManualCaptureCommandScript.includes("matches_filter") &&
     nativeManualCaptureCommandScript.includes("run_or_print") &&
     nativeManualCaptureCommandScript.includes("allowed_capture_env_name") &&

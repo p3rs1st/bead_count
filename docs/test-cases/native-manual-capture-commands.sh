@@ -64,6 +64,14 @@ validate_gate_values() {
   validate_optional_gate RUN_NATIVE_CAPTURE_COMMANDS "${RUN_NATIVE_CAPTURE_COMMANDS:-}"
   validate_optional_gate RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-}"
   validate_optional_gate RUN_NATIVE_CAPTURE_CONFIRM_EACH "${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-}"
+  if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" && "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-0}" == "1" ]]; then
+    echo "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1" >&2
+    return 1
+  fi
+  if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" && "${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-0}" == "1" ]]; then
+    echo "RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1" >&2
+    return 1
+  fi
 }
 
 run_or_print() {

@@ -168,6 +168,14 @@ const scriptLines = [
   "  validate_optional_gate RUN_NATIVE_CAPTURE_COMMANDS \"${RUN_NATIVE_CAPTURE_COMMANDS:-}\"",
   "  validate_optional_gate RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY \"${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-}\"",
   "  validate_optional_gate RUN_NATIVE_CAPTURE_CONFIRM_EACH \"${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-}\"",
+  "  if [[ \"${RUN_NATIVE_CAPTURE_COMMANDS:-0}\" != \"1\" && \"${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-0}\" == \"1\" ]]; then",
+  "    echo \"RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1\" >&2",
+  "    return 1",
+  "  fi",
+  "  if [[ \"${RUN_NATIVE_CAPTURE_COMMANDS:-0}\" != \"1\" && \"${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-0}\" == \"1\" ]]; then",
+  "    echo \"RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1\" >&2",
+  "    return 1",
+  "  fi",
   "}",
   "",
   "run_or_print() {",
@@ -518,6 +526,35 @@ const invalidGateChecks = invalidGateCheckInputs.map((check) => {
     stderrTail: outputTail(result.stderr),
   };
 });
+const dependentGateCheckInputs: Array<{
+  name: string;
+  env: Record<string, string>;
+  expectedError: string;
+}> = [
+  {
+    name: "preflight gate without execution gate",
+    env: { RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1" },
+    expectedError: "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1",
+  },
+  {
+    name: "confirmation gate without execution gate",
+    env: { RUN_NATIVE_CAPTURE_CONFIRM_EACH: "1" },
+    expectedError: "RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1",
+  },
+];
+const dependentGateChecks = dependentGateCheckInputs.map((check) => {
+  const result = runDryRun(check.env);
+  assert.notEqual(result.status, 0, `${check.name} must fail before matching capture commands`);
+  assert(result.stderr.includes(check.expectedError), `${check.name} must explain the missing execution gate`);
+  assert(!result.stdout.includes("Matched command count:"), `${check.name} must fail before reporting matched commands`);
+  return {
+    ...check,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+});
 const runExecutionPreflightOnly = (env: Record<string, string>) =>
   runDryRun({
     RUN_NATIVE_CAPTURE_COMMANDS: "1",
@@ -622,6 +659,7 @@ const report = {
   },
   invalidFilterChecks,
   invalidGateChecks,
+  dependentGateChecks,
   firstCommand: queueReport.allCaptureCommands[0],
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
@@ -637,6 +675,7 @@ const report = {
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
+    "generated shell script requires RUN_NATIVE_CAPTURE_COMMANDS=1 before preflight-only or per-capture confirmation gates",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",
   ],
