@@ -9082,6 +9082,7 @@ assert.deepEqual(
     "unknown-env-assignment",
     "duplicate-env-assignment",
     "unsupported-command-body",
+    "malformed-env-assignment",
     "missing-capture-label",
     "missing-case-id",
   ],
@@ -9119,6 +9120,16 @@ assert(
     .get("unsupported-command-body")
     ?.matchedError.includes("unexpected capture command body:"),
   "native case evidence queue preflight must reject unsupported command bodies before execution",
+);
+assert(
+  rejectedCaptureCommandByName.get("malformed-env-assignment")?.command.includes("CAPTURE_LABEL=busy/snapshot"),
+  "native case evidence queue preflight must exercise a malformed env assignment value",
+);
+assert(
+  rejectedCaptureCommandByName
+    .get("malformed-env-assignment")
+    ?.matchedError.includes("capture command env assignment must be a simple KEY=value token:"),
+  "native case evidence queue preflight must reject malformed env assignments before execution",
 );
 assert(
   !rejectedCaptureCommandByName.get("missing-capture-label")?.command.includes("CAPTURE_LABEL="),

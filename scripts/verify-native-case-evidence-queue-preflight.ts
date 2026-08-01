@@ -154,6 +154,11 @@ const rejectedCommandInputs = [
     expectedError: "unexpected capture command body:",
   },
   {
+    name: "malformed-env-assignment",
+    command: queueReport.allCaptureCommands[0].replace(/\bCAPTURE_LABEL=[^\s]+/, "CAPTURE_LABEL=busy/snapshot"),
+    expectedError: "capture command env assignment must be a simple KEY=value token:",
+  },
+  {
     name: "missing-capture-label",
     command: queueReport.allCaptureCommands[0]
       .split(/\s+/)

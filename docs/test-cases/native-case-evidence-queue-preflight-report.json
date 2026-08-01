@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T19:10:54.342Z",
+  "generatedAt": "2026-08-01T19:16:51.680Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "b14f138795db6a981475ca3cbc4900a2b66279129bf8fe7d6bbab0a5f5ab6e9a"
+      "sha256": "5e10f515fed1744a10f286307f806499b858d3a7d9bccbb0fe30261da5af0842"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7c6f87aae6ad13e90c94677efd18dc667468953940a83499be052c0cce1f61eb"
+      "sha256": "37a59e53e2d7e7a70bc304f7b19c75980e1d5b88aafd6c2de9d8df36661f91bc"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "63ebae99080f5cbd17c2bc83c320cc0ea3e8d1bb19e200b9fc79f6dd75bc688a"
+      "sha256": "eea0b726f73f44a026ca63c7ada73706dc0f6a8b881b0793172c607e80cc3d2c"
     }
   ],
   "passed": true,
@@ -542,6 +542,11 @@
       "matchedError": "unexpected capture command body: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:local-audit\n+ actual - expected\n\n  [\n    'npm',\n    'run',\n+   'test:local-audit'\n-   'test:native-case-evidence'\n  ]\n"
     },
     {
+      "name": "malformed-env-assignment",
+      "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy/snapshot npm run test:native-case-evidence",
+      "matchedError": "capture command env assignment must be a simple KEY=value token: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy/snapshot npm run test:native-case-evidence"
+    },
+    {
       "name": "missing-capture-label",
       "command": "CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence",
       "matchedError": "capture command must include CAPTURE_LABEL: CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence"
@@ -554,7 +559,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "63ebae99080f5cbd17c2bc83c320cc0ea3e8d1bb19e200b9fc79f6dd75bc688a"
+    "sha256": "eea0b726f73f44a026ca63c7ada73706dc0f6a8b881b0793172c607e80cc3d2c"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }
