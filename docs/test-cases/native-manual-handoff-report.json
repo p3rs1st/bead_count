@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:49:39.719Z",
+  "generatedAt": "2026-08-01T15:12:14.632Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "77a117fa30bd4edc06c4bf881d2c00f7aacd5c729ef379c496064fecde340a1f"
+      "sha256": "9a9f45a080d1026a0af5f01cc1e70e6e89492bc28cab7d7482f6c5ad6b8782cb"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "7978b7a58b9bddf01a3a291504a28ef0c2f83a00c8cd2f548f170edcd97c350d"
+      "sha256": "2afbf336cdd08a0bfd7f3d37e745976f5a1674bf451bc12caa3698257a98d3a6"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -54,6 +54,10 @@
       "sha256": "ab83263bded1e0f0db9cce7d078cb6f56b238cc3cb5ee585d19893e4c91edd6c"
     },
     {
+      "file": "scripts/verify-native-manual-result-entry-checklist.ts",
+      "sha256": "46a2bd3765b0db320c14281ea4e9373b6dbf75cead19140222f9fbcdd2a4a2dd"
+    },
+    {
       "file": "scripts/verify-native-manual-result-readiness.ts",
       "sha256": "71759aee6921143e533514cb414edaf1f0f0dcd77b6db9646a676c19efc9d2f4"
     },
@@ -79,7 +83,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "76fe37163c8e307f6c6fa40c736a9a9864970721cf280582bdcb10d6a6a28b41"
+      "sha256": "5dea6310679f88413bf6bc5d78d11585371b25cb77b3e9e82549d9f14e3c7b43"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -122,7 +126,7 @@
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",
     "report": "docs/test-cases/native-manual-runbook-report.json",
-    "commandCount": 30,
+    "commandCount": 31,
     "requiredCommands": [
       "npm run test:native-device-evidence",
       "npm run test:native-fixture-staging",
@@ -142,6 +146,7 @@
       "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-session-preflight",
       "npm run test:native-result-draft",
+      "npm run test:native-manual-result-entry-checklist",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
@@ -277,6 +282,30 @@
     ],
     "manualCasesStillRequired": true
   },
+  "resultEntryChecklist": {
+    "file": "docs/test-cases/native-manual-result-entry-checklist.md",
+    "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    "command": "npm run test:native-manual-result-entry-checklist",
+    "status": "missing_native_manual_evidence",
+    "caseCount": 8,
+    "captureCommandCount": 31,
+    "blockedResultEntryCaseCount": 8,
+    "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+    "requiredFieldsToUpdate": [
+      "status",
+      "tester",
+      "executedAt",
+      "environment",
+      "evidence",
+      "captureCommands",
+      "requiredEvidenceChecklist",
+      "requiredStepChecklist",
+      "expectedResultChecklist",
+      "requiredOutcomeNotes",
+      "observations"
+    ],
+    "manualCasesStillRequired": true
+  },
   "apply": {
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",
     "candidateSafety": {
@@ -364,24 +393,28 @@
     "packageScript": "test:native-manual-handoff",
     "evidenceGapScript": "test:native-manual-evidence-gaps",
     "executionQueueScript": "test:native-manual-execution-queue",
+    "resultEntryChecklistScript": "test:native-manual-result-entry-checklist",
     "resultCandidateInitScript": "test:native-result-candidate-init",
     "resultCandidateInitVerifyScript": "test:native-result-candidate-init-verify",
     "resultReadinessScript": "test:native-result-readiness",
     "resultReadinessNegativeScript": "test:native-result-readiness-negative",
     "localAuditGapStep": "native-manual-evidence-gaps",
     "localAuditExecutionQueueStep": "native-manual-execution-queue",
+    "localAuditResultEntryChecklistStep": "native-manual-result-entry-checklist",
     "localAuditResultCandidateInitStep": "native-result-candidate-init-verify",
     "localAuditResultReadinessStep": "native-result-readiness-noop",
     "localAuditResultReadinessNegativeStep": "native-result-readiness-negative",
     "localAuditStep": "native-manual-handoff",
     "completionAuditGapArtifact": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "completionAuditExecutionQueueArtifact": "docs/test-cases/native-manual-execution-queue-report.json",
+    "completionAuditResultEntryChecklistArtifact": "docs/test-cases/native-manual-result-entry-checklist-report.json",
     "completionAuditResultCandidateInitArtifact": "docs/test-cases/native-manual-result-candidate-init-report.json",
     "completionAuditResultReadinessArtifact": "docs/test-cases/native-manual-result-readiness-report.json",
     "completionAuditResultReadinessNegativeArtifact": "docs/test-cases/native-manual-result-readiness-negative-report.json",
     "completionAuditArtifact": "docs/test-cases/native-manual-handoff-report.json",
     "completionAuditGapSnapshotKey": "nativeManualEvidenceGaps",
     "completionAuditExecutionQueueSnapshotKey": "nativeManualExecutionQueue",
+    "completionAuditResultEntryChecklistSnapshotKey": "nativeManualResultEntryChecklist",
     "completionAuditResultCandidateInitSnapshotKey": "nativeManualResultCandidateInit",
     "completionAuditResultReadinessSnapshotKey": "nativeManualResultReadiness",
     "completionAuditResultReadinessNegativeSnapshotKey": "nativeManualResultReadinessNegative",

@@ -64,6 +64,11 @@ print_plan() {
   echo "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
   echo
+  echo "Result-entry checklist: npm run test:native-manual-result-entry-checklist"
+  echo "Result-entry checklist markdown: docs/test-cases/native-manual-result-entry-checklist.md"
+  echo "Result-entry checklist report: docs/test-cases/native-manual-result-entry-checklist-report.json"
+  echo "Use the checklist while filling the completed candidate; it is not completion evidence."
+  echo
   echo "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
 }
 

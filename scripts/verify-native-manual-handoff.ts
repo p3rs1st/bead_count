@@ -219,6 +219,7 @@ const sourceSnapshotPaths = [
   "scripts/native-manual-prompts.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-result-entry-checklist.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -280,6 +281,11 @@ const runbookReport = readJson<{
     capturedArtifacts: Record<string, string>;
   };
   draft: { evidenceCoverage: Array<{ id: string; evidenceCount: number; baseEvidencePresent: boolean; caseSpecificEvidenceCount: number }> };
+  resultEntryChecklist: {
+    file: string;
+    report: string;
+    command: string;
+  };
   evidenceGaps: {
     file: string;
     status: string;
@@ -372,6 +378,34 @@ const evidenceGapsReport = readJson<{
   manualCasesStillRequired: boolean;
   limitation: string;
 }>("docs/test-cases/native-manual-evidence-gaps-report.json");
+const resultEntryChecklistReport = readJson<{
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  summary: {
+    caseCount: number;
+    captureCommandCount: number;
+    pendingSkeletonCaseCount: number;
+    blockedResultEntryCaseCount: number;
+    defaultCandidateExists: boolean;
+    manualCasesStillRequired: boolean;
+  };
+  candidateFlow: {
+    suggestedCandidateFile: string;
+    requiredFieldsToUpdate: string[];
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  };
+  cases: Array<{
+    id: string;
+    readyForResultEntry: string;
+    canonicalNotesFile: string;
+    nextCaptureCommand: string;
+    captureCommands: string[];
+  }>;
+  limitation: string;
+}>("docs/test-cases/native-manual-result-entry-checklist-report.json");
 const applyReport = readJson<{
   passed: boolean;
   status: "not_requested" | "rejected" | "applied";
@@ -473,6 +507,11 @@ assert.equal(
   "package.json must expose the native/manual execution queue verifier",
 );
 assert.equal(
+  packageJson.scripts["test:native-manual-result-entry-checklist"],
+  "tsx scripts/verify-native-manual-result-entry-checklist.ts",
+  "package.json must expose the native/manual result-entry checklist verifier",
+);
+assert.equal(
   packageJson.scripts["test:native-result-readiness"],
   "tsx scripts/verify-native-manual-result-readiness.ts",
   "package.json must expose the native/manual result readiness verifier",
@@ -494,6 +533,7 @@ assert.equal(
 );
 assert(localAuditSource.includes("test:native-manual-evidence-gaps"), "local audit must run the native/manual evidence gap verifier");
 assert(localAuditSource.includes("test:native-manual-execution-queue"), "local audit must run the native/manual execution queue verifier");
+assert(localAuditSource.includes("test:native-manual-result-entry-checklist"), "local audit must run the native/manual result-entry checklist verifier");
 assert(localAuditSource.includes("test:native-result-candidate-init-verify"), "local audit must run the native/manual candidate init verifier");
 assert(localAuditSource.includes("test:native-result-readiness"), "local audit must run the native/manual result readiness verifier");
 assert(localAuditSource.includes("test:native-result-readiness-negative"), "local audit must run the native/manual result readiness negative verifier");
@@ -511,6 +551,10 @@ assert(
   "completion audit must require the native/manual execution queue report",
 );
 assert(
+  completionAuditSource.includes("docs/test-cases/native-manual-result-entry-checklist-report.json"),
+  "completion audit must require the native/manual result-entry checklist report",
+);
+assert(
   completionAuditSource.includes("docs/test-cases/native-manual-result-readiness-report.json"),
   "completion audit must require the native/manual result readiness report",
 );
@@ -525,6 +569,7 @@ assert(
 assert(
   completionAuditSource.includes("nativeManualEvidenceGaps") &&
     completionAuditSource.includes("nativeManualExecutionQueue") &&
+    completionAuditSource.includes("nativeManualResultEntryChecklist") &&
     completionAuditSource.includes("nativeManualResultCandidateInit") &&
     completionAuditSource.includes("nativeManualResultReadiness") &&
     completionAuditSource.includes("nativeManualResultReadinessNegative") &&
@@ -1000,6 +1045,44 @@ assert(
     /must not be treated as completion evidence/.test(evidenceGapsReport.limitation),
   "evidence gap report limitation must keep completion boundary explicit",
 );
+assert.equal(resultEntryChecklistReport.passed, true, "native manual result-entry checklist report must pass");
+assert.equal(
+  resultEntryChecklistReport.status,
+  evidenceGapsReport.status,
+  "native manual result-entry checklist status must mirror evidence gap status",
+);
+assert.equal(resultEntryChecklistReport.summary.caseCount, REQUIRED_CASE_IDS.length, "result-entry checklist case count mismatch");
+assert.equal(
+  resultEntryChecklistReport.summary.captureCommandCount,
+  Object.values(caseEvidenceCaptureReport.captureCommands).reduce((total, commands) => total + commands.length, 0),
+  "result-entry checklist capture command count must mirror capture helper commands",
+);
+assert.equal(resultEntryChecklistReport.summary.pendingSkeletonCaseCount, REQUIRED_CASE_IDS.length, "result-entry checklist must keep every skeleton case pending");
+assert.equal(resultEntryChecklistReport.summary.blockedResultEntryCaseCount, REQUIRED_CASE_IDS.length, "result-entry checklist must keep every result entry blocked while evidence is missing");
+assert.equal(resultEntryChecklistReport.summary.defaultCandidateExists, false, "result-entry checklist must keep default completed candidate absent");
+assert.equal(resultEntryChecklistReport.summary.manualCasesStillRequired, true, "result-entry checklist must keep manual cases required");
+assertSameOrderedIds("result-entry checklist cases", resultEntryChecklistReport.cases.map((manualCase) => manualCase.id));
+assert.equal(
+  resultEntryChecklistReport.candidateFlow.initializationCommand,
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "result-entry checklist must expose the guarded candidate init command",
+);
+assert.equal(
+  resultEntryChecklistReport.candidateFlow.readinessCommand,
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "result-entry checklist must expose the guarded readiness command",
+);
+assert.equal(
+  resultEntryChecklistReport.candidateFlow.applyCommand,
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "result-entry checklist must expose the guarded apply command",
+);
+assert(
+  /does not connect to a device/.test(resultEntryChecklistReport.limitation) &&
+    /edit manual-native-results\.json/.test(resultEntryChecklistReport.limitation) &&
+    /provide native\/manual completion evidence/.test(resultEntryChecklistReport.limitation),
+  "result-entry checklist limitation must keep completion boundary explicit",
+);
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
 assert.equal(caseEvidenceCaptureReport.plan, "docs/test-cases/manual-native-plan.json", "case evidence capture must use the manual/native plan");
@@ -1317,6 +1400,7 @@ const requiredRunbookCommands = [
   "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-session-preflight",
   "npm run test:native-result-draft",
+  "npm run test:native-manual-result-entry-checklist",
   "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
@@ -1362,6 +1446,10 @@ const boundaryLiterals = [
   "requiredEvidenceChecklist",
   "requiredStepChecklist",
   "expectedResultChecklist",
+  "native-manual-result-entry-checklist.md",
+  "native-manual-result-entry-checklist-report.json",
+  "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",
+  "The checklist remains blocked while evidence files are missing and must not be treated as completion evidence",
   "native-manual-result-candidate-init-report.json",
   "refuses to overwrite files",
 ] as const;
@@ -1372,9 +1460,11 @@ for (const literal of boundaryLiterals) {
 const handoffReportReferences = [
   "scripts/verify-native-manual-handoff.ts",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
   "npm run test:native-manual-evidence-gaps",
+  "npm run test:native-manual-result-entry-checklist",
   "npm run test:native-result-candidate-init-verify",
   "npm run test:native-manual-handoff",
 ] as const;
@@ -1455,6 +1545,18 @@ const report = {
     nextCommands: evidenceGapsReport.nextCommands,
     manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
   },
+  resultEntryChecklist: {
+    file: "docs/test-cases/native-manual-result-entry-checklist.md",
+    report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    command: "npm run test:native-manual-result-entry-checklist",
+    status: resultEntryChecklistReport.status,
+    caseCount: resultEntryChecklistReport.summary.caseCount,
+    captureCommandCount: resultEntryChecklistReport.summary.captureCommandCount,
+    blockedResultEntryCaseCount: resultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    suggestedCandidateFile: resultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+    requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
+    manualCasesStillRequired: resultEntryChecklistReport.summary.manualCasesStillRequired,
+  },
   apply: {
     candidateInitReport: "docs/test-cases/native-manual-result-candidate-init-report.json",
     candidateSafety: candidateInitReport.candidateSafety,
@@ -1471,24 +1573,28 @@ const report = {
     packageScript: "test:native-manual-handoff",
     evidenceGapScript: "test:native-manual-evidence-gaps",
     executionQueueScript: "test:native-manual-execution-queue",
+    resultEntryChecklistScript: "test:native-manual-result-entry-checklist",
     resultCandidateInitScript: "test:native-result-candidate-init",
     resultCandidateInitVerifyScript: "test:native-result-candidate-init-verify",
     resultReadinessScript: "test:native-result-readiness",
     resultReadinessNegativeScript: "test:native-result-readiness-negative",
     localAuditGapStep: "native-manual-evidence-gaps",
     localAuditExecutionQueueStep: "native-manual-execution-queue",
+    localAuditResultEntryChecklistStep: "native-manual-result-entry-checklist",
     localAuditResultCandidateInitStep: "native-result-candidate-init-verify",
     localAuditResultReadinessStep: "native-result-readiness-noop",
     localAuditResultReadinessNegativeStep: "native-result-readiness-negative",
     localAuditStep: "native-manual-handoff",
     completionAuditGapArtifact: "docs/test-cases/native-manual-evidence-gaps-report.json",
     completionAuditExecutionQueueArtifact: "docs/test-cases/native-manual-execution-queue-report.json",
+    completionAuditResultEntryChecklistArtifact: "docs/test-cases/native-manual-result-entry-checklist-report.json",
     completionAuditResultCandidateInitArtifact: "docs/test-cases/native-manual-result-candidate-init-report.json",
     completionAuditResultReadinessArtifact: "docs/test-cases/native-manual-result-readiness-report.json",
     completionAuditResultReadinessNegativeArtifact: "docs/test-cases/native-manual-result-readiness-negative-report.json",
     completionAuditArtifact: "docs/test-cases/native-manual-handoff-report.json",
     completionAuditGapSnapshotKey: "nativeManualEvidenceGaps",
     completionAuditExecutionQueueSnapshotKey: "nativeManualExecutionQueue",
+    completionAuditResultEntryChecklistSnapshotKey: "nativeManualResultEntryChecklist",
     completionAuditResultCandidateInitSnapshotKey: "nativeManualResultCandidateInit",
     completionAuditResultReadinessSnapshotKey: "nativeManualResultReadiness",
     completionAuditResultReadinessNegativeSnapshotKey: "nativeManualResultReadinessNegative",

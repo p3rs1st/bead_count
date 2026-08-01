@@ -53,6 +53,12 @@ type NextActionsReport = {
       phase: "record-and-apply-results";
       defaultCandidate: string;
       defaultCandidateExists: boolean;
+      resultEntryChecklist: {
+        command: string;
+        markdown: string;
+        report: string;
+        purpose: string;
+      };
       finalizationCommands: string[];
     },
   ];
@@ -96,6 +102,7 @@ const assertions = [
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+  "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
 ] as const;
 
@@ -132,6 +139,11 @@ assert.equal(nextActionsReport.recommendedSequence[0].phase, "connect-target", "
 assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "session script prepare phase changed");
 assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");
 assert.equal(nextActionsReport.recommendedSequence[3].phase, "record-and-apply-results", "session script finalization phase changed");
+assert.equal(
+  nextActionsReport.recommendedSequence[3].resultEntryChecklist.command,
+  "npm run test:native-manual-result-entry-checklist",
+  "session script requires the result-entry checklist command in next-actions",
+);
 assert.equal(captureCommandsReport.passed, true, "session script requires a passing capture command report");
 assert.equal(captureCommandsReport.commandCount, nextActionsReport.totals.captureCommandCount, "capture helper command count mismatch");
 assert.equal(captureCommandsReport.caseCount, nextActionsReport.totals.caseCount, "capture helper case count mismatch");
@@ -144,6 +156,7 @@ assertPackageScripts("finalization", nextActionsReport.recommendedSequence[3].fi
 const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
 const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
+const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
 const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
 const sessionLines = [
   "#!/usr/bin/env bash",
@@ -211,6 +224,11 @@ const sessionLines = [
   "  echo \"  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo",
+  `  echo "Result-entry checklist: ${resultEntryChecklist.command}"`,
+  `  echo "Result-entry checklist markdown: ${resultEntryChecklist.markdown}"`,
+  `  echo "Result-entry checklist report: ${resultEntryChecklist.report}"`,
+  "  echo \"Use the checklist while filling the completed candidate; it is not completion evidence.\"",
   "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
   "}",
@@ -287,6 +305,9 @@ assert(sessionScript.includes("RUN_NATIVE_SESSION:-0"), "session script must def
 assert(sessionScript.includes("NATIVE_SESSION_PHASE"), "session script must expose phase control");
 assert(sessionScript.includes(captureCommandsReport.script.file), "session script must delegate to capture helper");
 assert(sessionScript.includes("manual-native-results.json"), "session script must keep result boundary visible");
+assert(sessionScript.includes(resultEntryChecklist.command), "session script must print the result-entry checklist command");
+assert(sessionScript.includes(resultEntryChecklist.markdown), "session script must print the result-entry checklist markdown path");
+assert(sessionScript.includes(resultEntryChecklist.report), "session script must print the result-entry checklist report path");
 assert(sessionScript.includes("must not be treated as completion evidence"), "session script must keep completion boundary visible");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -303,8 +324,10 @@ assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
+    dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
+    dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     dryRun.stdout.includes("CAPTURE_CASE_ID"),
-  "session script plan dry-run must print status, phase examples, result candidate placeholder, and capture filters",
+  "session script plan dry-run must print status, phase examples, result candidate placeholder, result-entry checklist, and capture filters",
 );
 
 const captureDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-dry-run bash ${SESSION_SCRIPT_PATH}`], {
@@ -419,6 +442,7 @@ const report = {
     executionGate: "RUN_NATIVE_SESSION=1",
     phaseVariable: "NATIVE_SESSION_PHASE",
     phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
+    resultEntryChecklist,
   },
   commandSummary: {
     prepareCommandCount: prepareCommands.length,

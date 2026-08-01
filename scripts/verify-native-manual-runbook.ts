@@ -32,6 +32,8 @@ const APPLY_NEGATIVE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result
 const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const APP_LAUNCH_PREP_REPORT_PATH = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json");
 const CASE_EVIDENCE_CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
+const RESULT_ENTRY_CHECKLIST_PATH = path.join(ARTIFACT_DIR, "native-manual-result-entry-checklist.md");
+const RESULT_ENTRY_CHECKLIST_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-entry-checklist-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
@@ -158,6 +160,8 @@ assert(existsSync(APPLY_NEGATIVE_REPORT_PATH), "native-manual-result-apply-negat
 assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
 assert(existsSync(APP_LAUNCH_PREP_REPORT_PATH), "native-app-launch-prep-report.json is missing");
 assert(existsSync(CASE_EVIDENCE_CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
+assert(existsSync(RESULT_ENTRY_CHECKLIST_PATH), "native-manual-result-entry-checklist.md is missing");
+assert(existsSync(RESULT_ENTRY_CHECKLIST_REPORT_PATH), "native-manual-result-entry-checklist-report.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
@@ -381,6 +385,8 @@ const requiredFiles = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist.md",
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
@@ -434,6 +440,7 @@ const requiredCommands = [
   "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-session-preflight",
   "npm run test:native-result-draft",
+  "npm run test:native-manual-result-entry-checklist",
   "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
@@ -468,6 +475,9 @@ const requiredLiterals = [
   "waits for Enter so the tester can put the native app on the matching screen before each adb-backed capture",
   "Use the phase-gated session helper when you want one resumable entry point for preparation, capture, and result finalization",
   "The default session helper invocation prints the current plan without running adb commands",
+  "The session plan also prints the result-entry checklist command and artifact paths",
+  "review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization",
+  "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",
   "`RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run",
   "`NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`",
   "`NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1`",
@@ -566,6 +576,11 @@ const requiredLiterals = [
   "native-manual-evidence-gaps-report.json",
   "npm run test:native-manual-evidence-gaps",
   "native-manual-result-candidate-init-report.json",
+  "native-manual-result-entry-checklist.md",
+  "native-manual-result-entry-checklist-report.json",
+  "Use it while filling the candidate so every case updates `status`, `tester`, `executedAt`, `environment`, `evidence`, `captureCommands`, `requiredEvidenceChecklist`, `requiredStepChecklist`, `expectedResultChecklist`, `requiredOutcomeNotes`, and `observations`",
+  "the canonical notes file plus every queue artifact evidence file are listed",
+  "The checklist remains blocked while evidence files are missing and must not be treated as completion evidence",
   "pending TODO skeleton",
   "initialized candidate is still not completion evidence",
   "overallStatus: pending",
@@ -1559,6 +1574,11 @@ const report = {
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     observations: draftReport.observations,
     evidenceCoverage: draftEvidenceCoverage,
+  },
+  resultEntryChecklist: {
+    file: path.relative(process.cwd(), RESULT_ENTRY_CHECKLIST_PATH),
+    report: path.relative(process.cwd(), RESULT_ENTRY_CHECKLIST_REPORT_PATH),
+    command: "npm run test:native-manual-result-entry-checklist",
   },
   evidenceGaps: {
     file: path.relative(process.cwd(), EVIDENCE_GAPS_REPORT_PATH),

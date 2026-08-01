@@ -152,11 +152,19 @@ const assertions = [
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "phase-gated native/manual session helper commands are exposed for connected-device execution",
+  "result-entry checklist command and artifacts are surfaced before guarded finalization",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
   "default completed result candidate and temporary result artifacts remain absent",
   "this report is a device-execution handoff aid and not native/manual completion evidence",
 ] as const;
 const sessionHelperFile = "docs/test-cases/native-manual-device-session.sh";
+const resultEntryChecklist = {
+  command: "npm run test:native-manual-result-entry-checklist",
+  markdown: "docs/test-cases/native-manual-result-entry-checklist.md",
+  report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+  purpose:
+    "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply.",
+} as const;
 const sessionCommands = [
   {
     phase: "plan",
@@ -306,6 +314,11 @@ assert.equal(
   "tsx scripts/verify-native-manual-session-preflight.ts",
   "next-action report requires the phase-gated session preflight script",
 );
+assert.equal(
+  packageJson.scripts["test:native-manual-result-entry-checklist"],
+  "tsx scripts/verify-native-manual-result-entry-checklist.ts",
+  "next-action report requires the native/manual result-entry checklist script",
+);
 assert(
   queueReport.preparationCommands.every((command) => npmRunScriptNames(command).length > 0) &&
     queueReport.allCaptureCommands.every((command) => npmRunScriptNames(command).length > 0) &&
@@ -364,6 +377,7 @@ const recommendedSequence = [
     phase: "record-and-apply-results",
     defaultCandidate: cleanStateReport.defaultCandidate.path,
     defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
+    resultEntryChecklist,
     finalizationCommands: queueReport.finalizationCommands,
   },
 ] as const;
@@ -384,13 +398,15 @@ const recommendedSession = {
     sessionCommands[1].command,
     sessionCommands[2].command,
     sessionCommands[3].command,
+    resultEntryChecklist.command,
     sessionCommands[4].command,
   ],
   guardedAllInOneCommand: sessionCommands[5].command,
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",
+  resultEntryChecklist,
   limitation:
-    "These commands require a real connected native device or stable simulator for execution phases. They do not replace the required native/manual evidence files or completed result candidate.",
+    "These commands require a real connected native device or stable simulator for execution phases. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
 } as const;
 
 const report = {

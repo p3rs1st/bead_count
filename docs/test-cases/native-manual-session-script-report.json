@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:50:03.539Z",
+  "generatedAt": "2026-08-01T15:13:38.676Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "ed58152b455af83b93faea837d7cabc5fe36bf2a21f9947e1d0636f18c284c8d"
+      "sha256": "7fc3c2ad020121563a35ab66ea0e82c83cc02ebfd943e68fc6fc77aa12ad1a2d"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9b02deebd2bc95753be042dbd71e41006a13ebce4b70542964d30208cd37b66d"
+      "sha256": "0d6b6d6b75f6b1be1880e39deaa1e9f7de1a3cdaa8259e9f2fe07ce095888e5d"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "143121694e7fc3b08e81047bee3d655cfe66a9479e6ac49c0babfebc44a1769f"
+      "sha256": "bf12402fe979ecda8b9308e505fe9a4581f519414857dea305448f509ce197c0"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "37f0e4452873d6ddec1d369f16f7948cf9269ae6f4910f032cba8d2da5d08e80",
-    "lineCount": 141,
+    "sha256": "a40a68069ff9ef2b4f1ee3761ed07c12141770fc1bce4caaddbea1fe45173b69",
+    "lineCount": 146,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -36,7 +36,13 @@
       "capture-continuous",
       "finalize",
       "all"
-    ]
+    ],
+    "resultEntryChecklist": {
+      "command": "npm run test:native-manual-result-entry-checklist",
+      "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
+      "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    }
   },
   "commandSummary": {
     "prepareCommandCount": 5,
@@ -49,8 +55,6 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "Native/manual status: missing_native_manual_evidence",
-        "Current online adb devices: 0",
         "Missing evidence files: 239",
         "Required cases: 8",
         "Capture commands: 31",
@@ -62,6 +66,10 @@
         "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "Result-entry checklist: npm run test:native-manual-result-entry-checklist",
+        "Result-entry checklist markdown: docs/test-cases/native-manual-result-entry-checklist.md",
+        "Result-entry checklist report: docs/test-cases/native-manual-result-entry-checklist-report.json",
+        "Use the checklist while filling the completed candidate; it is not completion evidence.",
         "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
       ],
       "stderrTail": []
@@ -179,6 +187,7 @@
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+    "generated session shell prints the result-entry checklist command and artifacts before finalization",
     "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit"
   ],
   "limitation": "This verifier writes and dry-runs a native/manual device session shell for later connected-device execution. It does not execute adb-backed preparation, capture, picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows unless a user explicitly runs the generated shell with RUN_NATIVE_SESSION=1, and the generated report must not be treated as completion evidence."

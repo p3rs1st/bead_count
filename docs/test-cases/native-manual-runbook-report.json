@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:41:20.087Z",
+  "generatedAt": "2026-08-01T15:12:14.338Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "b0597122d2fa1e092129681def442d34faa9f189213426b738b8d68be1b324bc"
+      "sha256": "84173149962caedf526d69415bb0dbd21eec8eb92489b15a4b0e5d26967210c2"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "76fe37163c8e307f6c6fa40c736a9a9864970721cf280582bdcb10d6a6a28b41"
+      "sha256": "5dea6310679f88413bf6bc5d78d11585371b25cb77b3e9e82549d9f14e3c7b43"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -101,6 +101,8 @@
       "docs/test-cases/manual-native-results.template.json",
       "docs/test-cases/manual-native-results.device-draft.json",
       "docs/test-cases/native-manual-result-draft-report.json",
+      "docs/test-cases/native-manual-result-entry-checklist.md",
+      "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "docs/test-cases/native-manual-result-candidate-init-report.json",
       "docs/test-cases/native-manual-result-apply-report.json",
       "docs/test-cases/native-manual-result-readiness-report.json",
@@ -156,6 +158,7 @@
       "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-session-preflight",
       "npm run test:native-result-draft",
+      "npm run test:native-manual-result-entry-checklist",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
@@ -638,6 +641,11 @@
         "caseSpecificEvidenceCount": 1
       }
     ]
+  },
+  "resultEntryChecklist": {
+    "file": "docs/test-cases/native-manual-result-entry-checklist.md",
+    "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    "command": "npm run test:native-manual-result-entry-checklist"
   },
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",

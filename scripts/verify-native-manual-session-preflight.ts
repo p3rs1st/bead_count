@@ -45,6 +45,12 @@ type NextActionsReport = {
     guardedAllInOneCommand: string;
     dryRunCommands: string[];
     preflightCommand: string;
+    resultEntryChecklist: {
+      command: string;
+      markdown: string;
+      report: string;
+      purpose: string;
+    };
     limitation: string;
   };
 };
@@ -309,9 +315,21 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-result-entry-checklist",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "session preflight requires next-actions to expose the phase-by-phase connected-device sequence",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.resultEntryChecklist,
+  {
+    command: "npm run test:native-manual-result-entry-checklist",
+    markdown: "docs/test-cases/native-manual-result-entry-checklist.md",
+    report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    purpose:
+      "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply.",
+  },
+  "session preflight requires next-actions to expose result-entry checklist artifacts",
 );
 assert.equal(
   nextActionsReport.recommendedSession.guardedAllInOneCommand,
@@ -337,6 +355,8 @@ assert(
   sessionShell.includes("RUN_NATIVE_SESSION:-0") &&
     sessionShell.includes("NATIVE_SESSION_PHASE") &&
     sessionShell.includes("manual-native-results.json") &&
+    sessionShell.includes("npm run test:native-manual-result-entry-checklist") &&
+    sessionShell.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     sessionShell.includes("run_candidate_command") &&
     sessionShell.includes("require_finalization_candidate") &&
     sessionShell.includes("require_all_phase_finalization_confirmation") &&

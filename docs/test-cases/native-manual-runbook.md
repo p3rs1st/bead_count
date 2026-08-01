@@ -14,10 +14,12 @@ Result file to update:
 
 - `docs/test-cases/manual-native-results.json`
 
-Generated draft for result entry:
+Generated result-entry aids:
 
 - `docs/test-cases/manual-native-results.device-draft.json`
 - `docs/test-cases/native-manual-result-draft-report.json`
+- `docs/test-cases/native-manual-result-entry-checklist.md`
+- `docs/test-cases/native-manual-result-entry-checklist-report.json`
 - `docs/test-cases/native-manual-evidence-gaps-report.json`
 - `docs/test-cases/native-manual-result-readiness-report.json`
 - `docs/test-cases/native-manual-result-readiness-negative-report.json`
@@ -141,6 +143,8 @@ npm run test:native-manual-session-preflight
 ```
 
 The default session helper invocation prints the current plan without running adb commands. `RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run. `NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`, and `NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1` before continuing from interactive capture into result finalization. The session helper still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows by itself; it only sequences the existing preparation, capture-helper, and result-application guardrails.
+
+The session plan also prints the result-entry checklist command and artifact paths so the tester can review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization. The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence.
 
 12. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
@@ -319,19 +323,27 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 
 The initializer copies the pending TODO skeleton at `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` only when the candidate target does not already exist. It refuses to overwrite files, symlinks, or directories, refuses the live/template/draft/skeleton paths, writes `docs/test-cases/native-manual-result-candidate-init-report.json`, and does not edit `manual-native-results.json`. The initialized candidate is still not completion evidence: it must keep `overallStatus: pending` until a tester replaces every TODO with observed real native execution evidence, then runs readiness before apply.
 
-After replacing every TODO in the candidate with observed native/manual results, run:
+Before replacing TODO values in the completed candidate, regenerate the result-entry checklist:
 
 ```bash
-MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
+npm run test:native-manual-result-entry-checklist
 ```
 
-Before applying, run the read-only readiness preflight:
+This writes `docs/test-cases/native-manual-result-entry-checklist.md` and `docs/test-cases/native-manual-result-entry-checklist-report.json`. Use it while filling the candidate so every case updates `status`, `tester`, `executedAt`, `environment`, `evidence`, `captureCommands`, `requiredEvidenceChecklist`, `requiredStepChecklist`, `expectedResultChecklist`, `requiredOutcomeNotes`, and `observations`, and so the canonical notes file plus every queue artifact evidence file are listed. The checklist remains blocked while evidence files are missing and must not be treated as completion evidence.
+
+After replacing every TODO in the candidate with observed native/manual results, run the read-only readiness preflight:
 
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness
 ```
 
 It writes `docs/test-cases/native-manual-result-readiness-report.json`, rejects unsafe result sources, placeholder or pending-only candidates, and keeps `readyForApply=false` while the execution queue still has missing evidence files. It does not edit `manual-native-results.json` and must not be treated as completion evidence.
+
+Only after readiness succeeds, run:
+
+```bash
+MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
+```
 
 The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan` with its apply-only completion gate, rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources, and only then replaces `docs/test-cases/manual-native-results.json`. Without `MANUAL_NATIVE_RESULTS_PATH`, it writes a no-op report and does not update the live result file.
 
@@ -375,6 +387,7 @@ npm run test:native-app-launch-prep
 npm run test:native-device-evidence
 npm run test:native-result-draft
 npm run test:native-manual-evidence-gaps
+npm run test:native-manual-result-entry-checklist
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
 npm run test:native-result-readiness
