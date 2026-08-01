@@ -8175,7 +8175,7 @@ assert.equal(
 );
 assert.equal(
   nativeManualRunbookReport.apply.negativeCaseCount,
-  29,
+  30,
   "native manual runbook result apply negative coverage count changed unexpectedly",
 );
 assert.equal(nativeManualRunbookReport.apply.status, nativeManualResultApplyReport.status, "native manual runbook apply status mismatch");
@@ -9950,6 +9950,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
+  "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -10033,6 +10034,14 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-missing-evidence-review-summary" &&
+      /manual native result candidate failed verification/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover passed evidence with missing evidence review summary",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "block-valid-shaped-candidate-while-queue-has-missing-evidence" &&
       caseResult.readinessStatus === "blocked_missing_queue_evidence",
   ),
@@ -10075,6 +10084,7 @@ assert(
     /passed evidence with missing reviewed evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed evidence with missing evidence review summary/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),
   "native manual result readiness negative limitation must keep invalid-candidate boundary explicit",
@@ -10536,6 +10546,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
+  "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -10616,13 +10627,21 @@ assert(
   ),
   "native manual result apply negative report must cover passed evidence with duplicate reviewed evidence sections",
 );
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-missing-evidence-review-summary" &&
+      /manual native result candidate failed verification/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover passed evidence with missing evidence review summary",
+);
 assert.equal(
   nativeManualResultApplyNegativeReport.finalApplyReport,
   "docs/test-cases/native-manual-result-apply-report.json",
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing reviewed evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing reviewed evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
