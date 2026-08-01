@@ -955,6 +955,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/verify-native-manual-result-entry-checklist.ts",
   "scripts/verify-native-manual-session-script.ts",
   "scripts/verify-native-manual-session-preflight.ts",
   "scripts/verify-native-manual-session-preflight-negative.ts",
@@ -1017,6 +1018,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
+  { id: "native-manual-result-entry-checklist", command: "npm run test:native-manual-result-entry-checklist" },
   { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
   { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
   { id: "native-manual-session-preflight-negative", command: "npm run test:native-manual-session-preflight-negative" },
@@ -1048,9 +1050,9 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 85,
+  ".json": 86,
   ".log": 8,
-  ".md": 2,
+  ".md": 3,
   ".pid": 8,
   ".png": 30,
   ".sh": 2,
@@ -1333,6 +1335,25 @@ const expectedNativeManualNextActionsAssertions = [
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
   "default completed result candidate and temporary result artifacts remain absent",
   "this report is a device-execution handoff aid and not native/manual completion evidence",
+] as const;
+const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
+  "scripts/verify-native-manual-result-entry-checklist.ts",
+  "package.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+] as const;
+const expectedNativeManualResultEntryChecklistAssertions = [
+  "result entry checklist preserves the native/manual case order from the execution queue",
+  "every result entry maps to one pending candidate skeleton result",
+  "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
+  "every candidate skeleton result still contains TODO placeholders and pending status",
+  "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
+  "every capture command remains represented in both next-actions and result-entry guidance",
+  "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
+  "default completed candidate and temp result artifacts remain absent before real native execution",
+  "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 const expectedNativeManualSessionCommandSummaries = [
   {
@@ -3344,6 +3365,7 @@ const requiredFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/verify-native-manual-result-entry-checklist.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/generate-native-manual-result-draft.ts",
@@ -3394,6 +3416,8 @@ const requiredFiles = [
   "docs/test-cases/native-manual-capture-commands.sh",
   "docs/test-cases/native-manual-execution-queue-negative-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist.md",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -5529,6 +5553,75 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
   assertions: string[];
   limitation: string;
 };
+const nativeManualResultEntryChecklistReport = JSON.parse(
+  readText("docs/test-cases/native-manual-result-entry-checklist-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  summary: {
+    status: string;
+    caseCount: number;
+    captureCommandCount: number;
+    pendingSkeletonCaseCount: number;
+    blockedResultEntryCaseCount: number;
+    requiredFieldCount: number;
+    requiredEvidencePromptCount: number;
+    requiredStepPromptCount: number;
+    expectedResultPromptCount: number;
+    requiredOutcomeNoteCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    defaultCandidateExists: boolean;
+    manualCasesStillRequired: boolean;
+  };
+  candidateFlow: {
+    liveResultFile: string;
+    draftSourceFile: string;
+    candidateSkeletonFile: string;
+    suggestedCandidateFile: string;
+    defaultCandidateExists: boolean;
+    requiredFieldsToUpdate: string[];
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  };
+  cases: Array<{
+    id: string;
+    title: string;
+    category: string;
+    candidateStatus: string;
+    readyForResultEntry: string;
+    missingEvidenceCount: number;
+    missingRequiredEvidenceCount: number;
+    missingRequiredStepCount: number;
+    missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
+    captureCommandCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    canonicalNotesFile: string;
+    notesTemplate: string;
+    nextCaptureCommand: string;
+    captureCommands: string[];
+    readinessCommand: string;
+    applyCommand: string;
+    requiredFieldsToUpdate: string[];
+    requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
+    requiredOutcomeNotes: string[];
+    evidenceToList: string[];
+    queueArtifactEvidence: string[];
+  }>;
+  assertions: string[];
+  limitation: string;
+};
+const nativeManualResultEntryChecklistText = readText("docs/test-cases/native-manual-result-entry-checklist.md");
 const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-fixture-staging-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -6107,6 +6200,15 @@ assert.equal(
   localNativeManualNextActionsStep.passed,
   true,
   "local audit native manual next-actions verification must pass",
+);
+const localNativeManualResultEntryChecklistStep = localAuditReport.steps.find(
+  (step) => step.id === "native-manual-result-entry-checklist",
+);
+assert(localNativeManualResultEntryChecklistStep, "local audit must include native manual result-entry checklist verification");
+assert.equal(
+  localNativeManualResultEntryChecklistStep.passed,
+  true,
+  "local audit native manual result-entry checklist verification must pass",
 );
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
@@ -12950,6 +13052,160 @@ assert(
   "native manual next-actions limitation must keep handoff and completion boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native manual result-entry checklist report",
+  nativeManualResultEntryChecklistReport.sourceSnapshots,
+  expectedNativeManualResultEntryChecklistSourceSnapshotFiles,
+);
+assert.equal(nativeManualResultEntryChecklistReport.passed, true, "native manual result-entry checklist report must pass");
+assert.equal(
+  nativeManualResultEntryChecklistReport.status,
+  nativeManualExecutionQueueReport.status,
+  "native manual result-entry checklist status must mirror execution queue status",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.summary,
+  {
+    status: nativeManualExecutionQueueReport.status,
+    caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
+    pendingSkeletonCaseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    blockedResultEntryCaseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    requiredFieldCount: 11,
+    requiredEvidencePromptCount: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
+    requiredStepPromptCount: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
+    expectedResultPromptCount: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
+    requiredOutcomeNoteCount: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    evidenceToListCount: nativeManualExecutionQueueReport.caseQueue.reduce(
+      (total, manualCase) => total + manualCase.resultEntry.evidenceToList.length,
+      0,
+    ),
+    queueArtifactEvidenceCount: nativeManualExecutionQueueReport.caseQueue.reduce(
+      (total, manualCase) => total + manualCase.resultEntry.queueArtifactEvidence.length,
+      0,
+    ),
+    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+    defaultCandidateExists: false,
+    manualCasesStillRequired: true,
+  },
+  "native manual result-entry checklist summary must mirror queue, skeleton, and clean-state reports",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.candidateFlow,
+  {
+    liveResultFile: "docs/test-cases/manual-native-results.json",
+    draftSourceFile: "docs/test-cases/manual-native-results.device-draft.json",
+    candidateSkeletonFile: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    suggestedCandidateFile: "docs/test-cases/manual-native-results.completed-candidate.json",
+    defaultCandidateExists: false,
+    requiredFieldsToUpdate: [
+      "status",
+      "tester",
+      "executedAt",
+      "environment",
+      "evidence",
+      "captureCommands",
+      "requiredEvidenceChecklist",
+      "requiredStepChecklist",
+      "expectedResultChecklist",
+      "requiredOutcomeNotes",
+      "observations",
+    ],
+    initializationCommand:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    readinessCommand:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    applyCommand:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  },
+  "native manual result-entry checklist candidate flow must keep guarded candidate paths explicit",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.cases.map((manualCase) => manualCase.id),
+  nativeManualExecutionQueueReport.caseQueue.map((manualCase) => manualCase.id),
+  "native manual result-entry checklist case order must mirror execution queue",
+);
+assert.equal(
+  nativeManualResultEntryChecklistReport.cases.length,
+  nativeManualCandidateSkeleton.results.length,
+  "native manual result-entry checklist must cover every candidate skeleton case",
+);
+for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
+  const queueCase = nativeManualExecutionQueueReport.caseQueue.find((candidate) => candidate.id === manualCase.id);
+  const nextActionCase = nextActionCapturePhase.cases.find((candidate) => candidate.id === manualCase.id);
+  const skeletonCase = nativeManualCandidateSkeleton.results.find((candidate) => candidate.caseId === manualCase.id);
+  assert(queueCase, `${manualCase.id} result-entry checklist case must match queue`);
+  assert(nextActionCase, `${manualCase.id} result-entry checklist case must match next-actions`);
+  assert(skeletonCase, `${manualCase.id} result-entry checklist case must match candidate skeleton`);
+  assert.equal(manualCase.candidateStatus, "pending", `${manualCase.id} result-entry checklist must keep pending candidate status`);
+  assert.equal(manualCase.readyForResultEntry, "missing_evidence_files", `${manualCase.id} result-entry checklist must remain blocked`);
+  assert.deepEqual(
+    {
+      missingEvidenceCount: manualCase.missingEvidenceCount,
+      missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
+      missingRequiredStepCount: manualCase.missingRequiredStepCount,
+      missingExpectedResultCount: manualCase.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: manualCase.missingRequiredOutcomeNoteCount,
+      captureCommandCount: manualCase.captureCommandCount,
+      captureManifestReadyCommandCount: manualCase.captureManifestReadyCommandCount,
+      captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
+      evidenceToListCount: manualCase.evidenceToListCount,
+      queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
+    },
+    {
+      missingEvidenceCount: queueCase.missingEvidenceCount,
+      missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
+      missingRequiredStepCount: queueCase.missingRequiredStepCount,
+      missingExpectedResultCount: queueCase.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
+      captureCommandCount: queueCase.allCaptureCommands.length,
+      captureManifestReadyCommandCount: queueCase.captureEvidenceManifestSummary.readyCommandCount,
+      captureManifestMissingArtifactCount: queueCase.captureEvidenceManifestSummary.missingArtifactCount,
+      evidenceToListCount: queueCase.resultEntry.evidenceToList.length,
+      queueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
+    },
+    `${manualCase.id} result-entry checklist counts must mirror queue case`,
+  );
+  assert.equal(manualCase.title, queueCase.title, `${manualCase.id} result-entry title mismatch`);
+  assert.equal(manualCase.category, queueCase.category, `${manualCase.id} result-entry category mismatch`);
+  assert.equal(manualCase.canonicalNotesFile, queueCase.resultEntry.canonicalNotesFile, `${manualCase.id} canonical notes mismatch`);
+  assert.equal(manualCase.notesTemplate, queueCase.notesTemplate, `${manualCase.id} notes template mismatch`);
+  assert.equal(manualCase.nextCaptureCommand, queueCase.nextCaptureCommand, `${manualCase.id} next capture command mismatch`);
+  assert.deepEqual(manualCase.captureCommands, queueCase.allCaptureCommands, `${manualCase.id} capture command list mismatch`);
+  assert.deepEqual(manualCase.captureCommands, nextActionCase.allCaptureCommands, `${manualCase.id} next-actions command list mismatch`);
+  assert.deepEqual(manualCase.requiredFieldsToUpdate, queueCase.resultEntry.requiredFieldsToUpdate, `${manualCase.id} required fields mismatch`);
+  assert.deepEqual(manualCase.requiredEvidenceChecklist, queueCase.requiredEvidenceChecklist, `${manualCase.id} E checklist mismatch`);
+  assert.deepEqual(manualCase.requiredStepChecklist, queueCase.requiredStepChecklist, `${manualCase.id} S checklist mismatch`);
+  assert.deepEqual(manualCase.expectedResultChecklist, queueCase.expectedResultChecklist, `${manualCase.id} R checklist mismatch`);
+  assert.deepEqual(manualCase.requiredOutcomeNotes, queueCase.requiredOutcomeNotes, `${manualCase.id} Q checklist mismatch`);
+  assert.deepEqual(manualCase.evidenceToList, queueCase.resultEntry.evidenceToList, `${manualCase.id} evidence list mismatch`);
+  assert.deepEqual(manualCase.evidenceToList, skeletonCase.evidence, `${manualCase.id} skeleton evidence mismatch`);
+  assert.deepEqual(manualCase.queueArtifactEvidence, queueCase.resultEntry.queueArtifactEvidence, `${manualCase.id} queue artifacts mismatch`);
+  assert(manualCase.evidenceToList.includes(manualCase.canonicalNotesFile), `${manualCase.id} evidence must include canonical notes`);
+  for (const artifact of manualCase.queueArtifactEvidence) {
+    assert(manualCase.evidenceToList.includes(artifact), `${manualCase.id} evidence must include queue artifact: ${artifact}`);
+  }
+  assert.equal(manualCase.readinessCommand, queueCase.resultEntry.readinessCommand, `${manualCase.id} readiness command mismatch`);
+  assert.equal(manualCase.applyCommand, queueCase.resultEntry.applyCommand, `${manualCase.id} apply command mismatch`);
+  assert(
+    new RegExp(`### \\d+\\. ${manualCase.id}`).test(nativeManualResultEntryChecklistText) &&
+      nativeManualResultEntryChecklistText.includes(manualCase.nextCaptureCommand) &&
+      nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile),
+    `${manualCase.id} result-entry markdown must include case heading, next command, and canonical notes`,
+  );
+}
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.assertions,
+  [...expectedNativeManualResultEntryChecklistAssertions],
+  "native manual result-entry checklist assertion list changed unexpectedly",
+);
+assert(
+  /does not connect to a device/.test(nativeManualResultEntryChecklistReport.limitation) &&
+    /edit manual-native-results\.json/.test(nativeManualResultEntryChecklistReport.limitation) &&
+    /provide native\/manual completion evidence/.test(nativeManualResultEntryChecklistReport.limitation),
+  "native manual result-entry checklist limitation must keep completion boundary explicit",
+);
+assertSourceSnapshotsCurrent(
   "native manual handoff report",
   nativeManualHandoffReport.sourceSnapshots,
   expectedNativeManualHandoffSourceSnapshotFiles,
@@ -15605,6 +15861,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualCaptureCommands",
   "nativeManualExecutionQueueNegative",
   "nativeManualNextActions",
+  "nativeManualResultEntryChecklist",
   "nativeManualSessionScript",
   "nativeManualSessionPreflight",
   "nativeManualSessionPreflightNegative",
@@ -15702,6 +15959,7 @@ const report = {
       nativeManualCaptureCommands: nativeManualCaptureCommandsReport.sourceSnapshots,
       nativeManualExecutionQueueNegative: nativeManualExecutionQueueNegativeReport.sourceSnapshots,
       nativeManualNextActions: nativeManualNextActionsReport.sourceSnapshots,
+      nativeManualResultEntryChecklist: nativeManualResultEntryChecklistReport.sourceSnapshots,
       nativeManualSessionScript: nativeManualSessionScriptReport.sourceSnapshots,
       nativeManualSessionPreflight: nativeManualSessionPreflightReport.sourceSnapshots,
       nativeManualSessionPreflightNegative: nativeManualSessionPreflightNegativeReport.sourceSnapshots,
@@ -15961,6 +16219,27 @@ const report = {
       defaultCandidateExists: nativeManualNextActionsReport.recommendedSequence[3].defaultCandidateExists,
     },
     nativeManualNextActionsLimitation: nativeManualNextActionsReport.limitation,
+    nativeManualResultEntryChecklistStatus: {
+      passed: nativeManualResultEntryChecklistReport.passed,
+      status: nativeManualResultEntryChecklistReport.status,
+      caseCount: nativeManualResultEntryChecklistReport.summary.caseCount,
+      captureCommandCount: nativeManualResultEntryChecklistReport.summary.captureCommandCount,
+      pendingSkeletonCaseCount: nativeManualResultEntryChecklistReport.summary.pendingSkeletonCaseCount,
+      blockedResultEntryCaseCount: nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+      requiredFieldCount: nativeManualResultEntryChecklistReport.summary.requiredFieldCount,
+      requiredEvidencePromptCount: nativeManualResultEntryChecklistReport.summary.requiredEvidencePromptCount,
+      requiredStepPromptCount: nativeManualResultEntryChecklistReport.summary.requiredStepPromptCount,
+      expectedResultPromptCount: nativeManualResultEntryChecklistReport.summary.expectedResultPromptCount,
+      requiredOutcomeNoteCount: nativeManualResultEntryChecklistReport.summary.requiredOutcomeNoteCount,
+      evidenceToListCount: nativeManualResultEntryChecklistReport.summary.evidenceToListCount,
+      queueArtifactEvidenceCount: nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount,
+      captureManifestReadyCommandCount:
+        nativeManualResultEntryChecklistReport.summary.captureManifestReadyCommandCount,
+      captureManifestMissingArtifactCount:
+        nativeManualResultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+      defaultCandidateExists: nativeManualResultEntryChecklistReport.summary.defaultCandidateExists,
+    },
+    nativeManualResultEntryChecklistLimitation: nativeManualResultEntryChecklistReport.limitation,
     nativeManualSessionScriptStatus: {
       passed: nativeManualSessionScriptReport.passed,
       script: nativeManualSessionScriptReport.script,

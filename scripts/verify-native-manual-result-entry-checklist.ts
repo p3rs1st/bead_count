@@ -1,0 +1,559 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type CaptureManifestEntry = {
+  command: string;
+  label: string;
+  expectedArtifacts: string[];
+  presentArtifacts: string[];
+  missingArtifacts: string[];
+  ready: boolean;
+};
+
+type CaptureManifestSummary = {
+  commandCount: number;
+  readyCommandCount: number;
+  notReadyCommandCount: number;
+  expectedArtifactCount: number;
+  presentArtifactCount: number;
+  missingArtifactCount: number;
+  allCommandsReady: boolean;
+};
+
+type QueueCase = {
+  id: string;
+  title: string;
+  category: string;
+  requiredEvidenceChecklist: string[];
+  requiredStepChecklist: string[];
+  expectedResultChecklist: string[];
+  requiredOutcomeNotes: string[];
+  missingEvidenceCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
+  allCaptureCommands: string[];
+  captureEvidenceManifest: CaptureManifestEntry[];
+  captureEvidenceManifestSummary: CaptureManifestSummary;
+  nextCaptureCommand: string;
+  notesTemplate: string;
+  resultEntry: {
+    liveResultFile: string;
+    draftSourceFile: string;
+    candidateSkeletonFile: string;
+    suggestedCandidateFile: string;
+    canonicalNotesFile: string;
+    notesTemplate: string;
+    statusWhenComplete: string;
+    requiredFieldsToUpdate: string[];
+    evidenceToList: string[];
+    queueArtifactEvidence: string[];
+    readinessCommand: string;
+    applyCommand: string;
+  };
+  resultDraftStatus: string;
+  readyForResultEntry: string;
+};
+
+type QueueReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  plan: {
+    caseCount: number;
+    requiredCaseCount: number;
+    caseIds: string[];
+  };
+  totals: {
+    caseCount: number;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
+    captureCommandCount: number;
+    nextActionCount: number;
+  };
+  allCaptureCommands: string[];
+  captureEvidenceManifestSummary: CaptureManifestSummary;
+  nextActions: Array<{
+    id: string;
+    category: string;
+    missingEvidenceCount: number;
+    missingRequiredEvidenceCount: number;
+    missingRequiredStepCount: number;
+    missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
+    allCaptureCommands: string[];
+    captureEvidenceManifestSummary: CaptureManifestSummary;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    resultEntry: QueueCase["resultEntry"];
+    readyForResultEntry: string;
+  }>;
+  caseQueue: QueueCase[];
+  finalizationCommands: string[];
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
+type NextActionsReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  totals: {
+    caseCount: number;
+    captureCommandCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+  };
+  recommendedSequence: [
+    unknown,
+    unknown,
+    {
+      phase: "capture-evidence";
+      commandCount: number;
+      cases: Array<{
+        id: string;
+        category: string;
+        readyForResultEntry: string;
+        missingEvidenceCount: number;
+        missingRequiredEvidenceCount: number;
+        missingRequiredStepCount: number;
+        missingExpectedResultCount: number;
+        missingRequiredOutcomeNoteCount: number;
+        captureCommandCount: number;
+        captureManifestMissingArtifactCount: number;
+        nextCaptureCommand: string;
+        allCaptureCommands: string[];
+        notesTemplate: string;
+      }>;
+    },
+    {
+      phase: "record-and-apply-results";
+      defaultCandidate: string;
+      defaultCandidateExists: boolean;
+      finalizationCommands: string[];
+    },
+  ];
+  limitation: string;
+};
+
+type CandidateSkeleton = {
+  schemaVersion: number;
+  summary: {
+    overallStatus: string;
+    completionClaim: string;
+  };
+  results: Array<{
+    caseId: string;
+    status: string;
+    tester: string;
+    executedAt: string;
+    environment: string;
+    evidence: string[];
+    captureCommands: string[];
+    requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
+    requiredOutcomeNotes: string[];
+    observations: string;
+  }>;
+};
+
+type CleanStateReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  defaultCandidate: {
+    path: string;
+    exists: boolean;
+  };
+  residualTempEntries: unknown[];
+  guardrailReports: {
+    readiness: {
+      readyForApply: boolean;
+    };
+    apply: {
+      applied: boolean;
+    };
+  };
+  limitation: string;
+};
+
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-entry-checklist-report.json");
+const CHECKLIST_PATH = path.join(ARTIFACT_DIR, "native-manual-result-entry-checklist.md");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-result-entry-checklist.ts",
+  "package.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+] as const;
+const expectedRequiredFieldsToUpdate = [
+  "status",
+  "tester",
+  "executedAt",
+  "environment",
+  "evidence",
+  "captureCommands",
+  "requiredEvidenceChecklist",
+  "requiredStepChecklist",
+  "expectedResultChecklist",
+  "requiredOutcomeNotes",
+  "observations",
+] as const;
+const assertions = [
+  "result entry checklist preserves the native/manual case order from the execution queue",
+  "every result entry maps to one pending candidate skeleton result",
+  "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
+  "every candidate skeleton result still contains TODO placeholders and pending status",
+  "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
+  "every capture command remains represented in both next-actions and result-entry guidance",
+  "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
+  "default completed candidate and temp result artifacts remain absent before real native execution",
+  "this checklist is a result-entry aid and not native/manual completion evidence",
+] as const;
+
+const readJson = <T>(relativePath: string) =>
+  JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
+const npmRunScriptNames = (command: string) =>
+  Array.from(command.matchAll(/(?:^|\s)npm run ([^\s]+)/g)).map((match) => match[1]);
+const assertPackageScripts = (label: string, commands: readonly string[], packageJson: PackageJson) => {
+  for (const command of commands) {
+    const scriptNames = npmRunScriptNames(command);
+    assert(scriptNames.length > 0, `${label} command must include an npm run script: ${command}`);
+    for (const scriptName of scriptNames) {
+      assert(packageJson.scripts[scriptName], `${label} command references missing package script ${scriptName}: ${command}`);
+    }
+  }
+};
+
+const packageJson = readJson<PackageJson>("package.json");
+const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
+const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
+const candidateSkeleton = readJson<CandidateSkeleton>("docs/test-cases/manual-native-results.completed-candidate.skeleton.json");
+const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
+
+assert.equal(queueReport.passed, true, "result entry checklist requires passing execution queue report");
+assert.equal(nextActionsReport.passed, true, "result entry checklist requires passing next-actions report");
+assert.equal(cleanStateReport.passed, true, "result entry checklist requires passing clean-state report");
+assert.equal(queueReport.status, "missing_native_manual_evidence", "result entry checklist must preserve missing native/manual evidence status");
+assert.equal(queueReport.manualCasesStillRequired, true, "result entry checklist must keep manual cases required");
+assert.equal(candidateSkeleton.schemaVersion, 1, "candidate skeleton schema version changed");
+assert.equal(candidateSkeleton.summary.overallStatus, "pending", "candidate skeleton must remain pending");
+assert(
+  /Candidate skeleton only/.test(candidateSkeleton.summary.completionClaim) &&
+    /not execution evidence/.test(candidateSkeleton.summary.completionClaim) &&
+    /must not be applied as-is/.test(candidateSkeleton.summary.completionClaim),
+  "candidate skeleton completion claim must reject skeleton-as-evidence use",
+);
+assert.equal(cleanStateReport.defaultCandidate.exists, false, "default completed candidate must remain absent");
+assert.equal(cleanStateReport.residualTempEntries.length, 0, "result entry checklist requires no temp result entries");
+assert.equal(cleanStateReport.guardrailReports.readiness.readyForApply, false, "result entry checklist must not claim readiness");
+assert.equal(cleanStateReport.guardrailReports.apply.applied, false, "result entry checklist must not claim applied results");
+assert.deepEqual(
+  queueReport.caseQueue.map((manualCase) => manualCase.id),
+  queueReport.plan.caseIds,
+  "execution queue case order must match plan case ids",
+);
+assert.deepEqual(
+  candidateSkeleton.results.map((result) => result.caseId),
+  queueReport.plan.caseIds,
+  "candidate skeleton result order must match execution queue case order",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSequence[2].cases.map((manualCase) => manualCase.id),
+  queueReport.plan.caseIds,
+  "next-actions capture case order must match execution queue case order",
+);
+assert.equal(nextActionsReport.recommendedSequence[3].defaultCandidateExists, false, "next-actions must keep default candidate absent");
+assert.deepEqual(
+  nextActionsReport.recommendedSequence[3].finalizationCommands,
+  queueReport.finalizationCommands,
+  "next-actions finalization commands must match queue finalization commands",
+);
+assertPackageScripts("result entry finalization", queueReport.finalizationCommands.filter((command) => command.includes("npm run ")), packageJson);
+
+const skeletonByCaseId = new Map(candidateSkeleton.results.map((result) => [result.caseId, result]));
+const nextActionByCaseId = new Map(nextActionsReport.recommendedSequence[2].cases.map((manualCase) => [manualCase.id, manualCase]));
+const queueActionByCaseId = new Map(queueReport.nextActions.map((manualCase) => [manualCase.id, manualCase]));
+
+const cases = queueReport.caseQueue.map((manualCase) => {
+  const skeletonResult = skeletonByCaseId.get(manualCase.id);
+  const nextAction = nextActionByCaseId.get(manualCase.id);
+  const queueAction = queueActionByCaseId.get(manualCase.id);
+  assert(skeletonResult, `${manualCase.id} must have a candidate skeleton result`);
+  assert(nextAction, `${manualCase.id} must have a next-actions case`);
+  assert(queueAction, `${manualCase.id} must have a queue next action`);
+  assert.equal(skeletonResult.status, "pending", `${manualCase.id} skeleton status must stay pending`);
+  assert(/\bTODO\b/.test(skeletonResult.observations), `${manualCase.id} skeleton observations must keep TODO guidance`);
+  assert(/\bTODO\b/.test(skeletonResult.tester), `${manualCase.id} skeleton tester must keep TODO guidance`);
+  assert(/\bTODO\b/.test(skeletonResult.executedAt), `${manualCase.id} skeleton execution timestamp must keep TODO guidance`);
+  assert(/\bTODO\b/.test(skeletonResult.environment), `${manualCase.id} skeleton environment must keep TODO guidance`);
+  assert.equal(manualCase.resultEntry.statusWhenComplete, "passed", `${manualCase.id} completed result status must be passed`);
+  assert.deepEqual(
+    manualCase.resultEntry.requiredFieldsToUpdate,
+    [...expectedRequiredFieldsToUpdate],
+    `${manualCase.id} result entry required field list changed`,
+  );
+  assert.deepEqual(skeletonResult.evidence, manualCase.resultEntry.evidenceToList, `${manualCase.id} skeleton evidence must match result entry`);
+  assert.deepEqual(skeletonResult.captureCommands, manualCase.allCaptureCommands, `${manualCase.id} skeleton commands must match queue commands`);
+  assert.deepEqual(
+    skeletonResult.requiredEvidenceChecklist,
+    manualCase.requiredEvidenceChecklist,
+    `${manualCase.id} skeleton evidence checklist must match queue`,
+  );
+  assert.deepEqual(
+    skeletonResult.requiredStepChecklist,
+    manualCase.requiredStepChecklist,
+    `${manualCase.id} skeleton step checklist must match queue`,
+  );
+  assert.deepEqual(
+    skeletonResult.expectedResultChecklist,
+    manualCase.expectedResultChecklist,
+    `${manualCase.id} skeleton expected-result checklist must match queue`,
+  );
+  assert.deepEqual(
+    skeletonResult.requiredOutcomeNotes,
+    manualCase.requiredOutcomeNotes,
+    `${manualCase.id} skeleton outcome notes must match queue`,
+  );
+  assert.equal(manualCase.resultEntry.notesTemplate, manualCase.notesTemplate, `${manualCase.id} result entry notes template mismatch`);
+  assert(
+    manualCase.resultEntry.evidenceToList.includes(manualCase.resultEntry.canonicalNotesFile),
+    `${manualCase.id} result entry evidence must include canonical notes`,
+  );
+  assert(
+    manualCase.resultEntry.queueArtifactEvidence.every((artifact) => manualCase.resultEntry.evidenceToList.includes(artifact)),
+    `${manualCase.id} result entry evidence must include every queue artifact`,
+  );
+  assert.deepEqual(
+    manualCase.resultEntry.queueArtifactEvidence,
+    unique(manualCase.captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts)),
+    `${manualCase.id} queue artifact evidence must match capture manifest artifacts`,
+  );
+  assert.equal(manualCase.readyForResultEntry, "missing_evidence_files", `${manualCase.id} result entry must remain blocked by missing files`);
+  assert.equal(queueAction.readyForResultEntry, manualCase.readyForResultEntry, `${manualCase.id} queue next action readiness mismatch`);
+  assert.deepEqual(queueAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} queue next action commands mismatch`);
+  assert.deepEqual(nextAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} next-actions commands mismatch`);
+  assert.equal(nextAction.captureCommandCount, manualCase.allCaptureCommands.length, `${manualCase.id} next-actions command count mismatch`);
+  assert.equal(
+    nextAction.captureManifestMissingArtifactCount,
+    manualCase.captureEvidenceManifestSummary.missingArtifactCount,
+    `${manualCase.id} next-actions missing artifact count mismatch`,
+  );
+  assert.equal(nextAction.nextCaptureCommand, manualCase.nextCaptureCommand, `${manualCase.id} next-actions next command mismatch`);
+  assert.equal(nextAction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} next-actions notes template mismatch`);
+  assertPackageScripts(`${manualCase.id} capture`, manualCase.allCaptureCommands, packageJson);
+  assertPackageScripts(`${manualCase.id} candidate`, [manualCase.resultEntry.readinessCommand, manualCase.resultEntry.applyCommand], packageJson);
+  assert(
+    manualCase.resultEntry.readinessCommand.includes(`MANUAL_NATIVE_RESULTS_PATH=${manualCase.resultEntry.suggestedCandidateFile}`),
+    `${manualCase.id} readiness command must target suggested candidate`,
+  );
+  assert(
+    manualCase.resultEntry.applyCommand.includes(`MANUAL_NATIVE_RESULTS_PATH=${manualCase.resultEntry.suggestedCandidateFile}`),
+    `${manualCase.id} apply command must target suggested candidate`,
+  );
+  return {
+    id: manualCase.id,
+    title: manualCase.title,
+    category: manualCase.category,
+    candidateStatus: skeletonResult.status,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    missingEvidenceCount: manualCase.missingEvidenceCount,
+    missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
+    missingRequiredStepCount: manualCase.missingRequiredStepCount,
+    missingExpectedResultCount: manualCase.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: manualCase.missingRequiredOutcomeNoteCount,
+    captureCommandCount: manualCase.allCaptureCommands.length,
+    captureManifestReadyCommandCount: manualCase.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: manualCase.captureEvidenceManifestSummary.missingArtifactCount,
+    evidenceToListCount: manualCase.resultEntry.evidenceToList.length,
+    queueArtifactEvidenceCount: manualCase.resultEntry.queueArtifactEvidence.length,
+    canonicalNotesFile: manualCase.resultEntry.canonicalNotesFile,
+    notesTemplate: manualCase.notesTemplate,
+    nextCaptureCommand: manualCase.nextCaptureCommand,
+    captureCommands: manualCase.allCaptureCommands,
+    readinessCommand: manualCase.resultEntry.readinessCommand,
+    applyCommand: manualCase.resultEntry.applyCommand,
+    requiredFieldsToUpdate: manualCase.resultEntry.requiredFieldsToUpdate,
+    requiredEvidenceChecklist: manualCase.requiredEvidenceChecklist,
+    requiredStepChecklist: manualCase.requiredStepChecklist,
+    expectedResultChecklist: manualCase.expectedResultChecklist,
+    requiredOutcomeNotes: manualCase.requiredOutcomeNotes,
+    evidenceToList: manualCase.resultEntry.evidenceToList,
+    queueArtifactEvidence: manualCase.resultEntry.queueArtifactEvidence,
+  };
+});
+
+const summary = {
+  status: queueReport.status,
+  caseCount: cases.length,
+  captureCommandCount: queueReport.allCaptureCommands.length,
+  pendingSkeletonCaseCount: candidateSkeleton.results.filter((result) => result.status === "pending").length,
+  blockedResultEntryCaseCount: cases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+  requiredFieldCount: expectedRequiredFieldsToUpdate.length,
+  requiredEvidencePromptCount: cases.reduce((total, manualCase) => total + manualCase.requiredEvidenceChecklist.length, 0),
+  requiredStepPromptCount: cases.reduce((total, manualCase) => total + manualCase.requiredStepChecklist.length, 0),
+  expectedResultPromptCount: cases.reduce((total, manualCase) => total + manualCase.expectedResultChecklist.length, 0),
+  requiredOutcomeNoteCount: cases.reduce((total, manualCase) => total + manualCase.requiredOutcomeNotes.length, 0),
+  evidenceToListCount: cases.reduce((total, manualCase) => total + manualCase.evidenceToListCount, 0),
+  queueArtifactEvidenceCount: cases.reduce((total, manualCase) => total + manualCase.queueArtifactEvidenceCount, 0),
+  captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
+  captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
+  manualCasesStillRequired: queueReport.manualCasesStillRequired,
+};
+
+assert.equal(summary.caseCount, queueReport.plan.requiredCaseCount, "result entry checklist case count must match required cases");
+assert.equal(summary.captureCommandCount, queueReport.totals.captureCommandCount, "result entry checklist command count mismatch");
+assert.equal(summary.pendingSkeletonCaseCount, summary.caseCount, "result entry checklist must keep every skeleton case pending");
+assert.equal(summary.blockedResultEntryCaseCount, summary.caseCount, "result entry checklist must keep every case blocked by missing evidence files");
+assert.equal(summary.requiredEvidencePromptCount, queueReport.totals.missingRequiredEvidence, "required evidence prompt count mismatch");
+assert.equal(summary.requiredStepPromptCount, queueReport.totals.missingRequiredSteps, "required step prompt count mismatch");
+assert.equal(summary.expectedResultPromptCount, queueReport.totals.missingExpectedResults, "expected result prompt count mismatch");
+assert.equal(summary.requiredOutcomeNoteCount, queueReport.totals.missingRequiredOutcomeNotes, "required outcome note count mismatch");
+assert.equal(summary.captureManifestReadyCommandCount, 0, "current result entry checklist must not claim ready capture commands");
+assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
+
+const candidateFlow = {
+  liveResultFile: cases[0]?.evidenceToList.length ? queueReport.caseQueue[0].resultEntry.liveResultFile : "docs/test-cases/manual-native-results.json",
+  draftSourceFile: queueReport.caseQueue[0]?.resultEntry.draftSourceFile ?? "docs/test-cases/manual-native-results.device-draft.json",
+  candidateSkeletonFile:
+    queueReport.caseQueue[0]?.resultEntry.candidateSkeletonFile ??
+    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  suggestedCandidateFile:
+    queueReport.caseQueue[0]?.resultEntry.suggestedCandidateFile ??
+    "docs/test-cases/manual-native-results.completed-candidate.json",
+  defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
+  requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
+  initializationCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+};
+assertPackageScripts(
+  "candidate flow",
+  [candidateFlow.initializationCommand, candidateFlow.readinessCommand, candidateFlow.applyCommand],
+  packageJson,
+);
+
+const markdownLines = [
+  "# Native Manual Result Entry Checklist",
+  "",
+  "This checklist is generated from the native/manual execution queue, next-actions report, pending candidate skeleton, and clean-state report. It is a result-entry aid only: it does not connect to a device, collect evidence, edit `manual-native-results.json`, apply a result candidate, or provide native/manual completion evidence.",
+  "",
+  `Status: ${summary.status}`,
+  `Required cases: ${summary.caseCount}`,
+  `Capture commands: ${summary.captureCommandCount}`,
+  `Pending skeleton cases: ${summary.pendingSkeletonCaseCount}`,
+  `Blocked result-entry cases: ${summary.blockedResultEntryCaseCount}`,
+  `Required fields per case: ${summary.requiredFieldCount}`,
+  `Required E prompts: ${summary.requiredEvidencePromptCount}`,
+  `Required S prompts: ${summary.requiredStepPromptCount}`,
+  `Required R prompts: ${summary.expectedResultPromptCount}`,
+  `Required Q prompts: ${summary.requiredOutcomeNoteCount}`,
+  `Evidence entries to keep: ${summary.evidenceToListCount}`,
+  `Queue artifact evidence entries: ${summary.queueArtifactEvidenceCount}`,
+  `Capture manifest ready commands: ${summary.captureManifestReadyCommandCount}/${summary.captureCommandCount}`,
+  `Capture manifest missing artifacts: ${summary.captureManifestMissingArtifactCount}`,
+  `Default completed candidate exists: ${summary.defaultCandidateExists ? "yes" : "no"}`,
+  "",
+  "## Candidate Flow",
+  "",
+  `- Draft source: \`${candidateFlow.draftSourceFile}\``,
+  `- Candidate skeleton: \`${candidateFlow.candidateSkeletonFile}\``,
+  `- Suggested candidate: \`${candidateFlow.suggestedCandidateFile}\``,
+  `- Live result file: \`${candidateFlow.liveResultFile}\``,
+  `- Initialize only after real native execution starts: \`${candidateFlow.initializationCommand}\``,
+  `- Readiness: \`${candidateFlow.readinessCommand}\``,
+  `- Apply: \`${candidateFlow.applyCommand}\``,
+  "",
+  "## Case Entry Checklist",
+  "",
+  ...cases.flatMap((manualCase, index) => [
+    `### ${index + 1}. ${manualCase.id}`,
+    "",
+    `Title: ${manualCase.title}`,
+    `Category: ${manualCase.category}`,
+    `Candidate status now: \`${manualCase.candidateStatus}\``,
+    `Ready for result entry now: \`${manualCase.readyForResultEntry}\``,
+    `Next capture: \`${manualCase.nextCaptureCommand}\``,
+    `Notes template: \`${manualCase.notesTemplate}\``,
+    `Canonical notes: \`${manualCase.canonicalNotesFile}\``,
+    `Evidence entries to keep: ${manualCase.evidenceToListCount}`,
+    `Queue artifact evidence entries: ${manualCase.queueArtifactEvidenceCount}`,
+    `Capture manifest missing artifacts: ${manualCase.captureManifestMissingArtifactCount}`,
+    "",
+    "Required fields to replace in candidate:",
+    ...manualCase.requiredFieldsToUpdate.map((field) => `- ${field}`),
+    "",
+    "Capture commands:",
+    "```bash",
+    ...manualCase.captureCommands,
+    "```",
+    "",
+    "Required evidence:",
+    ...manualCase.requiredEvidenceChecklist.map((item) => `- ${item}`),
+    "",
+    "Execution steps:",
+    ...manualCase.requiredStepChecklist.map((item) => `- ${item}`),
+    "",
+    "Expected results:",
+    ...manualCase.expectedResultChecklist.map((item) => `- ${item}`),
+    "",
+    "Outcome notes:",
+    ...manualCase.requiredOutcomeNotes.map((item) => `- ${item}`),
+    "",
+    "Queue artifact evidence:",
+    ...manualCase.queueArtifactEvidence.map((artifact) => `- ${artifact}`),
+    "",
+    "Candidate checks:",
+    "```bash",
+    manualCase.readinessCommand,
+    manualCase.applyCommand,
+    "```",
+    "",
+  ]),
+  "Completion remains blocked until every case is executed on a real connected native device or stable simulator, every TODO is replaced with observed evidence, readiness accepts the completed candidate, apply writes the live result file, and `npm run test:completion-audit` reaches zero blockers.",
+  "",
+];
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: queueReport.status,
+  summary,
+  candidateFlow,
+  cases,
+  assertions,
+  limitation:
+    "This report is a result-entry checklist only. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, create or apply a completed result candidate, edit manual-native-results.json, or provide native/manual completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+writeFileSync(CHECKLIST_PATH, `${markdownLines.join("\n")}\n`);
+console.log(`Native manual result-entry checklist generated: ${cases.length} cases, ${summary.captureCommandCount} capture commands.`);

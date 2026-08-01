@@ -61,6 +61,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/verify-native-manual-result-entry-checklist.ts",
   "scripts/verify-native-manual-session-script.ts",
   "scripts/verify-native-manual-session-preflight.ts",
   "scripts/verify-native-manual-session-preflight-negative.ts",
@@ -435,6 +436,16 @@ const steps: Step[] = [
     purpose:
       "Summarize the shortest remaining device-execution path from native/manual queue, capture helper, blocker, and clean-state reports.",
     requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
+  },
+  {
+    id: "native-manual-result-entry-checklist",
+    command: "npm run test:native-manual-result-entry-checklist",
+    purpose:
+      "Generate a per-case result-entry checklist so real-device evidence can be copied into a completed candidate without missing required fields, prompts, or artifacts.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "docs/test-cases/native-manual-result-entry-checklist.md",
+    ],
   },
   {
     id: "native-manual-session-script",
