@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { accessSync, constants, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 
 type ChecklistItem = {
   requirement: string;
@@ -285,7 +284,17 @@ const isWebpArtifact = (relativePath: string) => {
   return bytes.length >= 12 && bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
 };
 const commandAvailable = (name: string) =>
-  spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" }).status === 0;
+  (process.env.PATH ?? "")
+    .split(path.delimiter)
+    .filter(Boolean)
+    .some((directory) => {
+      try {
+        accessSync(path.join(directory, name), constants.X_OK);
+        return true;
+      } catch {
+        return false;
+      }
+    });
 
 const expectedUiProjects = ["desktop", "mobile"] as const;
 const expectedUiViews = [
