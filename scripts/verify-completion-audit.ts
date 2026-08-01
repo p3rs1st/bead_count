@@ -90,6 +90,17 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const captureLabelFromCommand = (command: string) => {
+  const match = command.match(/\bCAPTURE_LABEL=([^\s]+)/);
+  assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
+  return match[1];
+};
+const lineAfterHeader = (templateText: string, header: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const headerIndex = lines.findIndex((line) => line === header);
+  assert.notEqual(headerIndex, -1, `template must include header: ${header}`);
+  return lines[headerIndex + 1] ?? "";
+};
 const assertNativeNotesTemplateGuidance = (label: string, templateText: string) => {
   assert(templateText.includes("Do not list this template as passed evidence"), `${label} must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${label} must include evidence reviewed summary`);
@@ -7772,12 +7783,27 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
   const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === templateCase.id);
   assert(queueCase, `${templateCase.id} native notes template report must match an execution queue case`);
   const templateText = readText(templateCase.notesTemplate);
+  const representativeCaptureCommand = nativeCaseEvidenceCaptureReport.commandExamples[templateCase.id];
+  assert(representativeCaptureCommand, `${templateCase.id} native case capture report must include a representative command example`);
   assert(
     templateText.includes("Representative capture command:") &&
       templateText.includes("All capture commands for this case:") &&
       templateText.includes("Expected capture artifacts by label:") &&
       templateText.includes(queueCase.nextCaptureCommand),
     `${templateCase.id} native notes template must include execution command guidance`,
+  );
+  assert.equal(
+    lineAfterHeader(templateText, "Representative capture command:"),
+    `- ${representativeCaptureCommand}`,
+    `${templateCase.id} native notes template representative command must match the capture report command example`,
+  );
+  assert(
+    queueCase.allCaptureCommands.includes(representativeCaptureCommand),
+    `${templateCase.id} native notes template representative command must come from all capture commands`,
+  );
+  assert(
+    templateText.includes(`Capture label: ${captureLabelFromCommand(representativeCaptureCommand)}`),
+    `${templateCase.id} native notes template capture label must match its representative command`,
   );
   for (const command of queueCase.allCaptureCommands) {
     assert(templateText.includes(command), `${templateCase.id} native notes template is missing capture command: ${command}`);
