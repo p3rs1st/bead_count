@@ -413,3 +413,16 @@ export const writeNativeManualStaleFingerprintFixture = (candidatePath: string) 
     build: "debug stale-fingerprint-negative-fixture",
   });
 };
+
+export const writeNativeManualBlockedRuntimeLanguageFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its observations still describe blocked native runtime evidence.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Still blocked because no real-device evidence was recorded; grid-color-count expected F2=40, B2=30, and C5=15 but this passed result must be rejected.",
+    sourceRevision: "blocked-runtime-language-negative-fixture",
+    build: "debug blocked-runtime-language-negative-fixture",
+  });
+};

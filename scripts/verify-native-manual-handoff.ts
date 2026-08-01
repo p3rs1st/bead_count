@@ -109,6 +109,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
+  "reject-passed-candidate-with-blocked-runtime-language",
   "reject-missing-candidate",
 ] as const;
 const REQUIRED_READINESS_NEGATIVE_CASES = [
@@ -135,6 +136,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
+  "reject-passed-candidate-with-blocked-runtime-language",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -1081,6 +1083,7 @@ assert(
     /passed evidence outside the native\/manual execution queue/.test(applyNegativeReport.limitation) &&
     /passed capture evidence with mismatched adb serials/.test(applyNegativeReport.limitation) &&
     /passed evidence with stale app source fingerprints/.test(applyNegativeReport.limitation) &&
+    /passed evidence with blocked runtime language/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -1110,6 +1113,7 @@ assert(
     /passed evidence outside the native\/manual execution queue/.test(readinessNegativeReport.limitation) &&
     /passed capture evidence with mismatched adb serials/.test(readinessNegativeReport.limitation) &&
     /passed evidence with stale app source fingerprints/.test(readinessNegativeReport.limitation) &&
+    /passed evidence with blocked runtime language/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );
