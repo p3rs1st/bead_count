@@ -1,25 +1,26 @@
 {
-  "generatedAt": "2026-08-01T18:14:30.955Z",
+  "generatedAt": "2026-08-01T18:20:54.630Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "3298f8925918aac8ab9fdf2eaf2957c75a8a3b5f7020f8dc38eebafcc4e5cd5c"
+      "sha256": "f61de73086f1e7b3953ec32a2e859bfe3ae4f4572ca1884d95aaafdb60896705"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c0fb35743cc00a38b4fb9b77ae744a023213723e39447a1ae8d5fd8274b25eb7"
+      "sha256": "00a510ea62184402fd255df7363968188779c2efc205a98d3a2b682dc5913541"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "5b5db138e35283f2ebc9b0c78ce21a4448435d085b4a1ca4bfb667a2778a68a0",
-    "lineCount": 311,
+    "sha256": "a092b06db74b05ec752f89a32afa38b3d53d063ba29791b7206a88a4b09647ae",
+    "lineCount": 390,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     "perCaptureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+    "commandExecution": "parse command env assignments and run env ... npm run test:native-case-evidence without bash -lc",
     "deviceEvidenceGate": "npm run test:native-device-evidence",
     "deviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "filters": [
@@ -281,6 +282,7 @@
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",
+    "generated shell script executes parsed capture commands directly without bash -lc",
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",

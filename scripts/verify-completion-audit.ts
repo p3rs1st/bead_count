@@ -1168,6 +1168,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
   "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
   "generated shell script preflights every matched command before adb-backed execution",
+  "generated shell script executes parsed capture commands directly without bash -lc",
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
@@ -5015,6 +5016,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     executionGate: string;
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
+    commandExecution: string;
     deviceEvidenceGate: string;
     deviceEvidenceReadyCheck: string;
     filters: string[];
@@ -10697,6 +10699,10 @@ assert(
     nativeManualCaptureCommandScript.includes("CAPTURE_LABEL_FILTER") &&
     nativeManualCaptureCommandScript.includes("matches_filter") &&
     nativeManualCaptureCommandScript.includes("run_or_print") &&
+    nativeManualCaptureCommandScript.includes("allowed_capture_env_name") &&
+    nativeManualCaptureCommandScript.includes("run_capture_command") &&
+    nativeManualCaptureCommandScript.includes('env "${env_args[@]}" npm run test:native-case-evidence') &&
+    !nativeManualCaptureCommandScript.includes('bash -lc "$command"') &&
     nativeManualCaptureCommandScript.includes("Matched command count: $MATCHED_COMMAND_COUNT") &&
     nativeManualCaptureCommandScript.includes("MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))") &&
     nativeManualCaptureCommandScript.includes("MATCHED_COMMANDS") &&

@@ -50,6 +50,85 @@ run_or_print() {
   return 0
 }
 
+allowed_capture_env_name() {
+  case "$1" in
+    CASE_ID|CAPTURE_LABEL|CAPTURE_VIDEO|CAPTURE_VALIDATE_ONLY)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+run_capture_command() {
+  local command="$1"
+  shift || true
+  local tokens=()
+  read -r -a tokens <<< "$command"
+  local npm_index=-1
+  local i
+  for i in "${!tokens[@]}"; do
+    if [[ "${tokens[$i]}" == "npm" && "${tokens[$((i + 1))]:-}" == "run" ]]; then
+      npm_index=$i
+      break
+    fi
+  done
+  if [[ "$npm_index" -le 0 ]]; then
+    echo "Capture command must use env assignments before npm run: $command" >&2
+    return 1
+  fi
+  if [[ "${tokens[$npm_index]}" != "npm" || "${tokens[$((npm_index + 1))]:-}" != "run" || "${tokens[$((npm_index + 2))]:-}" != "test:native-case-evidence" || "$((npm_index + 3))" -ne "${#tokens[@]}" ]]; then
+    echo "Unexpected capture command body: $command" >&2
+    return 1
+  fi
+  local env_args=("$@")
+  local token
+  local name
+  local value
+  local saw_case_id=0
+  local saw_capture_label=0
+  declare -A seen_env=()
+  for token in "${env_args[@]}"; do
+    if [[ "$token" =~ ^([A-Z_][A-Z0-9_]*)=([A-Za-z0-9_-]+)$ ]]; then
+      seen_env["${BASH_REMATCH[1]}"]=1
+    else
+      echo "Capture command extra env assignment must be a simple KEY=value token: $token" >&2
+      return 1
+    fi
+  done
+  for ((i = 0; i < npm_index; i++)); do
+    token="${tokens[$i]}"
+    if [[ ! "$token" =~ ^([A-Z_][A-Z0-9_]*)=([A-Za-z0-9_-]+)$ ]]; then
+      echo "Capture command env assignment must be a simple KEY=value token: $command" >&2
+      return 1
+    fi
+    name="${BASH_REMATCH[1]}"
+    value="${BASH_REMATCH[2]}"
+    if ! allowed_capture_env_name "$name"; then
+      echo "Capture command env assignment is not allowed: $name" >&2
+      return 1
+    fi
+    if [[ -n "${seen_env[$name]:-}" ]]; then
+      echo "Capture command env assignment is duplicated: $name" >&2
+      return 1
+    fi
+    seen_env["$name"]=1
+    env_args+=("$name=$value")
+    if [[ "$name" == "CASE_ID" ]]; then
+      saw_case_id=1
+    fi
+    if [[ "$name" == "CAPTURE_LABEL" ]]; then
+      saw_capture_label=1
+    fi
+  done
+  if [[ "$saw_case_id" != "1" || "$saw_capture_label" != "1" ]]; then
+    echo "Capture command must include CASE_ID and CAPTURE_LABEL: $command" >&2
+    return 1
+  fi
+  env "${env_args[@]}" npm run test:native-case-evidence
+}
+
 preflight_matched_commands() {
   echo "Preflighting matched native/manual capture commands before adb-backed execution."
   echo "Capture provenance checklist:"
@@ -61,7 +140,7 @@ preflight_matched_commands() {
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   local command
   for command in "${MATCHED_COMMANDS[@]}"; do
-    CAPTURE_VALIDATE_ONLY=1 bash -lc "$command"
+    run_capture_command "$command" CAPTURE_VALIDATE_ONLY=1
   done
 }
 
@@ -101,7 +180,7 @@ execute_matched_commands() {
       echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
       read -r -p "Put the native app on the matching screen, then press Enter to run this capture." _
     fi
-    bash -lc "$command"
+    run_capture_command "$command"
   done
 }
 
