@@ -2854,6 +2854,7 @@ let caseResults: Array<{
   exitCode: number | null;
   signal: NodeJS.Signals | null;
   expectedError: string;
+  matchedError: string;
   stdoutTail: string[];
   stderrTail: string[];
   passed: true;
@@ -2878,6 +2879,7 @@ try {
     });
     const output = `${result.stdout}\n${result.stderr}`;
     const failedAsExpected = result.status !== 0 && negativeCase.expectedError.test(output);
+    const matchedError = negativeCase.expectedError.exec(output)?.[0] ?? "";
     assert(
       failedAsExpected,
       `${negativeCase.id} did not fail with expected verifier error. exit=${result.status} stdout=${result.stdout} stderr=${result.stderr}`,
@@ -2889,6 +2891,7 @@ try {
       exitCode: result.status,
       signal: result.signal,
       expectedError: negativeCase.expectedError.source,
+      matchedError,
       stdoutTail: result.stdout.trim().split(/\r?\n/).filter(Boolean).slice(-8),
       stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-8),
       passed: true,

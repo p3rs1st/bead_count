@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T08:01:32.194Z",
+  "generatedAt": "2026-08-01T08:18:48.364Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "40e9e59dd64e83c1db8c62c1448d3763dabb3842e58fadfcc7478c73cfe9fe30"
+      "sha256": "43849116d4236289e359c0b2f1a56a42e634f95fedfaf1945355218bb84ecc31"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -24,6 +24,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual summary overallStatus must match required case result statuses",
+      "matchedError": "manual summary overallStatus must match required case result statuses",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -46,6 +47,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "executedAt should be recorded as an ISO-like timestamp",
+      "matchedError": "executedAt should be recorded as an ISO-like timestamp",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -68,6 +70,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual summary executionWindow start must not be after end",
+      "matchedError": "manual summary executionWindow start must not be after end",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -90,6 +93,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "executedAt must fall within manual summary executionWindow",
+      "matchedError": "executedAt must fall within manual summary executionWindow",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -112,6 +116,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "still contains a TODO placeholder",
+      "matchedError": "still contains a TODO placeholder",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -134,6 +139,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "has duplicate evidence entries",
+      "matchedError": "has duplicate evidence entries",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -156,6 +162,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "evidence must be a supported repo-relative path",
+      "matchedError": "evidence must be a supported repo-relative path",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -178,6 +185,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "evidence must be a supported repo-relative path",
+      "matchedError": "evidence must be a supported repo-relative path",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -200,6 +208,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "text evidence is blank",
+      "matchedError": "text evidence is blank",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -222,6 +231,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "JSON evidence must be parseable",
+      "matchedError": "JSON evidence must be parseable",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -244,6 +254,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "PNG evidence has invalid signature",
+      "matchedError": "PNG evidence has invalid signature",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -266,6 +277,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "WebP evidence has invalid signature",
+      "matchedError": "WebP evidence has invalid signature",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -288,6 +300,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "evidence must be a regular repo file, not a symlink",
+      "matchedError": "evidence must be a regular repo file, not a symlink",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -310,6 +323,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed observations still describe a blocker",
+      "matchedError": "passed observations still describe a blocker",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -332,6 +346,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed result must keep capture commands used for evidence collection",
+      "matchedError": "passed result must keep capture commands used for evidence collection",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -354,6 +369,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual summary passed state still describes blocked runtime evidence",
+      "matchedError": "manual summary passed state still describes blocked runtime evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -376,6 +392,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual summary passed environment must include app package com\\.anonymous\\.bead_count",
+      "matchedError": "manual summary passed environment must include app package com.anonymous.bead_count",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -398,6 +415,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual summary passed environment must include app build or source revision",
+      "matchedError": "manual summary passed environment must include app build or source revision",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -420,6 +438,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed environment must include app package com\\.anonymous\\.bead_count",
+      "matchedError": "passed environment must include app package com.anonymous.bead_count",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -442,6 +461,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed environment must identify the native device or stable simulator|passed environment must include a device or simulator model",
+      "matchedError": "passed environment must identify the native device or stable simulator",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -464,6 +484,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed environment must include Android OS or SDK version",
+      "matchedError": "passed environment must include Android OS or SDK version",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -486,6 +507,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed environment must include app build or source revision",
+      "matchedError": "passed environment must include app build or source revision",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -508,6 +530,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed environment must include current app source fingerprint",
+      "matchedError": "passed environment must include current app source fingerprint",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -530,6 +553,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed environment must include current app source fingerprint",
+      "matchedError": "passed environment must include current app source fingerprint",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -552,6 +576,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must include current app source fingerprint",
+      "matchedError": "passed notes must include current app source fingerprint",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -574,6 +599,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "PNG evidence is visually too flat",
+      "matchedError": "PNG evidence is visually too flat",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -596,6 +622,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include docs\\/test-cases\\/native-device-evidence\\/adb-devices\\.txt",
+      "matchedError": "passed evidence must include docs/test-cases/native-device-evidence/adb-devices.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -618,6 +645,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include an online adb device",
+      "matchedError": "passed base device evidence must include an online adb device",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -640,6 +668,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include adb devices -l command",
+      "matchedError": "passed base device evidence must include adb devices -l command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -662,6 +691,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed base device evidence must include an online adb device",
+      "matchedError": "human-visual-review passed base device evidence must include an online adb device",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -684,6 +714,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed evidence must include docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "matchedError": "human-visual-review passed evidence must include docs/test-cases/native-device-evidence/current-screen.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -706,6 +737,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include docs\\/test-cases\\/native-device-evidence\\/screenshot-status\\.txt",
+      "matchedError": "passed evidence must include docs/test-cases/native-device-evidence/screenshot-status.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -728,6 +760,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base screen evidence must use the same online adb device serial for screencap",
+      "matchedError": "passed base screen evidence must use the same online adb device serial for screencap",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -750,6 +783,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base screen evidence must write adb screencap to current-screen\\.png",
+      "matchedError": "passed base screen evidence must write adb screencap to current-screen.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -772,6 +806,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base screen evidence must record outputBytes for docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "matchedError": "passed base screen evidence must record outputBytes for docs/test-cases/native-device-evidence/current-screen.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -794,6 +829,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base screen evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "matchedError": "passed base screen evidence must record outputSha256 for docs/test-cases/native-device-evidence/current-screen.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -816,6 +852,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include manufacturer, model, OS, SDK, and ABI",
+      "matchedError": "passed base device evidence must include manufacturer, model, OS, SDK, and ABI",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -838,6 +875,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include device getprop command",
+      "matchedError": "passed base device evidence must include device getprop command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -860,6 +898,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include non-placeholder manufacturer",
+      "matchedError": "passed base device evidence must include non-placeholder manufacturer",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -882,6 +921,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must use the same online adb device serial for device getprop",
+      "matchedError": "passed base device evidence must use the same online adb device serial for device getprop",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -904,6 +944,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include case-specific notes under native-device-evidence",
+      "matchedError": "passed evidence must include case-specific notes under native-device-evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -926,6 +967,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include exactly one case-specific notes file",
+      "matchedError": "passed evidence must include exactly one case-specific notes file",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -948,6 +990,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must record tester or reviewer identity",
+      "matchedError": "passed notes must record tester or reviewer identity",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -970,6 +1013,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must include an ISO-like execution timestamp",
+      "matchedError": "passed notes must include an ISO-like execution timestamp",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -992,6 +1036,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must include app package com\\.anonymous\\.bead_count",
+      "matchedError": "passed notes must include app package com.anonymous.bead_count",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1014,6 +1059,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must include exactly one Evidence reviewed summary",
+      "matchedError": "passed notes must include exactly one Evidence reviewed summary",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1036,6 +1082,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Evidence reviewed summary is too thin",
+      "matchedError": "passed notes Evidence reviewed summary is too thin",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1058,6 +1105,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must include Reviewed evidence files list",
+      "matchedError": "passed notes must include Reviewed evidence files list",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1080,6 +1128,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must include exactly one Reviewed evidence files section",
+      "matchedError": "passed notes must include exactly one Reviewed evidence files section",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1102,6 +1151,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include busy screenshot from capture command",
+      "matchedError": "passed evidence must include busy screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1124,6 +1174,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include busy screenshot from capture command",
+      "matchedError": "passed evidence must include busy screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1146,6 +1197,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "references missing evidence: docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-screenshot-status\\.txt",
+      "matchedError": "references missing evidence: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1168,6 +1220,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native screenshot evidence must write adb screencap to docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "matchedError": "passed native screenshot evidence must write adb screencap to docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1190,6 +1243,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native screenshot evidence must use the same online adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "matchedError": "passed native screenshot evidence must use the same online adb device serial for docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1212,6 +1266,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native screenshot evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "matchedError": "passed native screenshot evidence must record outputSha256 for docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1234,6 +1289,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed evidence must include busy foreground focus from capture command",
+      "matchedError": "passed evidence must include busy foreground focus from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1256,6 +1312,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "foreground evidence must show com\\.anonymous\\.bead_count",
+      "matchedError": "foreground evidence must show com.anonymous.bead_count",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1278,6 +1335,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed capture evidence must use the same adb serial for media and foreground",
+      "matchedError": "passed capture evidence must use the same adb serial for media and foreground",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1300,6 +1358,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "MP4 evidence has invalid first box size|MP4 evidence is missing ftyp signature",
+      "matchedError": "MP4 evidence has invalid first box size",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1322,6 +1381,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "references missing evidence: docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export-screenrecord-status\\.txt",
+      "matchedError": "references missing evidence: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1344,6 +1404,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native video evidence must pull screenrecord to docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "passed native video evidence must pull screenrecord to docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1366,6 +1427,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native video evidence must use the same online adb device serial for screenrecord docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "passed native video evidence must use the same online adb device serial for screenrecord docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1388,6 +1450,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native video evidence must use the same adb serial for screenrecord and pull docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "passed native video evidence must use the same adb serial for screenrecord and pull docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1410,6 +1473,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed native video evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "passed native video evidence must record outputSha256 for docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1432,6 +1496,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command",
+      "matchedError": "human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1454,6 +1519,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command",
+      "matchedError": "human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1476,6 +1542,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed notes Reviewed evidence files must list docs\\/test-cases\\/web-visual-review-report\\.json",
+      "matchedError": "human-visual-review passed notes Reviewed evidence files must list docs/test-cases/web-visual-review-report.json",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1498,6 +1565,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed evidence must include native-visual-review-inventory media status from capture command",
+      "matchedError": "human-visual-review passed evidence must include native-visual-review-inventory media status from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1520,6 +1588,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed native screenshot evidence must write adb screencap to docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
+      "matchedError": "human-visual-review passed native screenshot evidence must write adb screencap to docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1542,6 +1611,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
+      "matchedError": "human-visual-review passed native screenshot evidence must use the same online adb device serial for docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1564,6 +1634,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed native screenshot evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
+      "matchedError": "human-visual-review passed native screenshot evidence must record outputSha256 for docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1586,6 +1657,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed outcome must mention F2=40 count",
+      "matchedError": "passed outcome must mention F2=40 count",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1608,6 +1680,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed observations or notes must explicitly answer required evidence item E1:",
+      "matchedError": "passed observations or notes must explicitly answer required evidence item E1:",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1630,6 +1703,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed observations or notes must explicitly answer planned step S1:",
+      "matchedError": "passed observations or notes must explicitly answer planned step S1:",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1652,6 +1726,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed observations or notes must explicitly answer expected result R1:",
+      "matchedError": "passed observations or notes must explicitly answer expected result R1:",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1674,6 +1749,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed observations or notes must explicitly answer required outcome note Q1:",
+      "matchedError": "passed observations or notes must explicitly answer required outcome note Q1:",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1696,6 +1772,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "native-excel-import passed outcome must mention main Excel deltas",
+      "matchedError": "native-excel-import passed outcome must mention main Excel deltas",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1718,6 +1795,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "native-backup-import passed outcome must mention missing pattern image warning",
+      "matchedError": "native-backup-import passed outcome must mention missing pattern image warning",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1740,6 +1818,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "native-backup-import passed outcome must mention dirty backup inventory sanitization",
+      "matchedError": "native-backup-import passed outcome must mention dirty backup inventory sanitization",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1762,6 +1841,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "native-backup-import passed outcome must mention invalid non-ZIP backup failure",
+      "matchedError": "native-backup-import passed outcome must mention invalid non-ZIP backup failure",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1784,6 +1864,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "must not list template files as execution evidence",
+      "matchedError": "must not list template files as execution evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1806,6 +1887,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "must not list template files as execution evidence",
+      "matchedError": "must not list template files as execution evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1828,6 +1910,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "notes-template placeholder",
+      "matchedError": "notes-template placeholder",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1850,6 +1933,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must list docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "matchedError": "passed notes Reviewed evidence files must list docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1872,6 +1956,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must list docs\\/test-cases\\/native-device-evidence\\/adb-devices\\.txt",
+      "matchedError": "passed notes Reviewed evidence files must list docs/test-cases/native-device-evidence/adb-devices.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1894,6 +1979,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must list docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-detail\\.png",
+      "matchedError": "passed notes Reviewed evidence files must list docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1916,6 +2002,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must list notes evidence docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
+      "matchedError": "passed notes Reviewed evidence files must list notes evidence docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1938,6 +2025,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must not list undeclared evidence docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-unlisted\\.png",
+      "matchedError": "passed notes Reviewed evidence files must not list undeclared evidence docs/test-cases/native-device-evidence/native-pattern-generated-grid-unlisted.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1960,6 +2048,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must not list undeclared evidence docs\\/test-cases\\/visual-review-report\\.json",
+      "matchedError": "passed notes Reviewed evidence files must not list undeclared evidence docs/test-cases/visual-review-report.json",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

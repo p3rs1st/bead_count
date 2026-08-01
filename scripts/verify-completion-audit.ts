@@ -5267,8 +5267,19 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
 const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-native-plan-negative-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
+  sourceResults: string;
   caseCount: number;
-  cases: Array<{ id: string; passed: boolean; expectedError: string }>;
+  cases: Array<{
+    id: string;
+    fixture: string;
+    exitCode: number;
+    signal: string | null;
+    expectedError: string;
+    matchedError: string;
+    stdoutTail: string[];
+    stderrTail: string[];
+    passed: boolean;
+  }>;
   limitation: string;
 };
 const pixelbeadsPatternMetadata = JSON.parse(
@@ -12268,6 +12279,31 @@ assert.deepEqual(
   [],
   "manual negative verification has failed cases",
 );
+assert.equal(
+  manualPlanNegativeReport.sourceResults,
+  "docs/test-cases/manual-native-results.json",
+  "manual negative verification source results path changed unexpectedly",
+);
+for (const negativeCase of manualPlanNegativeReport.cases) {
+  assert.equal(negativeCase.fixture, "removed after verifier rejection", `${negativeCase.id} manual negative fixture must be removed`);
+  assert.equal(negativeCase.exitCode, 1, `${negativeCase.id} manual negative case must exit with code 1`);
+  assert.equal(negativeCase.signal, null, `${negativeCase.id} manual negative case must exit without a signal`);
+  assert(negativeCase.expectedError.length > 0, `${negativeCase.id} manual negative case must record its expected error`);
+  assert(negativeCase.matchedError.length > 0, `${negativeCase.id} manual negative case must record its matched error`);
+  assert(
+    negativeCase.stdoutTail.some((line) => line.includes("test:manual-plan")),
+    `${negativeCase.id} manual negative case must record manual-plan command stdout`,
+  );
+  const expectedErrorPattern = new RegExp(negativeCase.expectedError);
+  assert(
+    expectedErrorPattern.test(negativeCase.matchedError),
+    `${negativeCase.id} manual negative case matched error must satisfy the expected rejection pattern`,
+  );
+  assert(
+    negativeCase.stderrTail.some((line) => line.includes("Node.js")),
+    `${negativeCase.id} manual negative case must record rejecting process stderr`,
+  );
+}
 const actualManualNegativeCases = new Set(manualPlanNegativeReport.cases.map((negativeCase) => negativeCase.id));
 for (const requiredCase of requiredManualNegativeCases) {
   assert(
