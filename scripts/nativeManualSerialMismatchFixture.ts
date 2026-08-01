@@ -428,6 +428,18 @@ const writeInvalidDevicePropsEvidence = () =>
     "",
     "stderr:",
   ]);
+const writeStaleBaseScreenshotStatusEvidence = () =>
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/screenshot-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} exec-out screencap -p > ${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`,
+    "exitCode=0",
+    "signal=null",
+    `outputBytes=${statSync(path.join(process.cwd(), `${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`)).size}`,
+    "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
 const writeCaseNotes = (
   fingerprint: string,
   omittedReviewedEvidencePath?: string,
@@ -946,6 +958,45 @@ export const writeNativeManualInvalidDevicePropsFixture = (candidatePath: string
     environment: passedEnvironment,
     observations:
       "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the base device props artifact uses a placeholder manufacturer.",
+  } satisfies ManualResult);
+  writeRuntimeCaseNotes(targetResult, fingerprint);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualStaleBaseScreenshotStatusFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+  writeStaleBaseScreenshotStatusEvidence();
+  writeRuntimeScreenshotEvidence("recognition");
+  writeRuntimeScreenshotEvidence("backup-import");
+  writeRuntimeVideoEvidence("backup-export");
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  assert(draftResult, `${RUNTIME_CASE_ID} draft result is missing`);
+  assert(targetResult, `${RUNTIME_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision stale-base-screenshot-status-negative-fixture, build debug stale-base-screenshot-status-negative-fixture, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its base screenshot status fingerprint is stale.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:06:00Z/2026-07-30T00:07:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:06:00Z",
+    environment: passedEnvironment,
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the base screenshot status artifact records a stale outputSha256.",
   } satisfies ManualResult);
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
