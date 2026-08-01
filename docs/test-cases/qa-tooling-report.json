@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-08-01T11:17:44.105Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-qa-tooling.ts",
+      "sha256": "70fa60056eb22ce6654c0a3d0a74c4de4a7a6094994970c67b3377b06ee24f18"
+    },
+    {
+      "file": "package.json",
+      "sha256": "30a9e5b1d9e0aa9a9e44b0cd4c1b00c94a5c79a1d22b0cf77a31f57a41c253b2"
+    },
+    {
+      "file": "docs/verification.md",
+      "sha256": "389c0f929a661a668bb36b158ec05ee846ffcd87a0ed18cef11ec112e1cfa1ab"
+    }
+  ],
+  "passed": true,
+  "status": "aitest_unavailable",
+  "bytedcli": {
+    "available": true,
+    "path": "/home/liucaiyu/.npm-global/bin/bytedcli",
+    "pathSource": "candidate",
+    "pathProbe": {
+      "command": "command -v bytedcli || true",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": []
+    }
+  },
+  "aitest": {
+    "available": false,
+    "helpReturnedGenericBytedcli": true,
+    "skillListRejectedAitest": true,
+    "expectedWorkflow": [
+      "bytedcli aitest --help",
+      "bytedcli aitest skill list"
+    ],
+    "probes": {
+      "help": {
+        "command": "/home/liucaiyu/.npm-global/bin/bytedcli aitest --help",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "                             and text search via official OpenAPI",
+          "  spd                        manage and interact with ByteDance SPD (Security",
+          "                             Privacy Data)",
+          "  faas                       Manage ByteCloud FaaS services, clusters, and",
+          "                             triggers",
+          "  tea                        TEA (DataOpen / tea-next) — 查询看板/报表 DSL，并基于 DSL",
+          "                             查询数据",
+          "  bytebox                    Bytebox host query commands",
+          "  vsop                       VSOP commands",
+          "  arcosite                   Arcosite commands",
+          "  devflow                    Devflow task management",
+          "  bfc                        BFC (ByteDance Flow Control) platform commands",
+          "  bfo                        BFO (Byte FinOps) platform commands",
+          "  help [command]             display help for command",
+          "Advanced global options are hidden by default. Re-run with --help --debug to show version, proxy, HTTP trace, and color flags.",
+          "Version: 0.29.0 | latest 0.115.0 | agent: run `bytedcli self update` now"
+        ],
+        "stderrTail": []
+      },
+      "skillList": {
+        "command": "/home/liucaiyu/.npm-global/bin/bytedcli aitest skill list",
+        "exitCode": 1,
+        "signal": null,
+        "stdoutTail": [
+          "  starling                   Manage Starling i18n projects, spaces, task texts,",
+          "                             and text search via official OpenAPI",
+          "  spd                        manage and interact with ByteDance SPD (Security",
+          "                             Privacy Data)",
+          "  faas                       Manage ByteCloud FaaS services, clusters, and",
+          "                             triggers",
+          "  tea                        TEA (DataOpen / tea-next) — 查询看板/报表 DSL，并基于 DSL",
+          "                             查询数据",
+          "  bytebox                    Bytebox host query commands",
+          "  vsop                       VSOP commands",
+          "  arcosite                   Arcosite commands",
+          "  devflow                    Devflow task management",
+          "  bfc                        BFC (ByteDance Flow Control) platform commands",
+          "  bfo                        BFO (Byte FinOps) platform commands",
+          "  help [command]             display help for command",
+          "Advanced global options are hidden by default. Re-run with --help --debug to show version, proxy, HTTP trace, and color flags."
+        ],
+        "stderrTail": [
+          "✗ Unknown command 'aitest'.",
+          "Suggestion: bytedcli api-test"
+        ]
+      }
+    }
+  },
+  "limitation": "This report only records local QA tooling availability. It does not execute product test cases, native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence."
+}

@@ -24,6 +24,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
   "package.json",
+  "scripts/verify-qa-tooling.ts",
   "scripts/verify-core.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
@@ -113,6 +114,12 @@ const steps: Step[] = [
     command: "npm run typecheck",
     purpose: "Verify TypeScript app, script, and test sources compile.",
     requiredArtifacts: [],
+  },
+  {
+    id: "qa-tooling",
+    command: "npm run test:qa-tooling",
+    purpose: "Record whether the optional bytedcli aitest QA workflow is usable on this workstation.",
+    requiredArtifacts: ["docs/test-cases/qa-tooling-report.json"],
   },
   {
     id: "core",
@@ -521,7 +528,7 @@ const report = {
     },
   ],
   limitation:
-    "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+    "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It records optional QA tooling availability, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

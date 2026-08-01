@@ -441,7 +441,8 @@ Generated cases in `scripts/verify-core.ts`:
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 29. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, interaction feedback, disabled-state consistency, design system, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native result apply negative verification, native manual runbook, native manual handoff, native manual execution queue, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
+   - Runs TypeScript checking plus optional QA tooling availability, core, UI artifact, visual review, interaction feedback, disabled-state consistency, design system, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native result apply negative verification, native manual runbook, native manual handoff, native manual execution queue, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
+   - Records optional `bytedcli aitest` availability with `npm run test:qa-tooling`, which saves `docs/test-cases/qa-tooling-report.json`; on this workstation `bytedcli aitest --help` currently returns generic bytedcli help and `bytedcli aitest skill list` is rejected as an unknown command, so this does not replace repository tests or native/manual evidence.
    - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -452,7 +453,7 @@ Generated cases in `scripts/verify-core.ts`:
 30. Web UI run report:
    - Runs `npx playwright test --reporter=json` through `npm run test:web-run-report` against `APP_URL`, defaulting to `http://localhost:8082`.
    - Requires an already running Expo Web server, matching `npm run test:web`.
-   - Verifies the expected desktop/mobile project matrix and 12 Playwright UI test titles, for 24 total passed tests.
+   - Verifies the expected desktop/mobile project matrix and 14 Playwright UI test titles, for 28 total passed tests.
    - Saves `docs/test-cases/web-ui-run-report.json`.
    - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
 
@@ -467,6 +468,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the native manual handoff report before relying on the runbook, draft, capture, fixture staging, and safe apply chain.
    - Verifies the native manual execution queue report before relying on the short real-device capture command queue.
    - Verifies the manual/native plan report before relying on unfinished native/manual status.
+   - Verifies the QA tooling report before relying on external test-tool availability claims.
    - Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.
    - Records 9 remaining blocker groups while native/manual execution is unavailable: 5 app feature/UX/runtime blockers and 4 testing-coverage blockers derived from those missing native/manual cases.
    - Exposes a top-level native manual blocker summary with 8 required cases, 239 missing evidence entries, 31 capture commands, 0 ready capture commands, and 191 missing capture artifacts.

@@ -33,6 +33,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test:local-audit": "tsx scripts/verify-local-audit.ts",
+    "test:qa-tooling": "tsx scripts/verify-qa-tooling.ts",
     "test:core": "tsx scripts/verify-core.ts",
     "test:web-run-report": "tsx scripts/verify-web-ui-run.ts",
     "test:ui-artifacts": "tsx scripts/verify-ui-artifacts.ts",

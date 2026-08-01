@@ -94,6 +94,44 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type QaToolingReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "aitest_available" | "aitest_unavailable";
+  bytedcli: {
+    available: boolean;
+    path?: string;
+    pathSource: "PATH" | "candidate" | "missing";
+    pathProbe: {
+      command: string;
+      exitCode: number | null;
+      stdoutTail: string[];
+      stderrTail: string[];
+    };
+  };
+  aitest: {
+    available: boolean;
+    helpReturnedGenericBytedcli: boolean;
+    skillListRejectedAitest: boolean;
+    expectedWorkflow: string[];
+    probes: {
+      help: {
+        command: string;
+        exitCode: number | null;
+        stdoutTail: string[];
+        stderrTail: string[];
+      };
+      skillList: {
+        command: string;
+        exitCode: number | null;
+        stdoutTail: string[];
+        stderrTail: string[];
+      };
+    };
+  };
+  limitation: string;
+};
+
 type PixelbeadsPatternMetadata = {
   name: string;
   sourcePage: string;
@@ -460,7 +498,7 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "web-ui-run-size",
-    snippet: "24 total passed tests",
+    snippet: "28 total passed tests",
   },
   {
     id: "downloaded-pattern-coverage",
@@ -880,6 +918,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
   "package.json",
+  "scripts/verify-qa-tooling.ts",
   "scripts/verify-core.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
@@ -928,6 +967,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
 ] as const;
 const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
+  { id: "qa-tooling", command: "npm run test:qa-tooling" },
   { id: "core", command: "npm run test:core" },
   { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
   { id: "pattern-summary-performance", command: "npm run test:pattern-summary-performance" },
@@ -975,7 +1015,12 @@ const expectedLocalAuditSteps = [
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
 ] as const;
-const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
+const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
+const expectedQaToolingSourceSnapshotFiles = [
+  "scripts/verify-qa-tooling.ts",
+  "package.json",
+  "docs/verification.md",
+] as const;
 const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
@@ -993,7 +1038,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 79,
+  ".json": 80,
   ".log": 8,
   ".md": 2,
   ".pid": 8,
@@ -3114,6 +3159,7 @@ const requiredFiles = [
   "scripts/verify-inventory-summary-performance.ts",
   "scripts/verify-account-summary-performance.ts",
   "scripts/verify-local-audit.ts",
+  "scripts/verify-qa-tooling.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
@@ -3158,6 +3204,7 @@ const requiredFiles = [
   "docs/test-cases/inventory-summary-performance-report.json",
   "docs/test-cases/account-summary-performance-report.json",
   "docs/test-cases/local-audit-report.json",
+  "docs/test-cases/qa-tooling-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
@@ -3229,6 +3276,7 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
 };
+const qaToolingReport = JSON.parse(readText("docs/test-cases/qa-tooling-report.json")) as QaToolingReport;
 const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   commands: string[];
@@ -5433,6 +5481,42 @@ assert(
       localAuditReport.limitation,
     ),
   "local audit limitation must stay explicit",
+);
+assert(
+  /records optional QA tooling availability/.test(localAuditReport.limitation),
+  "local audit limitation must mention optional QA tooling availability",
+);
+const localQaToolingStep = localAuditReport.steps.find((step) => step.id === "qa-tooling");
+assert(localQaToolingStep, "local audit must include QA tooling availability verification");
+assert.equal(localQaToolingStep.passed, true, "local audit QA tooling availability verification must pass");
+assertSourceSnapshotsCurrent("QA tooling report", qaToolingReport.sourceSnapshots, expectedQaToolingSourceSnapshotFiles);
+assert.equal(qaToolingReport.passed, true, "QA tooling report must pass");
+assert.equal(qaToolingReport.bytedcli.available, true, "QA tooling report must record bytedcli availability");
+assert(
+  qaToolingReport.bytedcli.pathSource === "PATH" || qaToolingReport.bytedcli.pathSource === "candidate",
+  "QA tooling report must record whether bytedcli was found on PATH or via a known candidate path",
+);
+assert.deepEqual(
+  qaToolingReport.aitest.expectedWorkflow,
+  ["bytedcli aitest --help", "bytedcli aitest skill list"],
+  "QA tooling report must keep the bytedcli aitest discovery workflow explicit",
+);
+assert.equal(qaToolingReport.aitest.available, false, "QA tooling report must preserve current aitest unavailability");
+assert.equal(qaToolingReport.status, "aitest_unavailable", "QA tooling report status changed unexpectedly");
+assert.equal(
+  qaToolingReport.aitest.helpReturnedGenericBytedcli,
+  true,
+  "QA tooling report must capture that aitest help currently falls back to generic bytedcli help",
+);
+assert.equal(
+  qaToolingReport.aitest.skillListRejectedAitest,
+  true,
+  "QA tooling report must capture that aitest skill list is currently rejected",
+);
+assert(
+  /does not execute product test cases/.test(qaToolingReport.limitation) &&
+    /must not be treated as completion evidence/.test(qaToolingReport.limitation),
+  "QA tooling limitation must keep its evidence boundary explicit",
 );
 const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
 assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");
@@ -14276,6 +14360,7 @@ assert(
 
 const requiredExportedSourceSnapshotKeys = [
   "localAudit",
+  "qaTooling",
   "core",
   "recognitionResponsiveness",
   "patternSummaryPerformance",
@@ -14367,6 +14452,7 @@ const report = {
     localAuditLimitation: localAuditReport.limitation,
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
+      qaTooling: qaToolingReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
       recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
       patternSummaryPerformance: patternSummaryPerformanceReport.sourceSnapshots,
@@ -14451,6 +14537,15 @@ const report = {
       zeroCountLegendRecognition: {
         error: coreReport.recognitionResults.zeroCountLegend.error,
       },
+    },
+    qaTooling: {
+      status: qaToolingReport.status,
+      bytedcliAvailable: qaToolingReport.bytedcli.available,
+      bytedcliPathSource: qaToolingReport.bytedcli.pathSource,
+      aitestAvailable: qaToolingReport.aitest.available,
+      helpReturnedGenericBytedcli: qaToolingReport.aitest.helpReturnedGenericBytedcli,
+      skillListRejectedAitest: qaToolingReport.aitest.skillListRejectedAitest,
+      limitation: qaToolingReport.limitation,
     },
     recognitionResponsiveness: {
       checks: recognitionResponsivenessReport.checks,

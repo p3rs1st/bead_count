@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type CommandProbe = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdoutTail: string[];
+  stderrTail: string[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "qa-tooling-report.json");
+const sourceSnapshotPaths = ["scripts/verify-qa-tooling.ts", "package.json", "docs/verification.md"] as const;
+const bytedcliCandidatePaths = [
+  path.join(process.env.HOME ?? "", ".npm-global", "bin", "bytedcli"),
+  "/home/liucaiyu/.npm-global/bin/bytedcli",
+] as const;
+
+const tail = (value: string, lines = 16) => value.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const run = (command: string): CommandProbe => {
+  const result = spawnSync("bash", ["-lc", command], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 20000,
+  });
+
+  return {
+    command,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
+const commandText = (probe: CommandProbe) => [...probe.stdoutTail, ...probe.stderrTail].join("\n");
+const bytedcliPathProbe = run("command -v bytedcli || true");
+const bytedcliPathFromPath = bytedcliPathProbe.stdoutTail.at(-1);
+const bytedcliCandidatePath = bytedcliCandidatePaths.find((candidatePath) => candidatePath && existsSync(candidatePath));
+const bytedcliPath = bytedcliPathFromPath ?? bytedcliCandidatePath;
+const bytedcliAvailable = Boolean(bytedcliPath);
+const bytedcliCommand = bytedcliPath ?? "bytedcli";
+const bytedcliHelpProbe = bytedcliAvailable
+  ? run(`${bytedcliCommand} aitest --help`)
+  : {
+      command: "bytedcli aitest --help",
+      exitCode: null,
+      signal: null,
+      stdoutTail: [],
+      stderrTail: ["bytedcli is not available in PATH or known candidate paths."],
+    };
+const aitestSkillListProbe = bytedcliAvailable
+  ? run(`${bytedcliCommand} aitest skill list`)
+  : {
+      command: "bytedcli aitest skill list",
+      exitCode: null,
+      signal: null,
+      stdoutTail: [],
+      stderrTail: ["bytedcli is not available in PATH or known candidate paths."],
+    };
+const helpText = commandText(bytedcliHelpProbe);
+const skillListText = commandText(aitestSkillListProbe);
+const helpReturnedGenericBytedcli =
+  bytedcliHelpProbe.exitCode === 0 &&
+  (/Usage: bytedcli/.test(helpText) || /help \[command\]\s+display help for command/.test(helpText)) &&
+  !/\baitest\b[\s\S]*skill list/.test(helpText);
+const skillListRejectedAitest = aitestSkillListProbe.exitCode !== 0 && /Unknown command 'aitest'/.test(skillListText);
+const aitestCommandAvailable =
+  bytedcliAvailable && bytedcliHelpProbe.exitCode === 0 && !helpReturnedGenericBytedcli && aitestSkillListProbe.exitCode === 0;
+const status = aitestCommandAvailable ? "aitest_available" : "aitest_unavailable";
+
+assert(
+  !bytedcliAvailable || aitestCommandAvailable || helpReturnedGenericBytedcli || skillListRejectedAitest,
+  "QA tooling probe must classify aitest availability from command output",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status,
+  bytedcli: {
+    available: bytedcliAvailable,
+    path: bytedcliPath,
+    pathSource: bytedcliPathFromPath ? "PATH" : bytedcliCandidatePath ? "candidate" : "missing",
+    pathProbe: bytedcliPathProbe,
+  },
+  aitest: {
+    available: aitestCommandAvailable,
+    helpReturnedGenericBytedcli,
+    skillListRejectedAitest,
+    expectedWorkflow: ["bytedcli aitest --help", "bytedcli aitest skill list"],
+    probes: {
+      help: bytedcliHelpProbe,
+      skillList: aitestSkillListProbe,
+    },
+  },
+  limitation:
+    "This report only records local QA tooling availability. It does not execute product test cases, native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`QA tooling verification recorded: ${status}.`);
