@@ -214,6 +214,12 @@ const writeUiHierarchyEvidence = (relativePath: string, label: string) =>
     `  <node index="0" text="${label}" resource-id="com.anonymous.bead_count:id/${label}" content-desc="${label}" />`,
     "</hierarchy>",
   ]);
+const writeInvalidUiHierarchyEvidence = (relativePath: string) =>
+  writeTextEvidence(relativePath, [
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>',
+    '<hierarchy rotation="0">',
+    "</hierarchy>",
+  ]);
 const writeScreenshotStatusEvidence = (relativePath: string, serial = MEDIA_SERIAL) =>
   writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenshot-status.txt`, [
     `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} exec-out screencap -p > ${relativePath}`,
@@ -846,6 +852,46 @@ export const writeNativeManualInvalidGfxinfoFixture = (candidatePath: string) =>
     environment: passedEnvironment,
     observations:
       "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the backup-import gfxinfo artifact lacks Android frame timing output.",
+  } satisfies ManualResult);
+  writeRuntimeCaseNotes(targetResult, fingerprint);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualInvalidUiHierarchyFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+  writeRuntimeScreenshotEvidence("recognition");
+  writeRuntimeScreenshotEvidence("backup-import");
+  writeRuntimeVideoEvidence("backup-export");
+  writeInvalidUiHierarchyEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-recognition-ui.xml`);
+  writeUiHierarchyStatusEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-recognition-ui.xml`);
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  assert(draftResult, `${RUNTIME_CASE_ID} draft result is missing`);
+  assert(targetResult, `${RUNTIME_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision invalid-ui-hierarchy-negative-fixture, build debug invalid-ui-hierarchy-negative-fixture, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its UI hierarchy content is invalid.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:04:00Z/2026-07-30T00:05:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:04:00Z",
+    environment: passedEnvironment,
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the recognition UI hierarchy artifact has no native UI nodes.",
   } satisfies ManualResult);
   writeRuntimeCaseNotes(targetResult, fingerprint);
 

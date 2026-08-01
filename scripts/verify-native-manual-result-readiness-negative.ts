@@ -12,6 +12,7 @@ import {
   writeNativeManualMissingNotesAppSourceFingerprintFixture,
   writeNativeManualFlatScreenshotFixture,
   writeNativeManualInvalidGfxinfoFixture,
+  writeNativeManualInvalidUiHierarchyFixture,
   writeNativeManualInvalidVideoFixture,
   writeNativeManualMissingReviewedBaseDeviceEvidenceFixture,
   writeNativeManualMissingReviewedNotesEvidenceFixture,
@@ -162,6 +163,7 @@ const passedWithMissingNotesAppSourceFingerprintCandidatePath = path.join(
 const passedWithFlatScreenshotCandidatePath = path.join(TEMP_DIR, "passed-with-flat-screenshot-candidate.json");
 const passedWithInvalidVideoCandidatePath = path.join(TEMP_DIR, "passed-with-invalid-video-candidate.json");
 const passedWithInvalidGfxinfoCandidatePath = path.join(TEMP_DIR, "passed-with-invalid-gfxinfo-candidate.json");
+const passedWithInvalidUiHierarchyCandidatePath = path.join(TEMP_DIR, "passed-with-invalid-ui-hierarchy-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
@@ -810,6 +812,16 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
+    candidatePath: passedWithInvalidUiHierarchyCandidatePath,
+    expectedError: /manual native result candidate failed verification/,
+    expectedValidationError: /UI hierarchy evidence must include native UI nodes/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeNativeManualInvalidUiHierarchyFixture(passedWithInvalidUiHierarchyCandidatePath);
+    },
+  },
+  {
     id: "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
     candidatePath: blockedByMissingArtifactFilesCandidatePath,
     expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
@@ -978,7 +990,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed invalid gfxinfo evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
