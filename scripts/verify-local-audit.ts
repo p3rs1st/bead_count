@@ -515,6 +515,8 @@ assertStepCommandScriptsAreSnapshotted(steps);
 
 const runStep = (step: Step) => {
   const startedAt = new Date().toISOString();
+  const scriptName = npmRunScriptName(step.command);
+  assert(scriptName, `${step.id} command must be an npm run script: ${step.command}`);
   const result = step.reuseExistingArtifacts
     ? {
         status: 0,
@@ -522,7 +524,7 @@ const runStep = (step: Step) => {
         stdout: `Reused existing artifacts for ${step.id}; command was not executed.\n`,
         stderr: "",
       }
-    : spawnSync("bash", ["-lc", step.command], {
+    : spawnSync("npm", ["run", scriptName], {
         cwd: process.cwd(),
         encoding: "utf8",
         env: {
