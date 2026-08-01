@@ -14041,6 +14041,12 @@ assert(
   ),
   "verification doc must describe the current prompt-to-artifact completion checklist shape",
 );
+assert(
+  verificationDoc.includes(
+    "Records 9 remaining blocker groups while native/manual execution is unavailable: 5 app feature/UX/runtime blockers and 4 testing-coverage blockers derived from those missing native/manual cases.",
+  ),
+  "verification doc must describe the current completion blocker grouping",
+);
 for (const fixture of expectedVerificationDocStagedFixtures) {
   assert(
     verificationDoc.includes(`docs/test-cases/ui/${fixture}`),
