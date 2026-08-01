@@ -155,6 +155,21 @@ const scriptLines = [
   "  validate_optional_filter CAPTURE_LABEL_FILTER \"${CAPTURE_LABEL_FILTER:-}\"",
   "}",
   "",
+  "validate_optional_gate() {",
+  "  local name=\"$1\"",
+  "  local value=\"$2\"",
+  "  if [[ -n \"$value\" && \"$value\" != \"0\" && \"$value\" != \"1\" ]]; then",
+  "    echo \"Native/manual capture gate must be unset, 0, or 1: ${name}=${value}\" >&2",
+  "    return 1",
+  "  fi",
+  "}",
+  "",
+  "validate_gate_values() {",
+  "  validate_optional_gate RUN_NATIVE_CAPTURE_COMMANDS \"${RUN_NATIVE_CAPTURE_COMMANDS:-}\"",
+  "  validate_optional_gate RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY \"${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-}\"",
+  "  validate_optional_gate RUN_NATIVE_CAPTURE_CONFIRM_EACH \"${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-}\"",
+  "}",
+  "",
   "run_or_print() {",
   "  local command=\"$1\"",
   "  if ! matches_filter \"$command\"; then",
@@ -293,6 +308,7 @@ const scriptLines = [
   "}",
   "",
   "validate_filters",
+  "validate_gate_values",
   "",
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
@@ -468,6 +484,40 @@ const invalidFilterChecks = invalidFilterCheckInputs.map((check) => {
     stderrTail: outputTail(result.stderr),
   };
 });
+const invalidGateCheckInputs: Array<{
+  name: string;
+  env: Record<string, string>;
+  expectedError: string;
+}> = [
+  {
+    name: "invalid execution gate dry run",
+    env: { RUN_NATIVE_CAPTURE_COMMANDS: "true" },
+    expectedError: "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_COMMANDS=true",
+  },
+  {
+    name: "invalid preflight gate dry run",
+    env: { RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "true" },
+    expectedError: "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=true",
+  },
+  {
+    name: "invalid confirmation gate dry run",
+    env: { RUN_NATIVE_CAPTURE_CONFIRM_EACH: "true" },
+    expectedError: "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_CONFIRM_EACH=true",
+  },
+];
+const invalidGateChecks = invalidGateCheckInputs.map((check) => {
+  const result = runDryRun(check.env);
+  assert.notEqual(result.status, 0, `${check.name} must fail before matching capture commands`);
+  assert(result.stderr.includes(check.expectedError), `${check.name} must explain the invalid gate value`);
+  assert(!result.stdout.includes("Matched command count:"), `${check.name} must fail before reporting matched commands`);
+  return {
+    ...check,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+});
 const runExecutionPreflightOnly = (env: Record<string, string>) =>
   runDryRun({
     RUN_NATIVE_CAPTURE_COMMANDS: "1",
@@ -571,6 +621,7 @@ const report = {
     stderrTail: outputTail(zeroMatchDryRun.stderr),
   },
   invalidFilterChecks,
+  invalidGateChecks,
   firstCommand: queueReport.allCaptureCommands[0],
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
@@ -585,6 +636,7 @@ const report = {
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
+    "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",
   ],

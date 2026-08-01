@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-01T19:34:28.724Z",
+  "generatedAt": "2026-08-01T19:40:57.876Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "87d237e60d8a4864b6f39217894dfc3262b0e228903b05f6ab3c0174829855c5"
+      "sha256": "712ff6cfb52b1e0294e3501388fca88a4ab4b74f561cf3af78f10b5c7e411fb0"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c46d444abd6cffab6032af951ce655399f98c25b9ac2e6dbc8fa756af820c10b"
+      "sha256": "cf3f6dcc50ab06725f6a2ce855ddbb1c06fd8ad12ba66f59c43ffda2be35fc9e"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "84da879ebeae689a06d1dff419bc810fcc5d1c47cd5d82c0927bef06a5992833",
-    "lineCount": 406,
+    "sha256": "b02da7542c89b195b1d2781610a4a338e80bbdcf9d6be534c1514c3802d56896",
+    "lineCount": 422,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -303,6 +303,47 @@
       ]
     }
   ],
+  "invalidGateChecks": [
+    {
+      "name": "invalid execution gate dry run",
+      "env": {
+        "RUN_NATIVE_CAPTURE_COMMANDS": "true"
+      },
+      "expectedError": "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_COMMANDS=true",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_COMMANDS=true"
+      ]
+    },
+    {
+      "name": "invalid preflight gate dry run",
+      "env": {
+        "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY": "true"
+      },
+      "expectedError": "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=true",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=true"
+      ]
+    },
+    {
+      "name": "invalid confirmation gate dry run",
+      "env": {
+        "RUN_NATIVE_CAPTURE_CONFIRM_EACH": "true"
+      },
+      "expectedError": "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_CONFIRM_EACH=true",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_CONFIRM_EACH=true"
+      ]
+    }
+  ],
   "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "assertions": [
@@ -317,6 +358,7 @@
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
+    "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"
   ],

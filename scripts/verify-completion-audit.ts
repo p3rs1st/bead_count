@@ -1175,6 +1175,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
+  "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
 ] as const;
@@ -5062,6 +5063,15 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     stderrTail: string[];
   };
   invalidFilterChecks: Array<{
+    name: string;
+    env: Record<string, string>;
+    expectedError: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  invalidGateChecks: Array<{
     name: string;
     env: Record<string, string>;
     expectedError: string;
@@ -10838,6 +10848,43 @@ for (const check of nativeManualCaptureCommandsReport.invalidFilterChecks) {
     `${check.name} must explain the invalid filter value`,
   );
 }
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.invalidGateChecks.map((check) => ({
+    name: check.name,
+    env: check.env,
+    expectedError: check.expectedError,
+    exitCode: check.exitCode,
+  })),
+  [
+    {
+      name: "invalid execution gate dry run",
+      env: { RUN_NATIVE_CAPTURE_COMMANDS: "true" },
+      expectedError: "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_COMMANDS=true",
+      exitCode: 1,
+    },
+    {
+      name: "invalid preflight gate dry run",
+      env: { RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "true" },
+      expectedError: "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=true",
+      exitCode: 1,
+    },
+    {
+      name: "invalid confirmation gate dry run",
+      env: { RUN_NATIVE_CAPTURE_CONFIRM_EACH: "true" },
+      expectedError: "Native/manual capture gate must be unset, 0, or 1: RUN_NATIVE_CAPTURE_CONFIRM_EACH=true",
+      exitCode: 1,
+    },
+  ],
+  "native manual capture invalid gate checks changed unexpectedly",
+);
+for (const check of nativeManualCaptureCommandsReport.invalidGateChecks) {
+  assert.equal(check.signal, null, `${check.name} must exit without a signal`);
+  assert.deepEqual(check.stdoutTail, [], `${check.name} must fail before printing capture commands`);
+  assert(
+    check.stderrTail.some((line) => line.includes(check.expectedError)),
+    `${check.name} must explain the invalid gate value`,
+  );
+}
 assert.equal(
   nativeManualCaptureCommandsReport.firstCommand,
   nativeManualExecutionQueueReport.allCaptureCommands[0],
@@ -10855,6 +10902,8 @@ assert(
     nativeManualCaptureCommandScript.includes("CAPTURE_LABEL_FILTER") &&
     nativeManualCaptureCommandScript.includes("validate_filters") &&
     nativeManualCaptureCommandScript.includes("Native/manual capture filter must be a simple value") &&
+    nativeManualCaptureCommandScript.includes("validate_gate_values") &&
+    nativeManualCaptureCommandScript.includes("Native/manual capture gate must be unset, 0, or 1") &&
     nativeManualCaptureCommandScript.includes("matches_filter") &&
     nativeManualCaptureCommandScript.includes("run_or_print") &&
     nativeManualCaptureCommandScript.includes("allowed_capture_env_name") &&

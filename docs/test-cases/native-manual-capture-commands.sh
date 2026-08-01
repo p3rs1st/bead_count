@@ -51,6 +51,21 @@ validate_filters() {
   validate_optional_filter CAPTURE_LABEL_FILTER "${CAPTURE_LABEL_FILTER:-}"
 }
 
+validate_optional_gate() {
+  local name="$1"
+  local value="$2"
+  if [[ -n "$value" && "$value" != "0" && "$value" != "1" ]]; then
+    echo "Native/manual capture gate must be unset, 0, or 1: ${name}=${value}" >&2
+    return 1
+  fi
+}
+
+validate_gate_values() {
+  validate_optional_gate RUN_NATIVE_CAPTURE_COMMANDS "${RUN_NATIVE_CAPTURE_COMMANDS:-}"
+  validate_optional_gate RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-}"
+  validate_optional_gate RUN_NATIVE_CAPTURE_CONFIRM_EACH "${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-}"
+}
+
 run_or_print() {
   local command="$1"
   if ! matches_filter "$command"; then
@@ -199,6 +214,7 @@ execute_matched_commands() {
 }
 
 validate_filters
+validate_gate_values
 
 if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."
