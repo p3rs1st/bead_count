@@ -91,6 +91,7 @@ const sourceSnapshotPaths = [
 const assertions = [
   "generated session shell defaults to plan-only dry-run mode",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
+  "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -142,6 +143,7 @@ assertPackageScripts("finalization", nextActionsReport.recommendedSequence[3].fi
 const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
 const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
+const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
 const sessionLines = [
   "#!/usr/bin/env bash",
   "set -euo pipefail",
@@ -162,6 +164,28 @@ const sessionLines = [
   "    return 0",
   "  fi",
   "  bash -lc \"$command\"",
+  "}",
+  "",
+  "run_candidate_command() {",
+  "  local command=\"$1\"",
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" != \"1\" ]]; then",
+  "    run_command \"MANUAL_NATIVE_RESULTS_PATH=<candidate> $command\"",
+  "    return 0",
+  "  fi",
+  "  if [[ -z \"${MANUAL_NATIVE_RESULTS_PATH:-}\" ]]; then",
+  "    echo \"Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization.\" >&2",
+  "    return 1",
+  "  fi",
+  "  local quoted_candidate",
+  "  printf -v quoted_candidate '%q' \"$MANUAL_NATIVE_RESULTS_PATH\"",
+  "  run_command \"MANUAL_NATIVE_RESULTS_PATH=$quoted_candidate $command\"",
+  "}",
+  "",
+  "require_finalization_candidate() {",
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" && -z \"${MANUAL_NATIVE_RESULTS_PATH:-}\" ]]; then",
+  "    echo \"Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization.\" >&2",
+  "    return 1",
+  "  fi",
   "}",
   "",
   "print_plan() {",
@@ -205,7 +229,12 @@ const sessionLines = [
   "",
   "run_finalize() {",
   "  echo \"Refreshing native/manual reports and applying only a validated completed candidate.\"",
-  ...finalizationCommands.map((command) => `  run_command ${shellQuote(command)}`),
+  "  require_finalization_candidate",
+  ...finalizationCommands.map((command) =>
+    command.startsWith(candidateCommandPrefix)
+      ? `  run_candidate_command ${shellQuote(command.slice(candidateCommandPrefix.length))}`
+      : `  run_command ${shellQuote(command)}`,
+  ),
   "}",
   "",
   "case \"$PHASE\" in",
@@ -303,6 +332,33 @@ assert(
   "session script capture interactive must require RUN_NATIVE_SESSION=1 before delegating to capture helper",
 );
 
+const finalizeDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=finalize bash ${SESSION_SCRIPT_PATH}`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(finalizeDryRun.status, 0, `session script finalize dry-run must pass: ${finalizeDryRun.stderr}`);
+assert(
+  finalizeDryRun.stdout.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
+    finalizeDryRun.stdout.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  "session script finalize dry-run must keep result candidate path explicit without executing apply",
+);
+
+const finalizeMissingCandidate = spawnSync(
+  "bash",
+  ["-lc", `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash ${SESSION_SCRIPT_PATH}`],
+  {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  },
+);
+assert.notEqual(finalizeMissingCandidate.status, 0, "session script finalize execution must require a candidate path");
+assert(
+  finalizeMissingCandidate.stderr.includes("Set MANUAL_NATIVE_RESULTS_PATH"),
+  "session script finalize execution must fail with a candidate-path message",
+);
+
 const unknownPhase = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=unknown bash ${SESSION_SCRIPT_PATH}`], {
   cwd: process.cwd(),
   encoding: "utf8",
@@ -355,6 +411,18 @@ const report = {
       exitCode: captureInteractiveDryRun.status,
       stdoutTail: outputTail(captureInteractiveDryRun.stdout),
       stderrTail: outputTail(captureInteractiveDryRun.stderr),
+    },
+    {
+      name: "finalize-dry-run",
+      exitCode: finalizeDryRun.status,
+      stdoutTail: outputTail(finalizeDryRun.stdout),
+      stderrTail: outputTail(finalizeDryRun.stderr),
+    },
+    {
+      name: "finalize-missing-candidate",
+      exitCode: finalizeMissingCandidate.status,
+      stdoutTail: outputTail(finalizeMissingCandidate.stdout),
+      stderrTail: outputTail(finalizeMissingCandidate.stderr),
     },
     {
       name: "unknown-phase",

@@ -40,6 +40,7 @@ const sourceSnapshotPaths = [
 const assertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
   "session preflight negative verifier rejects an ungated generated session shell",
+  "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier restores every mutated dependency report and generated shell",
@@ -133,7 +134,7 @@ try {
     runNegativeCase(
       "reject-ungated-session-shell-capture",
       "docs/test-cases/native-manual-device-session.sh",
-      "session shell must keep capture execution phases behind RUN_NATIVE_SESSION",
+      "session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
       () => {
         const script = readFileSync(SESSION_SCRIPT, "utf8");
         assert(
@@ -144,6 +145,29 @@ try {
           "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'",
           "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash 'docs/test-cases/native-manual-capture-commands.sh'",
         );
+        writeFileSync(SESSION_SCRIPT, mutatedScript);
+        const report = readJson<any>(SESSION_SCRIPT_REPORT);
+        report.script.sha256 = createHash("sha256").update(mutatedScript).digest("hex");
+        report.script.lineCount = mutatedScript.split(/\r?\n/).length;
+        writeJson(SESSION_SCRIPT_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
+      "reject-ungated-session-shell-finalize",
+      "docs/test-cases/native-manual-device-session.sh",
+      "session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
+      () => {
+        const script = readFileSync(SESSION_SCRIPT, "utf8");
+        assert(
+          script.includes("require_finalization_candidate") && script.includes("Set MANUAL_NATIVE_RESULTS_PATH"),
+          "session shell must contain finalization candidate gate before mutation",
+        );
+        const mutatedScript = script
+          .replace(/  require_finalization_candidate\n/, "")
+          .replace(/  if \[\[ -z "\$\{MANUAL_NATIVE_RESULTS_PATH:-\}" \]\]; then\n    echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native\/manual result candidate before finalization\." >&2\n    return 1\n  fi\n/g, "");
         writeFileSync(SESSION_SCRIPT, mutatedScript);
         const report = readJson<any>(SESSION_SCRIPT_REPORT);
         report.script.sha256 = createHash("sha256").update(mutatedScript).digest("hex");
@@ -230,10 +254,10 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 4, "session preflight negative verifier must cover every planned negative case");
+assert.equal(report.caseCount, 5, "session preflight negative verifier must cover every planned negative case");
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true, true],
+  [true, true, true, true, true],
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(

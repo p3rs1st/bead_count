@@ -232,14 +232,22 @@ assert.equal(
   sessionScriptReport.script.lineCount,
   "session shell line count must match session script report",
 );
+const finalizeFunction = sessionShell.match(/run_finalize\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
 assert(
   sessionShell.includes("RUN_NATIVE_SESSION:-0") &&
     sessionShell.includes("NATIVE_SESSION_PHASE") &&
     sessionShell.includes("manual-native-results.json") &&
+    sessionShell.includes("run_candidate_command") &&
+    sessionShell.includes("require_finalization_candidate") &&
+    sessionShell.includes("Set MANUAL_NATIVE_RESULTS_PATH") &&
+    sessionShell.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate>") &&
     sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
     sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
-    sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash"),
-  "session shell must keep capture execution phases behind RUN_NATIVE_SESSION",
+    sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash") &&
+    /require_finalization_candidate/.test(finalizeFunction) &&
+    /run_candidate_command 'npm run test:native-result-readiness'/.test(finalizeFunction) &&
+    /run_candidate_command 'npm run test:native-result-apply'/.test(finalizeFunction),
+  "session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
 );
 assert.equal(sessionScriptReport.script.defaultMode, "plan-only");
 assert.equal(sessionScriptReport.script.executionGate, "RUN_NATIVE_SESSION=1");

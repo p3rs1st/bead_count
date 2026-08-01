@@ -19,6 +19,28 @@ run_command() {
   bash -lc "$command"
 }
 
+run_candidate_command() {
+  local command="$1"
+  if [[ "${RUN_NATIVE_SESSION:-0}" != "1" ]]; then
+    run_command "MANUAL_NATIVE_RESULTS_PATH=<candidate> $command"
+    return 0
+  fi
+  if [[ -z "${MANUAL_NATIVE_RESULTS_PATH:-}" ]]; then
+    echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization." >&2
+    return 1
+  fi
+  local quoted_candidate
+  printf -v quoted_candidate '%q' "$MANUAL_NATIVE_RESULTS_PATH"
+  run_command "MANUAL_NATIVE_RESULTS_PATH=$quoted_candidate $command"
+}
+
+require_finalization_candidate() {
+  if [[ "${RUN_NATIVE_SESSION:-0}" == "1" && -z "${MANUAL_NATIVE_RESULTS_PATH:-}" ]]; then
+    echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization." >&2
+    return 1
+  fi
+}
+
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 0"
@@ -64,9 +86,10 @@ run_capture_continuous() {
 
 run_finalize() {
   echo "Refreshing native/manual reports and applying only a validated completed candidate."
+  require_finalization_candidate
   run_command 'npm run test:native-manual-evidence-gaps'
-  run_command 'MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness'
-  run_command 'MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply'
+  run_candidate_command 'npm run test:native-result-readiness'
+  run_candidate_command 'npm run test:native-result-apply'
   run_command 'npm run test:native-manual-handoff'
   run_command 'npm run test:manual-plan'
   run_command 'npm run test:local-audit'

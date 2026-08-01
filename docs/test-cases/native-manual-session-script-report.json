@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T13:06:43.548Z",
+  "generatedAt": "2026-08-01T13:14:56.599Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "f47a9ff14244126b38c1532c8b1ab6862859d4cdc18f3de1fb3ff99d69a274cf"
+      "sha256": "267ccb10c2ca3ded8efdb3f38469f2ab47976986efb115813df4ea196a8b3c88"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0f24ab12107a01a0f3c9f22cd7c6da7c96e23155f1367acfc498b71fd84bffb3"
+      "sha256": "86b1fc217573920820130425e34f954213d3018d61ae5aa6738d34d42ecdb083"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "72bf1e32e0694e88e18762999b5ae5eea78ad151d09dbb480aec6ef681846e02"
+      "sha256": "0dc902ea38aa886abbe5a5e936e6d60429cce38469ca38096f6a611d75d446a3"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "68293982eed6ab1b911cf358a3edea051c83373feefea7dfc05d8f4967e61859",
-    "lineCount": 109,
+    "sha256": "97253ddf3e56a539842ae655db570ef319e1aa631bfe9f83291fae50e47b65eb",
+    "lineCount": 132,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -105,6 +105,32 @@
       "stderrTail": []
     },
     {
+      "name": "finalize-dry-run",
+      "exitCode": 0,
+      "stdoutTail": [
+        "Refreshing native/manual reports and applying only a validated completed candidate.",
+        "[dry-run] npm run test:native-manual-evidence-gaps",
+        "[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
+        "[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+        "[dry-run] npm run test:native-manual-handoff",
+        "[dry-run] npm run test:manual-plan",
+        "[dry-run] npm run test:local-audit",
+        "[dry-run] npm run test:completion-audit",
+        "[dry-run] git diff --check"
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "finalize-missing-candidate",
+      "exitCode": 1,
+      "stdoutTail": [
+        "Refreshing native/manual reports and applying only a validated completed candidate."
+      ],
+      "stderrTail": [
+        "Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization."
+      ]
+    },
+    {
       "name": "unknown-phase",
       "exitCode": 1,
       "stdoutTail": [],
@@ -116,6 +142,7 @@
   "assertions": [
     "generated session shell defaults to plan-only dry-run mode",
     "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
+    "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
