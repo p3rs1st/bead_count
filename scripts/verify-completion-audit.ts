@@ -8825,10 +8825,17 @@ assert(
     nativeManualExecutionQueueChecklist.includes(
       "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
     ) &&
+    nativeManualExecutionQueueChecklist.includes(
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    ) &&
+    nativeManualExecutionQueueChecklist.includes("each capture pauses for screen confirmation before adb runs") &&
     nativeManualExecutionQueueChecklist.includes("CAPTURE_CASE_ID=<case-id>") &&
     nativeManualExecutionQueueChecklist.includes("CAPTURE_LABEL_FILTER=<label>") &&
     nativeManualExecutionQueueChecklist.includes("the command set you preflight is the command set you capture") &&
-    nativeManualExecutionQueueChecklist.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh") &&
+    nativeManualExecutionQueueChecklist.includes(
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    ) &&
+    nativeManualExecutionQueueChecklist.includes("available for continuous execution only after the device flow has already been confirmed screen by screen") &&
     nativeManualExecutionQueueChecklist.includes("## Fixture Staging") &&
     nativeManualExecutionQueueChecklist.includes(`Fixture staging status: ${nativeFixtureStagingReport.status}`) &&
     nativeManualExecutionQueueChecklist.includes(`Device fixture directory: ${nativeFixtureStagingReport.deviceDirectory}`) &&

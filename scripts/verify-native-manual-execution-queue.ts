@@ -86,6 +86,10 @@ const DRAFT_RESULT_FILE = "docs/test-cases/manual-native-results.device-draft.js
 const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
 const CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
 const CAPTURE_COMMAND_SCRIPT_FILE = "docs/test-cases/native-manual-capture-commands.sh";
+const CAPTURE_COMMAND_DRY_RUN = `bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
+const CAPTURE_COMMAND_PREFLIGHT = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
+const CAPTURE_COMMAND_CONFIRM_EACH = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
+const CAPTURE_COMMAND_CONTINUOUS = `RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -773,9 +777,9 @@ const checklistLines = [
   "",
   "## All Capture Commands",
   "",
-  `Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside \`Next Actions\` for execution without cross-referencing. To avoid copying commands one by one, first run \`bash ${CAPTURE_COMMAND_SCRIPT_FILE}\` for a dry run, then run \`RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}\` to validate every matched command without adb capture, and only then run \`RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}\` on a prepared device target.`,
+  `Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside \`Next Actions\` for execution without cross-referencing. To avoid copying commands one by one, first run \`${CAPTURE_COMMAND_DRY_RUN}\` for a dry run, then run \`${CAPTURE_COMMAND_PREFLIGHT}\` to validate every matched command without adb capture, and only then run \`${CAPTURE_COMMAND_CONFIRM_EACH}\` on a prepared device target so each capture pauses for screen confirmation before adb runs.`,
   "",
-  "The generated capture helper supports `CAPTURE_CASE_ID=<case-id>` and `CAPTURE_LABEL_FILTER=<label>` filters. Keep the dry-run, preflight-only, and execution filters identical so the command set you preflight is the command set you capture.",
+  `The generated capture helper supports \`CAPTURE_CASE_ID=<case-id>\` and \`CAPTURE_LABEL_FILTER=<label>\` filters. Keep the dry-run, preflight-only, and execution filters identical so the command set you preflight is the command set you capture. \`${CAPTURE_COMMAND_CONTINUOUS}\` is available for continuous execution only after the device flow has already been confirmed screen by screen.`,
   "",
   ...buildCommandBlock(allCaptureCommands),
   "",
