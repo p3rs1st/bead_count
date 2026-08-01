@@ -361,13 +361,6 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
   },
   {
-    id: "native-manual-handoff",
-    command: "npm run test:native-manual-handoff",
-    purpose:
-      "Validate that the native/manual plan, runbook, draft, apply helpers, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
-    requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
-  },
-  {
     id: "native-manual-execution-queue",
     command: "npm run test:native-manual-execution-queue",
     purpose:
@@ -414,13 +407,6 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-clean-state-report.json"],
   },
   {
-    id: "native-manual-execution-queue-negative",
-    command: "npm run test:native-manual-execution-queue-negative",
-    purpose:
-      "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests fail queue generation, and durable queue inputs are restored.",
-    requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
-  },
-  {
     id: "native-manual-capture-commands",
     command: "npm run test:native-manual-capture-commands",
     purpose:
@@ -436,6 +422,20 @@ const steps: Step[] = [
     purpose:
       "Summarize the shortest remaining device-execution path from native/manual queue, capture helper, blocker, and clean-state reports.",
     requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
+  },
+  {
+    id: "native-manual-handoff",
+    command: "npm run test:native-manual-handoff",
+    purpose:
+      "Validate that the native/manual plan, runbook, draft, apply helpers, next actions, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
+    requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
+  },
+  {
+    id: "native-manual-execution-queue-negative",
+    command: "npm run test:native-manual-execution-queue-negative",
+    purpose:
+      "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests fail queue generation, and durable queue inputs are restored.",
+    requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
   },
   {
     id: "native-manual-result-entry-checklist",

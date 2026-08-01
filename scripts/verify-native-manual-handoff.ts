@@ -227,6 +227,7 @@ const sourceSnapshotPaths = [
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
 
@@ -305,6 +306,20 @@ const runbookReport = readJson<{
   };
   limitation: string;
 }>("docs/test-cases/native-manual-runbook-report.json");
+const nextActionsReport = readJson<{
+  passed: boolean;
+  recommendedSequence: [
+    {
+      phase: "connect-target";
+      status: string;
+      detail: string;
+      recommendedAdbCommand: string;
+      recommendedAdbCommandSource: string;
+      diagnosticAdbCommand: string;
+    },
+    ...unknown[],
+  ];
+}>("docs/test-cases/native-manual-next-actions-report.json");
 const draft = readJson<{
   schemaVersion: number;
   summary: { overallStatus: string; completionClaim: string };
@@ -582,6 +597,18 @@ assert.equal(plan.schemaVersion, 1, "manual/native plan schema version changed u
 assertSameOrderedIds("manual/native plan cases", plan.cases.map((manualCase) => manualCase.id));
 assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native cases must remain required until completion");
 assert.equal(runbookReport.passed, true, "native manual runbook report must pass before handoff verification");
+assert.equal(nextActionsReport.passed, true, "native manual next-actions report must pass before handoff verification");
+assert.deepEqual(
+  {
+    recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
+    recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
+  },
+  {
+    recommendedAdbCommand: "adb",
+    recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
+  },
+  "native manual handoff must consume bootstrapped adb guidance from next-actions",
+);
 assert.equal(runbookReport.plan, "docs/test-cases/manual-native-plan.json", "runbook report must point at the manual/native plan");
 assert.equal(runbookReport.caseCount, plan.cases.length, "runbook case count must match plan case count");
 assert.equal(runbookReport.fixtureCount, plan.fixtures.length, "runbook fixture count must match plan fixture count");
@@ -1504,6 +1531,14 @@ const report = {
     report: "docs/test-cases/native-manual-runbook-report.json",
     commandCount: requiredRunbookCommands.length,
     requiredCommands: requiredRunbookCommands,
+  },
+  connectTarget: {
+    sourceReport: "docs/test-cases/native-manual-next-actions-report.json",
+    phase: nextActionsReport.recommendedSequence[0].phase,
+    status: nextActionsReport.recommendedSequence[0].status,
+    recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
+    recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
+    diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
   },
   fixtureStaging: {
     file: "docs/test-cases/native-fixture-staging-report.json",

@@ -1017,16 +1017,16 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-execution-queue-bootstrap", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-candidate-init-verify", command: "npm run test:native-result-candidate-init-verify" },
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
-  { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-apply-final-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-final-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "native-manual-clean-state", command: "npm run test:native-manual-clean-state" },
-  { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
+  { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
+  { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-result-entry-checklist", command: "npm run test:native-manual-result-entry-checklist" },
   { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
   { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
@@ -1139,6 +1139,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
@@ -4638,6 +4639,14 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     file: string;
     report: string;
     requiredCommands: string[];
+  };
+  connectTarget: {
+    sourceReport: string;
+    phase: "connect-target";
+    status: string;
+    recommendedAdbCommand: string;
+    recommendedAdbCommandSource: string;
+    diagnosticAdbCommand: string;
   };
   fixtureStaging: {
     result: string;
@@ -14066,6 +14075,18 @@ for (const command of [
     `native manual handoff runbook command list must include ${command}`,
   );
 }
+assert.deepEqual(
+  nativeManualHandoffReport.connectTarget,
+  {
+    sourceReport: "docs/test-cases/native-manual-next-actions-report.json",
+    phase: "connect-target",
+    status: nativeManualNextActionsReport.recommendedSequence[0].status,
+    recommendedAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommand,
+    recommendedAdbCommandSource: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
+    diagnosticAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+  },
+  "native manual handoff connect-target guidance must mirror next-actions adb handoff guidance",
+);
 assert.equal(
   nativeManualHandoffReport.fixtureStaging.result,
   nativeFixtureStagingReport.assessment.result,

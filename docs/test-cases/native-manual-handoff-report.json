@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T21:31:37.623Z",
+  "generatedAt": "2026-08-01T21:57:33.699Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "9a9f45a080d1026a0af5f01cc1e70e6e89492bc28cab7d7482f6c5ad6b8782cb"
+      "sha256": "281a08d0db152521845f316685a2661906fb74058581641bb69d71b584c0e627"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "scripts/verify-local-audit.ts",
-      "sha256": "906227b6a52c63273ca4c9a5fe1f696518780143b889ef769c193b9dde514fd1"
+      "sha256": "e9f1eecae9f817b9d03023d3d1b44201fc2839346ba4cdba46e8adf2f985d864"
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ee420da5d0110980182200fc4e905b85fa05e02b705ab1c4a97d238672a018c3"
+      "sha256": "fdffa89f5039cbab7cca119fae8b40df9fbb9d2e59532cda74fa74cacc0b7932"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -84,6 +84,10 @@
     {
       "file": "docs/test-cases/native-manual-runbook.md",
       "sha256": "5f42854e7133bd4a944027a39d8dd9439952bb4c0fb808c3bb48d485c263cd1d"
+    },
+    {
+      "file": "docs/test-cases/native-manual-next-actions-report.json",
+      "sha256": "64cafe78d516942e0355c022a09c0afbc906ba043809be3ca82a950c4ac54bb1"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -160,6 +164,14 @@
       "npm run test:completion-audit",
       "git diff --check"
     ]
+  },
+  "connectTarget": {
+    "sourceReport": "docs/test-cases/native-manual-next-actions-report.json",
+    "phase": "connect-target",
+    "status": "no_current_local_native_unblocker_available",
+    "recommendedAdbCommand": "adb",
+    "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
+    "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb"
   },
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
