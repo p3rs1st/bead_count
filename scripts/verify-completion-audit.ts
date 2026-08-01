@@ -9969,6 +9969,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-stale-video-status-evidence",
   "reject-passed-candidate-with-missing-human-review-native-screen-evidence",
   "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence",
+  "reject-passed-candidate-with-missing-human-review-video-status-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -10216,6 +10217,16 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-missing-human-review-video-status-evidence" &&
+      /candidate passed result evidence must include every required native\\\/manual execution queue artifact/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover passed evidence with missing human review video status evidence",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-gfxinfo-evidence" &&
       /manual native result candidate failed verification/.test(caseResult.expectedError),
   ),
@@ -10357,6 +10368,7 @@ assert(
     /passed stale video status evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed missing human review native screen evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed human review notes missing reviewed Web report evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed missing human review video status evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
@@ -10847,6 +10859,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-stale-video-status-evidence",
   "reject-passed-candidate-with-missing-human-review-native-screen-evidence",
   "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence",
+  "reject-passed-candidate-with-missing-human-review-video-status-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -11094,6 +11107,16 @@ assert(
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-missing-human-review-video-status-evidence" &&
+      /candidate passed result evidence must include every required native\\\/manual execution queue artifact/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover passed evidence with missing human review video status evidence",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-gfxinfo-evidence" &&
       /manual native result candidate failed verification/.test(caseResult.expectedError),
   ),
@@ -11177,7 +11200,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

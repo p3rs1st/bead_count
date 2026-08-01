@@ -77,6 +77,7 @@ type NegativeFixtureOptions = {
 };
 type HumanVisualReviewFixtureOptions = {
   omittedReviewedEvidencePath?: string;
+  omittedResultEvidencePath?: string;
   sourceRevision: string;
   build: string;
   completionClaim: string;
@@ -805,7 +806,7 @@ const writeHumanVisualReviewNegativeFixture = (candidatePath: string, options: H
       ...VISUAL_REVIEW_REPORT_EVIDENCE,
       HUMAN_VISUAL_REVIEW_NOTES_EVIDENCE,
       ...HUMAN_VISUAL_REVIEW_SCREEN_EVIDENCE,
-    ],
+    ].filter((evidencePath) => evidencePath !== options.omittedResultEvidencePath),
     observations: options.observations,
   } satisfies ManualResult);
   writeHumanVisualReviewNotes(targetResult, fingerprint, {
@@ -943,6 +944,22 @@ export const writeNativeManualMissingHumanReviewReviewedWebReportFixture = (cand
     reviewObservation:
       "Saved Web screenshots, reports, and native inventory, pattern detail, and account/export screen captures were declared, but the Reviewed evidence files section intentionally omits web-visual-review-report.json.",
     omittedReviewedEvidencePath: "docs/test-cases/web-visual-review-report.json",
+  });
+};
+
+export const writeNativeManualMissingHumanReviewVideoStatusFixture = (candidatePath: string) => {
+  writeHumanVisualReviewNegativeFixture(candidatePath, {
+    sourceRevision: "missing-human-review-video-status-negative-fixture",
+    build: "debug missing-human-review-video-status-negative-fixture",
+    completionClaim:
+      "Invalid candidate fixture: human visual review is marked passed with a native account/export screenrecord, but omits its screenrecord status evidence from the candidate evidence list.",
+    observations:
+      "Invalid passed candidate fixture with native visual-review media files present on disk. This candidate must still be rejected because the account/export screenrecord status artifact is not declared in result evidence.",
+    evidenceReviewSummary:
+      "Evidence reviewed: base adb/device screenshots plus saved Web visual review reports and native visual-review screen captures.",
+    reviewObservation:
+      "Saved Web screenshots, reports, and native inventory, pattern detail, and account/export screen captures were declared, but the candidate intentionally omits the account/export screenrecord status artifact.",
+    omittedResultEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-screenrecord-status.txt`,
   });
 };
 
