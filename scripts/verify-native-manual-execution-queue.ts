@@ -324,6 +324,14 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
     expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-ui-hierarchy-status.txt")),
     `${caseId}/${label} capture manifest must include UI hierarchy status evidence`,
   );
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-focus.txt")),
+    `${caseId}/${label} capture manifest must include foreground focus evidence`,
+  );
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-activity-top.txt")),
+    `${caseId}/${label} capture manifest must include foreground activity evidence`,
+  );
   if (command.includes("CAPTURE_VIDEO=1")) {
     assert(
       expectedArtifacts.some((evidencePath) => evidencePath.endsWith(".mp4")),

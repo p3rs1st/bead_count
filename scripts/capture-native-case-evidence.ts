@@ -95,6 +95,7 @@ type NativeCaseEvidenceCaptureReport = {
   app: {
     packageName: string;
     packageInstalled: boolean;
+    mainActivityForeground: boolean;
     focusArtifacts: string[];
   };
   commandExamples: Record<string, string>;
@@ -111,6 +112,7 @@ type NativeCaseEvidenceCaptureReport = {
       | "no_case_selected_for_native_case_capture"
       | "no_adb_device_online_for_native_case_capture"
       | "adb_device_online_but_app_package_not_installed_for_case_capture"
+      | "adb_device_online_but_app_not_foreground_for_case_capture"
       | "adb_device_online_but_case_screenshot_invalid"
       | "native_case_evidence_captured_manual_result_still_required";
     reason: string;
@@ -201,19 +203,26 @@ const buildArtifactStem = (caseId: string, label: string) =>
 const buildExpectedArtifactsForCapture = (caseId: string, label: string) => {
   const artifactStem = buildArtifactStem(caseId, label);
   const artifact = (fileName: string) => path.join("docs", "test-cases", "native-device-evidence", fileName);
+  const foregroundArtifacts = [
+    artifact(`${artifactStem}-focus.txt`),
+    artifact(`${artifactStem}-activity-top.txt`),
+  ];
   const expectedArtifacts =
     captureCommandNeedsVideo(caseId, label) && caseId === "native-runtime-responsiveness"
       ? [
           artifact(`${artifactStem}.mp4`),
           artifact(`${artifactStem}-screenrecord-status.txt`),
+          ...foregroundArtifacts,
         ]
       : [
           artifact(`${artifactStem}.png`),
           artifact(`${artifactStem}-screenshot-status.txt`),
+          ...foregroundArtifacts,
           ...(captureCommandNeedsVideo(caseId, label)
             ? [
                 artifact(`${artifactStem}.mp4`),
                 artifact(`${artifactStem}-screenrecord-status.txt`),
+                ...foregroundArtifacts,
               ]
             : []),
         ];
@@ -222,6 +231,7 @@ const buildExpectedArtifactsForCapture = (caseId: string, label: string) => {
     ...expectedArtifacts,
     artifact(`${artifactStem}-ui.xml`),
     artifact(`${artifactStem}-ui-hierarchy-status.txt`),
+    ...foregroundArtifacts,
     ...(caseId === "native-runtime-responsiveness" ? [artifact(`${artifactStem}-gfxinfo.txt`)] : []),
   ];
 };
@@ -541,6 +551,7 @@ const baseReport = {
   app: {
     packageName: PACKAGE_NAME,
     packageInstalled: false,
+    mainActivityForeground: false,
     focusArtifacts: [],
   },
   commandExamples,
@@ -654,10 +665,12 @@ if (!selectedCaseId) {
     );
   }
   const packageInstalled = /^package:/m.test(packagePath.stdout);
+  const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
   const performanceArtifact = writeCommand(`${artifactStem}-gfxinfo.txt`, gfxinfoResult);
   const performance = textArtifact(performanceArtifact);
   const captureReady =
     packageInstalled &&
+    mainActivityForeground &&
     pngIsSubstantive(screenshot) &&
     uiHierarchyIsSubstantive(uiHierarchy) &&
     (selectedCaseId !== "native-runtime-responsiveness" || performanceIsSubstantive(performance)) &&
@@ -703,6 +716,7 @@ if (!selectedCaseId) {
     app: {
       packageName: PACKAGE_NAME,
       packageInstalled,
+      mainActivityForeground,
       focusArtifacts: [caseArtifacts.currentFocus, caseArtifacts.topActivity],
     },
     capturedArtifacts: caseArtifacts,
@@ -716,11 +730,15 @@ if (!selectedCaseId) {
         ? "native_case_evidence_captured_manual_result_still_required"
         : !packageInstalled
           ? "adb_device_online_but_app_package_not_installed_for_case_capture"
+          : !mainActivityForeground
+            ? "adb_device_online_but_app_not_foreground_for_case_capture"
           : "adb_device_online_but_case_screenshot_invalid",
       reason: captureReady
         ? `Captured current-device evidence for ${selectedCaseId}. The tester must still execute the manual steps, write observations, and update manual-native-results.json.`
         : !packageInstalled
           ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed.`
+          : !mainActivityForeground
+            ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed, but the app is not foregrounded for ${selectedCaseId} capture.`
           : captureVideo && !videoIsSubstantive(video)
             ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenrecord is not a valid substantive MP4.`
             : !uiHierarchyIsSubstantive(uiHierarchy)
@@ -819,6 +837,11 @@ assert(
 if (report.status === "captured") {
   assert(report.selectedCaseId, "captured native case evidence must record a case id");
   assert.equal(report.app.packageInstalled, true, "captured native case evidence must have app package installed");
+  assert.equal(report.app.mainActivityForeground, true, "captured native case evidence must have app foregrounded");
+  assert.equal(report.app.focusArtifacts.length, 2, "captured native case evidence must include focus and activity artifacts");
+  for (const focusArtifact of report.app.focusArtifacts) {
+    assert(existsSync(path.join(process.cwd(), focusArtifact)), `captured native case focus artifact is missing: ${focusArtifact}`);
+  }
   assert(report.capturedArtifacts.notesTemplate, "captured native case evidence must include a notes template artifact");
   assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
   assert(uiHierarchyIsSubstantive(report.uiHierarchy), "captured native case evidence must save a substantive UI hierarchy XML");

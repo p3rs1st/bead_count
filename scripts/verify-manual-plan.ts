@@ -691,6 +691,8 @@ const caseVideoStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
 const caseUiHierarchyStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
+const caseForegroundFocusPath = (artifactStemPath: string) => `${artifactStemPath}-focus.txt`;
+const caseForegroundActivityPath = (artifactStemPath: string) => `${artifactStemPath}-activity-top.txt`;
 const captureCommandCaseId = (command: string) => command.match(/\bCASE_ID=([^\s]+)/)?.[1] ?? "";
 const captureCommandLabel = (command: string) => command.match(/\bCAPTURE_LABEL=([^\s]+)/)?.[1] ?? "";
 const captureCommandNeedsVideo = (command: string) => /\bCAPTURE_VIDEO=1\b/.test(command);
@@ -713,7 +715,38 @@ const captureCommandExpectedArtifacts = (command: string) => {
     mediaStatusPath: captureCommandNeedsVideo(command) ? caseVideoStatusPath(mediaPath) : caseScreenshotStatusPath(mediaPath),
     uiHierarchyPath: `${DEVICE_EVIDENCE_DIR}/${stem}-ui.xml`,
     uiHierarchyStatusPath: `${DEVICE_EVIDENCE_DIR}/${stem}-ui-hierarchy-status.txt`,
+    foregroundFocusPath: `${DEVICE_EVIDENCE_DIR}/${stem}-focus.txt`,
+    foregroundActivityPath: `${DEVICE_EVIDENCE_DIR}/${stem}-activity-top.txt`,
   };
+};
+
+const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, onlineSerials: string[]) => {
+  const focusPath = caseForegroundFocusPath(artifactStemPath);
+  const activityPath = caseForegroundActivityPath(artifactStemPath);
+  assert(existsInRepo(focusPath), `${caseId} passed foreground evidence must include ${focusPath}`);
+  assert(existsInRepo(activityPath), `${caseId} passed foreground evidence must include ${activityPath}`);
+  const focusText = readFileSync(path.join(process.cwd(), focusPath), "utf8");
+  const activityText = readFileSync(path.join(process.cwd(), activityPath), "utf8");
+  assert(/dumpsys\s+window/.test(focusText), `${caseId} foreground focus evidence must include dumpsys window command`);
+  assert(/dumpsys\s+activity\s+top/.test(activityText), `${caseId} foreground activity evidence must include dumpsys activity top command`);
+  assert(/exitCode=0/.test(focusText), `${caseId} foreground focus evidence must include successful exitCode`);
+  assert(/exitCode=0/.test(activityText), `${caseId} foreground activity evidence must include successful exitCode`);
+  assert(
+    focusText.includes("com.anonymous.bead_count") || activityText.includes("com.anonymous.bead_count"),
+    `${caseId} foreground evidence must show com.anonymous.bead_count in focus or top activity for ${artifactStemPath}`,
+  );
+  const focusSerial = focusText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+window\b/)?.[1];
+  const activitySerial = activityText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+activity\s+top\b/)?.[1];
+  assert(focusSerial, `${caseId} foreground focus evidence must include adb serial`);
+  assert(activitySerial, `${caseId} foreground activity evidence must include adb serial`);
+  assert(
+    onlineSerials.includes(focusSerial),
+    `${caseId} foreground focus evidence must use the same online adb device serial`,
+  );
+  assert(
+    onlineSerials.includes(activitySerial),
+    `${caseId} foreground activity evidence must use the same online adb device serial`,
+  );
 };
 
 const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
@@ -884,6 +917,19 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     assert(
       result.evidence.includes(expectedArtifacts.uiHierarchyStatusPath),
       `${result.caseId} passed evidence must include ${expectedArtifacts.label} UI hierarchy status from capture command: ${expectedArtifacts.uiHierarchyStatusPath}`,
+    );
+    assert(
+      result.evidence.includes(expectedArtifacts.foregroundFocusPath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} foreground focus from capture command: ${expectedArtifacts.foregroundFocusPath}`,
+    );
+    assert(
+      result.evidence.includes(expectedArtifacts.foregroundActivityPath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} foreground activity from capture command: ${expectedArtifacts.foregroundActivityPath}`,
+    );
+    assertCaseForegroundEvidence(
+      result.caseId,
+      expectedArtifacts.uiHierarchyPath.slice(0, -"-ui.xml".length),
+      onlineSerials,
     );
   }
   if (result.caseId === "human-visual-review") {

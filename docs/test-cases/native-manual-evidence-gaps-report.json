@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T00:09:14.684Z",
+  "generatedAt": "2026-08-01T00:31:17.128Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "b137a737035e0e6dd9fb98e8b7af6a8659a98513fc24c22320970f48d4c7340f"
+      "sha256": "15a9a90058b6e9679fc17ac8938cab30be92d5e5c0dd06f866f91c7f51bef172"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "c8a5d73ef853690ca71d4cd625f0688a856f2a691955560260217f42bc8db3ca"
+      "sha256": "60821109ceb542f030ea27605f0770f3f41ccd41fcac4adb418bc4cdf303127b"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "7d8842fb64ee38b40883aaf988fdf3bc5bde57390cdd5b835769ff236b8003ba"
+      "sha256": "064708e2ffdd5feb20b1ce3ab3efa8cc18fcc13968f208cdd7b4bbbee1c1bd8f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "18dc71c3412a641ad565baea9775f37ae1de5280b0a3b54a9204ff17a98adc43"
+      "sha256": "d5359d4e18b6b86c0e974f94744805d96aa175af67ddf59c6339019e4f48e673"
     }
   ],
   "passed": true,
@@ -32,9 +32,9 @@
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
   "caseCount": 8,
   "totals": {
-    "draftEvidence": 187,
+    "draftEvidence": 249,
     "presentEvidence": 10,
-    "missingEvidence": 177,
+    "missingEvidence": 239,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -136,9 +136,9 @@
       "category": "native-pattern-import",
       "title": "Native import of generated grid JPEG",
       "requiredEvidenceCount": 4,
-      "draftEvidenceCount": 15,
+      "draftEvidenceCount": 19,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 14,
+      "missingEvidenceCount": 18,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -176,6 +176,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -190,6 +198,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
@@ -286,9 +302,9 @@
       "category": "native-pattern-import",
       "title": "Native import of downloaded Pixelbeads WebP",
       "requiredEvidenceCount": 5,
-      "draftEvidenceCount": 15,
+      "draftEvidenceCount": 19,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 14,
+      "missingEvidenceCount": 18,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -326,6 +342,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -340,6 +364,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
@@ -436,9 +468,9 @@
       "category": "native-inventory-import",
       "title": "Native inventory Excel import through DocumentPicker",
       "requiredEvidenceCount": 6,
-      "draftEvidenceCount": 23,
+      "draftEvidenceCount": 31,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 22,
+      "missingEvidenceCount": 30,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -476,6 +508,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -490,6 +530,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
@@ -508,6 +556,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -522,6 +578,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
@@ -662,9 +726,9 @@
       "category": "native-backup",
       "title": "Native backup ZIP import into another account",
       "requiredEvidenceCount": 11,
-      "draftEvidenceCount": 43,
+      "draftEvidenceCount": 61,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 42,
+      "missingEvidenceCount": 60,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -702,6 +766,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -716,6 +788,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
@@ -734,6 +814,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -748,6 +836,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
@@ -766,6 +862,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -780,6 +884,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
@@ -798,6 +910,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -814,6 +934,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -828,6 +956,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
@@ -1056,9 +1192,9 @@
       "category": "native-export",
       "title": "Native inventory, backup, and pattern export share sheets",
       "requiredEvidenceCount": 6,
-      "draftEvidenceCount": 23,
+      "draftEvidenceCount": 31,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 22,
+      "missingEvidenceCount": 30,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -1096,6 +1232,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1110,6 +1254,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
@@ -1128,6 +1280,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1142,6 +1302,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
@@ -1250,9 +1418,9 @@
       "category": "native-responsiveness",
       "title": "Native long-action responsiveness",
       "requiredEvidenceCount": 8,
-      "draftEvidenceCount": 22,
+      "draftEvidenceCount": 28,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 21,
+      "missingEvidenceCount": 27,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -1290,6 +1458,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1310,6 +1486,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1328,6 +1512,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
@@ -1440,9 +1632,9 @@
       "category": "native-gesture",
       "title": "Native full-screen pattern image pinch zoom and drag",
       "requiredEvidenceCount": 6,
-      "draftEvidenceCount": 23,
+      "draftEvidenceCount": 31,
       "presentEvidenceCount": 1,
-      "missingEvidenceCount": 22,
+      "missingEvidenceCount": 30,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -1480,6 +1672,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1494,6 +1694,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
@@ -1512,6 +1720,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1526,6 +1742,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
@@ -1630,9 +1854,9 @@
       "category": "manual-visual-review",
       "title": "Human review of saved Web screenshots and native screens",
       "requiredEvidenceCount": 8,
-      "draftEvidenceCount": 23,
+      "draftEvidenceCount": 29,
       "presentEvidenceCount": 3,
-      "missingEvidenceCount": 20,
+      "missingEvidenceCount": 26,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -1684,6 +1908,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1700,6 +1932,14 @@
           "kind": "status"
         },
         {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt",
+          "kind": "supporting"
+        },
+        {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
           "kind": "uiHierarchy"
         },
@@ -1714,6 +1954,14 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
           "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+          "kind": "supporting"
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",

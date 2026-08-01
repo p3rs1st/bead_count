@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-01T00:10:04.058Z",
+  "generatedAt": "2026-08-01T00:32:07.621Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "f37ccab66ced0ea2c7c2a8aa19352a14ed0a92b0af93d5741b7522d44b4a6273"
+      "sha256": "a8456b09a1dbc64ab0bd80d42fa38021c02a2f7dff5cb50428ce876424550bb4"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "6486925365777024d1e2ec304a7890fb990771c89c227c69cb50088d12cc7865"
+      "sha256": "5502e82900d72cff95544917dd6bc21db80045ece72a24d39021510052c82e08"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "0f2f79613c3cd44631bdcc10ff8bc89b76de5ded740d52f183a98c479237ce84"
+      "sha256": "b1ebe4e6c42cafc9e574ebc7f3811c1bdf9370d15ea7bccf74faf16dcd492c02"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "b137a737035e0e6dd9fb98e8b7af6a8659a98513fc24c22320970f48d4c7340f"
+      "sha256": "15a9a90058b6e9679fc17ac8938cab30be92d5e5c0dd06f866f91c7f51bef172"
     }
   ],
   "passed": true,
@@ -255,14 +255,14 @@
     "report": "docs/test-cases/native-manual-result-draft-report.json",
     "pending": 8,
     "evidenceCounts": {
-      "native-pattern-generated-grid": 15,
-      "native-pattern-downloaded-webp": 15,
-      "native-excel-import": 23,
-      "native-backup-import": 43,
-      "native-export-share-sheets": 23,
-      "native-runtime-responsiveness": 22,
-      "native-zoom-gesture": 23,
-      "human-visual-review": 23
+      "native-pattern-generated-grid": 19,
+      "native-pattern-downloaded-webp": 19,
+      "native-excel-import": 31,
+      "native-backup-import": 61,
+      "native-export-share-sheets": 31,
+      "native-runtime-responsiveness": 28,
+      "native-zoom-gesture": 31,
+      "human-visual-review": 29
     },
     "captureCommands": {
       "native-pattern-generated-grid": [
@@ -580,49 +580,49 @@
     "evidenceCoverage": [
       {
         "id": "native-pattern-generated-grid",
-        "evidenceCount": 15,
+        "evidenceCount": 19,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 9
+        "caseSpecificEvidenceCount": 13
       },
       {
         "id": "native-pattern-downloaded-webp",
-        "evidenceCount": 15,
+        "evidenceCount": 19,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 9
+        "caseSpecificEvidenceCount": 13
       },
       {
         "id": "native-excel-import",
-        "evidenceCount": 23,
+        "evidenceCount": 31,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 17
+        "caseSpecificEvidenceCount": 25
       },
       {
         "id": "native-backup-import",
-        "evidenceCount": 43,
+        "evidenceCount": 61,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 37
+        "caseSpecificEvidenceCount": 55
       },
       {
         "id": "native-export-share-sheets",
-        "evidenceCount": 23,
+        "evidenceCount": 31,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 17
+        "caseSpecificEvidenceCount": 25
       },
       {
         "id": "native-runtime-responsiveness",
-        "evidenceCount": 22,
+        "evidenceCount": 28,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 16
+        "caseSpecificEvidenceCount": 22
       },
       {
         "id": "native-zoom-gesture",
-        "evidenceCount": 23,
+        "evidenceCount": 31,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 17
+        "caseSpecificEvidenceCount": 25
       },
       {
         "id": "human-visual-review",
-        "evidenceCount": 23,
+        "evidenceCount": 29,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 1
       }
@@ -631,7 +631,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 177,
+    "missingEvidence": 239,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",

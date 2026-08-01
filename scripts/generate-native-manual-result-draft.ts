@@ -243,16 +243,25 @@ const screenshotStatusFor = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
 const screenrecordStatusFor = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
+const foregroundFocusFor = (artifactStemPath: string) => `${artifactStemPath}-focus.txt`;
+const foregroundActivityFor = (artifactStemPath: string) => `${artifactStemPath}-activity-top.txt`;
+const foregroundEvidenceFor = (artifactStemPath: string) => [
+  foregroundFocusFor(artifactStemPath),
+  foregroundActivityFor(artifactStemPath),
+];
 const expandSuggestedEvidence = (evidencePaths: string[]) =>
   evidencePaths.flatMap((evidencePath) => {
     if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png")) {
-      return [evidencePath, screenshotStatusFor(evidencePath)];
+      const artifactStemPath = evidencePath.slice(0, -path.extname(evidencePath).length);
+      return [evidencePath, screenshotStatusFor(evidencePath), ...foregroundEvidenceFor(artifactStemPath)];
     }
     if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".mp4")) {
-      return [evidencePath, screenrecordStatusFor(evidencePath)];
+      const artifactStemPath = evidencePath.slice(0, -path.extname(evidencePath).length);
+      return [evidencePath, screenrecordStatusFor(evidencePath), ...foregroundEvidenceFor(artifactStemPath)];
     }
     if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith("-ui.xml")) {
-      return [evidencePath, `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`];
+      const artifactStemPath = evidencePath.slice(0, -"-ui.xml".length);
+      return [evidencePath, `${artifactStemPath}-ui-hierarchy-status.txt`, ...foregroundEvidenceFor(artifactStemPath)];
     }
     return [evidencePath];
   });

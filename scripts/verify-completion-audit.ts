@@ -1202,42 +1202,42 @@ const expectedNativeManualRunbookCaseCoverage = {
 } as const;
 const expectedNativeManualRunbookDraftEvidenceCoverage = {
   "native-pattern-generated-grid": {
-    evidenceCount: 15,
+    evidenceCount: 19,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 9,
+    caseSpecificEvidenceCount: 13,
   },
   "native-pattern-downloaded-webp": {
-    evidenceCount: 15,
+    evidenceCount: 19,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 9,
+    caseSpecificEvidenceCount: 13,
   },
   "native-excel-import": {
-    evidenceCount: 23,
+    evidenceCount: 31,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 17,
+    caseSpecificEvidenceCount: 25,
   },
   "native-backup-import": {
-    evidenceCount: 43,
+    evidenceCount: 61,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 37,
+    caseSpecificEvidenceCount: 55,
   },
   "native-export-share-sheets": {
-    evidenceCount: 23,
+    evidenceCount: 31,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 17,
+    caseSpecificEvidenceCount: 25,
   },
   "native-runtime-responsiveness": {
-    evidenceCount: 22,
+    evidenceCount: 28,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 16,
+    caseSpecificEvidenceCount: 22,
   },
   "native-zoom-gesture": {
-    evidenceCount: 23,
+    evidenceCount: 31,
     baseEvidencePresent: true,
-    caseSpecificEvidenceCount: 17,
+    caseSpecificEvidenceCount: 25,
   },
   "human-visual-review": {
-    evidenceCount: 23,
+    evidenceCount: 29,
     baseEvidencePresent: true,
     caseSpecificEvidenceCount: 1,
   },
@@ -1256,9 +1256,9 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
   "native-pattern-generated-grid": {
     category: "native-pattern-import",
     requiredEvidenceCount: 4,
-    draftEvidenceCount: 15,
+    draftEvidenceCount: 19,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 14,
+    missingEvidenceCount: 18,
     missingRequiredEvidenceCount: 4,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 4,
@@ -1267,16 +1267,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 2,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 2,
-    captureManifestExpectedArtifactCount: 8,
+    captureManifestExpectedArtifactCount: 12,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 8,
+    captureManifestMissingArtifactCount: 12,
   },
   "native-pattern-downloaded-webp": {
     category: "native-pattern-import",
     requiredEvidenceCount: 5,
-    draftEvidenceCount: 15,
+    draftEvidenceCount: 19,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 14,
+    missingEvidenceCount: 18,
     missingRequiredEvidenceCount: 5,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 3,
@@ -1285,16 +1285,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 2,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 2,
-    captureManifestExpectedArtifactCount: 8,
+    captureManifestExpectedArtifactCount: 12,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 8,
+    captureManifestMissingArtifactCount: 12,
   },
   "native-excel-import": {
     category: "native-inventory-import",
     requiredEvidenceCount: 6,
-    draftEvidenceCount: 23,
+    draftEvidenceCount: 31,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 22,
+    missingEvidenceCount: 30,
     missingRequiredEvidenceCount: 6,
     missingRequiredStepCount: 8,
     missingExpectedResultCount: 6,
@@ -1303,16 +1303,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 4,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 4,
-    captureManifestExpectedArtifactCount: 16,
+    captureManifestExpectedArtifactCount: 24,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 16,
+    captureManifestMissingArtifactCount: 24,
   },
   "native-backup-import": {
     category: "native-backup",
     requiredEvidenceCount: 11,
-    draftEvidenceCount: 43,
+    draftEvidenceCount: 61,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 42,
+    missingEvidenceCount: 60,
     missingRequiredEvidenceCount: 11,
     missingRequiredStepCount: 12,
     missingExpectedResultCount: 12,
@@ -1321,16 +1321,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 9,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 9,
-    captureManifestExpectedArtifactCount: 36,
+    captureManifestExpectedArtifactCount: 54,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 36,
+    captureManifestMissingArtifactCount: 54,
   },
   "native-export-share-sheets": {
     category: "native-export",
     requiredEvidenceCount: 6,
-    draftEvidenceCount: 23,
+    draftEvidenceCount: 31,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 22,
+    missingEvidenceCount: 30,
     missingRequiredEvidenceCount: 6,
     missingRequiredStepCount: 5,
     missingExpectedResultCount: 3,
@@ -1339,16 +1339,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 4,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 4,
-    captureManifestExpectedArtifactCount: 16,
+    captureManifestExpectedArtifactCount: 24,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 16,
+    captureManifestMissingArtifactCount: 24,
   },
   "native-runtime-responsiveness": {
     category: "native-responsiveness",
     requiredEvidenceCount: 8,
-    draftEvidenceCount: 22,
+    draftEvidenceCount: 28,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 21,
+    missingEvidenceCount: 27,
     missingRequiredEvidenceCount: 8,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 4,
@@ -1357,16 +1357,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 3,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 3,
-    captureManifestExpectedArtifactCount: 15,
+    captureManifestExpectedArtifactCount: 21,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 15,
+    captureManifestMissingArtifactCount: 21,
   },
   "native-zoom-gesture": {
     category: "native-gesture",
     requiredEvidenceCount: 6,
-    draftEvidenceCount: 23,
+    draftEvidenceCount: 31,
     presentEvidenceCount: 1,
-    missingEvidenceCount: 22,
+    missingEvidenceCount: 30,
     missingRequiredEvidenceCount: 6,
     missingRequiredStepCount: 5,
     missingExpectedResultCount: 3,
@@ -1375,16 +1375,16 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 4,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 4,
-    captureManifestExpectedArtifactCount: 16,
+    captureManifestExpectedArtifactCount: 24,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 16,
+    captureManifestMissingArtifactCount: 24,
   },
   "human-visual-review": {
     category: "manual-visual-review",
     requiredEvidenceCount: 8,
-    draftEvidenceCount: 23,
+    draftEvidenceCount: 29,
     presentEvidenceCount: 3,
-    missingEvidenceCount: 20,
+    missingEvidenceCount: 26,
     missingRequiredEvidenceCount: 8,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 3,
@@ -1393,9 +1393,9 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestCommandCount: 3,
     captureManifestReadyCommandCount: 0,
     captureManifestNotReadyCommandCount: 3,
-    captureManifestExpectedArtifactCount: 14,
+    captureManifestExpectedArtifactCount: 20,
     captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 14,
+    captureManifestMissingArtifactCount: 20,
   },
 } as const;
 const expectedNativeManualExecutionQueueTotals = Object.values(expectedNativeManualExecutionQueueCaseMatrix).reduce(
@@ -4897,6 +4897,7 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
   app: {
     packageName: string;
     packageInstalled: boolean;
+    mainActivityForeground: boolean;
     focusArtifacts: string[];
   };
   commandExamples: Record<string, string>;
@@ -7803,6 +7804,16 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
     true,
     "captured native case evidence must record installed app",
   );
+  assert.equal(
+    nativeCaseEvidenceCaptureReport.app.mainActivityForeground,
+    true,
+    "captured native case evidence must record foreground app",
+  );
+  assert.equal(
+    nativeCaseEvidenceCaptureReport.app.focusArtifacts.length,
+    2,
+    "captured native case evidence must include focus and activity artifacts",
+  );
   assert(nativeCaseEvidenceCaptureReport.screenshot?.present, "captured native case evidence must save a screenshot");
   assert.equal(nativeCaseEvidenceCaptureReport.screenshot.validPng, true, "captured native case screenshot must be valid PNG");
   assert((nativeCaseEvidenceCaptureReport.screenshot.width ?? 0) > 0, "captured native case screenshot width must be positive");
@@ -7831,6 +7842,7 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
       "no_case_selected_for_native_case_capture",
       "no_adb_device_online_for_native_case_capture",
       "adb_device_online_but_app_package_not_installed_for_case_capture",
+      "adb_device_online_but_app_not_foreground_for_case_capture",
       "adb_device_online_but_case_screenshot_invalid",
     ].includes(nativeCaseEvidenceCaptureReport.assessment.result),
     "uncaptured native case evidence result changed unexpectedly",
@@ -10094,6 +10106,40 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       `${caseId} native manual result draft capture command must use the native case evidence helper`,
     );
   }
+  const captureMediaEvidence = evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith("docs/test-cases/native-device-evidence/") &&
+      evidencePath !== "docs/test-cases/native-device-evidence/current-screen.png" &&
+      (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+  );
+  for (const evidencePath of captureMediaEvidence) {
+    const artifactStemPath = evidencePath.replace(/\.(png|mp4)$/, "");
+    assert(
+      evidence.includes(`${artifactStemPath}-focus.txt`),
+      `${caseId} native manual result draft media evidence must include focus artifact for ${evidencePath}`,
+    );
+    assert(
+      evidence.includes(`${artifactStemPath}-activity-top.txt`),
+      `${caseId} native manual result draft media evidence must include top activity artifact for ${evidencePath}`,
+    );
+  }
+  const captureUiEvidence = evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith("docs/test-cases/native-device-evidence/") &&
+      evidencePath !== "docs/test-cases/native-device-evidence/current-ui.xml" &&
+      evidencePath.endsWith("-ui.xml"),
+  );
+  for (const evidencePath of captureUiEvidence) {
+    const artifactStemPath = evidencePath.slice(0, -"-ui.xml".length);
+    assert(
+      evidence.includes(`${artifactStemPath}-focus.txt`),
+      `${caseId} native manual result draft UI evidence must include focus artifact for ${evidencePath}`,
+    );
+    assert(
+      evidence.includes(`${artifactStemPath}-activity-top.txt`),
+      `${caseId} native manual result draft UI evidence must include top activity artifact for ${evidencePath}`,
+    );
+  }
   if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
     assert(
       commands.some((command) => command.includes("CAPTURE_VIDEO=1")),
@@ -11196,6 +11242,8 @@ const requiredManualNegativeCases = [
   "passed-case-screenshot-status-wrong-output",
   "passed-case-screenshot-status-serial-mismatch",
   "passed-case-screenshot-status-stale-sha",
+  "passed-case-foreground-focus-missing",
+  "passed-case-foreground-wrong-app",
   "passed-fake-mp4-evidence",
   "passed-mp4-status-missing",
   "passed-mp4-status-wrong-output",
@@ -11254,9 +11302,12 @@ assert(
     manualPlanVerifierSource.includes("CAPTURE_VIDEO=1") &&
     manualPlanVerifierSource.includes("caseVideoStatusPath") &&
     manualPlanVerifierSource.includes("caseScreenshotStatusPath") &&
+    manualPlanVerifierSource.includes("caseForegroundFocusPath") &&
+    manualPlanVerifierSource.includes("caseForegroundActivityPath") &&
+    manualPlanVerifierSource.includes("foreground evidence must show com.anonymous.bead_count") &&
     manualPlanVerifierSource.includes("passed capture command CASE_ID mismatch") &&
     manualPlanVerifierSource.includes("passed evidence must include ${expectedArtifacts.label}"),
-  "manual plan verifier must derive required media, media-status, UI hierarchy, and UI-status evidence from each capture command before accepting passed native/manual results",
+  "manual plan verifier must derive required media, media-status, foreground, UI hierarchy, and UI-status evidence from each capture command before accepting passed native/manual results",
 );
 assert.equal(
   pixelbeadsPatternMetadata.name,

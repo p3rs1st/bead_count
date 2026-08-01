@@ -400,6 +400,10 @@ const screenrecordStatusPathFor = (relativeVideoPath: string) =>
   path.join(process.cwd(), `${relativeVideoPath.slice(0, -path.extname(relativeVideoPath).length)}-screenrecord-status.txt`);
 const uiHierarchyStatusPathFor = (relativeUiPath: string) =>
   path.join(process.cwd(), `${relativeUiPath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`);
+const foregroundFocusPathFor = (relativeArtifactPath: string) =>
+  path.join(process.cwd(), `${relativeArtifactPath.slice(0, -path.extname(relativeArtifactPath).length)}-focus.txt`);
+const foregroundActivityPathFor = (relativeArtifactPath: string) =>
+  path.join(process.cwd(), `${relativeArtifactPath.slice(0, -path.extname(relativeArtifactPath).length)}-activity-top.txt`);
 const uiHierarchyEvidence = (label: string) =>
   [
     '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>',
@@ -408,6 +412,40 @@ const uiHierarchyEvidence = (label: string) =>
     `</hierarchy>`,
     "",
   ].join("\n");
+const wrappedForegroundFocusEvidence = (serial = "emulator-5554", packageName = "com.anonymous.bead_count") =>
+  [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    `mCurrentFocus=Window{123 u0 ${packageName}/${packageName}.MainActivity}`,
+    `mFocusedApp=ActivityRecord{456 u0 ${packageName}/.MainActivity t1}`,
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
+const wrappedForegroundActivityEvidence = (serial = "emulator-5554", packageName = "com.anonymous.bead_count") =>
+  [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys activity top | head -120`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    `ACTIVITY ${packageName}/.MainActivity 123 pid=456`,
+    `mResumedActivity: ActivityRecord{456 u0 ${packageName}/.MainActivity t1}`,
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
+const makeForegroundEvidenceFor = (relativeArtifactPath: string, packageName = "com.anonymous.bead_count") => {
+  const focusPath = foregroundFocusPathFor(relativeArtifactPath);
+  const activityPath = foregroundActivityPathFor(relativeArtifactPath);
+  writeFileSync(focusPath, wrappedForegroundFocusEvidence("emulator-5554", packageName));
+  writeFileSync(activityPath, wrappedForegroundActivityEvidence("emulator-5554", packageName));
+  createdTemporaryDeviceEvidencePaths.push(focusPath, activityPath);
+  return [path.relative(process.cwd(), focusPath), path.relative(process.cwd(), activityPath)];
+};
 const wrappedScreenrecordStatusEvidence = (
   serial = "emulator-5554",
   outputPath = `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-negative-temp.mp4`,
@@ -637,6 +675,7 @@ const makeCaseSpecificVisualEvidence = (caseId: string) => [
     return [
       imagePath,
       path.relative(process.cwd(), screenshotStatusPathFor(imagePath)),
+      ...makeForegroundEvidenceFor(imagePath),
       uiPath,
       path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
     ];
@@ -648,6 +687,7 @@ const makeCaseSpecificLabeledVisualEvidence = (caseId: string, label: string) =>
   return [
     imagePath,
     path.relative(process.cwd(), screenshotStatusPathFor(imagePath)),
+    ...makeForegroundEvidenceFor(imagePath),
     uiPath,
     path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
   ];
@@ -695,7 +735,13 @@ const makeVisualReviewScreenEvidence = () =>
     createdTemporaryDeviceEvidencePaths.push(uiStatusPath);
 
     const mediaStatusPath = label === "account-export" ? screenrecordStatusPathFor(relativeMediaPath) : screenshotStatusPathFor(relativeMediaPath);
-    return [relativeMediaPath, path.relative(process.cwd(), mediaStatusPath), relativeUiPath, path.relative(process.cwd(), uiStatusPath)];
+    return [
+      relativeMediaPath,
+      path.relative(process.cwd(), mediaStatusPath),
+      ...makeForegroundEvidenceFor(relativeMediaPath),
+      relativeUiPath,
+      path.relative(process.cwd(), uiStatusPath),
+    ];
   });
 const makeCaseSpecificTextEvidence = (caseId: string) => {
   const textPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-log.txt`);
@@ -723,6 +769,7 @@ const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
   const statusPath = screenrecordStatusPathFor(relativeVideoPath);
   writeFileSync(statusPath, wrappedScreenrecordStatusEvidence("emulator-5554", relativeVideoPath));
   createdTemporaryDeviceEvidencePaths.push(statusPath);
+  makeForegroundEvidenceFor(relativeVideoPath);
   return relativeVideoPath;
 };
 const makeLabeledCaseSpecificMp4Evidence = (caseId: string, label: string) => {
@@ -746,6 +793,7 @@ const makeLabeledCaseSpecificMp4Evidence = (caseId: string, label: string) => {
     ),
   );
   createdTemporaryDeviceEvidencePaths.push(statusPath);
+  makeForegroundEvidenceFor(relativeVideoPath);
   return relativeVideoPath;
 };
 const makeCaseSpecificGfxinfoEvidence = (caseId: string, label = "negative-temp-detail") => {
@@ -763,6 +811,7 @@ const makeResponsivenessActionEvidence = (caseId: string) =>
           return [
             videoPath,
             path.relative(process.cwd(), screenrecordStatusPathFor(videoPath)),
+            ...makeForegroundEvidenceFor(videoPath),
             uiPath,
             path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
           ];
@@ -1844,6 +1893,41 @@ const negativeCases: NegativeCase[] = [
           "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
         ),
       );
+    },
+  },
+  {
+    id: "passed-case-foreground-focus-missing",
+    expectedError: /passed evidence must include busy foreground focus from capture command/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = target.evidence.filter(
+        (evidencePath) => evidencePath !== "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+      );
+    },
+  },
+  {
+    id: "passed-case-foreground-wrong-app",
+    expectedError: /foreground evidence must show com\.anonymous\.bead_count/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const focusPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-focus.txt");
+      const activityPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-activity-top.txt");
+      writeFileSync(focusPath, wrappedForegroundFocusEvidence("emulator-5554", "com.android.launcher"));
+      writeFileSync(activityPath, wrappedForegroundActivityEvidence("emulator-5554", "com.android.launcher"));
     },
   },
   {

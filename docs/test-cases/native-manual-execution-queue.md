@@ -4,14 +4,14 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 177
+Missing evidence files: 239
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
 Capture manifest ready commands: 0/31
-Capture manifest missing artifacts: 129
+Capture manifest missing artifacts: 191
 
 ## Next Actions
 
@@ -21,24 +21,24 @@ Capture manifest missing artifacts: 129
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-   - Missing evidence: 14
+   - Missing evidence: 18
    - Missing E prompts: 4
    - Missing S prompts: 4
    - Missing R prompts: 4
    - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
-   - Capture manifest: 0/2 ready, 8 missing artifacts
+   - Capture manifest: 0/2 ready, 12 missing artifacts
    - Capture commands:
      - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
      - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
    - Capture artifact status:
-     - busy: missing (4 missing artifacts)
-     - detail: missing (4 missing artifacts)
+     - busy: missing (6 missing artifacts)
+     - detail: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
-   - Evidence to list in candidate: 15 files including 8 queue artifacts
+   - Evidence to list in candidate: 19 files including 12 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -66,24 +66,24 @@ Capture manifest missing artifacts: 129
      - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
    - Device fixture targets:
      - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
-   - Missing evidence: 14
+   - Missing evidence: 18
    - Missing E prompts: 5
    - Missing S prompts: 4
    - Missing R prompts: 3
    - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
-   - Capture manifest: 0/2 ready, 8 missing artifacts
+   - Capture manifest: 0/2 ready, 12 missing artifacts
    - Capture commands:
      - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
      - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
    - Capture artifact status:
-     - picker: missing (4 missing artifacts)
-     - result: missing (4 missing artifacts)
+     - picker: missing (6 missing artifacts)
+     - result: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
-   - Evidence to list in candidate: 15 files including 8 queue artifacts
+   - Evidence to list in candidate: 19 files including 12 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -115,28 +115,28 @@ Capture manifest missing artifacts: 129
      - web-import-deltas: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx (16224 bytes, sha256 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1)
      - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
      - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
-   - Missing evidence: 22
+   - Missing evidence: 30
    - Missing E prompts: 6
    - Missing S prompts: 8
    - Missing R prompts: 6
    - Missing Q prompts: 7
    - First missing capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
-   - Capture manifest: 0/4 ready, 16 missing artifacts
+   - Capture manifest: 0/4 ready, 24 missing artifacts
    - Capture commands:
      - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
      - `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
      - `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
      - `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
    - Capture artifact status:
-     - before: missing (4 missing artifacts)
-     - after-main: missing (4 missing artifacts)
-     - filtered-rows: missing (4 missing artifacts)
-     - empty-failure: missing (4 missing artifacts)
+     - before: missing (6 missing artifacts)
+     - after-main: missing (6 missing artifacts)
+     - filtered-rows: missing (6 missing artifacts)
+     - empty-failure: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
-   - Evidence to list in candidate: 23 files including 16 queue artifacts
+   - Evidence to list in candidate: 31 files including 24 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -189,13 +189,13 @@ Capture manifest missing artifacts: 129
      - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 0d987fbf80abc6b7ebee54688cfcafce0251fa194013347d998263a85231009c)
      - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 2fdc1b015ebfaec22eb581efca458694dec31b92e6f14789e50311badc8a1217)
      - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 d57765d431a3857c2b03ff1e328c16d05b74273530db5344f154a400c1789e56)
-   - Missing evidence: 42
+   - Missing evidence: 60
    - Missing E prompts: 11
    - Missing S prompts: 12
    - Missing R prompts: 12
    - Missing Q prompts: 14
    - First missing capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
-   - Capture manifest: 0/9 ready, 36 missing artifacts
+   - Capture manifest: 0/9 ready, 54 missing artifacts
    - Capture commands:
      - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
      - `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
@@ -207,20 +207,20 @@ Capture manifest missing artifacts: 129
      - `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
      - `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
    - Capture artifact status:
-     - before: missing (4 missing artifacts)
-     - after: missing (4 missing artifacts)
-     - missing-image-warning: missing (4 missing artifacts)
-     - dirty-sanitized: missing (4 missing artifacts)
-     - invalid-nonzip: missing (4 missing artifacts)
-     - corrupt-manifest: missing (4 missing artifacts)
-     - missing-manifest: missing (4 missing artifacts)
-     - incompatible-version: missing (4 missing artifacts)
-     - incomplete-failure: missing (4 missing artifacts)
+     - before: missing (6 missing artifacts)
+     - after: missing (6 missing artifacts)
+     - missing-image-warning: missing (6 missing artifacts)
+     - dirty-sanitized: missing (6 missing artifacts)
+     - invalid-nonzip: missing (6 missing artifacts)
+     - corrupt-manifest: missing (6 missing artifacts)
+     - missing-manifest: missing (6 missing artifacts)
+     - incompatible-version: missing (6 missing artifacts)
+     - incomplete-failure: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
-   - Evidence to list in candidate: 43 files including 36 queue artifacts
+   - Evidence to list in candidate: 61 files including 54 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -278,28 +278,28 @@ Capture manifest missing artifacts: 129
 5. native-export-share-sheets
    - Category: native-export
    - Fixtures: none
-   - Missing evidence: 22
+   - Missing evidence: 30
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
    - Missing Q prompts: 5
    - First missing capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
-   - Capture manifest: 0/4 ready, 16 missing artifacts
+   - Capture manifest: 0/4 ready, 24 missing artifacts
    - Capture commands:
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
    - Capture artifact status:
-     - inventory-share-sheet: missing (4 missing artifacts)
-     - backup-share-sheet: missing (4 missing artifacts)
-     - pattern-share-sheet: missing (4 missing artifacts)
-     - completion: missing (4 missing artifacts)
+     - inventory-share-sheet: missing (6 missing artifacts)
+     - backup-share-sheet: missing (6 missing artifacts)
+     - pattern-share-sheet: missing (6 missing artifacts)
+     - completion: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
-   - Evidence to list in candidate: 23 files including 16 queue artifacts
+   - Evidence to list in candidate: 31 files including 24 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -332,26 +332,26 @@ Capture manifest missing artifacts: 129
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
      - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 973cf6f8305021a117e514b9cac1fa6f5605cea16b90b42bab0b2298b027acb3)
-   - Missing evidence: 21
+   - Missing evidence: 27
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 4
    - Missing Q prompts: 3
    - First missing capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
-   - Capture manifest: 0/3 ready, 15 missing artifacts
+   - Capture manifest: 0/3 ready, 21 missing artifacts
    - Capture commands:
      - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
      - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
      - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
    - Capture artifact status:
-     - recognition: missing (5 missing artifacts)
-     - backup-import: missing (5 missing artifacts)
-     - backup-export: missing (5 missing artifacts)
+     - recognition: missing (7 missing artifacts)
+     - backup-import: missing (7 missing artifacts)
+     - backup-export: missing (7 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
-   - Evidence to list in candidate: 22 files including 15 queue artifacts
+   - Evidence to list in candidate: 28 files including 21 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -382,28 +382,28 @@ Capture manifest missing artifacts: 129
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-   - Missing evidence: 22
+   - Missing evidence: 30
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
    - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
-   - Capture manifest: 0/4 ready, 16 missing artifacts
+   - Capture manifest: 0/4 ready, 24 missing artifacts
    - Capture commands:
      - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
      - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
      - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
      - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
    - Capture artifact status:
-     - viewer-open: missing (4 missing artifacts)
-     - pinch-zoomed: missing (4 missing artifacts)
-     - dragged-zoomed: missing (4 missing artifacts)
-     - viewer-closed: missing (4 missing artifacts)
+     - viewer-open: missing (6 missing artifacts)
+     - pinch-zoomed: missing (6 missing artifacts)
+     - dragged-zoomed: missing (6 missing artifacts)
+     - viewer-closed: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
-   - Evidence to list in candidate: 23 files including 16 queue artifacts
+   - Evidence to list in candidate: 31 files including 24 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
@@ -431,26 +431,26 @@ Capture manifest missing artifacts: 129
    - Category: manual-visual-review
    - Fixtures:
      - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-   - Missing evidence: 20
+   - Missing evidence: 26
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
    - Missing Q prompts: 3
    - First missing capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
-   - Capture manifest: 0/3 ready, 14 missing artifacts
+   - Capture manifest: 0/3 ready, 20 missing artifacts
    - Capture commands:
      - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
      - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
      - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
    - Capture artifact status:
-     - native-visual-review-inventory: missing (4 missing artifacts)
-     - native-visual-review-pattern-detail: missing (4 missing artifacts)
-     - native-visual-review-account-export: missing (6 missing artifacts)
+     - native-visual-review-inventory: missing (6 missing artifacts)
+     - native-visual-review-pattern-detail: missing (6 missing artifacts)
+     - native-visual-review-account-export: missing (8 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
-   - Evidence to list in candidate: 23 files including 14 queue artifacts
+   - Evidence to list in candidate: 29 files including 20 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Reviewer name
@@ -653,15 +653,19 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 15
-- Queue artifact evidence entries: 8
+- Evidence entries to keep: 19
+- Queue artifact evidence entries: 12
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
 - Candidate commands:
@@ -678,15 +682,19 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 15
-- Queue artifact evidence entries: 8
+- Evidence entries to keep: 19
+- Queue artifact evidence entries: 12
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 - Candidate commands:
@@ -703,23 +711,31 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 23
-- Queue artifact evidence entries: 16
+- Evidence entries to keep: 31
+- Queue artifact evidence entries: 24
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-excel-import-before.png
   - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
   - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
   - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
   - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
   - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
   - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
   - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
   - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
   - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
   - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
   - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
   - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
 - Candidate commands:
@@ -736,43 +752,61 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 43
-- Queue artifact evidence entries: 36
+- Evidence entries to keep: 61
+- Queue artifact evidence entries: 54
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-backup-import-before.png
   - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-after.png
   - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
   - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
   - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
   - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
   - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
   - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 - Candidate commands:
@@ -789,23 +823,31 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 23
-- Queue artifact evidence entries: 16
+- Evidence entries to keep: 31
+- Queue artifact evidence entries: 24
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
   - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
   - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
   - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
   - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
   - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
   - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
   - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
   - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
   - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
 - Candidate commands:
@@ -822,21 +864,27 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 22
-- Queue artifact evidence entries: 15
+- Evidence entries to keep: 28
+- Queue artifact evidence entries: 21
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
@@ -854,23 +902,31 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 23
-- Queue artifact evidence entries: 16
+- Evidence entries to keep: 31
+- Queue artifact evidence entries: 24
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
   - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
   - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 - Candidate commands:
@@ -887,19 +943,25 @@ After a case is executed, copy `docs/test-cases/manual-native-results.completed-
 - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 - Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 23
-- Queue artifact evidence entries: 14
+- Evidence entries to keep: 29
+- Queue artifact evidence entries: 20
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
   - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
   - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
   - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
   - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
   - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
   - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
   - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
   - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
@@ -921,11 +983,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
@@ -934,11 +1000,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
 
@@ -950,11 +1020,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
@@ -963,11 +1037,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 
@@ -979,11 +1057,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-before.png
     - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-before.png
     - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
@@ -992,11 +1074,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
@@ -1005,11 +1091,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
@@ -1018,11 +1108,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
 
@@ -1034,11 +1128,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-before.png
     - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-before.png
     - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
@@ -1047,11 +1145,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-after.png
     - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-after.png
     - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`
@@ -1060,11 +1162,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`
@@ -1073,11 +1179,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`
@@ -1086,11 +1196,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`
@@ -1099,11 +1213,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`
@@ -1112,11 +1230,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
@@ -1125,11 +1247,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
@@ -1138,11 +1264,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 
@@ -1154,11 +1284,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
@@ -1167,11 +1301,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
@@ -1180,11 +1318,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
@@ -1193,11 +1335,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
 
@@ -1209,12 +1355,16 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
@@ -1224,12 +1374,16 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
@@ -1239,12 +1393,16 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
@@ -1257,11 +1415,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
@@ -1270,11 +1432,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
@@ -1283,11 +1449,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
 - Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
@@ -1296,11 +1466,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 
@@ -1312,11 +1486,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
 - Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
@@ -1325,11 +1503,15 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
 - Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
@@ -1338,6 +1520,8 @@ Each capture command below lists the evidence files the helper should create. Us
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
@@ -1345,6 +1529,8 @@ Each capture command below lists the evidence files the helper should create. Us
   - Missing artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
@@ -1362,15 +1548,15 @@ Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-Missing evidence: 14
+Missing evidence: 18
 Capture manifest ready: 0/2
-Capture manifest missing artifacts: 8
+Capture manifest missing artifacts: 12
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 15
-Queue artifacts to list: 8
+Evidence entries to list: 19
+Queue artifacts to list: 12
 
 Code paths:
 - App.tsx:onImportPattern
@@ -1416,15 +1602,15 @@ Fixture files:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
 Fixture staging targets:
 - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
-Missing evidence: 14
+Missing evidence: 18
 Capture manifest ready: 0/2
-Capture manifest missing artifacts: 8
+Capture manifest missing artifacts: 12
 First capture command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 15
-Queue artifacts to list: 8
+Evidence entries to list: 19
+Queue artifacts to list: 12
 
 Code paths:
 - App.tsx:onImportPattern
@@ -1475,15 +1661,15 @@ Fixture staging targets:
 - web-import-deltas: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx (16224 bytes, sha256 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1)
 - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
 - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
-Missing evidence: 22
+Missing evidence: 30
 Capture manifest ready: 0/4
-Capture manifest missing artifacts: 16
+Capture manifest missing artifacts: 24
 First capture command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 23
-Queue artifacts to list: 16
+Evidence entries to list: 31
+Queue artifacts to list: 24
 
 Code paths:
 - App.tsx:onImportExcel
@@ -1557,15 +1743,15 @@ Fixture staging targets:
 - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 0d987fbf80abc6b7ebee54688cfcafce0251fa194013347d998263a85231009c)
 - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 2fdc1b015ebfaec22eb581efca458694dec31b92e6f14789e50311badc8a1217)
 - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 d57765d431a3857c2b03ff1e328c16d05b74273530db5344f154a400c1789e56)
-Missing evidence: 42
+Missing evidence: 60
 Capture manifest ready: 0/9
-Capture manifest missing artifacts: 36
+Capture manifest missing artifacts: 54
 First capture command: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 43
-Queue artifacts to list: 36
+Evidence entries to list: 61
+Queue artifacts to list: 54
 
 Code paths:
 - App.tsx:onImportBackup
@@ -1648,15 +1834,15 @@ CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:nativ
 Title: Native inventory, backup, and pattern export share sheets
 Category: native-export
 Fixtures: none
-Missing evidence: 22
+Missing evidence: 30
 Capture manifest ready: 0/4
-Capture manifest missing artifacts: 16
+Capture manifest missing artifacts: 24
 First capture command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 23
-Queue artifacts to list: 16
+Evidence entries to list: 31
+Queue artifacts to list: 24
 
 Code paths:
 - App.tsx:onExportInventory
@@ -1710,15 +1896,15 @@ Fixture files:
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 973cf6f8305021a117e514b9cac1fa6f5605cea16b90b42bab0b2298b027acb3)
-Missing evidence: 21
+Missing evidence: 27
 Capture manifest ready: 0/3
-Capture manifest missing artifacts: 15
+Capture manifest missing artifacts: 21
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 22
-Queue artifacts to list: 15
+Evidence entries to list: 28
+Queue artifacts to list: 21
 
 Code paths:
 - App.tsx busy state
@@ -1768,15 +1954,15 @@ Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-Missing evidence: 22
+Missing evidence: 30
 Capture manifest ready: 0/4
-Capture manifest missing artifacts: 16
+Capture manifest missing artifacts: 24
 First capture command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 23
-Queue artifacts to list: 16
+Evidence entries to list: 31
+Queue artifacts to list: 24
 
 Code paths:
 - App.tsx:ZoomableImage
@@ -1823,15 +2009,15 @@ Category: manual-visual-review
 Fixtures: saved-web-screenshots
 Fixture files:
 - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-Missing evidence: 20
+Missing evidence: 26
 Capture manifest ready: 0/3
-Capture manifest missing artifacts: 14
+Capture manifest missing artifacts: 20
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 23
-Queue artifacts to list: 14
+Evidence entries to list: 29
+Queue artifacts to list: 20
 
 Code paths:
 - docs/test-cases/ui/*.png

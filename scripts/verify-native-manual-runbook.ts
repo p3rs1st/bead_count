@@ -459,6 +459,7 @@ const requiredLiterals = [
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256",
   "For `native-runtime-responsiveness`, keep the case-specific `-gfxinfo.txt` artifact from the capture helper",
+  "Every capture label in a `passed` result must include matching `-focus.txt` and `-activity-top.txt` foreground artifacts from the same online adb device serial",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning",
   "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
   "Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, a successful `uiautomator dump` plus `adb pull` status from the same online adb device serial writing to `current-ui.xml`, `outputBytes`, `outputSha256`, the current native screen capture, and the current UI hierarchy XML. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file and at least one case-specific UI hierarchy XML evidence file under `docs/test-cases/native-device-evidence/`",
@@ -466,6 +467,7 @@ const requiredLiterals = [
   "Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file",
   "Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file",
+  "those artifacts must show `com.anonymous.bead_count` in the current focus or top activity at capture time",
   "A `passed` `native-pattern-generated-grid` result must include native media and UI hierarchy XML evidence for busy and detail states",
   "A `passed` `native-pattern-downloaded-webp` result must include native media and UI hierarchy XML evidence for picker and result states",
   "A `passed` `native-excel-import` result must include native media and UI hierarchy XML evidence for before, after-main, filtered-rows, and empty-failure states",
@@ -767,14 +769,22 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
   );
   for (const evidencePath of nativePngEvidence) {
     const statusPath = `${evidencePath.slice(0, -".png".length)}-screenshot-status.txt`;
+    const focusPath = `${evidencePath.slice(0, -".png".length)}-focus.txt`;
+    const activityPath = `${evidencePath.slice(0, -".png".length)}-activity-top.txt`;
     assert(result.evidence.includes(statusPath), `${manualCase.id} draft PNG evidence must include ${statusPath}`);
+    assert(result.evidence.includes(focusPath), `${manualCase.id} draft PNG evidence must include ${focusPath}`);
+    assert(result.evidence.includes(activityPath), `${manualCase.id} draft PNG evidence must include ${activityPath}`);
   }
   const nativeMp4Evidence = result.evidence.filter(
     (evidencePath) => evidencePath.startsWith("docs/test-cases/native-device-evidence/") && evidencePath.endsWith(".mp4"),
   );
   for (const evidencePath of nativeMp4Evidence) {
     const statusPath = `${evidencePath.slice(0, -".mp4".length)}-screenrecord-status.txt`;
+    const focusPath = `${evidencePath.slice(0, -".mp4".length)}-focus.txt`;
+    const activityPath = `${evidencePath.slice(0, -".mp4".length)}-activity-top.txt`;
     assert(result.evidence.includes(statusPath), `${manualCase.id} draft MP4 evidence must include ${statusPath}`);
+    assert(result.evidence.includes(focusPath), `${manualCase.id} draft MP4 evidence must include ${focusPath}`);
+    assert(result.evidence.includes(activityPath), `${manualCase.id} draft MP4 evidence must include ${activityPath}`);
   }
   const nativeUiHierarchyEvidence = result.evidence.filter(
     (evidencePath) =>
@@ -788,7 +798,11 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
   );
   for (const evidencePath of nativeUiHierarchyEvidence) {
     const statusPath = `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
+    const focusPath = `${evidencePath.slice(0, -"-ui.xml".length)}-focus.txt`;
+    const activityPath = `${evidencePath.slice(0, -"-ui.xml".length)}-activity-top.txt`;
     assert(result.evidence.includes(statusPath), `${manualCase.id} UI hierarchy evidence must include ${statusPath}`);
+    assert(result.evidence.includes(focusPath), `${manualCase.id} UI hierarchy evidence must include ${focusPath}`);
+    assert(result.evidence.includes(activityPath), `${manualCase.id} UI hierarchy evidence must include ${activityPath}`);
   }
   if (manualCase.id === "native-runtime-responsiveness") {
     for (const label of ["recognition", "backup-import", "backup-export"]) {
