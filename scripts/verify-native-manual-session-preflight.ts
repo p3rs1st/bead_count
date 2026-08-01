@@ -32,6 +32,8 @@ type SessionScriptReport = {
   status: string;
   script: {
     file: string;
+    sha256: string;
+    lineCount: number;
     defaultMode: string;
     executionGate: string;
     phaseVariable: string;
@@ -156,6 +158,7 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight.ts",
   "package.json",
+  "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
@@ -167,7 +170,7 @@ const sourceSnapshotPaths = [
 ] as const;
 const assertions = [
   "device session preflight records current adb online-device state",
-  "device session preflight requires the phase-gated session shell and capture helper gates",
+  "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
@@ -216,7 +219,28 @@ assert.equal(cleanStateReport.passed, true, "session preflight requires a passin
 assert.equal(directBuildReport.passed, true, "session preflight requires a passing native direct build report");
 assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
 assert.equal(sessionScriptReport.script.file, "docs/test-cases/native-manual-device-session.sh");
-assert(existsSync(path.join(process.cwd(), sessionScriptReport.script.file)), "session shell must exist");
+const sessionShellPath = path.join(process.cwd(), sessionScriptReport.script.file);
+assert(existsSync(sessionShellPath), "session shell must exist");
+const sessionShell = readFileSync(sessionShellPath, "utf8");
+assert.equal(
+  createHash("sha256").update(sessionShell).digest("hex"),
+  sessionScriptReport.script.sha256,
+  "session shell file hash must match session script report",
+);
+assert.equal(
+  sessionShell.split(/\r?\n/).length,
+  sessionScriptReport.script.lineCount,
+  "session shell line count must match session script report",
+);
+assert(
+  sessionShell.includes("RUN_NATIVE_SESSION:-0") &&
+    sessionShell.includes("NATIVE_SESSION_PHASE") &&
+    sessionShell.includes("manual-native-results.json") &&
+    sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
+    sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
+    sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash"),
+  "session shell must keep capture execution phases behind RUN_NATIVE_SESSION",
+);
 assert.equal(sessionScriptReport.script.defaultMode, "plan-only");
 assert.equal(sessionScriptReport.script.executionGate, "RUN_NATIVE_SESSION=1");
 assert.equal(sessionScriptReport.script.phaseVariable, "NATIVE_SESSION_PHASE");
@@ -348,6 +372,8 @@ const report = {
     },
     sessionScript: {
       file: sessionScriptReport.script.file,
+      sha256: sessionScriptReport.script.sha256,
+      lineCount: sessionScriptReport.script.lineCount,
       defaultMode: sessionScriptReport.script.defaultMode,
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,

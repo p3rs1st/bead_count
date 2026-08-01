@@ -22,6 +22,7 @@ type NegativeCase = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-negative-report.json");
+const SESSION_SCRIPT = path.join(ARTIFACT_DIR, "native-manual-device-session.sh");
 const SESSION_SCRIPT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-script-report.json");
 const FIXTURE_STAGING_REPORT = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
@@ -30,6 +31,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
   "package.json",
+  "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
@@ -37,9 +39,10 @@ const sourceSnapshotPaths = [
 ] as const;
 const assertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
+  "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
-  "session preflight negative verifier restores every mutated dependency report",
+  "session preflight negative verifier restores every mutated dependency report and generated shell",
   "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
   "session preflight negative verifier does not create native/manual completion evidence",
 ] as const;
@@ -56,12 +59,14 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
   }));
 
 const originalTexts = {
+  sessionScript: readFileSync(SESSION_SCRIPT, "utf8"),
   sessionScriptReport: readFileSync(SESSION_SCRIPT_REPORT, "utf8"),
   fixtureStagingReport: readFileSync(FIXTURE_STAGING_REPORT, "utf8"),
   cleanStateReport: readFileSync(CLEAN_STATE_REPORT, "utf8"),
   preflightReport: readFileSync(PREFLIGHT_REPORT, "utf8"),
 };
 const originalHashes = {
+  sessionScript: sha256Path(SESSION_SCRIPT),
   sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT),
   fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
   cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
@@ -69,6 +74,7 @@ const originalHashes = {
 };
 
 const restoreInputs = () => {
+  writeFileSync(SESSION_SCRIPT, originalTexts.sessionScript);
   writeFileSync(SESSION_SCRIPT_REPORT, originalTexts.sessionScriptReport);
   writeFileSync(FIXTURE_STAGING_REPORT, originalTexts.fixtureStagingReport);
   writeFileSync(CLEAN_STATE_REPORT, originalTexts.cleanStateReport);
@@ -125,6 +131,30 @@ try {
 
   negativeCases.push(
     runNegativeCase(
+      "reject-ungated-session-shell-capture",
+      "docs/test-cases/native-manual-device-session.sh",
+      "session shell must keep capture execution phases behind RUN_NATIVE_SESSION",
+      () => {
+        const script = readFileSync(SESSION_SCRIPT, "utf8");
+        assert(
+          script.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"),
+          "session shell must contain gated capture preflight command before mutation",
+        );
+        const mutatedScript = script.replace(
+          "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'",
+          "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash 'docs/test-cases/native-manual-capture-commands.sh'",
+        );
+        writeFileSync(SESSION_SCRIPT, mutatedScript);
+        const report = readJson<any>(SESSION_SCRIPT_REPORT);
+        report.script.sha256 = createHash("sha256").update(mutatedScript).digest("hex");
+        report.script.lineCount = mutatedScript.split(/\r?\n/).length;
+        writeJson(SESSION_SCRIPT_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
       "reject-stale-fixture-hash",
       "docs/test-cases/native-fixture-staging-report.json",
       "local fixture inputs must match the fixture staging report",
@@ -155,16 +185,18 @@ try {
 
 assert.deepEqual(
   {
+    sessionScript: sha256Path(SESSION_SCRIPT),
     sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT),
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
   },
   {
+    sessionScript: originalHashes.sessionScript,
     sessionScriptReport: originalHashes.sessionScriptReport,
     fixtureStagingReport: originalHashes.fixtureStagingReport,
     cleanStateReport: originalHashes.cleanStateReport,
   },
-  "session preflight negative verifier must restore mutated dependency reports",
+  "session preflight negative verifier must restore mutated dependency reports and generated shell",
 );
 
 const positiveReset = runPreflight();
@@ -182,6 +214,7 @@ const report = {
   caseCount: negativeCases.length,
   cases: negativeCases,
   restored: {
+    sessionScript: sha256Path(SESSION_SCRIPT) === originalHashes.sessionScript,
     sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT) === originalHashes.sessionScriptReport,
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT) === originalHashes.fixtureStagingReport,
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT) === originalHashes.cleanStateReport,
@@ -197,20 +230,21 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 3, "session preflight negative verifier must cover every planned negative case");
+assert.equal(report.caseCount, 4, "session preflight negative verifier must cover every planned negative case");
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true],
+  [true, true, true, true],
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(
   report.restored,
   {
+    sessionScript: true,
     sessionScriptReport: true,
     fixtureStagingReport: true,
     cleanStateReport: true,
   },
-  "session preflight negative verifier must restore dependency reports",
+  "session preflight negative verifier must restore dependency reports and generated shell",
 );
 assert(
   /does not execute preparation/.test(report.limitation) &&

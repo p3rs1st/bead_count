@@ -1179,6 +1179,7 @@ const expectedNativeManualSessionScriptAssertions = [
 const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
   "scripts/verify-native-manual-session-preflight.ts",
   "package.json",
+  "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
@@ -1190,7 +1191,7 @@ const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight records current adb online-device state",
-  "device session preflight requires the phase-gated session shell and capture helper gates",
+  "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
@@ -1200,6 +1201,7 @@ const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
   "package.json",
+  "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
@@ -1207,14 +1209,16 @@ const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-mutated-session-execution-gate",
+  "reject-ungated-session-shell-capture",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
 ] as const;
 const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
+  "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
-  "session preflight negative verifier restores every mutated dependency report",
+  "session preflight negative verifier restores every mutated dependency report and generated shell",
   "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
   "session preflight negative verifier does not create native/manual completion evidence",
 ] as const;
@@ -5025,6 +5029,8 @@ const nativeManualSessionPreflightReport = JSON.parse(
     };
     sessionScript: {
       file: string;
+      sha256: string;
+      lineCount: number;
       defaultMode: string;
       prepareCommandCount: number;
       captureCommandCount: number;
@@ -5078,6 +5084,7 @@ const nativeManualSessionPreflightNegativeReport = JSON.parse(
     passed: boolean;
   }>;
   restored: {
+    sessionScript: boolean;
     sessionScriptReport: boolean;
     fixtureStagingReport: boolean;
     cleanStateReport: boolean;
@@ -10546,6 +10553,8 @@ assert.deepEqual(
   nativeManualSessionPreflightReport.dependencyReports.sessionScript,
   {
     file: nativeManualSessionScriptReport.script.file,
+    sha256: nativeManualSessionScriptReport.script.sha256,
+    lineCount: nativeManualSessionScriptReport.script.lineCount,
     defaultMode: nativeManualSessionScriptReport.script.defaultMode,
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
@@ -10616,11 +10625,12 @@ assert(
 assert.deepEqual(
   nativeManualSessionPreflightNegativeReport.restored,
   {
+    sessionScript: true,
     sessionScriptReport: true,
     fixtureStagingReport: true,
     cleanStateReport: true,
   },
-  "native manual session preflight negative verifier must restore every mutated report",
+  "native manual session preflight negative verifier must restore every mutated report and generated shell",
 );
 assert.deepEqual(
   nativeManualSessionPreflightNegativeReport.finalPreflight,
