@@ -41,6 +41,7 @@ const CASE_ID = "native-pattern-generated-grid";
 const RUNTIME_CASE_ID = "native-runtime-responsiveness";
 const MEDIA_SERIAL = "emulator-5554";
 const FOREGROUND_SERIAL = "emulator-5580";
+const OFFLINE_STATUS_SERIAL = "emulator-5599";
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -503,6 +504,19 @@ const writeWrongOutputCaseScreenshotStatusEvidence = (label: string) => {
   const wrongOutputPath = `${DEVICE_EVIDENCE_REPO_DIR}/wrong-case-screen.png`;
   writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenshot-status.txt`, [
     `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} exec-out screencap -p > ${wrongOutputPath}`,
+    "exitCode=0",
+    "signal=null",
+    ...outputFingerprintLines(relativePath),
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+};
+const writeSerialMismatchCaseScreenshotStatusEvidence = (label: string) => {
+  const relativePath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}.png`;
+  writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenshot-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${OFFLINE_STATUS_SERIAL} exec-out screencap -p > ${relativePath}`,
     "exitCode=0",
     "signal=null",
     ...outputFingerprintLines(relativePath),
@@ -1141,6 +1155,20 @@ export const writeNativeManualWrongOutputCaseScreenshotStatusFixture = (candidat
     build: "debug wrong-output-case-screenshot-status-negative-fixture",
   });
   writeWrongOutputCaseScreenshotStatusEvidence("busy");
+};
+
+export const writeNativeManualSerialMismatchCaseScreenshotStatusFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its case screenshot status uses a non-online adb serial.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the busy screenshot status artifact uses a non-online adb serial.",
+    sourceRevision: "serial-mismatch-case-screenshot-status-negative-fixture",
+    build: "debug serial-mismatch-case-screenshot-status-negative-fixture",
+  });
+  writeSerialMismatchCaseScreenshotStatusEvidence("busy");
 };
 
 export const writeNativeManualWrongAppForegroundFixture = (candidatePath: string) => {
