@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-01T15:29:46.770Z",
+  "generatedAt": "2026-08-01T15:42:25.194Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "e2238ffd998fa80de7a22441a99a23cb869ee974326d00da347632938561ddad"
+      "sha256": "8886fbad99dd22dc93c25c2ee8a08300a5bcd62b8d039b51eb29876edd8c8f10"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "493e83bb3281d5400b9dc8f664548d6f3a4e8f84ef5ce63f5285cd78ed2354d2"
+      "sha256": "ede526e1d0ce5bd7ca30d703e2a7b7051016ee913b43bcbd62d30d18459d7b8e"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "d4e3fafc63ce872780752aa345f63c48d434e39053b2f5a9767624c0ca8ce8a9",
-    "lineCount": 273,
+    "sha256": "05433369549a843c2288ed0f28f634a39cd60af5e8001d7a5c27298e3032f94a",
+    "lineCount": 294,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -23,6 +23,14 @@
     "filters": [
       "CAPTURE_CASE_ID",
       "CAPTURE_LABEL_FILTER"
+    ],
+    "captureProvenanceChecklist": [
+      "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+      "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+      "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+      "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "6. Run native result readiness before apply; capture output alone is not completion evidence."
     ]
   },
   "caseCount": 8,
@@ -83,6 +91,7 @@
       "expectedMatchedCommandCount": 31,
       "exitCode": 0,
       "signal": null,
+      "provenanceChecklistPrinted": true,
       "stdoutTail": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
         "Capture: native-zoom-gesture / viewer-closed",
@@ -95,7 +104,7 @@
         "Capture: human-visual-review / native-visual-review-account-export",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
         "Matched command count: 31",
-        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+        "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
       "stderrTail": []
     },
@@ -107,6 +116,7 @@
       "expectedMatchedCommandCount": 9,
       "exitCode": 0,
       "signal": null,
+      "provenanceChecklistPrinted": true,
       "stdoutTail": [
         "Capture: native-backup-import / missing-manifest",
         "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
@@ -119,7 +129,7 @@
         "Case: native-zoom-gesture (4 commands)",
         "Case: human-visual-review (3 commands)",
         "Matched command count: 9",
-        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+        "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
       "stderrTail": []
     },
@@ -131,6 +141,7 @@
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
       "signal": null,
+      "provenanceChecklistPrinted": true,
       "stdoutTail": [
         "Case: native-pattern-generated-grid (2 commands)",
         "Case: native-pattern-downloaded-webp (2 commands)",
@@ -143,7 +154,7 @@
         "Case: native-zoom-gesture (4 commands)",
         "Case: human-visual-review (3 commands)",
         "Matched command count: 1",
-        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+        "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
       "stderrTail": []
     },
@@ -156,6 +167,7 @@
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
       "signal": null,
+      "provenanceChecklistPrinted": true,
       "stdoutTail": [
         "Case: native-pattern-generated-grid (2 commands)",
         "Case: native-pattern-downloaded-webp (2 commands)",
@@ -168,7 +180,7 @@
         "Case: native-zoom-gesture (4 commands)",
         "Case: human-visual-review (3 commands)",
         "Matched command count: 1",
-        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+        "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
       "stderrTail": []
     }
@@ -187,6 +199,7 @@
       "matchedCommandCountReported": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
+      "provenanceChecklistPrinted": true,
       "stdoutTail": [
         "> tsx scripts/capture-native-case-evidence.ts",
         "Native case evidence capture parameters valid: native-backup-import/corrupt-manifest.",
@@ -217,15 +230,16 @@
       "matchedCommandCountReported": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
+      "provenanceChecklistPrinted": true,
       "stdoutTail": [
-        "Case: native-backup-import (9 commands)",
-        "Case: native-export-share-sheets (4 commands)",
-        "Case: native-runtime-responsiveness (3 commands)",
-        "Capture: native-runtime-responsiveness / backup-export",
-        "Case: native-zoom-gesture (4 commands)",
-        "Case: human-visual-review (3 commands)",
-        "Matched command count: 1",
         "Preflighting matched native/manual capture commands before adb-backed execution.",
+        "Capture provenance checklist:",
+        "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+        "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+        "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+        "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+        "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "6. Run native result readiness before apply; capture output alone is not completion evidence.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-export.",
@@ -267,6 +281,7 @@
     "generated shell script preflights every matched command before adb-backed execution",
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
+    "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"

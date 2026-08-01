@@ -1161,6 +1161,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script preflights every matched command before adb-backed execution",
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
+  "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
@@ -5005,6 +5006,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
     filters: string[];
+    captureProvenanceChecklist: string[];
   };
   caseCount: number;
   commandCount: number;
@@ -5017,6 +5019,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     expectedMatchedCommandCount: number;
     exitCode: number;
     signal: NodeJS.Signals | null;
+    provenanceChecklistPrinted: boolean;
     stdoutTail: string[];
     stderrTail: string[];
   }>;
@@ -5029,6 +5032,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     matchedCommandCountReported: boolean;
     preflightStarted: boolean;
     stoppedBeforeAdbCapture: boolean;
+    provenanceChecklistPrinted: boolean;
     stdoutTail: string[];
     stderrTail: string[];
   }>;
@@ -10472,6 +10476,25 @@ assert.deepEqual(
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   "native manual capture script filters changed unexpectedly",
 );
+const expectedNativeManualCaptureProvenanceChecklist = [
+  "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+  "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+  "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+  "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+  "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+  "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+] as const;
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.script.captureProvenanceChecklist,
+  [...expectedNativeManualCaptureProvenanceChecklist],
+  "native manual capture script provenance checklist changed unexpectedly",
+);
+for (const checklistItem of expectedNativeManualCaptureProvenanceChecklist) {
+  assert(
+    nativeManualCaptureCommandScript.includes(checklistItem),
+    `native manual capture command script must print provenance checklist item: ${checklistItem}`,
+  );
+}
 assert.equal(
   nativeManualCaptureCommandsReport.caseCount,
   nativeManualExecutionQueueReport.totals.caseCount,
@@ -10552,6 +10575,10 @@ for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
     check.stdoutTail.some((line) => line.includes(`Matched command count: ${check.expectedMatchedCommandCount}`)),
     `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
   );
+  assert(
+    check.provenanceChecklistPrinted,
+    `${check.name} must surface capture provenance guidance in dry-run mode`,
+  );
   assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
 }
 assert.deepEqual(
@@ -10591,6 +10618,10 @@ for (const check of nativeManualCaptureCommandsReport.executionPreflightOnlyChec
   assert.equal(check.matchedCommandCountReported, true, `${check.name} must report matched command count`);
   assert.equal(check.preflightStarted, true, `${check.name} must preflight matched commands before adb-backed execution`);
   assert.equal(check.stoppedBeforeAdbCapture, true, `${check.name} must stop before adb capture in preflight-only mode`);
+  assert(
+    check.provenanceChecklistPrinted,
+    `${check.name} must surface capture provenance guidance before execution preflight`,
+  );
   assert(
     check.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
     `${check.name} must run native case evidence parameter preflight`,
@@ -10649,6 +10680,11 @@ assert(
     nativeManualCaptureCommandScript.includes("CAPTURE_VALIDATE_ONLY=1") &&
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&
+    nativeManualCaptureCommandScript.includes("Capture provenance checklist") &&
+    nativeManualCaptureCommandScript.includes("selected adb serial matches the device used for every artifact") &&
+    nativeManualCaptureCommandScript.includes("com.anonymous.bead_count is installed and foregrounded") &&
+    nativeManualCaptureCommandScript.includes("canonical case notes file") &&
+    nativeManualCaptureCommandScript.includes("capture output alone is not completion evidence") &&
     nativeManualCaptureCommandScript.includes("manual-native-results.json") &&
     nativeManualCaptureCommandScript.includes("must not be treated as completion evidence"),
   "native manual capture command script must be dry-run gated, filterable, preflighted, zero-match guarded, and keep completion boundary explicit",

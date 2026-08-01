@@ -60,6 +60,15 @@ const captureLabelFromCommand = (command: string) => {
 const commandRunsNativeCapture = (command: string) =>
   command.includes("npm run test:native-case-evidence") && command.includes("CAPTURE_LABEL=");
 const scriptCommandVariable = (index: number) => `COMMAND_${index + 1}`;
+const captureProvenanceChecklist = [
+  "Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+  "Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+  "Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+  "After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+  "Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+  "Run native result readiness before apply; capture output alone is not completion evidence.",
+] as const;
+const captureProvenanceChecklistLines = captureProvenanceChecklist.map((item, index) => `${index + 1}. ${item}`);
 
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 assert.equal(queueReport.passed, true, "native/manual capture command script requires a passing execution queue");
@@ -147,6 +156,8 @@ const scriptLines = [
   "",
   "preflight_matched_commands() {",
   "  echo \"Preflighting matched native/manual capture commands before adb-backed execution.\"",
+  "  echo \"Capture provenance checklist:\"",
+  ...captureProvenanceChecklistLines.map((item) => `  echo ${shellSingleQuote(item)}`),
   "  local command",
   "  for command in \"${MATCHED_COMMANDS[@]}\"; do",
   "    CAPTURE_VALIDATE_ONLY=1 bash -lc \"$command\"",
@@ -164,6 +175,8 @@ const scriptLines = [
   "      echo",
   "      echo \"Ready to capture: ${case_id:-unknown-case} / ${label:-unknown-label}\"",
   "      echo \"Command: $command\"",
+      "      echo \"Capture provenance checklist:\"",
+      ...captureProvenanceChecklistLines.map((item) => `      echo ${shellSingleQuote(item)}`),
   "      read -r -p \"Put the native app on the matching screen, then press Enter to run this capture.\" _",
   "    fi",
   "    bash -lc \"$command\"",
@@ -175,6 +188,8 @@ const scriptLines = [
   '  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"',
   '  echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"',
   '  echo "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"',
+  '  echo "Capture provenance checklist:"',
+  ...captureProvenanceChecklistLines.map((item) => `  echo ${shellSingleQuote(item)}`),
   `  echo "Command count: ${queueReport.allCaptureCommands.length}"`,
   "fi",
   "",
@@ -205,7 +220,7 @@ const scriptLines = [
   "  fi",
   "  execute_matched_commands",
   "fi",
-  "echo \"Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results.\"",
+  "echo \"Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results.\"",
   "",
 ];
 const scriptText = scriptLines.join("\n");
@@ -228,6 +243,9 @@ assert(
     scriptText.includes("No native/manual capture commands matched filters"),
   "capture command script must expose case and label filters, preflight execution, optional per-capture confirmation, and reject zero-match filters",
 );
+for (const checklistItem of captureProvenanceChecklist) {
+  assert(scriptText.includes(checklistItem), `capture command script must include provenance checklist item: ${checklistItem}`);
+}
 assert.equal(
   queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
   2,
@@ -288,6 +306,7 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
     ...check,
     exitCode: result.status,
     signal: result.signal,
+    provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
     stdoutTail: outputTail(result.stdout),
     stderrTail: outputTail(result.stderr),
   };
@@ -348,6 +367,7 @@ const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((chec
     matchedCommandCountReported: result.stdout.includes(`Matched command count: ${check.expectedMatchedCommandCount}`),
     preflightStarted: result.stdout.includes("Preflighting matched native/manual capture commands before adb-backed execution."),
     stoppedBeforeAdbCapture: result.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
+    provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
     stdoutTail: outputTail(result.stdout),
     stderrTail: outputTail(result.stderr),
   };
@@ -367,6 +387,7 @@ const report = {
     executionPreflightOnlyGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     perCaptureConfirmationGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
+    captureProvenanceChecklist: captureProvenanceChecklistLines,
   },
   caseCount: queueReport.totals.caseCount,
   commandCount: queueReport.allCaptureCommands.length,
@@ -404,6 +425,7 @@ const report = {
     "generated shell script preflights every matched command before adb-backed execution",
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
+    "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",

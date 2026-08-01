@@ -52,6 +52,13 @@ run_or_print() {
 
 preflight_matched_commands() {
   echo "Preflighting matched native/manual capture commands before adb-backed execution."
+  echo "Capture provenance checklist:"
+  echo '1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.'
+  echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'
+  echo '3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.'
+  echo '4. After capture, copy concrete observations into the canonical case notes file, not the notes template.'
+  echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
+  echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   local command
   for command in "${MATCHED_COMMANDS[@]}"; do
     CAPTURE_VALIDATE_ONLY=1 bash -lc "$command"
@@ -69,6 +76,13 @@ execute_matched_commands() {
       echo
       echo "Ready to capture: ${case_id:-unknown-case} / ${label:-unknown-label}"
       echo "Command: $command"
+      echo "Capture provenance checklist:"
+      echo '1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.'
+      echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'
+      echo '3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.'
+      echo '4. After capture, copy concrete observations into the canonical case notes file, not the notes template.'
+      echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
+      echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
       read -r -p "Put the native app on the matching screen, then press Enter to run this capture." _
     fi
     bash -lc "$command"
@@ -80,6 +94,13 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"
   echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"
   echo "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"
+  echo "Capture provenance checklist:"
+  echo '1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.'
+  echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'
+  echo '3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.'
+  echo '4. After capture, copy concrete observations into the canonical case notes file, not the notes template.'
+  echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
+  echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   echo "Command count: 31"
 fi
 
@@ -270,4 +291,4 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" == "1" ]]; then
   fi
   execute_matched_commands
 fi
-echo "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+echo "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
