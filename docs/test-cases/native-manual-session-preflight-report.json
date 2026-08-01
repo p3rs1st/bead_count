@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:00:20.423Z",
+  "generatedAt": "2026-08-01T14:08:06.985Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "8faf2efe30632937826689e921dcf5c62fdf04f47f2c4af0524996fe993415b8"
+      "sha256": "9a004a3284c60f6bfea15cf19777074e0adf9fe012414307e02ff17aadb2c1b6"
     },
     {
       "file": "package.json",
@@ -15,35 +15,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "b110a74dda3f977cfc018b79536ba35655c6d1ac78c1ede74c1339fcfe9d268a"
+      "sha256": "39cea15cbe21ea954b2c2f09b4a45ba948c3166f7e2c244d5688dad1a1c7b2f7"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "3c3ee1bd7256780bf45780a7c3d59132c59277a813f7ff4cf0c04331daa62745"
+      "sha256": "32d5ded156479f468d6d866a4b2fa50ea6cf884ce67eae60cce3b0c7edc90c19"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "baa12629d780198939647d6bfee41b2f667242865069b092080db6aeda8615a3"
+      "sha256": "235862b3d113a9f4fd912eb21c3cb27a0b4fb10005f068c9593ecc87f1ce11d1"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "dfb0df7758b46fd451916881f46db3cdbcaeab3000d348fa4ce41660664ed342"
+      "sha256": "b18a1851ddb384596023a0e1e8a8305b9a236f5c869b97dd25a01661b7bf1626"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "675294e4a5be40b812327b8968f501f1fa9a70a1fa6f77b76e9bc0e982ce101b"
+      "sha256": "70244a95f900559e0ccfae86ef686f8d4e8fda18b539a2de1176d9f68745bc2b"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "af29f36805a303c9ecd77c3eaab16f5f1ed29a10123764a75d5a1cc6dba4ea74"
+      "sha256": "e6fce9e28ea3073a20825643a1f70501267d629e5d3e936ef44fcf1b3aa5ba3b"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "eef2dc102237ae98d176199e8a279857ae24b79f0ecd95bae50f4962fa3cd6dd"
+      "sha256": "783ac9824d46605a10435b0dc0825910a87f7354332d005b7d07c3db8cd0bccd"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "0878814d6e500c3fd8d792ece1e39abafecbfb81b2620ad093ce7553b468f67d"
+      "sha256": "91410117446666c63c844660b43995192a1d7c9e79d4a849dfc4d3dc6f1fcc59"
     }
   ],
   "passed": true,
@@ -76,6 +76,70 @@
     "captureExecutionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "capturePreflightGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     "captureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"
+  },
+  "sessionCommands": {
+    "helper": {
+      "file": "docs/test-cases/native-manual-device-session.sh",
+      "generatorCommand": "npm run test:native-manual-session-script",
+      "preflightCommand": "npm run test:native-manual-session-preflight",
+      "executionGate": "RUN_NATIVE_SESSION=1",
+      "phaseVariable": "NATIVE_SESSION_PHASE",
+      "resultCandidateVariable": "MANUAL_NATIVE_RESULTS_PATH",
+      "allPhaseFinalizationGate": "RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1"
+    },
+    "commands": [
+      {
+        "phase": "plan",
+        "command": "bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": false,
+        "purpose": "Print the current native/manual status, session phases, and capture filters without executing device commands."
+      },
+      {
+        "phase": "prepare",
+        "command": "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Refresh device evidence, stage fixtures, launch the app, and refresh native/manual blocker reports after a device is connected."
+      },
+      {
+        "phase": "capture-preflight",
+        "command": "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Run adb-backed capture preflight without collecting the full evidence set."
+      },
+      {
+        "phase": "capture-interactive",
+        "command": "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Collect native/manual evidence with per-capture confirmation prompts."
+      },
+      {
+        "phase": "finalize",
+        "command": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": false,
+        "purpose": "Validate and apply a completed native/manual result candidate after real device execution."
+      },
+      {
+        "phase": "all",
+        "command": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Run prepare, interactive capture, and guarded finalization in one connected-device session."
+      }
+    ],
+    "recommendedConnectedDeviceSequence": [
+      "npm run test:native-manual-session-script",
+      "npm run test:native-manual-session-preflight",
+      "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
+    ],
+    "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "dryRunCommands": [
+      "npm run test:native-manual-session-script",
+      "bash docs/test-cases/native-manual-device-session.sh"
+    ],
+    "preflightCommand": "npm run test:native-manual-session-preflight",
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. They do not replace the required native/manual evidence files or completed result candidate."
   },
   "inputs": {
     "apk": {
@@ -279,6 +343,7 @@
     "device session preflight records current adb online-device state",
     "device session preflight requires the phase-gated session shell file and capture helper gates",
     "device session preflight verifies the APK and local fixture inputs exist before device execution",
+    "device session preflight mirrors the recommended phase-gated session commands from next actions",
     "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
     "device session preflight keeps completed-candidate and temporary result boundaries explicit",
     "device session preflight reports blocked status while no adb device is online"

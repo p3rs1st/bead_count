@@ -1195,6 +1195,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight records current adb online-device state",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
+  "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
@@ -1205,6 +1206,7 @@ const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "package.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -1213,6 +1215,7 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-mutated-session-execution-gate",
   "reject-ungated-session-shell-capture",
   "reject-ungated-session-shell-finalize",
+  "reject-stale-next-actions-session-sequence",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
 ] as const;
@@ -1220,6 +1223,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
   "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
+  "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier restores every mutated dependency report and generated shell",
@@ -5041,6 +5045,28 @@ const nativeManualSessionPreflightReport = JSON.parse(
     capturePreflightGate: string;
     captureConfirmationGate: string;
   };
+  sessionCommands: {
+    helper: {
+      file: string;
+      generatorCommand: string;
+      preflightCommand: string;
+      executionGate: string;
+      phaseVariable: string;
+      resultCandidateVariable: string;
+      allPhaseFinalizationGate: string;
+    };
+    commands: Array<{
+      phase: string;
+      command: string;
+      requiresConnectedDevice: boolean;
+      purpose: string;
+    }>;
+    recommendedConnectedDeviceSequence: string[];
+    guardedAllInOneCommand: string;
+    dryRunCommands: string[];
+    preflightCommand: string;
+    limitation: string;
+  };
   inputs: {
     apk: {
       path: string;
@@ -5129,6 +5155,7 @@ const nativeManualSessionPreflightNegativeReport = JSON.parse(
   restored: {
     sessionScript: boolean;
     sessionScriptReport: boolean;
+    nextActionsReport: boolean;
     fixtureStagingReport: boolean;
     cleanStateReport: boolean;
   };
@@ -10638,6 +10665,32 @@ assert.deepEqual(
   },
   "native manual session preflight gates must mirror session and capture helper reports",
 );
+assert.deepEqual(
+  nativeManualSessionPreflightReport.sessionCommands,
+  nativeManualNextActionsReport.recommendedSession,
+  "native manual session preflight session commands must mirror next-actions report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.sessionCommands.commands.map(({ phase, command, requiresConnectedDevice }) => ({
+    phase,
+    command,
+    requiresConnectedDevice,
+  })),
+  [...expectedNativeManualSessionCommandSummaries],
+  "native manual session preflight session commands must preserve the expected connected-device phases",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.sessionCommands.recommendedConnectedDeviceSequence,
+  [
+    "npm run test:native-manual-session-script",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  ],
+  "native manual session preflight must expose the phase-by-phase connected-device sequence",
+);
 assert.equal(nativeManualSessionPreflightReport.inputs.apk.presentNow, true, "native manual session preflight must keep APK input available");
 assert(nativeManualSessionPreflightReport.inputs.apk.bytesNow > 0, "native manual session preflight APK input must be non-empty");
 assert.equal(
@@ -10739,6 +10792,7 @@ assert.deepEqual(
   {
     sessionScript: true,
     sessionScriptReport: true,
+    nextActionsReport: true,
     fixtureStagingReport: true,
     cleanStateReport: true,
   },

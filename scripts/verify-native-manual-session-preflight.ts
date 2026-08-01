@@ -25,6 +25,28 @@ type NextActionsReport = {
     captureCommandCount: number;
     missingEvidence: number;
   };
+  recommendedSession: {
+    helper: {
+      file: string;
+      generatorCommand: string;
+      preflightCommand: string;
+      executionGate: string;
+      phaseVariable: string;
+      resultCandidateVariable: string;
+      allPhaseFinalizationGate: string;
+    };
+    commands: Array<{
+      phase: string;
+      command: string;
+      requiresConnectedDevice: boolean;
+      purpose: string;
+    }>;
+    recommendedConnectedDeviceSequence: string[];
+    guardedAllInOneCommand: string;
+    dryRunCommands: string[];
+    preflightCommand: string;
+    limitation: string;
+  };
 };
 
 type SessionScriptReport = {
@@ -172,6 +194,7 @@ const assertions = [
   "device session preflight records current adb online-device state",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
+  "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
@@ -219,6 +242,82 @@ assert.equal(cleanStateReport.passed, true, "session preflight requires a passin
 assert.equal(directBuildReport.passed, true, "session preflight requires a passing native direct build report");
 assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
 assert.equal(sessionScriptReport.script.file, "docs/test-cases/native-manual-device-session.sh");
+assert.deepEqual(
+  nextActionsReport.recommendedSession.helper,
+  {
+    file: sessionScriptReport.script.file,
+    generatorCommand: "npm run test:native-manual-session-script",
+    preflightCommand: "npm run test:native-manual-session-preflight",
+    executionGate: sessionScriptReport.script.executionGate,
+    phaseVariable: sessionScriptReport.script.phaseVariable,
+    resultCandidateVariable: "MANUAL_NATIVE_RESULTS_PATH",
+    allPhaseFinalizationGate: "RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1",
+  },
+  "session preflight requires next-actions to expose the phase-gated session helper controls",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.commands.map(({ phase, command, requiresConnectedDevice }) => ({
+    phase,
+    command,
+    requiresConnectedDevice,
+  })),
+  [
+    {
+      phase: "plan",
+      command: "bash docs/test-cases/native-manual-device-session.sh",
+      requiresConnectedDevice: false,
+    },
+    {
+      phase: "prepare",
+      command: "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      requiresConnectedDevice: true,
+    },
+    {
+      phase: "capture-preflight",
+      command: "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      requiresConnectedDevice: true,
+    },
+    {
+      phase: "capture-interactive",
+      command: "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      requiresConnectedDevice: true,
+    },
+    {
+      phase: "finalize",
+      command:
+        "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      requiresConnectedDevice: false,
+    },
+    {
+      phase: "all",
+      command:
+        "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      requiresConnectedDevice: true,
+    },
+  ],
+  "session preflight requires next-actions to expose the expected session phase commands",
+);
+assert(
+  nextActionsReport.recommendedSession.commands.every((command) => command.purpose.length > 0),
+  "session preflight requires next-actions session commands to include purpose text",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+  [
+    "npm run test:native-manual-session-script",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  ],
+  "session preflight requires next-actions to expose the phase-by-phase connected-device sequence",
+);
+assert.equal(
+  nextActionsReport.recommendedSession.guardedAllInOneCommand,
+  "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  "session preflight requires next-actions to expose the guarded all-in-one command",
+);
 const sessionShellPath = path.join(process.cwd(), sessionScriptReport.script.file);
 assert(existsSync(sessionShellPath), "session shell must exist");
 const sessionShell = readFileSync(sessionShellPath, "utf8");
@@ -365,6 +464,7 @@ const report = {
     capturePreflightGate: captureCommandsReport.script.executionPreflightOnlyGate,
     captureConfirmationGate: captureCommandsReport.script.perCaptureConfirmationGate,
   },
+  sessionCommands: nextActionsReport.recommendedSession,
   inputs: {
     apk: {
       path: directBuildApk.path,
@@ -441,6 +541,7 @@ assert.deepEqual(report.dependencyReports.cleanState.topLevelTempEntries, [], "s
 assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep APK input available");
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
 assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");
+assert.deepEqual(report.sessionCommands, nextActionsReport.recommendedSession, "session preflight must mirror next-actions session commands");
 if (report.status === "blocked_no_adb_device") {
   assert.equal(report.adb.onlineDeviceCount, 0, "blocked_no_adb_device must mean no current online adb devices");
 }

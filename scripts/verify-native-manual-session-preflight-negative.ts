@@ -24,6 +24,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-negative-report.json");
 const SESSION_SCRIPT = path.join(ARTIFACT_DIR, "native-manual-device-session.sh");
 const SESSION_SCRIPT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-script-report.json");
+const NEXT_ACTIONS_REPORT = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
 const FIXTURE_STAGING_REPORT = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
 const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
@@ -33,6 +34,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -41,6 +43,7 @@ const assertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
   "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
+  "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier restores every mutated dependency report and generated shell",
@@ -62,6 +65,7 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
 const originalTexts = {
   sessionScript: readFileSync(SESSION_SCRIPT, "utf8"),
   sessionScriptReport: readFileSync(SESSION_SCRIPT_REPORT, "utf8"),
+  nextActionsReport: readFileSync(NEXT_ACTIONS_REPORT, "utf8"),
   fixtureStagingReport: readFileSync(FIXTURE_STAGING_REPORT, "utf8"),
   cleanStateReport: readFileSync(CLEAN_STATE_REPORT, "utf8"),
   preflightReport: readFileSync(PREFLIGHT_REPORT, "utf8"),
@@ -69,6 +73,7 @@ const originalTexts = {
 const originalHashes = {
   sessionScript: sha256Path(SESSION_SCRIPT),
   sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT),
+  nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT),
   fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
   cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
   preflightReport: sha256Path(PREFLIGHT_REPORT),
@@ -77,6 +82,7 @@ const originalHashes = {
 const restoreInputs = () => {
   writeFileSync(SESSION_SCRIPT, originalTexts.sessionScript);
   writeFileSync(SESSION_SCRIPT_REPORT, originalTexts.sessionScriptReport);
+  writeFileSync(NEXT_ACTIONS_REPORT, originalTexts.nextActionsReport);
   writeFileSync(FIXTURE_STAGING_REPORT, originalTexts.fixtureStagingReport);
   writeFileSync(CLEAN_STATE_REPORT, originalTexts.cleanStateReport);
   writeFileSync(PREFLIGHT_REPORT, originalTexts.preflightReport);
@@ -179,6 +185,26 @@ try {
 
   negativeCases.push(
     runNegativeCase(
+      "reject-stale-next-actions-session-sequence",
+      "docs/test-cases/native-manual-next-actions-report.json",
+      "session preflight requires next-actions to expose the phase-by-phase connected-device sequence",
+      () => {
+        const report = readJson<any>(NEXT_ACTIONS_REPORT);
+        assert(
+          Array.isArray(report.recommendedSession?.recommendedConnectedDeviceSequence),
+          "next-actions report must contain recommended session sequence before mutation",
+        );
+        report.recommendedSession.recommendedConnectedDeviceSequence =
+          report.recommendedSession.recommendedConnectedDeviceSequence.filter(
+            (command: string) => !command.includes("capture-preflight"),
+          );
+        writeJson(NEXT_ACTIONS_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
       "reject-stale-fixture-hash",
       "docs/test-cases/native-fixture-staging-report.json",
       "local fixture inputs must match the fixture staging report",
@@ -211,12 +237,14 @@ assert.deepEqual(
   {
     sessionScript: sha256Path(SESSION_SCRIPT),
     sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT),
+    nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT),
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
   },
   {
     sessionScript: originalHashes.sessionScript,
     sessionScriptReport: originalHashes.sessionScriptReport,
+    nextActionsReport: originalHashes.nextActionsReport,
     fixtureStagingReport: originalHashes.fixtureStagingReport,
     cleanStateReport: originalHashes.cleanStateReport,
   },
@@ -240,6 +268,7 @@ const report = {
   restored: {
     sessionScript: sha256Path(SESSION_SCRIPT) === originalHashes.sessionScript,
     sessionScriptReport: sha256Path(SESSION_SCRIPT_REPORT) === originalHashes.sessionScriptReport,
+    nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT) === originalHashes.nextActionsReport,
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT) === originalHashes.fixtureStagingReport,
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT) === originalHashes.cleanStateReport,
   },
@@ -254,10 +283,10 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 5, "session preflight negative verifier must cover every planned negative case");
+assert.equal(report.caseCount, 6, "session preflight negative verifier must cover every planned negative case");
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true, true, true],
+  [true, true, true, true, true, true],
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(
@@ -265,6 +294,7 @@ assert.deepEqual(
   {
     sessionScript: true,
     sessionScriptReport: true,
+    nextActionsReport: true,
     fixtureStagingReport: true,
     cleanStateReport: true,
   },
