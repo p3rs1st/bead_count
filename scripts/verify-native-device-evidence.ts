@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawnSync, execFileSync } from "node:child_process";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
 
 type RunResult = {
@@ -119,7 +119,10 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const run = (command: string, timeout = 15000): RunResult => {
+const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runShell = (command: string, timeout = 15000): RunResult => {
   const result = spawnSync("bash", ["-lc", command], {
     cwd: process.cwd(),
     encoding: "utf8",
@@ -142,7 +145,6 @@ const run = (command: string, timeout = 15000): RunResult => {
   };
 };
 
-const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
 const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
   const result = spawnSync(command, args, {
     cwd: process.cwd(),
@@ -156,7 +158,7 @@ const runCommand = (command: string, args: string[], timeout = 15000): RunResult
   });
 
   return {
-    command: [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" "),
+    command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
     stdout: result.stdout,
@@ -164,6 +166,49 @@ const runCommand = (command: string, args: string[], timeout = 15000): RunResult
     stdoutTail: tail(result.stdout),
     stderrTail: tail(result.stderr),
   };
+};
+
+const runToFile = (command: string, args: string[], outputPath: string, timeout = 15000): RunResult => {
+  const printableCommand = `${commandString(command, args)} > ${outputPath}`;
+  try {
+    const stdout = execFileSync(command, args, {
+      cwd: process.cwd(),
+      encoding: "buffer",
+      timeout,
+      env: {
+        ...process.env,
+        ANDROID_HOME: SDK_ROOT,
+        ANDROID_SDK_ROOT: SDK_ROOT,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    writeFileSync(outputPath, stdout);
+    return {
+      command: printableCommand,
+      exitCode: 0,
+      signal: null,
+      stdout: "",
+      stderr: "",
+      stdoutTail: [],
+      stderrTail: [],
+    };
+  } catch (error) {
+    const result = error as {
+      status?: number | null;
+      signal?: NodeJS.Signals | null;
+      stdout?: Buffer | string;
+      stderr?: Buffer | string;
+    };
+    return {
+      command: printableCommand,
+      exitCode: result.status ?? null,
+      signal: result.signal ?? null,
+      stdout: Buffer.isBuffer(result.stdout) ? result.stdout.toString("utf8") : (result.stdout ?? ""),
+      stderr: Buffer.isBuffer(result.stderr) ? result.stderr.toString("utf8") : (result.stderr ?? ""),
+      stdoutTail: tail(Buffer.isBuffer(result.stdout) ? result.stdout.toString("utf8") : (result.stdout ?? "")),
+      stderrTail: tail(Buffer.isBuffer(result.stderr) ? result.stderr.toString("utf8") : (result.stderr ?? "")),
+    };
+  }
 };
 
 const fileFingerprintLines = (relativePath: string) => {
@@ -334,7 +379,7 @@ const uiHierarchyIsSubstantive = (info?: ArtifactInfo) =>
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const adbExists = existsSync(ADB);
-const adbDevicesResult = run(`${ADB} devices -l`);
+const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdout);
 const onlineDevices = adbDevices.filter((device) => device.state === "device");
 const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial;
@@ -375,7 +420,6 @@ const blockedReport: NativeDeviceEvidenceReport = {
 let report: NativeDeviceEvidenceReport = blockedReport;
 
 if (selectedSerial) {
-  const adbPrefix = `${ADB} -s ${selectedSerial}`;
   const shell = (command: string, timeout = 15000) => runCommand(ADB, ["-s", selectedSerial, "shell", command], timeout);
   const deviceProps = shell("getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi");
   const wmSize = shell("wm size");
@@ -385,9 +429,9 @@ if (selectedSerial) {
   const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
   const topActivity = shell("dumpsys activity top | head -120", 15000);
   const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
-  const logcat = run(`${adbPrefix} logcat -d -t 200 | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
+  const logcat = runShell(`${commandString(ADB, ["-s", selectedSerial, "logcat", "-d", "-t", "200"])} | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
   const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "current-screen.png");
-  const screenshot = run(`${adbPrefix} exec-out screencap -p > ${screenshotPath}`, 20000);
+  const screenshot = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], screenshotPath, 20000);
   const packageInstalled = /^package:/m.test(packagePath.stdout);
   const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
@@ -396,12 +440,12 @@ if (selectedSerial) {
   const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, "current-ui.xml");
   const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
   shell(`rm -f ${deviceUiHierarchyPath}`, 5000);
-  const uiDump = run(`${adbPrefix} shell uiautomator dump ${deviceUiHierarchyPath}`, 15000);
+  const uiDump = runCommand(ADB, ["-s", selectedSerial, "shell", "uiautomator", "dump", deviceUiHierarchyPath], 15000);
   const uiPull =
     uiDump.exitCode === 0
-      ? run(`${adbPrefix} pull ${deviceUiHierarchyPath} ${uiHierarchyRelativePath}`, 15000)
+      ? runCommand(ADB, ["-s", selectedSerial, "pull", deviceUiHierarchyPath, uiHierarchyRelativePath], 15000)
       : {
-          command: `${adbPrefix} pull ${deviceUiHierarchyPath} ${uiHierarchyRelativePath}`,
+          command: commandString(ADB, ["-s", selectedSerial, "pull", deviceUiHierarchyPath, uiHierarchyRelativePath]),
           exitCode: null,
           signal: null,
           stdout: "",
