@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T20:55:22.202Z",
+  "generatedAt": "2026-08-01T21:03:14.085Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "83857e6b8520a5ec2efd4ee84307bdc38170b9caee66570e35338b49f6adceca"
+      "sha256": "59ac22fc158c14f67bbae4259c52e681ff1be0cd4f43ea864b50715f4f27849c"
     },
     {
       "file": "package.json",
@@ -15,35 +15,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "2be02b77837fec977fa8144b6e9bf6ab5a4e8457a03d722c5774171051f18426"
+      "sha256": "3a3a00665565531d6001f32d7ff4017405d8de6ef92e4ce507e23c82dd7aeb5f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c296d04dfeb316d9a264352b82c30e14ad760f9b1c5f8c7530318e2e416176b1"
+      "sha256": "d3dafb312b656e6fa13d05aad9de1226709e060fb281398047eb1f78cad0833a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "b868c6579f1af0b8db94fd3fb976cf5ee383edca59ca96ddd615e20756245f71"
+      "sha256": "d7bd89d6d10e74e69449be258a3a65a84d20a5d21204a8d27fbc5db1dcb92edb"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "af5c183cd1e109d197bf48335a5e99e516aecfad90882c3011b150176070e969"
+      "sha256": "3d9883112744281c0c5a839827419f848f8fda82226aa364e9767bf1603a9d81"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8d848507acc52fb96a52ebaf014454db176c4ddf19b8e5727edb901806bbfce0"
+      "sha256": "df12723c337d00301ac6a656ba64b4dac7d978b95903e141b2d02d42f1ac5309"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "8adc456cc9a60443eff9ffd5ec3596b1c7dbbf04425834c5cf67070d398504a6"
+      "sha256": "3c428288dfa23e9f35ed3f6173a55e45c77ceced0ca92bbf73684121b0ef7f80"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "2ede8135d3d6e79e24fa3b894e01a2375e0c5681f882df9f310b4a364c05f78d"
+      "sha256": "98597875bef8adbdd61cf96c49e5022937607a979785b4babb6e2011175f7a07"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "1dd0cb8a9fbfaf829fcc96b2b1f9bea90cdc01f02d4b64ba1f54e6f3e945ecdf"
+      "sha256": "7f1cc713295818c23c53cea15db26c0ba1c88d031d6d238afc9e84eb89f4479f"
     }
   ],
   "passed": true,
@@ -78,6 +78,20 @@
     "captureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     "captureDeviceEvidenceGate": "npm run test:native-device-evidence",
     "captureDeviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady"
+  },
+  "androidSdkPathBootstrap": {
+    "sessionHelper": {
+      "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+      "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+      "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
+    },
+    "captureHelper": {
+      "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+      "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+      "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
+    },
+    "sessionShellContainsBootstrap": true,
+    "captureShellContainsBootstrap": true
   },
   "sessionCommands": {
     "helper": {
@@ -342,6 +356,11 @@
       "sha256": "f01d317e45c0e1a0ab8d459da61ae14282251278450187f3588a10ab9c8c6c83",
       "lineCount": 251,
       "defaultMode": "plan-only",
+      "androidSdkPathBootstrap": {
+        "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+        "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+        "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
+      },
       "prepareCommandCount": 5,
       "captureCommandCount": 31,
       "finalizationCommandCount": 8,
@@ -376,6 +395,15 @@
         }
       ]
     },
+    "captureHelper": {
+      "file": "docs/test-cases/native-manual-capture-commands.sh",
+      "defaultMode": "dry-run",
+      "androidSdkPathBootstrap": {
+        "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+        "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+        "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
+      }
+    },
     "fixtureStaging": {
       "status": "blocked",
       "fixturesReadyOnDevice": false,
@@ -409,6 +437,7 @@
     "device session preflight requires session parser negative checks before device execution",
     "device session preflight verifies the APK and local fixture inputs exist before device execution",
     "device session preflight mirrors the recommended phase-gated session commands from next actions",
+    "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
     "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
     "device session preflight keeps completed-candidate and temporary result boundaries explicit",
     "device session preflight reports blocked status while no adb device is online"

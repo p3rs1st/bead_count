@@ -1222,6 +1222,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
+  "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
@@ -5180,6 +5181,20 @@ const nativeManualSessionPreflightReport = JSON.parse(
     captureDeviceEvidenceGate: string;
     captureDeviceEvidenceReadyCheck: string;
   };
+  androidSdkPathBootstrap: {
+    sessionHelper: {
+      defaultAndroidSdkRoot: string;
+      defaultPlatformToolsPath: string;
+      behavior: string;
+    };
+    captureHelper: {
+      defaultAndroidSdkRoot: string;
+      defaultPlatformToolsPath: string;
+      behavior: string;
+    };
+    sessionShellContainsBootstrap: boolean;
+    captureShellContainsBootstrap: boolean;
+  };
   sessionCommands: {
     helper: {
       file: string;
@@ -5266,6 +5281,11 @@ const nativeManualSessionPreflightReport = JSON.parse(
       sha256: string;
       lineCount: number;
       defaultMode: string;
+      androidSdkPathBootstrap: {
+        defaultAndroidSdkRoot: string;
+        defaultPlatformToolsPath: string;
+        behavior: string;
+      };
       prepareCommandCount: number;
       captureCommandCount: number;
       finalizationCommandCount: number;
@@ -5274,6 +5294,15 @@ const nativeManualSessionPreflightReport = JSON.parse(
         exitCode: number | null;
         stderrTail: string[];
       }>;
+    };
+    captureHelper: {
+      file: string;
+      defaultMode: string;
+      androidSdkPathBootstrap: {
+        defaultAndroidSdkRoot: string;
+        defaultPlatformToolsPath: string;
+        behavior: string;
+      };
     };
     fixtureStaging: {
       status: string;
@@ -11347,6 +11376,16 @@ assert.deepEqual(
   "native manual session preflight gates must mirror session and capture helper reports",
 );
 assert.deepEqual(
+  nativeManualSessionPreflightReport.androidSdkPathBootstrap,
+  {
+    sessionHelper: nativeManualSessionScriptReport.script.androidSdkPathBootstrap,
+    captureHelper: nativeManualCaptureCommandsReport.script.androidSdkPathBootstrap,
+    sessionShellContainsBootstrap: true,
+    captureShellContainsBootstrap: true,
+  },
+  "native manual session preflight must expose Android SDK PATH bootstrap readiness for session and capture helpers",
+);
+assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands,
   nativeManualNextActionsReport.recommendedSession,
   "native manual session preflight session commands must mirror next-actions report",
@@ -11437,6 +11476,7 @@ assert.deepEqual(
     sha256: nativeManualSessionScriptReport.script.sha256,
     lineCount: nativeManualSessionScriptReport.script.lineCount,
     defaultMode: nativeManualSessionScriptReport.script.defaultMode,
+    androidSdkPathBootstrap: nativeManualSessionScriptReport.script.androidSdkPathBootstrap,
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
@@ -11447,6 +11487,15 @@ assert.deepEqual(
     })),
   },
   "native manual session preflight session summary must mirror session script report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.dependencyReports.captureHelper,
+  {
+    file: nativeManualCaptureCommandsReport.script.file,
+    defaultMode: nativeManualCaptureCommandsReport.script.defaultMode,
+    androidSdkPathBootstrap: nativeManualCaptureCommandsReport.script.androidSdkPathBootstrap,
+  },
+  "native manual session preflight capture helper summary must mirror capture helper report",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.dependencyReports.cleanState,

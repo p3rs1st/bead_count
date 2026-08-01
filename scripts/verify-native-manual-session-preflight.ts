@@ -65,6 +65,11 @@ type SessionScriptReport = {
     defaultMode: string;
     executionGate: string;
     phaseVariable: string;
+    androidSdkPathBootstrap: {
+      defaultAndroidSdkRoot: string;
+      defaultPlatformToolsPath: string;
+      behavior: string;
+    };
     phases: string[];
   };
   commandSummary: {
@@ -90,6 +95,11 @@ type CaptureCommandsReport = {
     executionGate: string;
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
+    androidSdkPathBootstrap: {
+      defaultAndroidSdkRoot: string;
+      defaultPlatformToolsPath: string;
+      behavior: string;
+    };
     deviceEvidenceGate: string;
     deviceEvidenceReadyCheck: string;
   };
@@ -212,6 +222,7 @@ const assertions = [
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
+  "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight reports blocked status while no adb device is online",
@@ -364,6 +375,9 @@ assert.equal(
 const sessionShellPath = path.join(process.cwd(), sessionScriptReport.script.file);
 assert(existsSync(sessionShellPath), "session shell must exist");
 const sessionShell = readFileSync(sessionShellPath, "utf8");
+const captureShellPath = path.join(process.cwd(), captureCommandsReport.script.file);
+assert(existsSync(captureShellPath), "capture helper shell must exist");
+const captureShell = readFileSync(captureShellPath, "utf8");
 assert.equal(
   createHash("sha256").update(sessionShell).digest("hex"),
   sessionScriptReport.script.sha256,
@@ -374,6 +388,33 @@ assert.equal(
   sessionScriptReport.script.lineCount,
   "session shell line count must match session script report",
 );
+const expectedAndroidSdkPathBootstrap = {
+  defaultAndroidSdkRoot: SDK_ROOT,
+  defaultPlatformToolsPath: path.join(SDK_ROOT, "platform-tools"),
+  behavior:
+    "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
+};
+assert.deepEqual(
+  sessionScriptReport.script.androidSdkPathBootstrap,
+  expectedAndroidSdkPathBootstrap,
+  "session preflight requires the session helper Android SDK PATH bootstrap report",
+);
+assert.deepEqual(
+  captureCommandsReport.script.androidSdkPathBootstrap,
+  expectedAndroidSdkPathBootstrap,
+  "session preflight requires the capture helper Android SDK PATH bootstrap report",
+);
+for (const [label, shellText] of [
+  ["session shell", sessionShell],
+  ["capture helper", captureShell],
+] as const) {
+  assert(
+    shellText.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`) &&
+      shellText.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
+      shellText.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"'),
+    `${label} must bootstrap Android SDK platform-tools onto PATH`,
+  );
+}
 const finalizeFunction = sessionShell.match(/run_finalize\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
 const allPhase = sessionShell.match(/\n  all\)\n(?<body>[\s\S]*?)\n    ;;/)?.groups?.body ?? "";
 assert(
@@ -553,6 +594,12 @@ const report = {
     captureDeviceEvidenceGate: captureCommandsReport.script.deviceEvidenceGate,
     captureDeviceEvidenceReadyCheck: captureCommandsReport.script.deviceEvidenceReadyCheck,
   },
+  androidSdkPathBootstrap: {
+    sessionHelper: sessionScriptReport.script.androidSdkPathBootstrap,
+    captureHelper: captureCommandsReport.script.androidSdkPathBootstrap,
+    sessionShellContainsBootstrap: true,
+    captureShellContainsBootstrap: true,
+  },
   sessionCommands: nextActionsReport.recommendedSession,
   resultCandidateSafety: {
     skeleton: {
@@ -603,6 +650,7 @@ const report = {
       sha256: sessionScriptReport.script.sha256,
       lineCount: sessionScriptReport.script.lineCount,
       defaultMode: sessionScriptReport.script.defaultMode,
+      androidSdkPathBootstrap: sessionScriptReport.script.androidSdkPathBootstrap,
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
@@ -611,6 +659,11 @@ const report = {
         exitCode: check.exitCode,
         stderrTail: check.stderrTail,
       })),
+    },
+    captureHelper: {
+      file: captureCommandsReport.script.file,
+      defaultMode: captureCommandsReport.script.defaultMode,
+      androidSdkPathBootstrap: captureCommandsReport.script.androidSdkPathBootstrap,
     },
     fixtureStaging: {
       status: fixtureStagingReport.status,
@@ -684,6 +737,16 @@ assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep AP
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
 assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");
 assert.deepEqual(report.sessionCommands, nextActionsReport.recommendedSession, "session preflight must mirror next-actions session commands");
+assert.deepEqual(
+  report.androidSdkPathBootstrap,
+  {
+    sessionHelper: expectedAndroidSdkPathBootstrap,
+    captureHelper: expectedAndroidSdkPathBootstrap,
+    sessionShellContainsBootstrap: true,
+    captureShellContainsBootstrap: true,
+  },
+  "session preflight must expose Android SDK PATH bootstrap readiness",
+);
 if (report.status === "blocked_no_adb_device") {
   assert.equal(report.adb.onlineDeviceCount, 0, "blocked_no_adb_device must mean no current online adb devices");
 }
