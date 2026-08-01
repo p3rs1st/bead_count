@@ -137,6 +137,28 @@ const missingVideoResults = videoCommands.map((command) => {
   };
 });
 
+const rejectedCommandInputs = [
+  {
+    name: "unknown-env-assignment",
+    command: `UNEXPECTED_ENV=1 ${queueReport.allCaptureCommands[0]}`,
+    expectedError: "capture command env assignment is not allowed: UNEXPECTED_ENV",
+  },
+] as const;
+const rejectedCommandResults = rejectedCommandInputs.map((input) => {
+  let matchedError = "";
+  try {
+    parseCaptureCommand(input.command);
+  } catch (error) {
+    matchedError = error instanceof Error ? error.message : String(error);
+  }
+  assert(matchedError.includes(input.expectedError), `${input.name} must reject invalid capture command: ${matchedError}`);
+  return {
+    name: input.name,
+    command: input.command,
+    matchedError,
+  };
+});
+
 const positiveResultByCommand = new Map(positiveResults.map((result) => [result.command, result]));
 const caseCoverage = queueReport.caseQueue.map((manualCase) => {
   const casePositiveResults = manualCase.allCaptureCommands.map((command) => {
@@ -194,6 +216,7 @@ const report = {
   caseCoverage,
   positiveResults,
   missingVideoResults,
+  rejectedCommandResults,
   preservedReport: {
     file: path.relative(process.cwd(), CAPTURE_REPORT_PATH),
     sha256: captureReportBeforeSha256,

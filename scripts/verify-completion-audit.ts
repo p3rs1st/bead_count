@@ -5886,6 +5886,11 @@ const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-ca
     stdoutTail: string[];
     stderrTail: string[];
   }>;
+  rejectedCommandResults: Array<{
+    name: string;
+    command: string;
+    matchedError: string;
+  }>;
   preservedReport: {
     file: string;
     sha256: string;
@@ -9071,6 +9076,21 @@ for (const result of nativeCaseEvidenceQueuePreflightReport.missingVideoResults)
     `${caseId}/${label} missing-video preflight must record rejecting process stderr`,
   );
 }
+assert.deepEqual(
+  nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults.map((result) => result.name),
+  ["unknown-env-assignment"],
+  "native case evidence queue preflight rejected command checks changed unexpectedly",
+);
+assert(
+  nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults[0]?.command.startsWith("UNEXPECTED_ENV=1 "),
+  "native case evidence queue preflight must exercise an unknown env assignment",
+);
+assert(
+  nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults[0]?.matchedError.includes(
+    "capture command env assignment is not allowed: UNEXPECTED_ENV",
+  ),
+  "native case evidence queue preflight must reject unknown env assignments before execution",
+);
 assert.equal(
   nativeCaseEvidenceQueuePreflightReport.preservedReport.file,
   "docs/test-cases/native-case-evidence-capture-report.json",
