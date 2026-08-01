@@ -114,8 +114,11 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const run = (command: string, timeout = 15000): RunResult => {
-  const result = spawnSync("bash", ["-lc", command], {
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
+  const result = spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout,
@@ -126,7 +129,7 @@ const run = (command: string, timeout = 15000): RunResult => {
     },
   });
   return {
-    command,
+    command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
     stdout: result.stdout,
@@ -158,7 +161,7 @@ const fixtureStatus = fixtures.map((fixture) => {
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const adbExists = existsSync(ADB);
-const adbDevices = adbExists ? run(`${ADB} devices -l`) : run("printf 'adb missing\n'");
+const adbDevices = adbExists ? runCommand(ADB, ["devices", "-l"]) : runCommand("printf", ["adb missing\n"]);
 const onlineDevices = adbExists ? parseOnlineDevices(adbDevices.stdout) : [];
 const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial || "";
 const missingFixtures = fixtureStatus.filter((fixture) => !fixture.present || fixture.bytes <= 0);
@@ -189,10 +192,9 @@ if (!adbExists) {
   result = "no_adb_device_online_for_native_fixture_staging";
   reason = "No adb device is currently online, so native fixture files were not pushed.";
 } else {
-  const adbPrefix = `${ADB} -s ${selectedSerial}`;
-  mkdirResult = run(`${adbPrefix} shell mkdir -p ${DEVICE_DIR}`, 15000);
+  mkdirResult = runCommand(ADB, ["-s", selectedSerial, "shell", "mkdir", "-p", DEVICE_DIR], 15000);
   for (const fixture of fixtureStatus) {
-    const push = run(`${adbPrefix} push ${fixture.localPath} ${fixture.devicePath}`, 30000);
+    const push = runCommand(ADB, ["-s", selectedSerial, "push", fixture.localPath, fixture.devicePath], 30000);
     pushResults.push({
       id: fixture.id,
       devicePath: fixture.devicePath,
