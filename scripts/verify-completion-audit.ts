@@ -1194,6 +1194,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
+  "generated session shell rejects malformed session gate values before phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -11166,7 +11167,7 @@ assert(
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.parserNegativeChecks.map((check) => check.name),
-  ["unsupported-command", "duplicate-env-assignment"],
+  ["unsupported-command", "duplicate-env-assignment", "invalid-session-gate", "invalid-finalize-gate"],
   "native manual session parser negative checks changed unexpectedly",
 );
 assert(
@@ -11181,12 +11182,32 @@ assert(
     ?.stderrTail.some((line) => line.includes("Session command env assignment is duplicated")),
   "native manual session parser must reject duplicate env assignments",
 );
+assert(
+  nativeManualSessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "invalid-session-gate")
+    ?.stderrTail.some((line) =>
+      line.includes("Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION=true"),
+    ),
+  "native manual session parser must reject malformed RUN_NATIVE_SESSION gates",
+);
+assert(
+  nativeManualSessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "invalid-finalize-gate")
+    ?.stderrTail.some((line) =>
+      line.includes("Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=true"),
+    ),
+  "native manual session parser must reject malformed finalization gates",
+);
 for (const check of nativeManualSessionScriptReport.parserNegativeChecks) {
   assert.notEqual(check.exitCode, 0, `native manual session parser negative check must fail: ${check.name}`);
 }
 assert(
   nativeManualSessionScript.includes("RUN_NATIVE_SESSION:-0") &&
     nativeManualSessionScript.includes("NATIVE_SESSION_PHASE") &&
+    nativeManualSessionScript.includes("validate_session_gates") &&
+    nativeManualSessionScript.includes("validate_optional_session_gate RUN_NATIVE_SESSION") &&
+    nativeManualSessionScript.includes("validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
+    nativeManualSessionScript.includes("Native/manual session gate must be unset, 0, or 1") &&
     nativeManualSessionScript.includes("run_command") &&
     nativeManualSessionScript.includes("run_parsed_command") &&
     nativeManualSessionScript.includes("allowed_session_env_name") &&

@@ -101,6 +101,7 @@ const assertions = [
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
+  "generated session shell rejects malformed session gate values before phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -180,6 +181,20 @@ const sessionLines = [
   'cd "$REPO_ROOT"',
   "",
   'PHASE="${NATIVE_SESSION_PHASE:-plan}"',
+  "",
+  "validate_optional_session_gate() {",
+  "  local name=\"$1\"",
+  "  local value=\"${!name:-}\"",
+  "  if [[ -n \"$value\" && \"$value\" != \"0\" && \"$value\" != \"1\" ]]; then",
+  "    echo \"Native/manual session gate must be unset, 0, or 1: $name=$value\" >&2",
+  "    return 1",
+  "  fi",
+  "}",
+  "",
+  "validate_session_gates() {",
+  "  validate_optional_session_gate RUN_NATIVE_SESSION",
+  "  validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE",
+  "}",
   "",
   "run_command() {",
   "  local command=\"$1\"",
@@ -353,6 +368,8 @@ const sessionLines = [
   ),
   "}",
   "",
+  "validate_session_gates",
+  "",
   "case \"$PHASE\" in",
   "  plan)",
   "    print_plan",
@@ -502,6 +519,26 @@ const unknownPhase = runSessionScript({ NATIVE_SESSION_PHASE: "unknown" });
 assert.notEqual(unknownPhase.status, 0, "session script must reject unknown phases");
 assert(unknownPhase.stderr.includes("Unknown NATIVE_SESSION_PHASE"), "session script unknown phase error changed");
 
+const invalidSessionGate = runSessionScript({ RUN_NATIVE_SESSION: "true" });
+assert.notEqual(invalidSessionGate.status, 0, "session script must reject malformed RUN_NATIVE_SESSION values");
+assert(
+  invalidSessionGate.stderr.includes("Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION=true"),
+  "session script malformed RUN_NATIVE_SESSION rejection message changed",
+);
+
+const invalidFinalizeGate = runSessionScript({ RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE: "true" });
+assert.notEqual(
+  invalidFinalizeGate.status,
+  0,
+  "session script must reject malformed RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE values",
+);
+assert(
+  invalidFinalizeGate.stderr.includes(
+    "Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=true",
+  ),
+  "session script malformed RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE rejection message changed",
+);
+
 const runMutatedSessionScript = (
   name: string,
   mutate: (script: string) => string,
@@ -641,6 +678,18 @@ const report = {
       exitCode: duplicateEnvAssignment.status,
       stdoutTail: outputTail(duplicateEnvAssignment.stdout),
       stderrTail: outputTail(duplicateEnvAssignment.stderr),
+    },
+    {
+      name: "invalid-session-gate",
+      exitCode: invalidSessionGate.status,
+      stdoutTail: outputTail(invalidSessionGate.stdout),
+      stderrTail: outputTail(invalidSessionGate.stderr),
+    },
+    {
+      name: "invalid-finalize-gate",
+      exitCode: invalidFinalizeGate.status,
+      stdoutTail: outputTail(invalidFinalizeGate.stdout),
+      stderrTail: outputTail(invalidFinalizeGate.stderr),
     },
   ],
   assertions,

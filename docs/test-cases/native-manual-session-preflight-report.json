@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T20:00:31.615Z",
+  "generatedAt": "2026-08-01T20:12:42.727Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "70da706e063b4f0b5cad4eb44803c9487e7d122383c4f2cc2b37926f6688475d"
+      "sha256": "83857e6b8520a5ec2efd4ee84307bdc38170b9caee66570e35338b49f6adceca"
     },
     {
       "file": "package.json",
@@ -11,39 +11,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "f569ecc54d00669e4939918e37e3f0e290cba656de2ee06a045189213950116c"
+      "sha256": "adbe7c38429b7f75578e1fdb8d6b19afc9a2c840262e52574a15a29194274674"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "589b057261ae36b51184abca8a9366afcb51a60b593e4e1b3c384f0943ed6075"
+      "sha256": "31a9dc7eb48cfa0e3540142a32a2a20bd9153df4ca49480bf3c42bf0d8a0ccc0"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "00f7a8810a66cd3ad7918877c8d555abda1f5383356c7dd58b94f7ff153f1d5a"
+      "sha256": "25a890a74d02d7a1aca9fbbdff84cdb5966df0fd3a3066a382f64d5939ae781f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "39d7cc31b4205528c878aac9f17b53bb652abaee97bd359f9e02758d359c1d15"
+      "sha256": "8ca7b21a725bd74257d639db660712bc3e719c5c7ae15c22a4ec8b42f917eee7"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "7f18f52a38c9607104ff2bbd1de3564a8f3d799eeedebf658defb553d184169c"
+      "sha256": "caec8f1c8d3d27f03382c503bdf2a04250fa32ccebaccfa24ac67a13ecd5fb22"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "a108e149daeca19b17d08b7c54622c39538dfad053005883ab128552b750efa3"
+      "sha256": "dcc5bc87bbf6069e4224e34b0f874602c62f2b5900b3c4647628fcabf32325dc"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "614b1f8c61c7a572f838d120aad07ca893ff0d15f6d3e6dc49d7bcd71590692d"
+      "sha256": "935e36cb82417547d8b915c80af75a3df6922f2a2a9e6bfdca8271bfbac5a736"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "864a80a3ff57733c0042a0be5bc9daa4a5b3935806b99b3b6260f47633d04461"
+      "sha256": "1be373371d0db5e17ade3fd58c3ce1b0aadc53268c79b5338de34e9ac576bcce"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "5cd23eca486bc14843a81220ccd4db6db31cdc7cd488ea925566fd393ceaf9b1"
+      "sha256": "19c5b8630824d3ba41b9866e4ffd0a20feb4ed550b810b4307df08b42af03823"
     }
   ],
   "passed": true,
@@ -339,8 +339,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "f569ecc54d00669e4939918e37e3f0e290cba656de2ee06a045189213950116c",
-      "lineCount": 225,
+      "sha256": "adbe7c38429b7f75578e1fdb8d6b19afc9a2c840262e52574a15a29194274674",
+      "lineCount": 241,
       "defaultMode": "plan-only",
       "prepareCommandCount": 5,
       "captureCommandCount": 31,
@@ -358,6 +358,20 @@
           "exitCode": 1,
           "stderrTail": [
             "Session command env assignment is duplicated: RUN_NATIVE_CAPTURE_COMMANDS"
+          ]
+        },
+        {
+          "name": "invalid-session-gate",
+          "exitCode": 1,
+          "stderrTail": [
+            "Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION=true"
+          ]
+        },
+        {
+          "name": "invalid-finalize-gate",
+          "exitCode": 1,
+          "stderrTail": [
+            "Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=true"
           ]
         }
       ]

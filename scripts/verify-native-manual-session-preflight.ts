@@ -379,6 +379,10 @@ const allPhase = sessionShell.match(/\n  all\)\n(?<body>[\s\S]*?)\n    ;;/)?.gro
 assert(
   sessionShell.includes("RUN_NATIVE_SESSION:-0") &&
     sessionShell.includes("NATIVE_SESSION_PHASE") &&
+    sessionShell.includes("validate_session_gates") &&
+    sessionShell.includes("validate_optional_session_gate RUN_NATIVE_SESSION") &&
+    sessionShell.includes("validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
+    sessionShell.includes("Native/manual session gate must be unset, 0, or 1") &&
     sessionShell.includes("manual-native-results.json") &&
     sessionShell.includes("npm run test:native-manual-result-entry-checklist") &&
     sessionShell.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
@@ -414,7 +418,7 @@ assert.deepEqual(sessionScriptReport.script.phases, [
 ]);
 assert.deepEqual(
   sessionScriptReport.parserNegativeChecks.map((check) => check.name),
-  ["unsupported-command", "duplicate-env-assignment"],
+  ["unsupported-command", "duplicate-env-assignment", "invalid-session-gate", "invalid-finalize-gate"],
   "session preflight requires session parser negative checks",
 );
 assert(
@@ -428,6 +432,22 @@ assert(
     .find((check) => check.name === "duplicate-env-assignment")
     ?.stderrTail.some((line) => line.includes("Session command env assignment is duplicated")),
   "session preflight requires duplicate-env parser rejection evidence",
+);
+assert(
+  sessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "invalid-session-gate")
+    ?.stderrTail.some((line) =>
+      line.includes("Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION=true"),
+    ),
+  "session preflight requires invalid RUN_NATIVE_SESSION gate rejection evidence",
+);
+assert(
+  sessionScriptReport.parserNegativeChecks
+    .find((check) => check.name === "invalid-finalize-gate")
+    ?.stderrTail.some((line) =>
+      line.includes("Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=true"),
+    ),
+  "session preflight requires invalid finalization gate rejection evidence",
 );
 for (const check of sessionScriptReport.parserNegativeChecks) {
   assert.notEqual(check.exitCode, 0, `session preflight parser negative check must fail: ${check.name}`);

@@ -10,6 +10,20 @@ cd "$REPO_ROOT"
 
 PHASE="${NATIVE_SESSION_PHASE:-plan}"
 
+validate_optional_session_gate() {
+  local name="$1"
+  local value="${!name:-}"
+  if [[ -n "$value" && "$value" != "0" && "$value" != "1" ]]; then
+    echo "Native/manual session gate must be unset, 0, or 1: $name=$value" >&2
+    return 1
+  fi
+}
+
+validate_session_gates() {
+  validate_optional_session_gate RUN_NATIVE_SESSION
+  validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE
+}
+
 run_command() {
   local command="$1"
   shift || true
@@ -188,6 +202,8 @@ run_finalize() {
   run_command 'npm run test:completion-audit'
   run_command 'git diff --check'
 }
+
+validate_session_gates
 
 case "$PHASE" in
   plan)

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T20:00:28.770Z",
+  "generatedAt": "2026-08-01T20:12:39.867Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "e57f4fe23c3d817811736edab5ae4927bec5ed2e2b4b4b29a30a2f00442eb91f"
+      "sha256": "ae22f889c87c86e5b5dee15e61ac3a069963c465172c5618d63eaa350237ed14"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "00f7a8810a66cd3ad7918877c8d555abda1f5383356c7dd58b94f7ff153f1d5a"
+      "sha256": "25a890a74d02d7a1aca9fbbdff84cdb5966df0fd3a3066a382f64d5939ae781f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "39d7cc31b4205528c878aac9f17b53bb652abaee97bd359f9e02758d359c1d15"
+      "sha256": "8ca7b21a725bd74257d639db660712bc3e719c5c7ae15c22a4ec8b42f917eee7"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "f569ecc54d00669e4939918e37e3f0e290cba656de2ee06a045189213950116c",
-    "lineCount": 225,
+    "sha256": "adbe7c38429b7f75578e1fdb8d6b19afc9a2c840262e52574a15a29194274674",
+    "lineCount": 241,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -198,6 +198,22 @@
       "stderrTail": [
         "Session command env assignment is duplicated: RUN_NATIVE_CAPTURE_COMMANDS"
       ]
+    },
+    {
+      "name": "invalid-session-gate",
+      "exitCode": 1,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION=true"
+      ]
+    },
+    {
+      "name": "invalid-finalize-gate",
+      "exitCode": 1,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=true"
+      ]
     }
   ],
   "assertions": [
@@ -207,6 +223,7 @@
     "generated session shell rejects unsupported or duplicated parsed commands before execution",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
+    "generated session shell rejects malformed session gate values before phase execution",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
