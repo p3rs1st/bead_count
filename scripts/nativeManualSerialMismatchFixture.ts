@@ -38,6 +38,7 @@ const DEVICE_EVIDENCE_REPO_DIR = "docs/test-cases/native-device-evidence";
 const DRAFT_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const CASE_ID = "native-pattern-generated-grid";
+const RUNTIME_CASE_ID = "native-runtime-responsiveness";
 const MEDIA_SERIAL = "emulator-5554";
 const FOREGROUND_SERIAL = "emulator-5580";
 const APP_SOURCE_FINGERPRINT_FILES = [
@@ -166,6 +167,11 @@ const writeFlatPng = (filePath: string) => {
     Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", deflateSync(Buffer.concat(rows))), pngChunk("IEND", Buffer.alloc(0))]),
   );
 };
+const writeInvalidMp4 = (filePath: string) => {
+  rememberEvidencePath(filePath);
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  writeFileSync(filePath, Buffer.concat([Buffer.from("not-real-mp4-evidence\n", "ascii"), Buffer.alloc(2048, 2)]));
+};
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const buildAppSourceFingerprint = () => {
   const hash = createHash("sha256");
@@ -224,6 +230,37 @@ const writeUiHierarchyStatusEvidence = (relativePath: string, serial = MEDIA_SER
     "stderr:",
   ]);
 };
+const writeScreenrecordStatusEvidence = (relativePath: string, serial = MEDIA_SERIAL) => {
+  const devicePath = `/sdcard/Download/bead-count-test-fixtures/${path.basename(relativePath)}`;
+  writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenrecord-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell screenrecord --time-limit 8 ${devicePath}`,
+    "exitCode=0",
+    "signal=null",
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} pull ${devicePath} ${relativePath}`,
+    "pullExitCode=0",
+    "pullSignal=null",
+    ...outputFingerprintLines(relativePath),
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+};
+const writeGfxinfoEvidence = (relativePath: string, serial = MEDIA_SERIAL) =>
+  writeTextEvidence(relativePath, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys gfxinfo com.anonymous.bead_count`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "Profile data in ms:",
+    "Stats since: 123456789ns",
+    "Total frames rendered: 120",
+    "Janky frames: 0 (0.00%)",
+    "Draw Prepare Process Execute",
+    "",
+    "stderr:",
+  ]);
 const writeBaseScreenshotStatusEvidence = () =>
   writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/screenshot-status.txt`, [
     `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} exec-out screencap -p > ${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`,
@@ -285,6 +322,26 @@ const writeCaseCaptureEvidence = (label: string, foregroundSerial = FOREGROUND_S
   writeForegroundEvidence(mediaPath, foregroundSerial);
   writeUiHierarchyEvidence(uiPath, `${CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath);
+};
+const writeRuntimeScreenshotEvidence = (label: string, serial = MEDIA_SERIAL) => {
+  const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}.png`;
+  const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
+  writeSubstantivePng(path.join(process.cwd(), mediaPath));
+  writeScreenshotStatusEvidence(mediaPath, serial);
+  writeForegroundEvidence(mediaPath, serial);
+  writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
+  writeUiHierarchyStatusEvidence(uiPath, serial);
+  writeGfxinfoEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-gfxinfo.txt`, serial);
+};
+const writeRuntimeInvalidVideoEvidence = (label: string, serial = MEDIA_SERIAL) => {
+  const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}.mp4`;
+  const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
+  writeInvalidMp4(path.join(process.cwd(), mediaPath));
+  writeScreenrecordStatusEvidence(mediaPath, serial);
+  writeForegroundEvidence(mediaPath, serial);
+  writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
+  writeUiHierarchyStatusEvidence(uiPath, serial);
+  writeGfxinfoEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-gfxinfo.txt`, serial);
 };
 const writeBaseEvidence = () => {
   writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`, [
@@ -389,11 +446,7 @@ const collectTemporaryEvidencePaths = () =>
   ].map((relativePath) => path.join(process.cwd(), relativePath));
 
 export const cleanupNativeManualSerialMismatchFixture = () => {
-  for (const absolutePath of collectTemporaryEvidencePaths()) {
-    if (!originalEvidence.has(absolutePath)) {
-      continue;
-    }
-    const original = originalEvidence.get(absolutePath);
+  for (const [absolutePath, original] of originalEvidence) {
     if (original === null || original === undefined) {
       rmSync(absolutePath, { force: true });
     } else {
@@ -402,6 +455,22 @@ export const cleanupNativeManualSerialMismatchFixture = () => {
     }
   }
   originalEvidence.clear();
+};
+
+const writeRuntimeCaseNotes = (result: ManualResult, fingerprint: string) => {
+  writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-notes.txt`, [
+    "Tester: negative verifier",
+    "Executed at: 2026-07-30T00:02:00Z",
+    `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision invalid-video-negative-fixture, build debug invalid-video-negative-fixture, App source fingerprint: ${fingerprint}`,
+    "Evidence reviewed: base adb/device screenshots plus responsiveness screenshots, screenrecord, UI hierarchy, and gfxinfo evidence.",
+    "Recognition, backup import, and backup export responsiveness were observed. Busy state appeared, conflicting buttons were disabled, completion feedback appeared, and the observed delay duration was under 2 seconds for each action.",
+    "Reviewed evidence files:",
+    ...result.evidence,
+    ...(result.requiredEvidenceChecklist ?? []),
+    ...(result.requiredStepChecklist ?? []),
+    ...(result.expectedResultChecklist ?? []),
+    ...(result.requiredOutcomeNotes ?? []).map((note, index) => `Q${index + 1}: ${note}`),
+  ]);
 };
 
 const writeNativeManualNegativeFixture = (candidatePath: string, options: NegativeFixtureOptions) => {
@@ -673,4 +742,42 @@ export const writeNativeManualFlatScreenshotFixture = (candidatePath: string) =>
     build: "debug flat-screenshot-negative-fixture",
     flatPngEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
   });
+};
+
+export const writeNativeManualInvalidVideoFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+  writeRuntimeScreenshotEvidence("recognition");
+  writeRuntimeScreenshotEvidence("backup-import");
+  writeRuntimeInvalidVideoEvidence("backup-export");
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  assert(draftResult, `${RUNTIME_CASE_ID} draft result is missing`);
+  assert(targetResult, `${RUNTIME_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision invalid-video-negative-fixture, build debug invalid-video-negative-fixture, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord MP4 content is invalid.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:02:00Z/2026-07-30T00:03:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:02:00Z",
+    environment: passedEnvironment,
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the backup-export screenrecord MP4 is invalid.",
+  } satisfies ManualResult);
+  writeRuntimeCaseNotes(targetResult, fingerprint);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
 };
