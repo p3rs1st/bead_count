@@ -460,18 +460,24 @@ for (const command of requiredCommands) {
 }
 const sessionPreflightIndex = runbook.indexOf("npm run test:native-manual-session-preflight");
 assert(sessionPreflightIndex > -1, "runbook must reference the native/manual session preflight command");
-for (const command of [
+const sessionPreflightIndexes = Array.from(runbook.matchAll(/npm run test:native-manual-session-preflight/g)).map(
+  (match) => match.index ?? -1,
+);
+const sessionPrepareIndex = runbook.indexOf(
   "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+);
+const sessionCapturePreflightIndex = runbook.indexOf(
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
-]) {
-  assert(
-    sessionPreflightIndex < runbook.indexOf(command),
-    `runbook must place session preflight before device-executing session command: ${command}`,
-  );
-}
+);
+assert(sessionPreflightIndexes.length >= 2, "runbook must include both pre-prepare and post-prepare session preflight commands");
+assert(
+  sessionPreflightIndexes.some((index) => index > -1 && index < sessionPrepareIndex),
+  "runbook must place a session preflight before the prepare phase",
+);
+assert(
+  sessionPreflightIndexes.some((index) => index > sessionPrepareIndex && index < sessionCapturePreflightIndex),
+  "runbook must place a session preflight after prepare and before capture preflight",
+);
 
 const requiredLiterals = [
   "com.anonymous.bead_count",
@@ -489,8 +495,11 @@ const requiredLiterals = [
   "waits for Enter so the tester can put the native app on the matching screen before each adb-backed capture",
   "Use the phase-gated session helper when you want one resumable entry point for preparation, capture, and result finalization",
   "The default session helper invocation prints the current plan without running adb commands",
-  "Run `npm run test:native-manual-session-preflight` after regenerating the session helper and before any `RUN_NATIVE_SESSION=1` phase",
-  "missing APK, fixture, adb, clean-state, or stale session inputs fail before device execution starts",
+  "Run `npm run test:native-manual-session-preflight` after regenerating the session helper and before the `prepare` phase",
+  "missing local APK, fixture inputs, adb binary, clean-state, or stale session inputs fail before device execution starts",
+  "After `prepare` refreshes device evidence, fixture staging, and app launch reports for the selected target",
+  "rerun `npm run test:native-manual-session-preflight` before capture",
+  "that second pass is the device-readiness gate and should report `ready_for_native_manual_capture` before `capture-preflight` or `capture-interactive`",
   "The generated native/manual helper scripts bootstrap `/data00/home/liucaiyu/Android/Sdk/platform-tools` onto `PATH` before adb-backed phases",
   "this runbook uses `adb` as the execution command",
   "The session plan also prints the result-entry checklist command and artifact paths",

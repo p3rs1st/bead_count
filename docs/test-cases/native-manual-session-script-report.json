@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:12:10.141Z",
+  "generatedAt": "2026-08-01T22:21:52.943Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "468f0a34d6b4db01ab4c9eff0912ca340d85ada9113558914bd909f5df56c506"
+      "sha256": "69f88166a6b06d88ba090588ce3b94539d204aace1b5833e4aaddbf5229f6862"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0e71f326c09f637737bd6f4cd3880f953ae35d2ccde968cef0d2e08ccaee50c6"
+      "sha256": "77cd72110e989ffc794d364b5c787d5ae48c2fd05b0ee54b519b6990ebddde42"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "c8c88f906fc3067e63a963237f60c1e4d7926e5b905bff100372281677bc0b30"
+      "sha256": "3cc33dce63a9ecbe331b5217de0780d5a4856466febb1e2b8c4b5336b8b2bba8"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "8f0d6e6c7eb26215f22e8458ed3e5d9c75c2f873678329fda088dad960f251b8",
-    "lineCount": 252,
+    "sha256": "e86d17285c659446226501f3ec5290130ba3d620c28681f1ae84740e3152f56a",
+    "lineCount": 253,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -152,11 +152,11 @@
       "name": "all-dry-run",
       "exitCode": 0,
       "stdoutTail": [
-        "[dry-run] npm run test:native-device-evidence",
         "[dry-run] npm run test:native-fixture-staging",
         "[dry-run] npm run test:native-app-launch-prep",
         "[dry-run] npm run test:native-result-draft",
         "[dry-run] npm run test:native-manual-evidence-gaps",
+        "[dry-run] npm run test:native-manual-session-preflight",
         "[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "Refreshing native/manual reports and applying only a validated completed candidate.",
         "[dry-run] npm run test:native-manual-evidence-gaps",

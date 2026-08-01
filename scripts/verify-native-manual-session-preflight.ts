@@ -359,6 +359,7 @@ assert.deepEqual(
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
@@ -381,6 +382,11 @@ assert.equal(
   nextActionsReport.recommendedSession.guardedAllInOneCommand,
   "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   "session preflight requires next-actions to expose the guarded all-in-one command",
+);
+assert(
+  /before prepare as a local\/session gate/.test(nextActionsReport.recommendedSession.limitation) &&
+    /after prepare as the device-readiness gate before capture/.test(nextActionsReport.recommendedSession.limitation),
+  "session preflight requires next-actions to distinguish local/session and device-readiness preflight uses",
 );
 const sessionShellPath = path.join(process.cwd(), sessionScriptReport.script.file);
 assert(existsSync(sessionShellPath), "session shell must exist");
@@ -723,9 +729,9 @@ const report = {
   },
   nextAction:
     status === "blocked_no_adb_device"
-      ? "Connect a real Android device or stable emulator, then rerun native device evidence, fixture staging, app launch prep, and this preflight before executing the session shell."
+      ? "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture."
       : status === "device_connected_prepare_required"
-        ? "Rerun native device evidence, fixture staging, and app launch prep for the selected device before capture execution."
+        ? "Execute the prepare phase or rerun native device evidence, fixture staging, and app launch prep for the selected device, then rerun this preflight before capture execution."
         : "Use the generated session shell with matching NATIVE_SESSION_PHASE and RUN_NATIVE_SESSION gates, then fill and validate a completed manual result candidate.",
   assertions,
   manualCasesStillRequired: true,

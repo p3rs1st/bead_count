@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:12:08.335Z",
+  "generatedAt": "2026-08-01T22:21:51.129Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "ccd514a419e81962ce56e9cfbfee96d46d750396f8a471298b1549af85e60f0f"
+      "sha256": "64299c4a2b0ba60e6bbc6c72b356e4934aacf140388f5ff9bc13da0ff672ae63"
     },
     {
       "file": "package.json",
@@ -11,31 +11,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "19fb6740ec559ceebe844391debdfa707d70aa43bf55f5b6306db8b2da9c2852"
+      "sha256": "23653831d40f7359109f6d5c834993d0b86583724c22e9d9591ef40ed584b712"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "c8c88f906fc3067e63a963237f60c1e4d7926e5b905bff100372281677bc0b30"
+      "sha256": "3cc33dce63a9ecbe331b5217de0780d5a4856466febb1e2b8c4b5336b8b2bba8"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "637287a17068d348884c5a9c71b80bc6ad0755870bc31e4e3bd96091d1c872f5"
+      "sha256": "522fb8d40f633ad04a6721b2dd70f13a1a9f2574b915bb2bd69e9cca6403086e"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "c0e973dba33e13d8a27ffb59414bbfa509268086af3cdbaf5c60e54eca49242c"
+      "sha256": "47dae7f731d144ce599920be88e18dd4c7c23192ccb0491c9d4633bc98935ecf"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a378ef33266d05b47406ca38b0ef8ddbb9554274f692e4597a8e4e66e813bf45"
+      "sha256": "1b08fc1740370a838a271587b31145f5d5c73789ec1a367f347fddff0c98836e"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "95abf9a2e99776a17227a2a8dc15b2d36741ee70c5247154be3d892c308b672c"
+      "sha256": "6afd0def5afac80602f53bb0c2e74973207df0ad2893143f33a83cb74ec399c0"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c825f48e954c26f19eae0f4891b0d1e586c3a9acd2f23d387176d03908c34c4c"
+      "sha256": "f417ed3a67597c3adc9bf617583aaf7cba91f81b04d0fef96ae2d51c765e3c23"
     }
   ],
   "passed": true,
@@ -111,6 +111,7 @@
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-result-entry-checklist",
@@ -128,7 +129,7 @@
       "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
     },
-    "limitation": "These commands require a real connected native device or stable simulator for execution phases. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "recommendedSequence": [
     {

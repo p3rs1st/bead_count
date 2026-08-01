@@ -437,6 +437,7 @@ const recommendedSession = {
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     sessionCommands[1].command,
+    "npm run test:native-manual-session-preflight",
     sessionCommands[2].command,
     sessionCommands[3].command,
     resultEntryChecklist.command,
@@ -447,7 +448,7 @@ const recommendedSession = {
   preflightCommand: "npm run test:native-manual-session-preflight",
   resultEntryChecklist,
   limitation:
-    "These commands require a real connected native device or stable simulator for execution phases. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
+    "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
 } as const;
 
 const report = {

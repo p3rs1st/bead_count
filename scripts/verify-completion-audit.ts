@@ -11361,6 +11361,9 @@ assert(
     /run_candidate_command 'npm run test:native-result-readiness'/.test(nativeManualSessionFinalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-apply'/.test(nativeManualSessionFinalizeFunction) &&
     /require_all_phase_finalization_confirmation/.test(nativeManualSessionAllPhase) &&
+    /run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_interactive/.test(
+      nativeManualSessionAllPhase,
+    ) &&
     /run_capture_interactive/.test(nativeManualSessionAllPhase) &&
     /run_finalize/.test(nativeManualSessionAllPhase),
   "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",
@@ -11501,6 +11504,7 @@ assert.deepEqual(
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
@@ -13656,9 +13660,10 @@ assert.deepEqual(
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-	    "npm run test:native-manual-result-entry-checklist",
+    "npm run test:native-manual-result-entry-checklist",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "native manual next-actions session sequence must provide copy-pasteable phase-by-phase commands",
@@ -13691,8 +13696,12 @@ assert.equal(
 );
 assert(
   /real connected native device or stable simulator/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
-	    /result-entry checklist is a recording aid only/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
-	    /does not replace the required native\/manual evidence files/.test(
+    /before prepare as a local\/session gate/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
+    /after prepare as the device-readiness gate before capture/.test(
+      nativeManualNextActionsReport.recommendedSession.limitation,
+    ) &&
+    /result-entry checklist is a recording aid only/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
+    /does not replace the required native\/manual evidence files/.test(
       nativeManualNextActionsReport.recommendedSession.limitation,
     ) &&
     /completed result candidate/.test(nativeManualNextActionsReport.recommendedSession.limitation),

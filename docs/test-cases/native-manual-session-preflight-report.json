@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:12:13.024Z",
+  "generatedAt": "2026-08-01T22:21:55.823Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "195500d0fef366c3472509dda7790916cf9a633f9133d72492755380172d821a"
+      "sha256": "9684213e16be07d69166e68134d43224ccd2d83c30e7015f1b0c885beea61af2"
     },
     {
       "file": "package.json",
@@ -11,39 +11,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "8f0d6e6c7eb26215f22e8458ed3e5d9c75c2f873678329fda088dad960f251b8"
+      "sha256": "e86d17285c659446226501f3ec5290130ba3d620c28681f1ae84740e3152f56a"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "564daa679f9c8fed7d66065322073ff738ab0093afd8cfa513f37d8adcd844a1"
+      "sha256": "ef13ff054d8e93704254e07a18b85607c1f863a0426bcae9983f9c76fc75a88e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0e71f326c09f637737bd6f4cd3880f953ae35d2ccde968cef0d2e08ccaee50c6"
+      "sha256": "77cd72110e989ffc794d364b5c787d5ae48c2fd05b0ee54b519b6990ebddde42"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "c8c88f906fc3067e63a963237f60c1e4d7926e5b905bff100372281677bc0b30"
+      "sha256": "3cc33dce63a9ecbe331b5217de0780d5a4856466febb1e2b8c4b5336b8b2bba8"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a378ef33266d05b47406ca38b0ef8ddbb9554274f692e4597a8e4e66e813bf45"
+      "sha256": "1b08fc1740370a838a271587b31145f5d5c73789ec1a367f347fddff0c98836e"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "95abf9a2e99776a17227a2a8dc15b2d36741ee70c5247154be3d892c308b672c"
+      "sha256": "6afd0def5afac80602f53bb0c2e74973207df0ad2893143f33a83cb74ec399c0"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "c0e973dba33e13d8a27ffb59414bbfa509268086af3cdbaf5c60e54eca49242c"
+      "sha256": "47dae7f731d144ce599920be88e18dd4c7c23192ccb0491c9d4633bc98935ecf"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c825f48e954c26f19eae0f4891b0d1e586c3a9acd2f23d387176d03908c34c4c"
+      "sha256": "f417ed3a67597c3adc9bf617583aaf7cba91f81b04d0fef96ae2d51c765e3c23"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "ef20c061c27da74c7270d2577b02a65700c5af93c006de90b0c0db779054fd02"
+      "sha256": "c9a8215b116e21988d0bb40256b0cdff3f9a7ea236c26dfd9cee5fa941b05aa5"
     }
   ],
   "passed": true,
@@ -161,6 +161,7 @@
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-result-entry-checklist",
@@ -178,7 +179,7 @@
       "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
     },
-    "limitation": "These commands require a real connected native device or stable simulator for execution phases. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "resultCandidateSafety": {
     "skeleton": {
@@ -369,8 +370,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "8f0d6e6c7eb26215f22e8458ed3e5d9c75c2f873678329fda088dad960f251b8",
-      "lineCount": 252,
+      "sha256": "e86d17285c659446226501f3ec5290130ba3d620c28681f1ae84740e3152f56a",
+      "lineCount": 253,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -448,7 +449,7 @@
       "topLevelTempEntries": []
     }
   },
-  "nextAction": "Connect a real Android device or stable emulator, then rerun native device evidence, fixture staging, app launch prep, and this preflight before executing the session shell.",
+  "nextAction": "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture.",
   "assertions": [
     "device session preflight records current adb online-device state",
     "device session preflight requires the phase-gated session shell file and capture helper gates",

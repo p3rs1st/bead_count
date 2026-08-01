@@ -241,6 +241,7 @@ case "$PHASE" in
   all)
     require_all_phase_finalization_confirmation
     run_prepare
+    run_command 'npm run test:native-manual-session-preflight'
     run_capture_interactive
     run_finalize
     ;;
