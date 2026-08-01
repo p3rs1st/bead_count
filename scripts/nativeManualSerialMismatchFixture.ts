@@ -484,6 +484,20 @@ export const writeNativeManualMissingReviewedEvidenceFixture = (candidatePath: s
   });
 };
 
+export const writeNativeManualMissingReviewedNotesEvidenceFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes omit the notes evidence file from Reviewed evidence files.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes did not list the notes evidence file as reviewed.",
+    sourceRevision: "missing-reviewed-notes-evidence-negative-fixture",
+    build: "debug missing-reviewed-notes-evidence-negative-fixture",
+    omittedReviewedEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
+  });
+};
+
 export const writeNativeManualUndeclaredReviewedEvidenceFixture = (candidatePath: string) => {
   writeNativeManualNegativeFixture(candidatePath, {
     fingerprint: buildAppSourceFingerprint(),

@@ -111,6 +111,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
+  "reject-passed-candidate-with-missing-reviewed-notes-evidence-path",
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
   "reject-passed-candidate-with-missing-evidence-review-summary",
@@ -144,6 +145,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
+  "reject-passed-candidate-with-missing-reviewed-notes-evidence-path",
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
   "reject-passed-candidate-with-missing-evidence-review-summary",
@@ -1097,6 +1099,7 @@ assert(
     /passed evidence with stale app source fingerprints/.test(applyNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(applyNegativeReport.limitation) &&
+    /passed evidence with missing reviewed notes evidence files/.test(applyNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(applyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(applyNegativeReport.limitation) &&
@@ -1133,6 +1136,7 @@ assert(
     /passed evidence with stale app source fingerprints/.test(readinessNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(readinessNegativeReport.limitation) &&
+    /passed evidence with missing reviewed notes evidence files/.test(readinessNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(readinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(readinessNegativeReport.limitation) &&
