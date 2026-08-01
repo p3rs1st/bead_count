@@ -127,6 +127,13 @@ const assertPackageScripts = (label: string, commands: readonly string[], packag
   }
 };
 const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-16);
+const runSessionScript = (env?: Record<string, string>, timeout = 30000) =>
+  spawnSync("bash", [SESSION_SCRIPT_PATH], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: env ? { ...process.env, ...env } : process.env,
+  });
 
 const packageJson = readJson<PackageJson>("package.json");
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
@@ -314,11 +321,7 @@ mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(SESSION_SCRIPT_PATH, sessionScript);
 chmodSync(SESSION_SCRIPT_PATH, 0o755);
 
-const dryRun = spawnSync("bash", [SESSION_SCRIPT_PATH], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const dryRun = runSessionScript();
 assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.stderr}`);
 assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
@@ -330,11 +333,7 @@ assert(
   "session script plan dry-run must print status, phase examples, result candidate placeholder, result-entry checklist, and capture filters",
 );
 
-const captureDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-dry-run bash ${SESSION_SCRIPT_PATH}`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const captureDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-dry-run" });
 assert.equal(captureDryRun.status, 0, `session script capture dry-run must pass: ${captureDryRun.stderr}`);
 assert(
   captureDryRun.stdout.includes("Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1") &&
@@ -342,11 +341,7 @@ assert(
   "session script capture dry-run must delegate to the capture helper dry-run",
 );
 
-const capturePreflightDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-preflight bash ${SESSION_SCRIPT_PATH}`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const capturePreflightDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-preflight" });
 assert.equal(capturePreflightDryRun.status, 0, `session script capture preflight dry-run must pass: ${capturePreflightDryRun.stderr}`);
 assert(
   capturePreflightDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
@@ -354,11 +349,7 @@ assert(
   "session script capture preflight must require RUN_NATIVE_SESSION=1 before delegating to capture helper",
 );
 
-const captureInteractiveDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-interactive bash ${SESSION_SCRIPT_PATH}`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const captureInteractiveDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-interactive" });
 assert.equal(captureInteractiveDryRun.status, 0, `session script capture interactive dry-run must pass: ${captureInteractiveDryRun.stderr}`);
 assert(
   captureInteractiveDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
@@ -366,11 +357,7 @@ assert(
   "session script capture interactive must require RUN_NATIVE_SESSION=1 before delegating to capture helper",
 );
 
-const finalizeDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=finalize bash ${SESSION_SCRIPT_PATH}`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const finalizeDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "finalize" });
 assert.equal(finalizeDryRun.status, 0, `session script finalize dry-run must pass: ${finalizeDryRun.stderr}`);
 assert(
   finalizeDryRun.stdout.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
@@ -380,11 +367,16 @@ assert(
 
 const finalizeMissingCandidate = spawnSync(
   "bash",
-  ["-lc", `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash ${SESSION_SCRIPT_PATH}`],
+  [SESSION_SCRIPT_PATH],
   {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "finalize",
+      RUN_NATIVE_SESSION: "1",
+    },
   },
 );
 assert.notEqual(finalizeMissingCandidate.status, 0, "session script finalize execution must require a candidate path");
@@ -393,11 +385,7 @@ assert(
   "session script finalize execution must fail with a candidate-path message",
 );
 
-const allDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=all bash ${SESSION_SCRIPT_PATH}`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const allDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "all" });
 assert.equal(allDryRun.status, 0, `session script all dry-run must pass: ${allDryRun.stderr}`);
 assert(
   allDryRun.stdout.includes("[dry-run] npm run test:native-device-evidence") &&
@@ -408,11 +396,16 @@ assert(
 
 const allMissingFinalizeConfirmation = spawnSync(
   "bash",
-  ["-lc", `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 bash ${SESSION_SCRIPT_PATH}`],
+  [SESSION_SCRIPT_PATH],
   {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "all",
+      RUN_NATIVE_SESSION: "1",
+    },
   },
 );
 assert.notEqual(allMissingFinalizeConfirmation.status, 0, "session script all execution must require explicit finalization confirmation");
@@ -421,11 +414,7 @@ assert(
   "session script all execution must fail with a finalization confirmation message",
 );
 
-const unknownPhase = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=unknown bash ${SESSION_SCRIPT_PATH}`], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-});
+const unknownPhase = runSessionScript({ NATIVE_SESSION_PHASE: "unknown" });
 assert.notEqual(unknownPhase.status, 0, "session script must reject unknown phases");
 assert(unknownPhase.stderr.includes("Unknown NATIVE_SESSION_PHASE"), "session script unknown phase error changed");
 
