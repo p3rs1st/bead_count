@@ -13319,13 +13319,62 @@ assert(
   "completion checklist must not keep stale UI artifact screenshot/report matrix counts",
 );
 
-const blockers = checklist
+const blockerNativeCaseIdsByRequirement: Record<string, string[]> = {
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...expectedNativeDeviceCaseIds],
+  "测试所有功能": [...expectedNativeDeviceCaseIds],
+  "测试所有 UI": [...expectedNativeDeviceCaseIds],
+  "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
+};
+type NativeManualNextCaseAction = (typeof nativeManualNextCaseActions)[number];
+type CompletionBlocker = {
+  requirement: string;
+  status: ChecklistItem["status"];
+  gap?: string;
+  nativeCaseIds?: string[];
+  nextActions?: NativeManualNextCaseAction[];
+};
+const nativeManualActionByCaseId = new Map<string, NativeManualNextCaseAction>(
+  nativeManualNextCaseActions.map((action) => [action.id, action]),
+);
+const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
+  (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => {
+    const action = nativeManualActionByCaseId.get(caseId);
+    assert(action, `${requirement} blocker references unknown native/manual case: ${caseId}`);
+    return {
+      id: action.id,
+      category: action.category,
+      missingEvidenceCount: action.missingEvidenceCount,
+      missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+      missingRequiredStepCount: action.missingRequiredStepCount,
+      missingExpectedResultCount: action.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+      nextCaptureCommand: action.nextCaptureCommand,
+      notesTemplate: action.notesTemplate,
+      readyForResultEntry: action.readyForResultEntry,
+    };
+  });
+
+const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
-  .map((item) => ({
-    requirement: item.requirement,
-    status: item.status,
-    gap: item.gap,
-  }));
+  .map((item) => {
+    const nativeCaseIds = blockerNativeCaseIdsByRequirement[item.requirement] ?? [];
+    const nextActions = nativeBlockerActionsFor(item.requirement);
+    return {
+      requirement: item.requirement,
+      status: item.status,
+      gap: item.gap,
+      ...(nativeCaseIds.length
+        ? {
+            nativeCaseIds,
+            nextActions,
+          }
+        : {}),
+    };
+  });
 const blockerGroups = blockers;
 const blockerCount = blockerGroups.length;
 const checklistStatusCounts: Record<ChecklistItem["status"], number> = {
@@ -13351,34 +13400,42 @@ const requiredUnfinishedNativeBlockers = [
   {
     requirement: "导入拼豆图纸并自动识别数量",
     gap: "Native ImagePicker import still needs a simulator or real-device run.",
+    nativeCaseIds: ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
   },
   {
     requirement: "支持导入导出账号内容",
     gap: "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution.",
+    nativeCaseIds: ["native-backup-import", "native-export-share-sheets"],
   },
   {
     requirement: "使用功能按钮时不能无提示卡住，长操作完成时提示",
     gap: "Native runtime responsiveness still needs device or simulator observation.",
+    nativeCaseIds: ["native-runtime-responsiveness"],
   },
   {
     requirement: "UI 符合现代审美且可读",
     gap: "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence.",
+    nativeCaseIds: ["native-zoom-gesture", "human-visual-review"],
   },
   {
     requirement: "多次测试并保证功能正确性",
     gap: "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified.",
+    nativeCaseIds: [...expectedNativeDeviceCaseIds],
   },
   {
     requirement: "测试所有功能",
     gap: "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted.",
+    nativeCaseIds: [...expectedNativeDeviceCaseIds],
   },
   {
     requirement: "测试所有 UI",
     gap: "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted.",
+    nativeCaseIds: [...expectedNativeDeviceCaseIds],
   },
   {
     requirement: "测试用例尽可能覆盖",
     gap: "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available.",
+    nativeCaseIds: [...expectedNativeDeviceCaseIds],
   },
 ];
 if (!manualNativeCovered) {
@@ -13392,6 +13449,39 @@ if (!manualNativeCovered) {
     assert(blocker, `unfinished manual/native validation is missing blocker: ${requiredBlocker.requirement}`);
     assert.equal(blocker.status, "partial", `${requiredBlocker.requirement} blocker must stay partial while manual/native is unfinished`);
     assert.equal(blocker.gap, requiredBlocker.gap, `${requiredBlocker.requirement} blocker gap changed unexpectedly`);
+    const blockerNextActions = blocker.nextActions ?? [];
+    assert.deepEqual(
+      blocker.nativeCaseIds,
+      requiredBlocker.nativeCaseIds,
+      `${requiredBlocker.requirement} blocker must expose the native/manual cases that still need execution`,
+    );
+    assert.equal(
+      blockerNextActions.length,
+      requiredBlocker.nativeCaseIds.length,
+      `${requiredBlocker.requirement} blocker must expose one next action per native/manual case`,
+    );
+    for (const [index, caseId] of requiredBlocker.nativeCaseIds.entries()) {
+      const action = blockerNextActions[index];
+      const expectedAction = nativeManualActionByCaseId.get(caseId);
+      assert(action, `${requiredBlocker.requirement} blocker is missing next action for ${caseId}`);
+      assert(expectedAction, `${requiredBlocker.requirement} blocker references unknown action case ${caseId}`);
+      assert.equal(action.id, caseId, `${requiredBlocker.requirement} blocker next action order changed for ${caseId}`);
+      assert.equal(
+        action.nextCaptureCommand,
+        expectedAction.nextCaptureCommand,
+        `${requiredBlocker.requirement} blocker next command mismatch for ${caseId}`,
+      );
+      assert.equal(
+        action.notesTemplate,
+        expectedAction.notesTemplate,
+        `${requiredBlocker.requirement} blocker notes template mismatch for ${caseId}`,
+      );
+      assert.equal(
+        action.readyForResultEntry,
+        expectedAction.readyForResultEntry,
+        `${requiredBlocker.requirement} blocker result-entry readiness mismatch for ${caseId}`,
+      );
+    }
   }
 }
 assert.equal(blockerGroups.length, blockerCount, "completion blocker count must match blocker groups");
