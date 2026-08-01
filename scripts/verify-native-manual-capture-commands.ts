@@ -107,6 +107,20 @@ const scriptLines = [
   "MATCHED_COMMAND_COUNT=0",
   "MATCHED_COMMANDS=()",
   "",
+  "capture_case_id() {",
+  "  local command=\"$1\"",
+  "  if [[ \"$command\" =~ (^|[[:space:]])CASE_ID=([^[:space:]]+) ]]; then",
+  "    printf '%s\\n' \"${BASH_REMATCH[2]}\"",
+  "  fi",
+  "}",
+  "",
+  "capture_label() {",
+  "  local command=\"$1\"",
+  "  if [[ \"$command\" =~ (^|[[:space:]])CAPTURE_LABEL=([^[:space:]]+) ]]; then",
+  "    printf '%s\\n' \"${BASH_REMATCH[2]}\"",
+  "  fi",
+  "}",
+  "",
   "matches_filter() {",
   "  local command=\"$1\"",
   "  if [[ -n \"${CAPTURE_CASE_ID:-}\" && \"$command\" != *\"CASE_ID=${CAPTURE_CASE_ID} \"* ]]; then",
@@ -142,6 +156,16 @@ const scriptLines = [
   "execute_matched_commands() {",
   "  local command",
   "  for command in \"${MATCHED_COMMANDS[@]}\"; do",
+  "    if [[ \"${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-0}\" == \"1\" ]]; then",
+  "      local case_id",
+  "      local label",
+  "      case_id=\"$(capture_case_id \"$command\")\"",
+  "      label=\"$(capture_label \"$command\")\"",
+  "      echo",
+  "      echo \"Ready to capture: ${case_id:-unknown-case} / ${label:-unknown-label}\"",
+  "      echo \"Command: $command\"",
+  "      read -r -p \"Put the native app on the matching screen, then press Enter to run this capture.\" _",
+  "    fi",
   "    bash -lc \"$command\"",
   "  done",
   "}",
@@ -150,6 +174,7 @@ const scriptLines = [
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
   '  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"',
   '  echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"',
+  '  echo "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"',
   `  echo "Command count: ${queueReport.allCaptureCommands.length}"`,
   "fi",
   "",
@@ -196,10 +221,12 @@ assert(
     scriptText.includes("matches_filter") &&
     scriptText.includes("run_or_print") &&
     scriptText.includes("MATCHED_COMMANDS") &&
+    scriptText.includes("RUN_NATIVE_CAPTURE_CONFIRM_EACH") &&
+    scriptText.includes("Ready to capture:") &&
     scriptText.includes("CAPTURE_VALIDATE_ONLY=1") &&
     scriptText.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     scriptText.includes("No native/manual capture commands matched filters"),
-  "capture command script must expose case and label filters, preflight execution, and reject zero-match filters",
+  "capture command script must expose case and label filters, preflight execution, optional per-capture confirmation, and reject zero-match filters",
 );
 assert.equal(
   queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
@@ -336,6 +363,7 @@ const report = {
     defaultMode: "dry-run",
     executionGate: "RUN_NATIVE_CAPTURE_COMMANDS=1",
     executionPreflightOnlyGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
+    perCaptureConfirmationGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   },
   caseCount: queueReport.totals.caseCount,
@@ -372,6 +400,7 @@ const report = {
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",
     "generated shell script can run execution preflight without adb capture",
+    "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",

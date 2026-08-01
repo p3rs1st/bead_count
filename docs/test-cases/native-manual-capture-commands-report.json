@@ -1,24 +1,25 @@
 {
-  "generatedAt": "2026-07-31T23:55:09.688Z",
+  "generatedAt": "2026-08-01T00:05:01.902Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "4a4cb76b0f4e66f1626274d07765002639567d36f3574d268e96a32d234e7d0e"
+      "sha256": "3bdb79e9738718049f380edcf672ec7f895ff591975738d74146c1cdc4b0811c"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "52c967784e3f950e9566948d55920b40674d9a67c5c0c8056bb74356b8ea1ba1"
+      "sha256": "6b1e9c7a8ffcff7ea9a864643f74d2ba11cf7219a0423ccb5346f3910a5c4164"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "f3a418241d5e1ecc22a72c8d1c10df237c8efaed5f26cf86799e19bed4e45031",
-    "lineCount": 248,
+    "sha256": "d4e3fafc63ce872780752aa345f63c48d434e39053b2f5a9767624c0ca8ce8a9",
+    "lineCount": 273,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
+    "perCaptureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     "filters": [
       "CAPTURE_CASE_ID",
       "CAPTURE_LABEL_FILTER"
@@ -258,6 +259,7 @@
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",
     "generated shell script can run execution preflight without adb capture",
+    "generated shell script can pause for per-capture confirmation before adb-backed execution",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"

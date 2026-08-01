@@ -12,6 +12,20 @@ cd "$REPO_ROOT"
 MATCHED_COMMAND_COUNT=0
 MATCHED_COMMANDS=()
 
+capture_case_id() {
+  local command="$1"
+  if [[ "$command" =~ (^|[[:space:]])CASE_ID=([^[:space:]]+) ]]; then
+    printf '%s\n' "${BASH_REMATCH[2]}"
+  fi
+}
+
+capture_label() {
+  local command="$1"
+  if [[ "$command" =~ (^|[[:space:]])CAPTURE_LABEL=([^[:space:]]+) ]]; then
+    printf '%s\n' "${BASH_REMATCH[2]}"
+  fi
+}
+
 matches_filter() {
   local command="$1"
   if [[ -n "${CAPTURE_CASE_ID:-}" && "$command" != *"CASE_ID=${CAPTURE_CASE_ID} "* ]]; then
@@ -47,6 +61,16 @@ preflight_matched_commands() {
 execute_matched_commands() {
   local command
   for command in "${MATCHED_COMMANDS[@]}"; do
+    if [[ "${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-0}" == "1" ]]; then
+      local case_id
+      local label
+      case_id="$(capture_case_id "$command")"
+      label="$(capture_label "$command")"
+      echo
+      echo "Ready to capture: ${case_id:-unknown-case} / ${label:-unknown-label}"
+      echo "Command: $command"
+      read -r -p "Put the native app on the matching screen, then press Enter to run this capture." _
+    fi
     bash -lc "$command"
   done
 }
@@ -55,6 +79,7 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."
   echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"
   echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"
+  echo "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"
   echo "Command count: 31"
 fi
 

@@ -985,6 +985,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
   "generated shell script preflights every matched command before adb-backed execution",
   "generated shell script can run execution preflight without adb capture",
+  "generated shell script can pause for per-capture confirmation before adb-backed execution",
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
@@ -4596,6 +4597,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     defaultMode: string;
     executionGate: string;
     executionPreflightOnlyGate: string;
+    perCaptureConfirmationGate: string;
     filters: string[];
   };
   caseCount: number;
@@ -9353,6 +9355,11 @@ assert.equal(
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
   "native manual capture script execution preflight-only gate changed unexpectedly",
 );
+assert.equal(
+  nativeManualCaptureCommandsReport.script.perCaptureConfirmationGate,
+  "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+  "native manual capture script per-capture confirmation gate changed unexpectedly",
+);
 assert.deepEqual(
   nativeManualCaptureCommandsReport.script.filters,
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
@@ -9507,6 +9514,8 @@ assert(
     nativeManualCaptureCommandScript.includes("MATCHED_COMMANDS") &&
     nativeManualCaptureCommandScript.includes("preflight_matched_commands") &&
     nativeManualCaptureCommandScript.includes("execute_matched_commands") &&
+    nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_CONFIRM_EACH") &&
+    nativeManualCaptureCommandScript.includes("Ready to capture:") &&
     nativeManualCaptureCommandScript.includes("CAPTURE_VALIDATE_ONLY=1") &&
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&

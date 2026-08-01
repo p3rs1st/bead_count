@@ -111,9 +111,12 @@ This read-only report writes `docs/test-cases/native-manual-execution-queue-repo
 npm run test:native-manual-capture-commands
 bash docs/test-cases/native-manual-capture-commands.sh
 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh
+RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh
 ```
 
 The dry run prints the matched command set without adb capture. The preflight-only mode runs `CAPTURE_VALIDATE_ONLY=1` for every matched command and exits before adb capture, so invalid `CASE_ID`, `CAPTURE_LABEL`, or missing required `CAPTURE_VIDEO=1` settings fail before any partial device evidence is collected. The helper also supports `CAPTURE_CASE_ID=<case-id>` and `CAPTURE_LABEL_FILTER=<label>`; keep the same filters for dry run, preflight-only, and execution so the command set you validate is the command set you capture.
+
+For full-device capture, prefer `RUN_NATIVE_CAPTURE_CONFIRM_EACH=1` unless a filtered command set is known to be safe to run continuously. The helper prints the next `CASE_ID`, `CAPTURE_LABEL`, and command, then waits for Enter so the tester can put the native app on the matching screen before each adb-backed capture.
 
 When the target is prepared and the matching manual screens are ready, run the same helper with execution enabled:
 
