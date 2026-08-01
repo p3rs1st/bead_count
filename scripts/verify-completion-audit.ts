@@ -9773,20 +9773,54 @@ assert(
   "native manual execution queue negative report must remove a scoped UI hierarchy status artifact for manifest failure coverage",
 );
 assert.equal(nativeManualExecutionQueueNegativeReport.queueRun.exitCode, 0, "native manual execution queue negative report must successfully regenerate the temporary queue");
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.queueRun.signal,
+  null,
+  "native manual execution queue negative temporary queue run must exit without a signal",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.queueRun.stdoutTail.some((line) => line.includes("test:native-manual-execution-queue")),
+  "native manual execution queue negative report must record the queue verifier command stdout",
+);
 assert(
   nativeManualExecutionQueueNegativeReport.queueRun.stdoutTail.some((line) => /Native manual execution queue generated/.test(line)),
   "native manual execution queue negative report must record the successful temporary queue generation",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueNegativeReport.queueRun.stderrTail,
+  [],
+  "native manual execution queue negative temporary queue run must not write stderr",
 );
 assert.notEqual(
   nativeManualExecutionQueueNegativeReport.missingManifestRun.exitCode,
   0,
   "native manual execution queue negative report must prove incomplete capture manifests fail queue generation",
 );
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.missingManifestRun.exitCode,
+  1,
+  "native manual execution queue negative missing-manifest run must exit with code 1",
+);
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.missingManifestRun.signal,
+  null,
+  "native manual execution queue negative missing-manifest run must exit without a signal",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.missingManifestRun.stdoutTail.some((line) =>
+    line.includes("test:native-manual-execution-queue"),
+  ),
+  "native manual execution queue negative missing-manifest run must record the queue verifier command stdout",
+);
 assert(
   nativeManualExecutionQueueNegativeReport.missingManifestRun.stderrTail.some((line) =>
     /capture manifest must include (media, status, UI XML, and UI status artifacts|UI hierarchy status evidence)/.test(line),
   ),
   "native manual execution queue negative report must record the missing capture manifest completeness assertion",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.missingManifestRun.stderrTail.some((line) => line.includes("Node.js")),
+  "native manual execution queue negative missing-manifest run must record rejecting process stderr",
 );
 assert.deepEqual(
   nativeManualExecutionQueueNegativeReport.preservedReports,
