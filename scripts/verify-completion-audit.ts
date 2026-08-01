@@ -13595,6 +13595,17 @@ for (const deliverable of objectiveDeliverables) {
     );
   }
 }
+const concreteDeliverables = objectiveDeliverables.map((deliverable) => deliverable.successCriterion);
+assert.equal(
+  concreteDeliverables.length,
+  objectiveDeliverables.length,
+  "concrete deliverable summary must be derived from structured deliverables",
+);
+assert.equal(
+  new Set(concreteDeliverables).size,
+  objectiveDeliverables.length,
+  "concrete deliverable summary must not contain duplicate success criteria",
+);
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
@@ -13897,14 +13908,7 @@ const report = {
   objective: {
     sourceText: objectiveSourceText,
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
-    concreteDeliverables: [
-      "Inventory viewing, single and batch edit, query, pattern import, recognition, account switching, and account import/export",
-      "Visible busy and completion feedback for long or mutating operations",
-      "Saved generated/manual test cases, reports, screenshots, downloaded public pattern fixture, and verification commands",
-      "Prompt-to-artifact completion checklist for every explicit feature, UI, responsiveness, and testing-method requirement",
-      "Automated UI checks for layout, touch targets, overlap, text contrast, and saved artifacts",
-      "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion",
-    ],
+    concreteDeliverables,
     deliverables: objectiveDeliverables,
   },
   objectiveTraceability,
