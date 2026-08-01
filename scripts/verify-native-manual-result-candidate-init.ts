@@ -144,6 +144,7 @@ const disallowedResults = disallowedCases.map((testCase) => {
     id: testCase.id,
     candidate: repoRelative(testCase.candidatePath),
     exitCode: result.status,
+    signal: result.signal,
     stdoutTail: commandTail(result.stdout),
     stderrTail: commandTail(result.stderr),
   };

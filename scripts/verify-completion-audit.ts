@@ -4740,7 +4740,14 @@ const nativeManualResultCandidateInitReport = JSON.parse(
   overwriteRejected: boolean;
   symlinkRejected: boolean;
   directoryRejected: boolean;
-  disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
+  disallowedTargetCases: Array<{
+    id: string;
+    candidate: string;
+    exitCode: number | null;
+    signal: string | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
   commands: {
     initCommand: string;
     readinessCommand: string;
@@ -9776,6 +9783,18 @@ assert(
   nativeManualResultCandidateInitReport.disallowedTargetCases.every((testCase) => testCase.exitCode !== 0),
   "native manual result candidate init verifier must reject every unsafe target path",
 );
+for (const testCase of nativeManualResultCandidateInitReport.disallowedTargetCases) {
+  assert.equal(testCase.exitCode, 1, `${testCase.id} candidate init unsafe target must exit with code 1`);
+  assert.equal(testCase.signal, null, `${testCase.id} candidate init unsafe target must exit without a signal`);
+  assert(
+    testCase.stdoutTail.some((line) => line.includes("test:native-result-candidate-init")),
+    `${testCase.id} candidate init unsafe target must record candidate-init command stdout`,
+  );
+  assert(
+    testCase.stderrTail.some((line) => line.includes("Node.js")),
+    `${testCase.id} candidate init unsafe target must record rejecting process stderr`,
+  );
+}
 assert(
   nativeManualResultCandidateInitReport.commands.initCommand ===
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init" &&

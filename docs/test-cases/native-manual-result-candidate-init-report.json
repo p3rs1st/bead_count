@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T07:31:29.845Z",
+  "generatedAt": "2026-08-01T07:38:52.797Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "9a0452577f64503cd8bb14e6705d6f8e58d124d9b3cbace2355ee39cb1e7566e"
+      "sha256": "d12d65fadbc27849389978be48f30cb21f4b18620b958fccef3d48a7551b6d8f"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -28,6 +28,7 @@
       "id": "reject-live-target",
       "candidate": "docs/test-cases/manual-native-results.json",
       "exitCode": 1,
+      "signal": null,
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-candidate-init",
         "> tsx scripts/init-native-manual-result-candidate.ts"
@@ -47,6 +48,7 @@
       "id": "reject-template-target",
       "candidate": "docs/test-cases/manual-native-results.template.json",
       "exitCode": 1,
+      "signal": null,
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-candidate-init",
         "> tsx scripts/init-native-manual-result-candidate.ts"
@@ -66,6 +68,7 @@
       "id": "reject-draft-target",
       "candidate": "docs/test-cases/manual-native-results.device-draft.json",
       "exitCode": 1,
+      "signal": null,
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-candidate-init",
         "> tsx scripts/init-native-manual-result-candidate.ts"
@@ -85,6 +88,7 @@
       "id": "reject-skeleton-target",
       "candidate": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
       "exitCode": 1,
+      "signal": null,
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-candidate-init",
         "> tsx scripts/init-native-manual-result-candidate.ts"
