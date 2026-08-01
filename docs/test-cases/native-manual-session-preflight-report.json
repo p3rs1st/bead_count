@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T23:26:46.617Z",
+  "generatedAt": "2026-08-01T23:33:29.733Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "9684213e16be07d69166e68134d43224ccd2d83c30e7015f1b0c885beea61af2"
+      "sha256": "feb3694275a358ac24d5371d4196daaa6e1020882cdbc3b3387862270b3cf75b"
     },
     {
       "file": "package.json",
@@ -15,35 +15,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "63c41a21dba71676508cd7d97070f7c1d7dd9b1a6fa06ac4dc43b8bdd96e72f1"
+      "sha256": "b0c5bb1c88eb541cc56a3532ba5c418305a9404086e5a8d06f0a4fa4471b1cd4"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "3c615688e48c0a476d8944d7e436742ff0d939be0ab078fdd19ce6f3955b97fc"
+      "sha256": "d7fb38d08e62f815b794463a2263bbbb96199d2c0519a33ebc385944c246edf9"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "bbdc6b4f49b86200a2008dec814f56267ebb3b82ad2405381a69d44dd29a8058"
+      "sha256": "9b118bbcd19e3d55e10a195556edc9f906397e74cfc28b414ab5ce7e83f5e3d1"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "88956497a3177ae55e2f446fea14c05cbcf597f161daadc958984bde44dc8aae"
+      "sha256": "f7da34dcb499941ca6592291c204bf7096e37995c2dccbfa42790c54034e041e"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "750c5f0eed52e0d2616074c5353f2f08ff25e74ec37cf60133ca870954e709af"
+      "sha256": "096549dfd65dbd50cbf0371dc0f09c9e6374fb4ca5b59d1da1241b8df82964e8"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3f8bb98677c27184c7e28a0b51c2c94d364186474b307efbf03a1cb9bac5d829"
+      "sha256": "4cdfb91b9784c56e73fde0737ba72a087381597905726a8854c55b9561dd49ed"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "bce2c774249fe73c1b3da28994c2ea5b6521a2cc82fc11ceb8409f3347a007b2"
+      "sha256": "51119d9cbb17c64319e9ef8095561c45a61bbe62aa663a18c0d2ec517f886fbc"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "e1bb728203e654aee1e0ee390255f3b8d27cd0f341b2ed35feea4096d610d8c6"
+      "sha256": "67877240b2450ca23a6f22be23b868bc269a243bf215fdfc7a55846d330b60ec"
     }
   ],
   "passed": true,
@@ -200,6 +200,8 @@
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"
     },
+    "candidateCheckStatus": "blocked_missing_evidence_files",
+    "candidateCheckBlockedReason": "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
     "requiresRealNativeExecution": true,
     "requiresSeparateCompletedCandidate": true,
     "requiresReadinessBeforeApply": true,
@@ -460,6 +462,7 @@
     "device session preflight verifies bootstrapped adb is runnable before device execution",
     "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
     "device session preflight keeps completed-candidate and temporary result boundaries explicit",
+    "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
     "device session preflight reports blocked status while no adb device is online"
   ],
   "manualCasesStillRequired": true,

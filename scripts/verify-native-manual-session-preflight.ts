@@ -229,6 +229,7 @@ const assertions = [
   "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
+  "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
   "device session preflight reports blocked status while no adb device is online",
 ] as const;
 
@@ -655,6 +656,9 @@ const report = {
       readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
       applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
     },
+    candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateCheckBlockedReason:
+      "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
     requiresRealNativeExecution: true,
     requiresSeparateCompletedCandidate: true,
     requiresReadinessBeforeApply: true,
@@ -756,12 +760,17 @@ assert.equal(
 );
 assert.deepEqual(
   {
+    candidateCheckStatus: report.resultCandidateSafety.candidateCheckStatus,
+    candidateCheckBlockedReason: report.resultCandidateSafety.candidateCheckBlockedReason,
     requiresRealNativeExecution: report.resultCandidateSafety.requiresRealNativeExecution,
     requiresSeparateCompletedCandidate: report.resultCandidateSafety.requiresSeparateCompletedCandidate,
     requiresReadinessBeforeApply: report.resultCandidateSafety.requiresReadinessBeforeApply,
     notCompletionEvidence: report.resultCandidateSafety.notCompletionEvidence,
   },
   {
+    candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateCheckBlockedReason:
+      "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
     requiresRealNativeExecution: true,
     requiresSeparateCompletedCandidate: true,
     requiresReadinessBeforeApply: true,
