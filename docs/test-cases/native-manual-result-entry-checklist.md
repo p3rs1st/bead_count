@@ -24,7 +24,7 @@ Default completed candidate exists: no
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live result file: `docs/test-cases/manual-native-results.json`
-- Initialize only after real native execution starts: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
+- Initialize only after real native/manual capture artifacts and notes exist: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
 - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
 - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 

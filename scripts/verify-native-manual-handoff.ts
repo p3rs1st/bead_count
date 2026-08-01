@@ -1306,7 +1306,7 @@ assert(
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
-    /after real native execution/.test(candidateInitReport.limitation),
+    /after real native\/manual capture artifacts and notes exist/.test(candidateInitReport.limitation),
   "candidate init report limitation must keep safe initialization boundaries explicit",
 );
 

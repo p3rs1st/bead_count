@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:45:03.884Z",
+  "generatedAt": "2026-08-01T22:52:14.550Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "b6ebfb42c8a78de898ec20339df14e42211bda7971d90f7e2a300f0353c2c228"
+      "sha256": "37b22b3b8d292658f7807b657448e98aaeba7f3767cf60ac39f8ebde1ba7ec20"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "839131ad6fa589c4114bfc26c98f562816086152fd07782e0bdb5771d23f21a2"
+      "sha256": "071f252aa1191b93bf072c02c475c66b676316d2ab46decc347cf96441e80073"
     }
   ],
   "passed": true,
@@ -19,7 +19,7 @@
   "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
   "defaultCandidateExists": false,
   "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
-  "createdTempCandidateSha256": "839131ad6fa589c4114bfc26c98f562816086152fd07782e0bdb5771d23f21a2",
+  "createdTempCandidateSha256": "071f252aa1191b93bf072c02c475c66b676316d2ab46decc347cf96441e80073",
   "missingExplicitPathRejected": true,
   "missingExplicitPathReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
@@ -112,7 +112,7 @@
   ],
   "candidateSafety": {
     "skeletonOverallStatus": "pending",
-    "skeletonCompletionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper after real-device execution starts, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+    "skeletonCompletionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper only after real native/manual capture artifacts and notes exist, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
     "skeletonRequiredCaseCount": 8,
     "skeletonPendingCaseCount": 8,
     "skeletonTodoCount": 37,
@@ -127,5 +127,5 @@
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
   },
-  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution."
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist."
 }

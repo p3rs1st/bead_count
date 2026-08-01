@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:46:34.717Z",
+  "generatedAt": "2026-08-01T22:53:45.483Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "299b1b7f4bf92e2b0f5ec52b52fc762cc35f7116996a2c2974c0fde4495c89c3"
+      "sha256": "0dbe2c3332ce6ff389b67cc518bd4fa4d0374cba48d26314b15a4a82b32e305f"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "4e3f4e271e5e8bebb85b8fac60b8f0924edcb334cb71a042877e36be0ae2ffc9"
+      "sha256": "44a799cb79b3967f5b01437db555976594575dc4ba4dcaa1e846e4c126a965af"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "12d86eaa303c1eca15655e413657f96c708453b96a44deeebd91b199b7358b23"
+      "sha256": "0e2dc23757cf2b39bcee124d0c6a6e63b26dd22cf0707e69032ebd77bfdd1026"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "839131ad6fa589c4114bfc26c98f562816086152fd07782e0bdb5771d23f21a2"
+      "sha256": "071f252aa1191b93bf072c02c475c66b676316d2ab46decc347cf96441e80073"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "99d196bd96b81567f4e6fbf68df5e6cd759de13f440e60eda44629a8bd94697f"
+      "sha256": "425baaee581be9b561499f7bab8c95045cec567623f8146b4fc48485409dcd04"
     }
   ],
   "passed": true,
@@ -1213,7 +1213,7 @@
     "every capture command remains represented in both next-actions and result-entry guidance",
     "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
     "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
-    "default completed candidate and temp result artifacts remain absent before real native execution",
+    "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
     "this checklist is a result-entry aid and not native/manual completion evidence"
   ],
   "limitation": "This report is a result-entry checklist only. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, create or apply a completed result candidate, edit manual-native-results.json, or provide native/manual completion evidence."

@@ -1322,7 +1322,7 @@ assert(
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
-    /after real native execution/.test(candidateInitReport.limitation),
+    /after real native\/manual capture artifacts and notes exist/.test(candidateInitReport.limitation),
   "candidate init limitation must keep initialization boundary explicit",
 );
 assert.equal(applyReport.passed, true, "native manual result apply report must pass");

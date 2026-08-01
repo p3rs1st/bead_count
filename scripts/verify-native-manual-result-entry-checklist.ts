@@ -226,7 +226,7 @@ const assertions = [
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
-  "default completed candidate and temp result artifacts remain absent before real native execution",
+  "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
   "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 
@@ -514,7 +514,7 @@ const markdownLines = [
   `- Candidate skeleton: \`${candidateFlow.candidateSkeletonFile}\``,
   `- Suggested candidate: \`${candidateFlow.suggestedCandidateFile}\``,
   `- Live result file: \`${candidateFlow.liveResultFile}\``,
-  `- Initialize only after real native execution starts: \`${candidateFlow.initializationCommand}\``,
+  `- Initialize only after real native/manual capture artifacts and notes exist: \`${candidateFlow.initializationCommand}\``,
   `- Readiness: \`${candidateFlow.readinessCommand}\``,
   `- Apply: \`${candidateFlow.applyCommand}\``,
   "",

@@ -1422,7 +1422,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
-  "default completed candidate and temp result artifacts remain absent before real native execution",
+  "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
   "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 const expectedNativeManualSessionCommandSummaries = [
@@ -11924,7 +11924,7 @@ assert(
     /refuses to overwrite/.test(nativeManualResultCandidateInitReport.limitation) &&
     /symlinks, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(nativeManualResultCandidateInitReport.limitation) &&
-    /after real native execution/.test(nativeManualResultCandidateInitReport.limitation),
+    /after real native\/manual capture artifacts and notes exist/.test(nativeManualResultCandidateInitReport.limitation),
   "native manual result candidate init limitation must keep safe initialization boundaries explicit",
 );
 assertSourceSnapshotsCurrent(

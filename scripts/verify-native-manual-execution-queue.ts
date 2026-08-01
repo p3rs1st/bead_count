@@ -677,7 +677,7 @@ const candidateSkeleton = {
   summary: {
     ...draftResultFile.summary,
     completionClaim:
-      "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper after real-device execution starts, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+      "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper only after real native/manual capture artifacts and notes exist, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
   },
   results: draftResultFile.results.map((result) => {
     const queueCase = caseQueue.find((manualCase) => manualCase.id === result.caseId);

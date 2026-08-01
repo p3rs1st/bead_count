@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T22:46:33.549Z",
+  "generatedAt": "2026-08-01T22:53:44.312Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "01728df3cfa28041b6c5c0d83c075d3dda410dbcaaf51f9e0269ba715e38fb89"
+      "sha256": "d0b3f267a25ab6ec722ea7a69911dc64f09e8861888944f681821276bbb9200b"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "85c1f35259cadfdbddb7c0ddabe192734666e22f1e79c26e779bc46d7b6faef0"
+      "sha256": "bbebba02657c01102df3f04434ab8f8d0be96f98b91c3abce809e812699099de"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -51,11 +51,11 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "130ea15e521e206e8af32ab3513afed6e366312408b9a7bade9ef46c9c230b67"
+      "sha256": "c8a7585cd1885d988d03d22f7b335749075f69f36e9433fb23aa2c349cadfb17"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "299b1b7f4bf92e2b0f5ec52b52fc762cc35f7116996a2c2974c0fde4495c89c3"
+      "sha256": "0dbe2c3332ce6ff389b67cc518bd4fa4d0374cba48d26314b15a4a82b32e305f"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -71,7 +71,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "b6ebfb42c8a78de898ec20339df14e42211bda7971d90f7e2a300f0353c2c228"
+      "sha256": "37b22b3b8d292658f7807b657448e98aaeba7f3767cf60ac39f8ebde1ba7ec20"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "12d86eaa303c1eca15655e413657f96c708453b96a44deeebd91b199b7358b23"
+      "sha256": "0e2dc23757cf2b39bcee124d0c6a6e63b26dd22cf0707e69032ebd77bfdd1026"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -394,7 +394,7 @@
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",
     "candidateSafety": {
       "skeletonOverallStatus": "pending",
-      "skeletonCompletionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper after real-device execution starts, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+      "skeletonCompletionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper only after real native/manual capture artifacts and notes exist, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
       "skeletonRequiredCaseCount": 8,
       "skeletonPendingCaseCount": 8,
       "skeletonTodoCount": 37,
