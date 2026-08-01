@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 
@@ -38,13 +38,40 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const findLocalLibDirectories = (root: string): string[] => {
+  if (!existsSync(root)) {
+    return [];
+  }
+
+  const matches: string[] = [];
+  const visit = (dir: string) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+
+    for (const entry of entries) {
+      if (!entry.isDirectory()) {
+        continue;
+      }
+      const child = path.join(dir, entry.name);
+      if (child.includes(`${path.sep}usr${path.sep}lib${path.sep}x86_64-linux-gnu`)) {
+        matches.push(child);
+      }
+      visit(child);
+    }
+  };
+
+  visit(root);
+  return matches;
+};
 const localLibPath = () => {
-  const result = spawnSync("bash", ["-lc", "find /data00/home/liucaiyu/Android/Sdk/local-libs -type d -path '*/usr/lib/x86_64-linux-gnu*' 2>/dev/null | paste -sd: -"], {
-    cwd: process.cwd(),
-    encoding: "utf8",
-    timeout: 5000,
-  });
-  return result.stdout.trim();
+  return findLocalLibDirectories(path.join(SDK_ROOT, "local-libs")).join(":");
 };
 
 const sdkEnv = () => {
@@ -57,15 +84,15 @@ const sdkEnv = () => {
   };
 };
 
-const run = (command: string, timeout = 15000): RunResult => {
-  const result = spawnSync("bash", ["-lc", command], {
+const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
+  const result = spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout,
     env: sdkEnv(),
   });
   return {
-    command,
+    command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
     stdoutTail: tail(result.stdout),
@@ -255,13 +282,15 @@ const main = async () => {
     return;
   }
 
-  const sdkManagerVersion = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --version`);
-  const installedPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
-  const adbVersion = run(`${adbPath} version`);
-  const emulatorVersion = run(`${emulatorPath} -version`);
-  const accelCheck = run(`${emulatorPath} -accel-check`);
-  const avdList = run(`${SDK_ROOT}/cmdline-tools/latest/bin/avdmanager list avd`);
-  const adbDevices = run(`${adbPath} devices -l`);
+  const sdkmanagerPath = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "sdkmanager");
+  const avdmanagerPath = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "avdmanager");
+  const sdkManagerVersion = runCommand(sdkmanagerPath, [`--sdk_root=${SDK_ROOT}`, "--version"]);
+  const installedPackages = runCommand(sdkmanagerPath, [`--sdk_root=${SDK_ROOT}`, "--list_installed"], 30000);
+  const adbVersion = runCommand(adbPath, ["version"]);
+  const emulatorVersion = runCommand(emulatorPath, ["-version"]);
+  const accelCheck = runCommand(emulatorPath, ["-accel-check"]);
+  const avdList = runCommand(avdmanagerPath, ["list", "avd"]);
+  const adbDevices = runCommand(adbPath, ["devices", "-l"]);
   const avdConfig = readIfExists(avdConfigPath);
   const bootProbe = await runBootProbe();
 
