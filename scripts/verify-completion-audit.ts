@@ -8047,6 +8047,20 @@ assert.deepEqual(
   nativeManualExecutionQueueReport.allCaptureCommands.map(() => 0),
   "native case evidence queue preflight must pass every generated capture command",
 );
+for (const result of nativeCaseEvidenceQueuePreflightReport.positiveResults) {
+  const caseId = caseIdFromCommand(result.command);
+  const label = captureLabelFromCommand(result.command);
+  assert.equal(result.signal, null, `${caseId}/${label} native case preflight must exit without a signal`);
+  assert(
+    result.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
+    `${caseId}/${label} native case preflight must record native-case-evidence command stdout`,
+  );
+  assert(
+    result.stdoutTail.some((line) => line.includes(`Native case evidence capture parameters valid: ${caseId}/${label}.`)),
+    `${caseId}/${label} native case preflight must record the validated case and capture label`,
+  );
+  assert.deepEqual(result.stderrTail, [], `${caseId}/${label} native case preflight must not record stderr`);
+}
 assert.equal(
   nativeCaseEvidenceQueuePreflightReport.videoCommandCount,
   2,
@@ -8067,6 +8081,30 @@ assert(
   ),
   "native case evidence queue preflight missing-video checks must expose the required-video error",
 );
+for (const result of nativeCaseEvidenceQueuePreflightReport.missingVideoResults) {
+  const caseId = caseIdFromCommand(result.originalCommand);
+  const label = captureLabelFromCommand(result.originalCommand);
+  assert(result.originalCommand.includes(" CAPTURE_VIDEO=1 "), `${caseId}/${label} original command must require video`);
+  assert.equal(
+    result.commandWithoutVideo,
+    result.originalCommand.replace(" CAPTURE_VIDEO=1", ""),
+    `${caseId}/${label} missing-video command must remove only CAPTURE_VIDEO=1`,
+  );
+  assert.equal(result.exitCode, 1, `${caseId}/${label} missing-video preflight must exit with code 1`);
+  assert.equal(result.signal, null, `${caseId}/${label} missing-video preflight must exit without a signal`);
+  assert(
+    result.matchedError.includes(`CAPTURE_VIDEO=1 is required for ${caseId}/${label}`),
+    `${caseId}/${label} missing-video preflight must record the exact required-video error`,
+  );
+  assert(
+    result.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
+    `${caseId}/${label} missing-video preflight must record native-case-evidence command stdout`,
+  );
+  assert(
+    result.stderrTail.some((line) => line.includes("Node.js")),
+    `${caseId}/${label} missing-video preflight must record rejecting process stderr`,
+  );
+}
 assert.equal(
   nativeCaseEvidenceQueuePreflightReport.preservedReport.file,
   "docs/test-cases/native-case-evidence-capture-report.json",
