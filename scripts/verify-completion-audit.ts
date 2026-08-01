@@ -10540,8 +10540,13 @@ assert.deepEqual(
 assert(
   nativeManualSessionScriptReport.dryRunChecks
     .find((check) => check.name === "plan")
-    ?.stdoutTail.some((line) => line.includes("NATIVE_SESSION_PHASE=prepare")),
-  "native manual session script plan dry-run must print phase examples",
+    ?.stdoutTail.some((line) => line.includes("NATIVE_SESSION_PHASE=prepare")) &&
+    nativeManualSessionScriptReport.dryRunChecks
+      .find((check) => check.name === "plan")
+      ?.stdoutTail.some((line) =>
+        line.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json"),
+      ),
+  "native manual session script plan dry-run must print phase examples with the result candidate placeholder",
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
@@ -10609,6 +10614,12 @@ assert(
     nativeManualSessionScript.includes("require_all_phase_finalization_confirmation") &&
     nativeManualSessionScript.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     nativeManualSessionScript.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate>") &&
+    nativeManualSessionScript.includes(
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json",
+    ) &&
+    nativeManualSessionScript.includes(
+      "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json",
+    ) &&
     nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
     nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
     nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash") &&

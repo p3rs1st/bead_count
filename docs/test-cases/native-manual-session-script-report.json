@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T14:08:04.414Z",
+  "generatedAt": "2026-08-01T14:14:06.657Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "edf93fca74cf82fe1b2e4c13afa24493efba96cb0d2bea5b2509581d5ee4538c"
+      "sha256": "ed58152b455af83b93faea837d7cabc5fe36bf2a21f9947e1d0636f18c284c8d"
     },
     {
       "file": "package.json",
@@ -11,18 +11,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "32d5ded156479f468d6d866a4b2fa50ea6cf884ce67eae60cce3b0c7edc90c19"
+      "sha256": "f87853e5101b79d8a4766eaddf6430f684a1b927529670207182a0c1ead0dc12"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "235862b3d113a9f4fd912eb21c3cb27a0b4fb10005f068c9593ecc87f1ce11d1"
+      "sha256": "b93086f1b93e8069cfdb5c7ac1085ef60d6295724be72ac1fb1c8bdfa003fd6a"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "9a9ad5c750473fef55f612417e180c16f105d517ec5558c567a23099a315192e",
+    "sha256": "37f0e4452873d6ddec1d369f16f7948cf9269ae6f4910f032cba8d2da5d08e80",
     "lineCount": 141,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -60,8 +60,8 @@
         "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-        "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-        "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
         "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
       ],
       "stderrTail": []
