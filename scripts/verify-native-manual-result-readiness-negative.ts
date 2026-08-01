@@ -6,6 +6,7 @@ import path from "node:path";
 import {
   cleanupNativeManualSerialMismatchFixture,
   writeNativeManualSerialMismatchFixture,
+  writeNativeManualStaleFingerprintFixture,
 } from "./nativeManualSerialMismatchFixture";
 
 type NegativeCase = {
@@ -103,6 +104,7 @@ const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete
 const passedMissingQueueEvidenceCandidatePath = path.join(TEMP_DIR, "passed-missing-queue-evidence-candidate.json");
 const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
 const passedWithSerialMismatchCandidatePath = path.join(TEMP_DIR, "passed-with-serial-mismatch-candidate.json");
+const passedWithStaleFingerprintCandidatePath = path.join(TEMP_DIR, "passed-with-stale-fingerprint-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
@@ -547,6 +549,16 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-passed-candidate-with-stale-app-source-fingerprint",
+    candidatePath: passedWithStaleFingerprintCandidatePath,
+    expectedError: /manual native result candidate failed verification/,
+    expectedValidationError: /app source fingerprint/i,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeNativeManualStaleFingerprintFixture(passedWithStaleFingerprintCandidatePath);
+    },
+  },
+  {
     id: "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
     candidatePath: blockedByMissingArtifactFilesCandidatePath,
     expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
@@ -715,7 +727,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

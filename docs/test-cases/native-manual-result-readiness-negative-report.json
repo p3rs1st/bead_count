@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T00:59:18.948Z",
+  "generatedAt": "2026-08-01T01:12:09.842Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "d39e23c9a79630cef6269590df160a1a1fa53cd90a47553d48ecbff51ad7f439"
+      "sha256": "62c5351f53c3ed7df4cd68e4f8217a4332bd23ac4fb943156f8e986b3d075193"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/nativeManualSerialMismatchFixture.ts",
-      "sha256": "c22305bc8f9b1c3f882c1ae515a7e79d410ba844ba6680fd510c720a2265a910"
+      "sha256": "bb3e7323195502af802a04993f0c9bf2d7b274658c184e17776b0902796fc8e3"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 23,
+  "caseCount": 24,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -523,6 +523,29 @@
       "passed": true
     },
     {
+      "id": "reject-passed-candidate-with-stale-app-source-fingerprint",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-stale-fingerprint-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "manual native result candidate failed verification",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/blocked-by-missing-artifact-files-candidate.json",
       "exitCode": 1,
@@ -570,5 +593,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }

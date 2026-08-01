@@ -53,6 +53,14 @@ const APP_SOURCE_FINGERPRINT_FILES = [
   "src/lib/storage.ts",
   "src/lib/types.ts",
 ] as const;
+type NegativeFixtureOptions = {
+  fingerprint: string;
+  foregroundSerial: string;
+  completionClaim: string;
+  observations: string;
+  sourceRevision: string;
+  build: string;
+};
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/device-props.txt`,
@@ -216,10 +224,10 @@ const writeBaseUiHierarchyStatusEvidence = () => {
     "stderr:",
   ]);
 };
-const writeForegroundEvidence = (relativeMediaPath: string) => {
+const writeForegroundEvidence = (relativeMediaPath: string, serial = FOREGROUND_SERIAL) => {
   const stem = relativeMediaPath.slice(0, -path.extname(relativeMediaPath).length);
   writeTextEvidence(`${stem}-focus.txt`, [
-    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${FOREGROUND_SERIAL} shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true`,
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true`,
     "exitCode=0",
     "signal=null",
     "",
@@ -230,7 +238,7 @@ const writeForegroundEvidence = (relativeMediaPath: string) => {
     "stderr:",
   ]);
   writeTextEvidence(`${stem}-activity-top.txt`, [
-    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${FOREGROUND_SERIAL} shell dumpsys activity top | head -120`,
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys activity top | head -120`,
     "exitCode=0",
     "signal=null",
     "",
@@ -241,12 +249,12 @@ const writeForegroundEvidence = (relativeMediaPath: string) => {
     "stderr:",
   ]);
 };
-const writeCaseCaptureEvidence = (label: string) => {
+const writeCaseCaptureEvidence = (label: string, foregroundSerial = FOREGROUND_SERIAL) => {
   const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}.png`;
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), mediaPath));
   writeScreenshotStatusEvidence(mediaPath);
-  writeForegroundEvidence(mediaPath);
+  writeForegroundEvidence(mediaPath, foregroundSerial);
   writeUiHierarchyEvidence(uiPath, `${CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath);
 };
@@ -339,14 +347,13 @@ export const cleanupNativeManualSerialMismatchFixture = () => {
   originalEvidence.clear();
 };
 
-export const writeNativeManualSerialMismatchFixture = (candidatePath: string) => {
+const writeNativeManualNegativeFixture = (candidatePath: string, options: NegativeFixtureOptions) => {
   cleanupNativeManualSerialMismatchFixture();
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
-  const fingerprint = buildAppSourceFingerprint();
   writeBaseEvidence();
-  writeCaseCaptureEvidence("busy");
-  writeCaseCaptureEvidence("detail");
-  writeCaseNotes(fingerprint);
+  writeCaseCaptureEvidence("busy", options.foregroundSerial);
+  writeCaseCaptureEvidence("detail", options.foregroundSerial);
+  writeCaseNotes(options.fingerprint);
 
   const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
   const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
@@ -356,15 +363,14 @@ export const writeNativeManualSerialMismatchFixture = (candidatePath: string) =>
   assert(targetResult, `${CASE_ID} live result is missing`);
 
   const passedEnvironment =
-    `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${fingerprint}`;
+    `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${options.fingerprint}`;
   const passedEvidence = [
     ...BASE_DEVICE_EVIDENCE,
     `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
     ...CASE_CAPTURE_EVIDENCE,
   ];
   liveResults.summary.overallStatus = "blocked";
-  liveResults.summary.completionClaim =
-    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but foreground capture evidence uses a different adb serial.";
+  liveResults.summary.completionClaim = options.completionClaim;
   liveResults.summary.testedBy = "TRAE CLI";
   liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
   liveResults.summary.environments = [passedEnvironment];
@@ -375,10 +381,35 @@ export const writeNativeManualSerialMismatchFixture = (candidatePath: string) =>
     executedAt: "2026-07-30T00:00:00Z",
     environment: passedEnvironment,
     evidence: passedEvidence,
-    observations:
-      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because foreground capture evidence uses a different adb serial.",
+    observations: options.observations,
   } satisfies ManualResult);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
   writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualSerialMismatchFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: FOREGROUND_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but foreground capture evidence uses a different adb serial.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because foreground capture evidence uses a different adb serial.",
+    sourceRevision: "negative-fixture-sha",
+    build: "debug negative-fixture",
+  });
+};
+
+export const writeNativeManualStaleFingerprintFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: "0000000000000000000000000000000000000000000000000000000000000000",
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its environment and notes use a stale app source fingerprint.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the recorded App source fingerprint is stale.",
+    sourceRevision: "stale-source-negative-fixture",
+    build: "debug stale-fingerprint-negative-fixture",
+  });
 };

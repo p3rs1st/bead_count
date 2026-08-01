@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T00:59:08.809Z",
+  "generatedAt": "2026-08-01T01:11:59.067Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "0cda096f5c1098272b339051d9af72d25eb6b0f771f6aeedb781948f584de84c"
+      "sha256": "38e6a861fec394f1f14f458ee5d6c061aa60286c1c950866d29d35edf86611f6"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/nativeManualSerialMismatchFixture.ts",
-      "sha256": "c22305bc8f9b1c3f882c1ae515a7e79d410ba844ba6680fd510c720a2265a910"
+      "sha256": "bb3e7323195502af802a04993f0c9bf2d7b274658c184e17776b0902796fc8e3"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 24,
+  "caseCount": 25,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -502,6 +502,28 @@
       "passed": true
     },
     {
+      "id": "reject-passed-candidate-with-stale-app-source-fingerprint",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-stale-fingerprint-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "manual native result candidate failed verification",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/blocked-by-missing-artifact-files-candidate.json",
       "exitCode": 1,
@@ -569,5 +591,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
 }
