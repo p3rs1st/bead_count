@@ -9083,6 +9083,7 @@ assert.deepEqual(
     "duplicate-env-assignment",
     "unsupported-command-body",
     "malformed-env-assignment",
+    "invalid-capture-video",
     "missing-capture-label",
     "missing-case-id",
   ],
@@ -9130,6 +9131,16 @@ assert(
     .get("malformed-env-assignment")
     ?.matchedError.includes("capture command env assignment must be a simple KEY=value token:"),
   "native case evidence queue preflight must reject malformed env assignments before execution",
+);
+assert(
+  rejectedCaptureCommandByName.get("invalid-capture-video")?.command.includes(" CAPTURE_VIDEO=0 "),
+  "native case evidence queue preflight must exercise an invalid CAPTURE_VIDEO value",
+);
+assert(
+  rejectedCaptureCommandByName
+    .get("invalid-capture-video")
+    ?.matchedError.includes("capture command CAPTURE_VIDEO must be 1:"),
+  "native case evidence queue preflight must reject invalid CAPTURE_VIDEO before execution",
 );
 assert(
   !rejectedCaptureCommandByName.get("missing-capture-label")?.command.includes("CAPTURE_LABEL="),

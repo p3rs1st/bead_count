@@ -66,6 +66,7 @@ const parseCaptureCommand = (command: string) => {
   }
   assert(env.CASE_ID, `capture command must include CASE_ID: ${command}`);
   assert(env.CAPTURE_LABEL, `capture command must include CAPTURE_LABEL: ${command}`);
+  assert(!("CAPTURE_VIDEO" in env) || env.CAPTURE_VIDEO === "1", `capture command CAPTURE_VIDEO must be 1: ${command}`);
   return env;
 };
 const commandWithoutCaptureVideo = (command: string) =>
@@ -157,6 +158,11 @@ const rejectedCommandInputs = [
     name: "malformed-env-assignment",
     command: queueReport.allCaptureCommands[0].replace(/\bCAPTURE_LABEL=[^\s]+/, "CAPTURE_LABEL=busy/snapshot"),
     expectedError: "capture command env assignment must be a simple KEY=value token:",
+  },
+  {
+    name: "invalid-capture-video",
+    command: videoCommands[0].replace("CAPTURE_VIDEO=1", "CAPTURE_VIDEO=0"),
+    expectedError: "capture command CAPTURE_VIDEO must be 1:",
   },
   {
     name: "missing-capture-label",
