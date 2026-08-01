@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T13:14:58.887Z",
+  "generatedAt": "2026-08-01T13:22:16.367Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "5909a18224a74398f7e323bf32b64d7ec405b1eb61e0348e73e8eca26615d771"
+      "sha256": "8faf2efe30632937826689e921dcf5c62fdf04f47f2c4af0524996fe993415b8"
     },
     {
       "file": "package.json",
@@ -15,23 +15,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "97253ddf3e56a539842ae655db570ef319e1aa631bfe9f83291fae50e47b65eb"
+      "sha256": "9a9ad5c750473fef55f612417e180c16f105d517ec5558c567a23099a315192e"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "39663b8169ea1643cbdc6f3411a6e21e4cd049e7a9fa9ecf2ed1b5b4f52ef353"
+      "sha256": "e2e0360ae7e9b37453a64fcb0b0e5478f9b9125efbfdbcec552aaa1486f6e361"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "4d175ae94992298e080bea198cbbc6844114fd4fc4724ecacc340795dc840c76"
+      "sha256": "0c14be3978797aea18fc72068a6fbcc450007a2372b8c4d632783529d6fb62fd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "5b742b56f9332183321c9633c9ed7f8dbbc73e6b6dfdfd61ead0d4c28d805d7b"
+      "sha256": "62004b42ededdb6222c2524cf7d133c62eab3e2f1320452f5327b9827a5db471"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "dd932dfe9ba8b5b2c5f13c0d8f0ac0c6f010b89eed10ea6213933569b4c4a27a"
+      "sha256": "e31860536c43d95149d47cefb1aa73510684770a3bfe8bcf19ce09aedb2dd4e1"
     }
   ],
   "passed": true,
@@ -55,8 +55,8 @@
         "+ 'RUN_NATIVE_SESSION=0'",
         "- 'RUN_NATIVE_SESSION=1'",
         "                      ^",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:253:8)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:451:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:259:8)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:457:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -90,8 +90,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:236:1)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:451:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:237:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:457:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -125,8 +125,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:236:1)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:451:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:237:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:457:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -160,8 +160,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: local fixture inputs must match the fixture staging report",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:301:1)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:451:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:307:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:457:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -196,8 +196,8 @@
         "    ^",
         "AssertionError [ERR_ASSERTION]: default completed candidate must remain absent before real execution",
         "true !== false",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:272:8)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:451:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:278:8)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:457:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",

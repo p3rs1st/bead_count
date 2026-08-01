@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T13:14:56.599Z",
+  "generatedAt": "2026-08-01T13:22:14.081Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "267ccb10c2ca3ded8efdb3f38469f2ab47976986efb115813df4ea196a8b3c88"
+      "sha256": "edf93fca74cf82fe1b2e4c13afa24493efba96cb0d2bea5b2509581d5ee4538c"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "86b1fc217573920820130425e34f954213d3018d61ae5aa6738d34d42ecdb083"
+      "sha256": "a715edf4975c30103b8e9fa9e6969c7bdd8dcea7118c63ffbbe07fc8c0267735"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0dc902ea38aa886abbe5a5e936e6d60429cce38469ca38096f6a611d75d446a3"
+      "sha256": "4d50eb93d340b91737a8a55985b282dc9bc3febe77b35abec2d0a441c60aa18e"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "97253ddf3e56a539842ae655db570ef319e1aa631bfe9f83291fae50e47b65eb",
-    "lineCount": 132,
+    "sha256": "9a9ad5c750473fef55f612417e180c16f105d517ec5558c567a23099a315192e",
+    "lineCount": 141,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -61,6 +61,7 @@
         "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 bash docs/test-cases/native-manual-device-session.sh",
         "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
       ],
       "stderrTail": []
@@ -131,6 +132,37 @@
       ]
     },
     {
+      "name": "all-dry-run",
+      "exitCode": 0,
+      "stdoutTail": [
+        "Preparing connected native target.",
+        "[dry-run] npm run test:native-device-evidence",
+        "[dry-run] npm run test:native-fixture-staging",
+        "[dry-run] npm run test:native-app-launch-prep",
+        "[dry-run] npm run test:native-result-draft",
+        "[dry-run] npm run test:native-manual-evidence-gaps",
+        "[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "Refreshing native/manual reports and applying only a validated completed candidate.",
+        "[dry-run] npm run test:native-manual-evidence-gaps",
+        "[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
+        "[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+        "[dry-run] npm run test:native-manual-handoff",
+        "[dry-run] npm run test:manual-plan",
+        "[dry-run] npm run test:local-audit",
+        "[dry-run] npm run test:completion-audit",
+        "[dry-run] git diff --check"
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "all-missing-finalize-confirmation",
+      "exitCode": 1,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Set RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 to run finalization after all-phase capture."
+      ]
+    },
+    {
       "name": "unknown-phase",
       "exitCode": 1,
       "stdoutTail": [],
@@ -143,6 +175,7 @@
     "generated session shell defaults to plan-only dry-run mode",
     "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
+    "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",

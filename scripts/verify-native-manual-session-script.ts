@@ -92,6 +92,7 @@ const assertions = [
   "generated session shell defaults to plan-only dry-run mode",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
+  "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -188,6 +189,13 @@ const sessionLines = [
   "  fi",
   "}",
   "",
+  "require_all_phase_finalization_confirmation() {",
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" && \"${RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE:-0}\" != \"1\" ]]; then",
+  "    echo \"Set RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 to run finalization after all-phase capture.\" >&2",
+  "    return 1",
+  "  fi",
+  "}",
+  "",
   "print_plan() {",
   `  echo "Native/manual status: ${nextActionsReport.status}"`,
   `  echo "Current online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}"`,
@@ -202,6 +210,7 @@ const sessionLines = [
   "  echo \"  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
   "}",
@@ -260,6 +269,7 @@ const sessionLines = [
   "    run_finalize",
   "    ;;",
   "  all)",
+  "    require_all_phase_finalization_confirmation",
   "    run_prepare",
   "    run_capture_interactive",
   "    run_finalize",
@@ -359,6 +369,34 @@ assert(
   "session script finalize execution must fail with a candidate-path message",
 );
 
+const allDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=all bash ${SESSION_SCRIPT_PATH}`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(allDryRun.status, 0, `session script all dry-run must pass: ${allDryRun.stderr}`);
+assert(
+  allDryRun.stdout.includes("[dry-run] npm run test:native-device-evidence") &&
+    allDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
+    allDryRun.stdout.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  "session script all dry-run must show prepare, capture, and finalization commands without execution",
+);
+
+const allMissingFinalizeConfirmation = spawnSync(
+  "bash",
+  ["-lc", `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 bash ${SESSION_SCRIPT_PATH}`],
+  {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  },
+);
+assert.notEqual(allMissingFinalizeConfirmation.status, 0, "session script all execution must require explicit finalization confirmation");
+assert(
+  allMissingFinalizeConfirmation.stderr.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1"),
+  "session script all execution must fail with a finalization confirmation message",
+);
+
 const unknownPhase = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=unknown bash ${SESSION_SCRIPT_PATH}`], {
   cwd: process.cwd(),
   encoding: "utf8",
@@ -423,6 +461,18 @@ const report = {
       exitCode: finalizeMissingCandidate.status,
       stdoutTail: outputTail(finalizeMissingCandidate.stdout),
       stderrTail: outputTail(finalizeMissingCandidate.stderr),
+    },
+    {
+      name: "all-dry-run",
+      exitCode: allDryRun.status,
+      stdoutTail: outputTail(allDryRun.stdout),
+      stderrTail: outputTail(allDryRun.stderr),
+    },
+    {
+      name: "all-missing-finalize-confirmation",
+      exitCode: allMissingFinalizeConfirmation.status,
+      stdoutTail: outputTail(allMissingFinalizeConfirmation.stdout),
+      stderrTail: outputTail(allMissingFinalizeConfirmation.stderr),
     },
     {
       name: "unknown-phase",

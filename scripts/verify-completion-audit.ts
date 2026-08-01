@@ -1172,6 +1172,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell defaults to plan-only dry-run mode",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
+  "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -4897,6 +4898,8 @@ const nativeManualCaptureCommandScript = readText("docs/test-cases/native-manual
 const nativeManualSessionScript = readText("docs/test-cases/native-manual-device-session.sh");
 const nativeManualSessionFinalizeFunction =
   nativeManualSessionScript.match(/run_finalize\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
+const nativeManualSessionAllPhase =
+  nativeManualSessionScript.match(/\n  all\)\n(?<body>[\s\S]*?)\n    ;;/)?.groups?.body ?? "";
 const nativeManualCaptureCommandsReport = JSON.parse(
   readText("docs/test-cases/native-manual-capture-commands-report.json"),
 ) as {
@@ -10444,6 +10447,8 @@ assert.deepEqual(
     { name: "capture-interactive-gated-dry-run", exitCode: 0 },
     { name: "finalize-dry-run", exitCode: 0 },
     { name: "finalize-missing-candidate", exitCode: 1 },
+    { name: "all-dry-run", exitCode: 0 },
+    { name: "all-missing-finalize-confirmation", exitCode: 1 },
     { name: "unknown-phase", exitCode: 1 },
   ],
   "native manual session script dry-run checks changed unexpectedly",
@@ -10489,6 +10494,21 @@ assert(
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "all-dry-run")
+    ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1")) &&
+    nativeManualSessionScriptReport.dryRunChecks
+      .find((check) => check.name === "all-dry-run")
+      ?.stdoutTail.some((line) => line.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply")),
+  "native manual session script all dry-run must show capture and finalization commands without execution",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "all-missing-finalize-confirmation")
+    ?.stderrTail.some((line) => line.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1")),
+  "native manual session script all execution must require explicit finalization confirmation",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
     .find((check) => check.name === "unknown-phase")
     ?.stderrTail.some((line) => line.includes("Unknown NATIVE_SESSION_PHASE")),
   "native manual session script unknown phase check must reject invalid phases",
@@ -10502,13 +10522,18 @@ assert(
     nativeManualSessionScript.includes(nativeManualCaptureCommandsReport.script.file) &&
     nativeManualSessionScript.includes("run_candidate_command") &&
     nativeManualSessionScript.includes("require_finalization_candidate") &&
+    nativeManualSessionScript.includes("require_all_phase_finalization_confirmation") &&
+    nativeManualSessionScript.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     nativeManualSessionScript.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate>") &&
     nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
     nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
     nativeManualSessionScript.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash") &&
     /require_finalization_candidate/.test(nativeManualSessionFinalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-readiness'/.test(nativeManualSessionFinalizeFunction) &&
-    /run_candidate_command 'npm run test:native-result-apply'/.test(nativeManualSessionFinalizeFunction),
+    /run_candidate_command 'npm run test:native-result-apply'/.test(nativeManualSessionFinalizeFunction) &&
+    /require_all_phase_finalization_confirmation/.test(nativeManualSessionAllPhase) &&
+    /run_capture_interactive/.test(nativeManualSessionAllPhase) &&
+    /run_finalize/.test(nativeManualSessionAllPhase),
   "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",
 );
 for (const command of nativeManualNextActionsReport.recommendedSequence[1].commands) {

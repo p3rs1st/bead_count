@@ -41,6 +41,13 @@ require_finalization_candidate() {
   fi
 }
 
+require_all_phase_finalization_confirmation() {
+  if [[ "${RUN_NATIVE_SESSION:-0}" == "1" && "${RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE:-0}" != "1" ]]; then
+    echo "Set RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 to run finalization after all-phase capture." >&2
+    return 1
+  fi
+}
+
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 0"
@@ -55,6 +62,7 @@ print_plan() {
   echo "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 bash docs/test-cases/native-manual-device-session.sh"
   echo
   echo "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
 }
@@ -120,6 +128,7 @@ case "$PHASE" in
     run_finalize
     ;;
   all)
+    require_all_phase_finalization_confirmation
     run_prepare
     run_capture_interactive
     run_finalize
