@@ -13438,6 +13438,74 @@ const nativeManualCompletionActionFor = (caseId: string, context: string): Nativ
 };
 const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
   (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => nativeManualCompletionActionFor(caseId, `${requirement} blocker`));
+const nativeManualBlockerSummary = {
+  status: nativeManualExecutionQueueReport.status,
+  caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+  requiredCaseCount: nativeManualExecutionQueueReport.plan.requiredCaseCount,
+  missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+  missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+  missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+  missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+  missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+  captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+  captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+  caseIds: nativeManualExecutionQueueReport.plan.caseIds,
+  nextCommands: nativeManualEvidenceGapsReport.nextCommands,
+  nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => ({
+    id: action.id,
+    category: action.category,
+    missingEvidenceCount: action.missingEvidenceCount,
+    missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+    missingRequiredStepCount: action.missingRequiredStepCount,
+    missingExpectedResultCount: action.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+    captureCommandCount: action.allCaptureCommands.length,
+    captureManifestMissingArtifactCount: action.captureEvidenceManifestSummary.missingArtifactCount,
+    nextCaptureCommand: action.nextCaptureCommand,
+    readyForResultEntry: action.readyForResultEntry,
+  })),
+};
+assert.deepEqual(
+  nativeManualBlockerSummary,
+  {
+    status: nativeManualEvidenceGapsReport.status,
+    caseCount: nativeManualEvidenceGapsReport.caseCount,
+    requiredCaseCount: manualPlanReport.plan.requiredCaseCount,
+    missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
+    missingRequiredEvidence: nativeManualEvidenceGapsReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualEvidenceGapsReport.totals.missingRequiredSteps,
+    missingExpectedResults: nativeManualEvidenceGapsReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualEvidenceGapsReport.totals.missingRequiredOutcomeNotes,
+    captureCommandCount: nativeManualExecutionQueueReport.allCaptureCommands.length,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    manualCasesStillRequired: true,
+    caseIds: [...expectedNativeDeviceCaseIds],
+    nextCommands: nativeManualEvidenceGapsReport.nextCommands,
+    nextActions: nativeManualNextCaseActions.map((action) => {
+      const queueAction = nativeManualExecutionQueueActionByCaseId.get(action.id);
+      assert(queueAction, `${action.id} native manual blocker summary action must match the execution queue`);
+      return {
+        id: action.id,
+        category: action.category,
+        missingEvidenceCount: action.missingEvidenceCount,
+        missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+        missingRequiredStepCount: action.missingRequiredStepCount,
+        missingExpectedResultCount: action.missingExpectedResultCount,
+        missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+        captureCommandCount: queueAction.allCaptureCommands.length,
+        captureManifestMissingArtifactCount: queueAction.captureEvidenceManifestSummary.missingArtifactCount,
+        nextCaptureCommand: action.nextCaptureCommand,
+        readyForResultEntry: action.readyForResultEntry,
+      };
+    }),
+  },
+  "native manual blocker summary must mirror evidence gap and execution queue reports",
+);
 assert.equal(
   new Set(objectiveTraceabilitySource.map((item) => item.sourceText)).size,
   objectiveTraceabilitySource.length,
@@ -14221,6 +14289,7 @@ const report = {
   blockerGroups,
   blockerCategorySummary,
   blockerCategories,
+  nativeManualBlockerSummary,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
