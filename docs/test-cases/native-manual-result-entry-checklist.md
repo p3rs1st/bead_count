@@ -24,6 +24,8 @@ Default completed candidate exists: no
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live result file: `docs/test-cases/manual-native-results.json`
+- Candidate checks now: `blocked_missing_evidence_files`
+- Candidate checks blocked reason: Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.
 - Initialize only after real native/manual capture artifacts and notes exist: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
 - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
 - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -39,6 +41,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.
 Evidence entries to keep: 19
 Queue artifact evidence entries: 12
 Capture manifest missing artifacts: 12
@@ -110,6 +114,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -126,6 +132,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
 Evidence entries to keep: 19
 Queue artifact evidence entries: 12
 Capture manifest missing artifacts: 12
@@ -197,6 +205,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -213,6 +223,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
 Evidence entries to keep: 31
 Queue artifact evidence entries: 24
 Capture manifest missing artifacts: 24
@@ -309,6 +321,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -325,6 +339,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.
 Evidence entries to keep: 61
 Queue artifact evidence entries: 54
 Capture manifest missing artifacts: 54
@@ -478,6 +494,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -494,6 +512,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.
 Evidence entries to keep: 31
 Queue artifact evidence entries: 24
 Capture manifest missing artifacts: 24
@@ -582,6 +602,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -598,6 +620,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.
 Evidence entries to keep: 28
 Queue artifact evidence entries: 21
 Capture manifest missing artifacts: 21
@@ -682,6 +706,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -698,6 +724,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.
 Evidence entries to keep: 31
 Queue artifact evidence entries: 24
 Capture manifest missing artifacts: 24
@@ -785,6 +813,8 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
 
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
+
 Candidate checks:
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
@@ -801,6 +831,8 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+Candidate checks now: `blocked_missing_evidence_files`
+Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.
 Evidence entries to keep: 29
 Queue artifact evidence entries: 20
 Capture manifest missing artifacts: 20
@@ -882,6 +914,8 @@ Notes review guardrails:
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
 Candidate checks:
 ```bash

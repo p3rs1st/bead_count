@@ -437,6 +437,8 @@ const resultEntryChecklistReport = readJson<{
   };
   candidateFlow: {
     suggestedCandidateFile: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
     requiredFieldsToUpdate: string[];
     initializationCommand: string;
     readinessCommand: string;
@@ -448,6 +450,8 @@ const resultEntryChecklistReport = readJson<{
     canonicalNotesFile: string;
     nextCaptureCommand: string;
     captureCommands: string[];
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
   }>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-entry-checklist-report.json");
@@ -1158,6 +1162,29 @@ assert.equal(
   "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   "result-entry checklist must expose the guarded apply command",
 );
+assert.equal(
+  resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
+  "blocked_missing_evidence_files",
+  "result-entry checklist must label candidate checks blocked while evidence files are missing",
+);
+assert(
+  /capture artifact/.test(resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason) &&
+    /canonical notes/.test(resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason),
+  "result-entry checklist candidate flow blocked reason must mention capture artifacts and canonical notes",
+);
+for (const manualCase of resultEntryChecklistReport.cases) {
+  assert.equal(
+    manualCase.candidateCheckStatus,
+    "blocked_missing_evidence_files",
+    `${manualCase.id} result-entry candidate checks must stay blocked while evidence files are missing`,
+  );
+  assert(
+    manualCase.candidateCheckBlockedReason.includes(manualCase.id) &&
+      manualCase.candidateCheckBlockedReason.includes(manualCase.canonicalNotesFile) &&
+      /capture artifact/.test(manualCase.candidateCheckBlockedReason),
+    `${manualCase.id} result-entry candidate blocked reason must name the case, canonical notes, and capture artifacts`,
+  );
+}
 assert(
   /does not connect to a device/.test(resultEntryChecklistReport.limitation) &&
     /edit manual-native-results\.json/.test(resultEntryChecklistReport.limitation) &&
@@ -1661,6 +1688,8 @@ const report = {
     captureCommandCount: resultEntryChecklistReport.summary.captureCommandCount,
     blockedResultEntryCaseCount: resultEntryChecklistReport.summary.blockedResultEntryCaseCount,
     suggestedCandidateFile: resultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+    candidateCheckStatus: resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
+    candidateCheckBlockedReason: resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
     requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     manualCasesStillRequired: resultEntryChecklistReport.summary.manualCasesStillRequired,
   },

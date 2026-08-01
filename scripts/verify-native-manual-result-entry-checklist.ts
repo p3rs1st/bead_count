@@ -225,6 +225,7 @@ const assertions = [
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
+  "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
   "this checklist is a result-entry aid and not native/manual completion evidence",
@@ -386,6 +387,17 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     manualCase.resultEntry.applyCommand.includes(`MANUAL_NATIVE_RESULTS_PATH=${manualCase.resultEntry.suggestedCandidateFile}`),
     `${manualCase.id} apply command must target suggested candidate`,
   );
+  const candidateCheckStatus = "blocked_missing_evidence_files";
+  const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${manualCase.resultEntry.canonicalNotesFile} is completed.`;
+  assert.equal(
+    manualCase.readyForResultEntry,
+    "missing_evidence_files",
+    `${manualCase.id} candidate checks must stay blocked while evidence files are missing`,
+  );
+  assert(
+    candidateCheckBlockedReason.includes(manualCase.resultEntry.canonicalNotesFile),
+    `${manualCase.id} candidate check blocked reason must name the canonical notes file`,
+  );
   const notesReviewGuardrails = [
     `Copy ${manualCase.notesTemplate} to ${manualCase.resultEntry.canonicalNotesFile} only after real-device execution, then replace every TODO.`,
     "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
@@ -416,6 +428,8 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     notesTemplate: manualCase.notesTemplate,
     nextCaptureCommand: manualCase.nextCaptureCommand,
     captureCommands: manualCase.allCaptureCommands,
+    candidateCheckStatus,
+    candidateCheckBlockedReason,
     initializationCommand: manualCase.resultEntry.initializationCommand,
     readinessCommand: manualCase.resultEntry.readinessCommand,
     applyCommand: manualCase.resultEntry.applyCommand,
@@ -470,6 +484,9 @@ const candidateFlow = {
     queueReport.caseQueue[0]?.resultEntry.suggestedCandidateFile ??
     "docs/test-cases/manual-native-results.completed-candidate.json",
   defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
+  candidateCheckStatus: "blocked_missing_evidence_files",
+  candidateCheckBlockedReason:
+    "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
   requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
   initializationCommand:
     queueReport.caseQueue[0]?.resultEntry.initializationCommand ??
@@ -485,6 +502,15 @@ assertPackageScripts(
   "candidate flow",
   [candidateFlow.initializationCommand, candidateFlow.readinessCommand, candidateFlow.applyCommand],
   packageJson,
+);
+assert.equal(
+  candidateFlow.candidateCheckStatus,
+  "blocked_missing_evidence_files",
+  "candidate flow must label guarded candidate commands as blocked while evidence is missing",
+);
+assert(
+  /capture artifact/.test(candidateFlow.candidateCheckBlockedReason) && /canonical notes/.test(candidateFlow.candidateCheckBlockedReason),
+  "candidate flow blocked reason must mention capture artifacts and canonical notes",
 );
 
 const markdownLines = [
@@ -514,6 +540,8 @@ const markdownLines = [
   `- Candidate skeleton: \`${candidateFlow.candidateSkeletonFile}\``,
   `- Suggested candidate: \`${candidateFlow.suggestedCandidateFile}\``,
   `- Live result file: \`${candidateFlow.liveResultFile}\``,
+  `- Candidate checks now: \`${candidateFlow.candidateCheckStatus}\``,
+  `- Candidate checks blocked reason: ${candidateFlow.candidateCheckBlockedReason}`,
   `- Initialize only after real native/manual capture artifacts and notes exist: \`${candidateFlow.initializationCommand}\``,
   `- Readiness: \`${candidateFlow.readinessCommand}\``,
   `- Apply: \`${candidateFlow.applyCommand}\``,
@@ -530,6 +558,8 @@ const markdownLines = [
     `Next capture: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
     `Canonical notes: \`${manualCase.canonicalNotesFile}\``,
+    `Candidate checks now: \`${manualCase.candidateCheckStatus}\``,
+    `Candidate checks blocked reason: ${manualCase.candidateCheckBlockedReason}`,
     `Evidence entries to keep: ${manualCase.evidenceToListCount}`,
     `Queue artifact evidence entries: ${manualCase.queueArtifactEvidenceCount}`,
     `Capture manifest missing artifacts: ${manualCase.captureManifestMissingArtifactCount}`,
@@ -559,6 +589,8 @@ const markdownLines = [
     "",
     "Notes review guardrails:",
     ...manualCase.notesReviewGuardrails.map((guardrail) => `- ${guardrail}`),
+    "",
+    "Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.",
     "",
     "Candidate checks:",
     "```bash",

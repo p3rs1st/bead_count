@@ -1422,6 +1422,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, App source fingerprint, capture commands, and readiness",
+  "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
   "this checklist is a result-entry aid and not native/manual completion evidence",
@@ -5821,6 +5822,8 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     candidateSkeletonFile: string;
     suggestedCandidateFile: string;
     defaultCandidateExists: boolean;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
     requiredFieldsToUpdate: string[];
     initializationCommand: string;
     readinessCommand: string;
@@ -5846,6 +5849,8 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     notesTemplate: string;
     nextCaptureCommand: string;
     captureCommands: string[];
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
     initializationCommand: string;
     readinessCommand: string;
     applyCommand: string;
@@ -13927,6 +13932,9 @@ assert.deepEqual(
     candidateSkeletonFile: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
     suggestedCandidateFile: "docs/test-cases/manual-native-results.completed-candidate.json",
     defaultCandidateExists: false,
+    candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateCheckBlockedReason:
+      "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
     requiredFieldsToUpdate: [
       "status",
       "tester",
@@ -14002,6 +14010,17 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   assert.equal(manualCase.nextCaptureCommand, queueCase.nextCaptureCommand, `${manualCase.id} next capture command mismatch`);
   assert.deepEqual(manualCase.captureCommands, queueCase.allCaptureCommands, `${manualCase.id} capture command list mismatch`);
   assert.deepEqual(manualCase.captureCommands, nextActionCase.allCaptureCommands, `${manualCase.id} next-actions command list mismatch`);
+  assert.equal(
+    manualCase.candidateCheckStatus,
+    "blocked_missing_evidence_files",
+    `${manualCase.id} candidate checks must remain blocked while evidence files are missing`,
+  );
+  assert(
+    manualCase.candidateCheckBlockedReason.includes(manualCase.id) &&
+      manualCase.candidateCheckBlockedReason.includes(manualCase.canonicalNotesFile) &&
+      /capture artifact/.test(manualCase.candidateCheckBlockedReason),
+    `${manualCase.id} candidate check blocked reason must name the case, canonical notes, and capture artifacts`,
+  );
   assert.deepEqual(manualCase.requiredFieldsToUpdate, queueCase.resultEntry.requiredFieldsToUpdate, `${manualCase.id} required fields mismatch`);
   assert.deepEqual(manualCase.requiredEvidenceChecklist, queueCase.requiredEvidenceChecklist, `${manualCase.id} E checklist mismatch`);
   assert.deepEqual(manualCase.requiredStepChecklist, queueCase.requiredStepChecklist, `${manualCase.id} S checklist mismatch`);
@@ -14039,8 +14058,9 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
     new RegExp(`### \\d+\\. ${manualCase.id}`).test(nativeManualResultEntryChecklistText) &&
       nativeManualResultEntryChecklistText.includes(manualCase.nextCaptureCommand) &&
       nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile) &&
+      nativeManualResultEntryChecklistText.includes(manualCase.candidateCheckBlockedReason) &&
       manualCase.notesReviewGuardrails.every((guardrail) => nativeManualResultEntryChecklistText.includes(guardrail)),
-    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, and notes review guardrails`,
+    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, candidate blocked reason, and notes review guardrails`,
   );
 }
 assert.deepEqual(
@@ -14250,6 +14270,8 @@ assert.deepEqual(
     captureCommandCount: nativeManualResultEntryChecklistReport.summary.captureCommandCount,
     blockedResultEntryCaseCount: nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
     suggestedCandidateFile: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+    candidateCheckStatus: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckStatus,
+    candidateCheckBlockedReason: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
     requiredFieldsToUpdate: nativeManualResultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     manualCasesStillRequired: nativeManualResultEntryChecklistReport.summary.manualCasesStillRequired,
   },
