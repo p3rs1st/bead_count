@@ -458,6 +458,20 @@ const writeStaleBaseUiHierarchyStatusEvidence = () => {
     "stderr:",
   ]);
 };
+const writeStaleCaseScreenshotStatusEvidence = (label: string) => {
+  const relativePath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}.png`;
+  writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenshot-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} exec-out screencap -p > ${relativePath}`,
+    "exitCode=0",
+    "signal=null",
+    `outputBytes=${statSync(path.join(process.cwd(), relativePath)).size}`,
+    "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+};
 const writeCaseNotes = (
   fingerprint: string,
   omittedReviewedEvidencePath?: string,
@@ -1059,4 +1073,18 @@ export const writeNativeManualStaleBaseUiHierarchyStatusFixture = (candidatePath
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
   writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualStaleCaseScreenshotStatusFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its case screenshot status fingerprint is stale.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the busy screenshot status artifact records a stale outputSha256.",
+    sourceRevision: "stale-case-screenshot-status-negative-fixture",
+    build: "debug stale-case-screenshot-status-negative-fixture",
+  });
+  writeStaleCaseScreenshotStatusEvidence("busy");
 };
