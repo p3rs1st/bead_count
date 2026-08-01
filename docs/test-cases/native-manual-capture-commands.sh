@@ -37,6 +37,20 @@ matches_filter() {
   return 0
 }
 
+validate_optional_filter() {
+  local name="$1"
+  local value="$2"
+  if [[ -n "$value" && ! "$value" =~ ^[A-Za-z0-9_-]+$ ]]; then
+    echo "Native/manual capture filter must be a simple value: ${name}=${value}" >&2
+    return 1
+  fi
+}
+
+validate_filters() {
+  validate_optional_filter CAPTURE_CASE_ID "${CAPTURE_CASE_ID:-}"
+  validate_optional_filter CAPTURE_LABEL_FILTER "${CAPTURE_LABEL_FILTER:-}"
+}
+
 run_or_print() {
   local command="$1"
   if ! matches_filter "$command"; then
@@ -183,6 +197,8 @@ execute_matched_commands() {
     run_capture_command "$command"
   done
 }
+
+validate_filters
 
 if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."

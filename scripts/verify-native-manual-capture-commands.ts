@@ -141,6 +141,20 @@ const scriptLines = [
   "  return 0",
   "}",
   "",
+  "validate_optional_filter() {",
+  "  local name=\"$1\"",
+  "  local value=\"$2\"",
+  "  if [[ -n \"$value\" && ! \"$value\" =~ ^[A-Za-z0-9_-]+$ ]]; then",
+  "    echo \"Native/manual capture filter must be a simple value: ${name}=${value}\" >&2",
+  "    return 1",
+  "  fi",
+  "}",
+  "",
+  "validate_filters() {",
+  "  validate_optional_filter CAPTURE_CASE_ID \"${CAPTURE_CASE_ID:-}\"",
+  "  validate_optional_filter CAPTURE_LABEL_FILTER \"${CAPTURE_LABEL_FILTER:-}\"",
+  "}",
+  "",
   "run_or_print() {",
   "  local command=\"$1\"",
   "  if ! matches_filter \"$command\"; then",
@@ -277,6 +291,8 @@ const scriptLines = [
   "    run_capture_command \"$command\"",
   "  done",
   "}",
+  "",
+  "validate_filters",
   "",
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
@@ -423,6 +439,35 @@ assert(
   zeroMatchDryRun.stderr.includes("No native/manual capture commands matched filters"),
   "zero-match dry run must explain the filter mismatch",
 );
+const invalidFilterCheckInputs: Array<{
+  name: string;
+  env: Record<string, string>;
+  expectedError: string;
+}> = [
+  {
+    name: "invalid case filter dry run",
+    env: { CAPTURE_CASE_ID: "native/backup-import" },
+    expectedError: "Native/manual capture filter must be a simple value: CAPTURE_CASE_ID=native/backup-import",
+  },
+  {
+    name: "invalid label filter dry run",
+    env: { CAPTURE_LABEL_FILTER: "backup/export" },
+    expectedError: "Native/manual capture filter must be a simple value: CAPTURE_LABEL_FILTER=backup/export",
+  },
+];
+const invalidFilterChecks = invalidFilterCheckInputs.map((check) => {
+  const result = runDryRun(check.env);
+  assert.notEqual(result.status, 0, `${check.name} must fail before matching capture commands`);
+  assert(result.stderr.includes(check.expectedError), `${check.name} must explain the invalid filter value`);
+  assert(!result.stdout.includes("Matched command count:"), `${check.name} must fail before reporting matched commands`);
+  return {
+    ...check,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+});
 const runExecutionPreflightOnly = (env: Record<string, string>) =>
   runDryRun({
     RUN_NATIVE_CAPTURE_COMMANDS: "1",
@@ -525,6 +570,7 @@ const report = {
     stdoutTail: outputTail(zeroMatchDryRun.stdout),
     stderrTail: outputTail(zeroMatchDryRun.stderr),
   },
+  invalidFilterChecks,
   firstCommand: queueReport.allCaptureCommands[0],
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
@@ -538,6 +584,7 @@ const report = {
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
+    "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",
   ],

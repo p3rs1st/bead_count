@@ -1174,6 +1174,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
   "generated shell script fails fast when filters match zero capture commands",
+  "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
 ] as const;
@@ -5060,6 +5061,15 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     stdoutTail: string[];
     stderrTail: string[];
   };
+  invalidFilterChecks: Array<{
+    name: string;
+    env: Record<string, string>;
+    expectedError: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
   firstCommand: string;
   lastCommand: string;
   assertions: string[];
@@ -10797,6 +10807,37 @@ assert(
   ),
   "native manual capture zero-match dry run must explain the filter mismatch",
 );
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.invalidFilterChecks.map((check) => ({
+    name: check.name,
+    env: check.env,
+    expectedError: check.expectedError,
+    exitCode: check.exitCode,
+  })),
+  [
+    {
+      name: "invalid case filter dry run",
+      env: { CAPTURE_CASE_ID: "native/backup-import" },
+      expectedError: "Native/manual capture filter must be a simple value: CAPTURE_CASE_ID=native/backup-import",
+      exitCode: 1,
+    },
+    {
+      name: "invalid label filter dry run",
+      env: { CAPTURE_LABEL_FILTER: "backup/export" },
+      expectedError: "Native/manual capture filter must be a simple value: CAPTURE_LABEL_FILTER=backup/export",
+      exitCode: 1,
+    },
+  ],
+  "native manual capture invalid filter checks changed unexpectedly",
+);
+for (const check of nativeManualCaptureCommandsReport.invalidFilterChecks) {
+  assert.equal(check.signal, null, `${check.name} must exit without a signal`);
+  assert.deepEqual(check.stdoutTail, [], `${check.name} must fail before printing capture commands`);
+  assert(
+    check.stderrTail.some((line) => line.includes(check.expectedError)),
+    `${check.name} must explain the invalid filter value`,
+  );
+}
 assert.equal(
   nativeManualCaptureCommandsReport.firstCommand,
   nativeManualExecutionQueueReport.allCaptureCommands[0],
@@ -10812,6 +10853,8 @@ assert(
     nativeManualCaptureCommandScript.includes("Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1") &&
     nativeManualCaptureCommandScript.includes("CAPTURE_CASE_ID") &&
     nativeManualCaptureCommandScript.includes("CAPTURE_LABEL_FILTER") &&
+    nativeManualCaptureCommandScript.includes("validate_filters") &&
+    nativeManualCaptureCommandScript.includes("Native/manual capture filter must be a simple value") &&
     nativeManualCaptureCommandScript.includes("matches_filter") &&
     nativeManualCaptureCommandScript.includes("run_or_print") &&
     nativeManualCaptureCommandScript.includes("allowed_capture_env_name") &&

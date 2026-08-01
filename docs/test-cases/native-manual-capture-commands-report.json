@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-01T19:27:45.381Z",
+  "generatedAt": "2026-08-01T19:34:28.724Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "f61de73086f1e7b3953ec32a2e859bfe3ae4f4572ca1884d95aaafdb60896705"
+      "sha256": "87d237e60d8a4864b6f39217894dfc3262b0e228903b05f6ab3c0174829855c5"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0312fe3e444250d7b7cc0acae56f5b1da368a30c6ce068a7f99fa850bfd97088"
+      "sha256": "c46d444abd6cffab6032af951ce655399f98c25b9ac2e6dbc8fa756af820c10b"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "a092b06db74b05ec752f89a32afa38b3d53d063ba29791b7206a88a4b09647ae",
-    "lineCount": 390,
+    "sha256": "84da879ebeae689a06d1dff419bc810fcc5d1c47cd5d82c0927bef06a5992833",
+    "lineCount": 406,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -275,6 +275,34 @@
       "No native/manual capture commands matched filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all"
     ]
   },
+  "invalidFilterChecks": [
+    {
+      "name": "invalid case filter dry run",
+      "env": {
+        "CAPTURE_CASE_ID": "native/backup-import"
+      },
+      "expectedError": "Native/manual capture filter must be a simple value: CAPTURE_CASE_ID=native/backup-import",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual capture filter must be a simple value: CAPTURE_CASE_ID=native/backup-import"
+      ]
+    },
+    {
+      "name": "invalid label filter dry run",
+      "env": {
+        "CAPTURE_LABEL_FILTER": "backup/export"
+      },
+      "expectedError": "Native/manual capture filter must be a simple value: CAPTURE_LABEL_FILTER=backup/export",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual capture filter must be a simple value: CAPTURE_LABEL_FILTER=backup/export"
+      ]
+    }
+  ],
   "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "assertions": [
@@ -288,6 +316,7 @@
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script fails fast when filters match zero capture commands",
+    "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"
   ],
