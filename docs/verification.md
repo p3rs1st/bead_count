@@ -467,7 +467,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the native manual handoff report before relying on the runbook, draft, capture, fixture staging, and safe apply chain.
    - Verifies the native manual execution queue report before relying on the short real-device capture command queue.
    - Verifies the manual/native plan report before relying on unfinished native/manual status.
-   - Keeps an 18-item prompt-to-artifact checklist, including explicit testing-method requirements for repeated tests, all-function coverage, all-UI coverage, and broad case coverage.
+   - Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.
    - Records 8 remaining blocker groups while native/manual execution is unavailable: 4 feature/UI/runtime blockers and 4 testing-coverage blockers derived from those missing native/manual cases.
    - Saves `docs/test-cases/completion-audit-report.json`.
 

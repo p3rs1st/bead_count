@@ -14020,6 +14020,12 @@ for (const { id, snippet } of expectedVerificationDocSnippets) {
 for (const { id, snippet } of expectedVerificationDocCommandSequences) {
   assert(verificationDoc.includes(snippet), `verification doc is missing required command sequence ${id}`);
 }
+assert(
+  verificationDoc.includes(
+    "Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.",
+  ),
+  "verification doc must describe the current prompt-to-artifact completion checklist shape",
+);
 for (const fixture of expectedVerificationDocStagedFixtures) {
   assert(
     verificationDoc.includes(`docs/test-cases/ui/${fixture}`),
