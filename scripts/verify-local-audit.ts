@@ -60,6 +60,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/verify-native-manual-next-actions.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -424,6 +425,13 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-capture-commands-report.json",
       "docs/test-cases/native-manual-capture-commands.sh",
     ],
+  },
+  {
+    id: "native-manual-next-actions",
+    command: "npm run test:native-manual-next-actions",
+    purpose:
+      "Summarize the shortest remaining device-execution path from native/manual queue, capture helper, blocker, and clean-state reports.",
+    requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
   },
   {
     id: "native-case-evidence-queue-preflight",

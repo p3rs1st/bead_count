@@ -954,6 +954,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/verify-native-manual-next-actions.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -1012,6 +1013,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-clean-state", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
+  { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -1040,7 +1042,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 81,
+  ".json": 82,
   ".log": 8,
   ".md": 2,
   ".pid": 8,
@@ -1236,6 +1238,26 @@ const expectedNativeManualCleanStateAssertions = [
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
+] as const;
+const expectedNativeManualNextActionsSourceSnapshotFiles = [
+  "scripts/verify-native-manual-next-actions.ts",
+  "package.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+] as const;
+const expectedNativeManualNextActionsAssertions = [
+  "next action report preserves the generated native/manual execution queue case order",
+  "every capture command in the next action report comes from the generated queue",
+  "preparation, capture, and finalization npm scripts exist in package.json",
+  "capture command shell helper remains dry-run gated before adb-backed execution",
+  "current local native execution remains blocked by the no-device/no-local-unblocker state",
+  "default completed result candidate and temporary result artifacts remain absent",
+  "this report is a device-execution handoff aid and not native/manual completion evidence",
 ] as const;
 const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
@@ -3212,6 +3234,7 @@ const requiredFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/verify-native-manual-next-actions.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/generate-native-manual-result-draft.ts",
@@ -3261,6 +3284,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-manual-capture-commands.sh",
   "docs/test-cases/native-manual-execution-queue-negative-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -5114,6 +5138,75 @@ const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native
   assertions: string[];
   limitation: string;
 };
+const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/native-manual-next-actions-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  currentBlockers: {
+    localUnblockerAvailable: boolean;
+    onlineDeviceCount: number;
+    deviceEvidenceStatus: string;
+    fixtureStagingStatus: string;
+    appLaunchPrepStatus: string;
+    manualCasesStillRequired: boolean;
+  };
+  totals: {
+    caseCount: number;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
+    captureCommandCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+  };
+  recommendedSequence: [
+    {
+      phase: "connect-target";
+      status: string;
+      detail: string;
+      recommendedAdbCommand: string;
+    },
+    {
+      phase: "prepare-device";
+      commands: string[];
+    },
+    {
+      phase: "capture-evidence";
+      dryRunCommand: string;
+      executionPreflightCommand: string;
+      interactiveExecutionCommand: string;
+      continuousExecutionCommand: string;
+      filters: string[];
+      commandCount: number;
+      cases: Array<{
+        id: string;
+        category: string;
+        readyForResultEntry: string;
+        missingEvidenceCount: number;
+        missingRequiredEvidenceCount: number;
+        missingRequiredStepCount: number;
+        missingExpectedResultCount: number;
+        missingRequiredOutcomeNoteCount: number;
+        captureCommandCount: number;
+        captureManifestMissingArtifactCount: number;
+        nextCaptureCommand: string;
+        nextCaptureLabel: string;
+        allCaptureCommands: string[];
+        notesTemplate: string;
+      }>;
+    },
+    {
+      phase: "record-and-apply-results";
+      defaultCandidate: string;
+      defaultCandidateExists: boolean;
+      finalizationCommands: string[];
+    },
+  ];
+  assertions: string[];
+  limitation: string;
+};
 const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-fixture-staging-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -5685,6 +5778,13 @@ assert.equal(
   localNativeManualCleanStateStep.passed,
   true,
   "local audit native manual clean-state verification must pass",
+);
+const localNativeManualNextActionsStep = localAuditReport.steps.find((step) => step.id === "native-manual-next-actions");
+assert(localNativeManualNextActionsStep, "local audit must include native manual next-actions verification");
+assert.equal(
+  localNativeManualNextActionsStep.passed,
+  true,
+  "local audit native manual next-actions verification must pass",
 );
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
@@ -11912,6 +12012,158 @@ assert(
   "native manual clean-state limitation must keep cleanup and completion boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native manual next-actions report",
+  nativeManualNextActionsReport.sourceSnapshots,
+  expectedNativeManualNextActionsSourceSnapshotFiles,
+);
+assert.equal(nativeManualNextActionsReport.passed, true, "native manual next-actions report must pass");
+assert.equal(
+  nativeManualNextActionsReport.status,
+  nativeManualExecutionQueueReport.status,
+  "native manual next-actions status must mirror execution queue status",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.currentBlockers,
+  {
+    localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
+    onlineDeviceCount: nativeUnblockerReport.adb.onlineDeviceCount,
+    deviceEvidenceStatus: nativeDeviceEvidenceReport.status,
+    fixtureStagingStatus: nativeFixtureStagingReport.status,
+    appLaunchPrepStatus: nativeAppLaunchPrepReport.status,
+    manualCasesStillRequired:
+      nativeManualExecutionQueueReport.manualCasesStillRequired &&
+      nativeDeviceEvidenceReport.manualCasesStillRequired &&
+      nativeFixtureStagingReport.manualCasesStillRequired &&
+      nativeAppLaunchPrepReport.manualCasesStillRequired,
+  },
+  "native manual next-actions blocker summary must mirror current native blocker reports",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.totals,
+  {
+    caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
+    missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
+    missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
+    missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
+    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+  },
+  "native manual next-actions totals must mirror the execution queue totals",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSequence.map((phase) => phase.phase),
+  ["connect-target", "prepare-device", "capture-evidence", "record-and-apply-results"],
+  "native manual next-actions must preserve the device execution phase order",
+);
+const nextActionConnectPhase = nativeManualNextActionsReport.recommendedSequence[0];
+assert.equal(
+  nextActionConnectPhase.status,
+  nativeUnblockerReport.assessment.result,
+  "native manual next-actions connect phase must expose current unblocker result",
+);
+assert.equal(
+  nextActionConnectPhase.recommendedAdbCommand,
+  nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+  "native manual next-actions connect phase must expose recommended adb command",
+);
+const nextActionPreparePhase = nativeManualNextActionsReport.recommendedSequence[1];
+assert.deepEqual(
+  nextActionPreparePhase.commands,
+  nativeManualExecutionQueueReport.preparationCommands,
+  "native manual next-actions prepare phase must mirror queue preparation commands",
+);
+const nextActionCapturePhase = nativeManualNextActionsReport.recommendedSequence[2];
+assert.equal(
+  nextActionCapturePhase.dryRunCommand,
+  `bash ${nativeManualCaptureCommandsReport.script.file}`,
+  "native manual next-actions capture dry-run command must use the generated capture script",
+);
+assert.equal(
+  nextActionCapturePhase.executionPreflightCommand,
+  `${nativeManualCaptureCommandsReport.script.executionPreflightOnlyGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
+  "native manual next-actions capture preflight command mismatch",
+);
+assert.equal(
+  nextActionCapturePhase.interactiveExecutionCommand,
+  `${nativeManualCaptureCommandsReport.script.perCaptureConfirmationGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
+  "native manual next-actions interactive capture command mismatch",
+);
+assert.equal(
+  nextActionCapturePhase.continuousExecutionCommand,
+  `${nativeManualCaptureCommandsReport.script.executionGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
+  "native manual next-actions continuous capture command mismatch",
+);
+assert.deepEqual(
+  nextActionCapturePhase.filters,
+  nativeManualCaptureCommandsReport.script.filters,
+  "native manual next-actions capture filters must mirror capture helper filters",
+);
+assert.equal(
+  nextActionCapturePhase.commandCount,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native manual next-actions capture command count mismatch",
+);
+assert.deepEqual(
+  nextActionCapturePhase.cases.map((manualCase) => manualCase.id),
+  nativeManualExecutionQueueReport.nextActions.map((action) => action.id),
+  "native manual next-actions case order must mirror execution queue next actions",
+);
+for (const manualCase of nextActionCapturePhase.cases) {
+  const queueAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === manualCase.id);
+  assert(queueAction, `${manualCase.id} next action must match an execution queue action`);
+  assert.deepEqual(
+    manualCase,
+    {
+      id: queueAction.id,
+      category: queueAction.category,
+      readyForResultEntry: queueAction.readyForResultEntry,
+      missingEvidenceCount: queueAction.missingEvidenceCount,
+      missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,
+      missingRequiredStepCount: queueAction.missingRequiredStepCount,
+      missingExpectedResultCount: queueAction.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: queueAction.missingRequiredOutcomeNoteCount,
+      captureCommandCount: queueAction.allCaptureCommands.length,
+      captureManifestMissingArtifactCount: queueAction.captureEvidenceManifestSummary.missingArtifactCount,
+      nextCaptureCommand: queueAction.nextCaptureCommand,
+      nextCaptureLabel: captureLabelFromCommand(queueAction.nextCaptureCommand),
+      allCaptureCommands: queueAction.allCaptureCommands,
+      notesTemplate: queueAction.notesTemplate,
+    },
+    `${manualCase.id} next action summary must mirror the execution queue action`,
+  );
+}
+const nextActionFinalizePhase = nativeManualNextActionsReport.recommendedSequence[3];
+assert.equal(
+  nextActionFinalizePhase.defaultCandidate,
+  nativeManualCleanStateReport.defaultCandidate.path,
+  "native manual next-actions finalization candidate path must mirror clean-state report",
+);
+assert.equal(
+  nextActionFinalizePhase.defaultCandidateExists,
+  false,
+  "native manual next-actions finalization must keep default completed candidate absent",
+);
+assert.deepEqual(
+  nextActionFinalizePhase.finalizationCommands,
+  nativeManualExecutionQueueReport.finalizationCommands,
+  "native manual next-actions finalization commands must mirror execution queue",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.assertions,
+  [...expectedNativeManualNextActionsAssertions],
+  "native manual next-actions assertion list changed unexpectedly",
+);
+assert(
+  /does not connect to a device/.test(nativeManualNextActionsReport.limitation) &&
+    /does not.*edit manual-native-results\.json/.test(nativeManualNextActionsReport.limitation) &&
+    /does not.*create a completed result candidate/.test(nativeManualNextActionsReport.limitation) &&
+    /provide native\/manual completion evidence/.test(nativeManualNextActionsReport.limitation),
+  "native manual next-actions limitation must keep handoff and completion boundaries explicit",
+);
+assertSourceSnapshotsCurrent(
   "native manual handoff report",
   nativeManualHandoffReport.sourceSnapshots,
   expectedNativeManualHandoffSourceSnapshotFiles,
@@ -14558,6 +14810,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualExecutionQueue",
   "nativeManualCaptureCommands",
   "nativeManualExecutionQueueNegative",
+  "nativeManualNextActions",
   "nativeManualResultDraft",
   "nativeManualResultCandidateInit",
   "nativeManualResultApply",
@@ -14651,6 +14904,7 @@ const report = {
       nativeManualExecutionQueue: nativeManualExecutionQueueReport.sourceSnapshots,
       nativeManualCaptureCommands: nativeManualCaptureCommandsReport.sourceSnapshots,
       nativeManualExecutionQueueNegative: nativeManualExecutionQueueNegativeReport.sourceSnapshots,
+      nativeManualNextActions: nativeManualNextActionsReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultCandidateInit: nativeManualResultCandidateInitReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
@@ -14896,6 +15150,17 @@ const report = {
       preservedReports: nativeManualExecutionQueueNegativeReport.preservedReports,
     },
     nativeManualExecutionQueueNegativeLimitation: nativeManualExecutionQueueNegativeReport.limitation,
+    nativeManualNextActionsStatus: {
+      passed: nativeManualNextActionsReport.passed,
+      status: nativeManualNextActionsReport.status,
+      phaseCount: nativeManualNextActionsReport.recommendedSequence.length,
+      caseCount: nativeManualNextActionsReport.totals.caseCount,
+      captureCommandCount: nativeManualNextActionsReport.totals.captureCommandCount,
+      localUnblockerAvailable: nativeManualNextActionsReport.currentBlockers.localUnblockerAvailable,
+      onlineDeviceCount: nativeManualNextActionsReport.currentBlockers.onlineDeviceCount,
+      defaultCandidateExists: nativeManualNextActionsReport.recommendedSequence[3].defaultCandidateExists,
+    },
+    nativeManualNextActionsLimitation: nativeManualNextActionsReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeManualResultCandidateInitStatus: {

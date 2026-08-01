@@ -1,0 +1,286 @@
+{
+  "generatedAt": "2026-08-01T11:58:42.582Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-next-actions.ts",
+      "sha256": "529bfeec01fcb5dfb258569aaf47f9cefaa67c50de044adc1d1e27389751d528"
+    },
+    {
+      "file": "package.json",
+      "sha256": "3b3aa60f06076a96feab37fc42f9ca9938aa26a0bba5c7df5ea0d8256aefeba2"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "cc530bbb1c32aa0d0fb82e356a120cc8857a10375683155122fe147704800c4a"
+    },
+    {
+      "file": "docs/test-cases/native-manual-capture-commands-report.json",
+      "sha256": "b1311ce2a14640a136aaf0be94881dcb48d0b5b043952e290cf495caea058e08"
+    },
+    {
+      "file": "docs/test-cases/native-unblocker-report.json",
+      "sha256": "72fe6892d19a78881bfce47f83777b49fe95193f93784eed5bccb87c8cf9671b"
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence-report.json",
+      "sha256": "74d47af3839fa4f8db5ca971a1c86b541d099fc40cae8cda87ad472fd5de9487"
+    },
+    {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "sha256": "c89d26c6932bcb291ad6c90229faf51699845e5729242744ef91a2dbfd423bde"
+    },
+    {
+      "file": "docs/test-cases/native-app-launch-prep-report.json",
+      "sha256": "0df09e6166d108cfaab8ee31065fc116d118c6c3dd2fe640768fa5b5878d6352"
+    },
+    {
+      "file": "docs/test-cases/native-manual-clean-state-report.json",
+      "sha256": "95b66d18d5ec313155c8c4f868a05f2cb105c9d051c12005150bc386c4c95dfd"
+    }
+  ],
+  "passed": true,
+  "status": "missing_native_manual_evidence",
+  "currentBlockers": {
+    "localUnblockerAvailable": false,
+    "onlineDeviceCount": 0,
+    "deviceEvidenceStatus": "blocked",
+    "fixtureStagingStatus": "blocked",
+    "appLaunchPrepStatus": "blocked",
+    "manualCasesStillRequired": true
+  },
+  "totals": {
+    "caseCount": 8,
+    "missingEvidence": 239,
+    "missingRequiredEvidence": 54,
+    "missingRequiredSteps": 46,
+    "missingExpectedResults": 38,
+    "missingRequiredOutcomeNotes": 44,
+    "captureCommandCount": 31,
+    "captureManifestReadyCommandCount": 0,
+    "captureManifestMissingArtifactCount": 191
+  },
+  "recommendedSequence": [
+    {
+      "phase": "connect-target",
+      "status": "no_current_local_native_unblocker_available",
+      "detail": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
+      "recommendedAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb"
+    },
+    {
+      "phase": "prepare-device",
+      "commands": [
+        "npm run test:native-device-evidence",
+        "npm run test:native-fixture-staging",
+        "npm run test:native-app-launch-prep",
+        "npm run test:native-result-draft",
+        "npm run test:native-manual-evidence-gaps"
+      ]
+    },
+    {
+      "phase": "capture-evidence",
+      "dryRunCommand": "bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "commandCount": 31,
+      "cases": [
+        {
+          "id": "native-pattern-generated-grid",
+          "category": "native-pattern-import",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 18,
+          "missingRequiredEvidenceCount": 4,
+          "missingRequiredStepCount": 4,
+          "missingExpectedResultCount": 4,
+          "missingRequiredOutcomeNoteCount": 4,
+          "captureCommandCount": 2,
+          "captureManifestMissingArtifactCount": 12,
+          "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "nextCaptureLabel": "busy",
+          "allCaptureCommands": [
+            "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt"
+        },
+        {
+          "id": "native-pattern-downloaded-webp",
+          "category": "native-pattern-import",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 18,
+          "missingRequiredEvidenceCount": 5,
+          "missingRequiredStepCount": 4,
+          "missingExpectedResultCount": 3,
+          "missingRequiredOutcomeNoteCount": 4,
+          "captureCommandCount": 2,
+          "captureManifestMissingArtifactCount": 12,
+          "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "nextCaptureLabel": "picker",
+          "allCaptureCommands": [
+            "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt"
+        },
+        {
+          "id": "native-excel-import",
+          "category": "native-inventory-import",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 30,
+          "missingRequiredEvidenceCount": 6,
+          "missingRequiredStepCount": 8,
+          "missingExpectedResultCount": 6,
+          "missingRequiredOutcomeNoteCount": 7,
+          "captureCommandCount": 4,
+          "captureManifestMissingArtifactCount": 24,
+          "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "nextCaptureLabel": "before",
+          "allCaptureCommands": [
+            "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+            "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+            "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt"
+        },
+        {
+          "id": "native-backup-import",
+          "category": "native-backup",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 60,
+          "missingRequiredEvidenceCount": 11,
+          "missingRequiredStepCount": 12,
+          "missingExpectedResultCount": 12,
+          "missingRequiredOutcomeNoteCount": 14,
+          "captureCommandCount": 9,
+          "captureManifestMissingArtifactCount": 54,
+          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "nextCaptureLabel": "before",
+          "allCaptureCommands": [
+            "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+            "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt"
+        },
+        {
+          "id": "native-export-share-sheets",
+          "category": "native-export",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 30,
+          "missingRequiredEvidenceCount": 6,
+          "missingRequiredStepCount": 5,
+          "missingExpectedResultCount": 3,
+          "missingRequiredOutcomeNoteCount": 5,
+          "captureCommandCount": 4,
+          "captureManifestMissingArtifactCount": 24,
+          "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "nextCaptureLabel": "inventory-share-sheet",
+          "allCaptureCommands": [
+            "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+            "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+            "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt"
+        },
+        {
+          "id": "native-runtime-responsiveness",
+          "category": "native-responsiveness",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 27,
+          "missingRequiredEvidenceCount": 8,
+          "missingRequiredStepCount": 4,
+          "missingExpectedResultCount": 4,
+          "missingRequiredOutcomeNoteCount": 3,
+          "captureCommandCount": 3,
+          "captureManifestMissingArtifactCount": 21,
+          "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "nextCaptureLabel": "recognition",
+          "allCaptureCommands": [
+            "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+            "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt"
+        },
+        {
+          "id": "native-zoom-gesture",
+          "category": "native-gesture",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 30,
+          "missingRequiredEvidenceCount": 6,
+          "missingRequiredStepCount": 5,
+          "missingExpectedResultCount": 3,
+          "missingRequiredOutcomeNoteCount": 4,
+          "captureCommandCount": 4,
+          "captureManifestMissingArtifactCount": 24,
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "nextCaptureLabel": "viewer-open",
+          "allCaptureCommands": [
+            "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+            "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+            "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt"
+        },
+        {
+          "id": "human-visual-review",
+          "category": "manual-visual-review",
+          "readyForResultEntry": "missing_evidence_files",
+          "missingEvidenceCount": 26,
+          "missingRequiredEvidenceCount": 8,
+          "missingRequiredStepCount": 4,
+          "missingExpectedResultCount": 3,
+          "missingRequiredOutcomeNoteCount": 3,
+          "captureCommandCount": 3,
+          "captureManifestMissingArtifactCount": 20,
+          "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+          "nextCaptureLabel": "native-visual-review-inventory",
+          "allCaptureCommands": [
+            "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+            "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+          ],
+          "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
+        }
+      ]
+    },
+    {
+      "phase": "record-and-apply-results",
+      "defaultCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "defaultCandidateExists": false,
+      "finalizationCommands": [
+        "npm run test:native-manual-evidence-gaps",
+        "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
+        "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+        "npm run test:native-manual-handoff",
+        "npm run test:manual-plan",
+        "npm run test:local-audit",
+        "npm run test:completion-audit",
+        "git diff --check"
+      ]
+    }
+  ],
+  "assertions": [
+    "next action report preserves the generated native/manual execution queue case order",
+    "every capture command in the next action report comes from the generated queue",
+    "preparation, capture, and finalization npm scripts exist in package.json",
+    "capture command shell helper remains dry-run gated before adb-backed execution",
+    "current local native execution remains blocked by the no-device/no-local-unblocker state",
+    "default completed result candidate and temporary result artifacts remain absent",
+    "this report is a device-execution handoff aid and not native/manual completion evidence"
+  ],
+  "limitation": "This report summarizes the next native/manual device execution actions from existing queue and blocker reports. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, edit manual-native-results.json, create a completed result candidate, or provide native/manual completion evidence."
+}

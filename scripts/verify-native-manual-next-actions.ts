@@ -1,0 +1,353 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type QueueReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  totals: {
+    caseCount: number;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
+    captureCommandCount: number;
+    nextActionCount: number;
+  };
+  allCaptureCommands: string[];
+  captureEvidenceManifestSummary: {
+    commandCount: number;
+    readyCommandCount: number;
+    notReadyCommandCount: number;
+    expectedArtifactCount: number;
+    presentArtifactCount: number;
+    missingArtifactCount: number;
+    allCommandsReady: boolean;
+  };
+  nextActions: Array<{
+    id: string;
+    category: string;
+    missingEvidenceCount: number;
+    missingRequiredEvidenceCount: number;
+    missingRequiredStepCount: number;
+    missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
+    allCaptureCommands: string[];
+    captureEvidenceManifestSummary: {
+      commandCount: number;
+      readyCommandCount: number;
+      notReadyCommandCount: number;
+      expectedArtifactCount: number;
+      presentArtifactCount: number;
+      missingArtifactCount: number;
+      allCommandsReady: boolean;
+    };
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    readyForResultEntry: string;
+  }>;
+  preparationCommands: string[];
+  finalizationCommands: string[];
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
+type CaptureCommandsReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  script: {
+    file: string;
+    defaultMode: string;
+    executionGate: string;
+    executionPreflightOnlyGate: string;
+    perCaptureConfirmationGate: string;
+    filters: string[];
+  };
+  caseCount: number;
+  commandCount: number;
+  firstCommand: string;
+  lastCommand: string;
+  limitation: string;
+};
+
+type NativeUnblockerReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  adb: {
+    onlineDeviceCount: number;
+  };
+  assessment: {
+    localUnblockerAvailable: boolean;
+    result: string;
+    reason: string;
+  };
+  currentEnvironment: {
+    recommendedAdbCommand: string;
+  };
+  limitation: string;
+};
+
+type BlockedNativeReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  adb?: {
+    onlineDeviceCount: number;
+  };
+  assessment: Record<string, boolean | string>;
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
+type CleanStateReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  defaultCandidate: {
+    path: string;
+    exists: boolean;
+  };
+  residualTempEntries: unknown[];
+  guardrailReports: {
+    readiness: {
+      status: string;
+      readyForApply: boolean;
+    };
+    apply: {
+      status: string;
+      applied: boolean;
+    };
+  };
+  limitation: string;
+};
+
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-next-actions.ts",
+  "package.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
+] as const;
+const assertions = [
+  "next action report preserves the generated native/manual execution queue case order",
+  "every capture command in the next action report comes from the generated queue",
+  "preparation, capture, and finalization npm scripts exist in package.json",
+  "capture command shell helper remains dry-run gated before adb-backed execution",
+  "current local native execution remains blocked by the no-device/no-local-unblocker state",
+  "default completed result candidate and temporary result artifacts remain absent",
+  "this report is a device-execution handoff aid and not native/manual completion evidence",
+] as const;
+
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const readJson = <T>(relativePath: string) =>
+  JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const npmRunScriptNames = (command: string) =>
+  Array.from(command.matchAll(/(?:^|\s)npm run ([^\s]+)/g)).map((match) => match[1]);
+const assertCommandsHavePackageScripts = (label: string, commands: readonly string[], packageJson: PackageJson) => {
+  for (const command of commands) {
+    const scriptNames = npmRunScriptNames(command);
+    for (const scriptName of scriptNames) {
+      assert(packageJson.scripts[scriptName], `${label} command references missing package script ${scriptName}: ${command}`);
+    }
+  }
+};
+const caseIdFromCommand = (command: string) => {
+  const match = /\bCASE_ID=([^\s]+)/.exec(command);
+  assert(match, `capture command must include CASE_ID: ${command}`);
+  return match[1];
+};
+const captureLabelFromCommand = (command: string) => {
+  const match = /\bCAPTURE_LABEL=([^\s]+)/.exec(command);
+  assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
+  return match[1];
+};
+
+const packageJson = readJson<PackageJson>("package.json");
+const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
+const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
+const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
+const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
+const nativeFixtureStagingReport = readJson<BlockedNativeReport>("docs/test-cases/native-fixture-staging-report.json");
+const nativeAppLaunchPrepReport = readJson<BlockedNativeReport>("docs/test-cases/native-app-launch-prep-report.json");
+const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
+
+assert.equal(queueReport.passed, true, "next action report requires a passing execution queue report");
+assert.equal(queueReport.status, "missing_native_manual_evidence", "next action report must preserve missing evidence status");
+assert.equal(queueReport.manualCasesStillRequired, true, "next action report must keep manual cases required");
+assert.equal(queueReport.nextActions.length, queueReport.totals.nextActionCount, "next action count must match queue totals");
+assert.equal(queueReport.allCaptureCommands.length, queueReport.totals.captureCommandCount, "capture command count must match queue totals");
+assert.equal(
+  queueReport.captureEvidenceManifestSummary.commandCount,
+  queueReport.totals.captureCommandCount,
+  "capture manifest command count must match queue totals",
+);
+assert.equal(queueReport.captureEvidenceManifestSummary.readyCommandCount, 0, "current queue must not claim ready capture commands");
+assert.equal(queueReport.captureEvidenceManifestSummary.allCommandsReady, false, "current queue must remain not ready");
+assert(
+  /must not be treated as completion evidence/.test(queueReport.limitation),
+  "source queue limitation must keep completion boundary explicit",
+);
+
+assert.equal(captureCommandsReport.passed, true, "next action report requires a passing capture command report");
+assert.equal(captureCommandsReport.commandCount, queueReport.totals.captureCommandCount, "capture helper command count mismatch");
+assert.equal(captureCommandsReport.caseCount, queueReport.totals.caseCount, "capture helper case count mismatch");
+assert.equal(captureCommandsReport.firstCommand, queueReport.allCaptureCommands[0], "capture helper first command mismatch");
+assert.equal(
+  captureCommandsReport.lastCommand,
+  queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
+  "capture helper last command mismatch",
+);
+assert.equal(captureCommandsReport.script.defaultMode, "dry-run", "capture helper must default to dry-run");
+assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1", "capture helper execution gate changed");
+assert.deepEqual(
+  captureCommandsReport.script.filters,
+  ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
+  "capture helper filters changed unexpectedly",
+);
+assert(
+  /must not be treated as completion evidence/.test(captureCommandsReport.limitation),
+  "capture helper limitation must keep completion boundary explicit",
+);
+
+assert.equal(nativeUnblockerReport.passed, true, "native unblocker report must pass before next-action summary");
+assert.equal(nativeUnblockerReport.adb.onlineDeviceCount, 0, "current next-action summary assumes no adb device is online");
+assert.equal(
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  false,
+  "current next-action summary must preserve no local native unblocker state",
+);
+assert.equal(nativeDeviceEvidenceReport.manualCasesStillRequired, true, "device evidence report must keep manual cases required");
+assert.equal(nativeFixtureStagingReport.manualCasesStillRequired, true, "fixture staging report must keep manual cases required");
+assert.equal(nativeAppLaunchPrepReport.manualCasesStillRequired, true, "app launch prep report must keep manual cases required");
+assert.equal(cleanStateReport.passed, true, "clean-state report must pass before next-action summary");
+assert.equal(cleanStateReport.defaultCandidate.exists, false, "next-action summary must keep default completed candidate absent");
+assert.equal(cleanStateReport.residualTempEntries.length, 0, "next-action summary must keep temp result entries absent");
+assert.equal(cleanStateReport.guardrailReports.readiness.readyForApply, false, "next-action summary must not claim ready for apply");
+assert.equal(cleanStateReport.guardrailReports.apply.applied, false, "next-action summary must not claim applied results");
+
+assertCommandsHavePackageScripts("preparation", queueReport.preparationCommands, packageJson);
+assertCommandsHavePackageScripts("capture", queueReport.allCaptureCommands, packageJson);
+assertCommandsHavePackageScripts("finalization", queueReport.finalizationCommands, packageJson);
+assert(
+  queueReport.preparationCommands.every((command) => npmRunScriptNames(command).length > 0) &&
+    queueReport.allCaptureCommands.every((command) => npmRunScriptNames(command).length > 0) &&
+    queueReport.finalizationCommands.some((command) => command === "git diff --check"),
+  "next-action report must keep npm-backed preparation/capture commands and git diff final verification explicit",
+);
+
+const captureCommandSet = new Set(queueReport.allCaptureCommands);
+const cases = queueReport.nextActions.map((action) => {
+  assert(action.allCaptureCommands.length > 0, `${action.id} must expose capture commands`);
+  assert(captureCommandSet.has(action.nextCaptureCommand), `${action.id} next capture command must come from queue commands`);
+  for (const command of action.allCaptureCommands) {
+    assert(captureCommandSet.has(command), `${action.id} capture command must come from queue commands: ${command}`);
+    assert.equal(caseIdFromCommand(command), action.id, `${action.id} capture command CASE_ID mismatch`);
+  }
+  return {
+    id: action.id,
+    category: action.category,
+    readyForResultEntry: action.readyForResultEntry,
+    missingEvidenceCount: action.missingEvidenceCount,
+    missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+    missingRequiredStepCount: action.missingRequiredStepCount,
+    missingExpectedResultCount: action.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+    captureCommandCount: action.allCaptureCommands.length,
+    captureManifestMissingArtifactCount: action.captureEvidenceManifestSummary.missingArtifactCount,
+    nextCaptureCommand: action.nextCaptureCommand,
+    nextCaptureLabel: captureLabelFromCommand(action.nextCaptureCommand),
+    allCaptureCommands: action.allCaptureCommands,
+    notesTemplate: action.notesTemplate,
+  };
+});
+
+const recommendedSequence = [
+  {
+    phase: "connect-target",
+    status: nativeUnblockerReport.assessment.result,
+    detail: nativeUnblockerReport.assessment.reason,
+    recommendedAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+  },
+  {
+    phase: "prepare-device",
+    commands: queueReport.preparationCommands,
+  },
+  {
+    phase: "capture-evidence",
+    dryRunCommand: `bash ${captureCommandsReport.script.file}`,
+    executionPreflightCommand: `${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
+    interactiveExecutionCommand: `${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
+    continuousExecutionCommand: `${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+    filters: captureCommandsReport.script.filters,
+    commandCount: captureCommandsReport.commandCount,
+    cases,
+  },
+  {
+    phase: "record-and-apply-results",
+    defaultCandidate: cleanStateReport.defaultCandidate.path,
+    defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
+    finalizationCommands: queueReport.finalizationCommands,
+  },
+] as const;
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: queueReport.status,
+  currentBlockers: {
+    localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
+    onlineDeviceCount: nativeUnblockerReport.adb.onlineDeviceCount,
+    deviceEvidenceStatus: nativeDeviceEvidenceReport.status,
+    fixtureStagingStatus: nativeFixtureStagingReport.status,
+    appLaunchPrepStatus: nativeAppLaunchPrepReport.status,
+    manualCasesStillRequired:
+      queueReport.manualCasesStillRequired &&
+      nativeDeviceEvidenceReport.manualCasesStillRequired &&
+      nativeFixtureStagingReport.manualCasesStillRequired &&
+      nativeAppLaunchPrepReport.manualCasesStillRequired,
+  },
+  totals: {
+    caseCount: queueReport.totals.caseCount,
+    missingEvidence: queueReport.totals.missingEvidence,
+    missingRequiredEvidence: queueReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: queueReport.totals.missingRequiredSteps,
+    missingExpectedResults: queueReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: queueReport.totals.missingRequiredOutcomeNotes,
+    captureCommandCount: queueReport.totals.captureCommandCount,
+    captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+  recommendedSequence,
+  assertions,
+  limitation:
+    "This report summarizes the next native/manual device execution actions from existing queue and blocker reports. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, edit manual-native-results.json, create a completed result candidate, or provide native/manual completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual next-actions report generated: ${cases.length} cases, ${queueReport.totals.captureCommandCount} capture commands.`);
