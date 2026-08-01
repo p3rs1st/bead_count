@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T08:29:46.340Z",
+  "generatedAt": "2026-08-01T08:38:05.351Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "fa4be960b004bd2273d5324fac93cfcb34e65c6f6c02acaa8ec95bbc376fb480"
+      "sha256": "0a9dad272fc1f9357056d8a03196e051d091b2e68765379d8505c9512a71192c"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -45,6 +45,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must be separate from the live manual-native-results\\.json target",
+      "matchedError": "candidate must be separate from the live manual-native-results.json target",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -67,6 +68,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be the generated manual-native-results\\.device-draft\\.json file",
+      "matchedError": "candidate must not be the generated manual-native-results.device-draft.json file",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -89,6 +91,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be the generated manual-native-results\\.completed-candidate\\.skeleton\\.json file",
+      "matchedError": "candidate must not be the generated manual-native-results.completed-candidate.skeleton.json file",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -111,6 +114,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be the manual-native-results\\.template\\.json placeholder",
+      "matchedError": "candidate must not be the manual-native-results.template.json placeholder",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -133,6 +137,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be a native manual result apply report",
+      "matchedError": "candidate must not be a native manual result apply report",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -155,6 +160,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be a native manual execution queue report",
+      "matchedError": "candidate must not be a native manual execution queue report",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -177,6 +183,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be a native manual result readiness report",
+      "matchedError": "candidate must not be a native manual result readiness report",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -199,6 +206,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not contain generated draft, template, or TODO placeholder text",
+      "matchedError": "candidate must not contain generated draft, template, or TODO placeholder text",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -221,6 +229,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not contain generated draft, template, or TODO placeholder text",
+      "matchedError": "candidate must not contain generated draft, template, or TODO placeholder text",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -243,6 +252,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must be valid JSON",
+      "matchedError": "candidate must be valid JSON",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -265,6 +275,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate must be a regular file, not a symlink",
+      "matchedError": "manual native result candidate must be a regular file, not a symlink",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -287,6 +298,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate must be a file",
+      "matchedError": "manual native result candidate must be a file",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -309,6 +321,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must have schemaVersion 1",
+      "matchedError": "candidate must have schemaVersion 1",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -331,6 +344,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate result native-pattern-generated-grid must include evidence paths",
+      "matchedError": "candidate result native-pattern-generated-grid must include evidence paths",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -353,6 +367,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must contain at least one executed manual\\/native result",
+      "matchedError": "candidate must contain at least one executed manual/native result",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -375,6 +390,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing (evidence files|capture artifacts)",
+      "matchedError": "candidate cannot be applied while the native/manual execution queue still has missing evidence files",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -397,6 +413,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing capture artifacts",
+      "matchedError": "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -419,6 +436,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "applied manual native results did not complete every required case and were rolled back",
+      "matchedError": "applied manual native results did not complete every required case and were rolled back",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -441,6 +459,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -463,6 +482,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -485,6 +505,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -507,6 +528,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate passed result evidence must include every required native\\/manual execution queue artifact",
+      "matchedError": "candidate passed result evidence must include every required native/manual execution queue artifact",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -529,6 +551,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate passed result evidence must be produced by the native\\/manual execution queue",
+      "matchedError": "candidate passed result evidence must be produced by the native/manual execution queue",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -551,6 +574,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -573,6 +597,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -595,6 +620,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -617,6 +643,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -639,6 +666,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -661,6 +689,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -683,6 +712,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -705,6 +735,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -727,6 +758,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -749,6 +781,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -771,6 +804,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -793,6 +827,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -815,6 +850,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -837,6 +873,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -859,6 +896,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -881,6 +919,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -903,6 +942,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -925,6 +965,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -947,6 +988,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -969,6 +1011,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -991,6 +1034,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate passed result evidence must include every required native\\/manual execution queue artifact: human-visual-review docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
+      "matchedError": "candidate passed result evidence must include every required native/manual execution queue artifact: human-visual-review docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1013,6 +1057,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1035,6 +1080,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate passed result evidence must include every required native\\/manual execution queue artifact: human-visual-review docs\\/test-cases\\/native-device-evidence\\/native-visual-review-account-export-screenrecord-status\\.txt",
+      "matchedError": "candidate passed result evidence must include every required native/manual execution queue artifact: human-visual-review docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1057,6 +1103,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1079,6 +1126,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1101,6 +1149,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1123,6 +1172,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1145,6 +1195,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1167,6 +1218,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1189,6 +1241,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1211,6 +1264,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1233,6 +1287,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate failed verification",
+      "matchedError": "manual native result candidate failed verification",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1255,6 +1310,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate passed result evidence must include every required native\\/manual execution queue artifact: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-focus\\.txt",
+      "matchedError": "candidate passed result evidence must include every required native/manual execution queue artifact: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1277,6 +1333,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate cannot be applied while the native\\/manual execution queue references missing capture artifact files",
+      "matchedError": "candidate cannot be applied while the native/manual execution queue references missing capture artifact files",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1299,6 +1356,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "applied manual native results failed verification and were rolled back",
+      "matchedError": "applied manual native results failed verification and were rolled back",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -1321,6 +1379,7 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "manual native result candidate is missing",
+      "matchedError": "manual native result candidate is missing",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

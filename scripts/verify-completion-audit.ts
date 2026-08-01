@@ -4860,6 +4860,7 @@ const nativeManualResultReadinessNegativeReport = JSON.parse(readText("docs/test
     exitCode: number;
     signal: string | null;
     expectedError: string;
+    matchedError: string;
     readinessStatus: string;
     stdoutTail: string[];
     stderrTail: string[];
@@ -4880,6 +4881,7 @@ const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cas
     exitCode: number;
     signal: string | null;
     expectedError: string;
+    matchedError: string;
     stdoutTail: string[];
     stderrTail: string[];
     passed: boolean;
@@ -10188,6 +10190,11 @@ for (const caseResult of nativeManualResultReadinessNegativeReport.cases) {
     `${caseResult.id} readiness negative case must record a rejecting readiness status`,
   );
   assert(caseResult.expectedError.length > 0, `${caseResult.id} readiness negative case must record the expected error`);
+  assert(caseResult.matchedError.length > 0, `${caseResult.id} readiness negative case must record its matched error`);
+  assert(
+    new RegExp(caseResult.expectedError).test(caseResult.matchedError),
+    `${caseResult.id} readiness negative case matched error must satisfy the expected rejection pattern`,
+  );
   assert(
     caseResult.stdoutTail.some((line) => line.includes("test:native-result-readiness")),
     `${caseResult.id} readiness negative case must record the readiness command stdout`,
@@ -11101,6 +11108,11 @@ for (const caseResult of nativeManualResultApplyNegativeReport.cases) {
   assert.notEqual(caseResult.exitCode, 0, `${caseResult.id} apply negative case must reject the candidate`);
   assert.equal(caseResult.signal, null, `${caseResult.id} apply negative case must exit without a signal`);
   assert(caseResult.expectedError.length > 0, `${caseResult.id} apply negative case must record the expected error`);
+  assert(caseResult.matchedError.length > 0, `${caseResult.id} apply negative case must record its matched error`);
+  assert(
+    new RegExp(caseResult.expectedError).test(caseResult.matchedError),
+    `${caseResult.id} apply negative case matched error must satisfy the expected rejection pattern`,
+  );
   assert(
     caseResult.stdoutTail.some((line) => line.includes("test:native-result-apply")),
     `${caseResult.id} apply negative case must record the apply command stdout`,
