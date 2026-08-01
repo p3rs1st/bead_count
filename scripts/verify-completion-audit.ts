@@ -101,6 +101,27 @@ const lineAfterHeader = (templateText: string, header: string) => {
   assert.notEqual(headerIndex, -1, `template must include header: ${header}`);
   return lines[headerIndex + 1] ?? "";
 };
+const assertUnique = (label: string, values: readonly string[]) => {
+  const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
+  assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
+};
+const extractTemplateArtifactsForLabel = (templateText: string, label: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const labelIndex = lines.findIndex((line) => line === `- ${label}:`);
+  assert.notEqual(labelIndex, -1, `template must include artifact label: ${label}`);
+
+  const artifactLines: string[] = [];
+  for (const line of lines.slice(labelIndex + 1)) {
+    if (line === "" || (line.startsWith("- ") && !line.startsWith("  - "))) {
+      break;
+    }
+    if (line.startsWith("  - docs/test-cases/")) {
+      artifactLines.push(line.slice("  - ".length));
+    }
+  }
+
+  return artifactLines;
+};
 const assertNativeNotesTemplateGuidance = (label: string, templateText: string) => {
   assert(templateText.includes("Do not list this template as passed evidence"), `${label} must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${label} must include evidence reviewed summary`);
@@ -7810,6 +7831,15 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
   }
   for (const entry of queueCase.captureEvidenceManifest) {
     assert(templateText.includes(`- ${entry.label}:`), `${templateCase.id} native notes template is missing artifact label: ${entry.label}`);
+    assertUnique(`${templateCase.id}/${entry.label} native notes template queue expected artifacts`, entry.expectedArtifacts);
+    const templateArtifacts = extractTemplateArtifactsForLabel(templateText, entry.label);
+    assert(templateArtifacts.length > 0, `${templateCase.id}/${entry.label} native notes template must list expected artifacts`);
+    assertUnique(`${templateCase.id}/${entry.label} native notes template artifact prompts`, templateArtifacts);
+    assert.deepEqual(
+      templateArtifacts,
+      entry.expectedArtifacts,
+      `${templateCase.id}/${entry.label} native notes template artifact prompts must match queue manifest`,
+    );
     for (const artifact of entry.expectedArtifacts) {
       assert(templateText.includes(artifact), `${templateCase.id} native notes template is missing expected artifact: ${artifact}`);
     }
