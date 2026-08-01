@@ -32,8 +32,11 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const run = (command: string, timeout = 15000): CommandResult => {
-  const result = spawnSync("bash", ["-lc", command], {
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runCommand = (command: string, args: string[], timeout = 15000): CommandResult => {
+  const result = spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout,
@@ -45,7 +48,7 @@ const run = (command: string, timeout = 15000): CommandResult => {
   });
 
   return {
-    command,
+    command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
     stdoutTail: tail(result.stdout),
@@ -55,6 +58,12 @@ const run = (command: string, timeout = 15000): CommandResult => {
 
 const readJsonIfExists = <T>(filePath: string): T | undefined =>
   existsSync(filePath) ? (JSON.parse(readFileSync(filePath, "utf8")) as T) : undefined;
+const commandPath = (name: string) =>
+  (process.env.PATH ?? "")
+    .split(path.delimiter)
+    .filter(Boolean)
+    .map((directory) => path.join(directory, name))
+    .find((candidatePath) => existsSync(candidatePath));
 
 const parseAdbDevices = (stdoutTail: string[]) => {
   const lines = stdoutTail.map((line) => line.trim()).filter((line) => line && !line.startsWith("List of devices"));
@@ -108,10 +117,10 @@ type NativeLaunchReport = {
   };
 };
 
-const adbDevicesResult = run(`${ADB} devices -l`);
-const adbPathResult = run("command -v adb || true");
-const avdListResult = run(`${AVDMANAGER} list avd`, 30000);
-const accelCheckResult = run(`${EMULATOR} -accel-check`);
+const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const adbOnPath = Boolean(commandPath("adb"));
+const avdListResult = runCommand(AVDMANAGER, ["list", "avd"], 30000);
+const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
 const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
 const avdNames = parseAvdNames(avdListResult.stdoutTail);
@@ -149,7 +158,7 @@ const report = {
   currentEnvironment: {
     androidSdkRoot: SDK_ROOT,
     adbExists: existsSync(ADB),
-    adbOnPath: adbPathResult.stdoutTail.length > 0,
+    adbOnPath,
     recommendedAdbCommand: ADB,
     emulatorExists: existsSync(EMULATOR),
     avdmanagerExists: existsSync(AVDMANAGER),
