@@ -65,6 +65,7 @@ type NegativeFixtureOptions = {
   duplicateReviewedEvidenceSection?: boolean;
   omitEvidenceReviewedSummary?: boolean;
   thinEvidenceReviewedSummary?: boolean;
+  omitNotesAppSourceFingerprint?: boolean;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -303,16 +304,25 @@ const writeCaseNotes = (
   duplicateReviewedEvidenceSection?: boolean,
   omitEvidenceReviewedSummary?: boolean,
   thinEvidenceReviewedSummary?: boolean,
+  omitNotesAppSourceFingerprint?: boolean,
 ) => {
   const evidence = [
     ...BASE_DEVICE_EVIDENCE,
     `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`,
     ...CASE_CAPTURE_EVIDENCE,
   ];
+  const environmentDetails = [
+    "Real Android device model Pixel 6",
+    "Android 15 SDK 35",
+    "app package com.anonymous.bead_count foregrounded",
+    "source revision negative-fixture-sha",
+    "build debug negative-fixture",
+    ...(omitNotesAppSourceFingerprint ? [] : [`App source fingerprint: ${fingerprint}`]),
+  ].join(", ");
   writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-notes.txt`, [
     "Tester: negative verifier",
     "Executed at: 2026-07-30T00:00:00Z",
-    `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${fingerprint}`,
+    `Environment: ${environmentDetails}`,
     ...(omitEvidenceReviewedSummary
       ? []
       : [
@@ -385,6 +395,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     options.duplicateReviewedEvidenceSection,
     options.omitEvidenceReviewedSummary,
     options.thinEvidenceReviewedSummary,
+    options.omitNotesAppSourceFingerprint,
   );
 
   const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
@@ -526,5 +537,19 @@ export const writeNativeManualThinEvidenceReviewSummaryFixture = (candidatePath:
     sourceRevision: "thin-evidence-review-summary-negative-fixture",
     build: "debug thin-evidence-review-summary-negative-fixture",
     thinEvidenceReviewedSummary: true,
+  });
+};
+
+export const writeNativeManualMissingNotesAppSourceFingerprintFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes omit the current app source fingerprint.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes did not record the current app source fingerprint.",
+    sourceRevision: "missing-notes-app-source-fingerprint-negative-fixture",
+    build: "debug missing-notes-app-source-fingerprint-negative-fixture",
+    omitNotesAppSourceFingerprint: true,
   });
 };
