@@ -314,6 +314,23 @@ const writePullSerialMismatchScreenrecordStatusEvidence = (relativePath: string)
     "stderr:",
   ]);
 };
+const writeStaleScreenrecordStatusEvidence = (relativePath: string) => {
+  const devicePath = `/sdcard/Download/bead-count-test-fixtures/${path.basename(relativePath)}`;
+  writeTextEvidence(`${relativePath.slice(0, -path.extname(relativePath).length)}-screenrecord-status.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} shell screenrecord --time-limit 8 ${devicePath}`,
+    "exitCode=0",
+    "signal=null",
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} pull ${devicePath} ${relativePath}`,
+    "pullExitCode=0",
+    "pullSignal=null",
+    `outputBytes=${statSync(path.join(process.cwd(), relativePath)).size}`,
+    "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+  ]);
+};
 const writeGfxinfoEvidence = (relativePath: string, serial = MEDIA_SERIAL) =>
   writeTextEvidence(relativePath, [
     `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys gfxinfo com.anonymous.bead_count`,
@@ -1092,6 +1109,45 @@ export const writeNativeManualPullSerialMismatchVideoStatusFixture = (candidateP
     environment: passedEnvironment,
     observations:
       "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the backup-export screenrecord status uses different adb serials for recording and pull.",
+  } satisfies ManualResult);
+  writeRuntimeCaseNotes(targetResult, fingerprint);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualStaleVideoStatusFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+  writeRuntimeScreenshotEvidence("recognition");
+  writeRuntimeScreenshotEvidence("backup-import");
+  writeRuntimeVideoEvidence("backup-export");
+  writeStaleScreenrecordStatusEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-backup-export.mp4`);
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  assert(draftResult, `${RUNTIME_CASE_ID} draft result is missing`);
+  assert(targetResult, `${RUNTIME_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision stale-video-status-negative-fixture, build debug stale-video-status-negative-fixture, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord status records a stale output fingerprint.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:02:55Z/2026-07-30T00:03:55Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:02:55Z",
+    environment: passedEnvironment,
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the backup-export screenrecord status records a stale output fingerprint.",
   } satisfies ManualResult);
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
