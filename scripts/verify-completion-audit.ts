@@ -35,6 +35,35 @@ type NativeManualNextCaseAction = {
   readyForResultEntry: string;
 };
 
+type NativeManualRecommendedSession = {
+  helper: {
+    file: string;
+    generatorCommand: string;
+    preflightCommand: string;
+    executionGate: string;
+    phaseVariable: string;
+    resultCandidateVariable: string;
+    allPhaseFinalizationGate: string;
+  };
+  commands: Array<{
+    phase: string;
+    command: string;
+    requiresConnectedDevice: boolean;
+    purpose: string;
+  }>;
+  recommendedConnectedDeviceSequence: string[];
+  guardedAllInOneCommand: string;
+  dryRunCommands: string[];
+  preflightCommand: string;
+  resultEntryChecklist: {
+    command: string;
+    markdown: string;
+    report: string;
+    purpose: string;
+  };
+  limitation: string;
+};
+
 type ObjectiveTraceabilityItem = {
   sourceText: string;
   mappedRequirements: string[];
@@ -5688,34 +5717,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
   };
-  recommendedSession: {
-    helper: {
-      file: string;
-      generatorCommand: string;
-      preflightCommand: string;
-      executionGate: string;
-      phaseVariable: string;
-      resultCandidateVariable: string;
-      allPhaseFinalizationGate: string;
-    };
-    commands: Array<{
-      phase: string;
-      command: string;
-      requiresConnectedDevice: boolean;
-      purpose: string;
-    }>;
-    recommendedConnectedDeviceSequence: string[];
-    guardedAllInOneCommand: string;
-    dryRunCommands: string[];
-    preflightCommand: string;
-    resultEntryChecklist: {
-      command: string;
-      markdown: string;
-      report: string;
-      purpose: string;
-    };
-    limitation: string;
-  };
+  recommendedSession: NativeManualRecommendedSession;
   recommendedSequence: [
     {
       phase: "connect-target";
@@ -15912,6 +15914,7 @@ const nativeManualBlockerSummary = {
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
+  recommendedSession: nativeManualNextActionsReport.recommendedSession,
   nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => ({
     id: action.id,
     category: action.category,
@@ -15944,6 +15947,7 @@ assert.deepEqual(
     manualCasesStillRequired: true,
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
+    recommendedSession: nativeManualNextActionsReport.recommendedSession,
     nextActions: nativeManualNextCaseActions.map((action) => {
       const queueAction = nativeManualExecutionQueueActionByCaseId.get(action.id);
       assert(queueAction, `${action.id} native manual blocker summary action must match the execution queue`);
@@ -15963,6 +15967,30 @@ assert.deepEqual(
     }),
   },
   "native manual blocker summary must mirror evidence gap and execution queue reports",
+);
+assert.deepEqual(
+  nativeManualBlockerSummary.recommendedSession,
+  nativeManualNextActionsReport.recommendedSession,
+  "native manual blocker summary must expose the canonical session handoff from next-actions",
+);
+assert.deepEqual(
+  nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,
+  [
+    "npm run test:native-manual-session-script",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-result-entry-checklist",
+    "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  ],
+  "native manual blocker summary must keep the two-step session preflight sequence visible",
+);
+assert(
+  /before prepare as a local\/session gate/.test(nativeManualBlockerSummary.recommendedSession.limitation) &&
+    /after prepare as the device-readiness gate before capture/.test(nativeManualBlockerSummary.recommendedSession.limitation),
+  "native manual blocker summary must explain the pre-prepare and post-prepare preflight roles",
 );
 assert.equal(
   new Set(objectiveTraceabilitySource.map((item) => item.sourceText)).size,
