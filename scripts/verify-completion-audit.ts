@@ -37,6 +37,19 @@ type ObjectiveTraceabilityItem = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type ObjectiveDeliverable = {
+  id: string;
+  successCriterion: string;
+  sourcePhrases: string[];
+  mappedRequirements: string[];
+  status: ChecklistItem["status"];
+  artifacts: string[];
+  commands: string[];
+  gaps: string[];
+  nativeCaseIds?: string[];
+  nextActions?: NativeManualNextCaseAction[];
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -13432,6 +13445,156 @@ for (const traceabilityItem of objectiveTraceability) {
     );
   }
 }
+
+const objectiveDeliverableSource: Array<{
+  id: string;
+  successCriterion: string;
+  sourcePhrases: string[];
+  mappedRequirements: string[];
+}> = [
+  {
+    id: "core-inventory-and-pattern-workflows",
+    successCriterion:
+      "Inventory, color query, pattern import, bead-count recognition, recognition-method display, sufficiency summary, account switching, and account import/export work through user-facing flows.",
+    sourcePhrases: [
+      "基础功能正常",
+      "核心功能是向用户展示拼豆库存数量，方便用户在下次拼豆时统计拼豆数量是否充足",
+      "查看库存数量",
+      "单色/批量增删库存数量",
+      "查询指定颜色库存数量",
+      "导入拼豆图纸",
+      "自动识别拼豆图纸中的拼豆数量",
+      "识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’",
+      "识别方式显示标明",
+      "支持切换账号",
+      "支持导入导出账号内容",
+    ],
+    mappedRequirements: [
+      "查看库存数量",
+      "单色/批量增删库存数量",
+      "查询指定颜色库存数量",
+      "导入拼豆图纸并自动识别数量",
+      "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
+      "显示识别方式",
+      "统计图纸所需数量是否充足",
+      "支持切换账号、重命名和安全删除账号",
+      "支持导入导出账号内容",
+    ],
+  },
+  {
+    id: "usable-and-responsive-experience",
+    successCriterion:
+      "Common workflows are easy to complete, state is clear, and every long or mutating operation gives visible progress and completion feedback without silent freezes.",
+    sourcePhrases: ["方便使用", "使用过程无卡顿", "在使用任何功能按钮时不能出现突然卡住且无提示的情况", "较长时间的操作放在后台，完成时提示"],
+    mappedRequirements: ["方便使用：常用流程可快捷完成且状态清晰", "使用功能按钮时不能无提示卡住，长操作完成时提示"],
+  },
+  {
+    id: "modern-readable-ui",
+    successCriterion:
+      "The app uses a modern readable visual system with checked layout, touch targets, text contrast, palette variety, and native visual/touch review before final completion.",
+    sourcePhrases: ["UI符合现代审美", "参考流行app的ui配色、框架"],
+    mappedRequirements: ["UI 符合现代审美且可读"],
+  },
+  {
+    id: "saved-broad-verification",
+    successCriterion:
+      "Generated, downloaded, automated, manual, and negative test cases plus commands and result artifacts are saved, broad, and mapped to every objective requirement.",
+    sourcePhrases: [
+      "自行生成测试用例",
+      "多次测试，要求保证功能的正确性",
+      "测试所有功能",
+      "测试所有ui",
+      "测试的用例、方式均保存下来",
+      "部分功能需要从网上下载测试用例，比如拼豆图纸",
+      "测试用例要求尽可能覆盖",
+    ],
+    mappedRequirements: [
+      "自行生成并保存测试用例、方式和结果",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+      "部分图纸测试用例来自网上下载",
+    ],
+  },
+];
+const objectiveSourcePhrases = new Set(objectiveTraceabilitySource.map((item) => item.sourceText));
+const mappedSourcePhrases = new Set(objectiveDeliverableSource.flatMap((item) => item.sourcePhrases));
+for (const sourcePhrase of objectiveSourcePhrases) {
+  assert(mappedSourcePhrases.has(sourcePhrase), `objective deliverables do not include source phrase: ${sourcePhrase}`);
+}
+assert.equal(
+  new Set(objectiveDeliverableSource.map((item) => item.id)).size,
+  objectiveDeliverableSource.length,
+  "objective deliverable ids must be unique",
+);
+for (const deliverableSource of objectiveDeliverableSource) {
+  assert(deliverableSource.id.length > 0, "objective deliverable id must not be empty");
+  assert(deliverableSource.successCriterion.length > 0, `${deliverableSource.id} success criterion must not be empty`);
+  assert(deliverableSource.sourcePhrases.length > 0, `${deliverableSource.id} must map at least one source phrase`);
+  assert(deliverableSource.mappedRequirements.length > 0, `${deliverableSource.id} must map at least one checklist requirement`);
+  for (const sourcePhrase of deliverableSource.sourcePhrases) {
+    assert(objectiveSourcePhrases.has(sourcePhrase), `${deliverableSource.id} references unknown objective source phrase: ${sourcePhrase}`);
+  }
+  for (const requirement of deliverableSource.mappedRequirements) {
+    assert(checklistByRequirement.has(requirement), `${deliverableSource.id} references unknown checklist requirement: ${requirement}`);
+  }
+}
+const deliverableRequirementSet = new Set(objectiveDeliverableSource.flatMap((item) => item.mappedRequirements));
+for (const requirement of requiredChecklistRequirements) {
+  assert(deliverableRequirementSet.has(requirement), `objective deliverables do not cover checklist requirement: ${requirement}`);
+}
+const objectiveDeliverables: ObjectiveDeliverable[] = objectiveDeliverableSource.map((deliverableSource) => {
+  const mappedItems = deliverableSource.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
+  const gaps = uniqueStrings(mappedItems.flatMap((item) => (item.gap ? [item.gap] : [])));
+  const nativeCaseIds = uniqueStrings(deliverableSource.mappedRequirements.flatMap((requirement) => blockerNativeCaseIdsByRequirement[requirement] ?? []));
+  const nextActions = nativeCaseIds.map((caseId) => {
+    const action = nativeManualActionByCaseId.get(caseId);
+    assert(action, `${deliverableSource.id} objective deliverable references unknown native/manual case: ${caseId}`);
+    return action;
+  });
+  const status = combinedChecklistStatus(mappedItems);
+  assert(
+    status === "covered" || gaps.length > 0,
+    `${deliverableSource.id} objective deliverable must expose a gap while not fully covered`,
+  );
+  assert(
+    status === "covered" || nextActions.length > 0,
+    `${deliverableSource.id} objective deliverable must expose native/manual next actions while not fully covered`,
+  );
+  return {
+    id: deliverableSource.id,
+    successCriterion: deliverableSource.successCriterion,
+    sourcePhrases: deliverableSource.sourcePhrases,
+    mappedRequirements: deliverableSource.mappedRequirements,
+    status,
+    artifacts: uniqueStrings(mappedItems.flatMap((item) => item.artifacts)),
+    commands: uniqueStrings(mappedItems.flatMap((item) => item.commands)),
+    gaps,
+    ...(nativeCaseIds.length
+      ? {
+          nativeCaseIds,
+          nextActions,
+        }
+      : {}),
+  };
+});
+for (const deliverable of objectiveDeliverables) {
+  assert(deliverable.artifacts.length > 0, `${deliverable.id} objective deliverable must expose artifacts`);
+  assert(deliverable.commands.length > 0, `${deliverable.id} objective deliverable must expose commands`);
+  if (deliverable.status === "covered") {
+    assert.equal(deliverable.nativeCaseIds, undefined, `${deliverable.id} covered deliverable must not expose native cases`);
+    assert.equal(deliverable.nextActions, undefined, `${deliverable.id} covered deliverable must not expose native actions`);
+  } else {
+    assert(deliverable.gaps.length > 0, `${deliverable.id} unfinished deliverable must expose gaps`);
+    assert(deliverable.nativeCaseIds && deliverable.nativeCaseIds.length > 0, `${deliverable.id} unfinished deliverable must expose native cases`);
+    assert.equal(
+      deliverable.nextActions?.length,
+      deliverable.nativeCaseIds?.length,
+      `${deliverable.id} objective deliverable must expose one next action per native/manual case`,
+    );
+  }
+}
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
@@ -13742,6 +13905,7 @@ const report = {
       "Automated UI checks for layout, touch targets, overlap, text contrast, and saved artifacts",
       "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion",
     ],
+    deliverables: objectiveDeliverables,
   },
   objectiveTraceability,
   checklist,
