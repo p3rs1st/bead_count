@@ -4649,6 +4649,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     env: Record<string, string>;
     expectedMatchedCommandCount: number;
     exitCode: number;
+    signal: NodeJS.Signals | null;
     stdoutTail: string[];
     stderrTail: string[];
   }>;
@@ -4657,6 +4658,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     env: Record<string, string>;
     expectedMatchedCommandCount: number;
     exitCode: number;
+    signal: NodeJS.Signals | null;
     matchedCommandCountReported: boolean;
     preflightStarted: boolean;
     stoppedBeforeAdbCapture: boolean;
@@ -4666,6 +4668,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   zeroMatchDryRun: {
     env: Record<string, string>;
     exitCode: number | null;
+    signal: NodeJS.Signals | null;
     stdoutTail: string[];
     stderrTail: string[];
   };
@@ -9621,6 +9624,11 @@ assert.deepEqual(
   "native manual capture command dry-run checks changed unexpectedly",
 );
 for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
+  assert.equal(check.signal, null, `${check.name} must exit without a signal`);
+  assert(
+    check.stdoutTail.some((line) => line.includes("Native/manual capture command list finished")),
+    `${check.name} must finish in dry-run mode without adb capture`,
+  );
   assert(
     check.stdoutTail.some((line) => line.includes(`Matched command count: ${check.expectedMatchedCommandCount}`)),
     `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
@@ -9660,9 +9668,18 @@ assert.deepEqual(
   "native manual capture command execution preflight-only checks changed unexpectedly",
 );
 for (const check of nativeManualCaptureCommandsReport.executionPreflightOnlyChecks) {
+  assert.equal(check.signal, null, `${check.name} must exit without a signal`);
   assert.equal(check.matchedCommandCountReported, true, `${check.name} must report matched command count`);
   assert.equal(check.preflightStarted, true, `${check.name} must preflight matched commands before adb-backed execution`);
   assert.equal(check.stoppedBeforeAdbCapture, true, `${check.name} must stop before adb capture in preflight-only mode`);
+  assert(
+    check.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
+    `${check.name} must run native case evidence parameter preflight`,
+  );
+  assert(
+    check.stdoutTail.some((line) => line.includes("Native/manual capture preflight finished without executing adb capture")),
+    `${check.name} must record that adb capture was not executed`,
+  );
   assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
 }
 assert.deepEqual(
@@ -9671,6 +9688,15 @@ assert.deepEqual(
   "native manual capture zero-match dry-run filter changed unexpectedly",
 );
 assert.notEqual(nativeManualCaptureCommandsReport.zeroMatchDryRun.exitCode, 0, "native manual capture zero-match dry run must fail");
+assert.equal(
+  nativeManualCaptureCommandsReport.zeroMatchDryRun.signal,
+  null,
+  "native manual capture zero-match dry run must exit without a signal",
+);
+assert(
+  nativeManualCaptureCommandsReport.zeroMatchDryRun.stdoutTail.some((line) => line.includes("Matched command count: 0")),
+  "native manual capture zero-match dry run must report zero matched commands",
+);
 assert(
   nativeManualCaptureCommandsReport.zeroMatchDryRun.stderrTail.some((line) =>
     line.includes("No native/manual capture commands matched filters"),

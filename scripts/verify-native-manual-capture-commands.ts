@@ -287,6 +287,7 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
   return {
     ...check,
     exitCode: result.status,
+    signal: result.signal,
     stdoutTail: outputTail(result.stdout),
     stderrTail: outputTail(result.stderr),
   };
@@ -343,6 +344,7 @@ const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((chec
       ...check.env,
     },
     exitCode: result.status,
+    signal: result.signal,
     matchedCommandCountReported: result.stdout.includes(`Matched command count: ${check.expectedMatchedCommandCount}`),
     preflightStarted: result.stdout.includes("Preflighting matched native/manual capture commands before adb-backed execution."),
     stoppedBeforeAdbCapture: result.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
@@ -389,6 +391,7 @@ const report = {
   zeroMatchDryRun: {
     env: { CAPTURE_CASE_ID: "not-a-native-manual-case" },
     exitCode: zeroMatchDryRun.status,
+    signal: zeroMatchDryRun.signal,
     stdoutTail: outputTail(zeroMatchDryRun.stdout),
     stderrTail: outputTail(zeroMatchDryRun.stderr),
   },

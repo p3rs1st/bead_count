@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-01T07:51:17.806Z",
+  "generatedAt": "2026-08-01T07:57:59.153Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "3bdb79e9738718049f380edcf672ec7f895ff591975738d74146c1cdc4b0811c"
+      "sha256": "e2238ffd998fa80de7a22441a99a23cb869ee974326d00da347632938561ddad"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "427257bd63aebaf3c0b33180adf04b60170487966aedf3d10cb6921735ffe434"
+      "sha256": "65e260ca417e045c41ca444c90ee7456ed228d724ac80df3b574dc27542966fd"
     }
   ],
   "passed": true,
@@ -82,6 +82,7 @@
       "env": {},
       "expectedMatchedCommandCount": 31,
       "exitCode": 0,
+      "signal": null,
       "stdoutTail": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
         "Capture: native-zoom-gesture / viewer-closed",
@@ -105,6 +106,7 @@
       },
       "expectedMatchedCommandCount": 9,
       "exitCode": 0,
+      "signal": null,
       "stdoutTail": [
         "Capture: native-backup-import / missing-manifest",
         "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
@@ -128,6 +130,7 @@
       },
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
+      "signal": null,
       "stdoutTail": [
         "Case: native-pattern-generated-grid (2 commands)",
         "Case: native-pattern-downloaded-webp (2 commands)",
@@ -152,6 +155,7 @@
       },
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
+      "signal": null,
       "stdoutTail": [
         "Case: native-pattern-generated-grid (2 commands)",
         "Case: native-pattern-downloaded-webp (2 commands)",
@@ -179,6 +183,7 @@
       },
       "expectedMatchedCommandCount": 9,
       "exitCode": 0,
+      "signal": null,
       "matchedCommandCountReported": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
@@ -208,6 +213,7 @@
       },
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
+      "signal": null,
       "matchedCommandCountReported": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
@@ -233,6 +239,7 @@
       "CAPTURE_CASE_ID": "not-a-native-manual-case"
     },
     "exitCode": 1,
+    "signal": null,
     "stdoutTail": [
       "Command count: 31",
       "Native/manual capture commands from the generated queue: 31",
