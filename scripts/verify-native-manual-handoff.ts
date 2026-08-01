@@ -111,6 +111,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
+  "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-missing-candidate",
 ] as const;
 const REQUIRED_READINESS_NEGATIVE_CASES = [
@@ -139,6 +140,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
+  "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -1087,6 +1089,7 @@ assert(
     /passed evidence with stale app source fingerprints/.test(applyNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(applyNegativeReport.limitation) &&
+    /passed evidence with undeclared reviewed evidence files/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -1118,6 +1121,7 @@ assert(
     /passed evidence with stale app source fingerprints/.test(readinessNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(readinessNegativeReport.limitation) &&
+    /passed evidence with undeclared reviewed evidence files/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );
