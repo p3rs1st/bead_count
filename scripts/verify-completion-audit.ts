@@ -90,6 +90,11 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const caseIdFromCommand = (command: string) => {
+  const match = command.match(/\bCASE_ID=([^\s]+)/);
+  assert(match, `capture command must include CASE_ID: ${command}`);
+  return match[1];
+};
 const captureLabelFromCommand = (command: string) => {
   const match = command.match(/\bCAPTURE_LABEL=([^\s]+)/);
   assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
@@ -8625,6 +8630,23 @@ assert.deepEqual(
   "native manual execution queue capture evidence manifest must cover every capture command in order",
 );
 const nativeManualCaptureManifestEntries = Object.values(nativeManualExecutionQueueReport.captureEvidenceManifest).flat();
+assertUnique("native manual execution queue capture commands", nativeManualExecutionQueueReport.allCaptureCommands);
+assertUnique(
+  "native manual execution queue capture command case/label pairs",
+  nativeManualExecutionQueueReport.allCaptureCommands.map(
+    (command) => `${caseIdFromCommand(command)}/${captureLabelFromCommand(command)}`,
+  ),
+);
+for (const [caseId, entries] of Object.entries(nativeManualExecutionQueueReport.captureEvidenceManifest)) {
+  assert(
+    expectedNativeDeviceCaseIds.includes(caseId as (typeof expectedNativeDeviceCaseIds)[number]),
+    `native manual execution queue manifest has unexpected case id: ${caseId}`,
+  );
+  for (const entry of entries) {
+    assert.equal(caseIdFromCommand(entry.command), caseId, `${caseId} capture manifest command CASE_ID mismatch`);
+    assert.equal(captureLabelFromCommand(entry.command), entry.label, `${caseId} capture manifest command label mismatch`);
+  }
+}
 for (const entry of nativeManualCaptureManifestEntries) {
   const currentPresentArtifacts = entry.expectedArtifacts.filter((artifact) => artifactReadyInRepo(artifact));
   const currentMissingArtifacts = entry.expectedArtifacts.filter((artifact) => !artifactReadyInRepo(artifact));
