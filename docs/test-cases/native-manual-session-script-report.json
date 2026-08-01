@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-08-01T12:20:21.722Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-session-script.ts",
+      "sha256": "f08205a4b65771e5eca63b2af85b15b983978ea1ce391cb5d1bf213d66285e80"
+    },
+    {
+      "file": "package.json",
+      "sha256": "6083f6aefb6b3baebd72aca674aefae3e0c25d378dcdc90bd787328655b56878"
+    },
+    {
+      "file": "docs/test-cases/native-manual-next-actions-report.json",
+      "sha256": "dec679d2b25e88c8b5253e8a52c8da45c496b8044bb58ff49fef47b0e514a63e"
+    },
+    {
+      "file": "docs/test-cases/native-manual-capture-commands-report.json",
+      "sha256": "f30dd238c363419362c12bed151bc43d3bca8e97e3744d0a109a30e81a36bfca"
+    }
+  ],
+  "passed": true,
+  "status": "missing_native_manual_evidence",
+  "script": {
+    "file": "docs/test-cases/native-manual-device-session.sh",
+    "sha256": "fd13d5fa8319ce11d645d51eb7c56ff7952b3834ca1c27c98a3f61ee30bcfadd",
+    "lineCount": 109,
+    "defaultMode": "plan-only",
+    "executionGate": "RUN_NATIVE_SESSION=1",
+    "phaseVariable": "NATIVE_SESSION_PHASE",
+    "phases": [
+      "plan",
+      "prepare",
+      "capture-dry-run",
+      "capture-preflight",
+      "capture-interactive",
+      "capture-continuous",
+      "finalize",
+      "all"
+    ]
+  },
+  "commandSummary": {
+    "prepareCommandCount": 5,
+    "captureCommandCount": 31,
+    "finalizationCommandCount": 8,
+    "caseCount": 8
+  },
+  "dryRunChecks": [
+    {
+      "name": "plan",
+      "exitCode": 0,
+      "stdoutTail": [
+        "Native/manual status: missing_native_manual_evidence",
+        "Current online adb devices: 0",
+        "Missing evidence files: 239",
+        "Required cases: 8",
+        "Capture commands: 31",
+        "Recommended adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+        "Phases:",
+        "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "capture-dry-run",
+      "exitCode": 0,
+      "stdoutTail": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "Capture: native-zoom-gesture / pinch-zoomed",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+        "Capture: native-zoom-gesture / dragged-zoomed",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+        "Capture: native-zoom-gesture / viewer-closed",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
+        "Case: human-visual-review (3 commands)",
+        "Capture: human-visual-review / native-visual-review-inventory",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-pattern-detail",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-account-export",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "Matched command count: 31",
+        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "unknown-phase",
+      "exitCode": 1,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Unknown NATIVE_SESSION_PHASE: unknown"
+      ]
+    }
+  ],
+  "assertions": [
+    "generated session shell defaults to plan-only dry-run mode",
+    "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation or finalization commands",
+    "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
+    "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
+    "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+    "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit"
+  ],
+  "limitation": "This verifier writes and dry-runs a native/manual device session shell for later connected-device execution. It does not execute adb-backed preparation, capture, picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows unless a user explicitly runs the generated shell with RUN_NATIVE_SESSION=1, and the generated report must not be treated as completion evidence."
+}

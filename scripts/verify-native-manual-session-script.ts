@@ -1,0 +1,338 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type NextActionsReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  currentBlockers: {
+    localUnblockerAvailable: boolean;
+    onlineDeviceCount: number;
+    manualCasesStillRequired: boolean;
+  };
+  totals: {
+    caseCount: number;
+    captureCommandCount: number;
+    missingEvidence: number;
+  };
+  recommendedSequence: [
+    {
+      phase: "connect-target";
+      status: string;
+      detail: string;
+      recommendedAdbCommand: string;
+    },
+    {
+      phase: "prepare-device";
+      commands: string[];
+    },
+    {
+      phase: "capture-evidence";
+      dryRunCommand: string;
+      executionPreflightCommand: string;
+      interactiveExecutionCommand: string;
+      continuousExecutionCommand: string;
+      filters: string[];
+      commandCount: number;
+      cases: Array<{
+        id: string;
+        nextCaptureCommand: string;
+        allCaptureCommands: string[];
+        notesTemplate: string;
+      }>;
+    },
+    {
+      phase: "record-and-apply-results";
+      defaultCandidate: string;
+      defaultCandidateExists: boolean;
+      finalizationCommands: string[];
+    },
+  ];
+  limitation: string;
+};
+
+type CaptureCommandsReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  script: {
+    file: string;
+    defaultMode: string;
+    executionGate: string;
+    executionPreflightOnlyGate: string;
+    perCaptureConfirmationGate: string;
+    filters: string[];
+  };
+  caseCount: number;
+  commandCount: number;
+  limitation: string;
+};
+
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-script-report.json");
+const SESSION_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-device-session.sh");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-session-script.ts",
+  "package.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+] as const;
+const assertions = [
+  "generated session shell defaults to plan-only dry-run mode",
+  "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation or finalization commands",
+  "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
+  "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
+  "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+  "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
+] as const;
+
+const sha256Text = (text: string) => createHash("sha256").update(text).digest("hex");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const readJson = <T>(relativePath: string) =>
+  JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const npmRunScriptNames = (command: string) =>
+  Array.from(command.matchAll(/(?:^|\s)npm run ([^\s]+)/g)).map((match) => match[1]);
+const assertPackageScripts = (label: string, commands: readonly string[], packageJson: PackageJson) => {
+  for (const command of commands) {
+    for (const scriptName of npmRunScriptNames(command)) {
+      assert(packageJson.scripts[scriptName], `${label} command references missing package script ${scriptName}: ${command}`);
+    }
+  }
+};
+const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-16);
+
+const packageJson = readJson<PackageJson>("package.json");
+const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
+const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
+
+assert.equal(nextActionsReport.passed, true, "session script requires a passing next-actions report");
+assert.equal(nextActionsReport.status, "missing_native_manual_evidence", "session script must preserve missing evidence status");
+assert.equal(nextActionsReport.currentBlockers.manualCasesStillRequired, true, "session script must keep manual cases required");
+assert.equal(nextActionsReport.recommendedSequence[0].phase, "connect-target", "session script connect phase changed");
+assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "session script prepare phase changed");
+assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");
+assert.equal(nextActionsReport.recommendedSequence[3].phase, "record-and-apply-results", "session script finalization phase changed");
+assert.equal(captureCommandsReport.passed, true, "session script requires a passing capture command report");
+assert.equal(captureCommandsReport.commandCount, nextActionsReport.totals.captureCommandCount, "capture helper command count mismatch");
+assert.equal(captureCommandsReport.caseCount, nextActionsReport.totals.caseCount, "capture helper case count mismatch");
+assert.equal(captureCommandsReport.script.defaultMode, "dry-run", "capture helper must stay dry-run by default");
+assert.deepEqual(captureCommandsReport.script.filters, ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"], "capture helper filters changed");
+assertPackageScripts("prepare", nextActionsReport.recommendedSequence[1].commands, packageJson);
+assertPackageScripts("capture", nextActionsReport.recommendedSequence[2].cases.flatMap((manualCase) => manualCase.allCaptureCommands), packageJson);
+assertPackageScripts("finalization", nextActionsReport.recommendedSequence[3].finalizationCommands, packageJson);
+
+const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
+const capturePhase = nextActionsReport.recommendedSequence[2];
+const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
+const sessionLines = [
+  "#!/usr/bin/env bash",
+  "set -euo pipefail",
+  "",
+  "# Generated by npm run test:native-manual-session-script.",
+  "# Default mode prints the session plan only. Set RUN_NATIVE_SESSION=1 to execute selected phases.",
+  "# This helper does not edit manual-native-results.json and must not be treated as completion evidence.",
+  "",
+  'REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"',
+  'cd "$REPO_ROOT"',
+  "",
+  'PHASE="${NATIVE_SESSION_PHASE:-plan}"',
+  "",
+  "run_command() {",
+  "  local command=\"$1\"",
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" != \"1\" ]]; then",
+  "    printf '[dry-run] %s\\n' \"$command\"",
+  "    return 0",
+  "  fi",
+  "  bash -lc \"$command\"",
+  "}",
+  "",
+  "print_plan() {",
+  `  echo "Native/manual status: ${nextActionsReport.status}"`,
+  `  echo "Current online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}"`,
+  `  echo "Missing evidence files: ${nextActionsReport.totals.missingEvidence}"`,
+  `  echo "Required cases: ${nextActionsReport.totals.caseCount}"`,
+  `  echo "Capture commands: ${nextActionsReport.totals.captureCommandCount}"`,
+  `  echo "Recommended adb command: ${nextActionsReport.recommendedSequence[0].recommendedAdbCommand}"`,
+  "  echo",
+  "  echo \"Phases:\"",
+  "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo",
+  "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
+  "}",
+  "",
+  "run_prepare() {",
+  "  echo \"Preparing connected native target.\"",
+  ...prepareCommands.map((command) => `  run_command ${shellQuote(command)}`),
+  "}",
+  "",
+  "run_capture_dry_run() {",
+  `  bash ${shellQuote(captureCommandsReport.script.file)}`,
+  "}",
+  "",
+  "run_capture_preflight() {",
+  `  RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${shellQuote(captureCommandsReport.script.file)}`,
+  "}",
+  "",
+  "run_capture_interactive() {",
+  `  RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash ${shellQuote(captureCommandsReport.script.file)}`,
+  "}",
+  "",
+  "run_capture_continuous() {",
+  `  RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${shellQuote(captureCommandsReport.script.file)}`,
+  "}",
+  "",
+  "run_finalize() {",
+  "  echo \"Refreshing native/manual reports and applying only a validated completed candidate.\"",
+  ...finalizationCommands.map((command) => `  run_command ${shellQuote(command)}`),
+  "}",
+  "",
+  "case \"$PHASE\" in",
+  "  plan)",
+  "    print_plan",
+  "    ;;",
+  "  prepare)",
+  "    run_prepare",
+  "    ;;",
+  "  capture-dry-run)",
+  "    run_capture_dry_run",
+  "    ;;",
+  "  capture-preflight)",
+  "    run_capture_preflight",
+  "    ;;",
+  "  capture-interactive)",
+  "    run_capture_interactive",
+  "    ;;",
+  "  capture-continuous)",
+  "    run_capture_continuous",
+  "    ;;",
+  "  finalize)",
+  "    run_finalize",
+  "    ;;",
+  "  all)",
+  "    run_prepare",
+  "    run_capture_interactive",
+  "    run_finalize",
+  "    ;;",
+  "  *)",
+  "    echo \"Unknown NATIVE_SESSION_PHASE: $PHASE\" >&2",
+  "    exit 1",
+  "    ;;",
+  "esac",
+  "",
+];
+const sessionScript = sessionLines.join("\n");
+
+assert(sessionScript.includes("RUN_NATIVE_SESSION:-0"), "session script must default to dry-run mode");
+assert(sessionScript.includes("NATIVE_SESSION_PHASE"), "session script must expose phase control");
+assert(sessionScript.includes(captureCommandsReport.script.file), "session script must delegate to capture helper");
+assert(sessionScript.includes("manual-native-results.json"), "session script must keep result boundary visible");
+assert(sessionScript.includes("must not be treated as completion evidence"), "session script must keep completion boundary visible");
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(SESSION_SCRIPT_PATH, sessionScript);
+chmodSync(SESSION_SCRIPT_PATH, 0o755);
+
+const dryRun = spawnSync("bash", [SESSION_SCRIPT_PATH], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.stderr}`);
+assert(
+  dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
+    dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
+    dryRun.stdout.includes("CAPTURE_CASE_ID"),
+  "session script plan dry-run must print status, phase examples, and capture filters",
+);
+
+const captureDryRun = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=capture-dry-run bash ${SESSION_SCRIPT_PATH}`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(captureDryRun.status, 0, `session script capture dry-run must pass: ${captureDryRun.stderr}`);
+assert(
+  captureDryRun.stdout.includes("Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1") &&
+    captureDryRun.stdout.includes(`Command count: ${captureCommandsReport.commandCount}`),
+  "session script capture dry-run must delegate to the capture helper dry-run",
+);
+
+const unknownPhase = spawnSync("bash", ["-lc", `NATIVE_SESSION_PHASE=unknown bash ${SESSION_SCRIPT_PATH}`], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.notEqual(unknownPhase.status, 0, "session script must reject unknown phases");
+assert(unknownPhase.stderr.includes("Unknown NATIVE_SESSION_PHASE"), "session script unknown phase error changed");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: nextActionsReport.status,
+  script: {
+    file: path.relative(process.cwd(), SESSION_SCRIPT_PATH),
+    sha256: sha256Text(sessionScript),
+    lineCount: sessionLines.length,
+    defaultMode: "plan-only",
+    executionGate: "RUN_NATIVE_SESSION=1",
+    phaseVariable: "NATIVE_SESSION_PHASE",
+    phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
+  },
+  commandSummary: {
+    prepareCommandCount: prepareCommands.length,
+    captureCommandCount: captureCommandsReport.commandCount,
+    finalizationCommandCount: finalizationCommands.length,
+    caseCount: nextActionsReport.totals.caseCount,
+  },
+  dryRunChecks: [
+    {
+      name: "plan",
+      exitCode: dryRun.status,
+      stdoutTail: outputTail(dryRun.stdout),
+      stderrTail: outputTail(dryRun.stderr),
+    },
+    {
+      name: "capture-dry-run",
+      exitCode: captureDryRun.status,
+      stdoutTail: outputTail(captureDryRun.stdout),
+      stderrTail: outputTail(captureDryRun.stderr),
+    },
+    {
+      name: "unknown-phase",
+      exitCode: unknownPhase.status,
+      stdoutTail: outputTail(unknownPhase.stdout),
+      stderrTail: outputTail(unknownPhase.stderr),
+    },
+  ],
+  assertions,
+  limitation:
+    "This verifier writes and dry-runs a native/manual device session shell for later connected-device execution. It does not execute adb-backed preparation, capture, picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows unless a user explicitly runs the generated shell with RUN_NATIVE_SESSION=1, and the generated report must not be treated as completion evidence.",
+};
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(
+  `Native manual session script generated: ${report.commandSummary.prepareCommandCount} prepare commands, ${report.commandSummary.captureCommandCount} capture commands, ${report.commandSummary.finalizationCommandCount} finalization commands.`,
+);

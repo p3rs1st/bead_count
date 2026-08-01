@@ -955,6 +955,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/verify-native-manual-session-script.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -1014,6 +1015,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
+  { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -1042,12 +1044,12 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 82,
+  ".json": 83,
   ".log": 8,
   ".md": 2,
   ".pid": 8,
   ".png": 30,
-  ".sh": 1,
+  ".sh": 2,
   ".txt": 180,
   ".webp": 1,
   ".xlsx": 4,
@@ -1155,6 +1157,20 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
   "generated shell script preserves required CAPTURE_VIDEO=1 commands",
+] as const;
+const expectedNativeManualSessionScriptSourceSnapshotFiles = [
+  "scripts/verify-native-manual-session-script.ts",
+  "package.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+] as const;
+const expectedNativeManualSessionScriptAssertions = [
+  "generated session shell defaults to plan-only dry-run mode",
+  "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation or finalization commands",
+  "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
+  "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
+  "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+  "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -4825,6 +4841,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
 };
 const nativeManualExecutionQueueChecklist = readText("docs/test-cases/native-manual-execution-queue.md");
 const nativeManualCaptureCommandScript = readText("docs/test-cases/native-manual-capture-commands.sh");
+const nativeManualSessionScript = readText("docs/test-cases/native-manual-device-session.sh");
 const nativeManualCaptureCommandsReport = JSON.parse(
   readText("docs/test-cases/native-manual-capture-commands-report.json"),
 ) as {
@@ -4876,6 +4893,36 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   };
   firstCommand: string;
   lastCommand: string;
+  assertions: string[];
+  limitation: string;
+};
+const nativeManualSessionScriptReport = JSON.parse(
+  readText("docs/test-cases/native-manual-session-script-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  script: {
+    file: string;
+    sha256: string;
+    lineCount: number;
+    defaultMode: string;
+    executionGate: string;
+    phaseVariable: string;
+    phases: string[];
+  };
+  commandSummary: {
+    prepareCommandCount: number;
+    captureCommandCount: number;
+    finalizationCommandCount: number;
+    caseCount: number;
+  };
+  dryRunChecks: Array<{
+    name: string;
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -10161,6 +10208,114 @@ assert(
   "native manual capture commands limitation must keep completion boundary explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native manual session script report",
+  nativeManualSessionScriptReport.sourceSnapshots,
+  expectedNativeManualSessionScriptSourceSnapshotFiles,
+);
+assert.equal(nativeManualSessionScriptReport.passed, true, "native manual session script report must pass");
+assert.equal(
+  nativeManualSessionScriptReport.status,
+  nativeManualNextActionsReport.status,
+  "native manual session script status must match next-actions report",
+);
+assert.equal(
+  nativeManualSessionScriptReport.script.file,
+  "docs/test-cases/native-manual-device-session.sh",
+  "native manual session script path changed unexpectedly",
+);
+assert.equal(
+  nativeManualSessionScriptReport.script.sha256,
+  createHash("sha256").update(nativeManualSessionScript).digest("hex"),
+  "native manual session script hash is stale",
+);
+assert.equal(
+  nativeManualSessionScriptReport.script.lineCount,
+  nativeManualSessionScript.split(/\r?\n/).length,
+  "native manual session script line count is stale",
+);
+assert.equal(nativeManualSessionScriptReport.script.defaultMode, "plan-only", "native manual session script must default to plan-only");
+assert.equal(
+  nativeManualSessionScriptReport.script.executionGate,
+  "RUN_NATIVE_SESSION=1",
+  "native manual session script execution gate changed unexpectedly",
+);
+assert.equal(
+  nativeManualSessionScriptReport.script.phaseVariable,
+  "NATIVE_SESSION_PHASE",
+  "native manual session script phase variable changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.script.phases,
+  ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
+  "native manual session script phase list changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.commandSummary,
+  {
+    prepareCommandCount: nativeManualNextActionsReport.recommendedSequence[1].commands.length,
+    captureCommandCount: nativeManualCaptureCommandsReport.commandCount,
+    finalizationCommandCount: nativeManualNextActionsReport.recommendedSequence[3].finalizationCommands.length,
+    caseCount: nativeManualNextActionsReport.totals.caseCount,
+  },
+  "native manual session script command summary must mirror next-actions and capture-helper reports",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.dryRunChecks.map((check) => ({ name: check.name, exitCode: check.exitCode })),
+  [
+    { name: "plan", exitCode: 0 },
+    { name: "capture-dry-run", exitCode: 0 },
+    { name: "unknown-phase", exitCode: 1 },
+  ],
+  "native manual session script dry-run checks changed unexpectedly",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "plan")
+    ?.stdoutTail.some((line) => line.includes("NATIVE_SESSION_PHASE=prepare")),
+  "native manual session script plan dry-run must print phase examples",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "capture-dry-run")
+    ?.stdoutTail.some((line) => line.includes(`Matched command count: ${nativeManualCaptureCommandsReport.commandCount}`)),
+  "native manual session script capture dry-run must delegate to capture helper",
+);
+assert(
+  nativeManualSessionScriptReport.dryRunChecks
+    .find((check) => check.name === "unknown-phase")
+    ?.stderrTail.some((line) => line.includes("Unknown NATIVE_SESSION_PHASE")),
+  "native manual session script unknown phase check must reject invalid phases",
+);
+assert(
+  nativeManualSessionScript.includes("RUN_NATIVE_SESSION:-0") &&
+    nativeManualSessionScript.includes("NATIVE_SESSION_PHASE") &&
+    nativeManualSessionScript.includes("run_command") &&
+    nativeManualSessionScript.includes("manual-native-results.json") &&
+    nativeManualSessionScript.includes("must not be treated as completion evidence") &&
+    nativeManualSessionScript.includes(nativeManualCaptureCommandsReport.script.file) &&
+    nativeManualSessionScript.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
+    nativeManualSessionScript.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"),
+  "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",
+);
+for (const command of nativeManualNextActionsReport.recommendedSequence[1].commands) {
+  assert(nativeManualSessionScript.includes(command), `native manual session script is missing prepare command: ${command}`);
+}
+for (const command of nativeManualNextActionsReport.recommendedSequence[3].finalizationCommands) {
+  assert(nativeManualSessionScript.includes(command), `native manual session script is missing finalization command: ${command}`);
+}
+assert.deepEqual(
+  nativeManualSessionScriptReport.assertions,
+  [...expectedNativeManualSessionScriptAssertions],
+  "native manual session script assertion list changed unexpectedly",
+);
+assert(
+  /does not execute adb-backed preparation/.test(nativeManualSessionScriptReport.limitation) &&
+    /does not execute.*capture/.test(nativeManualSessionScriptReport.limitation) &&
+    /does not execute.*result application/.test(nativeManualSessionScriptReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualSessionScriptReport.limitation),
+  "native manual session script limitation must keep execution and completion boundaries explicit",
+);
+assertSourceSnapshotsCurrent(
   "native manual execution queue negative report",
   nativeManualExecutionQueueNegativeReport.sourceSnapshots,
   expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles,
@@ -14811,6 +14966,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualCaptureCommands",
   "nativeManualExecutionQueueNegative",
   "nativeManualNextActions",
+  "nativeManualSessionScript",
   "nativeManualResultDraft",
   "nativeManualResultCandidateInit",
   "nativeManualResultApply",
@@ -14905,6 +15061,7 @@ const report = {
       nativeManualCaptureCommands: nativeManualCaptureCommandsReport.sourceSnapshots,
       nativeManualExecutionQueueNegative: nativeManualExecutionQueueNegativeReport.sourceSnapshots,
       nativeManualNextActions: nativeManualNextActionsReport.sourceSnapshots,
+      nativeManualSessionScript: nativeManualSessionScriptReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultCandidateInit: nativeManualResultCandidateInitReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
@@ -15161,6 +15318,19 @@ const report = {
       defaultCandidateExists: nativeManualNextActionsReport.recommendedSequence[3].defaultCandidateExists,
     },
     nativeManualNextActionsLimitation: nativeManualNextActionsReport.limitation,
+    nativeManualSessionScriptStatus: {
+      passed: nativeManualSessionScriptReport.passed,
+      script: nativeManualSessionScriptReport.script,
+      prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
+      captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
+      finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
+      caseCount: nativeManualSessionScriptReport.commandSummary.caseCount,
+      dryRunChecks: nativeManualSessionScriptReport.dryRunChecks.map((check) => ({
+        name: check.name,
+        exitCode: check.exitCode,
+      })),
+    },
+    nativeManualSessionScriptLimitation: nativeManualSessionScriptReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeManualResultCandidateInitStatus: {
