@@ -69,6 +69,7 @@ type NegativeFixtureOptions = {
   omitNotesAppSourceFingerprint?: boolean;
   omitCaptureCommands?: boolean;
   passedEnvironmentOverride?: string;
+  flatPngEvidencePath?: string;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -143,6 +144,23 @@ const writeSubstantivePng = (filePath: string) => {
     }
     return Buffer.concat([Buffer.from([0]), pixels]);
   });
+  writeFileSync(
+    filePath,
+    Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", deflateSync(Buffer.concat(rows))), pngChunk("IEND", Buffer.alloc(0))]),
+  );
+};
+const writeFlatPng = (filePath: string) => {
+  rememberEvidencePath(filePath);
+  const width = 36;
+  const height = 36;
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(width * 4, 255)]);
+  const rows = Array.from({ length: height }, () => row);
   writeFileSync(
     filePath,
     Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", deflateSync(Buffer.concat(rows))), pngChunk("IEND", Buffer.alloc(0))]),
@@ -392,6 +410,12 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   writeBaseEvidence();
   writeCaseCaptureEvidence("busy", options.foregroundSerial);
   writeCaseCaptureEvidence("detail", options.foregroundSerial);
+  if (options.flatPngEvidencePath) {
+    writeFlatPng(path.join(process.cwd(), options.flatPngEvidencePath));
+    if (options.flatPngEvidencePath.endsWith(".png")) {
+      writeScreenshotStatusEvidence(options.flatPngEvidencePath);
+    }
+  }
   if (options.extraReviewedEvidencePath) {
     writeSubstantivePng(path.join(process.cwd(), options.extraReviewedEvidencePath));
   }
@@ -634,5 +658,19 @@ export const writeNativeManualMissingNotesAppSourceFingerprintFixture = (candida
     sourceRevision: "missing-notes-app-source-fingerprint-negative-fixture",
     build: "debug missing-notes-app-source-fingerprint-negative-fixture",
     omitNotesAppSourceFingerprint: true,
+  });
+};
+
+export const writeNativeManualFlatScreenshotFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenshot content is visually flat.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the captured screenshot is not substantive native UI evidence.",
+    sourceRevision: "flat-screenshot-negative-fixture",
+    build: "debug flat-screenshot-negative-fixture",
+    flatPngEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
   });
 };
