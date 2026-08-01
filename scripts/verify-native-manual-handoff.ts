@@ -467,6 +467,11 @@ const candidateInitReport = readJson<{
   skeleton: string;
   suggestedCandidate: string;
   defaultCandidateExists: boolean;
+  defaultSuggestedCandidateBlocked: boolean;
+  defaultSuggestedCandidateBlockedReport: {
+    candidate: string;
+    rejectionReason: string;
+  };
   createdTempCandidate: string;
   createdTempCandidateSha256: string;
   overwriteRejected: boolean;
@@ -1240,6 +1245,20 @@ assert.equal(
   "candidate init report suggested target changed unexpectedly",
 );
 assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init verifier must not leave the suggested candidate in repo");
+assert.equal(
+  candidateInitReport.defaultSuggestedCandidateBlocked,
+  true,
+  "candidate init verifier must block the default suggested candidate until capture artifacts and notes exist",
+);
+assert.equal(
+  candidateInitReport.defaultSuggestedCandidateBlockedReport.candidate,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "candidate init verifier default-target rejection candidate mismatch",
+);
+assert(
+  /requires all native\/manual capture artifacts/.test(candidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason),
+  "candidate init verifier default-target rejection must explain the capture-artifact gate",
+);
 assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifier must cover overwrite rejection");
 assert.equal(candidateInitReport.symlinkRejected, true, "candidate init verifier must cover symlink target rejection");
 assert.equal(candidateInitReport.directoryRejected, true, "candidate init verifier must cover directory target rejection");
@@ -1303,6 +1322,9 @@ assert(
 );
 assert(
   /copies the pending TODO skeleton/.test(candidateInitReport.limitation) &&
+    /refuses the explicit default suggested candidate until native\/manual capture artifacts and canonical notes exist/.test(
+      candidateInitReport.limitation,
+    ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&

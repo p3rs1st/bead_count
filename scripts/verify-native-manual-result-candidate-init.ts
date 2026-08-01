@@ -53,6 +53,7 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
   [
     "scripts/verify-native-manual-result-candidate-init.ts",
     "scripts/init-native-manual-result-candidate.ts",
+    "docs/test-cases/native-manual-execution-queue-report.json",
     "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   ].map((relativePath) => ({
     file: relativePath,
@@ -138,6 +139,36 @@ assert(
     missingPathReport.rejectionReason,
   ),
   "missing-path candidate init report rejection reason mismatch",
+);
+
+const defaultTargetBlockedReportPath = path.join(TEMP_DIR, "default-target-blocked-report.json");
+const defaultTargetBlockedResult = runInit(repoRelative(DEFAULT_CANDIDATE_PATH), defaultTargetBlockedReportPath);
+assert.notEqual(
+  defaultTargetBlockedResult.status,
+  0,
+  "candidate init must reject the default suggested candidate while native/manual capture evidence is incomplete",
+);
+assert(!existsSync(DEFAULT_CANDIDATE_PATH), "blocked default target init must not create the default completed candidate");
+assert(
+  /requires all native\/manual capture artifacts/.test(`${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`),
+  "candidate init default target rejection reason mismatch",
+);
+const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
+  passed: boolean;
+  status: string;
+  candidate: string;
+  rejectionReason: string;
+};
+assert.equal(defaultTargetBlockedReport.passed, false, "default target blocked candidate init report must fail");
+assert.equal(defaultTargetBlockedReport.status, "rejected", "default target blocked candidate init report must record rejection");
+assert.equal(
+  defaultTargetBlockedReport.candidate,
+  repoRelative(DEFAULT_CANDIDATE_PATH),
+  "default target blocked candidate init report must identify the refused default candidate",
+);
+assert(
+  /requires all native\/manual capture artifacts/.test(defaultTargetBlockedReport.rejectionReason),
+  "default target blocked candidate init report rejection reason mismatch",
 );
 
 const tempCandidatePath = path.join(TEMP_DIR, "manual-native-results.completed-candidate.json");
@@ -256,6 +287,11 @@ const report = {
     candidate: missingPathReport.candidate,
     rejectionReason: missingPathReport.rejectionReason,
   },
+  defaultSuggestedCandidateBlocked: defaultTargetBlockedResult.status !== 0,
+  defaultSuggestedCandidateBlockedReport: {
+    candidate: defaultTargetBlockedReport.candidate,
+    rejectionReason: defaultTargetBlockedReport.rejectionReason,
+  },
   overwriteRejected: overwriteResult.status !== 0,
   symlinkRejected: symlinkRejectResult.status !== 0,
   directoryRejected: directoryRejectResult.status !== 0,
@@ -278,7 +314,7 @@ const report = {
     applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   limitation:
-    "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
+    "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until native/manual capture artifacts and canonical notes exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

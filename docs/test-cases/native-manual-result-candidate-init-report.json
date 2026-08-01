@@ -1,13 +1,17 @@
 {
-  "generatedAt": "2026-08-01T22:52:14.550Z",
+  "generatedAt": "2026-08-01T23:13:50.127Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "37b22b3b8d292658f7807b657448e98aaeba7f3767cf60ac39f8ebde1ba7ec20"
+      "sha256": "ff9595f82eb58f98db1c81592a18b020648c529f9c47b26b7533144154a5cea8"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "35d65aefa10c54d2d748179262cdc6dfa0478ee5e64742978eace48da4c4dde4"
+      "sha256": "c152bee77a041984fb95b6fe42313166f581e624790264f8a0511790b8e09697"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "f32d0e604b4d684d7e0ab962524f43ad6f3579ec7dfc5e166785b4a2868e3df2"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -24,6 +28,11 @@
   "missingExplicitPathReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
     "rejectionReason": "MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target; refusing to create docs/test-cases/manual-native-results.completed-candidate.json implicitly"
+  },
+  "defaultSuggestedCandidateBlocked": true,
+  "defaultSuggestedCandidateBlockedReport": {
+    "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+    "rejectionReason": "default completed-candidate target requires all native/manual capture artifacts to exist before initialization; run the connected-device capture flow first"
   },
   "overwriteRejected": true,
   "symlinkRejected": true,
@@ -127,5 +136,5 @@
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
   },
-  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist."
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until native/manual capture artifacts and canonical notes exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist."
 }

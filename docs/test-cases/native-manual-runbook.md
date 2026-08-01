@@ -324,7 +324,7 @@ For a safer write path, initialize a separate completed-candidate JSON from the 
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
 ```
 
-The initializer copies the pending TODO skeleton at `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` only when the candidate target does not already exist. It refuses to overwrite files, symlinks, or directories, refuses the live/template/draft/skeleton paths, writes `docs/test-cases/native-manual-result-candidate-init-report.json`, and does not edit `manual-native-results.json`. The initialized candidate is still not completion evidence: it must keep `overallStatus: pending` until a tester replaces every TODO with observed real native execution evidence, then runs readiness before apply.
+The initializer copies the pending TODO skeleton at `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` only when the candidate target does not already exist. It refuses to create the default suggested candidate until all native/manual capture artifacts and canonical notes exist, refuses to overwrite files, symlinks, or directories, refuses the live/template/draft/skeleton paths, writes `docs/test-cases/native-manual-result-candidate-init-report.json`, and does not edit `manual-native-results.json`. The initialized candidate is still not completion evidence: it must keep `overallStatus: pending` until a tester replaces every TODO with observed real native execution evidence, then runs readiness before apply.
 
 Before replacing TODO values in the completed candidate, regenerate the result-entry checklist:
 

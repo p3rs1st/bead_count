@@ -293,6 +293,11 @@ const candidateInitReport = readJson<{
   skeleton: string;
   suggestedCandidate: string;
   defaultCandidateExists: boolean;
+  defaultSuggestedCandidateBlocked: boolean;
+  defaultSuggestedCandidateBlockedReport: {
+    candidate: string;
+    rejectionReason: string;
+  };
   overwriteRejected: boolean;
   disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
   candidateSafety: {
@@ -523,6 +528,7 @@ const requiredLiterals = [
   "Use `docs/test-cases/manual-native-results.template.json` for shape reference, but do not update `docs/test-cases/manual-native-results.json` directly",
   "The live file is only written by the apply helper after readiness accepts a separate completed-candidate JSON",
   "Copy the executed case data into `docs/test-cases/manual-native-results.completed-candidate.json`, not the live result file, only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, execution step notes, expected result notes, outcome notes, and observations",
+  "It refuses to create the default suggested candidate until all native/manual capture artifacts and canonical notes exist",
   "Keep the exact `E*`, `S*`, and `R*` prefixes when transferring completed notes into the completed candidate",
   "current `App source fingerprint` value from `docs/test-cases/manual-native-plan-report.json`",
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
@@ -1276,6 +1282,20 @@ assert.equal(
   "native manual candidate init suggested candidate path changed unexpectedly",
 );
 assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init verifier must not leave the real suggested candidate behind");
+assert.equal(
+  candidateInitReport.defaultSuggestedCandidateBlocked,
+  true,
+  "candidate init verifier must block the default suggested candidate until capture artifacts and notes exist",
+);
+assert.equal(
+  candidateInitReport.defaultSuggestedCandidateBlockedReport.candidate,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "candidate init verifier default-target rejection candidate mismatch",
+);
+assert(
+  /requires all native\/manual capture artifacts/.test(candidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason),
+  "candidate init verifier default-target rejection must explain the capture-artifact gate",
+);
 assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifier must cover overwrite rejection");
 assert(
   candidateInitReport.disallowedTargetCases.length >= 4 &&
@@ -1319,6 +1339,9 @@ assert(
 );
 assert(
   /copies the pending TODO skeleton/.test(candidateInitReport.limitation) &&
+    /refuses the explicit default suggested candidate until native\/manual capture artifacts and canonical notes exist/.test(
+      candidateInitReport.limitation,
+    ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&

@@ -348,13 +348,6 @@ const steps: Step[] = [
     ],
   },
   {
-    id: "native-result-candidate-init-verify",
-    command: "npm run test:native-result-candidate-init-verify",
-    purpose:
-      "Verify the completed-candidate initializer copies the skeleton only to a safe missing target and rejects overwrite or live/template/draft/skeleton targets.",
-    requiredArtifacts: ["docs/test-cases/native-manual-result-candidate-init-report.json"],
-  },
-  {
     id: "native-manual-runbook",
     command: "npm run test:native-manual-runbook",
     purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
@@ -392,6 +385,13 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-result-readiness-negative-report.json",
       "docs/test-cases/native-manual-result-readiness-report.json",
     ],
+  },
+  {
+    id: "native-result-candidate-init-verify",
+    command: "npm run test:native-result-candidate-init-verify",
+    purpose:
+      "Verify the completed-candidate initializer snapshots the final execution queue, blocks the default candidate until capture artifacts and notes exist, and only copies the skeleton to a safe temporary target.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-candidate-init-report.json"],
   },
   {
     id: "native-result-readiness-noop",

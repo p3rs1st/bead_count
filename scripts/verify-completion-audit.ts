@@ -1054,12 +1054,12 @@ const expectedLocalAuditSteps = [
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-manual-execution-queue-bootstrap", command: "npm run test:native-manual-execution-queue" },
-  { id: "native-result-candidate-init-verify", command: "npm run test:native-result-candidate-init-verify" },
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-apply-final-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-final-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
+  { id: "native-result-candidate-init-verify", command: "npm run test:native-result-candidate-init-verify" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "native-manual-clean-state", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
@@ -1319,6 +1319,7 @@ const expectedNativeManualExecutionQueueNegativeAssertions = [
 const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/init-native-manual-result-candidate.ts",
+  "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
 ] as const;
 const expectedNativeManualResultReadinessSourceSnapshotFiles = [
@@ -5495,6 +5496,11 @@ const nativeManualResultCandidateInitReport = JSON.parse(
   skeleton: string;
   suggestedCandidate: string;
   defaultCandidateExists: boolean;
+  defaultSuggestedCandidateBlocked: boolean;
+  defaultSuggestedCandidateBlockedReport: {
+    candidate: string;
+    rejectionReason: string;
+  };
   createdTempCandidate: string;
   createdTempCandidateSha256: string;
   overwriteRejected: boolean;
@@ -11824,6 +11830,22 @@ assert.equal(
   "native manual result candidate init verifier must leave the suggested candidate absent",
 );
 assert.equal(
+  nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+  true,
+  "native manual result candidate init verifier must block the default suggested candidate until capture artifacts and notes exist",
+);
+assert.equal(
+  nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.candidate,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "native manual result candidate init default-target rejection candidate mismatch",
+);
+assert(
+  /requires all native\/manual capture artifacts/.test(
+    nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+  ),
+  "native manual result candidate init default-target rejection must explain the capture-artifact gate",
+);
+assert.equal(
   nativeManualResultCandidateInitReport.overwriteRejected,
   true,
   "native manual result candidate init verifier must reject overwrite attempts",
@@ -11921,6 +11943,9 @@ assert(
 );
 assert(
   /copies the pending TODO skeleton/.test(nativeManualResultCandidateInitReport.limitation) &&
+    /refuses the explicit default suggested candidate until native\/manual capture artifacts and canonical notes exist/.test(
+      nativeManualResultCandidateInitReport.limitation,
+    ) &&
     /refuses to overwrite/.test(nativeManualResultCandidateInitReport.limitation) &&
     /symlinks, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(nativeManualResultCandidateInitReport.limitation) &&
