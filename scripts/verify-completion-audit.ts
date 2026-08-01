@@ -82,6 +82,14 @@ type PromptToArtifactChecklistItem = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type BlockerCategory = {
+  id: string;
+  label: string;
+  kind: "app-feature-ux-runtime" | "testing-coverage";
+  requirements: string[];
+  blockerCount: number;
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -13881,6 +13889,34 @@ const blockers: CompletionBlocker[] = checklist
   });
 const blockerGroups = blockers;
 const blockerCount = blockerGroups.length;
+const blockerCategories: BlockerCategory[] = [
+  {
+    id: "app-feature-ux-runtime",
+    label: "App feature, UX, and runtime blockers",
+    kind: "app-feature-ux-runtime",
+    requirements: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "导入拼豆图纸并自动识别数量",
+      "支持导入导出账号内容",
+      "使用功能按钮时不能无提示卡住，长操作完成时提示",
+      "UI 符合现代审美且可读",
+    ],
+    blockerCount: 5,
+  },
+  {
+    id: "testing-coverage",
+    label: "Testing coverage blockers derived from missing native/manual cases",
+    kind: "testing-coverage",
+    requirements: ["多次测试并保证功能正确性", "测试所有功能", "测试所有 UI", "测试用例尽可能覆盖"],
+    blockerCount: 4,
+  },
+];
+const blockerCategorySummary = {
+  total: blockerCategories.length,
+  appFeatureUxRuntime: blockerCategories.find((category) => category.kind === "app-feature-ux-runtime")?.blockerCount ?? 0,
+  testingCoverage: blockerCategories.find((category) => category.kind === "testing-coverage")?.blockerCount ?? 0,
+  blockerCount,
+};
 const checklistStatusCounts: Record<ChecklistItem["status"], number> = {
   covered: 0,
   partial: 0,
@@ -14004,6 +14040,43 @@ if (!manualNativeCovered) {
       );
     }
   }
+}
+assert.equal(blockerCategories.length, 2, "completion blocker categories must keep app and testing groupings");
+assert.equal(
+  new Set(blockerCategories.map((category) => category.id)).size,
+  blockerCategories.length,
+  "completion blocker category ids must be unique",
+);
+assert.equal(
+  blockerCategorySummary.appFeatureUxRuntime,
+  5,
+  "completion blocker category summary must expose five app feature/UX/runtime blockers",
+);
+assert.equal(
+  blockerCategorySummary.testingCoverage,
+  4,
+  "completion blocker category summary must expose four testing coverage blockers",
+);
+assert.equal(
+  blockerCategories.reduce((total, category) => total + category.blockerCount, 0),
+  blockerCount,
+  "completion blocker category counts must add up to blocker count",
+);
+const blockersByRequirement = new Map(blockers.map((blocker) => [blocker.requirement, blocker]));
+const categorizedBlockerRequirements = new Set(blockerCategories.flatMap((category) => category.requirements));
+for (const category of blockerCategories) {
+  assert.equal(category.requirements.length, category.blockerCount, `${category.id} category requirement count must match blocker count`);
+  for (const requirement of category.requirements) {
+    assert(blockersByRequirement.has(requirement), `${category.id} category references missing blocker requirement: ${requirement}`);
+  }
+}
+assert.equal(
+  categorizedBlockerRequirements.size,
+  blockerCount,
+  "completion blocker categories must not duplicate blocker requirements",
+);
+for (const blocker of blockers) {
+  assert(categorizedBlockerRequirements.has(blocker.requirement), `completion blocker is missing from categories: ${blocker.requirement}`);
 }
 assert.equal(blockerGroups.length, blockerCount, "completion blocker count must match blocker groups");
 assert.deepEqual(blockerGroups, blockers, "completion blocker groups must mirror uncovered checklist entries");
@@ -14133,6 +14206,8 @@ const report = {
   completionAchieved: blockerCount === 0,
   blockerCount,
   blockerGroups,
+  blockerCategorySummary,
+  blockerCategories,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   checklistSummary,
