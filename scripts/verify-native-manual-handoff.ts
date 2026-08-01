@@ -110,6 +110,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
+  "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path",
   "reject-passed-candidate-with-reviewed-evidence-narrative-only",
@@ -146,6 +147,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
+  "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path",
   "reject-passed-candidate-with-reviewed-evidence-narrative-only",
@@ -1102,6 +1104,7 @@ assert(
     /passed capture evidence with mismatched adb serials/.test(applyNegativeReport.limitation) &&
     /passed evidence with stale app source fingerprints/.test(applyNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(applyNegativeReport.limitation) &&
+    /passed evidence with missing capture commands/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing reviewed base device evidence files/.test(applyNegativeReport.limitation) &&
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(applyNegativeReport.limitation) &&
@@ -1141,6 +1144,7 @@ assert(
     /passed capture evidence with mismatched adb serials/.test(readinessNegativeReport.limitation) &&
     /passed evidence with stale app source fingerprints/.test(readinessNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(readinessNegativeReport.limitation) &&
+    /passed evidence with missing capture commands/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed base device evidence files/.test(readinessNegativeReport.limitation) &&
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(readinessNegativeReport.limitation) &&

@@ -67,6 +67,7 @@ type NegativeFixtureOptions = {
   omitEvidenceReviewedSummary?: boolean;
   thinEvidenceReviewedSummary?: boolean;
   omitNotesAppSourceFingerprint?: boolean;
+  omitCaptureCommands?: boolean;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -430,6 +431,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     executedAt: "2026-07-30T00:00:00Z",
     environment: passedEnvironment,
     evidence: passedEvidence,
+    captureCommands: options.omitCaptureCommands ? [] : draftResult.captureCommands,
     observations: options.observations,
   } satisfies ManualResult);
 
@@ -473,6 +475,20 @@ export const writeNativeManualBlockedRuntimeLanguageFixture = (candidatePath: st
       "Invalid passed candidate fixture with complete native/manual queue artifacts. Still blocked because no real-device evidence was recorded; grid-color-count expected F2=40, B2=30, and C5=15 but this passed result must be rejected.",
     sourceRevision: "blocked-runtime-language-negative-fixture",
     build: "debug blocked-runtime-language-negative-fixture",
+  });
+};
+
+export const writeNativeManualMissingCaptureCommandsFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete evidence, but it omits the capture commands used to produce that evidence.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual evidence artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because capture commands were removed.",
+    sourceRevision: "missing-capture-commands-negative-fixture",
+    build: "debug missing-capture-commands-negative-fixture",
+    omitCaptureCommands: true,
   });
 };
 
