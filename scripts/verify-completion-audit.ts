@@ -9084,6 +9084,7 @@ assert.deepEqual(
     "unsupported-command-body",
     "malformed-env-assignment",
     "invalid-capture-video",
+    "embedded-validate-only",
     "missing-capture-label",
     "missing-case-id",
   ],
@@ -9141,6 +9142,16 @@ assert(
     .get("invalid-capture-video")
     ?.matchedError.includes("capture command CAPTURE_VIDEO must be 1:"),
   "native case evidence queue preflight must reject invalid CAPTURE_VIDEO before execution",
+);
+assert(
+  rejectedCaptureCommandByName.get("embedded-validate-only")?.command.startsWith("CAPTURE_VALIDATE_ONLY=1 "),
+  "native case evidence queue preflight must exercise embedded CAPTURE_VALIDATE_ONLY",
+);
+assert(
+  rejectedCaptureCommandByName
+    .get("embedded-validate-only")
+    ?.matchedError.includes("capture command must not include CAPTURE_VALIDATE_ONLY:"),
+  "native case evidence queue preflight must reject embedded CAPTURE_VALIDATE_ONLY before execution",
 );
 assert(
   !rejectedCaptureCommandByName.get("missing-capture-label")?.command.includes("CAPTURE_LABEL="),

@@ -67,6 +67,7 @@ const parseCaptureCommand = (command: string) => {
   assert(env.CASE_ID, `capture command must include CASE_ID: ${command}`);
   assert(env.CAPTURE_LABEL, `capture command must include CAPTURE_LABEL: ${command}`);
   assert(!("CAPTURE_VIDEO" in env) || env.CAPTURE_VIDEO === "1", `capture command CAPTURE_VIDEO must be 1: ${command}`);
+  assert(!("CAPTURE_VALIDATE_ONLY" in env), `capture command must not include CAPTURE_VALIDATE_ONLY: ${command}`);
   return env;
 };
 const commandWithoutCaptureVideo = (command: string) =>
@@ -163,6 +164,11 @@ const rejectedCommandInputs = [
     name: "invalid-capture-video",
     command: videoCommands[0].replace("CAPTURE_VIDEO=1", "CAPTURE_VIDEO=0"),
     expectedError: "capture command CAPTURE_VIDEO must be 1:",
+  },
+  {
+    name: "embedded-validate-only",
+    command: `CAPTURE_VALIDATE_ONLY=1 ${queueReport.allCaptureCommands[0]}`,
+    expectedError: "capture command must not include CAPTURE_VALIDATE_ONLY:",
   },
   {
     name: "missing-capture-label",

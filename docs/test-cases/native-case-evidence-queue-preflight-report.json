@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T19:22:33.385Z",
+  "generatedAt": "2026-08-01T19:27:58.773Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "0884ca65ce091635d7abbc26919acc7de98bb408d26ce9f23547bc05c5ec5be5"
+      "sha256": "26e8384c0cd7f2cd40815277a95c4f511ff1bc9d45155254b2e828418b88809d"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "9aeb3655cec65cd92b78a333d056ff2c6a661a668cba0334282bfa86c3bd3d15"
+      "sha256": "0312fe3e444250d7b7cc0acae56f5b1da368a30c6ce068a7f99fa850bfd97088"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "2f75815c6f7e276026d69ccd499863635410eedc78874cc700c0928eaae6e693"
+      "sha256": "cf4c19ad6f15040a102e03a5a5f04f0d336e5e8bb10343b2b397a1a24c53de20"
     }
   ],
   "passed": true,
@@ -552,6 +552,11 @@
       "matchedError": "capture command CAPTURE_VIDEO must be 1: CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=0 npm run test:native-case-evidence"
     },
     {
+      "name": "embedded-validate-only",
+      "command": "CAPTURE_VALIDATE_ONLY=1 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "matchedError": "capture command must not include CAPTURE_VALIDATE_ONLY: CAPTURE_VALIDATE_ONLY=1 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence"
+    },
+    {
       "name": "missing-capture-label",
       "command": "CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence",
       "matchedError": "capture command must include CAPTURE_LABEL: CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence"
@@ -564,7 +569,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "2f75815c6f7e276026d69ccd499863635410eedc78874cc700c0928eaae6e693"
+    "sha256": "cf4c19ad6f15040a102e03a5a5f04f0d336e5e8bb10343b2b397a1a24c53de20"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }
