@@ -137,13 +137,13 @@ type AppLaunchPrepReport = {
 
 type DeviceEvidenceReport = {
   passed: boolean;
-  status: "blocked" | "captured";
+  status: "blocked" | "evidence_collected";
   adb: {
     onlineDeviceCount: number;
     selectedSerial: string;
   };
   assessment: {
-    baseEvidenceReady: boolean;
+    deviceEvidenceReady: boolean;
     result: string;
   };
   manualCasesStillRequired: boolean;
@@ -463,7 +463,8 @@ const devicePreparationComplete =
   onlineDevices.length > 0 &&
   fixtureStagingReport.status === "staged" &&
   appLaunchPrepReport.status === "launched" &&
-  deviceEvidenceReport.status === "captured";
+  deviceEvidenceReport.status === "evidence_collected" &&
+  deviceEvidenceReport.assessment.deviceEvidenceReady;
 const status =
   onlineDevices.length === 0
     ? "blocked_no_adb_device"
@@ -568,7 +569,7 @@ const report = {
     },
     deviceEvidence: {
       status: deviceEvidenceReport.status,
-      baseEvidenceReady: deviceEvidenceReport.assessment.baseEvidenceReady,
+      deviceEvidenceReady: deviceEvidenceReport.assessment.deviceEvidenceReady,
       result: deviceEvidenceReport.assessment.result,
     },
     cleanState: {

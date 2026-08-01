@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T16:01:15.459Z",
+  "generatedAt": "2026-08-01T16:12:53.063Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "dcd3cdf9f2762a8234f6bba993639c3e6058852040e8424181b0bb3acdd95046"
+      "sha256": "5113b7f9520127258e3a177c334bf33a0368cc8cbf2418fb4508e27b0c551ed5"
     },
     {
       "file": "package.json",
@@ -15,35 +15,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "e85b01a686992bc8d3cd5d547f5974fbdda37d83ac724160e2730de40068f9b0"
+      "sha256": "38ee291a914fc680706d8b31b4aa82b165161b990a5d48ba6ba1f84b85ea4872"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d25a5b586ad53b97f1b047b119073138d867c836c2d6c2ef46eb808b0ed5d10c"
+      "sha256": "23e2025d351cbb5cb2c6e01216f6b7dc2956be908bb65099ad0efae12f47f551"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "332e688ab7b4799e9de4886253feb42a738e8bd044814fd34c6756188b784e68"
+      "sha256": "04aa2eb45f559835ea1d538aececb991022f057b31b59381c5f1ce800e91292c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "7cf3e0d371182d3fcbb035cd8d9b3363ad695c8a83d43a75bd1582e2aeeb799c"
+      "sha256": "24e781f042561862d51bfe4afa454899fc7dac081c99003ac82ab4bd32363105"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "ac1ddd62a0766539fb96fa2e2647ac85924bb8caf23b1d26d56adaf82559c0e0"
+      "sha256": "ed5a62515fd4a7770e8689e12e8a42df314593d09c6a74dfc79efce5a8535825"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "88dbc8959da3b300fcb08c82c9f4a6c437624f14df039ea5cf127fe042ebba43"
+      "sha256": "ff1546a660449bb50ae4ab4aa8c562f652baf4f6ce02ad2e99a448f05cc1ff33"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "24cec9d2745e19bec1392a5e9cddd65a1623d8c17db65e01814c4a78599e8d7e"
+      "sha256": "b8ea4678ff58c4b28e57b02604f67fc578438adab834f59a41f93dd6703d54c5"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "b820fc9899d39b6bd279040df369fbee1ff1bc8efb675dafd93a3b58992fbf0d"
+      "sha256": "8f55333acdce44919057518ce8a9571abf7e6e34cca1805fe0a2c9011ee3c777"
     }
   ],
   "passed": true,
@@ -360,6 +360,7 @@
     },
     "deviceEvidence": {
       "status": "blocked",
+      "deviceEvidenceReady": false,
       "result": "no_adb_device_online_for_native_device_evidence"
     },
     "cleanState": {

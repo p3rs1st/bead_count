@@ -5102,6 +5102,8 @@ const nativeManualSessionPreflightReport = JSON.parse(
     captureExecutionGate: string;
     capturePreflightGate: string;
     captureConfirmationGate: string;
+    captureDeviceEvidenceGate: string;
+    captureDeviceEvidenceReadyCheck: string;
   };
   sessionCommands: {
     helper: {
@@ -5207,7 +5209,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
     };
     deviceEvidence: {
       status: string;
-      baseEvidenceReady: boolean;
+      deviceEvidenceReady: boolean;
       result: string;
     };
     cleanState: {
@@ -10917,6 +10919,17 @@ assert.equal(
   "blocked_no_adb_device",
   "native manual session preflight must preserve current no-device blocker",
 );
+assert(
+  nativeDeviceEvidenceReport.status === "blocked" || nativeDeviceEvidenceReport.status === "evidence_collected",
+  "native manual session preflight depends on the current native device evidence status schema",
+);
+if (nativeDeviceEvidenceReport.status === "evidence_collected") {
+  assert.equal(
+    nativeDeviceEvidenceReport.assessment.deviceEvidenceReady,
+    true,
+    "native device evidence_collected status must mean device evidence is ready for session preflight",
+  );
+}
 assert.equal(nativeManualSessionPreflightReport.adb.onlineDeviceCount, 0, "native manual session preflight must record no online adb devices");
 assert.equal(nativeManualSessionPreflightReport.adb.reportCountsAligned, true, "native manual session preflight adb count must match dependency reports");
 assert.deepEqual(
