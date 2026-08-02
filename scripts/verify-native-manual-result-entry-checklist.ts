@@ -220,6 +220,7 @@ const expectedRequiredFieldsToUpdate = [
 const assertions = [
   "result entry checklist preserves the native/manual case order from the execution queue",
   "every result entry maps to one pending candidate skeleton result",
+  "candidate summary must list every executed tester and environment exactly before readiness or apply",
   "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
@@ -488,6 +489,13 @@ const candidateFlow = {
   candidateCheckStatus: "blocked_missing_evidence_files",
   candidateCheckBlockedReason:
     "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+  summaryRequirements: [
+    "Set summary.overallStatus to passed only after every required native/manual case result is passed.",
+    "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
+    "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
+    "Set summary.environments to include each executed result environment exactly.",
+    "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed.",
+  ],
   requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
   initializationCommand:
     queueReport.caseQueue[0]?.resultEntry.initializationCommand ??
@@ -512,6 +520,12 @@ assert.equal(
 assert(
   /capture artifact/.test(candidateFlow.candidateCheckBlockedReason) && /canonical notes/.test(candidateFlow.candidateCheckBlockedReason),
   "candidate flow blocked reason must mention capture artifacts and canonical notes",
+);
+assert(
+  candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.testedBy") && requirement.includes("tester")) &&
+    candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.environments") && requirement.includes("environment")) &&
+    candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.executionWindow") && requirement.includes("executedAt")),
+  "candidate flow summary requirements must cover tester, environment, and execution-window traceability",
 );
 
 const markdownLines = [
@@ -543,6 +557,8 @@ const markdownLines = [
   `- Live result file: \`${candidateFlow.liveResultFile}\``,
   `- Candidate checks now: \`${candidateFlow.candidateCheckStatus}\``,
   `- Candidate checks blocked reason: ${candidateFlow.candidateCheckBlockedReason}`,
+  "- Summary requirements before readiness/apply:",
+  ...candidateFlow.summaryRequirements.map((requirement) => `  - ${requirement}`),
   `- Initialize only after real native/manual capture artifacts and notes exist: \`${candidateFlow.initializationCommand}\``,
   `- Readiness: \`${candidateFlow.readinessCommand}\``,
   `- Apply: \`${candidateFlow.applyCommand}\``,

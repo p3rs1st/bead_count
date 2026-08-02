@@ -26,6 +26,12 @@ Default completed candidate exists: no
 - Live result file: `docs/test-cases/manual-native-results.json`
 - Candidate checks now: `blocked_missing_evidence_files`
 - Candidate checks blocked reason: Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.
+- Summary requirements before readiness/apply:
+  - Set summary.overallStatus to passed only after every required native/manual case result is passed.
+  - Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.
+  - Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.
+  - Set summary.environments to include each executed result environment exactly.
+  - Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed.
 - Initialize only after real native/manual capture artifacts and notes exist: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
 - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
 - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`

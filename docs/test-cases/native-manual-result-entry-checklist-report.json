@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:11:10.421Z",
+  "generatedAt": "2026-08-02T01:18:48.536Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "0c6c13e6146dce0568bcb6d0f0c55ff829f83d853696d1f4a5cb90cecd6157e0"
+      "sha256": "a116b6ca7e162a741782b5a9a833c23148a8ec0304051e42c1ec0fb10fd43c30"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5ada979189acc0bc373068f14e525ddd29f79a1d5fcb3d0a8e327f95f794960b"
+      "sha256": "1d898711a2270ff66ca621684567d8257ec7adffe2b9e95076f126adbb7cae74"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f31186428ac623eb3bbe8b473f91bf7a11de7b955cfa8f9a541b6f41fb48d2b7"
+      "sha256": "0a1f5e5816afd81e1a6a3d6f1aa4316a7038dabad1bc0b3182eecea628d41dac"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "b12339d9b73ec01a8d8ccf4548dc640a4c6a6357b9cbcc913b3ffc6e4b476283"
+      "sha256": "af7f333c54d3d9f77ae69e32665b550f9c575991e827adf85cbce1c77cdfe8e0"
     }
   ],
   "passed": true,
@@ -54,6 +54,13 @@
     "defaultCandidateExists": false,
     "candidateCheckStatus": "blocked_missing_evidence_files",
     "candidateCheckBlockedReason": "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    "summaryRequirements": [
+      "Set summary.overallStatus to passed only after every required native/manual case result is passed.",
+      "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
+      "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
+      "Set summary.environments to include each executed result environment exactly.",
+      "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed."
+    ],
     "requiredFieldsToUpdate": [
       "status",
       "tester",
@@ -1295,6 +1302,7 @@
   "assertions": [
     "result entry checklist preserves the native/manual case order from the execution queue",
     "every result entry maps to one pending candidate skeleton result",
+    "candidate summary must list every executed tester and environment exactly before readiness or apply",
     "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
     "every candidate skeleton result still contains TODO placeholders and pending status",
     "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",

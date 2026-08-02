@@ -1422,6 +1422,7 @@ const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
 const expectedNativeManualResultEntryChecklistAssertions = [
   "result entry checklist preserves the native/manual case order from the execution queue",
   "every result entry maps to one pending candidate skeleton result",
+  "candidate summary must list every executed tester and environment exactly before readiness or apply",
   "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
@@ -5832,6 +5833,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     defaultCandidateExists: boolean;
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
+    summaryRequirements: string[];
     requiredFieldsToUpdate: string[];
     initializationCommand: string;
     readinessCommand: string;
@@ -13971,6 +13973,13 @@ assert.deepEqual(
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
       "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    summaryRequirements: [
+      "Set summary.overallStatus to passed only after every required native/manual case result is passed.",
+      "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
+      "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
+      "Set summary.environments to include each executed result environment exactly.",
+      "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed.",
+    ],
     requiredFieldsToUpdate: [
       "status",
       "tester",
@@ -13992,6 +14001,18 @@ assert.deepEqual(
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   "native manual result-entry checklist candidate flow must keep guarded candidate paths explicit",
+);
+assert(
+  nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some(
+    (requirement) => requirement.includes("summary.testedBy") && requirement.includes("tester"),
+  ) &&
+    nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some(
+      (requirement) => requirement.includes("summary.environments") && requirement.includes("environment"),
+    ) &&
+    nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some(
+      (requirement) => requirement.includes("summary.executionWindow") && requirement.includes("executedAt"),
+    ),
+  "native manual result-entry checklist candidate flow must require summary tester, environment, and execution-window traceability",
 );
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.cases.map((manualCase) => manualCase.id),
@@ -14100,6 +14121,13 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
     `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, candidate blocked reason, and notes review guardrails`,
   );
 }
+assert(
+  nativeManualResultEntryChecklistText.includes("Summary requirements before readiness/apply") &&
+    nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.every((requirement) =>
+      nativeManualResultEntryChecklistText.includes(requirement),
+    ),
+  "native manual result-entry checklist markdown must surface candidate summary traceability requirements before readiness/apply",
+);
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.assertions,
   [...expectedNativeManualResultEntryChecklistAssertions],
