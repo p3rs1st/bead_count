@@ -68,6 +68,9 @@ type ManualPlan = {
 type ManualResultCandidate = {
   results: Array<{ caseId: string; status: string; evidence: string[]; completionBlockersCoveredWhenPassed: string[] }>;
 };
+type ManualResultsTemplate = {
+  results: Array<{ caseId: string; completionBlockersCoveredWhenPassed?: string[] }>;
+};
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
@@ -181,12 +184,19 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     if (!["pending", "blocked", "failed", "passed"].includes(String(resultRecord.status))) {
       return `candidate result ${resultRecord.caseId} has invalid status`;
     }
+    const expectedCompletionBlockers = completionBlockersByCase.get(resultRecord.caseId);
     if (
       !Array.isArray(resultRecord.completionBlockersCoveredWhenPassed) ||
       resultRecord.completionBlockersCoveredWhenPassed.length === 0 ||
       !resultRecord.completionBlockersCoveredWhenPassed.every((requirement) => typeof requirement === "string" && requirement.trim())
     ) {
       return `candidate result ${resultRecord.caseId} must include completionBlockersCoveredWhenPassed`;
+    }
+    if (
+      expectedCompletionBlockers &&
+      JSON.stringify(resultRecord.completionBlockersCoveredWhenPassed) !== JSON.stringify(expectedCompletionBlockers)
+    ) {
+      return `candidate result ${resultRecord.caseId} completionBlockersCoveredWhenPassed must match objective blocker coverage`;
     }
     if (!Array.isArray(resultRecord.evidence)) {
       return `candidate result ${resultRecord.caseId} must include evidence paths`;
@@ -267,6 +277,10 @@ const findPassedResultsMissingExecutionQueueEvidence = (
 
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
+const templateResults = readJson<ManualResultsTemplate>(TEMPLATE_PATH);
+const completionBlockersByCase = new Map(
+  templateResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
+);
 const allowedPassedEvidenceByCase = buildAllowedPassedEvidenceByCase(manualPlan, queueReport);
 const requiredEvidenceByCase = requiredPassedEvidenceByCase(manualPlan, queueReport);
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before readiness verification");

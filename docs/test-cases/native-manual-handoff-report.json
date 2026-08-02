@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T02:13:45.163Z",
+  "generatedAt": "2026-08-02T02:28:32.107Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "784ad869172e7991d6c2a17fd3499418068b80f825c8beee09d3ebed5cdc0a71"
+      "sha256": "7ee3a6e211acf5a8bbae7dd4dab6e203374e4ed98d3e67d59737fce005b2ea5c"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ae314955396fbb6ffe4199070e42cffdc5695d946f00dcec3c359f1a46ee8121"
+      "sha256": "0dd6593676540cced2c907621c5a841c601bdd515ac1b49e4c753915429f83d6"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "60ebd75a959722489966f6feccec14a9bec543d7901ca591a033be32c64158aa"
+      "sha256": "18f04e2cdb22a3f2b9ef95aa608fc6e65728867b8dc9dc3a6e76d35ba02d148f"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "f472f0c7f994f4b3fdd0afc5d9556f4b2f31fd3da9c0f2d7543e50c79f52747d"
+      "sha256": "788a1d8153db920220a905c7f319412d7b1729ee4a49e2abcd18e5960445e364"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "89b9dd719150616836e6d72e3d787cb89baa1503692c12534150aa207bcb6d2f"
+      "sha256": "288fa63e1627cf9a02ff634c44c0ddd7506279b298a5129f8ceebe9fe70fba4a"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "864ae4c7f0d87510f5a9772f7170436394b48fa523c602ba4c19891f7d90147f"
+      "sha256": "a3ea6a3602580f9d98d0f36341b3d645235e8e23da8429ba15a2c9ab7f6b1cec"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -437,6 +437,7 @@
       "reject-directory-candidate",
       "reject-report-shape-candidate",
       "reject-malformed-result-object",
+      "reject-wrong-completion-blocker-coverage",
       "reject-pending-only-candidate",
       "block-valid-shaped-candidate-while-queue-has-missing-evidence",
       "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
