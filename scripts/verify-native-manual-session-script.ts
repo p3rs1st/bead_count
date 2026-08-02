@@ -93,6 +93,8 @@ const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS_PATH = `${SDK_ROOT}/platform-tools`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-script.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "package.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
