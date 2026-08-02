@@ -1448,6 +1448,8 @@ const requiredApplyNegativeCases = [
   "reject-missing-summary-completion-claim",
   "reject-non-string-summary-tested-by",
   "reject-blank-summary-tested-by",
+  "reject-summary-missing-passed-tester",
+  "reject-summary-missing-passed-environment",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
   "reject-malformed-summary-execution-window",

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T05:25:20.259Z",
+  "generatedAt": "2026-08-02T05:36:26.388Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "6cd74015e37ef03ba3c7c68ff897951c3e7156ecdf59c99f337ad149e2096e24"
+      "sha256": "5e92171680156845cdddf24991549345e923968259ee944e28f99d5ca0a5ae38"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "4daa6e7e9a05293bd1348d2e2c80c9cb3e25fad2fcade5bf1277470b600466de"
+      "sha256": "9c7bb352f01744f2aaf4d10f570fedf4bd957396a7f69e05318fa479db050f23"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 103,
+  "caseCount": 105,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -598,6 +598,54 @@
       "signal": null,
       "expectedError": "candidate summary testedBy must be a non-empty string",
       "matchedError": "candidate summary testedBy must be a non-empty string",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-summary-missing-passed-tester",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/summary-missing-passed-tester-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid passed tester must be listed exactly in candidate summary testedBy",
+      "matchedError": "candidate result native-pattern-generated-grid passed tester must be listed exactly in candidate summary testedBy",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-summary-missing-passed-environment",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/summary-missing-passed-environment-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments",
+      "matchedError": "candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",

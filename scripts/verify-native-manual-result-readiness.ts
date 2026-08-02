@@ -320,6 +320,22 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (summaryRecord.overallStatus !== derivedOverallStatus) {
     return "candidate summary overallStatus must match required case result statuses";
   }
+  if (summaryRecord.overallStatus === "passed") {
+    const summaryTesters = new Set(summaryRecord.testedBy.split(/[,;\n]+/).map((tester) => tester.trim()).filter(Boolean));
+    const summaryEnvironments = new Set(summaryRecord.environments);
+    for (const result of candidateRecord.results) {
+      const resultRecord = result as { caseId?: unknown; status?: unknown; tester?: unknown; environment?: unknown };
+      if (resultRecord.status !== "passed") {
+        continue;
+      }
+      if (!summaryTesters.has(String(resultRecord.tester))) {
+        return `candidate result ${resultRecord.caseId} passed tester must be listed exactly in candidate summary testedBy`;
+      }
+      if (!summaryEnvironments.has(String(resultRecord.environment))) {
+        return `candidate result ${resultRecord.caseId} passed environment must be listed exactly in candidate summary environments`;
+      }
+    }
+  }
   return null;
 };
 const buildAllowedPassedEvidenceByCase = (manualPlan: ManualPlan, executionQueueReport: ExecutionQueueReport) => {

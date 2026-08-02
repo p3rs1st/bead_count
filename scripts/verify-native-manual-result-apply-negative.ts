@@ -136,6 +136,33 @@ const buildValidSummaryFixture = (label: string) => ({
   executionWindow: "2026-07-28T00:00:00Z/2026-07-28T00:01:00Z",
   environments: [label],
 });
+const writePassedAllSummaryTraceabilityFixture = (
+  candidatePath: string,
+  mutateSummary: (summary: ManualResultsWithSummaryFixture["summary"]) => void,
+) => {
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsWithSummaryFixture;
+  liveResults.summary.overallStatus = "passed";
+  liveResults.summary.completionClaim = "Passed summary traceability negative verification fixture.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.environments = ["Passed summary traceability fixture"];
+  for (const result of liveResults.results as Array<Record<string, unknown>>) {
+    result.status = "passed";
+    result.tester = "TRAE CLI";
+    result.environment = "Passed summary traceability fixture";
+    if (!result.executedAt) {
+      result.executedAt = "2026-07-30T00:00:00Z";
+    }
+    if (!Array.isArray(result.evidence) || result.evidence.length === 0) {
+      result.evidence = ["docs/test-cases/manual-native-plan.json"];
+    }
+    if (typeof result.observations !== "string" || !result.observations.trim()) {
+      result.observations = "Passed summary traceability negative verification fixture.";
+    }
+  }
+  mutateSummary(liveResults.summary);
+  writeManualResultsFixture(candidatePath, liveResults);
+};
 const writeLooseCandidateFixture = (candidatePath: string, candidate: unknown) => {
   writeFileSync(candidatePath, `${JSON.stringify(candidate, null, 2)}\n`);
 };
@@ -186,6 +213,8 @@ const mismatchedSummaryOverallStatusCandidatePath = path.join(TEMP_DIR, "mismatc
 const missingSummaryCompletionClaimCandidatePath = path.join(TEMP_DIR, "missing-summary-completion-claim-candidate.json");
 const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-summary-tested-by-candidate.json");
 const blankSummaryTestedByCandidatePath = path.join(TEMP_DIR, "blank-summary-tested-by-candidate.json");
+const summaryMissingPassedTesterCandidatePath = path.join(TEMP_DIR, "summary-missing-passed-tester-candidate.json");
+const summaryMissingPassedEnvironmentCandidatePath = path.join(TEMP_DIR, "summary-missing-passed-environment-candidate.json");
 const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
 const blankSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "blank-summary-execution-window-candidate.json");
 const malformedSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "malformed-summary-execution-window-candidate.json");
@@ -728,6 +757,26 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeMalformedSummaryFixture(blankSummaryTestedByCandidatePath, (summary) => {
         summary.testedBy = "  ";
+      });
+    },
+  },
+  {
+    id: "reject-summary-missing-passed-tester",
+    candidatePath: summaryMissingPassedTesterCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid passed tester must be listed exactly in candidate summary testedBy/,
+    prepare: () => {
+      writePassedAllSummaryTraceabilityFixture(summaryMissingPassedTesterCandidatePath, (summary) => {
+        summary.testedBy = "Another Tester";
+      });
+    },
+  },
+  {
+    id: "reject-summary-missing-passed-environment",
+    candidatePath: summaryMissingPassedEnvironmentCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments/,
+    prepare: () => {
+      writePassedAllSummaryTraceabilityFixture(summaryMissingPassedEnvironmentCandidatePath, (summary) => {
+        summary.environments = ["Another passed environment"];
       });
     },
   },

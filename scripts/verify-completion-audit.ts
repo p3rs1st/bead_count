@@ -12345,6 +12345,8 @@ const requiredReadinessNegativeCases = [
   "reject-missing-summary-completion-claim",
   "reject-non-string-summary-tested-by",
   "reject-blank-summary-tested-by",
+  "reject-summary-missing-passed-tester",
+  "reject-summary-missing-passed-environment",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
   "reject-malformed-summary-execution-window",
@@ -12524,6 +12526,26 @@ assert(
       /candidate summary testedBy must be a non-empty string/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover candidates with blank summary testedBy",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-summary-missing-passed-tester" &&
+      /candidate result native-pattern-generated-grid passed tester must be listed exactly in candidate summary testedBy/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover passed testers missing from summary testedBy",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-summary-missing-passed-environment" &&
+      /candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover passed environments missing from summary environments",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13619,6 +13641,8 @@ const requiredApplyNegativeCases = [
   "reject-missing-summary-completion-claim",
   "reject-non-string-summary-tested-by",
   "reject-blank-summary-tested-by",
+  "reject-summary-missing-passed-tester",
+  "reject-summary-missing-passed-environment",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
   "reject-malformed-summary-execution-window",
@@ -13799,6 +13823,26 @@ assert(
       /candidate summary testedBy must be a non-empty string/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover candidates with blank summary testedBy",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-summary-missing-passed-tester" &&
+      /candidate result native-pattern-generated-grid passed tester must be listed exactly in candidate summary testedBy/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover passed testers missing from summary testedBy",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-summary-missing-passed-environment" &&
+      /candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover passed environments missing from summary environments",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
