@@ -12397,6 +12397,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
+  "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
@@ -12852,6 +12853,16 @@ assert(
       ),
   ),
   "native manual result readiness negative report must cover passed evidence with blocked runtime language",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-blocked-runtime-environment" &&
+      /candidate result native-pattern-generated-grid passed environment still describes blocked runtime evidence/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover passed evidence with blocked runtime environment text",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13714,6 +13725,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
+  "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
@@ -14169,6 +14181,16 @@ assert(
       ),
   ),
   "native manual result apply negative report must cover passed evidence with blocked runtime language",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-blocked-runtime-environment" &&
+      /candidate result native-pattern-generated-grid passed environment still describes blocked runtime evidence/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover passed evidence with blocked runtime environment text",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(

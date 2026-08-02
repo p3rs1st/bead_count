@@ -1051,6 +1051,22 @@ export const writeNativeManualBlockedRuntimeLanguageFixture = (candidatePath: st
   });
 };
 
+export const writeNativeManualBlockedRuntimeEnvironmentFixture = (candidatePath: string) => {
+  const fingerprint = buildAppSourceFingerprint();
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint,
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its environment still describes runtime failure evidence.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Grid color count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the case environment provenance is contradictory.",
+    sourceRevision: "blocked-runtime-environment-negative-fixture",
+    build: "debug blocked-runtime-environment-negative-fixture",
+    passedEnvironmentOverride:
+      `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision blocked-runtime-environment-negative-fixture, build debug blocked-runtime-environment-negative-fixture, App source fingerprint: ${fingerprint}, ANR observed during validation`,
+  });
+};
+
 export const writeNativeManualMissingCaptureCommandsFixture = (candidatePath: string) => {
   writeNativeManualNegativeFixture(candidatePath, {
     fingerprint: buildAppSourceFingerprint(),

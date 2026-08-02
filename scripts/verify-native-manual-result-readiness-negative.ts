@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync
 import path from "node:path";
 import {
   cleanupNativeManualSerialMismatchFixture,
+  writeNativeManualBlockedRuntimeEnvironmentFixture,
   writeNativeManualBlockedRuntimeLanguageFixture,
   writeNativeManualMissingCaptureCommandsFixture,
   writeNativeManualDuplicateReviewedEvidenceSectionFixture,
@@ -320,6 +321,7 @@ const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-
 const passedWithSerialMismatchCandidatePath = path.join(TEMP_DIR, "passed-with-serial-mismatch-candidate.json");
 const passedWithStaleFingerprintCandidatePath = path.join(TEMP_DIR, "passed-with-stale-fingerprint-candidate.json");
 const passedWithBlockedRuntimeLanguageCandidatePath = path.join(TEMP_DIR, "passed-with-blocked-runtime-language-candidate.json");
+const passedWithBlockedRuntimeEnvironmentCandidatePath = path.join(TEMP_DIR, "passed-with-blocked-runtime-environment-candidate.json");
 const passedWithMissingCaptureCommandsCandidatePath = path.join(TEMP_DIR, "passed-with-missing-capture-commands-candidate.json");
 const passedWithEnvironmentMissingPackageCandidatePath = path.join(TEMP_DIR, "passed-with-environment-missing-package-candidate.json");
 const passedWithMissingReviewedEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-missing-reviewed-evidence-candidate.json");
@@ -1423,6 +1425,15 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualBlockedRuntimeLanguageFixture(passedWithBlockedRuntimeLanguageCandidatePath);
+    },
+  },
+  {
+    id: "reject-passed-candidate-with-blocked-runtime-environment",
+    candidatePath: passedWithBlockedRuntimeEnvironmentCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid passed environment still describes blocked runtime evidence/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeNativeManualBlockedRuntimeEnvironmentFixture(passedWithBlockedRuntimeEnvironmentCandidatePath);
     },
   },
   {

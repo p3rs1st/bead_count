@@ -1500,6 +1500,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-serial-mismatched-capture-evidence",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-blocked-runtime-language",
+  "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",

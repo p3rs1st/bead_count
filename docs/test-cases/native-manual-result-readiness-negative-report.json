@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T06:11:06.107Z",
+  "generatedAt": "2026-08-02T06:20:46.169Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "106507ac79c3d90e6507f0aac0a38ff8137fd59a2a4e675f09ab8264a8a97f15"
+      "sha256": "e59aac467a147e5758c9f1e7b2800b61b6e2cbdabe793fa72f52c43a218f7701"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/nativeManualSerialMismatchFixture.ts",
-      "sha256": "95a6028681bfd2be16e5c85dccf383301bf2d58ee71d6619d039c356106f596c"
+      "sha256": "675c7ff8e13dd7e5e4e76d41e61cd9d95c8f37c92657a00707575d4f3fb1b69b"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 107,
+  "caseCount": 108,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -1822,6 +1822,30 @@
       "signal": null,
       "expectedError": "candidate result native-pattern-generated-grid passed observations still describe a blocker",
       "matchedError": "candidate result native-pattern-generated-grid passed observations still describe a blocker",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-passed-candidate-with-blocked-runtime-environment",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-blocked-runtime-environment-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid passed environment still describes blocked runtime evidence",
+      "matchedError": "candidate result native-pattern-generated-grid passed environment still describes blocked runtime evidence",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
