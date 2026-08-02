@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T09:40:18.050Z",
+  "generatedAt": "2026-08-02T09:46:36.227Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "f096799bdea76aef1bd0b757b456f0feab6a22a1d2e8d04748f861969c95aee8"
+      "sha256": "c9310301ec9d9e20a44e12850512ac0ef2ae4566fbac3436131e3ee55f0c3aa9"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e0e7ecf5aeac3ea63b4d1ce5671484db1caf4dc7c4d5a9457e64f14da25d7df"
+      "sha256": "41374cc8eb734b5d995ace8ad7cefdc72901421549f9b6103449543553c40306"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "167efcad232136f3c80e542e2db707511ba0b19b4763433130f73e0ad425c6be"
+      "sha256": "8f3b7417f5a56600965c7dc9a0b7b9b0b7494b3c2af750b9087857070ada577e"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c2cff15303d9a684598b986eaed14229a15454947e785d8619f4a1139c5387fa"
+      "sha256": "3311033a06a83ef42a04c2313e1e04cd0baf0230be7020f2c780bdefdaf6e024"
     }
   ],
   "passed": true,
@@ -203,7 +203,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -328,7 +328,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -493,7 +493,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -756,7 +756,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -914,7 +914,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -1063,7 +1063,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -1220,7 +1220,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     },
     {
@@ -1368,7 +1368,7 @@
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
         "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
-        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes."
+        "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
     }
   ],

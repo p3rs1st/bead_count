@@ -124,7 +124,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -220,7 +220,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -343,7 +343,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -528,7 +528,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -643,7 +643,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -753,7 +753,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -867,7 +867,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
@@ -975,7 +975,7 @@ Notes review guardrails:
 - Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.
 - Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.
 - Candidate captureCommands must match the queue commands exactly before running readiness.
-- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, and thin notes.
+- Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
 Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.
 
