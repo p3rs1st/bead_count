@@ -14874,6 +14874,7 @@ const requiredManualNegativeCases = [
   "passed-summary-environment-missing-package",
   "passed-summary-environment-missing-build-source",
   "passed-summary-missing-executed-environment",
+  "passed-summary-missing-executed-tester",
   "passed-environment-missing-package",
   "passed-environment-missing-device-model",
   "passed-environment-missing-android-version",
@@ -15001,6 +15002,14 @@ assert(
       /passed environment must be listed exactly in manual summary environments/.test(negativeCase.expectedError),
   ),
   "manual negative verification must cover passed summaries that omit an executed environment",
+);
+assert(
+  manualPlanNegativeReport.cases.some(
+    (negativeCase) =>
+      negativeCase.id === "passed-summary-missing-executed-tester" &&
+      /passed tester must be listed exactly in manual summary testedBy/.test(negativeCase.expectedError),
+  ),
+  "manual negative verification must cover passed summaries that omit an executed tester",
 );
 assert(
   /rejects inconsistent, placeholder, or semantically incomplete native\/manual results/.test(manualPlanNegativeReport.limitation),

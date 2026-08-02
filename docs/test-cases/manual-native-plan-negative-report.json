@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T01:01:36.897Z",
+  "generatedAt": "2026-08-02T01:08:54.202Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "0f96dd1fe6ef4fd5d795e921d8a829a2fe887dcaedbd34c79e3c5d69b8cebd44"
+      "sha256": "95ec9cac2c1a4847ff790db13fccc749ff601ac0c381a5880ca01caaaf8dc6a7"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "579dbe1f07059728e7a9de73b78d233b5d898cda3e974dd6eb631350a87e8f7e"
+      "sha256": "8a93a3a2ea66e044c7907c2a3d8281fec9ffc8fa554238a83728cfb4035bd7dc"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 96,
+  "caseCount": 97,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -237,7 +237,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1725:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1730:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -439,6 +439,29 @@
       "signal": null,
       "expectedError": "passed environment must be listed exactly in manual summary environments",
       "matchedError": "passed environment must be listed exactly in manual summary environments",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-summary-missing-executed-tester",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed tester must be listed exactly in manual summary testedBy",
+      "matchedError": "passed tester must be listed exactly in manual summary testedBy",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

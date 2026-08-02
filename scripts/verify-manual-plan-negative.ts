@@ -1166,6 +1166,22 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-summary-missing-executed-tester",
+    expectedError: /passed tester must be listed exactly in manual summary testedBy/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.tester = "Different Native Tester";
+    },
+  },
+  {
     id: "passed-environment-missing-package",
     expectedError: /passed environment must include app package com\.anonymous\.bead_count/,
     mutate: (results) => {
