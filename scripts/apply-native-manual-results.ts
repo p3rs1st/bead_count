@@ -872,6 +872,38 @@ const findPassedResultsWithInvalidForegroundEvidence = (candidateResults: Manual
       return reason ? [{ caseId: result.caseId, focusPath, activityPath, reason }] : [];
     });
   });
+const outputFingerprintError = (statusText: string, evidencePath: string) => {
+  const absolutePath = path.join(process.cwd(), evidencePath);
+  if (!existsSync(absolutePath) || !statSync(absolutePath).isFile()) {
+    return null;
+  }
+  const bytes = statSync(absolutePath).size;
+  const sha256 = sha256File(absolutePath);
+  if (!new RegExp(`^outputBytes=${bytes}$`, "m").test(statusText)) {
+    return "must record outputBytes";
+  }
+  if (!new RegExp(`^outputSha256=${sha256}$`, "m").test(statusText)) {
+    return "must record outputSha256";
+  }
+  return null;
+};
+const findPassedResultsWithInvalidBaseScreenshotStatus = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const statusPath = `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`;
+    const evidencePath = `${DEVICE_EVIDENCE_DIR}/current-screen.png`;
+    if (!result.evidence.includes(statusPath) || !result.evidence.includes(evidencePath)) {
+      return [];
+    }
+    const absoluteStatusPath = path.join(process.cwd(), statusPath);
+    if (!existsSync(absoluteStatusPath) || !statSync(absoluteStatusPath).isFile()) {
+      return [];
+    }
+    const reason = outputFingerprintError(readFileSync(absoluteStatusPath, "utf8"), evidencePath);
+    return reason ? [{ caseId: result.caseId, statusPath, evidencePath, reason }] : [];
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -1043,6 +1075,17 @@ if (passedResultsWithInvalidForegroundEvidence.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed foreground evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.focusPath} ${firstInvalid.activityPath}`,
+  );
+}
+
+const passedResultsWithInvalidBaseScreenshotStatus = findPassedResultsWithInvalidBaseScreenshotStatus(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidBaseScreenshotStatus.length > 0) {
+  const firstInvalid = passedResultsWithInvalidBaseScreenshotStatus[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed base screenshot status evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.evidencePath}`,
   );
 }
 

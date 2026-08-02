@@ -1660,9 +1660,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-stale-base-screenshot-status-evidence",
     candidatePath: passedWithStaleBaseScreenshotStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed base screen evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/current-screen\.png/,
+    expectedError:
+      /candidate passed base screenshot status evidence must record outputSha256: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/screenshot-status\.txt docs\/test-cases\/native-device-evidence\/current-screen\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualStaleBaseScreenshotStatusFixture(passedWithStaleBaseScreenshotStatusCandidatePath);

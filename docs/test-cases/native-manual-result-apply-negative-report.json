@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T08:14:29.393Z",
+  "generatedAt": "2026-08-02T08:24:18.616Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "17983354ea1701f6145d4f3e5ce1ec7d777960f6ab41f514cb47f3688231ab9b"
+      "sha256": "7ba0bc6d80fe85c129ff79c07919d598aa85a0096791cd55635b80a04b50561a"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "21d3f20969511a3aa572cff965e84c157d253031730574811077665c3edb50cb"
+      "sha256": "545a4eed24a9685e3ee6ed4e2411ce2fd5cc7459cb077032e8809c3c5a55f239"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -2321,20 +2321,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-stale-base-screenshot-status-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed base screenshot status evidence must record outputSha256: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/screenshot-status\\.txt docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "matchedError": "candidate passed base screenshot status evidence must record outputSha256: native-runtime-responsiveness docs/test-cases/native-device-evidence/screenshot-status.txt docs/test-cases/native-device-evidence/current-screen.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

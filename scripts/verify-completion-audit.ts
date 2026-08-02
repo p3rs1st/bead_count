@@ -13062,7 +13062,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-base-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed base screenshot status evidence must record outputSha256/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with stale base screenshot status evidence",
 );
@@ -14398,7 +14398,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-base-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed base screenshot status evidence must record outputSha256/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with stale base screenshot status evidence",
 );
