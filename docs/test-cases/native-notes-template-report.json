@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-02T21:59:54.566Z",
+  "generatedAt": "2026-08-02T22:06:13.005Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
-      "sha256": "2d5fafdb4d07224edcbddb6df469e1d55dfd23ab646dcb3d82a8844a1c85ef5a"
+      "sha256": "817bc75ffea8be122d01d0b0bf8aa5f9f1159220f786b979ab0c3ffd055e6fd0"
+    },
+    {
+      "file": "scripts/nativeManualCompletionBoundary.ts",
+      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,19 +31,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1f509c59c09dbfb0e94092adf205ffd1a7cd5a7a9adc0ccf3f44b2a28b1e7e38"
+      "sha256": "df3f4bad6b6eac60f9cae77555b88948c0b29d76b16fd74bf03b4376cb277f03"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "f72cb3faa343f038d04b0ddbf3ea301118382cd476c3a0d7f11a371d74585dcb"
+      "sha256": "4906481541717363b09c136e91d1421fdb37f2a9c59e6292fd1a53167fa19ccc"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "0079f5c0eb2b5896d7180cc45e2da3e4ae846abd4a9907b1884583ba818ffcec"
+      "sha256": "4cb90da8a353e68cb7aa141fd0c22cab2478e7253da0e1f00893eb7cceccc219"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "3c5686dba4529a67efd9e181a5d1d9d0e5874575d936d0ec04047b2fa7dc4a20"
+      "sha256": "cd3b4e489cb1162b026ec5ae091b8f0d83ac88c5e81d1963ad1c365f200f5ee5"
     }
   ],
   "passed": true,
@@ -245,5 +249,15 @@
       "resultEntryQueueArtifactEvidenceCount": 23
     }
   ],
+  "resultEntryCompletionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": true,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
   "limitation": "This verifier checks native/manual notes template coverage against the plan, draft prompts, and execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows, and notes templates remain prompts rather than completion evidence."
 }

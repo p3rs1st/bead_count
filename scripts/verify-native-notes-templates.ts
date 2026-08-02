@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 
 type SourceSnapshot = {
   file: string;
@@ -120,6 +121,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-notes-templates.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -555,6 +557,7 @@ const report = {
   queueSource: "docs/test-cases/native-manual-execution-queue-report.json",
   totals,
   cases: caseResults,
+  resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
     "This verifier checks native/manual notes template coverage against the plan, draft prompts, and execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows, and notes templates remain prompts rather than completion evidence.",
 };

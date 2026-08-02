@@ -1685,6 +1685,7 @@ const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
 ] as const;
 const expectedNativeNotesTemplateSourceSnapshotFiles = [
   "scripts/verify-native-notes-templates.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -6627,6 +6628,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     resultEntryEvidenceCount: number;
     resultEntryQueueArtifactEvidenceCount: number;
   }>;
+  resultEntryCompletionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
@@ -9542,6 +9544,16 @@ assert.equal(
     0,
   ),
   "native notes template report result-entry queue artifact total must match execution queue",
+);
+assert.deepEqual(
+  nativeNotesTemplateReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native notes template result-entry boundary must match the shared result-entry checklist boundary",
+);
+assert.equal(
+  nativeNotesTemplateReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native notes template result-entry boundary must not claim completion evidence",
 );
 assert.deepEqual(
   nativeNotesTemplateReport.cases.map((templateCase) => ({
