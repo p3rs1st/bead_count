@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T02:45:04.373Z",
+  "generatedAt": "2026-08-02T02:57:12.319Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "6d7d78f49d570e7808412122a2bf32b174c927c14fce5fca876c286467bda221"
+      "sha256": "fe410433967f33b879f39faec46fa053a7c22de6635ed8388f5f9aee33ceaea1"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8f4266ec5df464531dae5970e7c920d576c420413792dfe30d2fcae507a118b6"
+      "sha256": "ba83587a46587645b74452d40f2bfaa714260f276e8743380c1f265ceec54323"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -366,5 +366,5 @@
   "validationStderrTail": [],
   "postApplyStdoutTail": [],
   "postApplyStderrTail": [],
-  "limitation": "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, readiness/apply/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects."
+  "limitation": "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, readiness/apply/queue report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects."
 }

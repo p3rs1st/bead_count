@@ -164,6 +164,28 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!candidateRecord.summary || typeof candidateRecord.summary !== "object" || Array.isArray(candidateRecord.summary)) {
     return "candidate must include a manual native summary object";
   }
+  const summaryRecord = candidateRecord.summary as {
+    overallStatus?: unknown;
+    completionClaim?: unknown;
+    testedBy?: unknown;
+    executionWindow?: unknown;
+    environments?: unknown;
+  };
+  if (!["pending", "blocked", "failed", "passed"].includes(String(summaryRecord.overallStatus))) {
+    return "candidate summary overallStatus must be pending, blocked, failed, or passed";
+  }
+  if (typeof summaryRecord.completionClaim !== "string" || !summaryRecord.completionClaim.trim()) {
+    return "candidate summary must include completionClaim";
+  }
+  if (typeof summaryRecord.testedBy !== "string") {
+    return "candidate summary testedBy must be a string";
+  }
+  if (typeof summaryRecord.executionWindow !== "string") {
+    return "candidate summary executionWindow must be a string";
+  }
+  if (!Array.isArray(summaryRecord.environments) || !summaryRecord.environments.every((environment) => typeof environment === "string")) {
+    return "candidate summary environments must be an array of strings";
+  }
   if (!Array.isArray(candidateRecord.results) || candidateRecord.results.length === 0) {
     return "candidate must include manual native result entries";
   }

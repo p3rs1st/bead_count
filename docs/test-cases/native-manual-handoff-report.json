@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T02:45:54.364Z",
+  "generatedAt": "2026-08-02T02:58:55.207Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "7ee3a6e211acf5a8bbae7dd4dab6e203374e4ed98d3e67d59737fce005b2ea5c"
+      "sha256": "436a5d500d7b26f34c83295f10c43f75950c7eb80f79fed047ba0841db171a3e"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "eb956bad45f933f02d45fb9c3381b88ca5a77bd7942027daa1828e5abd53c5fd"
+      "sha256": "3f895ea98e269fdb4140342a1785a606b0e28e7841747a13737fcf4c8c3a2d5e"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "1e6a56c02e2b106f0b15b636ac1bcb8f05251e8299774421c03711a7c424e2ed"
+      "sha256": "4f470a2c0d95586543469f20c949cf844f876c8a3ea509e6f75107d87315f6c9"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "c06ed4a65bfb0a2f20d4ef2c4c1c09733af2c55df1f3561eb75180944d414f8d"
+      "sha256": "820401a29f2614255505cdf634e83e97602fe79a41e7a5e3dc5ccd63c022077f"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "6d7d78f49d570e7808412122a2bf32b174c927c14fce5fca876c286467bda221"
+      "sha256": "fe410433967f33b879f39faec46fa053a7c22de6635ed8388f5f9aee33ceaea1"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -83,11 +83,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "256d7e3ff9138d3ecb3377c4edd52adee37c1fb80ed7b0df14fa279539dbbb5e"
+      "sha256": "61965609db875cf9167ad8561685e44d7c3e3fc2ff30d9c3afcae20725d6e74a"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "807ca9bcad693d6ab4a528c9a2342ad6795f64c64c27bd4030085083637b3dd6"
+      "sha256": "2d15f625938c92c51f8b876438e2e290c168148aa473be43f34138df5cbf77a3"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -436,6 +436,7 @@
       "reject-symlink-candidate",
       "reject-directory-candidate",
       "reject-report-shape-candidate",
+      "reject-malformed-summary-object",
       "reject-malformed-result-object",
       "reject-wrong-completion-blocker-coverage",
       "reject-pending-only-candidate",

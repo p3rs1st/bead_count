@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T02:45:40.033Z",
+  "generatedAt": "2026-08-02T02:57:48.337Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "c06ed4a65bfb0a2f20d4ef2c4c1c09733af2c55df1f3561eb75180944d414f8d"
+      "sha256": "820401a29f2614255505cdf634e83e97602fe79a41e7a5e3dc5ccd63c022077f"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "1e6a56c02e2b106f0b15b636ac1bcb8f05251e8299774421c03711a7c424e2ed"
+      "sha256": "4f470a2c0d95586543469f20c949cf844f876c8a3ea509e6f75107d87315f6c9"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 59,
+  "caseCount": 60,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -334,6 +334,30 @@
       "signal": null,
       "expectedError": "candidate must have schemaVersion 1",
       "matchedError": "candidate must have schemaVersion 1",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-malformed-summary-object",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/malformed-summary-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate summary overallStatus must be pending, blocked, failed, or passed",
+      "matchedError": "candidate summary overallStatus must be pending, blocked, failed, or passed",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
@@ -1457,5 +1481,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-summary, malformed-result, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }

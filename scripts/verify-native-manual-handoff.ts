@@ -147,6 +147,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-symlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
+  "reject-malformed-summary-object",
   "reject-malformed-result-object",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
@@ -209,6 +210,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-symlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
+  "reject-malformed-summary-object",
   "reject-malformed-result-object",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
@@ -1419,6 +1421,7 @@ assert(
   /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /candidate-skeleton/.test(applyNegativeReport.limitation) &&
     /directory/.test(applyNegativeReport.limitation) &&
+    /malformed-summary/.test(applyNegativeReport.limitation) &&
     /duplicate-case/.test(applyNegativeReport.limitation) &&
     /unknown-case/.test(applyNegativeReport.limitation) &&
     /missing-required-case/.test(applyNegativeReport.limitation) &&
@@ -1484,6 +1487,7 @@ assert(
   /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
     /candidate-skeleton/.test(readinessNegativeReport.limitation) &&
     /directory/.test(readinessNegativeReport.limitation) &&
+    /malformed-summary/.test(readinessNegativeReport.limitation) &&
     /duplicate-case/.test(readinessNegativeReport.limitation) &&
     /unknown-case/.test(readinessNegativeReport.limitation) &&
     /missing-required-case/.test(readinessNegativeReport.limitation) &&
