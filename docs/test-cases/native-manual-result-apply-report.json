@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-02T22:23:27.314Z",
+  "generatedAt": "2026-08-02T22:30:02.107Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "861ad687e6c99c09c71fe757120001925802854941cfc1ec722cef6759beacb8"
+      "sha256": "ed7f37cb35a7c0ed11338fd5b7d066e733b9ffc2e66033524e1471b6819c4aa6"
+    },
+    {
+      "file": "scripts/nativeManualCompletionBoundary.ts",
+      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "42ade4ef3113f582c74ebe1cefdb1d2e10170b8e1a562327d3cbf4e7c2e013e4"
+      "sha256": "09ec073b8b9c5ea4dc00f1d18cef561888c379e994b556880836a2d5643d1814"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -389,6 +393,16 @@
       }
     ],
     "manualCasesStillRequired": true
+  },
+  "resultEntryCompletionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": true,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "validationCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",

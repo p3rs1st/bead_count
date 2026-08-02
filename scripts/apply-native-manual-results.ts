@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 
@@ -160,6 +161,7 @@ const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/apply-native-manual-results.ts",
+    "scripts/nativeManualCompletionBoundary.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
     "scripts/verify-manual-plan.ts",
@@ -290,6 +292,7 @@ const writeReport = (
       blockedCases: blockedQueueCases,
       manualCasesStillRequired: queueReport.manualCasesStillRequired,
     },
+    resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
     validationCommand,
     applyCommand,
     rejectionReason: fields.rejectionReason,

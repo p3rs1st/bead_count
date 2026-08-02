@@ -1480,6 +1480,7 @@ const expectedNativeManualResultReadinessNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualApplySourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "scripts/verify-manual-plan.ts",
@@ -6072,6 +6073,7 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     }>;
     manualCasesStillRequired: boolean;
   };
+  resultEntryCompletionBoundary: CompletionBoundary;
   validationCommand: string;
   applyCommand: string;
   limitation: string;
@@ -14739,6 +14741,16 @@ assert.deepEqual(
   nativeManualResultApplyReport.queue.blockedCases,
   nativeManualResultReadinessReport.queue.blockedCases,
   "native manual result apply report blocked queue cases must match readiness preflight",
+);
+assert.deepEqual(
+  nativeManualResultApplyReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual result apply boundary must match the shared result-entry checklist boundary",
+);
+assert.equal(
+  nativeManualResultApplyReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual result apply boundary must not claim completion evidence",
 );
 assert(
   nativeManualResultApplyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
