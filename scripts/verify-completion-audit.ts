@@ -18327,6 +18327,7 @@ const nativeManualBlockerSummary = {
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
   recommendedSession: nativeManualNextActionsReport.recommendedSession,
+  resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => ({
     id: action.id,
     category: action.category,
@@ -18360,6 +18361,7 @@ assert.deepEqual(
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
     recommendedSession: nativeManualNextActionsReport.recommendedSession,
+    resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     nextActions: nativeManualNextCaseActions.map((action) => {
       const queueAction = nativeManualExecutionQueueActionByCaseId.get(action.id);
       assert(queueAction, `${action.id} native manual blocker summary action must match the execution queue`);
@@ -18389,6 +18391,16 @@ assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession,
   nativeManualHandoffReport.recommendedSession,
   "native manual blocker summary must expose the same canonical session handoff as the handoff report",
+);
+assert.deepEqual(
+  nativeManualBlockerSummary.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual blocker summary must expose the result-entry completion boundary",
+);
+assert.equal(
+  nativeManualBlockerSummary.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual blocker summary must keep result-entry checklist out of completion evidence",
 );
 assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,
@@ -19643,6 +19655,7 @@ const report = {
       captureManifestMissingArtifactCount:
         nativeManualResultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
       defaultCandidateExists: nativeManualResultEntryChecklistReport.summary.defaultCandidateExists,
+      completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     },
     nativeManualResultEntryChecklistLimitation: nativeManualResultEntryChecklistReport.limitation,
     nativeManualSessionScriptStatus: {
