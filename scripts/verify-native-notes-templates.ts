@@ -53,6 +53,7 @@ type NativeManualExecutionQueueReport = {
   };
   caseQueue: Array<{
     id: string;
+    completionBlockersCoveredWhenPassed: string[];
     requiredEvidenceChecklist: string[];
     requiredStepChecklist: string[];
     expectedResultChecklist: string[];
@@ -136,6 +137,21 @@ const extractIndentedListAfterLine = (templateText: string, marker: string) => {
 
   return values;
 };
+const extractListAfterLine = (templateText: string, marker: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line === marker);
+  assert.notEqual(markerIndex, -1, `template must include list marker: ${marker}`);
+
+  const values: string[] = [];
+  for (const line of lines.slice(markerIndex + 1)) {
+    if (!line.startsWith("- ")) {
+      break;
+    }
+    values.push(line.slice("- ".length));
+  }
+
+  return values;
+};
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -206,6 +222,10 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes(`${manualCase.id}-notes.txt`), `${manualCase.id} notes template must point to the canonical passed notes file`);
   assert(templateText.includes("Evidence reviewed:"), `${manualCase.id} notes template must include evidence reviewed guidance`);
   assert(templateText.includes("Reviewed evidence files:"), `${manualCase.id} notes template must include reviewed evidence guidance`);
+  assert(
+    templateText.includes("Completion blockers covered when passed:"),
+    `${manualCase.id} notes template must include completion blocker coverage guidance`,
+  );
   assert(templateText.includes("Representative capture command:"), `${manualCase.id} notes template must include representative capture command guidance`);
   assert(templateText.includes("All capture commands for this case:"), `${manualCase.id} notes template must include all capture command guidance`);
   assert(templateText.includes("Expected capture artifacts by label:"), `${manualCase.id} notes template must include expected capture artifact guidance`);
@@ -270,6 +290,16 @@ const caseResults = requiredCases.map((manualCase) => {
     `${manualCase.id} result-entry evidence must include canonical notes`,
   );
   assert(queueCase.resultEntry.queueArtifactEvidence.length > 0, `${manualCase.id} result-entry must expose queue artifacts`);
+  assert(
+    queueCase.completionBlockersCoveredWhenPassed.length > 0,
+    `${manualCase.id} queue must expose completion blocker coverage`,
+  );
+  const templateCompletionBlockers = extractListAfterLine(templateText, "Completion blockers covered when passed:");
+  assert.deepEqual(
+    templateCompletionBlockers,
+    queueCase.completionBlockersCoveredWhenPassed,
+    `${manualCase.id} notes template completion blocker coverage must match the execution queue`,
+  );
   for (const artifact of queueCase.resultEntry.queueArtifactEvidence) {
     assert(
       queueCase.resultEntry.evidenceToList.includes(artifact),
@@ -390,6 +420,7 @@ const caseResults = requiredCases.map((manualCase) => {
   return {
     id: manualCase.id,
     notesTemplate,
+    completionBlockerReferenceCount: queueCase.completionBlockersCoveredWhenPassed.length,
     fixtureCount: expectedFixtureDetails.length,
     captureCommandCount: queueCase.allCaptureCommands.length,
     expectedArtifactPromptCount: queueCase.captureEvidenceManifest.reduce(
@@ -414,6 +445,10 @@ const caseResults = requiredCases.map((manualCase) => {
 const totals = {
   caseCount: caseResults.length,
   fixtureCount: caseResults.reduce((total, result) => total + result.fixtureCount, 0),
+  completionBlockerReferenceCount: caseResults.reduce(
+    (total, result) => total + result.completionBlockerReferenceCount,
+    0,
+  ),
   captureCommandCount: caseResults.reduce((total, result) => total + result.captureCommandCount, 0),
   expectedArtifactPromptCount: caseResults.reduce((total, result) => total + result.expectedArtifactPromptCount, 0),
   requiredEvidenceCount: caseResults.reduce((total, result) => total + result.requiredEvidenceCount, 0),

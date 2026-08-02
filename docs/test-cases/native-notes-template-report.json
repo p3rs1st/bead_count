@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T15:35:02.897Z",
+  "generatedAt": "2026-08-02T15:54:08.537Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
-      "sha256": "be983e6be74ec14275c21da3b454520cedbf23ad895d0fd20c7cc5b03a2a0cd8"
+      "sha256": "49a6cbb896ae3b0646617b8644124265c9e53d7038ccd25af03fcaee4127b7c1"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "687a792735482d8101f642360207d690cf21645afeddc2e32a4c5caf62a5ea26"
+      "sha256": "de7738c7bb42a9958dab010cc76e3a828126011f7bafcc44da5e7556d51887ad"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "6f37b7719a72c1157fef0d297c0feba8379d82b744d324fe9ce52c75ebecf1eb"
+      "sha256": "61f2bc30508f5053c0a2b64a5a556514546b7306039b3991684f73de372bdf81"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "bbd81ad2d61a2fa0cd1d336323031b8096378d891daa85f65f71611867ae2da2"
+      "sha256": "c4ecf9d0c080c40f9aff6a94f926fe33a1500fc7b7e72494a64daaf09f30b3f6"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "210ab5bafa6e0a9e28104c27123fd5a9581e7ff700a4540bea37c2eb33276d23"
+      "sha256": "21fb8fb9d616067ca9edb7c941e9a81566e2fc62b6656bf376727830bbd50093"
     }
   ],
   "passed": true,
@@ -46,6 +46,7 @@
   "totals": {
     "caseCount": 8,
     "fixtureCount": 17,
+    "completionBlockerReferenceCount": 47,
     "captureCommandCount": 31,
     "expectedArtifactPromptCount": 222,
     "requiredEvidenceCount": 54,
@@ -59,6 +60,7 @@
     {
       "id": "native-pattern-generated-grid",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 1,
       "captureCommandCount": 2,
       "expectedArtifactPromptCount": 14,
@@ -78,6 +80,7 @@
     {
       "id": "native-pattern-downloaded-webp",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 1,
       "captureCommandCount": 2,
       "expectedArtifactPromptCount": 14,
@@ -97,6 +100,7 @@
     {
       "id": "native-excel-import",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "completionBlockerReferenceCount": 5,
       "fixtureCount": 3,
       "captureCommandCount": 4,
       "expectedArtifactPromptCount": 28,
@@ -116,6 +120,7 @@
     {
       "id": "native-backup-import",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 8,
       "captureCommandCount": 9,
       "expectedArtifactPromptCount": 63,
@@ -135,6 +140,7 @@
     {
       "id": "native-export-share-sheets",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 0,
       "captureCommandCount": 4,
       "expectedArtifactPromptCount": 28,
@@ -154,6 +160,7 @@
     {
       "id": "native-runtime-responsiveness",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 2,
       "captureCommandCount": 3,
       "expectedArtifactPromptCount": 24,
@@ -173,6 +180,7 @@
     {
       "id": "native-zoom-gesture",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 1,
       "captureCommandCount": 4,
       "expectedArtifactPromptCount": 28,
@@ -192,6 +200,7 @@
     {
       "id": "human-visual-review",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "completionBlockerReferenceCount": 6,
       "fixtureCount": 1,
       "captureCommandCount": 3,
       "expectedArtifactPromptCount": 23,

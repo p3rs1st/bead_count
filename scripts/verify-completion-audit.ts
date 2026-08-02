@@ -264,6 +264,21 @@ const extractIndentedListAfterLine = (templateText: string, marker: string) => {
 
   return values;
 };
+const extractListAfterLine = (templateText: string, marker: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line === marker);
+  assert.notEqual(markerIndex, -1, `template must include list marker: ${marker}`);
+
+  const values: string[] = [];
+  for (const line of lines.slice(markerIndex + 1)) {
+    if (!line.startsWith("- ")) {
+      break;
+    }
+    values.push(line.slice("- ".length));
+  }
+
+  return values;
+};
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -5149,6 +5164,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
     missingRequiredOutcomeNoteCount: number;
+    completionBlockersCoveredWhenPassed: string[];
     requiredEvidenceChecklist: string[];
     requiredStepChecklist: string[];
     expectedResultChecklist: string[];
@@ -5249,6 +5265,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
     missingRequiredOutcomeNoteCount: number;
+    completionBlockersCoveredWhenPassed: string[];
     allCaptureCommands: string[];
     captureEvidenceManifest: Array<{
       command: string;
@@ -6387,6 +6404,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
   totals: {
     caseCount: number;
     fixtureCount: number;
+    completionBlockerReferenceCount: number;
     captureCommandCount: number;
     expectedArtifactPromptCount: number;
     requiredEvidenceCount: number;
@@ -6400,6 +6418,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     id: string;
     notesTemplate: string;
     fixtureCount: number;
+    completionBlockerReferenceCount: number;
     captureCommandCount: number;
     expectedArtifactPromptCount: number;
     requiredEvidenceCount: number;
@@ -9231,6 +9250,14 @@ assert.equal(
   "native notes template report required evidence total must match manual plan",
 );
 assert.equal(
+  nativeNotesTemplateReport.totals.completionBlockerReferenceCount,
+  nativeManualExecutionQueueReport.caseQueue.reduce(
+    (total, queueCase) => total + queueCase.completionBlockersCoveredWhenPassed.length,
+    0,
+  ),
+  "native notes template report completion blocker reference total must match execution queue",
+);
+assert.equal(
   nativeNotesTemplateReport.totals.captureCommandCount,
   nativeManualExecutionQueueReport.allCaptureCommands.length,
   "native notes template report capture command total must match execution queue",
@@ -9272,6 +9299,7 @@ assert.deepEqual(
   nativeNotesTemplateReport.cases.map((templateCase) => ({
     id: templateCase.id,
     notesTemplate: templateCase.notesTemplate,
+    completionBlockerReferenceCount: templateCase.completionBlockerReferenceCount,
     requiredEvidenceCount: templateCase.requiredEvidenceCount,
     captureCommandCount: templateCase.captureCommandCount,
     expectedArtifactPromptCount: templateCase.expectedArtifactPromptCount,
@@ -9290,6 +9318,9 @@ assert.deepEqual(
   manualNativePlan.cases.map((manualCase) => ({
     id: manualCase.id,
     notesTemplate: nativeCaseEvidenceCaptureReport.notesTemplates[manualCase.id],
+    completionBlockerReferenceCount:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)
+        ?.completionBlockersCoveredWhenPassed.length ?? 0,
     requiredEvidenceCount: manualCase.requiredEvidence.length,
     captureCommandCount: nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.allCaptureCommands.length ?? 0,
     expectedArtifactPromptCount:
@@ -9336,6 +9367,20 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
       templateText.includes("Expected capture artifacts by label:") &&
       templateText.includes(queueCase.nextCaptureCommand),
     `${templateCase.id} native notes template must include execution command guidance`,
+  );
+  assert(
+    queueCase.completionBlockersCoveredWhenPassed.length > 0,
+    `${templateCase.id} native notes template queue must expose completion blocker coverage`,
+  );
+  assert.equal(
+    templateCase.completionBlockerReferenceCount,
+    queueCase.completionBlockersCoveredWhenPassed.length,
+    `${templateCase.id} native notes template report completion blocker count must match execution queue`,
+  );
+  assert.deepEqual(
+    extractListAfterLine(templateText, "Completion blockers covered when passed:"),
+    queueCase.completionBlockersCoveredWhenPassed,
+    `${templateCase.id} native notes template completion blockers must match execution queue`,
   );
   assert.equal(
     lineAfterHeader(templateText, "Representative capture command:"),
@@ -10503,7 +10548,14 @@ assert.deepEqual(
       ...action
     }) => action,
   ),
-  nativeManualNextCaseActions,
+  nativeManualNextCaseActions.map((nextAction) => {
+    const queueCase = nativeManualExecutionQueueReport.caseQueue.find((manualCase) => manualCase.id === nextAction.id);
+    assert(queueCase, `${nextAction.id} native manual execution queue next action must match a queue case`);
+    return {
+      ...nextAction,
+      completionBlockersCoveredWhenPassed: queueCase.completionBlockersCoveredWhenPassed,
+    };
+  }),
   "native manual execution queue next actions must match evidence gap next-case actions",
 );
 assert.equal(

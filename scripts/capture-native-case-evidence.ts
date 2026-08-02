@@ -138,6 +138,7 @@ type NativeManualExecutionQueueReport = {
   caseQueue: Array<{
     id: string;
     notesTemplate: string;
+    completionBlockersCoveredWhenPassed: string[];
     readyForResultEntry: string;
     resultEntry: QueueResultEntry;
   }>;
@@ -303,17 +304,18 @@ const candidateApplyCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFi
 
 const readQueueResultEntryByCase = () => {
   if (!existsSync(QUEUE_REPORT_PATH)) {
-    return new Map<string, { readyForResultEntry: string; resultEntry: QueueResultEntry }>();
+    return new Map<string, { completionBlockersCoveredWhenPassed: string[]; readyForResultEntry: string; resultEntry: QueueResultEntry }>();
   }
   const queueReport = readJson<NativeManualExecutionQueueReport>(QUEUE_REPORT_PATH);
   if (!queueReport.passed) {
-    return new Map<string, { readyForResultEntry: string; resultEntry: QueueResultEntry }>();
+    return new Map<string, { completionBlockersCoveredWhenPassed: string[]; readyForResultEntry: string; resultEntry: QueueResultEntry }>();
   }
 
   return new Map(
     queueReport.caseQueue.map((manualCase) => [
       manualCase.id,
       {
+        completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
         readyForResultEntry: manualCase.readyForResultEntry,
         resultEntry: manualCase.resultEntry,
       },
@@ -356,6 +358,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
   };
   const queueGuidance = queueResultEntryByCase.get(manualCase.id);
   const resultEntry = queueGuidance?.resultEntry ?? fallbackResultEntry;
+  const completionBlockersCoveredWhenPassed = queueGuidance?.completionBlockersCoveredWhenPassed ?? [];
   const readyForResultEntry = queueGuidance?.readyForResultEntry ?? "missing_evidence_files";
   const candidateBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${canonicalNotesFile} is completed.`;
 
@@ -388,6 +391,9 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "",
+    "Completion blockers covered when passed:",
+    ...completionBlockersCoveredWhenPassed.map((requirement) => `- ${requirement}`),
     "",
     "Result entry guidance:",
     `- Notes template: ${resultEntry.notesTemplate}`,

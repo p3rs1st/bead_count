@@ -453,6 +453,8 @@ const caseQueue = requiredCases.map((manualCase) => {
   const requiredStepChecklist = draftReport.requiredStepChecklist[manualCase.id] ?? [];
   const expectedResultChecklist = draftReport.expectedResultChecklist[manualCase.id] ?? [];
   const requiredOutcomeNotes = draftReport.requiredOutcomeNotes[manualCase.id] ?? [];
+  const completionBlockersCoveredWhenPassed =
+    COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID[manualCase.id as (typeof REQUIRED_CASE_IDS)[number]] ?? [];
   const fixtureDetails = manualCase.fixtures.map((fixtureId) => {
     const fixture = fixtureById.get(fixtureId);
     assert(fixture, `${manualCase.id} references unknown fixture: ${fixtureId}`);
@@ -522,6 +524,15 @@ const caseQueue = requiredCases.map((manualCase) => {
     manualCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`),
     `${manualCase.id} expected result checklist mismatch`,
   );
+  assert.deepEqual(
+    draftReport.completionBlockersCoveredWhenPassed[manualCase.id],
+    completionBlockersCoveredWhenPassed,
+    `${manualCase.id} draft report completion blocker coverage mismatch`,
+  );
+  assert(
+    completionBlockersCoveredWhenPassed.length > 0,
+    `${manualCase.id} must expose completion blocker coverage`,
+  );
   assert.equal(caseGap.missingRequiredEvidence.length, manualCase.requiredEvidence.length, `${manualCase.id} missing prompt count mismatch`);
   assert.equal(caseGap.missingRequiredSteps.length, manualCase.steps.length, `${manualCase.id} missing step prompt count mismatch`);
   assert.equal(
@@ -562,6 +573,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     missingRequiredStepCount: caseGap.missingRequiredSteps.length,
     missingExpectedResultCount: caseGap.missingExpectedResults.length,
     missingRequiredOutcomeNoteCount: caseGap.missingRequiredOutcomeNotes.length,
+    completionBlockersCoveredWhenPassed,
     allCaptureCommands,
     captureEvidenceManifest,
     captureEvidenceManifestSummary,
@@ -587,6 +599,7 @@ const nextActions = caseQueue.map((manualCase) => ({
   missingRequiredStepCount: manualCase.missingRequiredStepCount,
   missingExpectedResultCount: manualCase.missingExpectedResultCount,
   missingRequiredOutcomeNoteCount: manualCase.missingRequiredOutcomeNoteCount,
+  completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
   requiredEvidenceChecklist: manualCase.requiredEvidenceChecklist,
   requiredStepChecklist: manualCase.requiredStepChecklist,
   expectedResultChecklist: manualCase.expectedResultChecklist,
