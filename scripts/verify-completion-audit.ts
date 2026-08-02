@@ -5487,6 +5487,7 @@ const nativeManualSessionScriptReport = JSON.parse(
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   script: {
@@ -6154,6 +6155,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   passed: boolean;
@@ -6251,6 +6253,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   summary: {
@@ -11959,6 +11962,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual session script must expose the current manual plan report gate",
@@ -15577,6 +15581,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual next-actions report must expose the current manual plan report gate",
@@ -15886,6 +15891,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual result-entry checklist must expose the current manual plan report gate",

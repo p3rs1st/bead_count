@@ -151,6 +151,7 @@ type ManualPlanReport = {
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
 };
 
@@ -163,6 +164,19 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-script-report
 const SESSION_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-device-session.sh");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS_PATH = `${SDK_ROOT}/platform-tools`;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-script.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -198,6 +212,19 @@ const assertions = [
 const sha256Text = (text: string) => createHash("sha256").update(text).digest("hex");
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256" as const,
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const buildSourceSnapshots = () =>
   sourceSnapshotPaths.map((relativePath) => ({
     file: relativePath,
@@ -235,9 +262,11 @@ const runSessionScript = (env?: Record<string, string>, timeout = 30000) => runS
 
 const packageJson = readJson<PackageJson>("package.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
 };
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
@@ -256,6 +285,10 @@ assert(
   manualPlanReport.appSourceFingerprint.files.includes("App.tsx") &&
     manualPlanReport.appSourceFingerprint.files.includes("package.json"),
   "session script app source fingerprint must cover core app source files",
+);
+assert(
+  manualPlanReportGate.appSourceFingerprintCurrent,
+  "session script requires manual-native-plan-report.json app source fingerprint to match current app source before printing execution guidance",
 );
 assert(
   manualPlanReportGate.sourceSnapshotsCurrent,
