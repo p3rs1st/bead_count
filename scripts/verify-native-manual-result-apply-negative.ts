@@ -1715,8 +1715,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-wrong-app-foreground-evidence",
     candidatePath: passedWithWrongAppForegroundCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /foreground evidence must show com\.anonymous\.bead_count/,
+    expectedError:
+      /candidate passed foreground evidence must show com\.anonymous\.bead_count in focus or top activity: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-focus\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-activity-top\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualWrongAppForegroundFixture(passedWithWrongAppForegroundCandidatePath);

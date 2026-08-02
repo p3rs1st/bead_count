@@ -822,6 +822,56 @@ const findPassedResultsWithInvalidGfxinfoEvidence = (candidateResults: ManualRes
       return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
     });
   });
+const passedForegroundEvidenceError = (focusText: string, activityText: string) => {
+  if (!/dumpsys\s+window/.test(focusText)) {
+    return "focus evidence must include dumpsys window command";
+  }
+  if (!/dumpsys\s+activity\s+top/.test(activityText)) {
+    return "activity evidence must include dumpsys activity top command";
+  }
+  if (!/exitCode=0/.test(focusText)) {
+    return "focus evidence must include successful exitCode";
+  }
+  if (!/exitCode=0/.test(activityText)) {
+    return "activity evidence must include successful exitCode";
+  }
+  if (!focusText.includes("com.anonymous.bead_count") && !activityText.includes("com.anonymous.bead_count")) {
+    return "must show com.anonymous.bead_count in focus or top activity";
+  }
+  return null;
+};
+const findPassedResultsWithInvalidForegroundEvidence = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const evidence = new Set(result.evidence);
+    return result.evidence.flatMap((focusPath) => {
+      if (!focusPath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) || !focusPath.endsWith("-focus.txt")) {
+        return [];
+      }
+      const stemPath = focusPath.slice(0, -"-focus.txt".length);
+      const activityPath = `${stemPath}-activity-top.txt`;
+      if (!evidence.has(activityPath)) {
+        return [];
+      }
+      const absoluteFocusPath = path.join(process.cwd(), focusPath);
+      const absoluteActivityPath = path.join(process.cwd(), activityPath);
+      if (
+        !existsSync(absoluteFocusPath) ||
+        !statSync(absoluteFocusPath).isFile() ||
+        !existsSync(absoluteActivityPath) ||
+        !statSync(absoluteActivityPath).isFile()
+      ) {
+        return [];
+      }
+      const reason = passedForegroundEvidenceError(
+        readFileSync(absoluteFocusPath, "utf8"),
+        readFileSync(absoluteActivityPath, "utf8"),
+      );
+      return reason ? [{ caseId: result.caseId, focusPath, activityPath, reason }] : [];
+    });
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -982,6 +1032,17 @@ if (passedResultsWithInvalidGfxinfoEvidence.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed gfxinfo evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
+  );
+}
+
+const passedResultsWithInvalidForegroundEvidence = findPassedResultsWithInvalidForegroundEvidence(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidForegroundEvidence.length > 0) {
+  const firstInvalid = passedResultsWithInvalidForegroundEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed foreground evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.focusPath} ${firstInvalid.activityPath}`,
   );
 }
 

@@ -13102,7 +13102,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-app-foreground-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed foreground evidence must show com\\?\.anonymous\\?\.bead_count in focus or top activity/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover passed evidence with wrong app foreground evidence",
 );
@@ -14436,7 +14438,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-app-foreground-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed foreground evidence must show com\\?\.anonymous\\?\.bead_count in focus or top activity/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover passed evidence with wrong app foreground evidence",
 );
