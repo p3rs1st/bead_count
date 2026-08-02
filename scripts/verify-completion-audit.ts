@@ -1273,6 +1273,7 @@ const expectedNativeManualDraftSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -5188,6 +5189,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     resultDraftStatus: string;
     readyForResultEntry: string;
   }>;
+  resultEntryCompletionBoundary: CompletionBoundary;
   nextCommands: string[];
   manualCasesStillRequired: boolean;
   limitation: string;
@@ -10397,6 +10399,16 @@ assert.equal(
   nativeManualEvidenceGapsReport.manualCasesStillRequired,
   true,
   "native manual evidence gap report must keep manual cases required",
+);
+assert.deepEqual(
+  nativeManualEvidenceGapsReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual evidence gap result-entry boundary must match the shared result-entry checklist boundary",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual evidence gap result-entry boundary must not claim completion evidence",
 );
 const expectedNativeManualEvidenceGapTotals = Object.values(expectedNativeManualExecutionQueueCaseMatrix).reduce(
   (totals, matrix) => ({

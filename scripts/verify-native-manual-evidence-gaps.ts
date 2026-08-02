@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 
 type ManualCase = {
   id: string;
@@ -37,6 +38,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -287,6 +289,7 @@ const report = {
     notesTemplates: caseEvidenceCaptureReport.notesTemplates,
   },
   caseGaps,
+  resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   nextCommands: [
     "npm run test:native-fixture-staging",
     "npm run test:native-app-launch-prep",

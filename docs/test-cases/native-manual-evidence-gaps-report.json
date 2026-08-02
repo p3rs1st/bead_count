@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-02T22:09:29.016Z",
+  "generatedAt": "2026-08-02T22:15:14.469Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "1c963b36f2614a767fb03f0f616bcb0bfffbcd53b66b0c8fab381344b5dec164"
+      "sha256": "2e8f5341fd0c500f3645a3591e002b55f63cf2b57e0c970283ce1e8d15b5e5fa"
+    },
+    {
+      "file": "scripts/nativeManualCompletionBoundary.ts",
+      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "c429d134c00ef99790e54c538fea635593ecf1887fc60c27968cc5d7cef84fe6"
+      "sha256": "f83608f154c3f40dfacd8509303ea722533c5c6ae84d1034b441a4c104568221"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "caed1c480c979cf9c6f0f7a93846449c51afe65cbe85fb5ee70062135cbf8696"
+      "sha256": "c6ede15ffe361c570bcdf13aaf5d5eba3f45fd059f85e624c0991628e5aef663"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "831bb273c79c06fec8f59d5ed7545dd8246a84a470731a984654706ef983c6bb"
+      "sha256": "c69bd4f2365cd9c46855c4bb123574af91dc219389d520fcb3d4e38668556fd2"
     }
   ],
   "passed": true,
@@ -2198,6 +2202,16 @@
       "readyForResultEntry": "missing_evidence_files"
     }
   ],
+  "resultEntryCompletionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": true,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
   "nextCommands": [
     "npm run test:native-fixture-staging",
     "npm run test:native-app-launch-prep",
