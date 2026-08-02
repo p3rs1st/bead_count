@@ -18266,6 +18266,23 @@ type CompletionBlocker = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type NativeManualBlockerCoverageAuditItem = {
+  requirement: string;
+  status: ChecklistItem["status"];
+  gap?: string;
+  nativeCaseIds: string[];
+  resultEntryCaseIds: string[];
+  handoffCaseIds: string[];
+  caseCount: number;
+  readyCaseCount: number;
+  blockedCaseCount: number;
+  nextCaptureCommands: string[];
+  candidateReadinessCommands: string[];
+  candidateApplyCommands: string[];
+  mirrorsResultEntryChecklist: boolean;
+  mirrorsHandoff: boolean;
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -18285,6 +18302,86 @@ const blockers: CompletionBlocker[] = checklist
   });
 const blockerGroups = blockers;
 const blockerCount = blockerGroups.length;
+const nativeManualResultEntryCoverageByRequirement = new Map(
+  nativeManualResultEntryChecklistReport.completionBlockerCoverage.map((coverage) => [coverage.requirement, coverage]),
+);
+const nativeManualHandoffCoverageByRequirement = new Map(
+  nativeManualHandoffReport.resultEntryChecklist.completionBlockerCoverage.map((coverage) => [coverage.requirement, coverage]),
+);
+const nativeManualBlockerCoverageAudit: NativeManualBlockerCoverageAuditItem[] = blockers.map((blocker) => {
+  const resultEntryCoverage = nativeManualResultEntryCoverageByRequirement.get(blocker.requirement);
+  const handoffCoverage = nativeManualHandoffCoverageByRequirement.get(blocker.requirement);
+  const nativeCaseIds = blocker.nativeCaseIds ?? [];
+  const nextActions = blocker.nextActions ?? [];
+  assert(resultEntryCoverage, `${blocker.requirement} blocker must have result-entry coverage`);
+  assert(handoffCoverage, `${blocker.requirement} blocker must have handoff result-entry coverage`);
+  assert.deepEqual(
+    handoffCoverage,
+    resultEntryCoverage,
+    `${blocker.requirement} handoff coverage must mirror result-entry coverage`,
+  );
+  assert.deepEqual(
+    resultEntryCoverage.caseIds,
+    nativeCaseIds,
+    `${blocker.requirement} blocker native case ids must match result-entry coverage`,
+  );
+  assert.deepEqual(
+    resultEntryCoverage.nextCaptureCommands,
+    nextActions.map((action) => action.nextCaptureCommand),
+    `${blocker.requirement} blocker next capture commands must match result-entry coverage`,
+  );
+  assert.deepEqual(
+    resultEntryCoverage.candidateReadinessCommands,
+    [nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand],
+    `${blocker.requirement} blocker readiness command must match result-entry coverage`,
+  );
+  assert.deepEqual(
+    resultEntryCoverage.candidateApplyCommands,
+    [nativeManualResultEntryChecklistReport.candidateFlow.applyCommand],
+    `${blocker.requirement} blocker apply command must match result-entry coverage`,
+  );
+  assert.equal(
+    resultEntryCoverage.caseCount,
+    nativeCaseIds.length,
+    `${blocker.requirement} blocker case count must match result-entry coverage`,
+  );
+  assert.equal(
+    resultEntryCoverage.blockedCaseCount + resultEntryCoverage.readyCaseCount,
+    resultEntryCoverage.caseCount,
+    `${blocker.requirement} result-entry coverage ready and blocked counts must partition cases`,
+  );
+  return {
+    requirement: blocker.requirement,
+    status: blocker.status,
+    ...(blocker.gap ? { gap: blocker.gap } : {}),
+    nativeCaseIds,
+    resultEntryCaseIds: resultEntryCoverage.caseIds,
+    handoffCaseIds: handoffCoverage.caseIds,
+    caseCount: resultEntryCoverage.caseCount,
+    readyCaseCount: resultEntryCoverage.readyCaseCount,
+    blockedCaseCount: resultEntryCoverage.blockedCaseCount,
+    nextCaptureCommands: resultEntryCoverage.nextCaptureCommands,
+    candidateReadinessCommands: resultEntryCoverage.candidateReadinessCommands,
+    candidateApplyCommands: resultEntryCoverage.candidateApplyCommands,
+    mirrorsResultEntryChecklist: true,
+    mirrorsHandoff: true,
+  };
+});
+assert.deepEqual(
+  nativeManualBlockerCoverageAudit.map((coverage) => coverage.requirement),
+  blockers.map((blocker) => blocker.requirement),
+  "native manual blocker coverage audit must preserve blocker order",
+);
+assert.deepEqual(
+  nativeManualBlockerCoverageAudit.map((coverage) => coverage.resultEntryCaseIds),
+  nativeManualBlockerCoverageAudit.map((coverage) => coverage.nativeCaseIds),
+  "native manual blocker coverage audit result-entry case ids must mirror blockers",
+);
+assert.deepEqual(
+  nativeManualBlockerCoverageAudit.map((coverage) => coverage.handoffCaseIds),
+  nativeManualBlockerCoverageAudit.map((coverage) => coverage.nativeCaseIds),
+  "native manual blocker coverage audit handoff case ids must mirror blockers",
+);
 const blockerCategories: BlockerCategory[] = [
   {
     id: "app-feature-ux-runtime",
@@ -18627,6 +18724,7 @@ const report = {
   blockerCategorySummary,
   blockerCategories,
   nativeManualBlockerSummary,
+  nativeManualBlockerCoverageAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
