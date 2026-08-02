@@ -1575,6 +1575,8 @@ const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
 const expectedNativeNotesTemplateSourceSnapshotFiles = [
   "scripts/verify-native-notes-templates.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
