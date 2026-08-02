@@ -1565,6 +1565,8 @@ const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/native-manual-prompts.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "package.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
