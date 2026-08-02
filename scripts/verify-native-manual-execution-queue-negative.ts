@@ -106,6 +106,8 @@ const HANDOFF_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-repor
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
