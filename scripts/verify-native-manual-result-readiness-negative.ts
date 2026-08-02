@@ -1694,9 +1694,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-stale-base-ui-hierarchy-status-evidence",
     candidatePath: passedWithStaleBaseUiHierarchyStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed base UI hierarchy evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/current-ui\.xml/,
+    expectedError:
+      /candidate passed base UI hierarchy status evidence must record outputSha256: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/ui-hierarchy-status\.txt docs\/test-cases\/native-device-evidence\/current-ui\.xml/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualStaleBaseUiHierarchyStatusFixture(passedWithStaleBaseUiHierarchyStatusCandidatePath);

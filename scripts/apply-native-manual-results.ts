@@ -904,6 +904,23 @@ const findPassedResultsWithInvalidBaseScreenshotStatus = (candidateResults: Manu
     const reason = outputFingerprintError(readFileSync(absoluteStatusPath, "utf8"), evidencePath);
     return reason ? [{ caseId: result.caseId, statusPath, evidencePath, reason }] : [];
   });
+const findPassedResultsWithInvalidBaseUiHierarchyStatus = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const statusPath = `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`;
+    const evidencePath = `${DEVICE_EVIDENCE_DIR}/current-ui.xml`;
+    if (!result.evidence.includes(statusPath) || !result.evidence.includes(evidencePath)) {
+      return [];
+    }
+    const absoluteStatusPath = path.join(process.cwd(), statusPath);
+    if (!existsSync(absoluteStatusPath) || !statSync(absoluteStatusPath).isFile()) {
+      return [];
+    }
+    const reason = outputFingerprintError(readFileSync(absoluteStatusPath, "utf8"), evidencePath);
+    return reason ? [{ caseId: result.caseId, statusPath, evidencePath, reason }] : [];
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -1086,6 +1103,17 @@ if (passedResultsWithInvalidBaseScreenshotStatus.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed base screenshot status evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.evidencePath}`,
+  );
+}
+
+const passedResultsWithInvalidBaseUiHierarchyStatus = findPassedResultsWithInvalidBaseUiHierarchyStatus(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidBaseUiHierarchyStatus.length > 0) {
+  const firstInvalid = passedResultsWithInvalidBaseUiHierarchyStatus[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed base UI hierarchy status evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.evidencePath}`,
   );
 }
 
