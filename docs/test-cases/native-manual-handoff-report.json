@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T05:36:40.710Z",
+  "generatedAt": "2026-08-02T05:46:49.344Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "3ae554cb057cfa0b0f1df8b506037a62ffd69d1828c1e8cfa3250776f08047ce"
+      "sha256": "a47dfb562dbcfb4d761b6a0205dd661923d5216382b228c4c5fa13e06aedb700"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "1b5e78939b0133c973c62f694fa90d7fcd18b93cfa5a44c333b97f8981f01b27"
+      "sha256": "12802cb04e9e5ef63000d72f4ff0dd387c92aac91720a8f2457c330e9fce4eba"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "9c7bb352f01744f2aaf4d10f570fedf4bd957396a7f69e05318fa479db050f23"
+      "sha256": "62699fab15f16149a046239f960a361e9f7f9d0fa177a53b366ee54170692be2"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "5e92171680156845cdddf24991549345e923968259ee944e28f99d5ca0a5ae38"
+      "sha256": "72f0b44e6e1df736cca7b12ddd2064d207add8c861b6b6c4ec430433b387df3f"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "2da822b772dd299282d328e59e37f55fe577bd03765220edf8bd36a8fa6ec82c"
+      "sha256": "c2656a68f979c7070f8f9750410a3529e3e253ddc21c20ff0b31970ea14af302"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "64074da39c238aa28a69745e8b01ae4323e8f85d3df904c361d30189ba39d079"
+      "sha256": "7a19a2e53d301b3e9b3d4af5643dbe75517d2d46dfd3ea14888c25a686c047d6"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -449,6 +449,7 @@
       "reject-blank-summary-tested-by",
       "reject-summary-missing-passed-tester",
       "reject-summary-missing-passed-environment",
+      "reject-passed-summary-blocked-language",
       "reject-non-string-summary-execution-window",
       "reject-blank-summary-execution-window",
       "reject-malformed-summary-execution-window",

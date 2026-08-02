@@ -240,6 +240,7 @@ const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-su
 const blankSummaryTestedByCandidatePath = path.join(TEMP_DIR, "blank-summary-tested-by-candidate.json");
 const summaryMissingPassedTesterCandidatePath = path.join(TEMP_DIR, "summary-missing-passed-tester-candidate.json");
 const summaryMissingPassedEnvironmentCandidatePath = path.join(TEMP_DIR, "summary-missing-passed-environment-candidate.json");
+const passedSummaryBlockedLanguageCandidatePath = path.join(TEMP_DIR, "passed-summary-blocked-language-candidate.json");
 const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
 const blankSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "blank-summary-execution-window-candidate.json");
 const malformedSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "malformed-summary-execution-window-candidate.json");
@@ -799,6 +800,16 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writePassedAllSummaryTraceabilityFixture(summaryMissingPassedEnvironmentCandidatePath, (summary) => {
         summary.environments = ["Another passed environment"];
+      });
+    },
+  },
+  {
+    id: "reject-passed-summary-blocked-language",
+    candidatePath: passedSummaryBlockedLanguageCandidatePath,
+    expectedError: /candidate summary passed state must not describe blocked runtime evidence/,
+    prepare: () => {
+      writePassedAllSummaryTraceabilityFixture(passedSummaryBlockedLanguageCandidatePath, (summary) => {
+        summary.completionClaim = "All cases passed, but no real-device evidence was recorded.";
       });
     },
   },

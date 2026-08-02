@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T05:36:26.388Z",
+  "generatedAt": "2026-08-02T05:46:35.026Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "5e92171680156845cdddf24991549345e923968259ee944e28f99d5ca0a5ae38"
+      "sha256": "72f0b44e6e1df736cca7b12ddd2064d207add8c861b6b6c4ec430433b387df3f"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "9c7bb352f01744f2aaf4d10f570fedf4bd957396a7f69e05318fa479db050f23"
+      "sha256": "62699fab15f16149a046239f960a361e9f7f9d0fa177a53b366ee54170692be2"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 105,
+  "caseCount": 106,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -646,6 +646,30 @@
       "signal": null,
       "expectedError": "candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments",
       "matchedError": "candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-passed-summary-blocked-language",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-summary-blocked-language-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate summary passed state must not describe blocked runtime evidence",
+      "matchedError": "candidate summary passed state must not describe blocked runtime evidence",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",

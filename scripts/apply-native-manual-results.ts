@@ -272,6 +272,8 @@ const deriveOverallStatus = (statuses: string[]) =>
       : statuses.includes("pending")
         ? "pending"
         : "passed";
+const PASSED_SUMMARY_BLOCKED_LANGUAGE =
+  /blocked|pending|cannot execute|could not execute|no real-device evidence|no adb device|FallbackHome|ANR|not usable|仍.*阻塞|无法执行|未完成/i;
 const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
     return "candidate must be a manual native result object";
@@ -420,6 +422,9 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     return "candidate summary overallStatus must match required case result statuses";
   }
   if (summaryRecord.overallStatus === "passed") {
+    if (PASSED_SUMMARY_BLOCKED_LANGUAGE.test(`${summaryRecord.completionClaim}\n${summaryRecord.environments.join("\n")}`)) {
+      return "candidate summary passed state must not describe blocked runtime evidence";
+    }
     const summaryTesters = new Set(summaryRecord.testedBy.split(/[,;\n]+/).map((tester) => tester.trim()).filter(Boolean));
     const summaryEnvironments = new Set(summaryRecord.environments);
     for (const result of candidateRecord.results) {
