@@ -842,7 +842,7 @@ const writeHumanVisualReviewNegativeFixture = (candidatePath: string, options: H
   liveResults.summary.overallStatus = "blocked";
   liveResults.summary.completionClaim = options.completionClaim;
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:09:00Z/2026-07-30T00:10:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:10:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -914,7 +914,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   liveResults.summary.overallStatus = "blocked";
   liveResults.summary.completionClaim = options.completionClaim;
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
   liveResults.summary.environments = [
     `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${options.fingerprint}`,
   ];
@@ -951,7 +951,7 @@ export const writeNativeManualMissingHumanReviewNativeScreenFixture = (candidate
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: human visual review is marked passed with Web review reports but omits required native visual-review screen captures.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:09:00Z/2026-07-30T00:10:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:10:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1241,7 +1241,7 @@ export const writeNativeManualInvalidVideoFixture = (candidatePath: string) => {
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord MP4 content is invalid.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:02:00Z/2026-07-30T00:03:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:03:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1280,7 +1280,7 @@ export const writeNativeManualWrongOutputVideoStatusFixture = (candidatePath: st
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord status pulls to the wrong output path.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:02:30Z/2026-07-30T00:03:30Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:03:30Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1319,7 +1319,7 @@ export const writeNativeManualSerialMismatchVideoStatusFixture = (candidatePath:
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord status uses a non-online adb serial.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:02:45Z/2026-07-30T00:03:45Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:03:45Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1358,7 +1358,7 @@ export const writeNativeManualPullSerialMismatchVideoStatusFixture = (candidateP
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord status uses different adb serials for recording and pull.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:02:50Z/2026-07-30T00:03:50Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:03:50Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1397,7 +1397,7 @@ export const writeNativeManualStaleVideoStatusFixture = (candidatePath: string) 
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its screenrecord status records a stale output fingerprint.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:02:55Z/2026-07-30T00:03:55Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:03:55Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1436,7 +1436,7 @@ export const writeNativeManualInvalidGfxinfoFixture = (candidatePath: string) =>
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its gfxinfo performance content is invalid.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:03:00Z/2026-07-30T00:04:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:04:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1476,7 +1476,7 @@ export const writeNativeManualInvalidUiHierarchyFixture = (candidatePath: string
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its UI hierarchy content is invalid.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:04:00Z/2026-07-30T00:05:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:05:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1515,7 +1515,7 @@ export const writeNativeManualInvalidDevicePropsFixture = (candidatePath: string
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its base device props evidence is invalid.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:05:00Z/2026-07-30T00:06:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:06:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1554,7 +1554,7 @@ export const writeNativeManualStaleBaseScreenshotStatusFixture = (candidatePath:
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its base screenshot status fingerprint is stale.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:06:00Z/2026-07-30T00:07:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:07:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,
@@ -1593,7 +1593,7 @@ export const writeNativeManualStaleBaseUiHierarchyStatusFixture = (candidatePath
   liveResults.summary.completionClaim =
     "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its base UI hierarchy status fingerprint is stale.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:07:00Z/2026-07-30T00:08:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:08:00Z";
   liveResults.summary.environments = [passedEnvironment];
   Object.assign(targetResult, {
     ...draftResult,

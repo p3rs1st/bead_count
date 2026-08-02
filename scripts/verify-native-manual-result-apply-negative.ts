@@ -205,6 +205,10 @@ const missingResultExecutedAtCandidatePath = path.join(TEMP_DIR, "missing-result
 const nonStringResultExecutedAtCandidatePath = path.join(TEMP_DIR, "non-string-result-executed-at-candidate.json");
 const blankResultExecutedAtCandidatePath = path.join(TEMP_DIR, "blank-result-executed-at-candidate.json");
 const malformedResultExecutedAtCandidatePath = path.join(TEMP_DIR, "malformed-result-executed-at-candidate.json");
+const resultExecutedAtOutsideSummaryWindowCandidatePath = path.join(
+  TEMP_DIR,
+  "result-executed-at-outside-summary-window-candidate.json",
+);
 const missingResultEnvironmentCandidatePath = path.join(TEMP_DIR, "missing-result-environment-candidate.json");
 const nonStringResultEnvironmentCandidatePath = path.join(TEMP_DIR, "non-string-result-environment-candidate.json");
 const blankResultEnvironmentCandidatePath = path.join(TEMP_DIR, "blank-result-environment-candidate.json");
@@ -478,7 +482,7 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
   liveResults.summary.overallStatus = "passed";
   liveResults.summary.completionClaim = "Invalid passed candidate fixture missing one required queue evidence path.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
   liveResults.summary.environments = [
     "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture",
   ];
@@ -922,6 +926,16 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-result-executed-at-outside-summary-window",
+    candidatePath: resultExecutedAtOutsideSummaryWindowCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid executedAt must fall within candidate summary executionWindow/,
+    prepare: () => {
+      writeMalformedResultFixture(resultExecutedAtOutsideSummaryWindowCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).executedAt = "2026-07-30T00:02:00Z";
+      });
+    },
+  },
+  {
     id: "reject-missing-result-environment",
     candidatePath: missingResultEnvironmentCandidatePath,
     expectedError: /candidate result native-pattern-generated-grid must include non-empty environment/,
@@ -1236,7 +1250,7 @@ const negativeCases: NegativeCase[] = [
       liveResults.summary.overallStatus = "passed";
       liveResults.summary.completionClaim = "Invalid passed candidate fixture for apply negative verification.";
       liveResults.summary.testedBy = "TRAE CLI";
-      liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+      liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
       liveResults.summary.environments = [
         "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture",
       ];
@@ -1770,7 +1784,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result, blank-result-tester, blank-result-executedAt, blank-result-environment, blank-result-observations, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result, blank-result-tester, blank-result-executedAt, result-executedAt-outside-summary-window, blank-result-environment, blank-result-observations, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

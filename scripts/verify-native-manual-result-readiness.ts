@@ -149,12 +149,20 @@ const hasPlaceholderText = (value: unknown): boolean => {
   return false;
 };
 const isIsoLikeTimestamp = (value: string) => !Number.isNaN(Date.parse(value)) && /\d{4}-\d{2}-\d{2}T/.test(value);
-const isIsoLikeTimestampRange = (value: string) => {
+const parseIsoLikeTimestampRange = (value: string) => {
   const [start, end] = value.split("/");
   if (!start || !end || value.split("/").length !== 2) {
-    return false;
+    return null;
   }
-  return isIsoLikeTimestamp(start) && isIsoLikeTimestamp(end) && Date.parse(start) <= Date.parse(end);
+  if (!isIsoLikeTimestamp(start) || !isIsoLikeTimestamp(end)) {
+    return null;
+  }
+  const startMs = Date.parse(start);
+  const endMs = Date.parse(end);
+  if (startMs > endMs) {
+    return null;
+  }
+  return { startMs, endMs };
 };
 
 const assertManualResultsShape = (candidateResults: unknown): string | null => {
@@ -191,7 +199,8 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (typeof summaryRecord.executionWindow !== "string" || !summaryRecord.executionWindow.trim()) {
     return "candidate summary executionWindow must be a non-empty string";
   }
-  if (typeof summaryRecord.executionWindow === "string" && !isIsoLikeTimestampRange(summaryRecord.executionWindow)) {
+  const summaryExecutionWindow = parseIsoLikeTimestampRange(summaryRecord.executionWindow);
+  if (!summaryExecutionWindow) {
     return "candidate summary executionWindow must be an ISO-like timestamp range";
   }
   if (
@@ -243,6 +252,16 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
       !isIsoLikeTimestamp(resultRecord.executedAt)
     ) {
       return `candidate result ${resultRecord.caseId} executedAt must be an ISO-like timestamp`;
+    }
+    if (
+      resultRecord.status !== "pending" &&
+      typeof resultRecord.executedAt === "string" &&
+      isIsoLikeTimestamp(resultRecord.executedAt)
+    ) {
+      const executedAtMs = Date.parse(resultRecord.executedAt);
+      if (executedAtMs < summaryExecutionWindow.startMs || executedAtMs > summaryExecutionWindow.endMs) {
+        return `candidate result ${resultRecord.caseId} executedAt must fall within candidate summary executionWindow`;
+      }
     }
     if (
       resultRecord.status !== "pending" &&

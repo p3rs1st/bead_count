@@ -1467,6 +1467,7 @@ const requiredApplyNegativeCases = [
   "reject-non-string-result-executed-at",
   "reject-blank-result-executed-at",
   "reject-malformed-result-executed-at",
+  "reject-result-executed-at-outside-summary-window",
   "reject-missing-result-environment",
   "reject-non-string-result-environment",
   "reject-blank-result-environment",

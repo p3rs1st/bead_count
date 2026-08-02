@@ -12364,6 +12364,7 @@ const requiredReadinessNegativeCases = [
   "reject-non-string-result-executed-at",
   "reject-blank-result-executed-at",
   "reject-malformed-result-executed-at",
+  "reject-result-executed-at-outside-summary-window",
   "reject-missing-result-environment",
   "reject-non-string-result-environment",
   "reject-blank-result-environment",
@@ -12644,6 +12645,16 @@ assert(
       ),
   ),
   "native manual result readiness negative report must cover result entries with malformed executedAt",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-result-executed-at-outside-summary-window" &&
+      /candidate result native-pattern-generated-grid executedAt must fall within candidate summary executionWindow/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover result entries outside summary executionWindow",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13618,6 +13629,7 @@ const requiredApplyNegativeCases = [
   "reject-non-string-result-executed-at",
   "reject-blank-result-executed-at",
   "reject-malformed-result-executed-at",
+  "reject-result-executed-at-outside-summary-window",
   "reject-missing-result-environment",
   "reject-non-string-result-environment",
   "reject-blank-result-environment",
@@ -13899,6 +13911,16 @@ assert(
       ),
   ),
   "native manual result apply negative report must cover result entries with malformed executedAt",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-result-executed-at-outside-summary-window" &&
+      /candidate result native-pattern-generated-grid executedAt must fall within candidate summary executionWindow/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover result entries outside summary executionWindow",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
