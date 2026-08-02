@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T23:21:51.879Z",
+  "generatedAt": "2026-08-02T23:34:46.243Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "1bc07eac4d702ff61c7e2542cb0fb09e6dc5ffb8d73ff94214f75da2645b2649"
+      "sha256": "e3041ddd6b15b6b1b196a49128a2a710caf5658061421ebb22561cbde6b98624"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "247856fb4dc013d7c42f9add94ccdb4d4b0140c2b3b7149703b121f6413870c7"
+      "sha256": "7981f1e9410183118cf1b95e039bc73178e4f5d38beb70e975b07c96c7b7bd1d"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -209,6 +209,7 @@
       "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
       "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "docs/test-cases/native-manual-next-actions-report.json",
       "docs/test-cases/native-manual-device-session.sh",
       "docs/test-cases/native-manual-session-script-report.json",
       "docs/test-cases/native-manual-session-preflight-report.json",
@@ -771,6 +772,18 @@
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"
     ],
     "manualCasesStillRequired": true
+  },
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "apply": {
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",

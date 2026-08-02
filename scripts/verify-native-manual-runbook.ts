@@ -53,6 +53,15 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -61,6 +70,7 @@ const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.js
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
+const NEXT_ACTIONS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
 const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const APPLY_NEGATIVE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
@@ -256,6 +266,7 @@ assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missin
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(EVIDENCE_GAPS_REPORT_PATH), "native-manual-evidence-gaps-report.json is missing");
+assert(existsSync(NEXT_ACTIONS_REPORT_PATH), "native-manual-next-actions-report.json is missing");
 assert(existsSync(CANDIDATE_INIT_REPORT_PATH), "native-manual-result-candidate-init-report.json is missing");
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(APPLY_NEGATIVE_REPORT_PATH), "native-manual-result-apply-negative-report.json is missing");
@@ -392,6 +403,16 @@ const evidenceGapsReport = readJson<{
   manualCasesStillRequired: boolean;
   limitation: string;
 }>(EVIDENCE_GAPS_REPORT_PATH);
+const nextActionsReport = readJson<{
+  passed: boolean;
+  recommendedSequence: [
+    {
+      phase: "connect-target";
+      rerunGate: NativeRerunGate;
+    },
+    ...unknown[],
+  ];
+}>(NEXT_ACTIONS_REPORT_PATH);
 const applyReport = readJson<{
   passed: boolean;
   status: "not_requested" | "rejected" | "applied";
@@ -532,6 +553,7 @@ const requiredFiles = [
   "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -591,6 +613,45 @@ const requiredCommands = [
 for (const command of requiredCommands) {
   assert(runbook.includes(command), `runbook does not reference required command: ${command}`);
 }
+assert.equal(nextActionsReport.passed, true, "native manual next-actions report must pass before runbook verification");
+assert.equal(
+  nextActionsReport.recommendedSequence[0].phase,
+  "connect-target",
+  "native manual next-actions first phase must remain the connect-target rerun gate source",
+);
+assert(
+  runbook.includes(`Native rerun gate: \`${nextActionsReport.recommendedSequence[0].rerunGate.status}\``),
+  "runbook must expose the current native rerun gate status",
+);
+assert(
+  runbook.includes(
+    `Repeat blocked native attempts: \`${String(nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts)}\``,
+  ),
+  "runbook must expose whether blocked native attempts may be repeated",
+);
+assert(
+  runbook.includes(`Rerun gate reason: ${nextActionsReport.recommendedSequence[0].rerunGate.reason}`),
+  "runbook must expose the current native rerun gate reason",
+);
+assert(
+  runbook.includes("Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until a new target signal is available"),
+  "runbook must warn against repeating blocked native attempts without a new target signal",
+);
+assert(
+  nextActionsReport.recommendedSequence[0].rerunGate.acceptableNewSignals.every((signal) => {
+    if (/adb device/.test(signal)) {
+      return runbook.includes("state=device");
+    }
+    if (/\/dev\/kvm|KVM/.test(signal)) {
+      return runbook.includes("/dev/kvm");
+    }
+    if (/stable simulator/.test(signal)) {
+      return runbook.includes("stable simulator session");
+    }
+    return true;
+  }),
+  "runbook must summarize acceptable new native target signals",
+);
 const sessionPreflightIndex = runbook.indexOf("npm run test:native-manual-session-preflight");
 assert(sessionPreflightIndex > -1, "runbook must reference the native/manual session preflight command");
 const sessionPreflightIndexes = Array.from(runbook.matchAll(/npm run test:native-manual-session-preflight/g)).map(
@@ -1896,6 +1957,7 @@ const report = {
     nextCommands: evidenceGapsReport.nextCommands,
     manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
   },
+  rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
   apply: {
     candidateInitReport: path.relative(process.cwd(), CANDIDATE_INIT_REPORT_PATH),
     file: path.relative(process.cwd(), APPLY_REPORT_PATH),

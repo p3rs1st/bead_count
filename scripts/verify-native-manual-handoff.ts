@@ -532,6 +532,7 @@ const runbookReport = readJson<{
     nextCommands: string[];
     manualCasesStillRequired: boolean;
   };
+  rerunGate: NativeRerunGate;
   apply: {
     candidateInitReport: string;
     file: string;
@@ -904,6 +905,16 @@ assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native
 assert.equal(runbookReport.passed, true, "native manual runbook report must pass before handoff verification");
 assert.equal(nextActionsReport.passed, true, "native manual next-actions report must pass before handoff verification");
 assert.equal(sessionPreflightReport.passed, true, "native manual session preflight report must pass before handoff verification");
+assert.deepEqual(
+  runbookReport.rerunGate,
+  nextActionsReport.recommendedSequence[0].rerunGate,
+  "native manual runbook rerun gate must match next-actions connect target",
+);
+assert.equal(
+  runbookReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual runbook must not permit blocked native reruns without a new target signal",
+);
 assert.deepEqual(
   {
     recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,

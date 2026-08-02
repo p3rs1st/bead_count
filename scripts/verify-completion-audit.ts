@@ -4963,6 +4963,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     nextCommands: string[];
     manualCasesStillRequired: boolean;
   };
+  rerunGate: NativeRerunGate;
   resultEntryChecklist: {
     file: string;
     report: string;
@@ -10163,6 +10164,21 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualRunbookSourceSnapshotFiles,
 );
 assert.equal(nativeManualRunbookReport.passed, true, "native manual runbook report must pass");
+assert.deepEqual(
+  nativeManualRunbookReport.rerunGate,
+  nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
+  "native manual runbook report must expose the next-actions rerun gate",
+);
+assert.deepEqual(
+  nativeManualRunbookReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual runbook report rerun gate must match native unblocker",
+);
+assert.equal(
+  nativeManualRunbookReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual runbook report must not permit repeating blocked native attempts without a new target signal",
+);
 assert.deepEqual(
   nativeManualRunbookReport.manualPlanReport,
   {
