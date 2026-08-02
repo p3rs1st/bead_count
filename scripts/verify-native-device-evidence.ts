@@ -41,12 +41,20 @@ type AppSourceFingerprint = {
 
 type ManualPlanReport = {
   appSourceFingerprint: AppSourceFingerprint;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: AppSourceFingerprint;
+  sourceSnapshotsCurrent: boolean;
 };
 
 type NativeDeviceEvidenceReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
   appSourceFingerprint: AppSourceFingerprint;
+  manualPlanReport: ManualPlanReportGate;
   passed: boolean;
   status: "blocked" | "evidence_collected";
   selectedSerial: string;
@@ -158,6 +166,13 @@ const appSourceFingerprint: AppSourceFingerprint = {
   value: currentAppSourceFingerprint,
   files: [...APP_SOURCE_FINGERPRINT_FILES],
 };
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: Array<{ file: string; sha256: string }>) =>
+  snapshots.every((snapshot) => (
+    isRepoRelativePath(snapshot.file) &&
+    existsSync(path.join(process.cwd(), snapshot.file)) &&
+    sha256File(snapshot.file) === snapshot.sha256
+  ));
 const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
@@ -319,10 +334,19 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
 
 const manualPlan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 assert.deepEqual(
   appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "native device evidence app source fingerprint must match manual-native-plan-report.json",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "native device evidence requires current manual-native-plan-report.json source snapshots before collecting evidence",
 );
 const manualCaseById = new Map(manualPlan.cases.map((manualCase) => [manualCase.id, manualCase]));
 const fixtureById = new Map(manualPlan.fixtures.map((fixture) => [fixture.id, fixture]));
@@ -477,6 +501,7 @@ const blockedReport: NativeDeviceEvidenceReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   appSourceFingerprint,
+  manualPlanReport: manualPlanReportGate,
   passed: true,
   status: "blocked",
   selectedSerial: selectedSerial ?? "",
@@ -598,6 +623,7 @@ if (selectedSerial) {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
     appSourceFingerprint,
+    manualPlanReport: manualPlanReportGate,
     passed: true,
     status: deviceEvidenceReady ? "evidence_collected" : "blocked",
     selectedSerial,
@@ -648,6 +674,15 @@ assert.deepEqual(
   report.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "native device evidence report app source fingerprint must match manual plan report",
+);
+assert.deepEqual(
+  report.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native device evidence report must expose the current manual plan report gate",
 );
 assert.equal(report.adb.adbExists, true, "native device evidence collector must find adb");
 assert(report.evidenceArtifacts.adbDevices, "native device evidence collector must save adb device output");

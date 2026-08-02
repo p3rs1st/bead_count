@@ -188,6 +188,7 @@ type DeviceEvidenceReport = {
   passed: boolean;
   status: "blocked" | "evidence_collected";
   appSourceFingerprint: AppSourceFingerprint;
+  manualPlanReport: ManualPlanReportGate;
   adb: {
     onlineDeviceCount: number;
     selectedSerial: string;
@@ -237,11 +238,14 @@ type DirectBuildReport = {
 };
 
 type ManualPlanReport = {
-  appSourceFingerprint: {
-    algorithm: "sha256";
-    value: string;
-    files: string[];
-  };
+  appSourceFingerprint: AppSourceFingerprint;
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: AppSourceFingerprint;
+  sourceSnapshotsCurrent: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -292,6 +296,13 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every((snapshot) => (
+    isRepoRelativePath(snapshot.file) &&
+    existsSync(path.join(process.cwd(), snapshot.file)) &&
+    sha256File(snapshot.file) === snapshot.sha256
+  ));
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
@@ -334,6 +345,11 @@ const deviceEvidenceReport = readJson<DeviceEvidenceReport>("docs/test-cases/nat
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const directBuildReport = readJson<DirectBuildReport>("docs/test-cases/native-direct-build-attempt-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 
 assert.equal(packageJson.scripts["test:native-manual-session-script"], "tsx scripts/verify-native-manual-session-script.ts");
 assert.equal(packageJson.scripts["test:native-manual-session-preflight"], "tsx scripts/verify-native-manual-session-preflight.ts");
@@ -364,6 +380,15 @@ assert.deepEqual(
   deviceEvidenceReport.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "session preflight requires device evidence app source fingerprint to match manual plan report",
+);
+assert.deepEqual(
+  deviceEvidenceReport.manualPlanReport,
+  manualPlanReportGate,
+  "session preflight requires device evidence to expose the current manual plan report gate",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "session preflight requires current manual-native-plan-report.json source snapshots before device execution",
 );
 assert.match(
   manualPlanReport.appSourceFingerprint.value,
@@ -757,6 +782,7 @@ const report = {
     appLaunchPrepApkMatchesManualPlan: true,
     deviceEvidenceMatchesManualPlan: true,
   },
+  manualPlanReport: manualPlanReportGate,
   sessionCommands: nextActionsReport.recommendedSession,
   resultEntrySummary: sessionScriptReport.resultEntrySummary,
   resultCandidateSafety: {

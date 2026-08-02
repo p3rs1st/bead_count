@@ -36,6 +36,13 @@ type AppSourceFingerprint = {
 
 type ManualPlanReport = {
   appSourceFingerprint: AppSourceFingerprint;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: AppSourceFingerprint;
+  sourceSnapshotsCurrent: boolean;
 };
 
 type RunResult = {
@@ -90,6 +97,7 @@ type NativeCaseEvidenceCaptureReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
   appSourceFingerprint: AppSourceFingerprint;
+  manualPlanReport: ManualPlanReportGate;
   passed: boolean;
   status: "not_requested" | "blocked" | "captured";
   plan: string;
@@ -210,6 +218,13 @@ const appSourceFingerprint: AppSourceFingerprint = {
   value: currentAppSourceFingerprint,
   files: [...APP_SOURCE_FINGERPRINT_FILES],
 };
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: Array<{ file: string; sha256: string }>) =>
+  snapshots.every((snapshot) => (
+    isRepoRelativePath(snapshot.file) &&
+    existsSync(path.join(process.cwd(), snapshot.file)) &&
+    sha256File(snapshot.file) === snapshot.sha256
+  ));
 
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
@@ -746,6 +761,11 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: path.relative(process.cwd(), PLAN_REPORT_PATH),
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
 assert(plan.cases.every((manualCase) => manualCase.required), "every native/manual case must remain required");
@@ -753,6 +773,10 @@ assert.deepEqual(
   appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "native case capture app source fingerprint must match manual-native-plan-report.json",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "native case capture requires current manual-native-plan-report.json source snapshots before collecting evidence",
 );
 
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
@@ -813,6 +837,7 @@ const baseReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   appSourceFingerprint,
+  manualPlanReport: manualPlanReportGate,
   passed: true,
   plan: path.relative(process.cwd(), PLAN_PATH),
   caseCount: plan.cases.length,
@@ -1051,6 +1076,15 @@ assert.deepEqual(
   report.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "native case capture report app source fingerprint must match manual plan report",
+);
+assert.deepEqual(
+  report.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native case capture report must expose the current manual plan report gate",
 );
 assert.equal(report.adb.adbExists, true, "native case evidence capture must find adb");
 assert.equal(Object.keys(report.commandExamples).length, plan.cases.length, "native case capture must include every case command");

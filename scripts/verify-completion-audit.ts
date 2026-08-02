@@ -4805,6 +4805,11 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   passed: boolean;
   status: "blocked" | "evidence_collected";
   selectedSerial: string;
@@ -5610,6 +5615,12 @@ const nativeManualSessionPreflightReport = JSON.parse(
     sessionScriptMatchesManualPlan: boolean;
     directBuildApkMatchesManualPlan: boolean;
     appLaunchPrepApkMatchesManualPlan: boolean;
+    deviceEvidenceMatchesManualPlan: boolean;
+  };
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
   };
   sessionCommands: {
     helper: {
@@ -6359,6 +6370,11 @@ const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-ap
 const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/native-case-evidence-capture-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   passed: boolean;
   status: "not_requested" | "blocked" | "captured";
   plan: string;
@@ -8989,6 +9005,15 @@ assert.deepEqual(
   manualPlanReport.appSourceFingerprint,
   "native device evidence report app source fingerprint must match manual plan report",
 );
+assert.deepEqual(
+  nativeDeviceEvidenceReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native device evidence report must expose the current manual plan report gate",
+);
 assert.equal(nativeDeviceEvidenceReport.adb.adbExists, true, "native device evidence report must find adb");
 assert.equal(
   nativeDeviceEvidenceReport.app.packageName,
@@ -9199,6 +9224,15 @@ assert.deepEqual(
   nativeCaseEvidenceCaptureReport.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "native case evidence capture report app source fingerprint must match manual plan report",
+);
+assert.deepEqual(
+  nativeCaseEvidenceCaptureReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native case evidence capture report must expose the current manual plan report gate",
 );
 assert.equal(
   nativeCaseEvidenceCaptureReport.plan,
@@ -12327,6 +12361,15 @@ assert.deepEqual(
     deviceEvidenceMatchesManualPlan: true,
   },
   "native manual session preflight must expose the current app source fingerprint gate",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual session preflight must expose the current manual plan report gate",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands,

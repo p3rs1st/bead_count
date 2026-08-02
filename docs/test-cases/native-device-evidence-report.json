@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:00:19.346Z",
+  "generatedAt": "2026-08-02T18:15:58.218Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
-      "sha256": "d377007bd186f93c2d0aac09610bb9776ca2ca5125e4be73ad349e980bf4c557"
+      "sha256": "c2122b79c8e38f99343dab87a857bb0ef317e2df2e836082e315517f2ea7eade"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -30,6 +30,27 @@
       "src/lib/storage.ts",
       "src/lib/types.ts"
     ]
+  },
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
   },
   "passed": true,
   "status": "blocked",
