@@ -1403,6 +1403,8 @@ const expectedNativeManualCleanStateAssertions = [
 ] as const;
 const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "package.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",

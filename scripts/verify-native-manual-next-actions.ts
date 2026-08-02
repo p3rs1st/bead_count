@@ -142,6 +142,8 @@ const RECOMMENDED_ADB_COMMAND = "adb";
 const RECOMMENDED_ADB_COMMAND_SOURCE = "bootstrapped Android SDK platform-tools PATH";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "package.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
