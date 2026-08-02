@@ -248,6 +248,10 @@ execute_matched_commands() {
 validate_filters
 validate_gate_values
 
+echo "Native rerun gate: blocked_until_new_native_target_signal"
+echo "Repeat blocked native attempts: false"
+echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+
 if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."
   echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"

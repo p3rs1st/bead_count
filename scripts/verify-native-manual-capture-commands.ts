@@ -53,6 +53,20 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-capture-commands-report.json");
 const COMMAND_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-capture-commands.sh");
@@ -77,6 +91,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 
 const sha256File = (relativePath: string) =>
@@ -139,6 +154,8 @@ const captureProvenanceChecklistLines = captureProvenanceChecklist.map((item, in
 
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
@@ -166,6 +183,20 @@ assert(
   "native/manual capture command script requires current manual-native-plan-report.json source snapshots",
 );
 assert.equal(queueReport.passed, true, "native/manual capture command script requires a passing execution queue");
+assert.equal(
+  nativeUnblockerReport.passed,
+  true,
+  "native/manual capture command script requires a passing native unblocker report",
+);
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native/manual capture command script must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native/manual capture command script requires a rerun gate reason that forbids repeated blocked native attempts",
+);
 assert.equal(
   queueReport.allCaptureCommands.length,
   queueReport.totals.captureCommandCount,
@@ -448,6 +479,10 @@ const scriptLines = [
   "validate_filters",
   "validate_gate_values",
   "",
+  `echo "Native rerun gate: ${nativeRerunGate.status}"`,
+  `echo "Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}"`,
+  `echo "Native rerun gate reason: ${nativeRerunGate.reason}"`,
+  "",
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
   '  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"',
@@ -529,6 +564,9 @@ assert(
     scriptText.includes("ensure_device_evidence_ready") &&
     scriptText.includes("npm run test:native-device-evidence") &&
     scriptText.includes("deviceEvidenceReady") &&
+    scriptText.includes(`Native rerun gate: ${nativeRerunGate.status}`) &&
+    scriptText.includes(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`) &&
+    scriptText.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`) &&
     scriptText.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
     scriptText.includes("Candidate checks: blocked_missing_evidence_files") &&
     scriptText.includes("Evidence paths to list after capture:") &&
@@ -614,6 +652,11 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
     ...check,
     exitCode: result.status,
     signal: result.signal,
+    rerunGatePrinted: result.stdout.includes(`Native rerun gate: ${nativeRerunGate.status}`),
+    repeatBlockedNativeAttemptsPrinted: result.stdout.includes(
+      `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ),
+    rerunGateReasonPrinted: result.stdout.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`),
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
     resultEntryGuidancePrinted: result.stdout.includes("Canonical notes:") && result.stdout.includes("Candidate checks: blocked_missing_evidence_files"),
     stdoutTail: outputTail(result.stdout),
@@ -766,6 +809,11 @@ const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((chec
     exitCode: result.status,
     signal: result.signal,
     matchedCommandCountReported: result.stdout.includes(`Matched command count: ${check.expectedMatchedCommandCount}`),
+    rerunGatePrinted: result.stdout.includes(`Native rerun gate: ${nativeRerunGate.status}`),
+    repeatBlockedNativeAttemptsPrinted: result.stdout.includes(
+      `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ),
+    rerunGateReasonPrinted: result.stdout.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`),
     preflightStarted: result.stdout.includes("Preflighting matched native/manual capture commands before adb-backed execution."),
     stoppedBeforeAdbCapture: result.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
@@ -842,6 +890,7 @@ const report = {
     },
     deviceEvidenceGate: "npm run test:native-device-evidence",
     deviceEvidenceReadyCheck: "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
+    rerunGate: nativeRerunGate,
     filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
     captureProvenanceChecklist: captureProvenanceChecklistLines,
   },
@@ -892,6 +941,7 @@ const report = {
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
+    "generated shell script prints the native rerun gate before dry-run or adb-backed execution",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T23:36:32.688Z",
+  "generatedAt": "2026-08-02T23:50:31.447Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "8b6e4cbe7c0da96033afdd8b1c80a77880caee2608052f444295aafdc6213efd"
+      "sha256": "6b74b05a41f6bdfdca795c49fd7c32b9525608585340b0381e96ab3b613665cc"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,7 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "79e032ae62a792f9addfbae7d4c9825dc1c6f3e571735aab44646e9a443974dd"
+      "sha256": "af345a39548ae653ec67d6d693035151b1a5764cbd040f3622f6cb634d64b6cf"
+    },
+    {
+      "file": "docs/test-cases/native-unblocker-report.json",
+      "sha256": "71a603f42543c6119e8565bc612b4b8e88aa3ecae3f7c9a98afc2034534d2bd3"
     }
   ],
   "manualPlanReport": {
@@ -49,8 +53,8 @@
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "fde9cb400e6f56d3b8770038eaa8df48da2f06cefdd1add58589c9282b20e1ab",
-    "lineCount": 534,
+    "sha256": "6cfbd951f1d5e1ce811dec7308efca3ef3c9aa3dbee6111e290bf79fc14391b0",
+    "lineCount": 538,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -63,6 +67,18 @@
     },
     "deviceEvidenceGate": "npm run test:native-device-evidence",
     "deviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
+    "rerunGate": {
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
+      "hasHardwareAcceleratedEmulator": false,
+      "acceptableNewSignals": [
+        "An adb device reports state=device and can launch the app UI.",
+        "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      ],
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    },
     "filters": [
       "CAPTURE_CASE_ID",
       "CAPTURE_LABEL_FILTER"
@@ -234,6 +250,9 @@
       "expectedMatchedCommandCount": 31,
       "exitCode": 0,
       "signal": null,
+      "rerunGatePrinted": true,
+      "repeatBlockedNativeAttemptsPrinted": true,
+      "rerunGateReasonPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -260,6 +279,9 @@
       "expectedMatchedCommandCount": 9,
       "exitCode": 0,
       "signal": null,
+      "rerunGatePrinted": true,
+      "repeatBlockedNativeAttemptsPrinted": true,
+      "rerunGateReasonPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -286,6 +308,9 @@
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
       "signal": null,
+      "rerunGatePrinted": true,
+      "repeatBlockedNativeAttemptsPrinted": true,
+      "rerunGateReasonPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -313,6 +338,9 @@
       "expectedMatchedCommandCount": 1,
       "exitCode": 0,
       "signal": null,
+      "rerunGatePrinted": true,
+      "repeatBlockedNativeAttemptsPrinted": true,
+      "rerunGateReasonPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -344,6 +372,9 @@
       "exitCode": 0,
       "signal": null,
       "matchedCommandCountReported": true,
+      "rerunGatePrinted": true,
+      "repeatBlockedNativeAttemptsPrinted": true,
+      "rerunGateReasonPrinted": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
       "provenanceChecklistPrinted": true,
@@ -375,6 +406,9 @@
       "exitCode": 0,
       "signal": null,
       "matchedCommandCountReported": true,
+      "rerunGatePrinted": true,
+      "repeatBlockedNativeAttemptsPrinted": true,
+      "rerunGateReasonPrinted": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
       "provenanceChecklistPrinted": true,
@@ -578,6 +612,7 @@
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
+    "generated shell script prints the native rerun gate before dry-run or adb-backed execution",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",

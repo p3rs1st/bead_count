@@ -1305,6 +1305,7 @@ const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script preserves every native/manual capture command in queue order",
@@ -1318,6 +1319,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
   "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
+  "generated shell script prints the native rerun gate before dry-run or adb-backed execution",
   "generated shell script fails fast when filters match zero capture commands",
   "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
   "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
@@ -5457,6 +5459,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     };
     deviceEvidenceGate: string;
     deviceEvidenceReadyCheck: string;
+    rerunGate: NativeRerunGate;
     filters: string[];
     captureProvenanceChecklist: string[];
   };
@@ -5483,6 +5486,9 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     expectedMatchedCommandCount: number;
     exitCode: number;
     signal: NodeJS.Signals | null;
+    rerunGatePrinted: boolean;
+    repeatBlockedNativeAttemptsPrinted: boolean;
+    rerunGateReasonPrinted: boolean;
     provenanceChecklistPrinted: boolean;
     resultEntryGuidancePrinted: boolean;
     stdoutTail: string[];
@@ -5495,6 +5501,9 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     exitCode: number;
     signal: NodeJS.Signals | null;
     matchedCommandCountReported: boolean;
+    rerunGatePrinted: boolean;
+    repeatBlockedNativeAttemptsPrinted: boolean;
+    rerunGateReasonPrinted: boolean;
     preflightStarted: boolean;
     stoppedBeforeAdbCapture: boolean;
     provenanceChecklistPrinted: boolean;
@@ -11679,6 +11688,21 @@ assert.equal(
   "native manual capture script device evidence readiness check changed unexpectedly",
 );
 assert.deepEqual(
+  nativeManualCaptureCommandsReport.script.rerunGate,
+  nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
+  "native manual capture script rerun gate must match next-actions connect-target gate",
+);
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.script.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual capture script rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.script.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual capture script must preserve the blocked native rerun gate",
+);
+assert.deepEqual(
   nativeManualCaptureCommandsReport.script.filters,
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   "native manual capture script filters changed unexpectedly",
@@ -11807,6 +11831,13 @@ for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
     check.stdoutTail.some((line) => line.includes(`Matched command count: ${check.expectedMatchedCommandCount}`)),
     `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
   );
+  assert.equal(check.rerunGatePrinted, true, `${check.name} must print the native rerun gate`);
+  assert.equal(
+    check.repeatBlockedNativeAttemptsPrinted,
+    true,
+    `${check.name} must print whether blocked native attempts may repeat`,
+  );
+  assert.equal(check.rerunGateReasonPrinted, true, `${check.name} must print the native rerun gate reason`);
   assert(
     check.provenanceChecklistPrinted,
     `${check.name} must surface capture provenance guidance in dry-run mode`,
@@ -11852,6 +11883,13 @@ assert.deepEqual(
 for (const check of nativeManualCaptureCommandsReport.executionPreflightOnlyChecks) {
   assert.equal(check.signal, null, `${check.name} must exit without a signal`);
   assert.equal(check.matchedCommandCountReported, true, `${check.name} must report matched command count`);
+  assert.equal(check.rerunGatePrinted, true, `${check.name} must print the native rerun gate`);
+  assert.equal(
+    check.repeatBlockedNativeAttemptsPrinted,
+    true,
+    `${check.name} must print whether blocked native attempts may repeat`,
+  );
+  assert.equal(check.rerunGateReasonPrinted, true, `${check.name} must print the native rerun gate reason`);
   assert.equal(check.preflightStarted, true, `${check.name} must preflight matched commands before adb-backed execution`);
   assert.equal(check.stoppedBeforeAdbCapture, true, `${check.name} must stop before adb capture in preflight-only mode`);
   assert(
@@ -12060,6 +12098,15 @@ assert(
     nativeManualCaptureCommandScript.includes("ensure_device_evidence_ready") &&
     nativeManualCaptureCommandScript.includes("npm run test:native-device-evidence") &&
     nativeManualCaptureCommandScript.includes("deviceEvidenceReady") &&
+    nativeManualCaptureCommandScript.includes(`Native rerun gate: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.status}`) &&
+    nativeManualCaptureCommandScript.includes(
+      `Repeat blocked native attempts: ${String(
+        nativeManualNextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts,
+      )}`,
+    ) &&
+    nativeManualCaptureCommandScript.includes(
+      `Native rerun gate reason: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.reason}`,
+    ) &&
     nativeManualCaptureCommandScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
     nativeManualCaptureCommandScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualCaptureCommandScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
