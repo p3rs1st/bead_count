@@ -4945,6 +4945,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     file: string;
     report: string;
     command: string;
+    completionBoundary: CompletionBoundary;
   };
   apply: {
     candidateInitReport: string;
@@ -10204,8 +10205,14 @@ assert.deepEqual(
     file: "docs/test-cases/native-manual-result-entry-checklist.md",
     report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
     command: "npm run test:native-manual-result-entry-checklist",
+    completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   },
   "native manual runbook report must expose the result-entry checklist artifacts",
+);
+assert.equal(
+  nativeManualRunbookReport.resultEntryChecklist.completionBoundary.isCompletionEvidence,
+  false,
+  "native manual runbook must not treat result-entry checklist as completion evidence",
 );
 assert.equal(
   nativeManualRunbookReport.fixtureStaging.file,

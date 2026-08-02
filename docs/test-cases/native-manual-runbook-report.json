@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T21:27:19.097Z",
+  "generatedAt": "2026-08-02T21:34:42.659Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "141c9f89d58e1b96e62f16b58096b39462f4e4dd30f9406cf2fac7bb3f5ae4fc"
+      "sha256": "1bc07eac4d702ff61c7e2542cb0fb09e6dc5ffb8d73ff94214f75da2645b2649"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -739,7 +739,17 @@
   "resultEntryChecklist": {
     "file": "docs/test-cases/native-manual-result-entry-checklist.md",
     "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-    "command": "npm run test:native-manual-result-entry-checklist"
+    "command": "npm run test:native-manual-result-entry-checklist",
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    }
   },
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",

@@ -42,6 +42,17 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  resultEntryAidOnly: boolean;
+  connectsToDevice: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -301,6 +312,9 @@ const draft = readJson<{
     observations: string;
   }>;
 }>(DRAFT_PATH);
+const resultEntryChecklistReport = readJson<{
+  completionBoundary: CompletionBoundary;
+}>(RESULT_ENTRY_CHECKLIST_REPORT_PATH);
 const draftReport = readJson<{
   passed: boolean;
   draft: string;
@@ -1872,6 +1886,7 @@ const report = {
     file: path.relative(process.cwd(), RESULT_ENTRY_CHECKLIST_PATH),
     report: path.relative(process.cwd(), RESULT_ENTRY_CHECKLIST_REPORT_PATH),
     command: "npm run test:native-manual-result-entry-checklist",
+    completionBoundary: resultEntryChecklistReport.completionBoundary,
   },
   evidenceGaps: {
     file: path.relative(process.cwd(), EVIDENCE_GAPS_REPORT_PATH),
