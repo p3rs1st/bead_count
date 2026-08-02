@@ -1277,6 +1277,7 @@ const expectedNativeManualSessionScriptSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-manual-result-entry-checklist-report.json",
@@ -1296,6 +1297,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
+  "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -5429,6 +5431,11 @@ const nativeManualSessionScriptReport = JSON.parse(
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
     phases: string[];
+    appSourceFingerprint: {
+      algorithm: "sha256";
+      value: string;
+      files: string[];
+    };
   };
   commandSummary: {
     prepareCommandCount: number;
@@ -11681,6 +11688,11 @@ assert.deepEqual(
   "native manual session script phase list changed unexpectedly",
 );
 assert.deepEqual(
+  nativeManualSessionScriptReport.script.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native manual session script app source fingerprint must mirror the manual plan report",
+);
+assert.deepEqual(
   nativeManualSessionScriptReport.commandSummary,
   {
     prepareCommandCount: nativeManualNextActionsReport.recommendedSequence[1].commands.length,
@@ -11750,6 +11762,10 @@ assert.deepEqual(
 assert(
   nativeManualSessionScript.includes("NATIVE_SESSION_PHASE=prepare") &&
     nativeManualSessionScript.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
+    nativeManualSessionScript.includes(
+      `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
+    ) &&
+    nativeManualSessionScript.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
     nativeManualSessionScript.includes("Result-entry required evidence prompts: 54") &&
     nativeManualSessionScript.includes("Result-entry required step prompts: 46") &&
     nativeManualSessionScript.includes("Result-entry expected result prompts: 38") &&
@@ -11787,6 +11803,12 @@ assert(
   nativeManualSessionScriptReport.planSummaryLines.includes("Native/manual status: missing_native_manual_evidence") &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`,
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -11936,6 +11958,10 @@ assert(
     nativeManualSessionScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualSessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     nativeManualSessionScript.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
+    nativeManualSessionScript.includes(
+      `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
+    ) &&
+    nativeManualSessionScript.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
     nativeManualSessionScript.includes("run_command") &&
     nativeManualSessionScript.includes("run_parsed_command") &&
     nativeManualSessionScript.includes("allowed_session_env_name") &&

@@ -131,6 +131,14 @@ type ResultEntryChecklistReport = {
   limitation: string;
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: string;
+    value: string;
+    files: string[];
+  };
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -145,6 +153,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-manual-result-entry-checklist-report.json",
@@ -164,6 +173,7 @@ const assertions = [
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
+  "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -201,10 +211,23 @@ const runSessionScriptPath = (scriptPath: string, env?: Record<string, string>, 
 const runSessionScript = (env?: Record<string, string>, timeout = 30000) => runSessionScriptPath(SESSION_SCRIPT_PATH, env, timeout);
 
 const packageJson = readJson<PackageJson>("package.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
 const resultEntryChecklistReport = readJson<ResultEntryChecklistReport>(
   "docs/test-cases/native-manual-result-entry-checklist-report.json",
+);
+
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "session script requires a sha256 app source fingerprint");
+assert.match(
+  manualPlanReport.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "session script requires a current 64-character app source fingerprint",
+);
+assert(
+  manualPlanReport.appSourceFingerprint.files.includes("App.tsx") &&
+    manualPlanReport.appSourceFingerprint.files.includes("package.json"),
+  "session script app source fingerprint must cover core app source files",
 );
 
 assert.equal(nextActionsReport.passed, true, "session script requires a passing next-actions report");
@@ -471,6 +494,8 @@ const sessionLines = [
   `  echo "Required cases: ${nextActionsReport.totals.caseCount}"`,
   `  echo "Capture commands: ${nextActionsReport.totals.captureCommandCount}"`,
   '  echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"',
+  `  echo "Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}"`,
+  `  echo "App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}"`,
   "  echo",
   "  echo \"Phases:\"",
   "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
@@ -619,6 +644,8 @@ assert(
     dryRun.stdout.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
+    dryRun.stdout.includes(`Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`) &&
+    dryRun.stdout.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     dryRun.stdout.includes("Result-entry required evidence prompts: 54") &&
@@ -826,6 +853,7 @@ const report = {
     recommendedAdbCommand: "adb",
     recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
     phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     resultEntryChecklist,
   },
   resultEntrySummary,

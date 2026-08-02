@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T15:18:10.826Z",
+  "generatedAt": "2026-08-02T15:26:19.709Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "8684e06c07cb5eeb7f3e2ffaa5ac6e542cae6d85a875b6bfdc05449bb946dab2"
+      "sha256": "b0269fbc7cc519f224e8ef26b714870f2b670d9d8f344ef8c99ac9b4c4b78ebf"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -18,24 +18,28 @@
       "sha256": "d2112b818e5707e073680e20b1bb4e58348dae60baf6f148b0c0e13ca938391e"
     },
     {
+      "file": "docs/test-cases/manual-native-plan-report.json",
+      "sha256": "a11ce034c727eaeb64eb39d9768e92ef49e38acb07155640ac3e9e205e98aabe"
+    },
+    {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "273dae6b16d579754d806be0f5f3e0edb3d83f3339e6cb22625247c315d9d0d8"
+      "sha256": "cfd3129c02ebce173321b9631aa7fb8b409c4eb1347066a8805c480306a20dd0"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "c8b6004a8f6a869884582d5b12de970a47547c3e034ebaa3bc09145810ba7d94"
+      "sha256": "949de2fdcd4e7232d5780e471056c809561947c664909ea63b2da4ef2d06695b"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "c08e4e440160c6802e24c761ec9f5e82979c109adb5144b8c56790da645d3fde"
+      "sha256": "02dfb024f7d44ebf4f04c4004d84e995ab76ff439c88494e3f8231a07794e6f9"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "3753b9732970dfacc23ad42e2c56561fb370850f6b11f5c55f642272744ca804",
-    "lineCount": 393,
+    "sha256": "49858ee7e93f9ca9716d170411f6812c94e9da778c600b41e9631395ce6f5b1e",
+    "lineCount": 395,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -57,6 +61,23 @@
       "finalize",
       "all"
     ],
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
     "resultEntryChecklist": {
       "command": "npm run test:native-manual-result-entry-checklist",
       "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
@@ -281,6 +302,8 @@
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
+    "Current app source fingerprint (sha256): 416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+    "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -686,6 +709,7 @@
     "generated session shell prints result-entry checklist prompt counts in plan mode",
     "generated session shell prints every case result-entry handoff in plan mode",
     "generated session shell prints every case completion blocker coverage in plan mode",
+    "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
     "generated session shell prints the capture provenance checklist in plan mode",
     "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
     "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit"
