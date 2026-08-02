@@ -1201,6 +1201,8 @@ const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;

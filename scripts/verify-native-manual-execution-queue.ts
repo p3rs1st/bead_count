@@ -94,6 +94,8 @@ const CAPTURE_COMMAND_CONFIRM_EACH = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_C
 const CAPTURE_COMMAND_CONTINUOUS = `RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
