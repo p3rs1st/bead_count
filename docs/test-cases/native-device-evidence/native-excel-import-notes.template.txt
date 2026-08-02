@@ -58,6 +58,85 @@ Expected capture artifacts by label:
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
+Result entry guidance:
+- Notes template: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt
+- Canonical notes file: docs/test-cases/native-device-evidence/native-excel-import-notes.txt
+- Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json
+- Live results target: docs/test-cases/manual-native-results.json
+- Ready for result entry: missing_evidence_files
+- Candidate checks: blocked_missing_evidence_files
+- Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
+- Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
+- Candidate readiness command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
+- Candidate apply command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply
+- Evidence entries to list in candidate: 35
+- Queue artifact evidence entries: 28
+- Candidate evidence files:
+  - docs/test-cases/native-device-evidence/adb-devices.txt
+  - docs/test-cases/native-device-evidence/device-props.txt
+  - docs/test-cases/native-device-evidence/screenshot-status.txt
+  - docs/test-cases/native-device-evidence/current-screen.png
+  - docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/current-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-before.png
+  - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-notes.txt
+- Queue artifact evidence files:
+  - docs/test-cases/native-device-evidence/native-excel-import-before.png
+  - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+
 Required fixtures from plan:
 - web-import-deltas: docs/test-cases/ui/web-import-deltas.xlsx (Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation.)
 - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)

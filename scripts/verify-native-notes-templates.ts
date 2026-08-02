@@ -64,6 +64,22 @@ type NativeManualExecutionQueueReport = {
       expectedArtifacts: string[];
     }>;
     notesTemplate: string;
+    resultEntry: {
+      liveResultFile: string;
+      draftSourceFile: string;
+      candidateSkeletonFile: string;
+      suggestedCandidateFile: string;
+      canonicalNotesFile: string;
+      notesTemplate: string;
+      statusWhenComplete: "passed";
+      requiredFieldsToUpdate: string[];
+      evidenceToList: string[];
+      queueArtifactEvidence: string[];
+      initializationCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
+    };
+    readyForResultEntry: string;
   }>;
   limitation: string;
 };
@@ -104,6 +120,21 @@ const lineAfterHeader = (templateText: string, header: string) => {
   const headerIndex = lines.findIndex((line) => line === header);
   assert.notEqual(headerIndex, -1, `template must include header: ${header}`);
   return lines[headerIndex + 1] ?? "";
+};
+const extractIndentedListAfterLine = (templateText: string, marker: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line === marker);
+  assert.notEqual(markerIndex, -1, `template must include list marker: ${marker}`);
+
+  const values: string[] = [];
+  for (const line of lines.slice(markerIndex + 1)) {
+    if (!line.startsWith("  - ")) {
+      break;
+    }
+    values.push(line.slice("  - ".length));
+  }
+
+  return values;
 };
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
@@ -184,6 +215,7 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes("Required evidence from plan:"), `${manualCase.id} notes template must include evidence guidance`);
   assert(templateText.includes("Required outcome notes:"), `${manualCase.id} notes template must include outcome guidance`);
   assert(templateText.includes("Observations:"), `${manualCase.id} notes template must include observation guidance`);
+  assert(templateText.includes("Result entry guidance:"), `${manualCase.id} notes template must include result-entry guidance`);
   assert(templateText.includes("ISO timestamp"), `${manualCase.id} notes template must request timestamp`);
   assert(templateText.includes("Android OS version"), `${manualCase.id} notes template must request Android OS`);
   assert(templateText.includes("SDK level"), `${manualCase.id} notes template must request SDK level`);
@@ -217,6 +249,87 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(
     queueCase.allCaptureCommands.includes(queueCase.nextCaptureCommand),
     `${manualCase.id} queue next capture command must come from all capture commands`,
+  );
+  const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${queueCase.resultEntry.canonicalNotesFile} is completed.`;
+  assert.equal(
+    queueCase.resultEntry.notesTemplate,
+    notesTemplate,
+    `${manualCase.id} result-entry notes template must match the queue template`,
+  );
+  assert(
+    queueCase.resultEntry.canonicalNotesFile.endsWith(`${manualCase.id}-notes.txt`),
+    `${manualCase.id} result-entry canonical notes file must use the case notes suffix`,
+  );
+  assert.notEqual(
+    queueCase.resultEntry.canonicalNotesFile,
+    notesTemplate,
+    `${manualCase.id} result-entry canonical notes file must stay separate from the template`,
+  );
+  assert(
+    queueCase.resultEntry.evidenceToList.includes(queueCase.resultEntry.canonicalNotesFile),
+    `${manualCase.id} result-entry evidence must include canonical notes`,
+  );
+  assert(queueCase.resultEntry.queueArtifactEvidence.length > 0, `${manualCase.id} result-entry must expose queue artifacts`);
+  for (const artifact of queueCase.resultEntry.queueArtifactEvidence) {
+    assert(
+      queueCase.resultEntry.evidenceToList.includes(artifact),
+      `${manualCase.id} result-entry evidence must include queue artifact: ${artifact}`,
+    );
+  }
+  assert(templateText.includes(`- Notes template: ${queueCase.resultEntry.notesTemplate}`), `${manualCase.id} result guidance must include notes template`);
+  assert(
+    templateText.includes(`- Canonical notes file: ${queueCase.resultEntry.canonicalNotesFile}`),
+    `${manualCase.id} result guidance must include canonical notes`,
+  );
+  assert(
+    templateText.includes(`- Suggested completed candidate: ${queueCase.resultEntry.suggestedCandidateFile}`),
+    `${manualCase.id} result guidance must include suggested candidate`,
+  );
+  assert(
+    templateText.includes(`- Live results target: ${queueCase.resultEntry.liveResultFile}`),
+    `${manualCase.id} result guidance must include live result target`,
+  );
+  assert(
+    templateText.includes(`- Ready for result entry: ${queueCase.readyForResultEntry}`),
+    `${manualCase.id} result guidance must include readiness status`,
+  );
+  assert(
+    templateText.includes("- Candidate checks: blocked_missing_evidence_files"),
+    `${manualCase.id} result guidance must include blocked candidate check status`,
+  );
+  assert(
+    templateText.includes(`- Candidate blocked reason: ${candidateCheckBlockedReason}`),
+    `${manualCase.id} result guidance must include blocked candidate reason`,
+  );
+  assert(
+    templateText.includes(`- Candidate initialization command: ${queueCase.resultEntry.initializationCommand}`),
+    `${manualCase.id} result guidance must include candidate initialization command`,
+  );
+  assert(
+    templateText.includes(`- Candidate readiness command: ${queueCase.resultEntry.readinessCommand}`),
+    `${manualCase.id} result guidance must include candidate readiness command`,
+  );
+  assert(
+    templateText.includes(`- Candidate apply command: ${queueCase.resultEntry.applyCommand}`),
+    `${manualCase.id} result guidance must include candidate apply command`,
+  );
+  assert(
+    templateText.includes(`- Evidence entries to list in candidate: ${queueCase.resultEntry.evidenceToList.length}`),
+    `${manualCase.id} result guidance must include candidate evidence count`,
+  );
+  assert(
+    templateText.includes(`- Queue artifact evidence entries: ${queueCase.resultEntry.queueArtifactEvidence.length}`),
+    `${manualCase.id} result guidance must include queue artifact evidence count`,
+  );
+  assert.deepEqual(
+    extractIndentedListAfterLine(templateText, "- Candidate evidence files:"),
+    queueCase.resultEntry.evidenceToList,
+    `${manualCase.id} result guidance candidate evidence must match the execution queue`,
+  );
+  assert.deepEqual(
+    extractIndentedListAfterLine(templateText, "- Queue artifact evidence files:"),
+    queueCase.resultEntry.queueArtifactEvidence,
+    `${manualCase.id} result guidance queue artifacts must match the execution queue`,
   );
   assert(queueCase.captureEvidenceManifest.length > 0, `${manualCase.id} queue must expose capture artifact manifest`);
   for (const entry of queueCase.captureEvidenceManifest) {
@@ -287,6 +400,14 @@ const caseResults = requiredCases.map((manualCase) => {
     requiredStepCount: requiredStepChecklist.length,
     expectedResultCount: expectedResultChecklist.length,
     requiredOutcomeNoteCount: requiredOutcomeChecklist.length,
+    readyForResultEntry: queueCase.readyForResultEntry,
+    canonicalNotesFile: queueCase.resultEntry.canonicalNotesFile,
+    suggestedCandidateFile: queueCase.resultEntry.suggestedCandidateFile,
+    candidateInitializationCommand: queueCase.resultEntry.initializationCommand,
+    candidateReadinessCommand: queueCase.resultEntry.readinessCommand,
+    candidateApplyCommand: queueCase.resultEntry.applyCommand,
+    resultEntryEvidenceCount: queueCase.resultEntry.evidenceToList.length,
+    resultEntryQueueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
   };
 });
 
@@ -299,6 +420,11 @@ const totals = {
   requiredStepCount: caseResults.reduce((total, result) => total + result.requiredStepCount, 0),
   expectedResultCount: caseResults.reduce((total, result) => total + result.expectedResultCount, 0),
   requiredOutcomeNoteCount: caseResults.reduce((total, result) => total + result.requiredOutcomeNoteCount, 0),
+  resultEntryEvidenceCount: caseResults.reduce((total, result) => total + result.resultEntryEvidenceCount, 0),
+  resultEntryQueueArtifactEvidenceCount: caseResults.reduce(
+    (total, result) => total + result.resultEntryQueueArtifactEvidenceCount,
+    0,
+  ),
 };
 
 const report = {

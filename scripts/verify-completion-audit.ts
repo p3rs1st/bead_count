@@ -249,6 +249,21 @@ const lineAfterHeader = (templateText: string, header: string) => {
   assert.notEqual(headerIndex, -1, `template must include header: ${header}`);
   return lines[headerIndex + 1] ?? "";
 };
+const extractIndentedListAfterLine = (templateText: string, marker: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line === marker);
+  assert.notEqual(markerIndex, -1, `template must include list marker: ${marker}`);
+
+  const values: string[] = [];
+  for (const line of lines.slice(markerIndex + 1)) {
+    if (!line.startsWith("  - ")) {
+      break;
+    }
+    values.push(line.slice("  - ".length));
+  }
+
+  return values;
+};
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -274,6 +289,7 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
   assert(templateText.includes("Do not list this template as passed evidence"), `${label} must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${label} must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${label} must include reviewed evidence section`);
+  assert(templateText.includes("Result entry guidance:"), `${label} must include result-entry guidance`);
   assert(templateText.includes("Required fixtures from plan:"), `${label} must include fixture detail guidance`);
   assert(templateText.includes("ISO timestamp"), `${label} must request an ISO-like execution timestamp`);
   assert(templateText.includes("Android OS version"), `${label} must request native OS version`);
@@ -6319,6 +6335,8 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     requiredStepCount: number;
     expectedResultCount: number;
     requiredOutcomeNoteCount: number;
+    resultEntryEvidenceCount: number;
+    resultEntryQueueArtifactEvidenceCount: number;
   };
   cases: Array<{
     id: string;
@@ -6330,6 +6348,14 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     requiredStepCount: number;
     expectedResultCount: number;
     requiredOutcomeNoteCount: number;
+    readyForResultEntry: string;
+    canonicalNotesFile: string;
+    suggestedCandidateFile: string;
+    candidateInitializationCommand: string;
+    candidateReadinessCommand: string;
+    candidateApplyCommand: string;
+    resultEntryEvidenceCount: number;
+    resultEntryQueueArtifactEvidenceCount: number;
   }>;
   limitation: string;
 };
@@ -9171,6 +9197,19 @@ assert.equal(
   Object.values(nativeManualDraftReport.requiredOutcomeNotes).reduce((total, prompts) => total + prompts.length, 0),
   "native notes template report outcome-note total must match native draft prompts",
 );
+assert.equal(
+  nativeNotesTemplateReport.totals.resultEntryEvidenceCount,
+  nativeManualExecutionQueueReport.caseQueue.reduce((total, queueCase) => total + queueCase.resultEntry.evidenceToList.length, 0),
+  "native notes template report result-entry evidence total must match execution queue",
+);
+assert.equal(
+  nativeNotesTemplateReport.totals.resultEntryQueueArtifactEvidenceCount,
+  nativeManualExecutionQueueReport.caseQueue.reduce(
+    (total, queueCase) => total + queueCase.resultEntry.queueArtifactEvidence.length,
+    0,
+  ),
+  "native notes template report result-entry queue artifact total must match execution queue",
+);
 assert.deepEqual(
   nativeNotesTemplateReport.cases.map((templateCase) => ({
     id: templateCase.id,
@@ -9181,6 +9220,14 @@ assert.deepEqual(
     requiredStepCount: templateCase.requiredStepCount,
     expectedResultCount: templateCase.expectedResultCount,
     requiredOutcomeNoteCount: templateCase.requiredOutcomeNoteCount,
+    readyForResultEntry: templateCase.readyForResultEntry,
+    canonicalNotesFile: templateCase.canonicalNotesFile,
+    suggestedCandidateFile: templateCase.suggestedCandidateFile,
+    candidateInitializationCommand: templateCase.candidateInitializationCommand,
+    candidateReadinessCommand: templateCase.candidateReadinessCommand,
+    candidateApplyCommand: templateCase.candidateApplyCommand,
+    resultEntryEvidenceCount: templateCase.resultEntryEvidenceCount,
+    resultEntryQueueArtifactEvidenceCount: templateCase.resultEntryQueueArtifactEvidenceCount,
   })),
   manualNativePlan.cases.map((manualCase) => ({
     id: manualCase.id,
@@ -9194,6 +9241,28 @@ assert.deepEqual(
     requiredStepCount: manualCase.steps.length,
     expectedResultCount: manualCase.expectedResults.length,
     requiredOutcomeNoteCount: nativeManualDraftReport.requiredOutcomeNotes[manualCase.id]?.length ?? 0,
+    readyForResultEntry:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.readyForResultEntry ?? "",
+    canonicalNotesFile:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
+        .canonicalNotesFile ?? "",
+    suggestedCandidateFile:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
+        .suggestedCandidateFile ?? "",
+    candidateInitializationCommand:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
+        .initializationCommand ?? "",
+    candidateReadinessCommand:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
+        .readinessCommand ?? "",
+    candidateApplyCommand:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry.applyCommand ?? "",
+    resultEntryEvidenceCount:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry.evidenceToList
+        .length ?? 0,
+    resultEntryQueueArtifactEvidenceCount:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
+        .queueArtifactEvidence.length ?? 0,
   })),
   "native notes template report per-case prompt counts must match manual plan and draft prompts",
 );
@@ -9222,6 +9291,65 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
   assert(
     templateText.includes(`Capture label: ${captureLabelFromCommand(representativeCaptureCommand)}`),
     `${templateCase.id} native notes template capture label must match its representative command`,
+  );
+  const expectedCandidateBlockedReason = `Candidate init, readiness, and apply are blocked for ${templateCase.id} until every listed capture artifact exists and ${queueCase.resultEntry.canonicalNotesFile} is completed.`;
+  assert(
+    templateText.includes(`- Notes template: ${queueCase.resultEntry.notesTemplate}`),
+    `${templateCase.id} native notes template must include result-entry notes template`,
+  );
+  assert(
+    templateText.includes(`- Canonical notes file: ${queueCase.resultEntry.canonicalNotesFile}`),
+    `${templateCase.id} native notes template must include canonical notes file`,
+  );
+  assert(
+    templateText.includes(`- Suggested completed candidate: ${queueCase.resultEntry.suggestedCandidateFile}`),
+    `${templateCase.id} native notes template must include suggested candidate`,
+  );
+  assert(
+    templateText.includes(`- Live results target: ${queueCase.resultEntry.liveResultFile}`),
+    `${templateCase.id} native notes template must include live result target`,
+  );
+  assert(
+    templateText.includes(`- Ready for result entry: ${queueCase.readyForResultEntry}`),
+    `${templateCase.id} native notes template must include result-entry readiness status`,
+  );
+  assert(
+    templateText.includes("- Candidate checks: blocked_missing_evidence_files"),
+    `${templateCase.id} native notes template must include candidate check status`,
+  );
+  assert(
+    templateText.includes(`- Candidate blocked reason: ${expectedCandidateBlockedReason}`),
+    `${templateCase.id} native notes template must include candidate blocked reason`,
+  );
+  assert(
+    templateText.includes(`- Candidate initialization command: ${queueCase.resultEntry.initializationCommand}`),
+    `${templateCase.id} native notes template must include candidate initialization command`,
+  );
+  assert(
+    templateText.includes(`- Candidate readiness command: ${queueCase.resultEntry.readinessCommand}`),
+    `${templateCase.id} native notes template must include candidate readiness command`,
+  );
+  assert(
+    templateText.includes(`- Candidate apply command: ${queueCase.resultEntry.applyCommand}`),
+    `${templateCase.id} native notes template must include candidate apply command`,
+  );
+  assert(
+    templateText.includes(`- Evidence entries to list in candidate: ${queueCase.resultEntry.evidenceToList.length}`),
+    `${templateCase.id} native notes template must include result-entry evidence count`,
+  );
+  assert(
+    templateText.includes(`- Queue artifact evidence entries: ${queueCase.resultEntry.queueArtifactEvidence.length}`),
+    `${templateCase.id} native notes template must include queue artifact evidence count`,
+  );
+  assert.deepEqual(
+    extractIndentedListAfterLine(templateText, "- Candidate evidence files:"),
+    queueCase.resultEntry.evidenceToList,
+    `${templateCase.id} native notes template candidate evidence files must match execution queue`,
+  );
+  assert.deepEqual(
+    extractIndentedListAfterLine(templateText, "- Queue artifact evidence files:"),
+    queueCase.resultEntry.queueArtifactEvidence,
+    `${templateCase.id} native notes template queue artifact files must match execution queue`,
   );
   for (const command of queueCase.allCaptureCommands) {
     assert(templateText.includes(command), `${templateCase.id} native notes template is missing capture command: ${command}`);

@@ -52,6 +52,77 @@ Expected capture artifacts by label:
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
+Result entry guidance:
+- Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt
+- Canonical notes file: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt
+- Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json
+- Live results target: docs/test-cases/manual-native-results.json
+- Ready for result entry: missing_evidence_files
+- Candidate checks: blocked_missing_evidence_files
+- Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.
+- Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
+- Candidate readiness command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
+- Candidate apply command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply
+- Evidence entries to list in candidate: 31
+- Queue artifact evidence entries: 24
+- Candidate evidence files:
+  - docs/test-cases/native-device-evidence/adb-devices.txt
+  - docs/test-cases/native-device-evidence/device-props.txt
+  - docs/test-cases/native-device-evidence/screenshot-status.txt
+  - docs/test-cases/native-device-evidence/current-screen.png
+  - docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/current-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt
+- Queue artifact evidence files:
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+
 Required fixtures from plan:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)

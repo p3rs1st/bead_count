@@ -121,10 +121,33 @@ type NativeCaseEvidenceCaptureReport = {
   limitation: string;
 };
 
+type QueueResultEntry = {
+  liveResultFile: string;
+  suggestedCandidateFile: string;
+  canonicalNotesFile: string;
+  notesTemplate: string;
+  evidenceToList: string[];
+  queueArtifactEvidence: string[];
+  initializationCommand: string;
+  readinessCommand: string;
+  applyCommand: string;
+};
+
+type NativeManualExecutionQueueReport = {
+  passed: boolean;
+  caseQueue: Array<{
+    id: string;
+    notesTemplate: string;
+    readyForResultEntry: string;
+    resultEntry: QueueResultEntry;
+  }>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
+const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
@@ -268,6 +291,38 @@ const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, Manu
   });
 };
 
+const canonicalNotesFileForCase = (caseId: string) =>
+  path.posix.join("docs", "test-cases", "native-device-evidence", `${caseId}-notes.txt`);
+const notesTemplateFileForCase = (caseId: string) =>
+  path.posix.join("docs", "test-cases", "native-device-evidence", `${caseId}-notes.template.txt`);
+const suggestedCandidateFile = "docs/test-cases/manual-native-results.completed-candidate.json";
+const liveManualResultFile = "docs/test-cases/manual-native-results.json";
+const candidateInitCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-candidate-init`;
+const candidateReadinessCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-readiness`;
+const candidateApplyCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-apply`;
+
+const readQueueResultEntryByCase = () => {
+  if (!existsSync(QUEUE_REPORT_PATH)) {
+    return new Map<string, { readyForResultEntry: string; resultEntry: QueueResultEntry }>();
+  }
+  const queueReport = readJson<NativeManualExecutionQueueReport>(QUEUE_REPORT_PATH);
+  if (!queueReport.passed) {
+    return new Map<string, { readyForResultEntry: string; resultEntry: QueueResultEntry }>();
+  }
+
+  return new Map(
+    queueReport.caseQueue.map((manualCase) => [
+      manualCase.id,
+      {
+        readyForResultEntry: manualCase.readyForResultEntry,
+        resultEntry: manualCase.resultEntry,
+      },
+    ]),
+  );
+};
+
+const queueResultEntryByCase = readQueueResultEntryByCase();
+
 const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: Map<string, ManualFixture>) => {
   const captureCommands = (captureLabelsByCase[manualCase.id] ?? []).map((captureLabel) =>
     buildCaptureCommand(manualCase.id, captureLabel),
@@ -277,6 +332,32 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     label: captureLabel,
     artifacts: buildExpectedArtifactsForCapture(manualCase.id, captureLabel),
   }));
+  const queueArtifactEvidence = unique(expectedArtifactsByLabel.flatMap((entry) => entry.artifacts));
+  const canonicalNotesFile = canonicalNotesFileForCase(manualCase.id);
+  const fallbackResultEntry: QueueResultEntry = {
+    liveResultFile: liveManualResultFile,
+    suggestedCandidateFile,
+    canonicalNotesFile,
+    notesTemplate: notesTemplateFileForCase(manualCase.id),
+    evidenceToList: unique([
+      "docs/test-cases/native-device-evidence/adb-devices.txt",
+      "docs/test-cases/native-device-evidence/device-props.txt",
+      "docs/test-cases/native-device-evidence/screenshot-status.txt",
+      "docs/test-cases/native-device-evidence/current-screen.png",
+      "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+      "docs/test-cases/native-device-evidence/current-ui.xml",
+      ...queueArtifactEvidence,
+      canonicalNotesFile,
+    ]),
+    queueArtifactEvidence,
+    initializationCommand: candidateInitCommand,
+    readinessCommand: candidateReadinessCommand,
+    applyCommand: candidateApplyCommand,
+  };
+  const queueGuidance = queueResultEntryByCase.get(manualCase.id);
+  const resultEntry = queueGuidance?.resultEntry ?? fallbackResultEntry;
+  const readyForResultEntry = queueGuidance?.readyForResultEntry ?? "missing_evidence_files";
+  const candidateBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${canonicalNotesFile} is completed.`;
 
   return [
     `Case: ${manualCase.id}`,
@@ -307,6 +388,24 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "",
+    "Result entry guidance:",
+    `- Notes template: ${resultEntry.notesTemplate}`,
+    `- Canonical notes file: ${resultEntry.canonicalNotesFile}`,
+    `- Suggested completed candidate: ${resultEntry.suggestedCandidateFile}`,
+    `- Live results target: ${resultEntry.liveResultFile}`,
+    `- Ready for result entry: ${readyForResultEntry}`,
+    "- Candidate checks: blocked_missing_evidence_files",
+    `- Candidate blocked reason: ${candidateBlockedReason}`,
+    `- Candidate initialization command: ${resultEntry.initializationCommand}`,
+    `- Candidate readiness command: ${resultEntry.readinessCommand}`,
+    `- Candidate apply command: ${resultEntry.applyCommand}`,
+    `- Evidence entries to list in candidate: ${resultEntry.evidenceToList.length}`,
+    `- Queue artifact evidence entries: ${resultEntry.queueArtifactEvidence.length}`,
+    "- Candidate evidence files:",
+    ...resultEntry.evidenceToList.map((artifact) => `  - ${artifact}`),
+    "- Queue artifact evidence files:",
+    ...resultEntry.queueArtifactEvidence.map((artifact) => `  - ${artifact}`),
     "",
     "Required fixtures from plan:",
     ...buildFixtureLines(manualCase, fixtureById),

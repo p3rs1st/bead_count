@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T14:00:01.606Z",
+  "generatedAt": "2026-08-02T14:17:01.218Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
-      "sha256": "387376b3239825791d9f564398d4330e17219653c42601bd6296cbe40f892c50"
+      "sha256": "be983e6be74ec14275c21da3b454520cedbf23ad895d0fd20c7cc5b03a2a0cd8"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "1acc259cb2fb9317aa6d71789214342c4709a91633c9053b87a67d2a1ed5d21d"
+      "sha256": "687a792735482d8101f642360207d690cf21645afeddc2e32a4c5caf62a5ea26"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "62b24ee791f9d2cbf09b6779f2114f38d0ac6e1c58c96895f5f57e701d248642"
+      "sha256": "3f669c406d662a86be89619c25843bb7ab45740baa17a19423120b17c1251a4c"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "c3f2fedfa56687c4e7ce46e9cd5171d56458bffe211d3386c233ba7753ee35d7"
+      "sha256": "40f40737ccafcba73d6683cc87989f58263af69dcf470c5a237f12187bba0a22"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "856e5a51ad9d6ce1dcef00be196e3da60755c20bcaff0fe69ebdccea6c3e7f0a"
+      "sha256": "dac6ad1d69c6953f245079980522bae70e961ca3c1eff293e21c6bb995e8adb9"
     }
   ],
   "passed": true,
@@ -51,7 +51,9 @@
     "requiredEvidenceCount": 54,
     "requiredStepCount": 46,
     "expectedResultCount": 38,
-    "requiredOutcomeNoteCount": 44
+    "requiredOutcomeNoteCount": 44,
+    "resultEntryEvidenceCount": 280,
+    "resultEntryQueueArtifactEvidenceCount": 222
   },
   "cases": [
     {
@@ -63,7 +65,15 @@
       "requiredEvidenceCount": 4,
       "requiredStepCount": 4,
       "expectedResultCount": 4,
-      "requiredOutcomeNoteCount": 4
+      "requiredOutcomeNoteCount": 4,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 21,
+      "resultEntryQueueArtifactEvidenceCount": 14
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -74,7 +84,15 @@
       "requiredEvidenceCount": 5,
       "requiredStepCount": 4,
       "expectedResultCount": 3,
-      "requiredOutcomeNoteCount": 4
+      "requiredOutcomeNoteCount": 4,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 21,
+      "resultEntryQueueArtifactEvidenceCount": 14
     },
     {
       "id": "native-excel-import",
@@ -85,7 +103,15 @@
       "requiredEvidenceCount": 6,
       "requiredStepCount": 8,
       "expectedResultCount": 6,
-      "requiredOutcomeNoteCount": 7
+      "requiredOutcomeNoteCount": 7,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 35,
+      "resultEntryQueueArtifactEvidenceCount": 28
     },
     {
       "id": "native-backup-import",
@@ -96,7 +122,15 @@
       "requiredEvidenceCount": 11,
       "requiredStepCount": 12,
       "expectedResultCount": 12,
-      "requiredOutcomeNoteCount": 14
+      "requiredOutcomeNoteCount": 14,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 70,
+      "resultEntryQueueArtifactEvidenceCount": 63
     },
     {
       "id": "native-export-share-sheets",
@@ -107,7 +141,15 @@
       "requiredEvidenceCount": 6,
       "requiredStepCount": 5,
       "expectedResultCount": 3,
-      "requiredOutcomeNoteCount": 5
+      "requiredOutcomeNoteCount": 5,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 35,
+      "resultEntryQueueArtifactEvidenceCount": 28
     },
     {
       "id": "native-runtime-responsiveness",
@@ -118,7 +160,15 @@
       "requiredEvidenceCount": 8,
       "requiredStepCount": 4,
       "expectedResultCount": 4,
-      "requiredOutcomeNoteCount": 3
+      "requiredOutcomeNoteCount": 3,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 31,
+      "resultEntryQueueArtifactEvidenceCount": 24
     },
     {
       "id": "native-zoom-gesture",
@@ -129,7 +179,15 @@
       "requiredEvidenceCount": 6,
       "requiredStepCount": 5,
       "expectedResultCount": 3,
-      "requiredOutcomeNoteCount": 4
+      "requiredOutcomeNoteCount": 4,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 35,
+      "resultEntryQueueArtifactEvidenceCount": 28
     },
     {
       "id": "human-visual-review",
@@ -140,7 +198,15 @@
       "requiredEvidenceCount": 8,
       "requiredStepCount": 4,
       "expectedResultCount": 3,
-      "requiredOutcomeNoteCount": 3
+      "requiredOutcomeNoteCount": 3,
+      "readyForResultEntry": "missing_evidence_files",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "resultEntryEvidenceCount": 32,
+      "resultEntryQueueArtifactEvidenceCount": 23
     }
   ],
   "limitation": "This verifier checks native/manual notes template coverage against the plan, draft prompts, and execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows, and notes templates remain prompts rather than completion evidence."
