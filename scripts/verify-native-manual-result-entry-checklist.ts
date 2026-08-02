@@ -198,6 +198,7 @@ type ManualPlanReport = {
     files: string[];
   };
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
@@ -205,6 +206,7 @@ type ManualPlanReportGate = {
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
   appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 type PackageJson = {
@@ -327,6 +329,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
   appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 
 assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "result entry checklist requires a sha256 app source fingerprint");

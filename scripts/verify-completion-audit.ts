@@ -6270,6 +6270,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   summary: {
     status: string;
@@ -15930,6 +15931,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual result-entry checklist must expose the current manual plan report gate",
 );

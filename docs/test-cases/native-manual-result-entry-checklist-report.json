@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T20:15:04.954Z",
+  "generatedAt": "2026-08-02T20:21:35.169Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "29057f16b7138d3027a2bdc6076cc973ebf7a8be2a0d95e1fed126a31630b6e3"
+      "sha256": "dad35f658c2ec422230b22c801c98851bdce8212ffb56ad25f40d1b320d5c2e5"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8c5b791eec3da08784633eba7d8a2063dca9749d758ea9b5e421f9289748281a"
+      "sha256": "cd2afb6d77c7c1ea0fc3901581c233f47bb3ac682d91fb1453a457962876c0f8"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "def6de026f003f2b4990d9674736c9b1aac7b5682110ec51354220d731b7f808"
+      "sha256": "fbbbc1b5896269f59266abd096413fbc69aad770fa970ebe1675870343901f40"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "3268a3fc3360cdc6b0d9423af75671ffaa36b6ba16d94098eed4989b7f358a8d"
+      "sha256": "7b91b4167bc0022c864cc66930b171271d92e5afca6b09fdf8a5ee6d573838e1"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -43,15 +43,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "2d68866dd16ed6632d9ec1f4dfa7a7cbdecf30768ab6a35fa790321e36d87b4c"
+      "sha256": "457f8ddd3a184f8d9f28a075ce0ec696600ba2c2acd5ac6e358e37306443edc4"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "f36e2b76adac2fa69891701a7a55a0100615bb36e44c25d105dcc2b1429efbcc"
+      "sha256": "8f8b87e38ac011a544ea2bf3d3ede6cbce224439b0f413187fa55cfb0c923419"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "3193dadebb0439e9c442f0fd6dbdc6c866dd88a81af39ddeaa5911fe77b3ef04"
+      "sha256": "a173d86dc80a3a0a88c193cfb2fa092c2bfb01e9f8b89dda6ef3ba1897d6d3f4"
     }
   ],
   "passed": true,
@@ -94,7 +94,8 @@
       ]
     },
     "appSourceFingerprintCurrent": true,
-    "sourceSnapshotsCurrent": true
+    "sourceSnapshotsCurrent": true,
+    "manualCompletionAchieved": false
   },
   "summary": {
     "status": "missing_native_manual_evidence",
