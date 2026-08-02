@@ -4848,6 +4848,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   caseCount: number;
@@ -4935,6 +4936,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   runbook: {
@@ -5368,6 +5370,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   passed: boolean;
@@ -6521,6 +6524,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   templateSource: string;
@@ -9393,6 +9397,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native notes template report must expose the current manual plan report gate",
@@ -10021,6 +10026,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual runbook report must expose the current manual plan report gate",
@@ -11425,6 +11431,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual capture commands report must expose the current manual plan report gate",
@@ -16200,6 +16207,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual handoff report must expose the current manual plan report gate",

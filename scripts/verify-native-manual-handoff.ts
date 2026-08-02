@@ -37,6 +37,7 @@ type ManualPlanReport = {
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
 };
 
@@ -71,6 +72,19 @@ type RecommendedSession = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
@@ -407,6 +421,19 @@ const readJson = <T>(relativePath: string) => JSON.parse(readText(relativePath))
 const existsInRepo = (relativePath: string) => existsSync(repoPath(relativePath));
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(repoPath(relativePath))).digest("hex");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(repoPath(relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256" as const,
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const buildSourceSnapshots = (): SourceSnapshot[] =>
   sourceSnapshotPaths.map((relativePath) => ({
     file: relativePath,
@@ -437,9 +464,11 @@ for (const relativePath of sourceSnapshotPaths) {
 const packageJson = readJson<{ scripts: Record<string, string> }>("package.json");
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
 };
 const runbook = readText("docs/test-cases/native-manual-runbook.md");
@@ -836,6 +865,10 @@ assert.match(
   manualPlanReport.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
   "manual plan report app source fingerprint must be a sha256 hex string",
+);
+assert(
+  manualPlanReportGate.appSourceFingerprintCurrent,
+  "native manual handoff guidance requires manual-native-plan-report.json app source fingerprint to match current app source before printing guidance",
 );
 assert(
   manualPlanReportGate.sourceSnapshotsCurrent,

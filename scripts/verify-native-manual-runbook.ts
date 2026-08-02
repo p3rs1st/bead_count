@@ -36,6 +36,7 @@ type ManualPlanReport = {
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
 };
 
@@ -56,6 +57,19 @@ const CASE_EVIDENCE_CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-e
 const RESULT_ENTRY_CHECKLIST_PATH = path.join(ARTIFACT_DIR, "native-manual-result-entry-checklist.md");
 const RESULT_ENTRY_CHECKLIST_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-entry-checklist-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook-report.json");
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
@@ -139,6 +153,19 @@ const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(
 const countMatches = (text: string, needle: string) => text.split(needle).length - 1;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256" as const,
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const isRepoRelativePath = (value: string) =>
   value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
 const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
@@ -227,9 +254,11 @@ assert(existsSync(RESULT_ENTRY_CHECKLIST_REPORT_PATH), "native-manual-result-ent
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
 };
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
@@ -450,6 +479,10 @@ assert.match(
   manualPlanReport.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
   "manual plan report app source fingerprint must be a sha256 hex string",
+);
+assert(
+  manualPlanReportGate.appSourceFingerprintCurrent,
+  "native manual runbook guidance requires manual-native-plan-report.json app source fingerprint to match current app source before printing guidance",
 );
 assert(
   manualPlanReportGate.sourceSnapshotsCurrent,
