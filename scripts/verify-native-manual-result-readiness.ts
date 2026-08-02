@@ -545,6 +545,25 @@ const findPassedResultsMissingReviewedEvidence = (candidateResults: ManualResult
       .filter((evidencePath) => !reviewedFiles.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
+const findPassedResultsMissingNotesAppSourceFingerprint = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    const notesText = readFileSync(absoluteNotesPath, "utf8");
+    if (!notesText.includes(`App source fingerprint: ${currentAppSourceFingerprint}`)) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    return [];
+  });
 
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
@@ -654,6 +673,8 @@ const writeReport = (
       hasExecutedResult: null,
       passedEvidenceMatchesExecutionQueue: null,
       passedEvidenceCoversExecutionQueue: null,
+      passedNotesReviewedEvidenceComplete: null,
+      passedNotesAppSourceFingerprintCurrent: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
@@ -710,6 +731,8 @@ const candidateChecks: Record<string, boolean | null> = {
   hasExecutedResult: false,
   passedEvidenceMatchesExecutionQueue: false,
   passedEvidenceCoversExecutionQueue: false,
+  passedNotesReviewedEvidenceComplete: false,
+  passedNotesAppSourceFingerprintCurrent: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
   queueEvidenceComplete,
@@ -817,6 +840,21 @@ if (passedEvidenceMissingReviewedEvidence.length > 0) {
     candidateSha256,
   );
 }
+candidateChecks.passedNotesReviewedEvidenceComplete = true;
+
+const passedResultsMissingNotesAppSourceFingerprint = findPassedResultsMissingNotesAppSourceFingerprint(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsMissingNotesAppSourceFingerprint.length > 0) {
+  const firstMissing = passedResultsMissingNotesAppSourceFingerprint[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes must include current app source fingerprint: ${firstMissing.caseId} ${firstMissing.notesPath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedNotesAppSourceFingerprintCurrent = true;
 
 const validation = spawnSync("npm", ["run", "test:manual-plan"], {
   cwd: process.cwd(),

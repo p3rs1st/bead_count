@@ -1551,8 +1551,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
     candidatePath: passedWithMissingNotesAppSourceFingerprintCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes must include current app source fingerprint/,
+    expectedError:
+      /candidate passed result notes must include current app source fingerprint: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingNotesAppSourceFingerprintFixture(passedWithMissingNotesAppSourceFingerprintCandidatePath);

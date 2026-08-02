@@ -12954,7 +12954,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-notes-app-source-fingerprint" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must include current app source fingerprint/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with missing notes app source fingerprint",
 );
@@ -14288,7 +14288,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-notes-app-source-fingerprint" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must include current app source fingerprint/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with missing notes app source fingerprint",
 );

@@ -644,6 +644,25 @@ const findPassedResultsMissingReviewedEvidence = (candidateResults: ManualResult
       .filter((evidencePath) => !reviewedFiles.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
+const findPassedResultsMissingNotesAppSourceFingerprint = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    const notesText = readFileSync(absoluteNotesPath, "utf8");
+    if (!notesText.includes(`App source fingerprint: ${currentAppSourceFingerprint}`)) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    return [];
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -738,6 +757,17 @@ if (passedEvidenceMissingReviewedEvidence.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed result notes must list every declared evidence file: ${firstMissing.caseId} ${firstMissing.evidencePath}`,
+  );
+}
+
+const passedResultsMissingNotesAppSourceFingerprint = findPassedResultsMissingNotesAppSourceFingerprint(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsMissingNotesAppSourceFingerprint.length > 0) {
+  const firstMissing = passedResultsMissingNotesAppSourceFingerprint[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes must include current app source fingerprint: ${firstMissing.caseId} ${firstMissing.notesPath}`,
   );
 }
 
