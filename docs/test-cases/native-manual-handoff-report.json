@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T03:19:31.750Z",
+  "generatedAt": "2026-08-02T03:38:16.387Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "5f715f7f1180db21d24828c41425257a28a856f48209ef1a757603b89ef6172b"
+      "sha256": "656a8475b6191fa4449302b396bd888885d2ca8696a47d054a038d02dbd40f5d"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f8114a55dc0290edcec3fa338d378171be980f0822bfd73285dbe94c7817a692"
+      "sha256": "4803e2a2f379fbc26da39289c0e548825078bd5804d87e38f2da44d960e6efdf"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -63,7 +63,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "aa71e2b70d2ae8f15ef225771facff1ad34b684f812928a60919d9de1a2be0bd"
+      "sha256": "4b0f42fc9c8a6e00e2254bbe9fc5ada36f2e43ca29b93a063aea8946c52eeb59"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -83,11 +83,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "61965609db875cf9167ad8561685e44d7c3e3fc2ff30d9c3afcae20725d6e74a"
+      "sha256": "d14a1f79cec2aeb617ed46b64dc46518444fc3f5c4bf9c8b998c4e330e4896bd"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "670dcef956ccbc5f7df3055f2afc8ba01c34d20a3466ec9dbc6332658d553fe8"
+      "sha256": "faffffa217145ea1457d62f3bbc9424173babb2d8cc87a8ae6fa2f5b6f8e2236"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -436,11 +436,18 @@
       "reject-symlink-candidate",
       "reject-directory-candidate",
       "reject-report-shape-candidate",
+      "reject-non-object-candidate",
+      "reject-missing-summary-object",
+      "reject-array-summary-object",
+      "reject-non-object-summary",
       "reject-malformed-summary-object",
       "reject-missing-summary-completion-claim",
       "reject-non-string-summary-tested-by",
       "reject-non-string-summary-execution-window",
       "reject-non-string-summary-environment",
+      "reject-missing-result-entries",
+      "reject-empty-result-entries",
+      "reject-non-array-result-entries",
       "reject-non-object-result-entry",
       "reject-missing-result-case-id",
       "reject-invalid-result-status",
