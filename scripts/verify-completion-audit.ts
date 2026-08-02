@@ -14873,6 +14873,7 @@ const requiredManualNegativeCases = [
   "passed-summary-still-blocked",
   "passed-summary-environment-missing-package",
   "passed-summary-environment-missing-build-source",
+  "passed-summary-missing-executed-environment",
   "passed-environment-missing-package",
   "passed-environment-missing-device-model",
   "passed-environment-missing-android-version",
@@ -14993,6 +14994,14 @@ for (const requiredCase of requiredManualNegativeCases) {
     `manual negative verification must cover invalid result shape: ${requiredCase}`,
   );
 }
+assert(
+  manualPlanNegativeReport.cases.some(
+    (negativeCase) =>
+      negativeCase.id === "passed-summary-missing-executed-environment" &&
+      /passed environment must be listed exactly in manual summary environments/.test(negativeCase.expectedError),
+  ),
+  "manual negative verification must cover passed summaries that omit an executed environment",
+);
 assert(
   /rejects inconsistent, placeholder, or semantically incomplete native\/manual results/.test(manualPlanNegativeReport.limitation),
   "manual negative verification limitation must describe rejected result shapes",

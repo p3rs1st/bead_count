@@ -1606,6 +1606,7 @@ assert.equal(
 );
 if (results.summary.overallStatus !== "pending") {
   const executedResults = requiredResults.filter((result) => ["passed", "blocked", "failed"].includes(result.status));
+  const summaryEnvironments = new Set(results.summary.environments);
   assert(results.summary.testedBy.trim().length > 0, "manual summary testedBy must be filled for executed results");
   assert(results.summary.executionWindow.trim().length > 0, "manual summary executionWindow must be filled for executed results");
   assertExecutionWindow(results.summary.executionWindow, executedResults);
@@ -1618,6 +1619,14 @@ if (results.summary.overallStatus !== "pending") {
     assertNoTodoPlaceholder("manual summary environment", environment);
     if (results.summary.overallStatus === "passed") {
       assertPassedEnvironmentCoverage({ caseId: "manual summary", environment });
+    }
+  }
+  if (results.summary.overallStatus === "passed") {
+    for (const result of executedResults) {
+      assert(
+        summaryEnvironments.has(result.environment),
+        `${result.caseId} passed environment must be listed exactly in manual summary environments`,
+      );
     }
   }
 }
