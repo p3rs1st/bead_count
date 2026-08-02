@@ -150,6 +150,20 @@ const quickCaptureStillNotUsable = Boolean(
     quickCaptureEvidence.uiEvidence.mostlyDark,
 );
 const localUnblockerAvailable = realOrStableDeviceAvailable || hardwareAcceleratedEmulatorAvailable;
+const rerunGate = {
+  status: localUnblockerAvailable ? "native_target_signal_available" : "blocked_until_new_native_target_signal",
+  shouldRepeatBlockedNativeAttempts: localUnblockerAvailable,
+  hasOnlineAdbDevice: onlineAdbDevices.length > 0,
+  hasHardwareAcceleratedEmulator: hardwareAcceleratedEmulatorAvailable,
+  acceptableNewSignals: [
+    "An adb device reports state=device and can launch the app UI.",
+    "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+    "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+  ],
+  reason: localUnblockerAvailable
+    ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -195,6 +209,7 @@ const report = {
     quickCaptureAlreadyTriedAndBlocked: quickCaptureStillNotUsable,
     quickCaptureResult: quickCaptureEvidence?.uiEvidence.result ?? "missing",
   },
+  rerunGate,
   assessment: {
     localUnblockerAvailable,
     result: localUnblockerAvailable
@@ -238,6 +253,20 @@ assert.equal(
 assert(
   /does not launch the app/.test(report.limitation),
   "native unblocker limitation must keep runtime gap explicit",
+);
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  report.assessment.localUnblockerAvailable,
+  "native unblocker rerun gate must follow current target availability",
+);
+assert.equal(
+  report.rerunGate.status,
+  "blocked_until_new_native_target_signal",
+  "native unblocker rerun gate must keep blocked attempts stopped on this host",
+);
+assert(
+  /Do not repeat prior blocked/.test(report.rerunGate.reason),
+  "native unblocker rerun gate must make the no-rerun boundary explicit",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

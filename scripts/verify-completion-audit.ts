@@ -4838,6 +4838,14 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     quickCaptureAlreadyTriedAndBlocked: boolean;
     quickCaptureResult: string;
   };
+  rerunGate: {
+    status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+    shouldRepeatBlockedNativeAttempts: boolean;
+    hasOnlineAdbDevice: boolean;
+    hasHardwareAcceleratedEmulator: boolean;
+    acceptableNewSignals: string[];
+    reason: string;
+  };
   assessment: {
     localUnblockerAvailable: boolean;
     result: string;
@@ -9107,6 +9115,41 @@ assert.equal(
   nativeUnblockerReport.priorRuntimeEvidence.quickCaptureAlreadyTriedAndBlocked,
   true,
   "native unblocker report must record quick capture blocker evidence",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.hasOnlineAdbDevice,
+  nativeUnblockerReport.adb.onlineDeviceCount > 0,
+  "native unblocker rerun gate must mirror online adb availability",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.hasHardwareAcceleratedEmulator,
+  nativeUnblockerReport.acceleration.hardwareAcceleratedEmulatorAvailable,
+  "native unblocker rerun gate must mirror emulator acceleration availability",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "native unblocker rerun gate must mirror local unblocker availability",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.status,
+  "blocked_until_new_native_target_signal",
+  "native unblocker rerun gate must block repeated attempts until a new native target signal exists",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native unblocker rerun gate must not permit repeating blocked attempts on this host",
+);
+assert(
+  nativeUnblockerReport.rerunGate.acceptableNewSignals.some((signal) => /adb device/.test(signal)) &&
+    nativeUnblockerReport.rerunGate.acceptableNewSignals.some((signal) => /\/dev\/kvm|KVM/.test(signal)) &&
+    nativeUnblockerReport.rerunGate.acceptableNewSignals.some((signal) => /stable simulator/.test(signal)),
+  "native unblocker rerun gate must list the acceptable new target signals",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeUnblockerReport.rerunGate.reason),
+  "native unblocker rerun gate must make the no-rerun boundary explicit",
 );
 assert.equal(
   nativeUnblockerReport.assessment.localUnblockerAvailable,
@@ -19727,6 +19770,7 @@ const report = {
       automationStatus: pixelbeadsPatternMetadata.automationStatus,
     },
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
+    nativeUnblockerRerunGate: nativeUnblockerReport.rerunGate,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,

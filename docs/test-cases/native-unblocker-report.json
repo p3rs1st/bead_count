@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T22:27:43.460Z",
+  "generatedAt": "2026-08-02T22:39:52.328Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "c1d5b026669929f36ad112fd8f992ea855b61af4136d568598db7c9ca1b1a98a"
+      "sha256": "cb04c3d11b1b06c6ba946fad4654a5df69153c8f9ebc47d3c05af1a1d5d99f08"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "4c9d58579bfe94227d9f9c9c0de836c84bd5fa7a536c647bb1218db60dc99360"
+      "sha256": "d84816d64a8516a288ff3768b11e91b284b2ffa7dfd5fa79e98e2e9739b1af94"
     }
   ],
   "passed": true,
@@ -82,6 +82,18 @@
     "packageReuseResult": "persisted_package_probe_captured_system_screenshot_but_activity_start_failed",
     "quickCaptureAlreadyTriedAndBlocked": true,
     "quickCaptureResult": "start_ok_screenshot_captured_but_not_usable_app_ui"
+  },
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "assessment": {
     "localUnblockerAvailable": false,
