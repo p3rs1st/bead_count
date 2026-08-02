@@ -1290,6 +1290,7 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -5452,6 +5453,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     evidenceToListCount: number;
     queueArtifactEvidenceCount: number;
   }>;
+  resultEntryCompletionBoundary: CompletionBoundary;
   filterExamples: Array<{ filter: string; expectedCommandCount: number }>;
   dryRunChecks: Array<{
     name: string;
@@ -11628,6 +11630,16 @@ assert.deepEqual(
     queueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
   })),
   "native manual capture command result-entry guidance must match execution queue",
+);
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual capture command result-entry boundary must match the shared result-entry checklist boundary",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual capture command result-entry boundary must not claim completion evidence",
 );
 assert.deepEqual(
   nativeManualCaptureCommandsReport.filterExamples,

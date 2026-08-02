@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 
 type SourceSnapshot = {
   file: string;
@@ -72,6 +73,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-capture-commands.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -848,6 +850,7 @@ const report = {
   videoCommandCount: queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
   caseCommandCounts,
   caseResultEntryGuidance,
+  resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   filterExamples: [
     {
       filter: "CAPTURE_CASE_ID=native-backup-import",
