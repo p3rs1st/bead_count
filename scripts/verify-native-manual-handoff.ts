@@ -113,6 +113,26 @@ const REQUIRED_CASE_IDS = [
   "native-zoom-gesture",
   "human-visual-review",
 ] as const;
+const COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT: Record<string, Array<(typeof REQUIRED_CASE_IDS)[number]>> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...REQUIRED_CASE_IDS],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...REQUIRED_CASE_IDS],
+  "测试所有功能": [...REQUIRED_CASE_IDS],
+  "测试所有 UI": [...REQUIRED_CASE_IDS],
+  "测试用例尽可能覆盖": [...REQUIRED_CASE_IDS],
+};
+const COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID = REQUIRED_CASE_IDS.reduce(
+  (requirementsByCase, caseId) => ({
+    ...requirementsByCase,
+    [caseId]: Object.entries(COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT)
+      .filter(([, caseIds]) => caseIds.includes(caseId))
+      .map(([requirement]) => requirement),
+  }),
+  {} as Record<(typeof REQUIRED_CASE_IDS)[number], string[]>,
+);
 const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-live-result-target",
   "reject-generated-draft-path",
@@ -1601,6 +1621,8 @@ for (const reference of handoffReportReferences) {
 const planCases = plan.cases.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
+  completionBlockersCoveredWhenPassed:
+    COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID[manualCase.id as (typeof REQUIRED_CASE_IDS)[number]] ?? [],
   fixtureCount: manualCase.fixtures.length,
   requiredEvidenceCount: manualCase.requiredEvidence.length,
   draftEvidenceCount: draftReport.evidenceCounts[manualCase.id],

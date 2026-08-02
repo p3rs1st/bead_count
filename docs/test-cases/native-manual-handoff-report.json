@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:18:47.368Z",
+  "generatedAt": "2026-08-02T01:26:11.420Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "0a199658efdd6c96a0d1b71d4cbf7857480f33f525881dfa35ef16b61452ce84"
+      "sha256": "784ad869172e7991d6c2a17fd3499418068b80f825c8beee09d3ebed5cdc0a71"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "a508a390825193f8d92b052d343ea730d7a7bb0e9a35d5173d39735da3a4e638"
+      "sha256": "0e40718bea72a9fa4913687dea3bff2052581805f65bec9e31be8d4e2b0b9ea0"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0a1f5e5816afd81e1a6a3d6f1aa4316a7038dabad1bc0b3182eecea628d41dac"
+      "sha256": "80593a8262ebe1a9286f60b3b8bf2edb04f6ee72ecfddc41a5c7bd2285b7160e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -518,6 +518,14 @@
     {
       "id": "native-pattern-generated-grid",
       "category": "native-pattern-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
       "draftEvidenceCount": 21,
@@ -538,6 +546,14 @@
     {
       "id": "native-pattern-downloaded-webp",
       "category": "native-pattern-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 5,
       "draftEvidenceCount": 21,
@@ -558,6 +574,13 @@
     {
       "id": "native-excel-import",
       "category": "native-inventory-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 3,
       "requiredEvidenceCount": 6,
       "draftEvidenceCount": 35,
@@ -582,6 +605,14 @@
     {
       "id": "native-backup-import",
       "category": "native-backup",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 8,
       "requiredEvidenceCount": 11,
       "draftEvidenceCount": 70,
@@ -616,6 +647,14 @@
     {
       "id": "native-export-share-sheets",
       "category": "native-export",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 0,
       "requiredEvidenceCount": 6,
       "draftEvidenceCount": 35,
@@ -640,6 +679,14 @@
     {
       "id": "native-runtime-responsiveness",
       "category": "native-responsiveness",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "使用功能按钮时不能无提示卡住，长操作完成时提示",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 2,
       "requiredEvidenceCount": 8,
       "draftEvidenceCount": 31,
@@ -662,6 +709,14 @@
     {
       "id": "native-zoom-gesture",
       "category": "native-gesture",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 6,
       "draftEvidenceCount": 35,
@@ -686,6 +741,14 @@
     {
       "id": "human-visual-review",
       "category": "manual-visual-review",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 8,
       "draftEvidenceCount": 32,

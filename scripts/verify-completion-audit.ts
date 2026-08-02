@@ -4787,6 +4787,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
   caseHandoff: Array<{
     id: string;
     category: string;
+    completionBlockersCoveredWhenPassed: string[];
     fixtureCount: number;
     requiredEvidenceCount: number;
     draftEvidenceCount: number;
@@ -14530,6 +14531,17 @@ assert.equal(
   manualPlanReport.plan.requiredCaseCount,
   "native manual handoff must include every case handoff entry",
 );
+const expectedHandoffCompletionBlockerCaseIdsByRequirement: Record<string, string[]> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...expectedNativeDeviceCaseIds],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...expectedNativeDeviceCaseIds],
+  "测试所有功能": [...expectedNativeDeviceCaseIds],
+  "测试所有 UI": [...expectedNativeDeviceCaseIds],
+  "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
+};
 for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   assert(
     expectedNativeDeviceCaseIds.includes(caseHandoff.id as (typeof expectedNativeDeviceCaseIds)[number]),
@@ -14540,6 +14552,18 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   const expectedCaseMatrix =
     expectedNativeManualExecutionQueueCaseMatrix[caseHandoff.id as keyof typeof expectedNativeManualExecutionQueueCaseMatrix];
   assert(expectedCaseMatrix, `${caseHandoff.id} handoff must have an expected case matrix`);
+  const expectedCompletionBlockersCoveredWhenPassed = Object.entries(expectedHandoffCompletionBlockerCaseIdsByRequirement)
+    .filter(([, caseIds]) => caseIds.includes(caseHandoff.id))
+    .map(([requirement]) => requirement);
+  assert.deepEqual(
+    caseHandoff.completionBlockersCoveredWhenPassed,
+    expectedCompletionBlockersCoveredWhenPassed,
+    `${caseHandoff.id} handoff completion blocker coverage mismatch`,
+  );
+  assert(
+    caseHandoff.completionBlockersCoveredWhenPassed.length > 0,
+    `${caseHandoff.id} handoff must expose which completion blockers it can close after passing`,
+  );
   assert.equal(caseHandoff.category, expectedCaseMatrix.category, `${caseHandoff.id} handoff category changed unexpectedly`);
   assert.equal(
     caseHandoff.fixtureCount,
