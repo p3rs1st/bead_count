@@ -5376,6 +5376,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   passed: boolean;
   status: string;
@@ -15624,6 +15625,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual next-actions report must expose the current manual plan report gate",
 );
