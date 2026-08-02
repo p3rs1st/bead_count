@@ -21,6 +21,7 @@ type ManualPlanReport = {
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
 };
 
@@ -33,6 +34,19 @@ const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-candidate-init");
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256RepoFile = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
@@ -46,11 +60,25 @@ const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
       existsSync(path.join(process.cwd(), snapshot.file)) &&
       sha256RepoFile(snapshot.file) === snapshot.sha256,
   );
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256" as const,
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const readManualPlanReportGate = (): ManualPlanReportGate => {
   const manualPlanReport = JSON.parse(readFileSync(PLAN_REPORT_PATH, "utf8")) as ManualPlanReport;
   return {
     path: repoRelative(PLAN_REPORT_PATH),
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(buildAppSourceFingerprint()),
     sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
   };
 };
@@ -61,6 +89,11 @@ const assertManualPlanReportGate = (manualPlanReportGate: ManualPlanReportGate |
     manualPlanReportGate,
     expectedManualPlanReportGate,
     `${context} report manual-native-plan-report gate must match the current plan report`,
+  );
+  assert.equal(
+    manualPlanReportGate.appSourceFingerprintCurrent,
+    true,
+    `${context} report must verify current manual-native-plan-report app source fingerprint`,
   );
   assert.equal(
     manualPlanReportGate.sourceSnapshotsCurrent,

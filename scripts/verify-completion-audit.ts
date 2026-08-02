@@ -5929,6 +5929,7 @@ const nativeManualResultCandidateInitReport = JSON.parse(
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   passed: boolean;
@@ -12839,6 +12840,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual result candidate init report must expose the current manual plan report gate",
