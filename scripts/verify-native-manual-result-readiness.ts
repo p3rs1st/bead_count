@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 
 type ReadinessStatus =
@@ -1220,6 +1221,7 @@ const writeReport = (
       passedCaseScreenshotStatusValid: null,
       passedCaseVideoStatusValid: null,
       passedMediaEvidenceContentValid: null,
+      passedCaptureProvenanceEvidenceValid: null,
       passedBaseUiHierarchyStatusCurrent: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
@@ -1290,6 +1292,7 @@ const candidateChecks: Record<string, boolean | null> = {
   passedCaseScreenshotStatusValid: false,
   passedCaseVideoStatusValid: false,
   passedMediaEvidenceContentValid: false,
+  passedCaptureProvenanceEvidenceValid: false,
   passedBaseUiHierarchyStatusCurrent: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
@@ -1569,6 +1572,23 @@ if (passedResultsWithInvalidMediaEvidenceContent.length > 0) {
   );
 }
 candidateChecks.passedMediaEvidenceContentValid = true;
+
+const passedResultsWithInvalidCaptureProvenanceEvidence = findPassedResultsWithInvalidCaptureProvenanceEvidence(
+  candidateRecord as ManualResultCandidate,
+  process.cwd(),
+  DEVICE_EVIDENCE_DIR,
+  currentAppSourceFingerprint,
+);
+if (passedResultsWithInvalidCaptureProvenanceEvidence.length > 0) {
+  const firstInvalid = passedResultsWithInvalidCaptureProvenanceEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed capture provenance evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.provenancePath} ${firstInvalid.mediaPath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedCaptureProvenanceEvidenceValid = true;
 
 const passedResultsWithInvalidBaseUiHierarchyStatus = findPassedResultsWithInvalidBaseUiHierarchyStatus(
   candidateRecord as ManualResultCandidate,

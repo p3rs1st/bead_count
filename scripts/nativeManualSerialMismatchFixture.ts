@@ -75,6 +75,7 @@ type NegativeFixtureOptions = {
   passedEnvironmentOverride?: string;
   flatPngEvidencePath?: string;
   omittedResultEvidencePath?: string;
+  invalidCaptureProvenanceLabel?: boolean;
 };
 type HumanVisualReviewFixtureOptions = {
   omittedReviewedEvidencePath?: string;
@@ -340,6 +341,26 @@ const writeCaptureProvenanceEvidence = (relativeMediaPath: string, serial = MEDI
     "ADB devices:",
     "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
     "- emulator-5580          device product:sdk_gphone64_x86_64 model:Pixel_7 device:emu64x transport_id:2",
+    "Captured artifact references:",
+    `- media: ${relativeMediaPath}`,
+    "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
+  ]);
+};
+const writeInvalidCaptureProvenanceEvidence = (relativeMediaPath: string) => {
+  const stem = relativeMediaPath.slice(0, -path.extname(relativeMediaPath).length);
+  writeTextEvidence(`${stem}-capture-provenance.txt`, [
+    `Case: ${CASE_ID}`,
+    "Capture label: wrong-label",
+    "Captured at: 2026-07-30T00:00:00Z",
+    `Selected adb serial: ${MEDIA_SERIAL}`,
+    "Package: com.anonymous.bead_count",
+    "Package installed: yes",
+    "Main activity foreground: yes",
+    "Capture ready: yes",
+    `App source fingerprint: ${buildAppSourceFingerprint()}`,
+    `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
+    "ADB devices:",
+    "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
     "Captured artifact references:",
     `- media: ${relativeMediaPath}`,
     "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
@@ -876,6 +897,9 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   writeBaseEvidence();
   writeCaseCaptureEvidence("busy", options.foregroundSerial);
   writeCaseCaptureEvidence("detail", options.foregroundSerial);
+  if (options.invalidCaptureProvenanceLabel) {
+    writeInvalidCaptureProvenanceEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`);
+  }
   if (options.flatPngEvidencePath) {
     writeFlatPng(path.join(process.cwd(), options.flatPngEvidencePath));
     if (options.flatPngEvidencePath.endsWith(".png")) {
@@ -1093,6 +1117,20 @@ export const writeNativeManualEnvironmentMissingPackageFixture = (candidatePath:
     build: "debug environment-missing-package-negative-fixture",
     passedEnvironmentOverride:
       "Real Android device model Pixel 6, Android 15 SDK 35, source revision environment-missing-package-negative-fixture, build debug environment-missing-package-negative-fixture",
+  });
+};
+
+export const writeNativeManualInvalidCaptureProvenanceFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete evidence, but capture provenance does not match the capture command.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual evidence artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because capture provenance is inconsistent.",
+    sourceRevision: "invalid-capture-provenance-negative-fixture",
+    build: "debug invalid-capture-provenance-negative-fixture",
+    invalidCaptureProvenanceLabel: true,
   });
 };
 

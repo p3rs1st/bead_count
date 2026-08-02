@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
@@ -1425,6 +1426,20 @@ if (passedResultsWithInvalidMediaEvidenceContent.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed media evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
+  );
+}
+
+const passedResultsWithInvalidCaptureProvenanceEvidence = findPassedResultsWithInvalidCaptureProvenanceEvidence(
+  candidateRecord as ManualResultCandidate,
+  process.cwd(),
+  DEVICE_EVIDENCE_DIR,
+  currentAppSourceFingerprint,
+);
+if (passedResultsWithInvalidCaptureProvenanceEvidence.length > 0) {
+  const firstInvalid = passedResultsWithInvalidCaptureProvenanceEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed capture provenance evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.provenancePath} ${firstInvalid.mediaPath}`,
   );
 }
 

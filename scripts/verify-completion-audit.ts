@@ -12400,6 +12400,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
+  "reject-passed-candidate-with-invalid-capture-provenance",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path",
   "reject-passed-candidate-with-reviewed-evidence-narrative-only",
@@ -12891,6 +12892,14 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-invalid-capture-provenance" &&
+      /candidate passed capture provenance evidence must record Capture label: busy/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover passed evidence with invalid capture provenance",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-evidence-path" &&
       /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
@@ -13168,6 +13177,7 @@ assert(
     /passed evidence with blocked runtime language/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing capture commands/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with environment missing app package/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed invalid capture provenance evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed base device evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(nativeManualResultReadinessNegativeReport.limitation) &&
@@ -13738,6 +13748,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
+  "reject-passed-candidate-with-invalid-capture-provenance",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
   "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path",
   "reject-passed-candidate-with-reviewed-evidence-narrative-only",
@@ -14229,6 +14240,14 @@ assert(
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-invalid-capture-provenance" &&
+      /candidate passed capture provenance evidence must record Capture label: busy/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover passed evidence with invalid capture provenance",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-evidence-path" &&
       /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
@@ -14479,6 +14498,7 @@ assert(
     /passed evidence with blocked runtime language/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing capture commands/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with environment missing app package/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /passed invalid capture provenance evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing reviewed base device evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(nativeManualResultApplyNegativeReport.limitation) &&
