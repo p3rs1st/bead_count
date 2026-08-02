@@ -300,6 +300,9 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     const resultRecord = result as {
       caseId?: unknown;
       status?: unknown;
+      tester?: unknown;
+      executedAt?: unknown;
+      environment?: unknown;
       completionBlockersCoveredWhenPassed?: unknown;
       evidence?: unknown;
       observations?: unknown;
@@ -309,6 +312,24 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     }
     if (!["pending", "blocked", "failed", "passed"].includes(String(resultRecord.status))) {
       return `candidate result ${resultRecord.caseId} has invalid status`;
+    }
+    if (
+      resultRecord.status !== "pending" &&
+      (typeof resultRecord.tester !== "string" || !resultRecord.tester.trim())
+    ) {
+      return `candidate result ${resultRecord.caseId} must include non-empty tester`;
+    }
+    if (
+      resultRecord.status !== "pending" &&
+      (typeof resultRecord.executedAt !== "string" || !resultRecord.executedAt.trim())
+    ) {
+      return `candidate result ${resultRecord.caseId} must include non-empty executedAt`;
+    }
+    if (
+      resultRecord.status !== "pending" &&
+      (typeof resultRecord.environment !== "string" || !resultRecord.environment.trim())
+    ) {
+      return `candidate result ${resultRecord.caseId} must include non-empty environment`;
     }
     if (!completionBlockersByCase.has(resultRecord.caseId)) {
       return `candidate result ${resultRecord.caseId} is not linked to a known manual/native case`;
