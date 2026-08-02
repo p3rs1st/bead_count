@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T14:55:07.698Z",
+  "generatedAt": "2026-08-02T15:03:14.027Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "5787e6b0bd82418b245888d431ae2c3905cd542198ca8bae320ce07dbf357ae7"
+      "sha256": "1ba06466d3156348669492094d861eedfb1682bd88bdc52dc0f15a749fb0fce8"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "942dc84bd89f839128dc1850e55def99c02943aed8b2c9407383e7a9baee3964"
+      "sha256": "e07311d1627fb2168631986b77aa4979380cb3a544c092aa8e39b1dac00f9955"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -95,11 +95,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "721737a04871c9924c60be380e85fab90ed86d03117a6d8f6418f4f322015f02"
+      "sha256": "46b6f22c1d6b97b13b73d9ed06573c63c07091a287d876b71b06a5669b868a73"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "09f7942520b349adc9d75e81d2d336de6220db5fe624a0672ca0e6b7ee6c0065"
+      "sha256": "81ff47b0ef828be35cd34cfcf955984d603a1c15811bd0ce81118082e0ff63b8"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -428,6 +428,246 @@
       "expectedResultChecklist",
       "requiredOutcomeNotes",
       "observations"
+    ],
+    "completionBlockerCoverage": [
+      {
+        "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 8,
+        "nextCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "导入拼豆图纸并自动识别数量",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp"
+        ],
+        "caseCount": 2,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 2,
+        "nextCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "多次测试并保证功能正确性",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 8,
+        "nextCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "测试所有功能",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 8,
+        "nextCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "测试所有 UI",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 8,
+        "nextCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "测试用例尽可能覆盖",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 8,
+        "nextCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "支持导入导出账号内容",
+        "caseIds": [
+          "native-backup-import",
+          "native-export-share-sheets"
+        ],
+        "caseCount": 2,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 2,
+        "nextCaptureCommands": [
+          "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+        "caseIds": [
+          "native-runtime-responsiveness"
+        ],
+        "caseCount": 1,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 1,
+        "nextCaptureCommands": [
+          "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      },
+      {
+        "requirement": "UI 符合现代审美且可读",
+        "caseIds": [
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 2,
+        "readyCaseCount": 0,
+        "blockedCaseCount": 2,
+        "nextCaptureCommands": [
+          "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+        ],
+        "candidateReadinessCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+        ],
+        "candidateApplyCommands": [
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+        ]
+      }
     ],
     "manualCasesStillRequired": true
   },

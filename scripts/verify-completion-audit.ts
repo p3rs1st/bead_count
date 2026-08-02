@@ -4950,6 +4950,16 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
     requiredFieldsToUpdate: string[];
+    completionBlockerCoverage: Array<{
+      requirement: string;
+      caseIds: string[];
+      caseCount: number;
+      readyCaseCount: number;
+      blockedCaseCount: number;
+      nextCaptureCommands: string[];
+      candidateReadinessCommands: string[];
+      candidateApplyCommands: string[];
+    }>;
     manualCasesStillRequired: boolean;
   };
   apply: {
@@ -15910,9 +15920,15 @@ assert.deepEqual(
     candidateCheckStatus: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckStatus,
     candidateCheckBlockedReason: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
     requiredFieldsToUpdate: nativeManualResultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
+    completionBlockerCoverage: nativeManualResultEntryChecklistReport.completionBlockerCoverage,
     manualCasesStillRequired: nativeManualResultEntryChecklistReport.summary.manualCasesStillRequired,
   },
   "native manual handoff must expose result-entry checklist artifacts and summary",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.resultEntryChecklist.completionBlockerCoverage,
+  nativeManualResultEntryChecklistReport.completionBlockerCoverage,
+  "native manual handoff result-entry blocker coverage must mirror the result-entry checklist report",
 );
 assert.deepEqual(
   nativeManualHandoffReport.resultEntryChecklist.resultEntrySummary,

@@ -601,6 +601,16 @@ const resultEntryChecklistReport = readJson<{
     readinessCommand: string;
     applyCommand: string;
   };
+  completionBlockerCoverage: Array<{
+    requirement: string;
+    caseIds: string[];
+    caseCount: number;
+    readyCaseCount: number;
+    blockedCaseCount: number;
+    nextCaptureCommands: string[];
+    candidateReadinessCommands: string[];
+    candidateApplyCommands: string[];
+  }>;
   cases: Array<{
     id: string;
     readyForResultEntry: string;
@@ -1351,6 +1361,35 @@ assert(
     /canonical notes/.test(resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason),
   "result-entry checklist candidate flow blocked reason must mention capture artifacts and canonical notes",
 );
+assert.deepEqual(
+  [...resultEntryChecklistReport.completionBlockerCoverage.map((coverage) => coverage.requirement)].sort(),
+  Object.keys(COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT).sort(),
+  "result-entry checklist blocker coverage requirements must match handoff objective mapping",
+);
+for (const coverage of resultEntryChecklistReport.completionBlockerCoverage) {
+  assert.deepEqual(
+    coverage.caseIds,
+    COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT[coverage.requirement] ?? [],
+    `${coverage.requirement} result-entry blocker coverage case ids must match handoff objective mapping`,
+  );
+  assert.equal(coverage.caseCount, coverage.caseIds.length, `${coverage.requirement} result-entry blocker coverage case count mismatch`);
+  assert.equal(
+    coverage.blockedCaseCount,
+    coverage.caseCount,
+    `${coverage.requirement} result-entry blocker coverage must remain blocked before native/manual evidence exists`,
+  );
+  assert.equal(coverage.readyCaseCount, 0, `${coverage.requirement} result-entry blocker coverage must not claim ready cases`);
+  assert.deepEqual(
+    coverage.candidateReadinessCommands,
+    [resultEntryChecklistReport.candidateFlow.readinessCommand],
+    `${coverage.requirement} result-entry blocker coverage readiness command mismatch`,
+  );
+  assert.deepEqual(
+    coverage.candidateApplyCommands,
+    [resultEntryChecklistReport.candidateFlow.applyCommand],
+    `${coverage.requirement} result-entry blocker coverage apply command mismatch`,
+  );
+}
 for (const manualCase of resultEntryChecklistReport.cases) {
   assert.equal(
     manualCase.candidateCheckStatus,
@@ -1878,6 +1917,7 @@ const report = {
     candidateCheckStatus: resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
     candidateCheckBlockedReason: resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
     requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
+    completionBlockerCoverage: resultEntryChecklistReport.completionBlockerCoverage,
     manualCasesStillRequired: resultEntryChecklistReport.summary.manualCasesStillRequired,
   },
   apply: {
