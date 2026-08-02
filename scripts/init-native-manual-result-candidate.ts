@@ -14,6 +14,7 @@ type ManualPlanReport = {
     files: string[];
   };
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
@@ -21,6 +22,7 @@ type ManualPlanReportGate = {
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
   appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -72,6 +74,7 @@ const readManualPlanReportGate = (): ManualPlanReportGate => {
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(buildAppSourceFingerprint()),
     sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
   };
 };
 const buildAppSourceFingerprint = () => {

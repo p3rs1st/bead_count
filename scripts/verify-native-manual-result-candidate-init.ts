@@ -16,6 +16,7 @@ type ManualPlanReport = {
     files: string[];
   };
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
@@ -23,6 +24,7 @@ type ManualPlanReportGate = {
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
   appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -80,6 +82,7 @@ const readManualPlanReportGate = (): ManualPlanReportGate => {
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(buildAppSourceFingerprint()),
     sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
   };
 };
 const expectedManualPlanReportGate = readManualPlanReportGate();
@@ -99,6 +102,11 @@ const assertManualPlanReportGate = (manualPlanReportGate: ManualPlanReportGate |
     manualPlanReportGate.sourceSnapshotsCurrent,
     true,
     `${context} report must verify current manual-native-plan-report source snapshots`,
+  );
+  assert.equal(
+    manualPlanReportGate.manualCompletionAchieved,
+    expectedManualPlanReportGate.manualCompletionAchieved,
+    `${context} report must mirror manual-native-plan-report completion status`,
   );
 };
 const expectedInitReportSourceSnapshotFiles = [
