@@ -1522,6 +1522,7 @@ const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -6155,6 +6156,12 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    sourceReport: string;
+    files: string[];
+  };
   summary: {
     status: string;
     caseCount: number;
@@ -15581,6 +15588,21 @@ assert.equal(
   "native manual result-entry checklist status must mirror execution queue status",
 );
 assert.deepEqual(
+  nativeManualResultEntryChecklistReport.appSourceFingerprint,
+  {
+    algorithm: manualPlanReport.appSourceFingerprint.algorithm,
+    value: manualPlanReport.appSourceFingerprint.value,
+    sourceReport: "docs/test-cases/manual-native-plan-report.json",
+    files: manualPlanReport.appSourceFingerprint.files,
+  },
+  "native manual result-entry checklist app source fingerprint must mirror manual plan report",
+);
+assert(
+  nativeManualResultEntryChecklistText.includes(`Current app source fingerprint: ${manualPlanReport.appSourceFingerprint.value}`) &&
+    nativeManualResultEntryChecklistText.includes("Current app source fingerprint source: `docs/test-cases/manual-native-plan-report.json`"),
+  "native manual result-entry checklist markdown must surface the concrete current app source fingerprint",
+);
+assert.deepEqual(
   nativeManualResultEntryChecklistReport.summary,
   {
     status: nativeManualExecutionQueueReport.status,
@@ -15628,6 +15650,7 @@ assert.deepEqual(
       "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
       "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
       "Set summary.environments to include each executed result environment exactly.",
+      `Every passed summary environment and result environment must include App source fingerprint: ${manualPlanReport.appSourceFingerprint.value} (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
       "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed.",
     ],
     requiredFieldsToUpdate: [
@@ -15662,8 +15685,13 @@ assert(
     ) &&
     nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some(
       (requirement) => requirement.includes("summary.executionWindow") && requirement.includes("executedAt"),
+    ) &&
+    nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some(
+      (requirement) =>
+        requirement.includes(`App source fingerprint: ${manualPlanReport.appSourceFingerprint.value}`) &&
+        requirement.includes("manual-native-plan-report.json"),
     ),
-  "native manual result-entry checklist candidate flow must require summary tester, environment, and execution-window traceability",
+  "native manual result-entry checklist candidate flow must require summary tester, environment, execution-window, and app source fingerprint traceability",
 );
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.completionBlockerCoverage.map((coverage) => coverage.requirement),
@@ -15815,7 +15843,7 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
       "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
       "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
       "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-      "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+      `Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: ${manualPlanReport.appSourceFingerprint.value} (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
       "Candidate captureCommands must match the queue commands exactly before running readiness.",
       `Run ${queueCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.`,
     ],

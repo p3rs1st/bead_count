@@ -191,6 +191,14 @@ type CleanStateReport = {
   limitation: string;
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: string;
+    value: string;
+    files: string[];
+  };
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -205,6 +213,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -270,6 +279,20 @@ const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-executi
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
 const candidateSkeleton = readJson<CandidateSkeleton>("docs/test-cases/manual-native-results.completed-candidate.skeleton.json");
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "result entry checklist requires a sha256 app source fingerprint");
+assert.match(
+  manualPlanReport.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "result entry checklist requires a current 64-character app source fingerprint",
+);
+assert(
+  manualPlanReport.appSourceFingerprint.files.includes("App.tsx") &&
+    manualPlanReport.appSourceFingerprint.files.includes("package.json"),
+  "result entry checklist app source fingerprint must cover core app source files",
+);
+const currentAppSourceFingerprint = manualPlanReport.appSourceFingerprint.value;
 
 assert.equal(queueReport.passed, true, "result entry checklist requires passing execution queue report");
 assert.equal(nextActionsReport.passed, true, "result entry checklist requires passing next-actions report");
@@ -426,7 +449,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
     "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
     "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-    "Environment or notes must include app package com.anonymous.bead_count and the current App source fingerprint from manual-native-plan-report.json.",
+    `Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: ${currentAppSourceFingerprint} (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
     "Candidate captureCommands must match the queue commands exactly before running readiness.",
     `Run ${manualCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.`,
   ];
@@ -523,6 +546,7 @@ const candidateFlow = {
     "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
     "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
     "Set summary.environments to include each executed result environment exactly.",
+    `Every passed summary environment and result environment must include App source fingerprint: ${currentAppSourceFingerprint} (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
     "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed.",
   ],
   requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
@@ -553,8 +577,13 @@ assert(
 assert(
   candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.testedBy") && requirement.includes("tester")) &&
     candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.environments") && requirement.includes("environment")) &&
-    candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.executionWindow") && requirement.includes("executedAt")),
-  "candidate flow summary requirements must cover tester, environment, and execution-window traceability",
+    candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.executionWindow") && requirement.includes("executedAt")) &&
+    candidateFlow.summaryRequirements.some(
+      (requirement) =>
+        requirement.includes(`App source fingerprint: ${currentAppSourceFingerprint}`) &&
+        requirement.includes("manual-native-plan-report.json"),
+    ),
+  "candidate flow summary requirements must cover tester, environment, execution-window, and app source fingerprint traceability",
 );
 
 const completionBlockerCoverage = unique(cases.flatMap((manualCase) => manualCase.completionBlockersCoveredWhenPassed)).map(
@@ -633,6 +662,8 @@ const markdownLines = [
   `Capture manifest ready commands: ${summary.captureManifestReadyCommandCount}/${summary.captureCommandCount}`,
   `Capture manifest missing artifacts: ${summary.captureManifestMissingArtifactCount}`,
   `Default completed candidate exists: ${summary.defaultCandidateExists ? "yes" : "no"}`,
+  `Current app source fingerprint: ${currentAppSourceFingerprint}`,
+  "Current app source fingerprint source: `docs/test-cases/manual-native-plan-report.json`",
   "",
   "## Candidate Flow",
   "",
@@ -727,6 +758,12 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: queueReport.status,
+  appSourceFingerprint: {
+    algorithm: manualPlanReport.appSourceFingerprint.algorithm,
+    value: currentAppSourceFingerprint,
+    sourceReport: "docs/test-cases/manual-native-plan-report.json",
+    files: manualPlanReport.appSourceFingerprint.files,
+  },
   summary,
   candidateFlow,
   completionBlockerCoverage,
