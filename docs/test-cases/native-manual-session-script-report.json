@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:19:14.251Z",
+  "generatedAt": "2026-08-02T18:27:24.135Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "26a0a2a78d5f96643b120e0db23b8dfe099b44c7488b093508eb9a09f56ca9fd"
+      "sha256": "cfffb3a153c1cf78da60078011978dd6304f15bb86eef67a27580141ccaf10f4"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,23 +19,44 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ead462148c72f2fc380f40cc091f96c9f4dbb181e5aa2ce59cdc9a44bbfaeb81"
+      "sha256": "57d9442ba27f232c4be40c3296559e700fbf98808e35c1e8400d10c0cafa08d2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b5ce2a0fd93e335a38359c1efb97e98fe45ed99b70ab6214b4318d82dba97e55"
+      "sha256": "c5befffa9e5b36f92e91b4dc5af0bcb5522ab7a7f3e1c533d9fc5bd42051efcb"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "44c20551681a9ecb52aebbe3f8db98cba694562306b9522b960ef86ae3e372e9"
+      "sha256": "894d2dc20d4c8d559bddefc9d45fab1c865d426fd634da5be08b232be612570b"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "b41e5aaeb8da437fed2b80b3929a2e7573202a1992dc90b8fc4967a973d013fb"
+      "sha256": "19e0531f55deeef3cc59644481100f84cb0d0c9d2fc4b27a47ecbd6c6a0ec45c"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
+  },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
     "sha256": "8012f57362f8c1472d548e671f54dc369a238a3b579dfdec7446400dcc0eaddd",

@@ -5469,6 +5469,11 @@ const nativeManualSessionScriptReport = JSON.parse(
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   script: {
     file: string;
     sha256: string;
@@ -6217,6 +6222,11 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     value: string;
     sourceReport: string;
     files: string[];
+  };
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
   };
   summary: {
     status: string;
@@ -11883,6 +11893,15 @@ assert.deepEqual(
   "native manual session script app source fingerprint must mirror the manual plan report",
 );
 assert.deepEqual(
+  nativeManualSessionScriptReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual session script must expose the current manual plan report gate",
+);
+assert.deepEqual(
   nativeManualSessionScriptReport.commandSummary,
   {
     prepareCommandCount: nativeManualNextActionsReport.recommendedSequence[1].commands.length,
@@ -15772,6 +15791,15 @@ assert.deepEqual(
     files: manualPlanReport.appSourceFingerprint.files,
   },
   "native manual result-entry checklist app source fingerprint must mirror manual plan report",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual result-entry checklist must expose the current manual plan report gate",
 );
 assert(
   nativeManualResultEntryChecklistText.includes(`Current app source fingerprint: ${manualPlanReport.appSourceFingerprint.value}`) &&

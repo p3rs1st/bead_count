@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -197,6 +197,13 @@ type ManualPlanReport = {
     value: string;
     files: string[];
   };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
 };
 
 type PackageJson = {
@@ -261,6 +268,13 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every((snapshot) => (
+    isRepoRelativePath(snapshot.file) &&
+    existsSync(path.join(process.cwd(), snapshot.file)) &&
+    sha256File(snapshot.file) === snapshot.sha256
+  ));
 const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
 const npmRunScriptNames = (command: string) =>
   Array.from(command.matchAll(/(?:^|\s)npm run ([^\s]+)/g)).map((match) => match[1]);
@@ -280,6 +294,11 @@ const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-ma
 const candidateSkeleton = readJson<CandidateSkeleton>("docs/test-cases/manual-native-results.completed-candidate.skeleton.json");
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 
 assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "result entry checklist requires a sha256 app source fingerprint");
 assert.match(
@@ -291,6 +310,10 @@ assert(
   manualPlanReport.appSourceFingerprint.files.includes("App.tsx") &&
     manualPlanReport.appSourceFingerprint.files.includes("package.json"),
   "result entry checklist app source fingerprint must cover core app source files",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "result entry checklist requires current manual-native-plan-report.json source snapshots before printing evidence-entry guidance",
 );
 const currentAppSourceFingerprint = manualPlanReport.appSourceFingerprint.value;
 
@@ -764,6 +787,7 @@ const report = {
     sourceReport: "docs/test-cases/manual-native-plan-report.json",
     files: manualPlanReport.appSourceFingerprint.files,
   },
+  manualPlanReport: manualPlanReportGate,
   summary,
   candidateFlow,
   completionBlockerCoverage,

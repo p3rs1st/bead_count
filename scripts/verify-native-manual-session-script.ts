@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -145,6 +145,13 @@ type ManualPlanReport = {
     value: string;
     files: string[];
   };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
 };
 
 type PackageJson = {
@@ -196,6 +203,13 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every((snapshot) => (
+    isRepoRelativePath(snapshot.file) &&
+    existsSync(path.join(process.cwd(), snapshot.file)) &&
+    sha256File(snapshot.file) === snapshot.sha256
+  ));
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
@@ -221,6 +235,11 @@ const runSessionScript = (env?: Record<string, string>, timeout = 30000) => runS
 
 const packageJson = readJson<PackageJson>("package.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
 const resultEntryChecklistReport = readJson<ResultEntryChecklistReport>(
@@ -237,6 +256,10 @@ assert(
   manualPlanReport.appSourceFingerprint.files.includes("App.tsx") &&
     manualPlanReport.appSourceFingerprint.files.includes("package.json"),
   "session script app source fingerprint must cover core app source files",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "session script requires current manual-native-plan-report.json source snapshots before printing execution guidance",
 );
 
 assert.equal(nextActionsReport.passed, true, "session script requires a passing next-actions report");
@@ -880,6 +903,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: nextActionsReport.status,
+  manualPlanReport: manualPlanReportGate,
   script: {
     file: path.relative(process.cwd(), SESSION_SCRIPT_PATH),
     sha256: sha256Text(sessionScript),
