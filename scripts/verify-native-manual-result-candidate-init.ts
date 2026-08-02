@@ -53,6 +53,8 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
   [
     "scripts/verify-native-manual-result-candidate-init.ts",
     "scripts/init-native-manual-result-candidate.ts",
+    "scripts/nativeManualCaptureProvenance.ts",
+    "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/native-manual-execution-queue-report.json",
     "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   ].map((relativePath) => ({
