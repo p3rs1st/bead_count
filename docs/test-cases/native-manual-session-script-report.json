@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T13:00:37.848Z",
+  "generatedAt": "2026-08-02T13:13:12.598Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "2f04433a62c8edbd2c8ada85fbe2e3c2f37458665d938dcec2c0bb6cd2ac0d2d"
+      "sha256": "11c12601d3ea98c45c04dd8e0dc0b1e054420a2acf655631194dc08f15caecd2"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a38befd19d1b7b255c6ec2f9706c07043436ce5b3f8660e3194830744092cf1c"
+      "sha256": "3845fd839ba26713a2e335ad22eff33008d017350568f50633e43dfdc5d69b93"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e5f9f68e10e8855e4455358707324fe18be5c6bfdc48bf20cd389c2371141c84"
+      "sha256": "ff644af71886035d752ef91e55e15a0a3ace2c720b4808acbed699ee67ae93e2"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "sha256": "c83e8fb5dc1650cc7c9055f6e8930ddfe9c7d1b348885ef820b0fa12f1e80081"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "2f6d1150c123238a80c8192722a61cf194b4e1f7513258615bf5668a6633d10c",
-    "lineCount": 260,
+    "sha256": "8fdb99781704a4d855553b5f968fbba83cb167aff0262ee8b4c88dba6b3281f6",
+    "lineCount": 271,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -60,6 +64,23 @@
       "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
     }
   },
+  "resultEntrySummary": {
+    "status": "missing_native_manual_evidence",
+    "caseCount": 8,
+    "pendingSkeletonCaseCount": 8,
+    "blockedResultEntryCaseCount": 8,
+    "requiredFieldCount": 12,
+    "requiredEvidencePromptCount": 54,
+    "requiredStepPromptCount": 46,
+    "expectedResultPromptCount": 38,
+    "requiredOutcomeNoteCount": 44,
+    "completionBlockerReferenceCount": 47,
+    "evidenceToListCount": 280,
+    "queueArtifactEvidenceCount": 222,
+    "captureManifestReadyCommandCount": 0,
+    "captureManifestMissingArtifactCount": 222,
+    "defaultCandidateExists": false
+  },
   "commandSummary": {
     "prepareCommandCount": 5,
     "captureCommandCount": 31,
@@ -71,6 +92,15 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
+        "Native/manual status: missing_native_manual_evidence",
+        "Current online adb devices: 0",
+        "Missing evidence files: 270",
+        "Required cases: 8",
+        "Capture commands: 31",
+        "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
+        "Phases:",
+        "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -78,6 +108,17 @@
         "Result-entry checklist: npm run test:native-manual-result-entry-checklist",
         "Result-entry checklist markdown: docs/test-cases/native-manual-result-entry-checklist.md",
         "Result-entry checklist report: docs/test-cases/native-manual-result-entry-checklist-report.json",
+        "Result-entry pending skeleton cases: 8",
+        "Result-entry blocked cases: 8",
+        "Result-entry required fields to update: 12",
+        "Result-entry required evidence prompts: 54",
+        "Result-entry required step prompts: 46",
+        "Result-entry expected result prompts: 38",
+        "Result-entry required outcome notes: 44",
+        "Result-entry evidence paths to list: 280",
+        "Result-entry queue artifact paths to list: 222",
+        "Result-entry ready capture commands: 0",
+        "Result-entry missing capture artifacts: 222",
         "Use the checklist while filling the completed candidate; it is not completion evidence.",
         "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.",
         "Capture provenance checklist:",
@@ -94,6 +135,38 @@
       "name": "capture-dry-run",
       "exitCode": 0,
       "stdoutTail": [
+        "Capture: native-backup-import / missing-image-warning",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+        "Capture: native-backup-import / dirty-sanitized",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+        "Capture: native-backup-import / invalid-nonzip",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+        "Capture: native-backup-import / corrupt-manifest",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+        "Capture: native-backup-import / missing-manifest",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+        "Capture: native-backup-import / incompatible-version",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+        "Capture: native-backup-import / incomplete-failure",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+        "Case: native-export-share-sheets (4 commands)",
+        "Capture: native-export-share-sheets / inventory-share-sheet",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "Capture: native-export-share-sheets / backup-share-sheet",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+        "Capture: native-export-share-sheets / pattern-share-sheet",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+        "Capture: native-export-share-sheets / completion",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
+        "Case: native-runtime-responsiveness (3 commands)",
+        "Capture: native-runtime-responsiveness / recognition",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "Capture: native-runtime-responsiveness / backup-import",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+        "Capture: native-runtime-responsiveness / backup-export",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "Case: native-zoom-gesture (4 commands)",
+        "Capture: native-zoom-gesture / viewer-open",
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "Capture: native-zoom-gesture / pinch-zoomed",
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -160,6 +233,8 @@
       "name": "all-dry-run",
       "exitCode": 0,
       "stdoutTail": [
+        "Preparing connected native target.",
+        "[dry-run] npm run test:native-device-evidence",
         "[dry-run] npm run test:native-fixture-staging",
         "[dry-run] npm run test:native-app-launch-prep",
         "[dry-run] npm run test:native-result-draft",
@@ -244,6 +319,7 @@
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
     "generated session shell prints the result-entry checklist command and artifacts before finalization",
+    "generated session shell prints result-entry checklist prompt counts in plan mode",
     "generated session shell prints the capture provenance checklist in plan mode",
     "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
     "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit"

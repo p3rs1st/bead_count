@@ -82,6 +82,31 @@ type CaptureCommandsReport = {
   limitation: string;
 };
 
+type ResultEntryChecklistReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  summary: {
+    caseCount: number;
+    captureCommandCount: number;
+    pendingSkeletonCaseCount: number;
+    blockedResultEntryCaseCount: number;
+    requiredFieldCount: number;
+    requiredEvidencePromptCount: number;
+    requiredStepPromptCount: number;
+    expectedResultPromptCount: number;
+    requiredOutcomeNoteCount: number;
+    completionBlockerReferenceCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    defaultCandidateExists: boolean;
+    manualCasesStillRequired: boolean;
+  };
+  limitation: string;
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -98,6 +123,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
 ] as const;
 const assertions = [
   "generated session shell defaults to plan-only dry-run mode",
@@ -111,6 +137,7 @@ const assertions = [
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
+  "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -136,7 +163,7 @@ const assertPackageScripts = (label: string, commands: readonly string[], packag
     }
   }
 };
-const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-16);
+const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-48);
 const runSessionScriptPath = (scriptPath: string, env?: Record<string, string>, timeout = 30000) =>
   spawnSync("bash", [scriptPath], {
     cwd: process.cwd(),
@@ -149,6 +176,9 @@ const runSessionScript = (env?: Record<string, string>, timeout = 30000) => runS
 const packageJson = readJson<PackageJson>("package.json");
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
+const resultEntryChecklistReport = readJson<ResultEntryChecklistReport>(
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
+);
 
 assert.equal(nextActionsReport.passed, true, "session script requires a passing next-actions report");
 assert.equal(nextActionsReport.status, "missing_native_manual_evidence", "session script must preserve missing evidence status");
@@ -167,6 +197,32 @@ assert.equal(captureCommandsReport.commandCount, nextActionsReport.totals.captur
 assert.equal(captureCommandsReport.caseCount, nextActionsReport.totals.caseCount, "capture helper case count mismatch");
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run", "capture helper must stay dry-run by default");
 assert.deepEqual(captureCommandsReport.script.filters, ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"], "capture helper filters changed");
+assert.equal(resultEntryChecklistReport.passed, true, "session script requires a passing result-entry checklist report");
+assert.equal(
+  resultEntryChecklistReport.status,
+  nextActionsReport.status,
+  "session script result-entry checklist status must match next-actions",
+);
+assert.equal(
+  resultEntryChecklistReport.summary.caseCount,
+  nextActionsReport.totals.caseCount,
+  "session script result-entry checklist case count mismatch",
+);
+assert.equal(
+  resultEntryChecklistReport.summary.captureCommandCount,
+  nextActionsReport.totals.captureCommandCount,
+  "session script result-entry checklist capture command count mismatch",
+);
+assert.equal(
+  resultEntryChecklistReport.summary.manualCasesStillRequired,
+  true,
+  "session script result-entry checklist must keep manual cases required",
+);
+assert.equal(
+  resultEntryChecklistReport.summary.defaultCandidateExists,
+  false,
+  "session script result-entry checklist must keep default candidate absent",
+);
 assertPackageScripts("prepare", nextActionsReport.recommendedSequence[1].commands, packageJson);
 assertPackageScripts("capture", nextActionsReport.recommendedSequence[2].cases.flatMap((manualCase) => manualCase.allCaptureCommands), packageJson);
 assertPackageScripts("finalization", nextActionsReport.recommendedSequence[3].finalizationCommands, packageJson);
@@ -175,6 +231,23 @@ const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
 const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
+const resultEntrySummary = {
+  status: resultEntryChecklistReport.status,
+  caseCount: resultEntryChecklistReport.summary.caseCount,
+  pendingSkeletonCaseCount: resultEntryChecklistReport.summary.pendingSkeletonCaseCount,
+  blockedResultEntryCaseCount: resultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+  requiredFieldCount: resultEntryChecklistReport.summary.requiredFieldCount,
+  requiredEvidencePromptCount: resultEntryChecklistReport.summary.requiredEvidencePromptCount,
+  requiredStepPromptCount: resultEntryChecklistReport.summary.requiredStepPromptCount,
+  expectedResultPromptCount: resultEntryChecklistReport.summary.expectedResultPromptCount,
+  requiredOutcomeNoteCount: resultEntryChecklistReport.summary.requiredOutcomeNoteCount,
+  completionBlockerReferenceCount: resultEntryChecklistReport.summary.completionBlockerReferenceCount,
+  evidenceToListCount: resultEntryChecklistReport.summary.evidenceToListCount,
+  queueArtifactEvidenceCount: resultEntryChecklistReport.summary.queueArtifactEvidenceCount,
+  captureManifestReadyCommandCount: resultEntryChecklistReport.summary.captureManifestReadyCommandCount,
+  captureManifestMissingArtifactCount: resultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+  defaultCandidateExists: resultEntryChecklistReport.summary.defaultCandidateExists,
+};
 assert.deepEqual(
   capturePhase.captureProvenanceChecklist,
   [
@@ -361,6 +434,17 @@ const sessionLines = [
   `  echo "Result-entry checklist: ${resultEntryChecklist.command}"`,
   `  echo "Result-entry checklist markdown: ${resultEntryChecklist.markdown}"`,
   `  echo "Result-entry checklist report: ${resultEntryChecklist.report}"`,
+  `  echo "Result-entry pending skeleton cases: ${resultEntrySummary.pendingSkeletonCaseCount}"`,
+  `  echo "Result-entry blocked cases: ${resultEntrySummary.blockedResultEntryCaseCount}"`,
+  `  echo "Result-entry required fields to update: ${resultEntrySummary.requiredFieldCount}"`,
+  `  echo "Result-entry required evidence prompts: ${resultEntrySummary.requiredEvidencePromptCount}"`,
+  `  echo "Result-entry required step prompts: ${resultEntrySummary.requiredStepPromptCount}"`,
+  `  echo "Result-entry expected result prompts: ${resultEntrySummary.expectedResultPromptCount}"`,
+  `  echo "Result-entry required outcome notes: ${resultEntrySummary.requiredOutcomeNoteCount}"`,
+  `  echo "Result-entry evidence paths to list: ${resultEntrySummary.evidenceToListCount}"`,
+  `  echo "Result-entry queue artifact paths to list: ${resultEntrySummary.queueArtifactEvidenceCount}"`,
+  `  echo "Result-entry ready capture commands: ${resultEntrySummary.captureManifestReadyCommandCount}"`,
+  `  echo "Result-entry missing capture artifacts: ${resultEntrySummary.captureManifestMissingArtifactCount}"`,
   "  echo \"Use the checklist while filling the completed candidate; it is not completion evidence.\"",
   "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
@@ -468,6 +552,11 @@ assert(
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
+    dryRun.stdout.includes("Result-entry required evidence prompts: 54") &&
+    dryRun.stdout.includes("Result-entry required step prompts: 46") &&
+    dryRun.stdout.includes("Result-entry expected result prompts: 38") &&
+    dryRun.stdout.includes("Result-entry required outcome notes: 44") &&
+    dryRun.stdout.includes("Result-entry missing capture artifacts: 222") &&
     dryRun.stdout.includes("CAPTURE_CASE_ID") &&
     dryRun.stdout.includes("Capture provenance checklist:") &&
     dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
@@ -656,6 +745,7 @@ const report = {
     phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
     resultEntryChecklist,
   },
+  resultEntrySummary,
   commandSummary: {
     prepareCommandCount: prepareCommands.length,
     captureCommandCount: captureCommandsReport.commandCount,
