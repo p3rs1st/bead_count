@@ -22,6 +22,25 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256RepoFile = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const expectedInitReportSourceSnapshotFiles = [
+  "scripts/init-native-manual-result-candidate.ts",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+] as const;
+const assertInitReportSourceSnapshots = (
+  sourceSnapshots: SourceSnapshot[] | undefined,
+  context: string,
+) => {
+  assert(sourceSnapshots, `${context} report must include source snapshots`);
+  assert.deepEqual(
+    sourceSnapshots.map((snapshot) => snapshot.file),
+    expectedInitReportSourceSnapshotFiles,
+    `${context} report source snapshot file list mismatch`,
+  );
+  for (const snapshot of sourceSnapshots) {
+    assert.equal(snapshot.sha256, sha256RepoFile(snapshot.file), `${context} report source snapshot is stale for ${snapshot.file}`);
+  }
+};
 const readSkeleton = () =>
   JSON.parse(readFileSync(SKELETON_PATH, "utf8")) as {
     summary: {
@@ -124,11 +143,13 @@ assert(
 );
 assert(!existsSync(DEFAULT_CANDIDATE_PATH), "missing MANUAL_NATIVE_RESULTS_PATH must not create the default completed candidate");
 const missingPathReport = JSON.parse(readFileSync(missingPathReportPath, "utf8")) as {
+  sourceSnapshots?: SourceSnapshot[];
   passed: boolean;
   status: string;
   candidate: string;
   rejectionReason: string;
 };
+assertInitReportSourceSnapshots(missingPathReport.sourceSnapshots, "missing-path candidate init");
 assert.equal(missingPathReport.passed, false, "missing-path candidate init report must fail");
 assert.equal(missingPathReport.status, "rejected", "missing-path candidate init report must record rejection");
 assert.equal(
@@ -156,11 +177,13 @@ assert(
   "candidate init default target rejection reason mismatch",
 );
 const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
+  sourceSnapshots?: SourceSnapshot[];
   passed: boolean;
   status: string;
   candidate: string;
   rejectionReason: string;
 };
+assertInitReportSourceSnapshots(defaultTargetBlockedReport.sourceSnapshots, "default target blocked candidate init");
 assert.equal(defaultTargetBlockedReport.passed, false, "default target blocked candidate init report must fail");
 assert.equal(defaultTargetBlockedReport.status, "rejected", "default target blocked candidate init report must record rejection");
 assert.equal(
@@ -180,6 +203,7 @@ assert.equal(createResult.status, 0, `candidate init must create a temp candidat
 assert(existsSync(tempCandidatePath), "candidate init must write the temp candidate");
 assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init output must match the skeleton");
 const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
+  sourceSnapshots?: SourceSnapshot[];
   passed: boolean;
   status: string;
   skeleton: string;
@@ -188,6 +212,7 @@ const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
   commands: Record<string, string>;
   limitation: string;
 };
+assertInitReportSourceSnapshots(tempReport.sourceSnapshots, "temp candidate init");
 assert.equal(tempReport.passed, true, "temp candidate init report must pass");
 assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
 assert.equal(tempReport.skeleton, repoRelative(SKELETON_PATH), "temp candidate init report skeleton path mismatch");

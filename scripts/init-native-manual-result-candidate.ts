@@ -21,6 +21,15 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const isDefaultCandidateTarget = () => candidatePath === path.resolve(DEFAULT_CANDIDATE_PATH);
 const readJson = <T>(filePath: string): T => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const buildSourceSnapshots = () =>
+  [
+    "scripts/init-native-manual-result-candidate.ts",
+    "docs/test-cases/native-manual-execution-queue-report.json",
+    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256Path(path.join(process.cwd(), relativePath)),
+  }));
 const defaultCandidateEvidenceGate = () => {
   if (!existsSync(EXECUTION_QUEUE_REPORT_PATH)) {
     return {
@@ -83,16 +92,7 @@ const writeReport = (
   mkdirSync(path.dirname(reportPath), { recursive: true });
   const report = {
     generatedAt: new Date().toISOString(),
-    sourceSnapshots: [
-      {
-        file: "scripts/init-native-manual-result-candidate.ts",
-        sha256: sha256Path(path.join(process.cwd(), "scripts/init-native-manual-result-candidate.ts")),
-      },
-      {
-        file: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-        sha256: sha256Path(SKELETON_PATH),
-      },
-    ],
+    sourceSnapshots: buildSourceSnapshots(),
     passed: fields.passed,
     status,
     skeleton: repoRelative(SKELETON_PATH),
