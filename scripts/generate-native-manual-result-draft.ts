@@ -50,12 +50,15 @@ type ManualPlanReport = {
     files: string[];
   };
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -147,16 +150,17 @@ const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
 const manualPlanReportGate: ManualPlanReportGate = {
   path: path.relative(process.cwd(), PLAN_REPORT_PATH),
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  appSourceFingerprintCurrent:
+    manualPlanReport.appSourceFingerprint.algorithm === "sha256" &&
+    manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint &&
+    JSON.stringify(manualPlanReport.appSourceFingerprint.files) === JSON.stringify([...APP_SOURCE_FINGERPRINT_FILES]),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 
-assert.deepEqual(
-  manualPlanReport.appSourceFingerprint,
-  {
-    algorithm: "sha256",
-    value: currentAppSourceFingerprint,
-    files: [...APP_SOURCE_FINGERPRINT_FILES],
-  },
+assert.equal(
+  manualPlanReportGate.appSourceFingerprintCurrent,
+  true,
   "manual-native-plan-report.json app source fingerprint must be current before generating result-entry drafts",
 );
 assert.equal(

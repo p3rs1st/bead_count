@@ -6587,7 +6587,9 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   passed: boolean;
   draft: string;
@@ -14186,7 +14188,9 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual result draft report must expose the current manual plan report gate",
 );
