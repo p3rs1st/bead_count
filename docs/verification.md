@@ -396,8 +396,11 @@ Generated cases in `scripts/verify-core.ts`:
    - Probes local command availability for `npx expo`, `adb`, `emulator`, and `xcrun`.
    - Probes `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and common Android SDK directories for `platform-tools/adb` and `emulator/emulator` even when they are not on `PATH`.
    - Records whether automated Android or iOS native validation can run from this machine.
+   - Mirrors the current native/manual execution queue status: 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.
+   - Records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands.
+   - Records that `docs/test-cases/manual-native-results.completed-candidate.json` is still absent and that default candidate initialization remains blocked until capture artifacts and canonical notes exist.
    - Saves `docs/test-cases/native-readiness-report.json`.
-   - This does not execute picker, share-sheet, gesture, or responsiveness cases.
+   - This mirrors current native/manual blocker status but does not execute picker, share-sheet, gesture, responsiveness, or visual-review cases.
 
 23. Native unblocker assessment:
    - Checks current `adb devices -l`, configured AVDs, `/dev/kvm`, and emulator acceleration status without launching another emulator.
@@ -492,7 +495,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the QA tooling report before relying on external test-tool availability claims.
    - Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.
    - Records 9 remaining blocker groups while native/manual execution is unavailable: 5 app feature/UX/runtime blockers and 4 testing-coverage blockers derived from those missing native/manual cases.
-   - Exposes a top-level native manual blocker summary with 8 required cases, 239 missing evidence entries, 31 capture commands, 0 ready capture commands, and 191 missing capture artifacts.
+   - Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.
    - Saves `docs/test-cases/completion-audit-report.json`.
 
 ## Manual/UI Test Plan
@@ -501,7 +504,7 @@ These items still need a device, simulator, or direct manual run before final co
 
 The executable plan is saved in `docs/test-cases/manual-native-plan.json`. The execution checklist for a real device or stable simulator is saved in `docs/test-cases/native-manual-runbook.md`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because the available Android emulator evidence still does not allow reliable native interaction. After device execution, update that same results file with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, observations, and passed status for each completed case. For a safer write path, initialize and fill the completed result JSON as a separate candidate, then run `MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply`; the initializer refuses to overwrite files, symlinks, or directories, and the apply helper verifies the candidate with `npm run test:manual-plan` before replacing the live result file and rejects the template, generated draft, candidate skeleton, live result file, symlink or directory candidates, and readiness/apply/queue reports as direct sources. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
-Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
+Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. The readiness report now mirrors the native/manual execution queue and records 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts. It also records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands, while confirming `docs/test-cases/manual-native-results.completed-candidate.json` is absent and default candidate initialization is blocked until capture artifacts and canonical notes exist. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
 Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`. It records that no adb device is currently online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
 

@@ -581,6 +581,21 @@ const expectedVerificationDocSnippets = [
       "Run that preflight once before `NATIVE_SESSION_PHASE=prepare` as the local/session gate, then rerun it after prepare and before capture as the device-readiness gate.",
   },
   {
+    id: "native-readiness-queue-summary",
+    snippet:
+      "Mirrors the current native/manual execution queue status: 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
+  },
+  {
+    id: "native-readiness-recommended-session",
+    snippet:
+      "Records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands.",
+  },
+  {
+    id: "native-readiness-default-candidate-gate",
+    snippet:
+      "Records that `docs/test-cases/manual-native-results.completed-candidate.json` is still absent and that default candidate initialization remains blocked until capture artifacts and canonical notes exist.",
+  },
+  {
     id: "native-handoff-canonical-recommended-session",
     snippet:
       "verifies that the plan, runbook, generated draft, capture helper, session helper, fixture staging, app launch prep, readiness helper, apply helper, local audit, completion audit, and canonical `recommendedSession` sequence agree before a tester-supplied result candidate is applied.",
@@ -18009,7 +18024,7 @@ assert(
 );
 assert(
   verificationDoc.includes(
-    "Exposes a top-level native manual blocker summary with 8 required cases, 239 missing evidence entries, 31 capture commands, 0 ready capture commands, and 191 missing capture artifacts.",
+    "Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
   ),
   "verification doc must describe the current native manual blocker summary",
 );
