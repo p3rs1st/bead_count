@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -136,6 +136,21 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
 const RECOMMENDED_ADB_COMMAND = "adb";
@@ -255,6 +270,15 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const isRepoRelativePath = (value: string) =>
+  value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256File(snapshot.file) === snapshot.sha256,
+  );
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const npmRunScriptNames = (command: string) =>
@@ -280,6 +304,12 @@ const captureLabelFromCommand = (command: string) => {
 
 const packageJson = readJson<PackageJson>("package.json");
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
 const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
@@ -288,6 +318,16 @@ const nativeAppLaunchPrepReport = readJson<BlockedNativeReport>("docs/test-cases
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 
 assert.equal(queueReport.passed, true, "next action report requires a passing execution queue report");
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "next action report requires a sha256 app source fingerprint");
+assert.match(
+  manualPlanReport.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "next action report requires a current 64-character app source fingerprint",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "next action report requires current manual-native-plan-report.json source snapshots before printing execution guidance",
+);
 assert.equal(queueReport.status, "missing_native_manual_evidence", "next action report must preserve missing evidence status");
 assert.equal(queueReport.manualCasesStillRequired, true, "next action report must keep manual cases required");
 assert.equal(queueReport.nextActions.length, queueReport.totals.nextActionCount, "next action count must match queue totals");
@@ -511,6 +551,7 @@ const recommendedSession = {
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
+  manualPlanReport: manualPlanReportGate,
   passed: true,
   status: queueReport.status,
   currentBlockers: {

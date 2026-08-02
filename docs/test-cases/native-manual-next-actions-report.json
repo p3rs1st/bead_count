@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:36:02.590Z",
+  "generatedAt": "2026-08-02T18:43:27.600Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "0b142aa810f8c8f130b186501fab8e965852b23af83fd42c14b8a1ebf6249691"
+      "sha256": "6760a20bb066df8e7b1b7fe0f0af21472e02e476aa42e15b6ca432931c4313bd"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,33 +19,54 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "688f257625b3f04aeada56bbdbe61b68f3693d28866f5a50faf03281ffd06f87"
+      "sha256": "75b096ab7cfb7e1196d41f7a84bacc6e1ea1ee7317be0eff4f518d18785171da"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "264b728758468a8b140e8b3ca266615af92a54b1ca06921711264fccd0efe974"
+      "sha256": "a009559d8276295a3c7ff1f9a17eee056b446fb0969377bc883c4651aa7ecd64"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "045e8c7d8beb20617c6ec2f3c7e2d4df6839f79bf36b258f94c04996791648b4"
+      "sha256": "5e58dceb5238916740b949c6999a98f307d94a975a3d303e8b6cfc64987682ea"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "8760b9e42d08a8820ba6fdd44faf5aab1154ccbeb4e746869a71a2cd516d6a8b"
+      "sha256": "ab9c823bb70f99ad52eaa2784fb8efd5cff4c68c698f20546079dcab07f80131"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "816ad1795dd9f6f6786b525815ecdb0ee590de91006cfe57908518412a66c1e3"
+      "sha256": "4132316ba717ad6c03a753d2eb980afa51a9dd0be6dd7b9e95d9a657723021b7"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d034f8824712624eb9742c75bb74c70d0863af9e37e8f361a62d00600f34a8c9"
+      "sha256": "81bb2e2de84779cd68d82b8b2ac12d4259a7e703c73b4a025ee33c5950d3d99b"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9e8f91becbcc96bfbaff15c984514d3e032ffc0997549144f75b110f784f4187"
+      "sha256": "6747d51f873eebc60b8d11f51de246bb9a65890416d6f83457bc13977b34b886"
     }
   ],
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
+  },
   "passed": true,
   "status": "missing_native_manual_evidence",
   "currentBlockers": {

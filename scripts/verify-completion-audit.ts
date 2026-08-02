@@ -5365,6 +5365,11 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   readText("docs/test-cases/native-manual-capture-commands-report.json"),
 ) as {
   sourceSnapshots: SourceSnapshot[];
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   passed: boolean;
   status: string;
   script: {
@@ -6141,6 +6146,11 @@ const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native
 };
 const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/native-manual-next-actions-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   passed: boolean;
   status: string;
   currentBlockers: {
@@ -11397,6 +11407,15 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualCaptureCommandsSourceSnapshotFiles,
 );
 assert.equal(nativeManualCaptureCommandsReport.passed, true, "native manual capture commands report must pass");
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual capture commands report must expose the current manual plan report gate",
+);
 assert.equal(
   nativeManualCaptureCommandsReport.status,
   nativeManualExecutionQueueReport.status,
@@ -15525,6 +15544,15 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualNextActionsSourceSnapshotFiles,
 );
 assert.equal(nativeManualNextActionsReport.passed, true, "native manual next-actions report must pass");
+assert.deepEqual(
+  nativeManualNextActionsReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual next-actions report must expose the current manual plan report gate",
+);
 assert.equal(
   nativeManualNextActionsReport.status,
   nativeManualExecutionQueueReport.status,
