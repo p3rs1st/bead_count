@@ -74,6 +74,11 @@ type SessionScriptReport = {
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
     phases: string[];
+    appSourceFingerprint: {
+      algorithm: "sha256";
+      value: string;
+      files: string[];
+    };
   };
   commandSummary: {
     prepareCommandCount: number;
@@ -221,6 +226,14 @@ type DirectBuildReport = {
   };
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
 const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
@@ -233,6 +246,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -251,6 +265,7 @@ const assertions = [
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
+  "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
@@ -307,6 +322,7 @@ const appLaunchPrepReport = readJson<AppLaunchPrepReport>("docs/test-cases/nativ
 const deviceEvidenceReport = readJson<DeviceEvidenceReport>("docs/test-cases/native-device-evidence-report.json");
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const directBuildReport = readJson<DirectBuildReport>("docs/test-cases/native-direct-build-attempt-report.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 
 assert.equal(packageJson.scripts["test:native-manual-session-script"], "tsx scripts/verify-native-manual-session-script.ts");
 assert.equal(packageJson.scripts["test:native-manual-session-preflight"], "tsx scripts/verify-native-manual-session-preflight.ts");
@@ -318,6 +334,16 @@ assert.equal(appLaunchPrepReport.passed, true, "session preflight requires a gen
 assert.equal(deviceEvidenceReport.passed, true, "session preflight requires a generated device evidence report");
 assert.equal(cleanStateReport.passed, true, "session preflight requires a passing clean-state report");
 assert.equal(directBuildReport.passed, true, "session preflight requires a passing native direct build report");
+assert.deepEqual(
+  sessionScriptReport.script.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "session preflight requires session script app source fingerprint to match manual plan report",
+);
+assert.match(
+  manualPlanReport.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "session preflight requires a concrete sha256 app source fingerprint",
+);
 assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
 assert.equal(
   sessionScriptReport.resultEntrySummary.status,
@@ -697,6 +723,11 @@ const report = {
       runnable: adbBootstrapProbe.status === 0 && /Android Debug Bridge version/.test(adbBootstrapProbe.stdout),
     },
   },
+  appSourceFingerprint: {
+    ...manualPlanReport.appSourceFingerprint,
+    sourceReport: "docs/test-cases/manual-native-plan-report.json",
+    sessionScriptMatchesManualPlan: true,
+  },
   sessionCommands: nextActionsReport.recommendedSession,
   resultEntrySummary: sessionScriptReport.resultEntrySummary,
   resultCandidateSafety: {
@@ -754,6 +785,7 @@ const report = {
       androidSdkPathBootstrap: sessionScriptReport.script.androidSdkPathBootstrap,
       recommendedAdbCommand: sessionScriptReport.script.recommendedAdbCommand,
       recommendedAdbCommandSource: sessionScriptReport.script.recommendedAdbCommandSource,
+      appSourceFingerprint: sessionScriptReport.script.appSourceFingerprint,
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
@@ -855,6 +887,15 @@ assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep AP
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
 assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");
 assert.deepEqual(report.sessionCommands, nextActionsReport.recommendedSession, "session preflight must mirror next-actions session commands");
+assert.deepEqual(
+  report.appSourceFingerprint,
+  {
+    ...manualPlanReport.appSourceFingerprint,
+    sourceReport: "docs/test-cases/manual-native-plan-report.json",
+    sessionScriptMatchesManualPlan: true,
+  },
+  "session preflight must expose the current app source fingerprint gate",
+);
 assert.deepEqual(
   report.resultEntrySummary,
   {

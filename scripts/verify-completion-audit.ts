@@ -1332,6 +1332,7 @@ const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -1350,6 +1351,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
+  "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
@@ -1362,6 +1364,7 @@ const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -1374,6 +1377,7 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-ungated-session-shell-capture",
   "reject-ungated-session-shell-finalize",
   "reject-stale-next-actions-session-sequence",
+  "reject-stale-session-app-source-fingerprint",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
   "reject-created-default-candidate-file",
@@ -1383,6 +1387,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
   "session preflight negative verifier rejects a stale next-actions session command sequence",
+  "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -5582,6 +5587,13 @@ const nativeManualSessionPreflightReport = JSON.parse(
       runnable: boolean;
     };
   };
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+    sourceReport: string;
+    sessionScriptMatchesManualPlan: boolean;
+  };
   sessionCommands: {
     helper: {
       file: string;
@@ -5694,26 +5706,31 @@ const nativeManualSessionPreflightReport = JSON.parse(
       };
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
+      appSourceFingerprint: {
+        algorithm: "sha256";
+        value: string;
+        files: string[];
+      };
       prepareCommandCount: number;
       captureCommandCount: number;
       finalizationCommandCount: number;
-    resultEntrySummary: {
-      status: string;
-      caseCount: number;
-      pendingSkeletonCaseCount: number;
-      blockedResultEntryCaseCount: number;
-      requiredFieldCount: number;
-      requiredEvidencePromptCount: number;
-      requiredStepPromptCount: number;
-      expectedResultPromptCount: number;
-      requiredOutcomeNoteCount: number;
-      completionBlockerReferenceCount: number;
-      evidenceToListCount: number;
-      queueArtifactEvidenceCount: number;
-      captureManifestReadyCommandCount: number;
-      captureManifestMissingArtifactCount: number;
-      defaultCandidateExists: boolean;
-    };
+      resultEntrySummary: {
+        status: string;
+        caseCount: number;
+        pendingSkeletonCaseCount: number;
+        blockedResultEntryCaseCount: number;
+        requiredFieldCount: number;
+        requiredEvidencePromptCount: number;
+        requiredStepPromptCount: number;
+        expectedResultPromptCount: number;
+        requiredOutcomeNoteCount: number;
+        completionBlockerReferenceCount: number;
+        evidenceToListCount: number;
+        queueArtifactEvidenceCount: number;
+        captureManifestReadyCommandCount: number;
+        captureManifestMissingArtifactCount: number;
+        defaultCandidateExists: boolean;
+      };
       parserNegativeChecks: Array<{
         name: string;
         exitCode: number | null;
@@ -12241,6 +12258,15 @@ assert.deepEqual(
   "native manual session preflight bootstrapped adb probe must not emit stderr",
 );
 assert.deepEqual(
+  nativeManualSessionPreflightReport.appSourceFingerprint,
+  {
+    ...manualPlanReport.appSourceFingerprint,
+    sourceReport: "docs/test-cases/manual-native-plan-report.json",
+    sessionScriptMatchesManualPlan: true,
+  },
+  "native manual session preflight must expose the current app source fingerprint gate",
+);
+assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands,
   nativeManualNextActionsReport.recommendedSession,
   "native manual session preflight session commands must mirror next-actions report",
@@ -12364,6 +12390,7 @@ assert.deepEqual(
     androidSdkPathBootstrap: nativeManualSessionScriptReport.script.androidSdkPathBootstrap,
     recommendedAdbCommand: nativeManualSessionScriptReport.script.recommendedAdbCommand,
     recommendedAdbCommandSource: nativeManualSessionScriptReport.script.recommendedAdbCommandSource,
+    appSourceFingerprint: nativeManualSessionScriptReport.script.appSourceFingerprint,
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,

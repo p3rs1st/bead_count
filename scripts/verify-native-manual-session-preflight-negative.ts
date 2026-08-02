@@ -35,6 +35,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -47,6 +48,7 @@ const assertions = [
   "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
   "session preflight negative verifier rejects a stale next-actions session command sequence",
+  "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -210,6 +212,23 @@ try {
 
   negativeCases.push(
     runNegativeCase(
+      "reject-stale-session-app-source-fingerprint",
+      "docs/test-cases/native-manual-session-script-report.json",
+      "session preflight requires session script app source fingerprint to match manual plan report",
+      () => {
+        const report = readJson<any>(SESSION_SCRIPT_REPORT);
+        assert(
+          /^[a-f0-9]{64}$/.test(report.script?.appSourceFingerprint?.value ?? ""),
+          "session script report must contain app source fingerprint before mutation",
+        );
+        report.script.appSourceFingerprint.value = "0".repeat(64);
+        writeJson(SESSION_SCRIPT_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
       "reject-stale-fixture-hash",
       "docs/test-cases/native-fixture-staging-report.json",
       "local fixture inputs must match the fixture staging report",
@@ -303,10 +322,10 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 7, "session preflight negative verifier must cover every planned negative case");
+assert.equal(report.caseCount, 8, "session preflight negative verifier must cover every planned negative case");
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true, true, true, true, true],
+  [true, true, true, true, true, true, true, true],
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(
