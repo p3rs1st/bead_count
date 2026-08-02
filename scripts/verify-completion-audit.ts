@@ -18024,7 +18024,7 @@ assert(
 );
 assert(
   verificationDoc.includes(
-    "Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
+    "Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
   ),
   "verification doc must describe the current native manual blocker summary",
 );
