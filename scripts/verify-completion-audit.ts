@@ -12847,7 +12847,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-blocked-runtime-language" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed observations still describe a blocker/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover passed evidence with blocked runtime language",
 );
@@ -14162,7 +14164,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-blocked-runtime-language" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed observations still describe a blocker/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover passed evidence with blocked runtime language",
 );

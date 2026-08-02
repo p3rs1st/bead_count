@@ -186,9 +186,7 @@ const writePassedAllSummaryTraceabilityFixture = (
     if (!Array.isArray(result.evidence) || result.evidence.length === 0) {
       result.evidence = ["docs/test-cases/manual-native-plan.json"];
     }
-    if (typeof result.observations !== "string" || !result.observations.trim()) {
-      result.observations = "Passed summary traceability negative verification fixture.";
-    }
+    result.observations = "Passed summary traceability fixture records completed native result details for summary alignment checks.";
   }
   mutateSummary(liveResults.summary);
   writeManualResultsFixture(candidatePath, liveResults);
@@ -1421,8 +1419,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-blocked-runtime-language",
     candidatePath: passedWithBlockedRuntimeLanguageCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed observations still describe a blocker/,
+    expectedError: /candidate result native-pattern-generated-grid passed observations still describe a blocker/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualBlockedRuntimeLanguageFixture(passedWithBlockedRuntimeLanguageCandidatePath);

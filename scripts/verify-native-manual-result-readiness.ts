@@ -199,6 +199,10 @@ const deriveOverallStatus = (statuses: string[]) =>
         : "passed";
 const PASSED_SUMMARY_BLOCKED_LANGUAGE =
   /blocked|pending|cannot execute|could not execute|no real-device evidence|no adb device|FallbackHome|ANR|not usable|仍.*阻塞|无法执行|未完成/i;
+const PASSED_RESULT_OBSERVATIONS_BLOCKED_LANGUAGE =
+  /blocked|pending|cannot execute|could not execute|仍.*阻塞|无法执行|未完成/i;
+const PASSED_RESULT_ENVIRONMENT_BLOCKED_LANGUAGE =
+  /no real-device evidence|no adb device|FallbackHome|ANR|not usable/i;
 const passedEnvironmentCoverageError = (caseId: string, environment: string) => {
   if (!/com\.anonymous\.bead_count/.test(environment)) {
     return `${caseId} passed environment must include app package com.anonymous.bead_count`;
@@ -358,6 +362,19 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     }
     if (typeof resultRecord.observations !== "string" || !resultRecord.observations.trim()) {
       return `candidate result ${resultRecord.caseId} must include non-empty observations`;
+    }
+    if (
+      resultRecord.status === "passed" &&
+      PASSED_RESULT_OBSERVATIONS_BLOCKED_LANGUAGE.test(resultRecord.observations)
+    ) {
+      return `candidate result ${resultRecord.caseId} passed observations still describe a blocker`;
+    }
+    if (
+      resultRecord.status === "passed" &&
+      typeof resultRecord.environment === "string" &&
+      PASSED_RESULT_ENVIRONMENT_BLOCKED_LANGUAGE.test(resultRecord.environment)
+    ) {
+      return `candidate result ${resultRecord.caseId} passed environment still describes blocked runtime evidence`;
     }
   }
   for (const caseId of completionBlockersByCase.keys()) {
