@@ -502,7 +502,8 @@ const steps: Step[] = [
   {
     id: "native-readiness",
     command: "npm run test:native-readiness",
-    purpose: "Record whether this machine can launch native simulator or real-device validation.",
+    purpose:
+      "Record native launch readiness and mirror the native/manual queue, recommended device-session sequence, and completed-candidate gate.",
     requiredArtifacts: ["docs/test-cases/native-readiness-report.json"],
   },
 ];
