@@ -154,6 +154,7 @@ const sourceSnapshotPaths = [
 const assertions = [
   "next action report preserves the generated native/manual execution queue case order",
   "every capture command in the next action report comes from the generated queue",
+  "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -172,6 +173,36 @@ const resultEntryChecklist = {
   purpose:
     "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply.",
 } as const;
+const requiredCaseIds = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-excel-import",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+] as const;
+const completionBlockerCaseIdsByRequirement: Record<string, Array<(typeof requiredCaseIds)[number]>> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...requiredCaseIds],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...requiredCaseIds],
+  "测试所有功能": [...requiredCaseIds],
+  "测试所有 UI": [...requiredCaseIds],
+  "测试用例尽可能覆盖": [...requiredCaseIds],
+};
+const completionBlockerRequirementsByCaseId = requiredCaseIds.reduce(
+  (requirementsByCase, caseId) => ({
+    ...requirementsByCase,
+    [caseId]: Object.entries(completionBlockerCaseIdsByRequirement)
+      .filter(([, caseIds]) => caseIds.includes(caseId))
+      .map(([requirement]) => requirement),
+  }),
+  {} as Record<(typeof requiredCaseIds)[number], string[]>,
+);
 const sessionCommands = [
   {
     phase: "plan",
@@ -366,6 +397,8 @@ const cases = queueReport.nextActions.map((action) => {
   return {
     id: action.id,
     category: action.category,
+    completionBlockersCoveredWhenPassed:
+      completionBlockerRequirementsByCaseId[action.id as (typeof requiredCaseIds)[number]] ?? [],
     readyForResultEntry: action.readyForResultEntry,
     missingEvidenceCount: action.missingEvidenceCount,
     missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,

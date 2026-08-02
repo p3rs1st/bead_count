@@ -1401,6 +1401,7 @@ const expectedNativeManualNextActionsSourceSnapshotFiles = [
 const expectedNativeManualNextActionsAssertions = [
   "next action report preserves the generated native/manual execution queue case order",
   "every capture command in the next action report comes from the generated queue",
+  "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -5772,6 +5773,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       cases: Array<{
         id: string;
         category: string;
+        completionBlockersCoveredWhenPassed: string[];
         readyForResultEntry: string;
         missingEvidenceCount: number;
         missingRequiredEvidenceCount: number;
@@ -13867,14 +13869,29 @@ assert.deepEqual(
   nativeManualExecutionQueueReport.nextActions.map((action) => action.id),
   "native manual next-actions case order must mirror execution queue next actions",
 );
+const expectedNextActionCompletionBlockerCaseIdsByRequirement: Record<string, string[]> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...expectedNativeDeviceCaseIds],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...expectedNativeDeviceCaseIds],
+  "测试所有功能": [...expectedNativeDeviceCaseIds],
+  "测试所有 UI": [...expectedNativeDeviceCaseIds],
+  "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
+};
 for (const manualCase of nextActionCapturePhase.cases) {
   const queueAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === manualCase.id);
   assert(queueAction, `${manualCase.id} next action must match an execution queue action`);
+  const expectedCompletionBlockersCoveredWhenPassed = Object.entries(expectedNextActionCompletionBlockerCaseIdsByRequirement)
+    .filter(([, caseIds]) => caseIds.includes(manualCase.id))
+    .map(([requirement]) => requirement);
   assert.deepEqual(
     manualCase,
     {
       id: queueAction.id,
       category: queueAction.category,
+      completionBlockersCoveredWhenPassed: expectedCompletionBlockersCoveredWhenPassed,
       readyForResultEntry: queueAction.readyForResultEntry,
       missingEvidenceCount: queueAction.missingEvidenceCount,
       missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,
@@ -13889,6 +13906,10 @@ for (const manualCase of nextActionCapturePhase.cases) {
       notesTemplate: queueAction.notesTemplate,
     },
     `${manualCase.id} next action summary must mirror the execution queue action`,
+  );
+  assert(
+    manualCase.completionBlockersCoveredWhenPassed.length > 0,
+    `${manualCase.id} next action must expose which completion blockers it can close after passing`,
   );
 }
 const nextActionFinalizePhase = nativeManualNextActionsReport.recommendedSequence[3];
