@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T04:39:56.230Z",
+  "generatedAt": "2026-08-02T04:50:43.919Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "1bf20bf857113ae37b9b12ea0d58c0c5144286625f1d319a42a759ef3fd11e91"
+      "sha256": "728e19ad6b0cc357cd18d4cee94800f1e5501f922a152303364ef3fc92247622"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "c2d0c671b840c64654c4129ff35ce56265bb1ce495b01bad9ab8e4f8ab7a6565"
+      "sha256": "232b42c8a42afd7dd569d8b7423668c94a8e07f10c61e307f6e17161b7fb4f5c"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "33308baad35e8b46231095056430e90b515b388615b5cdec59f94512c4dd8037"
+      "sha256": "64a60f1b79d341367a8b242eb0f398e5327f4b1ff0fb7104a7f8b396725d272f"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "9a2cf15a8b823496ee4a41b9a8bca9d727641391e7ee230c5fbb31cfb4a29c25"
+      "sha256": "83caae8c22e5bf5df901afbc910459ecb3d1f34cf632244b6ac9d3a0b1407610"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "b326bbced45edf5b41053c5f61061a063ecea4dcb6edef53dd7513aad6d473b8"
+      "sha256": "bc688a567dedd2af04ef7e57530b60122a118da8b018e9f582361f0916464831"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a3aa1c64862dd6f0e7727fe8b6d051d8477982346dbd55d72b997a82b2b1cb4d"
+      "sha256": "b2e0845694e9a867abfb2bec96b0caa11f055425d310552a66fffc2cae48b3da"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -463,6 +463,7 @@
       "reject-missing-result-executed-at",
       "reject-non-string-result-executed-at",
       "reject-blank-result-executed-at",
+      "reject-malformed-result-executed-at",
       "reject-missing-result-environment",
       "reject-non-string-result-environment",
       "reject-blank-result-environment",

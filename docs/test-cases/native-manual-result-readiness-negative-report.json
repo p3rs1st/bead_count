@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T04:39:41.922Z",
+  "generatedAt": "2026-08-02T04:50:29.605Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "9a2cf15a8b823496ee4a41b9a8bca9d727641391e7ee230c5fbb31cfb4a29c25"
+      "sha256": "83caae8c22e5bf5df901afbc910459ecb3d1f34cf632244b6ac9d3a0b1407610"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "33308baad35e8b46231095056430e90b515b388615b5cdec59f94512c4dd8037"
+      "sha256": "64a60f1b79d341367a8b242eb0f398e5327f4b1ff0fb7104a7f8b396725d272f"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 98,
+  "caseCount": 99,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -982,6 +982,30 @@
       "signal": null,
       "expectedError": "candidate result native-pattern-generated-grid must include non-empty executedAt",
       "matchedError": "candidate result native-pattern-generated-grid must include non-empty executedAt",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-malformed-result-executed-at",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/malformed-result-executed-at-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid executedAt must be an ISO-like timestamp",
+      "matchedError": "candidate result native-pattern-generated-grid executedAt must be an ISO-like timestamp",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",

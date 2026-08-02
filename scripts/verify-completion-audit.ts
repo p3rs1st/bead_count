@@ -12361,6 +12361,7 @@ const requiredReadinessNegativeCases = [
   "reject-missing-result-executed-at",
   "reject-non-string-result-executed-at",
   "reject-blank-result-executed-at",
+  "reject-malformed-result-executed-at",
   "reject-missing-result-environment",
   "reject-non-string-result-environment",
   "reject-blank-result-environment",
@@ -12622,6 +12623,16 @@ for (const [caseId, fieldName, description] of [
     `native manual result readiness negative report must cover result entries with ${description}`,
   );
 }
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-malformed-result-executed-at" &&
+      /candidate result native-pattern-generated-grid executedAt must be an ISO-like timestamp/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover result entries with malformed executedAt",
+);
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
@@ -13592,6 +13603,7 @@ const requiredApplyNegativeCases = [
   "reject-missing-result-executed-at",
   "reject-non-string-result-executed-at",
   "reject-blank-result-executed-at",
+  "reject-malformed-result-executed-at",
   "reject-missing-result-environment",
   "reject-non-string-result-environment",
   "reject-blank-result-environment",
@@ -13854,6 +13866,16 @@ for (const [caseId, fieldName, description] of [
     `native manual result apply negative report must cover result entries with ${description}`,
   );
 }
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-malformed-result-executed-at" &&
+      /candidate result native-pattern-generated-grid executedAt must be an ISO-like timestamp/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover result entries with malformed executedAt",
+);
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>

@@ -227,6 +227,7 @@ const blankResultTesterCandidatePath = path.join(TEMP_DIR, "blank-result-tester-
 const missingResultExecutedAtCandidatePath = path.join(TEMP_DIR, "missing-result-executed-at-candidate.json");
 const nonStringResultExecutedAtCandidatePath = path.join(TEMP_DIR, "non-string-result-executed-at-candidate.json");
 const blankResultExecutedAtCandidatePath = path.join(TEMP_DIR, "blank-result-executed-at-candidate.json");
+const malformedResultExecutedAtCandidatePath = path.join(TEMP_DIR, "malformed-result-executed-at-candidate.json");
 const missingResultEnvironmentCandidatePath = path.join(TEMP_DIR, "missing-result-environment-candidate.json");
 const nonStringResultEnvironmentCandidatePath = path.join(TEMP_DIR, "non-string-result-environment-candidate.json");
 const blankResultEnvironmentCandidatePath = path.join(TEMP_DIR, "blank-result-environment-candidate.json");
@@ -907,6 +908,16 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeMalformedResultFixture(blankResultExecutedAtCandidatePath, (results) => {
         (results[0] as Record<string, unknown>).executedAt = " ";
+      });
+    },
+  },
+  {
+    id: "reject-malformed-result-executed-at",
+    candidatePath: malformedResultExecutedAtCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid executedAt must be an ISO-like timestamp/,
+    prepare: () => {
+      writeMalformedResultFixture(malformedResultExecutedAtCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).executedAt = "2026/07/30 00:00:00";
       });
     },
   },

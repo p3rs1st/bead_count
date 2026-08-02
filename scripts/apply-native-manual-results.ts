@@ -248,6 +248,7 @@ const hasPlaceholderText = (value: unknown): boolean => {
   }
   return false;
 };
+const isIsoLikeTimestamp = (value: string) => !Number.isNaN(Date.parse(value)) && /\d{4}-\d{2}-\d{2}T/.test(value);
 const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
     return "candidate must be a manual native result object";
@@ -324,6 +325,13 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
       (typeof resultRecord.executedAt !== "string" || !resultRecord.executedAt.trim())
     ) {
       return `candidate result ${resultRecord.caseId} must include non-empty executedAt`;
+    }
+    if (
+      resultRecord.status !== "pending" &&
+      typeof resultRecord.executedAt === "string" &&
+      !isIsoLikeTimestamp(resultRecord.executedAt)
+    ) {
+      return `candidate result ${resultRecord.caseId} executedAt must be an ISO-like timestamp`;
     }
     if (
       resultRecord.status !== "pending" &&
