@@ -482,7 +482,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the Web UI run report before relying on fresh Playwright Web UI execution.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
-   - Verifies the native readiness report before relying on environment capability claims.
+   - Verifies the native readiness report before relying on environment capability, native/manual queue, recommended session, or completed-candidate gate claims.
    - Verifies the native unblocker report before relying on current local blocker claims.
    - Verifies the native device evidence report before relying on connected-device artifact claims.
    - Verifies the native manual handoff report before relying on the runbook, draft, capture, fixture staging, and safe apply chain.

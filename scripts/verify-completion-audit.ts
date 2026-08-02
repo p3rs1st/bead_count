@@ -16457,7 +16457,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-unblocker-report.json records that no adb device is online, hardware-accelerated emulator execution is unavailable, and prior package-reuse/quick-capture probes did not yield usable app UI",
       "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base device/app artifacts for manual picker evidence",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
-      "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
+      "docs/test-cases/native-readiness-report.json records native launch readiness plus the native/manual queue, recommended device-session sequence, and completed-candidate gate",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
     ],
     artifacts: [
@@ -16572,7 +16572,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base device/app artifacts for backup/share-sheet evidence",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
-      "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
+      "docs/test-cases/native-readiness-report.json records native launch readiness plus the native/manual queue, recommended device-session sequence, and completed-candidate gate",
       "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases",
     ],
     artifacts: [
@@ -16624,7 +16624,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that a quick UI capture probe got am start and screencap evidence but still lacked usable app UI or responsiveness validation",
       "docs/test-cases/native-unblocker-report.json records that current local native execution still needs a KVM-capable host or real Android device",
       "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base runtime artifacts before manual responsiveness testing",
-      "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
+      "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here and mirrors the remaining native/manual responsiveness evidence queue",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
     artifacts: [
@@ -16672,7 +16672,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that a quick UI capture probe produced a mostly dark screenshot rather than usable bead_count screens",
       "docs/test-cases/native-unblocker-report.json records that no current local device/emulator path can produce the remaining native visual/gesture evidence",
       "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base screenshot and foreground artifacts for native visual/gesture review",
-      "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
+      "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here and mirrors the remaining native/manual visual evidence queue",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
     artifacts: [
@@ -16709,7 +16709,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/web-visual-review.json stores Web visual review notes",
       "docs/test-cases/native-file-helper-report.json stores native-style file URI helper verification",
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
-      "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
+      "docs/test-cases/native-readiness-report.json stores current native validation readiness, native/manual blocker counts, recommended session commands, and completed-candidate gate state",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
       "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, recommended-port boot-incomplete evidence, and quick screenshot non-usable-UI evidence",
