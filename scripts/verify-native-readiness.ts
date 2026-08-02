@@ -34,6 +34,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
 ] as const;
 
 const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
@@ -285,6 +286,12 @@ const nativeManualNextActionsReport = readJson<{
     recommendedConnectedDeviceSequence: string[];
     guardedAllInOneCommand: string;
     preflightCommand: string;
+    resultEntryChecklist: {
+      command: string;
+      markdown: string;
+      report: string;
+      purpose: string;
+    };
   };
 }>("docs/test-cases/native-manual-next-actions-report.json");
 const nativeManualResultCandidateInitReport = readJson<{
@@ -297,6 +304,18 @@ const nativeManualResultCandidateInitReport = readJson<{
     applyCommand: string;
   };
 }>("docs/test-cases/native-manual-result-candidate-init-report.json");
+const nativeManualResultEntryChecklistReport = readJson<{
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    resultEntryAidOnly: boolean;
+    connectsToDevice: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
+}>("docs/test-cases/native-manual-result-entry-checklist-report.json");
 
 const requiredNativeDependencies = [
   "expo",
@@ -501,6 +520,8 @@ const report = {
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
     guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    resultEntryChecklist: nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
+    resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     candidateCommands: nativeManualResultCandidateInitReport.commands,
   },
   blockers,

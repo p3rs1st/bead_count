@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T21:15:03.239Z",
+  "generatedAt": "2026-08-02T21:21:42.211Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "acd630209b2217af8e0e5ceb8c65a2e56c5eb95425747acd4e5586a7d614f1a9"
+      "sha256": "cc1062b358157d6ff2987248e8f0fc6e1af2b9c99ba73b9ad0cb86b5774030eb"
     },
     {
       "file": "package.json",
@@ -15,23 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "04beaf75a6a7f38802bb513a826037efd5abbc1e9ff6d89dbe0ce610ebefaf14"
+      "sha256": "6d5901dd2a9fcae19412d0768ac37bf5c997bf2fe4c74ba6359f7901d20e52f3"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "f8e26541cbfb375b46759b604b27da29e714411b190835bd592cf44c7b92efe5"
+      "sha256": "e3938e808a5ca88a77b4dda9ba078c80310bd61aba7ece41c3b22b5f70f5c492"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "32882eb55f59cfc2d450fd2aa8f28d1ec7b1309261edf0ebc1b7ea804faae6e7"
+      "sha256": "fef1a93d63eab629e7816cba52f40382ef796ae7fa48c8820e0e6327be6b30f8"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b4c4797914e7aae460806a8eb26a7a1e8a91fde0bfc70c60a553dce55eb6d1a5"
+      "sha256": "65d850d288b763733d6f625892131ed8cba0aeedb1291d56ece4ab159827e18c"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "c8a9c95ac4b0c70d150ec1c7cfb54bf1ea14f4bbf8d9b071137ea74c52671396"
+      "sha256": "7f2aab54557dbcbecee1ab39b74ced8a503e46a8f424aebbac749f6374cd7bc8"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "sha256": "6621a7beb2cb05fdf1fb48285357f05995740f2f05ec605a0d8f7611a30fade4"
     }
   ],
   "automatedNativeReady": false,
@@ -606,6 +610,22 @@
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
     ],
     "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "resultEntryChecklist": {
+      "command": "npm run test:native-manual-result-entry-checklist",
+      "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
+      "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    },
+    "resultEntryCompletionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    },
     "candidateCommands": {
       "initCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",

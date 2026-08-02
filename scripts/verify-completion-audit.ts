@@ -2178,6 +2178,7 @@ const expectedNativeReadinessSourceSnapshotFiles = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
+  "docs/test-cases/native-manual-result-entry-checklist-report.json",
 ] as const;
 const expectedAndroidEmulatorProbeSourceSnapshotFiles = [
   "scripts/verify-android-emulator-probe.ts",
@@ -4354,6 +4355,22 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     preflightCommand: string;
     recommendedConnectedDeviceSequence: string[];
     guardedAllInOneCommand: string;
+    resultEntryChecklist: {
+      command: string;
+      markdown: string;
+      report: string;
+      purpose: string;
+    };
+    resultEntryCompletionBoundary: {
+      isCompletionEvidence: boolean;
+      resultEntryAidOnly: boolean;
+      connectsToDevice: boolean;
+      collectsNativeEvidence: boolean;
+      createsOrAppliesCompletedCandidate: boolean;
+      editsLiveManualResults: boolean;
+      requiresRealNativeManualEvidence: boolean;
+      blockedUntil: string;
+    };
     candidateCommands: {
       initCommand: string;
       readinessCommand: string;
@@ -17011,9 +17028,26 @@ assert.deepEqual(
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
     guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    resultEntryChecklist: nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
+    resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     candidateCommands: nativeManualResultCandidateInitReport.commands,
   },
   "native readiness recommended native/manual session must mirror next-actions and candidate init reports",
+);
+assert.deepEqual(
+  nativeReadinessReport.recommendedNativeManualSession.resultEntryChecklist,
+  nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
+  "native readiness recommended session must expose result-entry checklist artifacts",
+);
+assert.deepEqual(
+  nativeReadinessReport.recommendedNativeManualSession.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native readiness recommended session must expose result-entry completion boundary",
+);
+assert.equal(
+  nativeReadinessReport.recommendedNativeManualSession.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native readiness recommended session must not treat result-entry checklist as completion evidence",
 );
 assert(
   nativeReadinessReport.blockers.some((blocker) => blocker.area === "native-manual-evidence"),
