@@ -37,12 +37,14 @@ type AppSourceFingerprint = {
 type ManualPlanReport = {
   appSourceFingerprint: AppSourceFingerprint;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: AppSourceFingerprint;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 type RunResult = {
@@ -765,6 +767,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   path: path.relative(process.cwd(), PLAN_REPORT_PATH),
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
@@ -1083,6 +1086,7 @@ assert.deepEqual(
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native case capture report must expose the current manual plan report gate",
 );

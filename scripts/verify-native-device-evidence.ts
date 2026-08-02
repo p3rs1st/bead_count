@@ -42,12 +42,14 @@ type AppSourceFingerprint = {
 type ManualPlanReport = {
   appSourceFingerprint: AppSourceFingerprint;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: AppSourceFingerprint;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 type NativeDeviceEvidenceReport = {
@@ -338,6 +340,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 assert.deepEqual(
   appSourceFingerprint,
@@ -681,6 +684,7 @@ assert.deepEqual(
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native device evidence report must expose the current manual plan report gate",
 );

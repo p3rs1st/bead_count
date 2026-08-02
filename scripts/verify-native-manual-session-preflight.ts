@@ -192,6 +192,7 @@ type DeviceEvidenceReport = {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   adb: {
     onlineDeviceCount: number;
@@ -244,6 +245,7 @@ type DirectBuildReport = {
 type ManualPlanReport = {
   appSourceFingerprint: AppSourceFingerprint;
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
@@ -251,6 +253,7 @@ type ManualPlanReportGate = {
   appSourceFingerprint: AppSourceFingerprint;
   appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -383,6 +386,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
   appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 
 assert.equal(packageJson.scripts["test:native-manual-session-script"], "tsx scripts/verify-native-manual-session-script.ts");
@@ -425,6 +429,7 @@ assert.deepEqual(
     path: manualPlanReportGate.path,
     appSourceFingerprint: manualPlanReportGate.appSourceFingerprint,
     sourceSnapshotsCurrent: manualPlanReportGate.sourceSnapshotsCurrent,
+    manualCompletionAchieved: manualPlanReportGate.manualCompletionAchieved,
   },
   "session preflight requires device evidence to expose the current manual plan report gate",
 );

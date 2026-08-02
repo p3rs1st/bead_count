@@ -4812,6 +4812,7 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   passed: boolean;
   status: "blocked" | "evidence_collected";
@@ -4853,6 +4854,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   caseCount: number;
   fixtureCount: number;
@@ -5497,6 +5499,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   script: {
     file: string;
@@ -5651,6 +5654,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   sessionCommands: {
     helper: {
@@ -6431,6 +6435,7 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   passed: boolean;
   status: "not_requested" | "blocked" | "captured";
@@ -6542,6 +6547,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   templateSource: string;
   draftSource: string;
@@ -9081,6 +9087,7 @@ assert.deepEqual(
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native device evidence report must expose the current manual plan report gate",
 );
@@ -9301,6 +9308,7 @@ assert.deepEqual(
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native case evidence capture report must expose the current manual plan report gate",
 );
@@ -9417,6 +9425,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native notes template report must expose the current manual plan report gate",
 );
@@ -10046,6 +10055,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual runbook report must expose the current manual plan report gate",
 );
@@ -11451,6 +11461,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual capture commands report must expose the current manual plan report gate",
 );
@@ -11989,6 +12000,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual session script must expose the current manual plan report gate",
 );
@@ -12479,6 +12491,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual session preflight must expose the current manual plan report gate",
 );

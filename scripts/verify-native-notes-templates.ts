@@ -37,6 +37,7 @@ type ManualPlanReport = {
     files: string[];
   };
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
@@ -44,6 +45,7 @@ type ManualPlanReportGate = {
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
   appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 type NativeCaseEvidenceCaptureReport = {
@@ -234,6 +236,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   appSourceFingerprint: planReport.appSourceFingerprint,
   appSourceFingerprintCurrent: JSON.stringify(planReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(planReport.sourceSnapshots),
+  manualCompletionAchieved: planReport.manualCompletionAchieved === true,
 };
 const captureReport = readJson<NativeCaseEvidenceCaptureReport>("docs/test-cases/native-case-evidence-capture-report.json");
 const draftReport = readJson<NativeManualDraftReport>("docs/test-cases/native-manual-result-draft-report.json");
