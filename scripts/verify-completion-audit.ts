@@ -2172,6 +2172,7 @@ const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -4334,6 +4335,7 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     status: string;
     caseCount: number;
     manualCasesStillRequired: boolean;
+    manualCompletionAchieved: boolean;
     missingEvidence: number;
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
@@ -16959,6 +16961,7 @@ assert.deepEqual(
     status: nativeManualExecutionQueueReport.status,
     caseCount: nativeManualExecutionQueueReport.totals.caseCount,
     manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
     missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,

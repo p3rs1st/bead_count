@@ -29,6 +29,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-readiness.ts",
   "package.json",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -251,6 +252,9 @@ const manualPlan = readJson<{
   cases: Array<{ id: string; category: string; required: boolean }>;
   fixtures: Array<{ id: string; path: string; required: boolean }>;
 }>("docs/test-cases/manual-native-plan.json");
+const manualPlanReport = readJson<{
+  manualCompletionAchieved: boolean;
+}>("docs/test-cases/manual-native-plan-report.json");
 const nativeManualExecutionQueueReport = readJson<{
   status: string;
   totals: {
@@ -410,6 +414,7 @@ const nativeManualStatus = {
   status: nativeManualExecutionQueueReport.status,
   caseCount: nativeManualExecutionQueueReport.totals.caseCount,
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
   missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
   missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
