@@ -212,6 +212,8 @@ const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-su
 const blankSummaryTestedByCandidatePath = path.join(TEMP_DIR, "blank-summary-tested-by-candidate.json");
 const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
 const blankSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "blank-summary-execution-window-candidate.json");
+const malformedSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "malformed-summary-execution-window-candidate.json");
+const reversedSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "reversed-summary-execution-window-candidate.json");
 const nonStringSummaryEnvironmentCandidatePath = path.join(TEMP_DIR, "non-string-summary-environment-candidate.json");
 const emptySummaryEnvironmentsCandidatePath = path.join(TEMP_DIR, "empty-summary-environments-candidate.json");
 const blankSummaryEnvironmentCandidatePath = path.join(TEMP_DIR, "blank-summary-environment-candidate.json");
@@ -753,6 +755,26 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeMalformedSummaryFixture(blankSummaryExecutionWindowCandidatePath, (summary) => {
         summary.executionWindow = " ";
+      });
+    },
+  },
+  {
+    id: "reject-malformed-summary-execution-window",
+    candidatePath: malformedSummaryExecutionWindowCandidatePath,
+    expectedError: /candidate summary executionWindow must be an ISO-like timestamp range/,
+    prepare: () => {
+      writeMalformedSummaryFixture(malformedSummaryExecutionWindowCandidatePath, (summary) => {
+        summary.executionWindow = "2026-07-30T00:00:00Z";
+      });
+    },
+  },
+  {
+    id: "reject-reversed-summary-execution-window",
+    candidatePath: reversedSummaryExecutionWindowCandidatePath,
+    expectedError: /candidate summary executionWindow must be an ISO-like timestamp range/,
+    prepare: () => {
+      writeMalformedSummaryFixture(reversedSummaryExecutionWindowCandidatePath, (summary) => {
+        summary.executionWindow = "2026-07-30T00:01:00Z/2026-07-30T00:00:00Z";
       });
     },
   },

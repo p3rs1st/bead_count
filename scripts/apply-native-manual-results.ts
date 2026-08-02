@@ -249,6 +249,13 @@ const hasPlaceholderText = (value: unknown): boolean => {
   return false;
 };
 const isIsoLikeTimestamp = (value: string) => !Number.isNaN(Date.parse(value)) && /\d{4}-\d{2}-\d{2}T/.test(value);
+const isIsoLikeTimestampRange = (value: string) => {
+  const [start, end] = value.split("/");
+  if (!start || !end || value.split("/").length !== 2) {
+    return false;
+  }
+  return isIsoLikeTimestamp(start) && isIsoLikeTimestamp(end) && Date.parse(start) <= Date.parse(end);
+};
 const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
     return "candidate must be a manual native result object";
@@ -282,6 +289,9 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   }
   if (typeof summaryRecord.executionWindow !== "string" || !summaryRecord.executionWindow.trim()) {
     return "candidate summary executionWindow must be a non-empty string";
+  }
+  if (typeof summaryRecord.executionWindow === "string" && !isIsoLikeTimestampRange(summaryRecord.executionWindow)) {
+    return "candidate summary executionWindow must be an ISO-like timestamp range";
   }
   if (
     !Array.isArray(summaryRecord.environments) ||

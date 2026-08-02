@@ -1449,6 +1449,8 @@ const requiredApplyNegativeCases = [
   "reject-blank-summary-tested-by",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
+  "reject-malformed-summary-execution-window",
+  "reject-reversed-summary-execution-window",
   "reject-non-string-summary-environment",
   "reject-empty-summary-environments",
   "reject-blank-summary-environment",

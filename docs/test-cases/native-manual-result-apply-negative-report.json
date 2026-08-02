@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T04:49:40.263Z",
+  "generatedAt": "2026-08-02T05:00:10.418Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "8dea84e5e8d078ed4e268b321c1118361a979cc59e7a135c3de71575dde13259"
+      "sha256": "b21b729c1dd03a01297b8cc551a6a97786ee0c4e9f58c0bfc13122dfebe06e8b"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "bc688a567dedd2af04ef7e57530b60122a118da8b018e9f582361f0916464831"
+      "sha256": "44d67155beb6995fa992b4654a0c7487c398b054cf359b27b4d0a8aa62d09378"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 100,
+  "caseCount": 102,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -598,6 +598,52 @@
       "signal": null,
       "expectedError": "candidate summary executionWindow must be a non-empty string",
       "matchedError": "candidate summary executionWindow must be a non-empty string",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-malformed-summary-execution-window",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/malformed-summary-execution-window-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate summary executionWindow must be an ISO-like timestamp range",
+      "matchedError": "candidate summary executionWindow must be an ISO-like timestamp range",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-reversed-summary-execution-window",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/reversed-summary-execution-window-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate summary executionWindow must be an ISO-like timestamp range",
+      "matchedError": "candidate summary executionWindow must be an ISO-like timestamp range",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

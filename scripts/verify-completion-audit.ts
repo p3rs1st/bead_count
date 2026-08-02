@@ -12346,6 +12346,8 @@ const requiredReadinessNegativeCases = [
   "reject-blank-summary-tested-by",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
+  "reject-malformed-summary-execution-window",
+  "reject-reversed-summary-execution-window",
   "reject-non-string-summary-environment",
   "reject-empty-summary-environments",
   "reject-blank-summary-environment",
@@ -12529,6 +12531,16 @@ assert(
   ),
   "native manual result readiness negative report must cover candidates with blank summary executionWindow",
 );
+for (const caseId of ["reject-malformed-summary-execution-window", "reject-reversed-summary-execution-window"]) {
+  assert(
+    nativeManualResultReadinessNegativeReport.cases.some(
+      (caseResult) =>
+        caseResult.id === caseId &&
+        /candidate summary executionWindow must be an ISO-like timestamp range/.test(caseResult.expectedError),
+    ),
+    `native manual result readiness negative report must cover candidates with invalid summary executionWindow range: ${caseId}`,
+  );
+}
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
@@ -13588,6 +13600,8 @@ const requiredApplyNegativeCases = [
   "reject-blank-summary-tested-by",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
+  "reject-malformed-summary-execution-window",
+  "reject-reversed-summary-execution-window",
   "reject-non-string-summary-environment",
   "reject-empty-summary-environments",
   "reject-blank-summary-environment",
@@ -13772,6 +13786,16 @@ assert(
   ),
   "native manual result apply negative report must cover candidates with blank summary executionWindow",
 );
+for (const caseId of ["reject-malformed-summary-execution-window", "reject-reversed-summary-execution-window"]) {
+  assert(
+    nativeManualResultApplyNegativeReport.cases.some(
+      (caseResult) =>
+        caseResult.id === caseId &&
+        /candidate summary executionWindow must be an ISO-like timestamp range/.test(caseResult.expectedError),
+    ),
+    `native manual result apply negative report must cover candidates with invalid summary executionWindow range: ${caseId}`,
+  );
+}
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>

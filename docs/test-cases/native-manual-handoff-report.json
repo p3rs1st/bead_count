@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T04:50:43.919Z",
+  "generatedAt": "2026-08-02T05:01:14.845Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "728e19ad6b0cc357cd18d4cee94800f1e5501f922a152303364ef3fc92247622"
+      "sha256": "3bc71c41d400756e8d74c96fc4197d0d77f9efe81b69b1611cda328c59a964f9"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "232b42c8a42afd7dd569d8b7423668c94a8e07f10c61e307f6e17161b7fb4f5c"
+      "sha256": "a6030266775e08b0946b0349e3d6c62f667f03db8c755d0cd621d0d8f32dc7e5"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "64a60f1b79d341367a8b242eb0f398e5327f4b1ff0fb7104a7f8b396725d272f"
+      "sha256": "3a661ddcf323a21a25f2abd70066d051838bd98e090f5ddf1e8718df31570c9a"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "83caae8c22e5bf5df901afbc910459ecb3d1f34cf632244b6ac9d3a0b1407610"
+      "sha256": "90e0343437b5cd5d4dda5ea6c614b2dfaf8b9f21d510994c5835f29ea0631784"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "bc688a567dedd2af04ef7e57530b60122a118da8b018e9f582361f0916464831"
+      "sha256": "44d67155beb6995fa992b4654a0c7487c398b054cf359b27b4d0a8aa62d09378"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b2e0845694e9a867abfb2bec96b0caa11f055425d310552a66fffc2cae48b3da"
+      "sha256": "ed7b2a865126705744bcb85db84a9cca5633683fe44951d092c3e2351974ec4b"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -448,6 +448,8 @@
       "reject-blank-summary-tested-by",
       "reject-non-string-summary-execution-window",
       "reject-blank-summary-execution-window",
+      "reject-malformed-summary-execution-window",
+      "reject-reversed-summary-execution-window",
       "reject-non-string-summary-environment",
       "reject-empty-summary-environments",
       "reject-blank-summary-environment",
