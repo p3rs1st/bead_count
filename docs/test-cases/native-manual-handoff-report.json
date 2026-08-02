@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T04:07:57.760Z",
+  "generatedAt": "2026-08-02T04:25:56.847Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "9191f672ff4a345c2c893444481f6ececdb37ad360af05801b19720c9b1e9e25"
+      "sha256": "b4f0a480512e578d96188604e4b7f4780b01db5b44cad36d058ddfa21ec1ea94"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e786128d2f7dbe3afde438096af6fd34a3f3446a13b461d529d0d697166a9242"
+      "sha256": "ca3c9567d5c85ee93dd954e9700f0bd786f6b4ab9db0977cbdd363decff3d167"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "ff0a6d6275223f0a3cded75ac00b1b770da63fafb6809f4935d67532145bc1f1"
+      "sha256": "adf5df3cb96a462a2ded2ce9a8ef86b5604abf2d601194f6b7bfa0ad65112446"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "5b09994a542099346e5ca1be3ad0362e482338b6588dd76136735667f81e5361"
+      "sha256": "b6bf35e5161d500d4b8e329703d25c48286e8d69ffad5bdf38ac482f908a4ec5"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "9da61cbb040a4a41acb6c5087e9a9c408880ad8fb38d4153fb9877291bc5c545"
+      "sha256": "5c4fe8f155559474ad9f635092d4500b9b4249669e9119f1b138c0a2a36a5834"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ae8a5df422cf9373a4d5913f9d18a2cf86278d7d02a815572dd0dda33779523e"
+      "sha256": "6e6e62354327ee8ba4777032a70e9f177b76d5b0f386161fd4e4b113235ecbf8"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -445,8 +445,12 @@
       "reject-malformed-summary-object",
       "reject-missing-summary-completion-claim",
       "reject-non-string-summary-tested-by",
+      "reject-blank-summary-tested-by",
       "reject-non-string-summary-execution-window",
+      "reject-blank-summary-execution-window",
       "reject-non-string-summary-environment",
+      "reject-empty-summary-environments",
+      "reject-blank-summary-environment",
       "reject-missing-result-entries",
       "reject-empty-result-entries",
       "reject-non-array-result-entries",
@@ -458,6 +462,7 @@
       "reject-non-string-result-blocker-coverage",
       "reject-missing-result-observations",
       "reject-non-string-result-observations",
+      "reject-blank-result-observations",
       "reject-malformed-result-object",
       "reject-non-array-result-evidence",
       "reject-empty-result-evidence",

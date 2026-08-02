@@ -209,8 +209,12 @@ const nonObjectSummaryCandidatePath = path.join(TEMP_DIR, "non-object-summary-ca
 const malformedSummaryCandidatePath = path.join(TEMP_DIR, "malformed-summary-candidate.json");
 const missingSummaryCompletionClaimCandidatePath = path.join(TEMP_DIR, "missing-summary-completion-claim-candidate.json");
 const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-summary-tested-by-candidate.json");
+const blankSummaryTestedByCandidatePath = path.join(TEMP_DIR, "blank-summary-tested-by-candidate.json");
 const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
+const blankSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "blank-summary-execution-window-candidate.json");
 const nonStringSummaryEnvironmentCandidatePath = path.join(TEMP_DIR, "non-string-summary-environment-candidate.json");
+const emptySummaryEnvironmentsCandidatePath = path.join(TEMP_DIR, "empty-summary-environments-candidate.json");
+const blankSummaryEnvironmentCandidatePath = path.join(TEMP_DIR, "blank-summary-environment-candidate.json");
 const missingResultEntriesCandidatePath = path.join(TEMP_DIR, "missing-result-entries-candidate.json");
 const emptyResultEntriesCandidatePath = path.join(TEMP_DIR, "empty-result-entries-candidate.json");
 const nonArrayResultEntriesCandidatePath = path.join(TEMP_DIR, "non-array-result-entries-candidate.json");
@@ -222,6 +226,7 @@ const emptyResultBlockerCoverageCandidatePath = path.join(TEMP_DIR, "empty-resul
 const nonStringResultBlockerCoverageCandidatePath = path.join(TEMP_DIR, "non-string-result-blocker-coverage-candidate.json");
 const missingResultObservationsCandidatePath = path.join(TEMP_DIR, "missing-result-observations-candidate.json");
 const nonStringResultObservationsCandidatePath = path.join(TEMP_DIR, "non-string-result-observations-candidate.json");
+const blankResultObservationsCandidatePath = path.join(TEMP_DIR, "blank-result-observations-candidate.json");
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const nonArrayResultEvidenceCandidatePath = path.join(TEMP_DIR, "non-array-result-evidence-candidate.json");
 const emptyResultEvidenceCandidatePath = path.join(TEMP_DIR, "empty-result-evidence-candidate.json");
@@ -704,7 +709,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-non-string-summary-tested-by",
     candidatePath: nonStringSummaryTestedByCandidatePath,
-    expectedError: /candidate summary testedBy must be a string/,
+    expectedError: /candidate summary testedBy must be a non-empty string/,
     prepare: () => {
       writeMalformedSummaryFixture(nonStringSummaryTestedByCandidatePath, (summary) => {
         summary.testedBy = ["TRAE CLI"];
@@ -712,9 +717,19 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-blank-summary-tested-by",
+    candidatePath: blankSummaryTestedByCandidatePath,
+    expectedError: /candidate summary testedBy must be a non-empty string/,
+    prepare: () => {
+      writeMalformedSummaryFixture(blankSummaryTestedByCandidatePath, (summary) => {
+        summary.testedBy = "  ";
+      });
+    },
+  },
+  {
     id: "reject-non-string-summary-execution-window",
     candidatePath: nonStringSummaryExecutionWindowCandidatePath,
-    expectedError: /candidate summary executionWindow must be a string/,
+    expectedError: /candidate summary executionWindow must be a non-empty string/,
     prepare: () => {
       writeMalformedSummaryFixture(nonStringSummaryExecutionWindowCandidatePath, (summary) => {
         summary.executionWindow = ["2026-07-30T00:00:00Z", "2026-07-30T00:01:00Z"];
@@ -722,12 +737,42 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-blank-summary-execution-window",
+    candidatePath: blankSummaryExecutionWindowCandidatePath,
+    expectedError: /candidate summary executionWindow must be a non-empty string/,
+    prepare: () => {
+      writeMalformedSummaryFixture(blankSummaryExecutionWindowCandidatePath, (summary) => {
+        summary.executionWindow = " ";
+      });
+    },
+  },
+  {
     id: "reject-non-string-summary-environment",
     candidatePath: nonStringSummaryEnvironmentCandidatePath,
-    expectedError: /candidate summary environments must be an array of strings/,
+    expectedError: /candidate summary environments must be a non-empty array of non-empty strings/,
     prepare: () => {
       writeMalformedSummaryFixture(nonStringSummaryEnvironmentCandidatePath, (summary) => {
         summary.environments = ["Malformed readiness candidate fixture", 35];
+      });
+    },
+  },
+  {
+    id: "reject-empty-summary-environments",
+    candidatePath: emptySummaryEnvironmentsCandidatePath,
+    expectedError: /candidate summary environments must be a non-empty array of non-empty strings/,
+    prepare: () => {
+      writeMalformedSummaryFixture(emptySummaryEnvironmentsCandidatePath, (summary) => {
+        summary.environments = [];
+      });
+    },
+  },
+  {
+    id: "reject-blank-summary-environment",
+    candidatePath: blankSummaryEnvironmentCandidatePath,
+    expectedError: /candidate summary environments must be a non-empty array of non-empty strings/,
+    prepare: () => {
+      writeMalformedSummaryFixture(blankSummaryEnvironmentCandidatePath, (summary) => {
+        summary.environments = ["Malformed readiness candidate fixture", " "];
       });
     },
   },
@@ -832,7 +877,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-missing-result-observations",
     candidatePath: missingResultObservationsCandidatePath,
-    expectedError: /candidate result native-pattern-generated-grid must include observations/,
+    expectedError: /candidate result native-pattern-generated-grid must include non-empty observations/,
     prepare: () => {
       writeMalformedResultFixture(missingResultObservationsCandidatePath, (results) => {
         delete (results[0] as Record<string, unknown>).observations;
@@ -842,10 +887,20 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-non-string-result-observations",
     candidatePath: nonStringResultObservationsCandidatePath,
-    expectedError: /candidate result native-pattern-generated-grid must include observations/,
+    expectedError: /candidate result native-pattern-generated-grid must include non-empty observations/,
     prepare: () => {
       writeMalformedResultFixture(nonStringResultObservationsCandidatePath, (results) => {
         (results[0] as Record<string, unknown>).observations = ["blocked"];
+      });
+    },
+  },
+  {
+    id: "reject-blank-result-observations",
+    candidatePath: blankResultObservationsCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include non-empty observations/,
+    prepare: () => {
+      writeMalformedResultFixture(blankResultObservationsCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).observations = " ";
       });
     },
   },
@@ -951,9 +1006,9 @@ const negativeCases: NegativeCase[] = [
       };
       liveResults.summary.overallStatus = "pending";
       liveResults.summary.completionClaim = "Pending-only candidate fixture for readiness negative verification.";
-      liveResults.summary.testedBy = "";
-      liveResults.summary.executionWindow = "";
-      liveResults.summary.environments = [];
+      liveResults.summary.testedBy = "TRAE CLI";
+      liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+      liveResults.summary.environments = ["Pending-only readiness candidate fixture"];
       for (const result of liveResults.results) {
         result.status = "pending";
         result.tester = "";
@@ -1597,7 +1652,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, malformed-result, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result, blank-result-observations, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review video status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

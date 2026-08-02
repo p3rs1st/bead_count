@@ -276,14 +276,18 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (typeof summaryRecord.completionClaim !== "string" || !summaryRecord.completionClaim.trim()) {
     return "candidate summary must include completionClaim";
   }
-  if (typeof summaryRecord.testedBy !== "string") {
-    return "candidate summary testedBy must be a string";
+  if (typeof summaryRecord.testedBy !== "string" || !summaryRecord.testedBy.trim()) {
+    return "candidate summary testedBy must be a non-empty string";
   }
-  if (typeof summaryRecord.executionWindow !== "string") {
-    return "candidate summary executionWindow must be a string";
+  if (typeof summaryRecord.executionWindow !== "string" || !summaryRecord.executionWindow.trim()) {
+    return "candidate summary executionWindow must be a non-empty string";
   }
-  if (!Array.isArray(summaryRecord.environments) || !summaryRecord.environments.every((environment) => typeof environment === "string")) {
-    return "candidate summary environments must be an array of strings";
+  if (
+    !Array.isArray(summaryRecord.environments) ||
+    summaryRecord.environments.length === 0 ||
+    !summaryRecord.environments.every((environment) => typeof environment === "string" && environment.trim())
+  ) {
+    return "candidate summary environments must be a non-empty array of non-empty strings";
   }
   if (!Array.isArray(candidateRecord.results) || candidateRecord.results.length === 0) {
     return "candidate must include manual native result entries";
@@ -334,8 +338,8 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     ) {
       return `candidate result ${resultRecord.caseId} must include evidence paths`;
     }
-    if (typeof resultRecord.observations !== "string") {
-      return `candidate result ${resultRecord.caseId} must include observations`;
+    if (typeof resultRecord.observations !== "string" || !resultRecord.observations.trim()) {
+      return `candidate result ${resultRecord.caseId} must include non-empty observations`;
     }
   }
   for (const caseId of completionBlockersByCase.keys()) {
