@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T16:43:32.823Z",
+  "generatedAt": "2026-08-02T17:04:36.216Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight-negative.ts",
-      "sha256": "2226c7c5b8b77997eaae3c25bd7b1d0aae15a64e798c1586710db90929575b47"
+      "sha256": "9981aefa4cf282d85f424e64b2c06542456f2010a75f505456468208b42c8436"
     },
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "be6dc5f7855705b9f56c52f93a709f34e7ad75cfbc6eebd7edee74d1566f3967"
+      "sha256": "c43f1d1f53c45c0183c1f0b29b4686f09816879e1ea011c3b038db64743157bc"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0fc1e949b7dfe929b8e49b40c2d05acc7ed01b16d816b2d2892128d4ecf7af9c"
+      "sha256": "766b28dd2fb67f67076a6bf4c9ea659f2ce1e16d778f4810e71545e29f45d656"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -31,27 +31,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "3e13d2ef8fed224574b83c2eba11b5dc390b7dfc203c94bd9ade0fec5376aa69"
+      "sha256": "1c01c0442f987864ad65e9858a48273b9b50fb2239d295859a5dcccac65b398f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c4ca752626386b03cb7c79c45f3e9120fa7d9e3ff8abf1880189981c2dfd76c5"
+      "sha256": "5929e17b0fd1ba800d2b1049d278daeff2bd8ca37a66dacc224f8a3423f3eef4"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "18ccfae066d832318fdbac35982bfd51321f357c1c8120ab4005de03f813db49"
+      "sha256": "0b026e306171bb803950ea61cefab3bc67e8a07589df2a448842444cc08ffb1a"
+    },
+    {
+      "file": "docs/test-cases/native-app-launch-prep-report.json",
+      "sha256": "d376a6e902c6cc7635e7346c8b27136e54046b3b6d085319eed51f82d6a81325"
+    },
+    {
+      "file": "docs/test-cases/native-direct-build-attempt-report.json",
+      "sha256": "35e3638559f42584704a4860d89d4a5556610d02439289a8d501337d8ae3ae7c"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "e28da71174d1bcac0071c388d32a59c980bb6ca445fb8248ecd5dc89364ee6d6"
+      "sha256": "11e57525a2b3a87ab87005b3dd47f9325700066afa054e2d64cdf57ab7882e9e"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "68bc6f07b36c9b451591957da3cb2bb85be18aebeac08319d66e700333cf520f"
+      "sha256": "20b405fdb1bf685c9a705ff5fc6da8a31f8adc09b5123b99651f58de3675c890"
     }
   ],
   "passed": true,
-  "caseCount": 8,
+  "caseCount": 9,
   "cases": [
     {
       "id": "reject-mutated-session-execution-gate",
@@ -106,8 +114,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:532:1)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:952:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:552:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:979:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -141,8 +149,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:532:1)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:952:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:552:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:979:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -238,6 +246,44 @@
       "passed": true
     },
     {
+      "id": "reject-stale-direct-build-apk-source-fingerprint",
+      "mutatedArtifact": "docs/test-cases/native-direct-build-attempt-report.json",
+      "expectedFailure": "session preflight requires direct build APK app source fingerprint to match manual plan report",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-manual-session-preflight",
+        "> tsx scripts/verify-native-manual-session-preflight.ts"
+      ],
+      "stderrTail": [
+        "      'src/lib/storage.ts',",
+        "      'src/lib/types.ts'",
+        "    ]",
+        "  },",
+        "  expected: {",
+        "    algorithm: 'sha256',",
+        "    value: '416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470',",
+        "    files: [",
+        "      'App.tsx',",
+        "      'app.json',",
+        "      'package.json',",
+        "      'package-lock.json',",
+        "      'tsconfig.json',",
+        "      'src/lib/files.ts',",
+        "      'src/lib/inventory.ts',",
+        "      'src/lib/palette.ts',",
+        "      'src/lib/patternRecognition.ts',",
+        "      'src/lib/storage.ts',",
+        "      'src/lib/types.ts'",
+        "    ]",
+        "  },",
+        "  operator: 'deepStrictEqual'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "reject-stale-fixture-hash",
       "mutatedArtifact": "docs/test-cases/native-fixture-staging-report.json",
       "expectedFailure": "local fixture inputs must match the fixture staging report",
@@ -252,8 +298,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: local fixture inputs must match the fixture staging report",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:654:1)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:952:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:674:1)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:979:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -288,8 +334,8 @@
         "    ^",
         "AssertionError [ERR_ASSERTION]: session preflight result-entry default candidate state must match clean-state report",
         "false !== true",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:368:8)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:952:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:388:8)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:979:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -324,8 +370,8 @@
         "    ^",
         "AssertionError [ERR_ASSERTION]: default completed candidate file must remain absent until real execution",
         "true !== false",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:629:8)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:952:75)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:649:8)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:979:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -350,6 +396,8 @@
     "sessionScriptReport": true,
     "nextActionsReport": true,
     "fixtureStagingReport": true,
+    "appLaunchPrepReport": true,
+    "directBuildReport": true,
     "cleanStateReport": true,
     "defaultCandidateAbsent": true
   },
@@ -364,6 +412,7 @@
     "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
     "session preflight negative verifier rejects a stale next-actions session command sequence",
     "session preflight negative verifier rejects a stale session app source fingerprint",
+    "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
     "session preflight negative verifier rejects stale fixture hashes",
     "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
     "session preflight negative verifier rejects an accidentally created default completed-candidate file",

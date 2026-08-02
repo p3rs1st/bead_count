@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-02T16:40:09.532Z",
+  "generatedAt": "2026-08-02T17:01:12.781Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-direct-build-attempt.ts",
-      "sha256": "d108e3bff1379881f38a70568f0c4913fbbd0932333d58333c626365b880c7da"
+      "sha256": "8d034183dee8a73628ecc8c72b83918f9b7febed9d1d1cb5d9e7f5d6215ab6c9"
     },
     {
       "file": "App.tsx",
@@ -96,6 +96,23 @@
         "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
         "presentAtGeneration": true,
         "bytes": 136872173,
+        "appSourceFingerprint": {
+          "algorithm": "sha256",
+          "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+          "files": [
+            "App.tsx",
+            "app.json",
+            "package.json",
+            "package-lock.json",
+            "tsconfig.json",
+            "src/lib/files.ts",
+            "src/lib/inventory.ts",
+            "src/lib/palette.ts",
+            "src/lib/patternRecognition.ts",
+            "src/lib/storage.ts",
+            "src/lib/types.ts"
+          ]
+        },
         "metadataPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/output-metadata.json",
         "metadataPresent": true,
         "applicationId": "com.anonymous.bead_count",
@@ -134,31 +151,29 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Sun, 02 Aug 2026 16:39:55 GMT",
+            "Date: Sun, 02 Aug 2026 17:01:06 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a24e857aed31892f-LAX"
+            "CF-RAY: a24ea481afaaf79b-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\nurl_effective=%{url_effective}\nremote_ip=%{remote_ip}\ntime_total=%{time_total}\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 28,
+          "exitCode": 0,
           "signal": null,
           "stdoutTail": [
-            "http_code=302",
+            "http_code=206",
             "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=185.199.109.133",
-            "time_total=13.725804"
+            "remote_ip=185.199.110.133",
+            "time_total=6.158864"
           ],
-          "stderrTail": [
-            "curl: (28) SSL connection timeout"
-          ]
+          "stderrTail": []
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
@@ -166,7 +181,7 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/2 302 ",
-            "date: Sun, 02 Aug 2026 16:39:59 GMT",
+            "date: Sun, 02 Aug 2026 17:01:07 GMT",
             "content-type: text/html; charset=utf-8",
             "location: https://release-assets.githubusercontent.com/...redacted...",
             "vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
@@ -179,7 +194,7 @@
             "content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
             "server: github.com",
             "content-length: 0",
-            "x-github-request-id: 5C66:53050:47A040:50FDD5:6A6F72E9",
+            "x-github-request-id: 572B:42D0C:4EE409:588838:6A6F77D8",
             "x-github-edge-region: southeastasia"
           ],
           "stderrTail": []
@@ -205,6 +220,23 @@
         "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
         "bytes": 28516931,
+        "appSourceFingerprint": {
+          "algorithm": "sha256",
+          "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+          "files": [
+            "App.tsx",
+            "app.json",
+            "package.json",
+            "package-lock.json",
+            "tsconfig.json",
+            "src/lib/files.ts",
+            "src/lib/inventory.ts",
+            "src/lib/palette.ts",
+            "src/lib/patternRecognition.ts",
+            "src/lib/storage.ts",
+            "src/lib/types.ts"
+          ]
+        },
         "metadataPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/output-metadata.json",
         "metadataPresent": true,
         "applicationId": "com.anonymous.bead_count",
@@ -237,6 +269,7 @@
     "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
     "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
     "The generated release APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+    "The APK freshness fingerprint records the app source inputs used for the direct build report",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
     "The release APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-release.apk",
     "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence"

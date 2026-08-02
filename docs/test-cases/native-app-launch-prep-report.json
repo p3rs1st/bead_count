@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T16:40:14.162Z",
+  "generatedAt": "2026-08-02T17:01:17.241Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
-      "sha256": "ca6e4c86406cf032cbe4edb2f0ccbb35dc3ec6e2346566de155c2a1e0284f6ef"
+      "sha256": "b6a71a5ce6c76483f567a31572bf945f4b22f2b84d66d9eb571447cba7f87f2a"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "4fac0279ea9f3b865ea288c3e7d6215453dc09a3faa83dbd6da1aafee00dee08"
+      "sha256": "35e3638559f42584704a4860d89d4a5556610d02439289a8d501337d8ae3ae7c"
     }
   ],
   "passed": true,
@@ -15,7 +15,24 @@
     "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
     "source": "native-direct-build-attempt-report",
     "present": true,
-    "bytes": 136872173
+    "bytes": 136872173,
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    }
   },
   "adb": {
     "adbExists": true,

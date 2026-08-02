@@ -29,6 +29,12 @@ type PngArtifact = {
   height?: number;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
 type DirectBuildReport = {
   passed: boolean;
   observedAttempt?: {
@@ -37,6 +43,7 @@ type DirectBuildReport = {
         path: string;
         presentAtGeneration: boolean;
         bytes: number;
+        appSourceFingerprint: AppSourceFingerprint;
         applicationId: string;
         variantName: string;
       };
@@ -54,6 +61,7 @@ type NativeAppLaunchPrepReport = {
     source: "APK_PATH" | "native-direct-build-attempt-report";
     present: boolean;
     bytes: number;
+    appSourceFingerprint: AppSourceFingerprint;
   };
   adb: {
     adbExists: boolean;
@@ -296,6 +304,11 @@ assert.equal(directBuildReport.passed, true, "native direct build report must pa
 const reportedApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
 assert(reportedApk?.path, "native direct build report must expose a debug APK path");
 assert.equal(reportedApk.applicationId, PACKAGE_NAME, "native direct build report application id changed unexpectedly");
+assert.match(
+  reportedApk.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "native app launch prep requires a concrete APK app source fingerprint",
+);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
@@ -322,6 +335,7 @@ const baseReport = {
     source: apkSource,
     present: apkPresent,
     bytes: apkBytes,
+    appSourceFingerprint: reportedApk.appSourceFingerprint,
   },
   adb: {
     adbExists,

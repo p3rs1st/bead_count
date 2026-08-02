@@ -187,6 +187,12 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
 const COMPLETION_AUDIT_REPORT_ARTIFACT = "docs/test-cases/completion-audit-report.json";
@@ -1352,6 +1358,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
+  "device session preflight verifies the direct-build APK app source fingerprint matches manual plan report before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
@@ -1369,6 +1376,8 @@ const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "docs/test-cases/native-manual-session-script-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
 ] as const;
@@ -1378,6 +1387,7 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-ungated-session-shell-finalize",
   "reject-stale-next-actions-session-sequence",
   "reject-stale-session-app-source-fingerprint",
+  "reject-stale-direct-build-apk-source-fingerprint",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
   "reject-created-default-candidate-file",
@@ -1388,6 +1398,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
   "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects a stale session app source fingerprint",
+  "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -5593,6 +5604,8 @@ const nativeManualSessionPreflightReport = JSON.parse(
     files: string[];
     sourceReport: string;
     sessionScriptMatchesManualPlan: boolean;
+    directBuildApkMatchesManualPlan: boolean;
+    appLaunchPrepApkMatchesManualPlan: boolean;
   };
   sessionCommands: {
     helper: {
@@ -5669,6 +5682,9 @@ const nativeManualSessionPreflightReport = JSON.parse(
     apk: {
       path: string;
       applicationId: string;
+      appSourceFingerprint: AppSourceFingerprint;
+      appLaunchPrepSource: string;
+      appLaunchPrepFingerprint: AppSourceFingerprint;
       presentInReport: boolean;
       presentNow: boolean;
       bytesInReport: number;
@@ -6299,6 +6315,7 @@ const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-ap
     source: string;
     present: boolean;
     bytes: number;
+    appSourceFingerprint: AppSourceFingerprint;
   };
   adb: {
     adbExists: boolean;
@@ -6520,6 +6537,7 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
       apk: {
         presentAtGeneration: boolean;
         bytes: number;
+        appSourceFingerprint: AppSourceFingerprint;
         applicationId: string;
         outputFile: string;
       };
@@ -6542,6 +6560,7 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
       apk: {
         presentAtGeneration: boolean;
         bytes: number;
+        appSourceFingerprint: AppSourceFingerprint;
         applicationId: string;
         variantName: string;
         outputFile: string;
@@ -9108,6 +9127,11 @@ assert.equal(
   "native app launch prep activity changed unexpectedly",
 );
 assert(nativeAppLaunchPrepReport.apk.path.length > 0, "native app launch prep must expose APK path");
+assert.deepEqual(
+  nativeAppLaunchPrepReport.apk.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native app launch prep APK fingerprint must match manual plan app source fingerprint",
+);
 assert(nativeAppLaunchPrepReport.evidenceArtifacts.adbDevices, "native app launch prep must save adb devices output");
 assert.equal(
   nativeAppLaunchPrepReport.manualCasesStillRequired,
@@ -12263,6 +12287,8 @@ assert.deepEqual(
     ...manualPlanReport.appSourceFingerprint,
     sourceReport: "docs/test-cases/manual-native-plan-report.json",
     sessionScriptMatchesManualPlan: true,
+    directBuildApkMatchesManualPlan: true,
+    appLaunchPrepApkMatchesManualPlan: true,
   },
   "native manual session preflight must expose the current app source fingerprint gate",
 );
@@ -12359,6 +12385,16 @@ assert.deepEqual(
 );
 assert.equal(nativeManualSessionPreflightReport.inputs.apk.presentNow, true, "native manual session preflight must keep APK input available");
 assert(nativeManualSessionPreflightReport.inputs.apk.bytesNow > 0, "native manual session preflight APK input must be non-empty");
+assert.deepEqual(
+  nativeManualSessionPreflightReport.inputs.apk.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native manual session preflight APK input fingerprint must match manual plan",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.inputs.apk.appLaunchPrepFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native manual session preflight app launch prep fingerprint must match manual plan",
+);
 assert.equal(
   nativeManualSessionPreflightReport.inputs.localFixtureCount,
   nativeFixtureStagingReport.localFixtures.length,
@@ -12479,6 +12515,8 @@ assert.deepEqual(
     sessionScriptReport: true,
     nextActionsReport: true,
     fixtureStagingReport: true,
+    appLaunchPrepReport: true,
+    directBuildReport: true,
     cleanStateReport: true,
     defaultCandidateAbsent: true,
   },
@@ -16474,6 +16512,11 @@ assert.equal(
 );
 assert.equal(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.presentAtGeneration, true, "native direct build must record generated APK");
 assert(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.bytes > 1024 * 1024, "native direct build APK file is empty or truncated");
+assert.deepEqual(
+  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native direct build debug APK fingerprint must match manual plan app source fingerprint",
+);
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.applicationId,
   "com.anonymous.bead_count",
@@ -16495,6 +16538,11 @@ assert.equal(
 assert(
   nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.bytes > 1024 * 1024,
   "native direct release build APK file is empty or truncated",
+);
+assert.deepEqual(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint,
+  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint,
+  "native direct build release APK fingerprint must match debug APK fingerprint",
 );
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.applicationId,

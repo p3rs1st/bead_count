@@ -17,6 +17,12 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -99,6 +105,19 @@ const sourceSnapshotPaths = [
   "src/lib/storage.ts",
   "src/lib/types.ts",
 ] as const;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const sha256File = (relativePath: string) =>
@@ -108,6 +127,19 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const buildAppSourceFingerprint = (): AppSourceFingerprint => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256",
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
@@ -230,6 +262,7 @@ const observedAttempt = {
       path: DEBUG_APK_PATH,
       presentAtGeneration: existsSync(DEBUG_APK_PATH),
       bytes: fileSizeIfExists(DEBUG_APK_PATH),
+      appSourceFingerprint: buildAppSourceFingerprint(),
       metadataPath: DEBUG_APK_METADATA_PATH,
       metadataPresent: existsSync(DEBUG_APK_METADATA_PATH),
       applicationId: debugApkMetadata?.applicationId ?? "unknown",
@@ -294,6 +327,7 @@ const observedAttempt = {
       path: RELEASE_APK_PATH,
       presentAtGeneration: existsSync(RELEASE_APK_PATH),
       bytes: fileSizeIfExists(RELEASE_APK_PATH),
+      appSourceFingerprint: buildAppSourceFingerprint(),
       metadataPath: RELEASE_APK_METADATA_PATH,
       metadataPresent: existsSync(RELEASE_APK_METADATA_PATH),
       applicationId: releaseApkMetadata?.applicationId ?? "unknown",
@@ -349,6 +383,7 @@ const report = {
     "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
     "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
     "The generated release APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+    "The APK freshness fingerprint records the app source inputs used for the direct build report",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
     "The release APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-release.apk",
     "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence",
@@ -371,6 +406,11 @@ assert.equal(
 );
 assert.equal(observedAttempt.gradleBuild.apk.presentAtGeneration, true, "debug APK was not generated");
 assert(observedAttempt.gradleBuild.apk.bytes > 1024 * 1024, "debug APK file is empty or truncated");
+assert.match(
+  observedAttempt.gradleBuild.apk.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "debug APK app source fingerprint must be a sha256 hex digest",
+);
 assert.equal(observedAttempt.gradleBuild.apk.applicationId, "com.anonymous.bead_count", "APK applicationId mismatch");
 assert.equal(observedAttempt.gradleBuild.apk.outputFile, "app-debug.apk", "APK output filename mismatch");
 assert.equal(observedAttempt.gradleBuild.buildLog.buildSuccessful, true, "successful Gradle build log is missing");
@@ -382,6 +422,11 @@ assert.equal(
 );
 assert.equal(observedAttempt.releaseGradleBuild.apk.presentAtGeneration, true, "release APK was not generated");
 assert(observedAttempt.releaseGradleBuild.apk.bytes > 1024 * 1024, "release APK file is empty or truncated");
+assert.deepEqual(
+  observedAttempt.releaseGradleBuild.apk.appSourceFingerprint,
+  observedAttempt.gradleBuild.apk.appSourceFingerprint,
+  "debug and release APK freshness fingerprints must match",
+);
 assert.equal(
   observedAttempt.releaseGradleBuild.apk.applicationId,
   "com.anonymous.bead_count",

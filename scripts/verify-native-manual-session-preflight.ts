@@ -153,13 +153,21 @@ type FixtureStagingReport = {
   manualCasesStillRequired: boolean;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
 type AppLaunchPrepReport = {
   passed: boolean;
   status: "blocked" | "launched";
   apk: {
     path: string;
+    source: "APK_PATH" | "native-direct-build-attempt-report";
     present: boolean;
     bytes: number;
+    appSourceFingerprint: AppSourceFingerprint;
   };
   adb: {
     onlineDeviceCount: number;
@@ -220,6 +228,7 @@ type DirectBuildReport = {
         path: string;
         presentAtGeneration: boolean;
         bytes: number;
+        appSourceFingerprint: AppSourceFingerprint;
         applicationId: string;
       };
     };
@@ -266,6 +275,7 @@ const assertions = [
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
+  "device session preflight verifies the direct-build APK app source fingerprint matches manual plan report before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
@@ -338,6 +348,16 @@ assert.deepEqual(
   sessionScriptReport.script.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "session preflight requires session script app source fingerprint to match manual plan report",
+);
+assert.deepEqual(
+  directBuildReport.observedAttempt?.gradleBuild?.apk?.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "session preflight requires direct build APK app source fingerprint to match manual plan report",
+);
+assert.deepEqual(
+  appLaunchPrepReport.apk.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "session preflight requires app launch prep APK app source fingerprint to match manual plan report",
 );
 assert.match(
   manualPlanReport.appSourceFingerprint.value,
@@ -727,6 +747,8 @@ const report = {
     ...manualPlanReport.appSourceFingerprint,
     sourceReport: "docs/test-cases/manual-native-plan-report.json",
     sessionScriptMatchesManualPlan: true,
+    directBuildApkMatchesManualPlan: true,
+    appLaunchPrepApkMatchesManualPlan: true,
   },
   sessionCommands: nextActionsReport.recommendedSession,
   resultEntrySummary: sessionScriptReport.resultEntrySummary,
@@ -762,6 +784,9 @@ const report = {
     apk: {
       path: directBuildApk.path,
       applicationId: directBuildApk.applicationId,
+      appSourceFingerprint: directBuildApk.appSourceFingerprint,
+      appLaunchPrepSource: appLaunchPrepReport.apk.source,
+      appLaunchPrepFingerprint: appLaunchPrepReport.apk.appSourceFingerprint,
       presentInReport: directBuildApk.presentAtGeneration,
       presentNow: apkPresentNow,
       bytesInReport: directBuildApk.bytes,
@@ -893,6 +918,8 @@ assert.deepEqual(
     ...manualPlanReport.appSourceFingerprint,
     sourceReport: "docs/test-cases/manual-native-plan-report.json",
     sessionScriptMatchesManualPlan: true,
+    directBuildApkMatchesManualPlan: true,
+    appLaunchPrepApkMatchesManualPlan: true,
   },
   "session preflight must expose the current app source fingerprint gate",
 );

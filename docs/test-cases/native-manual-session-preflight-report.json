@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T16:43:32.809Z",
+  "generatedAt": "2026-08-02T17:04:36.202Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "be6dc5f7855705b9f56c52f93a709f34e7ad75cfbc6eebd7edee74d1566f3967"
+      "sha256": "c43f1d1f53c45c0183c1f0b29b4686f09816879e1ea011c3b038db64743157bc"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0fc1e949b7dfe929b8e49b40c2d05acc7ed01b16d816b2d2892128d4ecf7af9c"
+      "sha256": "766b28dd2fb67f67076a6bf4c9ea659f2ce1e16d778f4810e71545e29f45d656"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -27,35 +27,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "3e13d2ef8fed224574b83c2eba11b5dc390b7dfc203c94bd9ade0fec5376aa69"
+      "sha256": "1c01c0442f987864ad65e9858a48273b9b50fb2239d295859a5dcccac65b398f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c4ca752626386b03cb7c79c45f3e9120fa7d9e3ff8abf1880189981c2dfd76c5"
+      "sha256": "5929e17b0fd1ba800d2b1049d278daeff2bd8ca37a66dacc224f8a3423f3eef4"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "8e8a6744b17545e1b15452f152e3ff7060663aa95fa3f9b3f5f2499b59bb4679"
+      "sha256": "b5b3b7cf8201e8d9af65a44dd38f96815eb79835a2c3d88b650b1a8ecc365479"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "18ccfae066d832318fdbac35982bfd51321f357c1c8120ab4005de03f813db49"
+      "sha256": "0b026e306171bb803950ea61cefab3bc67e8a07589df2a448842444cc08ffb1a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "553fde134265ede7828e48a9c2b96e6900fedcdfa0759d8d7024dba1632f4f35"
+      "sha256": "d376a6e902c6cc7635e7346c8b27136e54046b3b6d085319eed51f82d6a81325"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "d12eae26745ec102693f9325f69cd6b58d210ce1bfd06ca28473babbb413b9d5"
+      "sha256": "3f1ddc96bbb4e34205b13d4c3a940e7bbfcb1de5a5e4ac6b0f928905a21e5594"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "e28da71174d1bcac0071c388d32a59c980bb6ca445fb8248ecd5dc89364ee6d6"
+      "sha256": "11e57525a2b3a87ab87005b3dd47f9325700066afa054e2d64cdf57ab7882e9e"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "4fac0279ea9f3b865ea288c3e7d6215453dc09a3faa83dbd6da1aafee00dee08"
+      "sha256": "35e3638559f42584704a4860d89d4a5556610d02439289a8d501337d8ae3ae7c"
     }
   ],
   "passed": true,
@@ -138,7 +138,9 @@
       "src/lib/types.ts"
     ],
     "sourceReport": "docs/test-cases/manual-native-plan-report.json",
-    "sessionScriptMatchesManualPlan": true
+    "sessionScriptMatchesManualPlan": true,
+    "directBuildApkMatchesManualPlan": true,
+    "appLaunchPrepApkMatchesManualPlan": true
   },
   "sessionCommands": {
     "helper": {
@@ -267,6 +269,41 @@
     "apk": {
       "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
       "applicationId": "com.anonymous.bead_count",
+      "appSourceFingerprint": {
+        "algorithm": "sha256",
+        "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+        "files": [
+          "App.tsx",
+          "app.json",
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          "src/lib/files.ts",
+          "src/lib/inventory.ts",
+          "src/lib/palette.ts",
+          "src/lib/patternRecognition.ts",
+          "src/lib/storage.ts",
+          "src/lib/types.ts"
+        ]
+      },
+      "appLaunchPrepSource": "native-direct-build-attempt-report",
+      "appLaunchPrepFingerprint": {
+        "algorithm": "sha256",
+        "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+        "files": [
+          "App.tsx",
+          "app.json",
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          "src/lib/files.ts",
+          "src/lib/inventory.ts",
+          "src/lib/palette.ts",
+          "src/lib/patternRecognition.ts",
+          "src/lib/storage.ts",
+          "src/lib/types.ts"
+        ]
+      },
       "presentInReport": true,
       "presentNow": true,
       "bytesInReport": 136872173,
@@ -551,6 +588,7 @@
     "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
     "device session preflight verifies bootstrapped adb is runnable before device execution",
     "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
+    "device session preflight verifies the direct-build APK app source fingerprint matches manual plan report before device execution",
     "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
     "device session preflight keeps completed-candidate and temporary result boundaries explicit",
     "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
