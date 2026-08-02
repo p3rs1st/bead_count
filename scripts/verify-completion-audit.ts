@@ -1306,6 +1306,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
+  "device session preflight mirrors result-entry checklist prompt counts from the session script report",
   "device session preflight reports blocked status while no adb device is online",
 ] as const;
 const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
@@ -5483,6 +5484,23 @@ const nativeManualSessionPreflightReport = JSON.parse(
     };
     limitation: string;
   };
+  resultEntrySummary: {
+    status: string;
+    caseCount: number;
+    pendingSkeletonCaseCount: number;
+    blockedResultEntryCaseCount: number;
+    requiredFieldCount: number;
+    requiredEvidencePromptCount: number;
+    requiredStepPromptCount: number;
+    expectedResultPromptCount: number;
+    requiredOutcomeNoteCount: number;
+    completionBlockerReferenceCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    defaultCandidateExists: boolean;
+  };
   resultCandidateSafety: {
     skeleton: {
       path: string;
@@ -5553,6 +5571,23 @@ const nativeManualSessionPreflightReport = JSON.parse(
       prepareCommandCount: number;
       captureCommandCount: number;
       finalizationCommandCount: number;
+    resultEntrySummary: {
+      status: string;
+      caseCount: number;
+      pendingSkeletonCaseCount: number;
+      blockedResultEntryCaseCount: number;
+      requiredFieldCount: number;
+      requiredEvidencePromptCount: number;
+      requiredStepPromptCount: number;
+      expectedResultPromptCount: number;
+      requiredOutcomeNoteCount: number;
+      completionBlockerReferenceCount: number;
+      evidenceToListCount: number;
+      queueArtifactEvidenceCount: number;
+      captureManifestReadyCommandCount: number;
+      captureManifestMissingArtifactCount: number;
+      defaultCandidateExists: boolean;
+    };
       parserNegativeChecks: Array<{
         name: string;
         exitCode: number | null;
@@ -11796,6 +11831,32 @@ assert.deepEqual(
   "native manual session preflight must expose result-entry checklist artifacts from next-actions",
 );
 assert.deepEqual(
+  nativeManualSessionPreflightReport.resultEntrySummary,
+  nativeManualSessionScriptReport.resultEntrySummary,
+  "native manual session preflight result-entry summary must mirror the session script report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.resultEntrySummary,
+  {
+    status: nativeManualResultEntryChecklistReport.status,
+    caseCount: nativeManualResultEntryChecklistReport.summary.caseCount,
+    pendingSkeletonCaseCount: nativeManualResultEntryChecklistReport.summary.pendingSkeletonCaseCount,
+    blockedResultEntryCaseCount: nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    requiredFieldCount: nativeManualResultEntryChecklistReport.summary.requiredFieldCount,
+    requiredEvidencePromptCount: nativeManualResultEntryChecklistReport.summary.requiredEvidencePromptCount,
+    requiredStepPromptCount: nativeManualResultEntryChecklistReport.summary.requiredStepPromptCount,
+    expectedResultPromptCount: nativeManualResultEntryChecklistReport.summary.expectedResultPromptCount,
+    requiredOutcomeNoteCount: nativeManualResultEntryChecklistReport.summary.requiredOutcomeNoteCount,
+    completionBlockerReferenceCount: nativeManualResultEntryChecklistReport.summary.completionBlockerReferenceCount,
+    evidenceToListCount: nativeManualResultEntryChecklistReport.summary.evidenceToListCount,
+    queueArtifactEvidenceCount: nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount,
+    captureManifestReadyCommandCount: nativeManualResultEntryChecklistReport.summary.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualResultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+    defaultCandidateExists: nativeManualResultEntryChecklistReport.summary.defaultCandidateExists,
+  },
+  "native manual session preflight result-entry summary must mirror the result-entry checklist report",
+);
+assert.deepEqual(
   nativeManualSessionPreflightReport.resultCandidateSafety,
   {
     skeleton: {
@@ -11863,6 +11924,7 @@ assert.deepEqual(
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
+    resultEntrySummary: nativeManualSessionScriptReport.resultEntrySummary,
     parserNegativeChecks: nativeManualSessionScriptReport.parserNegativeChecks.map((check) => ({
       name: check.name,
       exitCode: check.exitCode,

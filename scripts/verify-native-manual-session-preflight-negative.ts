@@ -226,7 +226,7 @@ try {
     runNegativeCase(
       "reject-dirty-clean-state-report",
       "docs/test-cases/native-manual-clean-state-report.json",
-      "default completed candidate must remain absent before real execution",
+      "session preflight result-entry default candidate state must match clean-state report",
       () => {
         const report = readJson<any>(CLEAN_STATE_REPORT);
         report.defaultCandidate.exists = true;

@@ -81,6 +81,23 @@ type SessionScriptReport = {
     finalizationCommandCount: number;
     caseCount: number;
   };
+  resultEntrySummary: {
+    status: string;
+    caseCount: number;
+    pendingSkeletonCaseCount: number;
+    blockedResultEntryCaseCount: number;
+    requiredFieldCount: number;
+    requiredEvidencePromptCount: number;
+    requiredStepPromptCount: number;
+    expectedResultPromptCount: number;
+    requiredOutcomeNoteCount: number;
+    completionBlockerReferenceCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    defaultCandidateExists: boolean;
+  };
   parserNegativeChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -237,6 +254,7 @@ const assertions = [
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
+  "device session preflight mirrors result-entry checklist prompt counts from the session script report",
   "device session preflight reports blocked status while no adb device is online",
 ] as const;
 
@@ -301,6 +319,31 @@ assert.equal(deviceEvidenceReport.passed, true, "session preflight requires a ge
 assert.equal(cleanStateReport.passed, true, "session preflight requires a passing clean-state report");
 assert.equal(directBuildReport.passed, true, "session preflight requires a passing native direct build report");
 assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
+assert.equal(
+  sessionScriptReport.resultEntrySummary.status,
+  nextActionsReport.status,
+  "session preflight requires session script result-entry status to match next-actions",
+);
+assert.equal(
+  sessionScriptReport.resultEntrySummary.caseCount,
+  nextActionsReport.totals.caseCount,
+  "session preflight requires session script result-entry case count to match next-actions",
+);
+assert.equal(
+  sessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount,
+  cleanStateReport.guardrailReports.readiness.captureManifestMissingArtifactCount,
+  "session preflight result-entry missing capture artifacts must match readiness clean-state snapshot",
+);
+assert.equal(
+  sessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount,
+  cleanStateReport.guardrailReports.apply.captureManifestMissingArtifactCount,
+  "session preflight result-entry missing capture artifacts must match apply clean-state snapshot",
+);
+assert.equal(
+  sessionScriptReport.resultEntrySummary.defaultCandidateExists,
+  cleanStateReport.defaultCandidate.exists,
+  "session preflight result-entry default candidate state must match clean-state report",
+);
 assert.equal(sessionScriptReport.script.file, "docs/test-cases/native-manual-device-session.sh");
 assert.deepEqual(
   nextActionsReport.recommendedSession.helper,
@@ -655,6 +698,7 @@ const report = {
     },
   },
   sessionCommands: nextActionsReport.recommendedSession,
+  resultEntrySummary: sessionScriptReport.resultEntrySummary,
   resultCandidateSafety: {
     skeleton: {
       path: path.relative(process.cwd(), CANDIDATE_SKELETON_PATH),
@@ -713,6 +757,7 @@ const report = {
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
+      resultEntrySummary: sessionScriptReport.resultEntrySummary,
       parserNegativeChecks: sessionScriptReport.parserNegativeChecks.map((check) => ({
         name: check.name,
         exitCode: check.exitCode,
@@ -810,6 +855,27 @@ assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep AP
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
 assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");
 assert.deepEqual(report.sessionCommands, nextActionsReport.recommendedSession, "session preflight must mirror next-actions session commands");
+assert.deepEqual(
+  report.resultEntrySummary,
+  {
+    status: "missing_native_manual_evidence",
+    caseCount: 8,
+    pendingSkeletonCaseCount: 8,
+    blockedResultEntryCaseCount: 8,
+    requiredFieldCount: 12,
+    requiredEvidencePromptCount: 54,
+    requiredStepPromptCount: 46,
+    expectedResultPromptCount: 38,
+    requiredOutcomeNoteCount: 44,
+    completionBlockerReferenceCount: 47,
+    evidenceToListCount: 280,
+    queueArtifactEvidenceCount: 222,
+    captureManifestReadyCommandCount: 0,
+    captureManifestMissingArtifactCount: 222,
+    defaultCandidateExists: false,
+  },
+  "session preflight must expose result-entry prompt counts from the session script report",
+);
 assert.deepEqual(
   report.androidSdkPathBootstrap,
   {
