@@ -1572,48 +1572,111 @@ const expectedManualNativeCategories = [
 const expectedNativeManualRunbookCaseCoverage = {
   "native-pattern-generated-grid": {
     category: "native-pattern-import",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "导入拼豆图纸并自动识别数量",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 1,
     requiredEvidenceCount: 4,
     runbookOccurrences: 20,
   },
   "native-pattern-downloaded-webp": {
     category: "native-pattern-import",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "导入拼豆图纸并自动识别数量",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 1,
     requiredEvidenceCount: 5,
     runbookOccurrences: 10,
   },
   "native-excel-import": {
     category: "native-inventory-import",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 3,
     requiredEvidenceCount: 6,
     runbookOccurrences: 16,
   },
   "native-backup-import": {
     category: "native-backup",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "支持导入导出账号内容",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 8,
     requiredEvidenceCount: 11,
     runbookOccurrences: 31,
   },
   "native-export-share-sheets": {
     category: "native-export",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "支持导入导出账号内容",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 0,
     requiredEvidenceCount: 6,
     runbookOccurrences: 16,
   },
   "native-runtime-responsiveness": {
     category: "native-responsiveness",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "使用功能按钮时不能无提示卡住，长操作完成时提示",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 2,
     requiredEvidenceCount: 8,
     runbookOccurrences: 18,
   },
   "native-zoom-gesture": {
     category: "native-gesture",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "UI 符合现代审美且可读",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 1,
     requiredEvidenceCount: 6,
     runbookOccurrences: 16,
   },
   "human-visual-review": {
     category: "manual-visual-review",
+    completionBlockersCoveredWhenPassed: [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "UI 符合现代审美且可读",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖",
+    ],
     fixtureCount: 1,
     requiredEvidenceCount: 8,
     runbookOccurrences: 9,
@@ -4608,6 +4671,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
   caseCoverage: Array<{
     id: string;
     category: string;
+    completionBlockersCoveredWhenPassed: string[];
     fixtureCount: number;
     requiredEvidenceCount: number;
     runbookOccurrences: number;
@@ -9378,6 +9442,7 @@ assert.deepEqual(
       manualCase.id,
       {
         category: manualCase.category,
+        completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
         fixtureCount: manualCase.fixtureCount,
         requiredEvidenceCount: manualCase.requiredEvidenceCount,
         runbookOccurrences: manualCase.runbookOccurrences,

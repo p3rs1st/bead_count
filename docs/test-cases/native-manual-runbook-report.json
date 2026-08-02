@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:30:59.413Z",
+  "generatedAt": "2026-08-02T01:39:36.918Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "7cb335139afa47b4fdef6566e1a932fa927e130a693f52de7f392ec527f6b8c2"
+      "sha256": "5c5b1f55a6dfcc27825e237c49b2536c335239c266d892f048503f72053aaf62"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "abdf62c35943912e7b2455ba97999a628c71024e9322261865ad00dbf0c8affd"
+      "sha256": "256d7e3ff9138d3ecb3377c4edd52adee37c1fb80ed7b0df14fa279539dbbb5e"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -40,6 +40,14 @@
     {
       "id": "native-pattern-generated-grid",
       "category": "native-pattern-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
       "runbookOccurrences": 20
@@ -47,6 +55,14 @@
     {
       "id": "native-pattern-downloaded-webp",
       "category": "native-pattern-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 5,
       "runbookOccurrences": 10
@@ -54,6 +70,13 @@
     {
       "id": "native-excel-import",
       "category": "native-inventory-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 3,
       "requiredEvidenceCount": 6,
       "runbookOccurrences": 16
@@ -61,6 +84,14 @@
     {
       "id": "native-backup-import",
       "category": "native-backup",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 8,
       "requiredEvidenceCount": 11,
       "runbookOccurrences": 31
@@ -68,6 +99,14 @@
     {
       "id": "native-export-share-sheets",
       "category": "native-export",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 0,
       "requiredEvidenceCount": 6,
       "runbookOccurrences": 16
@@ -75,6 +114,14 @@
     {
       "id": "native-runtime-responsiveness",
       "category": "native-responsiveness",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "使用功能按钮时不能无提示卡住，长操作完成时提示",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 2,
       "requiredEvidenceCount": 8,
       "runbookOccurrences": 18
@@ -82,6 +129,14 @@
     {
       "id": "native-zoom-gesture",
       "category": "native-gesture",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 6,
       "runbookOccurrences": 16
@@ -89,6 +144,14 @@
     {
       "id": "human-visual-review",
       "category": "manual-visual-review",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "fixtureCount": 1,
       "requiredEvidenceCount": 8,
       "runbookOccurrences": 9

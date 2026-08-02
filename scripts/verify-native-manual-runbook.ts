@@ -82,6 +82,36 @@ const ZOOM_GESTURE_EVIDENCE_LABELS = [
   "dragged-zoomed",
   "viewer-closed",
 ] as const;
+const REQUIRED_CASE_IDS = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-excel-import",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+] as const;
+const COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT: Record<string, Array<(typeof REQUIRED_CASE_IDS)[number]>> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...REQUIRED_CASE_IDS],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...REQUIRED_CASE_IDS],
+  "测试所有功能": [...REQUIRED_CASE_IDS],
+  "测试所有 UI": [...REQUIRED_CASE_IDS],
+  "测试用例尽可能覆盖": [...REQUIRED_CASE_IDS],
+};
+const COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID = REQUIRED_CASE_IDS.reduce(
+  (requirementsByCase, caseId) => ({
+    ...requirementsByCase,
+    [caseId]: Object.entries(COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT)
+      .filter(([, caseIds]) => caseIds.includes(caseId))
+      .map(([requirement]) => requirement),
+  }),
+  {} as Record<(typeof REQUIRED_CASE_IDS)[number], string[]>,
+);
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -641,6 +671,18 @@ for (const literal of requiredLiterals) {
 const caseCoverage = plan.cases.map((manualCase) => {
   const occurrences = countMatches(runbook, manualCase.id);
   assert(occurrences >= 2, `${manualCase.id} must appear in the evidence table and execution checklist`);
+  const completionBlockersCoveredWhenPassed =
+    COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID[manualCase.id as (typeof REQUIRED_CASE_IDS)[number]] ?? [];
+  assert(
+    completionBlockersCoveredWhenPassed.length > 0,
+    `${manualCase.id} must map to at least one completion blocker`,
+  );
+  assert(
+    runbook.includes(
+      `Completion blockers covered when passed: ${completionBlockersCoveredWhenPassed.map((requirement) => `\`${requirement}\``).join(", ")}.`,
+    ),
+    `${manualCase.id} runbook section must list completion blockers covered when passed`,
+  );
   assert(
     runbook.includes(`${manualCase.id}-notes.txt`),
     `${manualCase.id} must have a suggested notes evidence file`,
@@ -656,6 +698,7 @@ const caseCoverage = plan.cases.map((manualCase) => {
   return {
     id: manualCase.id,
     category: manualCase.category,
+    completionBlockersCoveredWhenPassed,
     fixtureCount: manualCase.fixtures.length,
     requiredEvidenceCount: manualCase.requiredEvidence.length,
     runbookOccurrences: occurrences,

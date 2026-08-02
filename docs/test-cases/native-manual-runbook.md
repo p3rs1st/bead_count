@@ -234,6 +234,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-pattern-generated-grid`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Import `docs/test-cases/patterns/generated-grid-pattern.jpg` through the native image picker.
 - Capture busy/import state when possible and the recognized pattern detail.
 - Suggested capture commands: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence` and `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`.
@@ -242,6 +243,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-pattern-downloaded-webp`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Import `docs/test-cases/patterns/pixelbeads-cute-cat.webp` through the native image picker.
 - Record whether the picker accepts WebP directly or returns a normalized asset.
 - Suggested capture commands: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence` and `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`.
@@ -250,6 +252,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-excel-import`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Create or use an account with visible F2, B2, and C5 inventory before import.
 - Import `docs/test-cases/ui/web-import-deltas.xlsx` through the native document picker.
 - Import `docs/test-cases/ui/web-missing-amount-deltas.xlsx` through the native document picker.
@@ -262,6 +265,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-backup-import`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `支持导入导出账号内容`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Switch to or create an account that does not already contain the backup data.
 - Import `docs/test-cases/ui/web-import-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-missing-pattern-image-backup.zip` through the native document picker.
@@ -278,6 +282,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-export-share-sheets`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `支持导入导出账号内容`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - On an account with inventory and at least one recognized pattern, export inventory Excel, full backup ZIP, and a pattern workbook.
 - Capture the inventory export native share sheet, backup export native share sheet, pattern export native share sheet, and app completion notice after returning.
 - Suggested capture commands: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`, `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`, `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`, and `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`.
@@ -286,6 +291,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-runtime-responsiveness`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `使用功能按钮时不能无提示卡住，长操作完成时提示`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Run generated-grid recognition, backup import, and backup export.
 - Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
 - Suggested capture commands: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`, `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`, and `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
@@ -294,6 +300,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `native-zoom-gesture`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Open a recognized pattern detail, then open the full-screen image viewer.
 - Pinch zoom, drag while zoomed, and close the viewer.
 - Suggested capture commands: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`, `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`, `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`, and `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`.
@@ -302,6 +309,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 `human-visual-review`:
 
+- Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
 - Review the native inventory, pattern detail, and account/export screens exercised above on the tested device or simulator.
 - Suggested capture commands: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`, `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`, and `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
