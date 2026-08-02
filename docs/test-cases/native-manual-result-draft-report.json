@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:45:29.751Z",
+  "generatedAt": "2026-08-02T02:10:52.089Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "3abf247722818c15c463a41c4aee304e9cbcb32f31532db36481c9e66fb66b5a"
+      "sha256": "9f0c2dcf4ffc605e379aa12addd4cf462510093386919c07b951895d66ca4549"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -398,6 +398,71 @@
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+    ]
+  },
+  "completionBlockersCoveredWhenPassed": {
+    "native-pattern-generated-grid": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "导入拼豆图纸并自动识别数量",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "native-pattern-downloaded-webp": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "导入拼豆图纸并自动识别数量",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "native-excel-import": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "native-backup-import": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "支持导入导出账号内容",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "native-export-share-sheets": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "支持导入导出账号内容",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "native-runtime-responsiveness": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "使用功能按钮时不能无提示卡住，长操作完成时提示",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "native-zoom-gesture": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "UI 符合现代审美且可读",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
+    ],
+    "human-visual-review": [
+      "方便使用：常用流程可快捷完成且状态清晰",
+      "UI 符合现代审美且可读",
+      "多次测试并保证功能正确性",
+      "测试所有功能",
+      "测试所有 UI",
+      "测试用例尽可能覆盖"
     ]
   },
   "requiredEvidenceChecklist": {

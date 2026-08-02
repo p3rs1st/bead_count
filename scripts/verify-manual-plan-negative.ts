@@ -12,6 +12,7 @@ type ManualResult = {
   executedAt: string;
   environment: string;
   evidence: string[];
+  completionBlockersCoveredWhenPassed?: string[];
   captureCommands?: string[];
   requiredOutcomeNotes?: string[];
   observations: string;
@@ -952,6 +953,15 @@ const fillPassedOutcomePrompts = (results: ManualResults) => {
     const templateResult = templateResults.results.find((candidate) => candidate.caseId === result.caseId);
     assert(templateResult?.requiredOutcomeNotes?.length, `${result.caseId} is missing template outcome prompts`);
     result.requiredOutcomeNotes = templateResult.requiredOutcomeNotes;
+  }
+};
+const fillCompletionBlockerCoverage = (results: ManualResults) => {
+  for (const result of results.results) {
+    const templateResult = templateResults.results.find((candidate) => candidate.caseId === result.caseId);
+    if (!templateResult?.completionBlockersCoveredWhenPassed?.length) {
+      continue;
+    }
+    result.completionBlockersCoveredWhenPassed = [...templateResult.completionBlockersCoveredWhenPassed];
   }
 };
 
@@ -3078,6 +3088,7 @@ try {
   caseResults = negativeCases.map((negativeCase) => {
     const mutatedResults = clone(baseResults);
     negativeCase.mutate(mutatedResults);
+    fillCompletionBlockerCoverage(mutatedResults);
     fillPassedCaptureCommands(mutatedResults);
     fillPassedOutcomePrompts(mutatedResults);
     const fixturePath = path.join(TEMP_DIR, `${negativeCase.id}.json`);

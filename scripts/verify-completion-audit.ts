@@ -14032,7 +14032,7 @@ assert.deepEqual(
     captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
     pendingSkeletonCaseCount: expectedNativeManualExecutionQueueTotals.caseCount,
     blockedResultEntryCaseCount: expectedNativeManualExecutionQueueTotals.caseCount,
-    requiredFieldCount: 11,
+    requiredFieldCount: 12,
     requiredEvidencePromptCount: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
     requiredStepPromptCount: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
     expectedResultPromptCount: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
@@ -14076,6 +14076,7 @@ assert.deepEqual(
     ],
     requiredFieldsToUpdate: [
       "status",
+      "completionBlockersCoveredWhenPassed",
       "tester",
       "executedAt",
       "environment",

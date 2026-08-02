@@ -28,6 +28,7 @@ type ManualPlan = {
 type ManualResult = {
   caseId: string;
   status: "pending" | "blocked" | "failed" | "passed";
+  completionBlockersCoveredWhenPassed?: string[];
   tester: string;
   executedAt: string;
   environment: string;
@@ -122,6 +123,26 @@ const EXPECTED_MANUAL_CATEGORIES = [
   "native-pattern-import",
   "native-responsiveness",
 ] as const;
+const COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT: Record<string, Array<(typeof EXPECTED_MANUAL_CASE_IDS)[number]>> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...EXPECTED_MANUAL_CASE_IDS],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...EXPECTED_MANUAL_CASE_IDS],
+  "测试所有功能": [...EXPECTED_MANUAL_CASE_IDS],
+  "测试所有 UI": [...EXPECTED_MANUAL_CASE_IDS],
+  "测试用例尽可能覆盖": [...EXPECTED_MANUAL_CASE_IDS],
+};
+const COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID = EXPECTED_MANUAL_CASE_IDS.reduce(
+  (requirementsByCase, caseId) => ({
+    ...requirementsByCase,
+    [caseId]: Object.entries(COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT)
+      .filter(([, caseIds]) => caseIds.includes(caseId))
+      .map(([requirement]) => requirement),
+  }),
+  {} as Record<(typeof EXPECTED_MANUAL_CASE_IDS)[number], string[]>,
+);
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -1260,7 +1281,26 @@ const requiredEvidenceCheckId = (requiredEvidence: string, index: number) => `E$
 const requiredStepCheckId = (step: string, index: number) => `S${index + 1}: ${step}`;
 const expectedResultCheckId = (expectedResult: string, index: number) => `R${index + 1}: ${expectedResult}`;
 const requiredOutcomeNoteCheckId = (requiredOutcomeNote: string, index: number) => `Q${index + 1}: ${requiredOutcomeNote}`;
+const expectedCompletionBlockersForCase = (caseId: string) => {
+  assert(
+    EXPECTED_MANUAL_CASE_IDS.includes(caseId as (typeof EXPECTED_MANUAL_CASE_IDS)[number]),
+    `${caseId} is missing completion blocker coverage mapping`,
+  );
+  return COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID[caseId as (typeof EXPECTED_MANUAL_CASE_IDS)[number]];
+};
+const assertCompletionBlockerCoverage = (result: ManualResult) => {
+  assert(
+    Array.isArray(result.completionBlockersCoveredWhenPassed),
+    `${result.caseId} result must include completionBlockersCoveredWhenPassed`,
+  );
+  assert.deepEqual(
+    result.completionBlockersCoveredWhenPassed,
+    expectedCompletionBlockersForCase(result.caseId),
+    `${result.caseId} completionBlockersCoveredWhenPassed must match objective blocker coverage`,
+  );
+};
 const assertPromptedTemplateResultShape = (result: ManualResult, plannedCase: ManualCase) => {
+  assertCompletionBlockerCoverage(result);
   assert(result.captureCommands?.length, `${result.caseId} template result must include capture commands`);
   for (const command of result.captureCommands) {
     assert(command.includes(`CASE_ID=${result.caseId}`), `${result.caseId} template capture command must set CASE_ID`);
@@ -1530,6 +1570,9 @@ for (const result of results.results) {
   const plannedCase = plannedCaseById.get(result.caseId) as ManualCase;
   assert(["pending", "blocked", "failed", "passed"].includes(result.status), `${result.caseId} has invalid status`);
   assert.equal(typeof result.observations, "string", `${result.caseId} observations must be a string`);
+  if (resultKind !== "actual-results" || result.status === "passed") {
+    assertCompletionBlockerCoverage(result);
+  }
   if (resultKind === "template") {
     assertPromptedTemplateResultShape(result, plannedCase);
   }
@@ -1715,6 +1758,9 @@ const report = {
           requiredOutcomeNoteCheckId(requiredOutcomeNote, index),
         ),
       ]),
+    ),
+    completionBlockersCoveredWhenPassed: Object.fromEntries(
+      requiredResults.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
     ),
   },
   blockers,

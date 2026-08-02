@@ -97,6 +97,36 @@ const sourceSnapshotPaths = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
+const REQUIRED_CASE_IDS = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-excel-import",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+] as const;
+const COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT: Record<string, Array<(typeof REQUIRED_CASE_IDS)[number]>> = {
+  "方便使用：常用流程可快捷完成且状态清晰": [...REQUIRED_CASE_IDS],
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": [...REQUIRED_CASE_IDS],
+  "测试所有功能": [...REQUIRED_CASE_IDS],
+  "测试所有 UI": [...REQUIRED_CASE_IDS],
+  "测试用例尽可能覆盖": [...REQUIRED_CASE_IDS],
+};
+const COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID = REQUIRED_CASE_IDS.reduce(
+  (requirementsByCase, caseId) => ({
+    ...requirementsByCase,
+    [caseId]: Object.entries(COMPLETION_BLOCKER_CASE_IDS_BY_REQUIREMENT)
+      .filter(([, caseIds]) => caseIds.includes(caseId))
+      .map(([requirement]) => requirement),
+  }),
+  {} as Record<(typeof REQUIRED_CASE_IDS)[number], string[]>,
+);
 
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
@@ -143,6 +173,7 @@ const draftReport = readJson<{
   evidenceCounts: Record<string, number>;
   evidence: Record<string, string[]>;
   captureCommands: Record<string, string[]>;
+  completionBlockersCoveredWhenPassed: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredStepChecklist: Record<string, string[]>;
   expectedResultChecklist: Record<string, string[]>;
@@ -167,6 +198,7 @@ const draftResultFile = readJson<{
     environment: string;
     evidence: string[];
     captureCommands: string[];
+    completionBlockersCoveredWhenPassed: string[];
     requiredEvidenceChecklist: string[];
     requiredStepChecklist: string[];
     expectedResultChecklist: string[];
@@ -383,6 +415,7 @@ const buildResultEntrySummary = (
     statusWhenComplete: "passed",
     requiredFieldsToUpdate: [
       "status",
+      "completionBlockersCoveredWhenPassed",
       "tester",
       "executedAt",
       "environment",
@@ -693,6 +726,11 @@ const candidateSkeleton = {
       );
     }
     assert.deepEqual(result.captureCommands, queueCase.allCaptureCommands, `${result.caseId} candidate skeleton capture commands must match queue`);
+    assert.deepEqual(
+      result.completionBlockersCoveredWhenPassed,
+      COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID[result.caseId as (typeof REQUIRED_CASE_IDS)[number]],
+      `${result.caseId} candidate skeleton completion blocker coverage must match objective mapping`,
+    );
     return {
       ...result,
       evidence: queueCase.resultEntry.evidenceToList,
@@ -716,6 +754,7 @@ for (const result of candidateSkeleton.results) {
   assert(queueCase, `candidate skeleton result must match queue case after build: ${result.caseId}`);
   assert.deepEqual(result.evidence, queueCase.resultEntry.evidenceToList, `${result.caseId} candidate skeleton evidence must match queue result entry`);
   assert.deepEqual(result.captureCommands, queueCase.allCaptureCommands, `${result.caseId} candidate skeleton capture commands must match queue after build`);
+  assert(result.completionBlockersCoveredWhenPassed.length > 0, `${result.caseId} candidate skeleton must carry completion blocker coverage`);
 }
 assert(
   /Candidate skeleton only/.test(candidateSkeleton.summary.completionClaim) &&
@@ -974,6 +1013,9 @@ const report = {
     pendingCount: candidateSkeleton.results.filter((result) => result.status === "pending").length,
     evidenceCounts: Object.fromEntries(candidateSkeleton.results.map((result) => [result.caseId, result.evidence.length])),
     captureCommandCounts: Object.fromEntries(candidateSkeleton.results.map((result) => [result.caseId, result.captureCommands.length])),
+    completionBlockerCounts: Object.fromEntries(
+      candidateSkeleton.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed.length]),
+    ),
     sha256: createHash("sha256").update(candidateSkeletonText).digest("hex"),
     completionBoundary:
       "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed.",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T01:48:22.429Z",
+  "generatedAt": "2026-08-02T02:13:45.163Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "2ff05a53f4195715a0c90335799dd5ec643fb0273aa2bc87f3a523df397ff4a5"
+      "sha256": "ae314955396fbb6ffe4199070e42cffdc5695d946f00dcec3c359f1a46ee8121"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -35,11 +35,11 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "8a93a3a2ea66e044c7907c2a3d8281fec9ffc8fa554238a83728cfb4035bd7dc"
+      "sha256": "e8de32f6f2ff0e4514881c9abab4f2bf75269bdd1f2a611a18a343e454f5e43a"
     },
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "3abf247722818c15c463a41c4aee304e9cbcb32f31532db36481c9e66fb66b5a"
+      "sha256": "9f0c2dcf4ffc605e379aa12addd4cf462510093386919c07b951895d66ca4549"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -51,19 +51,19 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "1801a9173cc81e99965fe338b9a7e18e2d5a027dfbd9daed3619e699845ab701"
+      "sha256": "48aeb2ad3df5cc07a2a88cca28ba7ab167e57eb0e846db9c4d670b8507eb044a"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "23a2efdb19705d12b489aa3f051d0df2c060f4a825837182185d3fa094dc88a1"
+      "sha256": "f096799bdea76aef1bd0b757b456f0feab6a22a1d2e8d04748f861969c95aee8"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "71759aee6921143e533514cb414edaf1f0f0dcd77b6db9646a676c19efc9d2f4"
+      "sha256": "60ebd75a959722489966f6feccec14a9bec543d7901ca591a033be32c64158aa"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "5145bd13609187b22503a57bb72678b3d406b2236d632978d54649104526dcaf"
+      "sha256": "f472f0c7f994f4b3fdd0afc5d9556f4b2f31fd3da9c0f2d7543e50c79f52747d"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "d7a113b4d5fccd6c428901f49a93a30e4ab8dd0d958b35816b94531ece0cf376"
+      "sha256": "89b9dd719150616836e6d72e3d787cb89baa1503692c12534150aa207bcb6d2f"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,11 +87,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5721fb7e0979ee1168ee007397333631402639062953e7970b7961b3763d62ce"
+      "sha256": "864ae4c7f0d87510f5a9772f7170436394b48fa523c602ba4c19891f7d90147f"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "d8caedbf73c0ad0cb7030cf29344b8cf08cb68a316dfeebbb043f68da9145bdc"
+      "sha256": "4849e106575d1227a30f8f98a55daaa102b15bcbc1bc4c7a081bb2a015cba8d6"
     }
   ],
   "passed": true,
@@ -387,6 +387,7 @@
     "candidateCheckBlockedReason": "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
     "requiredFieldsToUpdate": [
       "status",
+      "completionBlockersCoveredWhenPassed",
       "tester",
       "executedAt",
       "environment",

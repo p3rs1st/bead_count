@@ -652,7 +652,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 21
 - Queue artifact evidence entries: 14
 - Queue artifact evidence:
@@ -684,7 +684,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 21
 - Queue artifact evidence entries: 14
 - Queue artifact evidence:
@@ -716,7 +716,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 35
 - Queue artifact evidence entries: 28
 - Queue artifact evidence:
@@ -762,7 +762,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 70
 - Queue artifact evidence entries: 63
 - Queue artifact evidence:
@@ -843,7 +843,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 35
 - Queue artifact evidence entries: 28
 - Queue artifact evidence:
@@ -889,7 +889,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 31
 - Queue artifact evidence entries: 24
 - Queue artifact evidence:
@@ -931,7 +931,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 35
 - Queue artifact evidence entries: 28
 - Queue artifact evidence:
@@ -977,7 +977,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
-- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 32
 - Queue artifact evidence entries: 23
 - Queue artifact evidence:

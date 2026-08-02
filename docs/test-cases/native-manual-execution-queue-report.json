@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:47:31.950Z",
+  "generatedAt": "2026-08-02T02:12:54.525Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "1801a9173cc81e99965fe338b9a7e18e2d5a027dfbd9daed3619e699845ab701"
+      "sha256": "48aeb2ad3df5cc07a2a88cca28ba7ab167e57eb0e846db9c4d670b8507eb044a"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "d8caedbf73c0ad0cb7030cf29344b8cf08cb68a316dfeebbb043f68da9145bdc"
+      "sha256": "4849e106575d1227a30f8f98a55daaa102b15bcbc1bc4c7a081bb2a015cba8d6"
     }
   ],
   "passed": true,
@@ -983,6 +983,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -1166,6 +1167,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -1442,6 +1444,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -1973,6 +1976,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -2289,6 +2293,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -2550,6 +2555,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -2805,6 +2811,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -3036,6 +3043,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -3160,7 +3168,17 @@
       "native-zoom-gesture": 4,
       "human-visual-review": 3
     },
-    "sha256": "1e28fb1c7cb42bd90012c2352853f7308253b346a979d1a5aa6039b592df855d",
+    "completionBlockerCounts": {
+      "native-pattern-generated-grid": 6,
+      "native-pattern-downloaded-webp": 6,
+      "native-excel-import": 5,
+      "native-backup-import": 6,
+      "native-export-share-sheets": 6,
+      "native-runtime-responsiveness": 6,
+      "native-zoom-gesture": 6,
+      "human-visual-review": 6
+    },
+    "sha256": "064ce0a601cde7eb985512a10b27e93120da2d2bececbe5e3468b10803a4d1e3",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
@@ -3315,6 +3333,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -3523,6 +3542,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -3833,6 +3853,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -4413,6 +4434,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -4753,6 +4775,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -5040,6 +5063,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -5319,6 +5343,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",
@@ -5574,6 +5599,7 @@
         "statusWhenComplete": "passed",
         "requiredFieldsToUpdate": [
           "status",
+          "completionBlockersCoveredWhenPassed",
           "tester",
           "executedAt",
           "environment",

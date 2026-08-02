@@ -65,6 +65,32 @@ const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-apply-negative");
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const placeholderCaptureArtifacts = new Set<string>();
+type ManualResultFixture = {
+  caseId: string;
+  completionBlockersCoveredWhenPassed?: string[];
+};
+type ManualResultsFixture = {
+  results: ManualResultFixture[];
+};
+const templateResults = JSON.parse(readFileSync(TEMPLATE_PATH, "utf8")) as ManualResultsFixture;
+const completionBlockersByCase = new Map(
+  templateResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
+);
+const fillCompletionBlockerCoverage = <T extends ManualResultsFixture>(results: T): T => {
+  for (const result of results.results) {
+    const coverage = completionBlockersByCase.get(result.caseId);
+    if (coverage?.length) {
+      result.completionBlockersCoveredWhenPassed = [...coverage];
+    }
+  }
+  return results;
+};
+const writeManualResultsFixture = (candidatePath: string, results: ManualResultsFixture) => {
+  writeFileSync(candidatePath, `${JSON.stringify(fillCompletionBlockerCoverage(results), null, 2)}\n`);
+};
+const writeLiveManualResultsFixture = (candidatePath: string) => {
+  writeManualResultsFixture(candidatePath, JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsFixture);
+};
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-manual-result-apply-negative.ts",
@@ -372,7 +398,7 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
     "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
   liveResults.results[0].evidence = requiredEvidenceForCase(queueReport, caseId).slice(1);
   liveResults.results[0].observations = "Invalid passed candidate fixture missing one required native/manual execution queue artifact.";
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults);
 };
 
 const writeQueueCountsCompleteButCaptureManifestMissingFixture = () => {
@@ -515,6 +541,8 @@ const negativeCases: NegativeCase[] = [
               {
                 caseId: "native-pattern-generated-grid",
                 status: "blocked",
+                completionBlockersCoveredWhenPassed:
+                  completionBlockersByCase.get("native-pattern-generated-grid") ?? [],
                 observations: "Blocked malformed candidate fixture.",
               },
             ],
@@ -539,6 +567,7 @@ const negativeCases: NegativeCase[] = [
           environments: string[];
         };
         results: Array<{
+          caseId: string;
           status: string;
           tester: string;
           executedAt: string;
@@ -558,7 +587,7 @@ const negativeCases: NegativeCase[] = [
         result.environment = "";
         result.observations = "Pending-only candidate fixture; no native/manual case has been executed.";
       }
-      writeFileSync(pendingOnlyCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+      writeManualResultsFixture(pendingOnlyCandidatePath, liveResults as ManualResultsFixture);
     },
   },
   {
@@ -566,7 +595,7 @@ const negativeCases: NegativeCase[] = [
     candidatePath: blockedByQueueCandidatePath,
     expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/,
     prepare: () => {
-      writeFileSync(blockedByQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeLiveManualResultsFixture(blockedByQueueCandidatePath);
     },
   },
   {
@@ -575,7 +604,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing capture artifacts/,
     prepare: () => {
       writeQueueCountsCompleteButCaptureManifestMissingFixture();
-      writeFileSync(blockedByCaptureManifestCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeLiveManualResultsFixture(blockedByCaptureManifestCandidatePath);
     },
   },
   {
@@ -584,7 +613,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /applied manual native results did not complete every required case and were rolled back/,
     expectRolledBackReport: true,
     prepare: () => {
-      writeFileSync(incompleteWithCompleteQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeLiveManualResultsFixture(incompleteWithCompleteQueueCandidatePath);
       writeQueueCompleteFixture();
     },
   },
@@ -599,7 +628,7 @@ const negativeCases: NegativeCase[] = [
         results: Array<{ caseId: string }>;
       };
       liveResults.results = [...liveResults.results, { ...liveResults.results[0] }];
-      writeFileSync(duplicateCaseWithCompleteQueueCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+      writeManualResultsFixture(duplicateCaseWithCompleteQueueCandidatePath, liveResults as ManualResultsFixture);
     },
   },
   {
@@ -610,10 +639,17 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeQueueCompleteFixture();
       const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
-        results: Array<{ caseId: string }>;
+        results: Array<{ caseId: string; completionBlockersCoveredWhenPassed?: string[] }>;
       };
-      liveResults.results = [...liveResults.results, { ...liveResults.results[0], caseId: "unknown-native-manual-case" }];
-      writeFileSync(unknownCaseWithCompleteQueueCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+      liveResults.results = [
+        ...liveResults.results,
+        {
+          ...liveResults.results[0],
+          caseId: "unknown-native-manual-case",
+          completionBlockersCoveredWhenPassed: completionBlockersByCase.get(liveResults.results[0].caseId) ?? [],
+        },
+      ];
+      writeManualResultsFixture(unknownCaseWithCompleteQueueCandidatePath, liveResults as ManualResultsFixture);
     },
   },
   {
@@ -627,7 +663,7 @@ const negativeCases: NegativeCase[] = [
         results: Array<{ caseId: string }>;
       };
       liveResults.results = liveResults.results.filter((result) => result.caseId !== "human-visual-review");
-      writeFileSync(missingRequiredCaseWithCompleteQueueCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+      writeManualResultsFixture(missingRequiredCaseWithCompleteQueueCandidatePath, liveResults as ManualResultsFixture);
     },
   },
   {
@@ -675,7 +711,7 @@ const negativeCases: NegativeCase[] = [
         "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
       liveResults.results[0].evidence = ["docs/test-cases/native-readiness-report.json"];
       liveResults.results[0].observations = "Invalid passed candidate fixture using evidence outside the native execution queue.";
-      writeFileSync(passedWithOutsideEvidenceCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+      writeManualResultsFixture(passedWithOutsideEvidenceCandidatePath, liveResults as ManualResultsFixture);
     },
   },
   {
@@ -1025,7 +1061,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
     prepare: () => {
       writeQueueCompleteReportFixture();
-      writeFileSync(blockedByMissingArtifactFilesCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeLiveManualResultsFixture(blockedByMissingArtifactFilesCandidatePath);
     },
   },
   {
@@ -1035,7 +1071,7 @@ const negativeCases: NegativeCase[] = [
     forcePostcheckFailure: true,
     expectRolledBackReport: true,
     prepare: () => {
-      writeFileSync(rollbackCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeLiveManualResultsFixture(rollbackCandidatePath);
       writeQueueCompleteFixture();
     },
   },

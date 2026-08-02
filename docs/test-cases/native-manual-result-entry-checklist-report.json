@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:48:23.596Z",
+  "generatedAt": "2026-08-02T02:13:46.330Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "23a2efdb19705d12b489aa3f051d0df2c060f4a825837182185d3fa094dc88a1"
+      "sha256": "f096799bdea76aef1bd0b757b456f0feab6a22a1d2e8d04748f861969c95aee8"
     },
     {
       "file": "package.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "37d4ca57b13a494ab6282eada607770e0f404e924b573b60e82e922c70c1e53c"
+      "sha256": "6800f3981d45719b022a0d3155994a2707108084e3781d74b0fb02e6dea1acbd"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5721fb7e0979ee1168ee007397333631402639062953e7970b7961b3763d62ce"
+      "sha256": "864ae4c7f0d87510f5a9772f7170436394b48fa523c602ba4c19891f7d90147f"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "1e28fb1c7cb42bd90012c2352853f7308253b346a979d1a5aa6039b592df855d"
+      "sha256": "064ce0a601cde7eb985512a10b27e93120da2d2bececbe5e3468b10803a4d1e3"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "5e3899743ca6f4228bb1ac0be9a503a44ab7eece7a80065dae151d28865aec3a"
+      "sha256": "cdc6febfd0dd4a3caee9300728c53901b50165c4775222184d738cbc119475ac"
     }
   ],
   "passed": true,
@@ -34,7 +34,7 @@
     "captureCommandCount": 31,
     "pendingSkeletonCaseCount": 8,
     "blockedResultEntryCaseCount": 8,
-    "requiredFieldCount": 11,
+    "requiredFieldCount": 12,
     "requiredEvidencePromptCount": 54,
     "requiredStepPromptCount": 46,
     "expectedResultPromptCount": 38,
@@ -64,6 +64,7 @@
     ],
     "requiredFieldsToUpdate": [
       "status",
+      "completionBlockersCoveredWhenPassed",
       "tester",
       "executedAt",
       "environment",
@@ -118,6 +119,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -242,6 +244,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -367,6 +370,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -537,6 +541,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -794,6 +799,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -950,6 +956,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -1099,6 +1106,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",
@@ -1254,6 +1262,7 @@
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "requiredFieldsToUpdate": [
         "status",
+        "completionBlockersCoveredWhenPassed",
         "tester",
         "executedAt",
         "environment",

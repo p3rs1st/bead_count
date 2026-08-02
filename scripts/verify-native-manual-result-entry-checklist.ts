@@ -158,6 +158,7 @@ type CandidateSkeleton = {
   results: Array<{
     caseId: string;
     status: string;
+    completionBlockersCoveredWhenPassed: string[];
     tester: string;
     executedAt: string;
     environment: string;
@@ -207,6 +208,7 @@ const sourceSnapshotPaths = [
 ] as const;
 const expectedRequiredFieldsToUpdate = [
   "status",
+  "completionBlockersCoveredWhenPassed",
   "tester",
   "executedAt",
   "environment",
@@ -314,6 +316,11 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   assert(nextAction, `${manualCase.id} must have a next-actions case`);
   assert(queueAction, `${manualCase.id} must have a queue next action`);
   assert.equal(skeletonResult.status, "pending", `${manualCase.id} skeleton status must stay pending`);
+  assert.deepEqual(
+    skeletonResult.completionBlockersCoveredWhenPassed,
+    nextAction.completionBlockersCoveredWhenPassed,
+    `${manualCase.id} skeleton completion blocker coverage must match next-actions`,
+  );
   assert(/\bTODO\b/.test(skeletonResult.observations), `${manualCase.id} skeleton observations must keep TODO guidance`);
   assert(/\bTODO\b/.test(skeletonResult.tester), `${manualCase.id} skeleton tester must keep TODO guidance`);
   assert(/\bTODO\b/.test(skeletonResult.executedAt), `${manualCase.id} skeleton execution timestamp must keep TODO guidance`);

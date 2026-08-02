@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:47:31.021Z",
+  "generatedAt": "2026-08-02T02:12:53.590Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "8a93a3a2ea66e044c7907c2a3d8281fec9ffc8fa554238a83728cfb4035bd7dc"
+      "sha256": "e8de32f6f2ff0e4514881c9abab4f2bf75269bdd1f2a611a18a343e454f5e43a"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
-      "sha256": "af5a32c51812cecabef9fa64cd9ac3d94face6f9fecac423a28828fd8b6ad452"
+      "sha256": "5a33abd8e8e486cf7336aa4383c53de336dfd70f861a6c8e0f36061ec3c84898"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -349,6 +349,16 @@
         "Q2: List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
         "Q3: State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ]
+    },
+    "completionBlockersCoveredWhenPassed": {
+      "native-pattern-generated-grid": [],
+      "native-pattern-downloaded-webp": [],
+      "native-excel-import": [],
+      "native-backup-import": [],
+      "native-export-share-sheets": [],
+      "native-runtime-responsiveness": [],
+      "native-zoom-gesture": [],
+      "human-visual-review": []
     }
   },
   "blockers": [

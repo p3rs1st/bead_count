@@ -11,6 +11,7 @@ type ManualResult = {
   executedAt: string;
   environment: string;
   evidence: string[];
+  completionBlockersCoveredWhenPassed?: string[];
   captureCommands?: string[];
   requiredEvidenceChecklist?: string[];
   requiredStepChecklist?: string[];
@@ -229,6 +230,21 @@ const writeValidMp4 = (filePath: string) => {
   writeFileSync(filePath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
 };
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const fillCompletionBlockerCoverageFromDraft = (results: ManualResults, draftResults: ManualResults) => {
+  const completionBlockersByCase = new Map(
+    draftResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
+  );
+  for (const result of results.results) {
+    const coverage = completionBlockersByCase.get(result.caseId);
+    if (coverage?.length) {
+      result.completionBlockersCoveredWhenPassed = [...coverage];
+    }
+  }
+};
+const writeManualResultsFixture = (candidatePath: string, results: ManualResults, draftResults: ManualResults) => {
+  fillCompletionBlockerCoverageFromDraft(results, draftResults);
+  writeFileSync(candidatePath, `${JSON.stringify(results, null, 2)}\n`);
+};
 const buildAppSourceFingerprint = () => {
   const hash = createHash("sha256");
   for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
@@ -851,7 +867,7 @@ const writeHumanVisualReviewNegativeFixture = (candidatePath: string, options: H
   });
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 const writeNativeManualNegativeFixture = (candidatePath: string, options: NegativeFixtureOptions) => {
@@ -914,7 +930,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   } satisfies ManualResult);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualMissingHumanReviewNativeScreenFixture = (candidatePath: string) => {
@@ -961,7 +977,7 @@ export const writeNativeManualMissingHumanReviewNativeScreenFixture = (candidate
   });
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualMissingHumanReviewReviewedWebReportFixture = (candidatePath: string) => {
@@ -1239,7 +1255,7 @@ export const writeNativeManualInvalidVideoFixture = (candidatePath: string) => {
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualWrongOutputVideoStatusFixture = (candidatePath: string) => {
@@ -1278,7 +1294,7 @@ export const writeNativeManualWrongOutputVideoStatusFixture = (candidatePath: st
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualSerialMismatchVideoStatusFixture = (candidatePath: string) => {
@@ -1317,7 +1333,7 @@ export const writeNativeManualSerialMismatchVideoStatusFixture = (candidatePath:
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualPullSerialMismatchVideoStatusFixture = (candidatePath: string) => {
@@ -1356,7 +1372,7 @@ export const writeNativeManualPullSerialMismatchVideoStatusFixture = (candidateP
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualStaleVideoStatusFixture = (candidatePath: string) => {
@@ -1395,7 +1411,7 @@ export const writeNativeManualStaleVideoStatusFixture = (candidatePath: string) 
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualInvalidGfxinfoFixture = (candidatePath: string) => {
@@ -1434,7 +1450,7 @@ export const writeNativeManualInvalidGfxinfoFixture = (candidatePath: string) =>
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualInvalidUiHierarchyFixture = (candidatePath: string) => {
@@ -1474,7 +1490,7 @@ export const writeNativeManualInvalidUiHierarchyFixture = (candidatePath: string
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualInvalidDevicePropsFixture = (candidatePath: string) => {
@@ -1513,7 +1529,7 @@ export const writeNativeManualInvalidDevicePropsFixture = (candidatePath: string
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualStaleBaseScreenshotStatusFixture = (candidatePath: string) => {
@@ -1552,7 +1568,7 @@ export const writeNativeManualStaleBaseScreenshotStatusFixture = (candidatePath:
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualStaleBaseUiHierarchyStatusFixture = (candidatePath: string) => {
@@ -1591,7 +1607,7 @@ export const writeNativeManualStaleBaseUiHierarchyStatusFixture = (candidatePath
   writeRuntimeCaseNotes(targetResult, fingerprint);
 
   mkdirSync(path.dirname(candidatePath), { recursive: true });
-  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+  writeManualResultsFixture(candidatePath, liveResults, draftResults);
 };
 
 export const writeNativeManualStaleCaseScreenshotStatusFixture = (candidatePath: string) => {

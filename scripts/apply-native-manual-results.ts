@@ -55,7 +55,7 @@ type ManualPlan = {
 };
 
 type ManualResultCandidate = {
-  results: Array<{ caseId: string; status: string; evidence: string[] }>;
+  results: Array<{ caseId: string; status: string; evidence: string[]; completionBlockersCoveredWhenPassed: string[] }>;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -266,6 +266,7 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     const resultRecord = result as {
       caseId?: unknown;
       status?: unknown;
+      completionBlockersCoveredWhenPassed?: unknown;
       evidence?: unknown;
       observations?: unknown;
     };
@@ -274,6 +275,13 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     }
     if (!["pending", "blocked", "failed", "passed"].includes(String(resultRecord.status))) {
       return `candidate result ${resultRecord.caseId} has invalid status`;
+    }
+    if (
+      !Array.isArray(resultRecord.completionBlockersCoveredWhenPassed) ||
+      resultRecord.completionBlockersCoveredWhenPassed.length === 0 ||
+      !resultRecord.completionBlockersCoveredWhenPassed.every((requirement) => typeof requirement === "string" && requirement.trim())
+    ) {
+      return `candidate result ${resultRecord.caseId} must include completionBlockersCoveredWhenPassed`;
     }
     if (!Array.isArray(resultRecord.evidence)) {
       return `candidate result ${resultRecord.caseId} must include evidence paths`;

@@ -7,7 +7,7 @@ Required cases: 8
 Capture commands: 31
 Pending skeleton cases: 8
 Blocked result-entry cases: 8
-Required fields per case: 11
+Required fields per case: 12
 Required E prompts: 54
 Required S prompts: 46
 Required R prompts: 38
@@ -57,6 +57,7 @@ Capture manifest missing artifacts: 14
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -152,6 +153,7 @@ Capture manifest missing artifacts: 14
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -247,6 +249,7 @@ Capture manifest missing artifacts: 28
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -369,6 +372,7 @@ Capture manifest missing artifacts: 63
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -553,6 +557,7 @@ Capture manifest missing artifacts: 28
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -667,6 +672,7 @@ Capture manifest missing artifacts: 24
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -776,6 +782,7 @@ Capture manifest missing artifacts: 28
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
@@ -889,6 +896,7 @@ Capture manifest missing artifacts: 23
 
 Required fields to replace in candidate:
 - status
+- completionBlockersCoveredWhenPassed
 - tester
 - executedAt
 - environment
