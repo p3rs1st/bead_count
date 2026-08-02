@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T11:22:59.884Z",
+  "generatedAt": "2026-08-02T11:29:23.914Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "cbb64b2554ce63a8deffafaa14e9f52e8e1ff453ea555795e9d618b7345615d5"
+      "sha256": "1acc259cb2fb9317aa6d71789214342c4709a91633c9053b87a67d2a1ed5d21d"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "827b44d65d4f95c2cf8a5110c1c5e88cd1c17c5d7406f920008910fa5a4500a4"
+      "sha256": "b6299f9eb22f3a92fbab8e52315038baadb627ce15e043d1364561f6c1f0196c"
     }
   ],
   "passed": true,
@@ -43,8 +43,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: unknown CASE_ID: unknown-native-case",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:631:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1052:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:633:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1054:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -80,8 +80,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot. Valid labels: busy, detail",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:641:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1052:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:643:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1054:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -117,8 +117,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label. Valid labels: busy, detail",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:641:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1052:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:643:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1054:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -154,8 +154,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: CAPTURE_VIDEO=1 is required for native-runtime-responsiveness/backup-export",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:645:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1052:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:647:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1054:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -191,8 +191,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: CAPTURE_VIDEO=1 is required for human-visual-review/native-visual-review-account-export",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:645:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1052:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:647:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1054:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -213,7 +213,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "827b44d65d4f95c2cf8a5110c1c5e88cd1c17c5d7406f920008910fa5a4500a4"
+    "sha256": "b6299f9eb22f3a92fbab8e52315038baadb627ce15e043d1364561f6c1f0196c"
   },
   "limitation": "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
 }

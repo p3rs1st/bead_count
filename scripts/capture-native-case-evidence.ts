@@ -132,6 +132,8 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 const sourceSnapshotPaths = [
   "scripts/capture-native-case-evidence.ts",
   "scripts/native-manual-prompts.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
 ] as const;
 const APP_SOURCE_FINGERPRINT_FILES = [
