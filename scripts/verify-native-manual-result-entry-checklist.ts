@@ -272,6 +272,7 @@ const assertions = [
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
+  "structured completion boundary marks the checklist as non-evidence and unable to create, apply, or edit completion results",
   "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 
@@ -587,6 +588,33 @@ assert(
 assert.equal(summary.captureManifestReadyCommandCount, 0, "current result entry checklist must not claim ready capture commands");
 assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  resultEntryAidOnly: true,
+  connectsToDevice: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "result entry checklist must not mark itself as completion evidence");
+assert.equal(completionBoundary.resultEntryAidOnly, true, "result entry checklist must stay a recording aid");
+assert.equal(completionBoundary.connectsToDevice, false, "result entry checklist must not claim device execution");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "result entry checklist must not claim evidence capture");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "result entry checklist must not claim completed-candidate creation or application",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "result entry checklist must not claim live result edits");
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "result entry checklist must require real native/manual evidence before completion",
+);
+
 const candidateFlow = {
   liveResultFile: cases[0]?.evidenceToList.length ? queueReport.caseQueue[0].resultEntry.liveResultFile : "docs/test-cases/manual-native-results.json",
   draftSourceFile: queueReport.caseQueue[0]?.resultEntry.draftSourceFile ?? "docs/test-cases/manual-native-results.device-draft.json",
@@ -721,6 +749,8 @@ const markdownLines = [
   `Capture manifest ready commands: ${summary.captureManifestReadyCommandCount}/${summary.captureCommandCount}`,
   `Capture manifest missing artifacts: ${summary.captureManifestMissingArtifactCount}`,
   `Default completed candidate exists: ${summary.defaultCandidateExists ? "yes" : "no"}`,
+  `Completion evidence: ${completionBoundary.isCompletionEvidence ? "yes" : "no"}`,
+  `Completion boundary: ${completionBoundary.blockedUntil}`,
   `Current app source fingerprint: ${currentAppSourceFingerprintValue}`,
   "Current app source fingerprint source: `docs/test-cases/manual-native-plan-report.json`",
   "",
@@ -824,6 +854,7 @@ const report = {
     files: manualPlanReport.appSourceFingerprint.files,
   },
   manualPlanReport: manualPlanReportGate,
+  completionBoundary,
   summary,
   candidateFlow,
   completionBlockerCoverage,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T21:00:57.201Z",
+  "generatedAt": "2026-08-02T21:08:08.499Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "dad35f658c2ec422230b22c801c98851bdce8212ffb56ad25f40d1b320d5c2e5"
+      "sha256": "e9562350117cef52f8629ae49fe4cab76e2067b36332916cde3e2c049d27d805"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "efe58bed2389319fa7e6514b8963557ae36ee2090c98b10122c03834f9da1b3c"
+      "sha256": "50d0c791bb3cd57643c17e19e82600b8136f3f90d619b9e87dc565e58e703ec6"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "34ed9c6fe2f35a52fee09dffaa96a172c7a54ffd9b35cedf2565078cd2bf1971"
+      "sha256": "54442f896e79f57467b60874f18657f32c539ea657de27f5709ebc6889a67da2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "31d7ead0044643d2a5ad34fc22915b88a27e160e7a98403a4c4c4ae0418dd321"
+      "sha256": "39d94266f681d1946033e526cc551e10142d9fae2dabb1e23cfc34e155a28df6"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -43,15 +43,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "64cbea48878c8f444fa9fc1f02712cf50ad29d7f27b63b288d313eab34f5d5cf"
+      "sha256": "2e08bd414e0d653d7accd87e3a1b68ded9bb5d8860ed934cca15848d7e0c9ecd"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ce4154bb56e6a4dfbdf211000ab7b3cbcf42991e1115227117823a1d9859de48"
+      "sha256": "6f9da8bdb6e9621231bd87fccfaa006453761d181c4af0f9b912b7c81bc8d9a0"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c66b245185deabaf369ca0c4425a536579ae511798f6977cd944cff087ea4e0b"
+      "sha256": "b5add1ef17e0aa88f6478f6305f67f1d8a9332c504cf3f675e3ee33cbc5c802a"
     }
   ],
   "passed": true,
@@ -96,6 +96,16 @@
     "appSourceFingerprintCurrent": true,
     "sourceSnapshotsCurrent": true,
     "manualCompletionAchieved": false
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": true,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "summary": {
     "status": "missing_native_manual_evidence",
@@ -1696,6 +1706,7 @@
     "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
     "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
     "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
+    "structured completion boundary marks the checklist as non-evidence and unable to create, apply, or edit completion results",
     "this checklist is a result-entry aid and not native/manual completion evidence"
   ],
   "limitation": "This report is a result-entry checklist only. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, create or apply a completed result candidate, edit manual-native-results.json, or provide native/manual completion evidence."

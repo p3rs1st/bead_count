@@ -1566,6 +1566,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
+  "structured completion boundary marks the checklist as non-evidence and unable to create, apply, or edit completion results",
   "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 const expectedNativeManualSessionCommandSummaries = [
@@ -6280,6 +6281,16 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
     manualCompletionAchieved: boolean;
+  };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    resultEntryAidOnly: boolean;
+    connectsToDevice: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
   };
   summary: {
     status: string;
@@ -15957,8 +15968,25 @@ assert.deepEqual(
 );
 assert(
   nativeManualResultEntryChecklistText.includes(`Current app source fingerprint: ${manualPlanReport.appSourceFingerprint.value}`) &&
-    nativeManualResultEntryChecklistText.includes("Current app source fingerprint source: `docs/test-cases/manual-native-plan-report.json`"),
+    nativeManualResultEntryChecklistText.includes("Current app source fingerprint source: `docs/test-cases/manual-native-plan-report.json`") &&
+    nativeManualResultEntryChecklistText.includes("Completion evidence: no") &&
+    nativeManualResultEntryChecklistText.includes(nativeManualResultEntryChecklistReport.completionBoundary.blockedUntil),
   "native manual result-entry checklist markdown must surface the concrete current app source fingerprint",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: true,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+  },
+  "native manual result-entry checklist structured completion boundary must keep checklist out of completion evidence",
 );
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.summary,
