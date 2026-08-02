@@ -4381,6 +4381,7 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     suggestedCandidate: string;
     defaultCandidateExists: boolean;
     defaultSuggestedCandidateBlocked: boolean;
+    rerunGate: NativeRerunGate;
   };
   recommendedNativeManualSession: {
     preflightCommand: string;
@@ -17253,8 +17254,19 @@ assert.deepEqual(
     suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
     defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
     defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+    rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   },
   "native readiness native/manual status must mirror execution queue and candidate init reports",
+);
+assert.deepEqual(
+  nativeReadinessReport.nativeManualStatus.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native readiness native/manual status must expose the native unblocker rerun gate",
+);
+assert.equal(
+  nativeReadinessReport.nativeManualStatus.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native readiness native/manual status must not permit repeating blocked native attempts without a new target signal",
 );
 assert.deepEqual(
   nativeReadinessReport.recommendedNativeManualSession,

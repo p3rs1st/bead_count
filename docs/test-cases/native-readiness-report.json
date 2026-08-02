@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T23:12:35.690Z",
+  "generatedAt": "2026-08-02T23:23:55.644Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "cc1062b358157d6ff2987248e8f0fc6e1af2b9c99ba73b9ad0cb86b5774030eb"
+      "sha256": "f01461374b7736853f03e152ad48fdfbd87176d8779985e1fe54fb288497f763"
     },
     {
       "file": "package.json",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4f16422c1650c1eb58bdb9b597d2e31bc1987f347a671bd0c29b3e2c6f55f15b"
+      "sha256": "a6dbfd68e41dd9929fa178962df74a1b7a51587921623e95e4ab8da7546c485b"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "395b6357d14b91d44eb4c01654ec08c60e22c34a496df4095251d3aafc510cb9"
+      "sha256": "fe49496521e13bece6d487b872e52d6d7fc2188a9490f77166db150ba75e1779"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "164b0c5441aaff1522fa2095a6f9724e50aea3e7d52854183d34924b365f072a"
+      "sha256": "ae548ea92270e4e2851a9fef66e156fc3e582cf4c33ee619557cc63dd8b501a8"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "fbd21d00aceae001b420e2c730a19ea95b86abc721cc4b72894517c002f728a7"
+      "sha256": "68e9b5534b11c8c1eb48ad2df5a0c148d18b95ef8d506a4b1f9627b4b4711832"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "1f1dc824c985afa8ac3e7de852fcba52e92dbcebdadbe7a9c91e5c100edfdf4e"
+      "sha256": "ab8f93eedf971c1343d07ef73938fed21fd3b01e385530bb8079abb5c35abdd3"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "332bed3d508f884593146379f8afe5f3cd7189c597dbb116abedb07e5e54370c"
+      "sha256": "3c11fc67558ac2a2a1835890b2fb97c3ba984ed3ada2b4b9c940004b15d69bd6"
     }
   ],
   "automatedNativeReady": false,
@@ -595,7 +595,19 @@
     "captureManifestAllCommandsReady": false,
     "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
     "defaultCandidateExists": false,
-    "defaultSuggestedCandidateBlocked": true
+    "defaultSuggestedCandidateBlocked": true,
+    "rerunGate": {
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
+      "hasHardwareAcceleratedEmulator": false,
+      "acceptableNewSignals": [
+        "An adb device reports state=device and can launch the app UI.",
+        "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      ],
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    }
   },
   "recommendedNativeManualSession": {
     "preflightCommand": "npm run test:native-manual-session-preflight",

@@ -23,6 +23,15 @@ type AndroidSdkCandidate = {
   emulatorExists: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-readiness-report.json");
 const sourceSnapshotPaths = [
@@ -293,6 +302,13 @@ const nativeManualNextActionsReport = readJson<{
       purpose: string;
     };
   };
+  recommendedSequence: [
+    {
+      phase: "connect-target";
+      rerunGate: NativeRerunGate;
+    },
+    ...unknown[],
+  ];
 }>("docs/test-cases/native-manual-next-actions-report.json");
 const nativeManualResultCandidateInitReport = readJson<{
   suggestedCandidate: string;
@@ -446,6 +462,7 @@ const nativeManualStatus = {
   suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
   defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
   defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+  rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
 };
 const blockers = [
   ...(!commandChecks.expo.available
