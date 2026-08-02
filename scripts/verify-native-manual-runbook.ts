@@ -1461,6 +1461,8 @@ const requiredApplyNegativeCases = [
   "reject-non-string-result-observations",
   "reject-malformed-result-object",
   "reject-non-array-result-evidence",
+  "reject-empty-result-evidence",
+  "reject-non-string-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",

@@ -224,6 +224,8 @@ const missingResultObservationsCandidatePath = path.join(TEMP_DIR, "missing-resu
 const nonStringResultObservationsCandidatePath = path.join(TEMP_DIR, "non-string-result-observations-candidate.json");
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const nonArrayResultEvidenceCandidatePath = path.join(TEMP_DIR, "non-array-result-evidence-candidate.json");
+const emptyResultEvidenceCandidatePath = path.join(TEMP_DIR, "empty-result-evidence-candidate.json");
+const nonStringResultEvidenceCandidatePath = path.join(TEMP_DIR, "non-string-result-evidence-candidate.json");
 const wrongCompletionBlockerCoverageCandidatePath = path.join(TEMP_DIR, "wrong-completion-blocker-coverage-candidate.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
 const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
@@ -888,6 +890,26 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeMalformedResultFixture(nonArrayResultEvidenceCandidatePath, (results) => {
         (results[0] as Record<string, unknown>).evidence = "docs/test-cases/native-manual-runbook.md";
+      });
+    },
+  },
+  {
+    id: "reject-empty-result-evidence",
+    candidatePath: emptyResultEvidenceCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include evidence paths/,
+    prepare: () => {
+      writeMalformedResultFixture(emptyResultEvidenceCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).evidence = [];
+      });
+    },
+  },
+  {
+    id: "reject-non-string-result-evidence",
+    candidatePath: nonStringResultEvidenceCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include evidence paths/,
+    prepare: () => {
+      writeMalformedResultFixture(nonStringResultEvidenceCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).evidence = ["docs/test-cases/native-manual-runbook.md", 35];
       });
     },
   },

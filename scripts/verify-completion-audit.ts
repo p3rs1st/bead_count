@@ -12358,6 +12358,8 @@ const requiredReadinessNegativeCases = [
   "reject-non-string-result-observations",
   "reject-malformed-result-object",
   "reject-non-array-result-evidence",
+  "reject-empty-result-evidence",
+  "reject-non-string-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
@@ -12605,6 +12607,22 @@ assert(
       /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover result entries with non-array evidence",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-empty-result-evidence" &&
+      /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover result entries with empty evidence",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-result-evidence" &&
+      /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover result entries with non-string evidence",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13492,6 +13510,8 @@ const requiredApplyNegativeCases = [
   "reject-non-string-result-observations",
   "reject-malformed-result-object",
   "reject-non-array-result-evidence",
+  "reject-empty-result-evidence",
+  "reject-non-string-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
@@ -13740,6 +13760,22 @@ assert(
       /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover result entries with non-array evidence",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-empty-result-evidence" &&
+      /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover result entries with empty evidence",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-result-evidence" &&
+      /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover result entries with non-string evidence",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(

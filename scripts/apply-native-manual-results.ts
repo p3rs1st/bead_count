@@ -327,7 +327,11 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     ) {
       return `candidate result ${resultRecord.caseId} completionBlockersCoveredWhenPassed must match objective blocker coverage`;
     }
-    if (!Array.isArray(resultRecord.evidence)) {
+    if (
+      !Array.isArray(resultRecord.evidence) ||
+      resultRecord.evidence.length === 0 ||
+      !resultRecord.evidence.every((evidencePath) => typeof evidencePath === "string" && evidencePath.trim())
+    ) {
       return `candidate result ${resultRecord.caseId} must include evidence paths`;
     }
     if (typeof resultRecord.observations !== "string") {
@@ -447,12 +451,12 @@ try {
 } catch {
   rejectCandidate(candidate, "candidate must be valid JSON");
 }
+if (hasPlaceholderText(candidateResults)) {
+  rejectCandidate(candidate, "candidate must not contain generated draft, template, or TODO placeholder text");
+}
 const shapeError = assertManualResultsShape(candidateResults);
 if (shapeError) {
   rejectCandidate(candidate, shapeError);
-}
-if (hasPlaceholderText(candidateResults)) {
-  rejectCandidate(candidate, "candidate must not contain generated draft, template, or TODO placeholder text");
 }
 const candidateRecord = candidateResults && typeof candidateResults === "object" ? candidateResults as { results?: Array<{ status?: string }> } : {};
 if (

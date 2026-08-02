@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T03:57:18.391Z",
+  "generatedAt": "2026-08-02T04:07:57.760Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "af037942b82a4b68957964317fb7216675721beff349366080e7ca5b89bf633f"
+      "sha256": "9191f672ff4a345c2c893444481f6ececdb37ad360af05801b19720c9b1e9e25"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "627c6e52d898a6c733c19b70b2c2740342fd3f20766fc521584047f80508389b"
+      "sha256": "e786128d2f7dbe3afde438096af6fd34a3f3446a13b461d529d0d697166a9242"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "4f470a2c0d95586543469f20c949cf844f876c8a3ea509e6f75107d87315f6c9"
+      "sha256": "ff0a6d6275223f0a3cded75ac00b1b770da63fafb6809f4935d67532145bc1f1"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "408d767e0a1474667b743f494d7d7fdc8606d77d3cdc6cc6a42e0539b19060c2"
+      "sha256": "5b09994a542099346e5ca1be3ad0362e482338b6588dd76136735667f81e5361"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "fe410433967f33b879f39faec46fa053a7c22de6635ed8388f5f9aee33ceaea1"
+      "sha256": "9da61cbb040a4a41acb6c5087e9a9c408880ad8fb38d4153fb9877291bc5c545"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9255522183f852cc7ddfbe8faa82c25e234b9991db9798c22e05efb2149d2a0e"
+      "sha256": "ae8a5df422cf9373a4d5913f9d18a2cf86278d7d02a815572dd0dda33779523e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -460,6 +460,8 @@
       "reject-non-string-result-observations",
       "reject-malformed-result-object",
       "reject-non-array-result-evidence",
+      "reject-empty-result-evidence",
+      "reject-non-string-result-evidence",
       "reject-wrong-completion-blocker-coverage",
       "reject-pending-only-candidate",
       "block-valid-shaped-candidate-while-queue-has-missing-evidence",

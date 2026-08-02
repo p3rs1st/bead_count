@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T03:57:04.085Z",
+  "generatedAt": "2026-08-02T04:07:43.473Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "408d767e0a1474667b743f494d7d7fdc8606d77d3cdc6cc6a42e0539b19060c2"
+      "sha256": "5b09994a542099346e5ca1be3ad0362e482338b6588dd76136735667f81e5361"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "4f470a2c0d95586543469f20c949cf844f876c8a3ea509e6f75107d87315f6c9"
+      "sha256": "ff0a6d6275223f0a3cded75ac00b1b770da63fafb6809f4935d67532145bc1f1"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 82,
+  "caseCount": 84,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -906,6 +906,54 @@
     {
       "id": "reject-non-array-result-evidence",
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/non-array-result-evidence-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid must include evidence paths",
+      "matchedError": "candidate result native-pattern-generated-grid must include evidence paths",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-empty-result-evidence",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/empty-result-evidence-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid must include evidence paths",
+      "matchedError": "candidate result native-pattern-generated-grid must include evidence paths",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-non-string-result-evidence",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/non-string-result-evidence-candidate.json",
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate result native-pattern-generated-grid must include evidence paths",
