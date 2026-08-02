@@ -3,6 +3,11 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
 type ManualCase = {
   id: string;
   category: string;
@@ -25,6 +30,13 @@ type ManualPlanReport = {
     value: string;
     files: string[];
   };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -127,6 +139,15 @@ const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(
 const countMatches = (text: string, needle: string) => text.split(needle).length - 1;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const isRepoRelativePath = (value: string) =>
+  value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256File(snapshot.file) === snapshot.sha256,
+  );
 const draftOutcomePromptPatterns: Record<string, RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
   "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
@@ -206,6 +227,11 @@ assert(existsSync(RESULT_ENTRY_CHECKLIST_REPORT_PATH), "native-manual-result-ent
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
 const template = readJson<{
   schemaVersion: number;
@@ -424,6 +450,10 @@ assert.match(
   manualPlanReport.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
   "manual plan report app source fingerprint must be a sha256 hex string",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "native manual runbook guidance requires current manual-native-plan-report.json source snapshots",
 );
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
 assert.equal(
@@ -1757,6 +1787,7 @@ const report = {
   passed: true,
   runbook: path.relative(process.cwd(), RUNBOOK_PATH),
   plan: path.relative(process.cwd(), PLAN_PATH),
+  manualPlanReport: manualPlanReportGate,
   caseCount: plan.cases.length,
   fixtureCount: plan.fixtures.length,
   categories,

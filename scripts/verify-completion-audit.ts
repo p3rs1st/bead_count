@@ -4845,6 +4845,11 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
   passed: boolean;
   runbook: string;
   plan: string;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   caseCount: number;
   fixtureCount: number;
   categories: string[];
@@ -4926,6 +4931,11 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     fixtureCount: number;
     caseIds: string[];
     requiredFixturePaths: string[];
+  };
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
   };
   runbook: {
     file: string;
@@ -6490,6 +6500,11 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   plan: string;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   templateSource: string;
   draftSource: string;
   queueSource: string;
@@ -9350,6 +9365,15 @@ assertSourceSnapshotsCurrent(
   expectedNativeNotesTemplateSourceSnapshotFiles,
 );
 assert.equal(nativeNotesTemplateReport.passed, true, "native notes template report must pass");
+assert.deepEqual(
+  nativeNotesTemplateReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native notes template report must expose the current manual plan report gate",
+);
 assert.equal(nativeNotesTemplateReport.plan, "docs/test-cases/manual-native-plan.json", "native notes template report plan path changed unexpectedly");
 assert.equal(
   nativeNotesTemplateReport.templateSource,
@@ -9969,6 +9993,15 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualRunbookSourceSnapshotFiles,
 );
 assert.equal(nativeManualRunbookReport.passed, true, "native manual runbook report must pass");
+assert.deepEqual(
+  nativeManualRunbookReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual runbook report must expose the current manual plan report gate",
+);
 assert.equal(
   nativeManualRunbookReport.runbook,
   "docs/test-cases/native-manual-runbook.md",
@@ -16100,6 +16133,15 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualHandoffSourceSnapshotFiles,
 );
 assert.equal(nativeManualHandoffReport.passed, true, "native manual handoff report must pass");
+assert.deepEqual(
+  nativeManualHandoffReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual handoff report must expose the current manual plan report gate",
+);
 assert.equal(
   nativeManualHandoffReport.plan.caseCount,
   manualPlanReport.plan.caseCount,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:27:28.232Z",
+  "generatedAt": "2026-08-02T18:36:07.348Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "8ad79471c88fad4673712cf8ac8f6e7cefc4966ade6debe0255c71eb65437e55"
+      "sha256": "42a65534d817e1d5cd4ef13996e83e9d35d5a1c7efb0cc7280a18eba40b0fc70"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "eccf99c31cbd556f36f52fef6bd9abffa35615aa81ab5d1a9ad8efadbb4196c5"
+      "sha256": "e6940c541f8599f89f6c6f012084513a63107566d268a24dd74eb5781d59fbac"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "57d9442ba27f232c4be40c3296559e700fbf98808e35c1e8400d10c0cafa08d2"
+      "sha256": "eec8aff77349e06faa9545e49693eef5d77c8fc4c98446558225992fd9bd1409"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c5befffa9e5b36f92e91b4dc5af0bcb5522ab7a7f3e1c533d9fc5bd42051efcb"
+      "sha256": "b6f931ff6937691fab625a48666249036723b4498919fcd5ca12ac5472dd4b94"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "77f9036115c7c474301f35e8228fce044bc352365e8385bd5d8b1d3351c9da79"
+      "sha256": "cc5f63553c368ead8d506981a4196b3556db2b5cc29b781ff836446bbbe7f4b2"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -142,6 +142,27 @@
       "docs/test-cases/ui/web-incompatible-backup.zip",
       "docs/test-cases/ui"
     ]
+  },
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
   },
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",

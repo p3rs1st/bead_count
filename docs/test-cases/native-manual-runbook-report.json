@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:25:37.326Z",
+  "generatedAt": "2026-08-02T18:34:16.123Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "65857a57b039176c6159e5531b018af50fac1baf17f9be898b8fde512357fbe3"
+      "sha256": "33d453a626e4d04c683b522c46204de80ccb50d87ebc71b2fc45c5f68159bc58"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -33,6 +33,27 @@
   "passed": true,
   "runbook": "docs/test-cases/native-manual-runbook.md",
   "plan": "docs/test-cases/manual-native-plan.json",
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
+  },
   "caseCount": 8,
   "fixtureCount": 14,
   "categories": [

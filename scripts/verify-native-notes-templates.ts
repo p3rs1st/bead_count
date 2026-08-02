@@ -36,6 +36,13 @@ type ManualPlanReport = {
     value: string;
     files: string[];
   };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
 };
 
 type NativeCaseEvidenceCaptureReport = {
@@ -118,6 +125,15 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const isRepoRelativePath = (value: string) =>
+  value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256File(snapshot.file) === snapshot.sha256,
+  );
 const todoLineIncludes = (templateText: string, prefix: string, value: string) =>
   templateText.includes(`- TODO: ${prefix}: ${value}`);
 const captureLabelFromCommand = (command: string) => {
@@ -185,6 +201,11 @@ const extractTemplateArtifactsForLabel = (templateText: string, label: string) =
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const planReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: planReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(planReport.sourceSnapshots),
+};
 const captureReport = readJson<NativeCaseEvidenceCaptureReport>("docs/test-cases/native-case-evidence-capture-report.json");
 const draftReport = readJson<NativeManualDraftReport>("docs/test-cases/native-manual-result-draft-report.json");
 const queueReport = readJson<NativeManualExecutionQueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
@@ -196,6 +217,10 @@ assertUnique("native notes template case ids", requiredCaseIds);
 assert.equal(planReport.appSourceFingerprint.algorithm, "sha256", "manual plan report must expose a sha256 app source fingerprint");
 assert.match(planReport.appSourceFingerprint.value, /^[a-f0-9]{64}$/, "manual plan report app source fingerprint must be a sha256 hex string");
 assert(planReport.appSourceFingerprint.files.includes("App.tsx"), "manual plan report app source fingerprint must include App.tsx");
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "native notes template guidance requires current manual-native-plan-report.json source snapshots",
+);
 assert.equal(captureReport.passed, true, "native case evidence capture report must pass before notes template verification");
 assert.equal(draftReport.passed, true, "native manual draft report must pass before notes template verification");
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before notes template verification");
@@ -488,6 +513,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   plan: "docs/test-cases/manual-native-plan.json",
+  manualPlanReport: manualPlanReportGate,
   templateSource: "docs/test-cases/native-case-evidence-capture-report.json",
   draftSource: "docs/test-cases/native-manual-result-draft-report.json",
   queueSource: "docs/test-cases/native-manual-execution-queue-report.json",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:27:39.253Z",
+  "generatedAt": "2026-08-02T18:36:18.347Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
-      "sha256": "0b45f59516654f9545a89897a3b279afec0669463b717248103a8cb84d8ad20a"
+      "sha256": "c8e49f96d482e93a3e4394b4afe95386fdc8f74088d45b1fa8a41ef5ca94994f"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,23 +27,44 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "57d9442ba27f232c4be40c3296559e700fbf98808e35c1e8400d10c0cafa08d2"
+      "sha256": "eec8aff77349e06faa9545e49693eef5d77c8fc4c98446558225992fd9bd1409"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "31c0d5f8fb4e9db4dae6cc7980ff9b1d9dcf27542734946aa981f9e6f512f9a2"
+      "sha256": "ff2e9d67c836ee6944bd17befe31d561556af7c550504fcc562f2c407e81e0ef"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "f8104cfb3c9537a9b5b07ae798749c3727002ddc175168087754db300ba65af0"
+      "sha256": "e64cb782079de7e8f845b41de8ec85aee42410e5e4bc9c30bfe3b1293657d35a"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5b1df716df75c062addd14e4f0c99e50bf63d5a1f857a096416069ea3516ec5c"
+      "sha256": "688f257625b3f04aeada56bbdbe61b68f3693d28866f5a50faf03281ffd06f87"
     }
   ],
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
+  },
   "templateSource": "docs/test-cases/native-case-evidence-capture-report.json",
   "draftSource": "docs/test-cases/native-manual-result-draft-report.json",
   "queueSource": "docs/test-cases/native-manual-execution-queue-report.json",

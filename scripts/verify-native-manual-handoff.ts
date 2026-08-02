@@ -31,6 +31,13 @@ type ManualPlanReport = {
     value: string;
     files: string[];
   };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
 };
 
 type RecommendedSession = {
@@ -405,6 +412,15 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const isRepoRelativePath = (value: string) =>
+  value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256File(snapshot.file) === snapshot.sha256,
+  );
 const requireFile = (relativePath: string) => {
   assert(existsInRepo(relativePath), `${relativePath} is missing`);
   assert(statSync(repoPath(relativePath)).isFile(), `${relativePath} must be a file`);
@@ -421,6 +437,11 @@ for (const relativePath of sourceSnapshotPaths) {
 const packageJson = readJson<{ scripts: Record<string, string> }>("package.json");
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: "docs/test-cases/manual-native-plan-report.json",
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
 const runbook = readText("docs/test-cases/native-manual-runbook.md");
 const localAuditSource = readText("scripts/verify-local-audit.ts");
 const completionAuditSource = readText("scripts/verify-completion-audit.ts");
@@ -815,6 +836,10 @@ assert.match(
   manualPlanReport.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
   "manual plan report app source fingerprint must be a sha256 hex string",
+);
+assert(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  "native manual handoff guidance requires current manual-native-plan-report.json source snapshots",
 );
 assertSameOrderedIds("manual/native plan cases", plan.cases.map((manualCase) => manualCase.id));
 assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native cases must remain required until completion");
@@ -1872,6 +1897,7 @@ const report = {
     caseIds: plan.cases.map((manualCase) => manualCase.id),
     requiredFixturePaths,
   },
+  manualPlanReport: manualPlanReportGate,
   runbook: {
     file: "docs/test-cases/native-manual-runbook.md",
     report: "docs/test-cases/native-manual-runbook-report.json",
