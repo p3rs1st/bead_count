@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T17:26:44.871Z",
+  "generatedAt": "2026-08-02T17:43:39.995Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
-      "sha256": "c156e33b7a2bd2233c59c5587178afa7289d35a16cd15f516d90d511534a7ba9"
+      "sha256": "d377007bd186f93c2d0aac09610bb9776ca2ca5125e4be73ad349e980bf4c557"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -14,6 +14,23 @@
       "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     }
   ],
+  "appSourceFingerprint": {
+    "algorithm": "sha256",
+    "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+    "files": [
+      "App.tsx",
+      "app.json",
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "src/lib/files.ts",
+      "src/lib/inventory.ts",
+      "src/lib/palette.ts",
+      "src/lib/patternRecognition.ts",
+      "src/lib/storage.ts",
+      "src/lib/types.ts"
+    ]
+  },
   "passed": true,
   "status": "blocked",
   "selectedSerial": "",

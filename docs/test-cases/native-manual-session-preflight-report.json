@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T17:30:04.545Z",
+  "generatedAt": "2026-08-02T17:46:59.856Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "c43f1d1f53c45c0183c1f0b29b4686f09816879e1ea011c3b038db64743157bc"
+      "sha256": "96116cd5214174982afd8c1be500ac26e8d740a6c15e4fdf49539d201f4a72ff"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "2d9761094e63863dc0528647c132a1a8eec0802eaf1460e3b5780fda71956789"
+      "sha256": "c8485f81ec66904c530e82667d66b2f0586f7700dabf4002e347b07e576254c9"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -27,35 +27,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "842deb889fa13b4ad4ef9bc4e953d46c67a5698c652be2dc270e4ef3d08a928e"
+      "sha256": "9a47e533fd6ef1d6ba06eb8defd564b2d023580ad8efc0d635ddb808c8edce2c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "743a82c442cab293cc5bcaf8830ce467fb0008ef99a465f65a39f0c5a516a4ac"
+      "sha256": "65d0a29d736ac53baafbb4879236553e1455d3cd6e2adbde830593adb1acc34f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "19e47584e918f261ecabfcdb7f37c886d34ab8b2bc35e4c4e13bf3a97875f334"
+      "sha256": "b48e01cfb65b5fe3aa41518a8e72f4839ffc79829fd0fbd774120349e4a9ba7c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "617041135d974bd07ac387a5d6808d205ef77cedc38979f6f55f3267367b7662"
+      "sha256": "8289eee7f735c0cbb386b472a770cb6c3a191e111ca9c9dcdc3499457550ba3d"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b03ee268b55418578383187b8113d2e20706eaa4c136befacf80c964708439e7"
+      "sha256": "c80a7c96bb2d29d8051b71d2a74dd6e9c7631c2f7baf2c17f746b4c229e374f1"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "54b8e51c3b2e94d5852afaaf12cfea0b3de58bdd4bdcd243eb0709ded06ea530"
+      "sha256": "51988b6be30e6fd92740fd06efb9bef2c425b113ef32f6e039e40fd2df3c70fd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "b015e9ad740e5009b78df702e44466e29a3293dc98263dfae2abc814790cbd29"
+      "sha256": "ed872fdf8cade1871ed5bb2876abef7cf6d112870d54245a890d632db297397d"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "7a6780a665dbdd034fda60e9d731ed65cec163fbfe2d12c6b5695940c4f93dee"
+      "sha256": "a3c2eaa6b0e547feb9528ce519206931e41d22302ece7743e4d7f7089d830044"
     }
   ],
   "passed": true,
@@ -140,7 +140,8 @@
     "sourceReport": "docs/test-cases/manual-native-plan-report.json",
     "sessionScriptMatchesManualPlan": true,
     "directBuildApkMatchesManualPlan": true,
-    "appLaunchPrepApkMatchesManualPlan": true
+    "appLaunchPrepApkMatchesManualPlan": true,
+    "deviceEvidenceMatchesManualPlan": true
   },
   "sessionCommands": {
     "helper": {
@@ -567,7 +568,24 @@
     "deviceEvidence": {
       "status": "blocked",
       "deviceEvidenceReady": false,
-      "result": "no_adb_device_online_for_native_device_evidence"
+      "result": "no_adb_device_online_for_native_device_evidence",
+      "appSourceFingerprint": {
+        "algorithm": "sha256",
+        "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+        "files": [
+          "App.tsx",
+          "app.json",
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          "src/lib/files.ts",
+          "src/lib/inventory.ts",
+          "src/lib/palette.ts",
+          "src/lib/patternRecognition.ts",
+          "src/lib/storage.ts",
+          "src/lib/types.ts"
+        ]
+      }
     },
     "cleanState": {
       "defaultCandidateExists": false,

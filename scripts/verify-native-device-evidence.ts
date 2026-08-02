@@ -33,9 +33,20 @@ type ArtifactInfo = {
   textLikeAttributeCount?: number;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
+type ManualPlanReport = {
+  appSourceFingerprint: AppSourceFingerprint;
+};
+
 type NativeDeviceEvidenceReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
+  appSourceFingerprint: AppSourceFingerprint;
   passed: boolean;
   status: "blocked" | "evidence_collected";
   selectedSerial: string;
@@ -110,6 +121,19 @@ const sourceSnapshotPaths = [
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
 ] as const;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const sha256File = (relativePath: string) =>
@@ -119,6 +143,21 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const appSourceFingerprint: AppSourceFingerprint = {
+  algorithm: "sha256",
+  value: currentAppSourceFingerprint,
+  files: [...APP_SOURCE_FINGERPRINT_FILES],
+};
 const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
@@ -279,6 +318,12 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
 };
 
 const manualPlan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+assert.deepEqual(
+  appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native device evidence app source fingerprint must match manual-native-plan-report.json",
+);
 const manualCaseById = new Map(manualPlan.cases.map((manualCase) => [manualCase.id, manualCase]));
 const fixtureById = new Map(manualPlan.fixtures.map((fixture) => [fixture.id, fixture]));
 
@@ -307,11 +352,15 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00",
     "Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count",
     "App build/source revision: TODO APK variant or source commit used for this native/manual run",
-    "App source fingerprint: TODO copy the current value from docs/test-cases/manual-native-plan-report.json",
+    `App source fingerprint: ${currentAppSourceFingerprint} (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)`,
     "Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result",
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "",
+    "Result entry guidance:",
+    "- Candidate checks remain blocked until real-device case artifacts and completed notes are present.",
+    "- Do not mark this case passed from the base device evidence report alone.",
     "",
     "Required fixtures from plan:",
     ...buildFixtureLines(manualCase),
@@ -427,6 +476,7 @@ const commandArtifacts = {
 const blockedReport: NativeDeviceEvidenceReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
+  appSourceFingerprint,
   passed: true,
   status: "blocked",
   selectedSerial: selectedSerial ?? "",
@@ -547,6 +597,7 @@ if (selectedSerial) {
   report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
+    appSourceFingerprint,
     passed: true,
     status: deviceEvidenceReady ? "evidence_collected" : "blocked",
     selectedSerial,
@@ -593,6 +644,11 @@ if (selectedSerial) {
 }
 
 assert.equal(report.passed, true, "native device evidence report must be generated");
+assert.deepEqual(
+  report.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native device evidence report app source fingerprint must match manual plan report",
+);
 assert.equal(report.adb.adbExists, true, "native device evidence collector must find adb");
 assert(report.evidenceArtifacts.adbDevices, "native device evidence collector must save adb device output");
 assert.equal(

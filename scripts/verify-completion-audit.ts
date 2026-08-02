@@ -1377,6 +1377,7 @@ const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -1388,6 +1389,7 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-stale-next-actions-session-sequence",
   "reject-stale-session-app-source-fingerprint",
   "reject-stale-direct-build-apk-source-fingerprint",
+  "reject-stale-device-evidence-source-fingerprint",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
   "reject-created-default-candidate-file",
@@ -1399,6 +1401,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
+  "session preflight negative verifier rejects a stale device-evidence app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -4801,6 +4804,7 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
 };
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
+  appSourceFingerprint: AppSourceFingerprint;
   passed: boolean;
   status: "blocked" | "evidence_collected";
   selectedSerial: string;
@@ -5778,6 +5782,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
       status: string;
       deviceEvidenceReady: boolean;
       result: string;
+      appSourceFingerprint: AppSourceFingerprint;
     };
     cleanState: {
       defaultCandidateExists: boolean;
@@ -8972,6 +8977,11 @@ assertSourceSnapshotsCurrent(
   expectedNativeDeviceEvidenceSourceSnapshotFiles,
 );
 assert.equal(nativeDeviceEvidenceReport.passed, true, "native device evidence report must pass");
+assert.deepEqual(
+  nativeDeviceEvidenceReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native device evidence report app source fingerprint must match manual plan report",
+);
 assert.equal(nativeDeviceEvidenceReport.adb.adbExists, true, "native device evidence report must find adb");
 assert.equal(
   nativeDeviceEvidenceReport.app.packageName,
@@ -12307,6 +12317,7 @@ assert.deepEqual(
     sessionScriptMatchesManualPlan: true,
     directBuildApkMatchesManualPlan: true,
     appLaunchPrepApkMatchesManualPlan: true,
+    deviceEvidenceMatchesManualPlan: true,
   },
   "native manual session preflight must expose the current app source fingerprint gate",
 );
@@ -12467,6 +12478,16 @@ assert.deepEqual(
   "native manual session preflight capture helper summary must mirror capture helper report",
 );
 assert.deepEqual(
+  nativeManualSessionPreflightReport.dependencyReports.deviceEvidence,
+  {
+    status: nativeDeviceEvidenceReport.status,
+    deviceEvidenceReady: nativeDeviceEvidenceReport.assessment.deviceEvidenceReady,
+    result: nativeDeviceEvidenceReport.assessment.result,
+    appSourceFingerprint: nativeDeviceEvidenceReport.appSourceFingerprint,
+  },
+  "native manual session preflight device evidence summary must mirror device evidence report",
+);
+assert.deepEqual(
   nativeManualSessionPreflightReport.dependencyReports.cleanState,
   {
     defaultCandidateExists: false,
@@ -12534,6 +12555,7 @@ assert.deepEqual(
     nextActionsReport: true,
     fixtureStagingReport: true,
     appLaunchPrepReport: true,
+    deviceEvidenceReport: true,
     directBuildReport: true,
     cleanStateReport: true,
     defaultCandidateAbsent: true,

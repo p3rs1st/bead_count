@@ -27,6 +27,7 @@ const SESSION_SCRIPT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-scr
 const NEXT_ACTIONS_REPORT = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
 const FIXTURE_STAGING_REPORT = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const APP_LAUNCH_PREP_REPORT = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json");
+const DEVICE_EVIDENCE_REPORT = path.join(ARTIFACT_DIR, "native-device-evidence-report.json");
 const DIRECT_BUILD_REPORT = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
 const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
 const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
@@ -43,6 +44,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -54,6 +56,7 @@ const assertions = [
   "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
+  "session preflight negative verifier rejects a stale device-evidence app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -79,6 +82,7 @@ const originalTexts = {
   nextActionsReport: readFileSync(NEXT_ACTIONS_REPORT, "utf8"),
   fixtureStagingReport: readFileSync(FIXTURE_STAGING_REPORT, "utf8"),
   appLaunchPrepReport: readFileSync(APP_LAUNCH_PREP_REPORT, "utf8"),
+  deviceEvidenceReport: readFileSync(DEVICE_EVIDENCE_REPORT, "utf8"),
   directBuildReport: readFileSync(DIRECT_BUILD_REPORT, "utf8"),
   cleanStateReport: readFileSync(CLEAN_STATE_REPORT, "utf8"),
   preflightReport: readFileSync(PREFLIGHT_REPORT, "utf8"),
@@ -89,6 +93,7 @@ const originalHashes = {
   nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT),
   fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
   appLaunchPrepReport: sha256Path(APP_LAUNCH_PREP_REPORT),
+  deviceEvidenceReport: sha256Path(DEVICE_EVIDENCE_REPORT),
   directBuildReport: sha256Path(DIRECT_BUILD_REPORT),
   cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
   preflightReport: sha256Path(PREFLIGHT_REPORT),
@@ -100,6 +105,7 @@ const restoreInputs = () => {
   writeFileSync(NEXT_ACTIONS_REPORT, originalTexts.nextActionsReport);
   writeFileSync(FIXTURE_STAGING_REPORT, originalTexts.fixtureStagingReport);
   writeFileSync(APP_LAUNCH_PREP_REPORT, originalTexts.appLaunchPrepReport);
+  writeFileSync(DEVICE_EVIDENCE_REPORT, originalTexts.deviceEvidenceReport);
   writeFileSync(DIRECT_BUILD_REPORT, originalTexts.directBuildReport);
   writeFileSync(CLEAN_STATE_REPORT, originalTexts.cleanStateReport);
   writeFileSync(PREFLIGHT_REPORT, originalTexts.preflightReport);
@@ -257,6 +263,23 @@ try {
 
   negativeCases.push(
     runNegativeCase(
+      "reject-stale-device-evidence-source-fingerprint",
+      "docs/test-cases/native-device-evidence-report.json",
+      "session preflight requires device evidence app source fingerprint to match manual plan report",
+      () => {
+        const report = readJson<any>(DEVICE_EVIDENCE_REPORT);
+        assert(
+          /^[a-f0-9]{64}$/.test(report.appSourceFingerprint?.value ?? ""),
+          "device evidence report must contain app source fingerprint before mutation",
+        );
+        report.appSourceFingerprint.value = "0".repeat(64);
+        writeJson(DEVICE_EVIDENCE_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
       "reject-stale-fixture-hash",
       "docs/test-cases/native-fixture-staging-report.json",
       "local fixture inputs must match the fixture staging report",
@@ -304,6 +327,7 @@ assert.deepEqual(
     nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT),
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
     appLaunchPrepReport: sha256Path(APP_LAUNCH_PREP_REPORT),
+    deviceEvidenceReport: sha256Path(DEVICE_EVIDENCE_REPORT),
     directBuildReport: sha256Path(DIRECT_BUILD_REPORT),
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
     defaultCandidateAbsent: !existsSync(DEFAULT_CANDIDATE),
@@ -314,6 +338,7 @@ assert.deepEqual(
     nextActionsReport: originalHashes.nextActionsReport,
     fixtureStagingReport: originalHashes.fixtureStagingReport,
     appLaunchPrepReport: originalHashes.appLaunchPrepReport,
+    deviceEvidenceReport: originalHashes.deviceEvidenceReport,
     directBuildReport: originalHashes.directBuildReport,
     cleanStateReport: originalHashes.cleanStateReport,
     defaultCandidateAbsent: true,
@@ -341,6 +366,7 @@ const report = {
     nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT) === originalHashes.nextActionsReport,
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT) === originalHashes.fixtureStagingReport,
     appLaunchPrepReport: sha256Path(APP_LAUNCH_PREP_REPORT) === originalHashes.appLaunchPrepReport,
+    deviceEvidenceReport: sha256Path(DEVICE_EVIDENCE_REPORT) === originalHashes.deviceEvidenceReport,
     directBuildReport: sha256Path(DIRECT_BUILD_REPORT) === originalHashes.directBuildReport,
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT) === originalHashes.cleanStateReport,
     defaultCandidateAbsent: !existsSync(DEFAULT_CANDIDATE),
@@ -356,10 +382,10 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 9, "session preflight negative verifier must cover every planned negative case");
+assert.equal(report.caseCount, 10, "session preflight negative verifier must cover every planned negative case");
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true, true, true, true, true, true, true],
+  [true, true, true, true, true, true, true, true, true, true],
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(
@@ -370,6 +396,7 @@ assert.deepEqual(
     nextActionsReport: true,
     fixtureStagingReport: true,
     appLaunchPrepReport: true,
+    deviceEvidenceReport: true,
     directBuildReport: true,
     cleanStateReport: true,
     defaultCandidateAbsent: true,

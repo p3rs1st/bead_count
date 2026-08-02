@@ -187,6 +187,7 @@ type AppLaunchPrepReport = {
 type DeviceEvidenceReport = {
   passed: boolean;
   status: "blocked" | "evidence_collected";
+  appSourceFingerprint: AppSourceFingerprint;
   adb: {
     onlineDeviceCount: number;
     selectedSerial: string;
@@ -358,6 +359,11 @@ assert.deepEqual(
   appLaunchPrepReport.apk.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "session preflight requires app launch prep APK app source fingerprint to match manual plan report",
+);
+assert.deepEqual(
+  deviceEvidenceReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "session preflight requires device evidence app source fingerprint to match manual plan report",
 );
 assert.match(
   manualPlanReport.appSourceFingerprint.value,
@@ -749,6 +755,7 @@ const report = {
     sessionScriptMatchesManualPlan: true,
     directBuildApkMatchesManualPlan: true,
     appLaunchPrepApkMatchesManualPlan: true,
+    deviceEvidenceMatchesManualPlan: true,
   },
   sessionCommands: nextActionsReport.recommendedSession,
   resultEntrySummary: sessionScriptReport.resultEntrySummary,
@@ -842,6 +849,7 @@ const report = {
       status: deviceEvidenceReport.status,
       deviceEvidenceReady: deviceEvidenceReport.assessment.deviceEvidenceReady,
       result: deviceEvidenceReport.assessment.result,
+      appSourceFingerprint: deviceEvidenceReport.appSourceFingerprint,
     },
     cleanState: {
       defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
@@ -920,6 +928,7 @@ assert.deepEqual(
     sessionScriptMatchesManualPlan: true,
     directBuildApkMatchesManualPlan: true,
     appLaunchPrepApkMatchesManualPlan: true,
+    deviceEvidenceMatchesManualPlan: true,
   },
   "session preflight must expose the current app source fingerprint gate",
 );
