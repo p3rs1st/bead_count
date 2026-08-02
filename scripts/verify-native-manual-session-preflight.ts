@@ -213,6 +213,8 @@ const PLATFORM_TOOLS = path.join(SDK_ROOT, "platform-tools");
 const ADB = path.join(PLATFORM_TOOLS, "adb");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "package.json",
   "docs/test-cases/native-manual-device-session.sh",
   "docs/test-cases/native-manual-session-script-report.json",
