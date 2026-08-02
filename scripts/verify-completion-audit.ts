@@ -1428,10 +1428,16 @@ const expectedNativeManualNextActionsAssertions = [
 ] as const;
 const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/apply-native-manual-results.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "package.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
 ] as const;
 const expectedNativeManualResultEntryChecklistAssertions = [
