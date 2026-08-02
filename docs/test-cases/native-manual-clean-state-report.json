@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T02:57:52.326Z",
+  "generatedAt": "2026-08-02T03:08:24.832Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "820401a29f2614255505cdf634e83e97602fe79a41e7a5e3dc5ccd63c022077f"
+      "sha256": "9b3fc5a550187f82daed26514699867e19ef12f7868552503ef906adb1448ae7"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -23,27 +23,27 @@
     },
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "8bf95417638f28b225b5d757ff0198799d62797a029794914a65a7dc530b86d8"
+      "sha256": "2957a29f651450c6593611a6b3538ea16c8507349fafb2502f37f8afa76393a4"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "7d978a634d58d0567fc34ba04288c244de8fd7a648c1fb0a5f14252214c8bd89"
+      "sha256": "30f4d2123aefe98e82fca5d407b01ab269fdf33908285c9fb127bd77adf09779"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "b625b99a252b3ac3c09d4dedc6913efa905fc3d8656d9eb36496ddfe7f38f76b"
+      "sha256": "93004e253139f1a0a72a0fe71bb9e169fe1d9099457739e467e99263923e43b8"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "30727a881789e33ca5e01ab4b024e464613793012d4df88c38839ae24dc8868f"
+      "sha256": "6e21db491346a75e9c82e3c18fb97202e267eec10bb017ec32eaa8ea2cb2e6f3"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ad43d86169884368f3a78e47b6c52ff5756aff13d99cedf616597f1de5d2b511"
+      "sha256": "b13a74ee704a899acb5688f4eee6a4753bc7471844360596459957cff509f750"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "4fcb2a0e87b96bec2c259875004092dea4013f3be21390c0e2b1bfd13f7b80a4"
+      "sha256": "821c6267939617219133bfc30b44bc8404492cea59c0b70913ef948fe9e665b5"
     }
   ],
   "passed": true,
@@ -88,7 +88,7 @@
     },
     "readinessNegative": {
       "passed": true,
-      "caseCount": 60
+      "caseCount": 64
     },
     "apply": {
       "passed": true,
@@ -102,7 +102,7 @@
     },
     "applyNegative": {
       "passed": true,
-      "caseCount": 61
+      "caseCount": 65
     }
   },
   "assertions": [

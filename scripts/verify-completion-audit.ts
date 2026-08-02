@@ -12335,6 +12335,10 @@ const requiredReadinessNegativeCases = [
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-malformed-summary-object",
+  "reject-missing-summary-completion-claim",
+  "reject-non-string-summary-tested-by",
+  "reject-non-string-summary-execution-window",
+  "reject-non-string-summary-environment",
   "reject-malformed-result-object",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
@@ -12401,6 +12405,38 @@ assert(
       /candidate summary overallStatus must be pending, blocked, failed, or passed/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover candidates with malformed manual/native summaries",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-summary-completion-claim" &&
+      /candidate summary must include completionClaim/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover candidates missing summary completionClaim",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-summary-tested-by" &&
+      /candidate summary testedBy must be a string/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover candidates with non-string summary testedBy",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-summary-execution-window" &&
+      /candidate summary executionWindow must be a string/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover candidates with non-string summary executionWindow",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-summary-environment" &&
+      /candidate summary environments must be an array of strings/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover candidates with non-string summary environments",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13265,6 +13301,10 @@ const requiredApplyNegativeCases = [
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-malformed-summary-object",
+  "reject-missing-summary-completion-claim",
+  "reject-non-string-summary-tested-by",
+  "reject-non-string-summary-execution-window",
+  "reject-non-string-summary-environment",
   "reject-malformed-result-object",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
@@ -13332,6 +13372,38 @@ assert(
       /candidate summary overallStatus must be pending, blocked, failed, or passed/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover candidates with malformed manual/native summaries",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-summary-completion-claim" &&
+      /candidate summary must include completionClaim/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover candidates missing summary completionClaim",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-summary-tested-by" &&
+      /candidate summary testedBy must be a string/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover candidates with non-string summary testedBy",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-summary-execution-window" &&
+      /candidate summary executionWindow must be a string/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover candidates with non-string summary executionWindow",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-string-summary-environment" &&
+      /candidate summary environments must be an array of strings/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover candidates with non-string summary environments",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(

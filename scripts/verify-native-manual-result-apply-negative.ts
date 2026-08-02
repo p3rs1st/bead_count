@@ -72,6 +72,15 @@ type ManualResultFixture = {
 type ManualResultsFixture = {
   results: ManualResultFixture[];
 };
+type ManualResultsWithSummaryFixture = ManualResultsFixture & {
+  summary: {
+    overallStatus: unknown;
+    completionClaim: unknown;
+    testedBy: unknown;
+    executionWindow: unknown;
+    environments: unknown;
+  };
+};
 const templateResults = JSON.parse(readFileSync(TEMPLATE_PATH, "utf8")) as ManualResultsFixture;
 const completionBlockersByCase = new Map(
   templateResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
@@ -90,6 +99,14 @@ const writeManualResultsFixture = (candidatePath: string, results: ManualResults
 };
 const writeLiveManualResultsFixture = (candidatePath: string) => {
   writeManualResultsFixture(candidatePath, JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsFixture);
+};
+const writeMalformedSummaryFixture = (
+  candidatePath: string,
+  mutateSummary: (summary: ManualResultsWithSummaryFixture["summary"]) => void,
+) => {
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsWithSummaryFixture;
+  mutateSummary(liveResults.summary);
+  writeManualResultsFixture(candidatePath, liveResults);
 };
 const buildSourceSnapshots = () =>
   [
@@ -128,6 +145,10 @@ const copiedTemplatePath = path.join(TEMP_DIR, "copied-template.json");
 const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
 const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.json");
 const malformedSummaryCandidatePath = path.join(TEMP_DIR, "malformed-summary-candidate.json");
+const missingSummaryCompletionClaimCandidatePath = path.join(TEMP_DIR, "missing-summary-completion-claim-candidate.json");
+const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-summary-tested-by-candidate.json");
+const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
+const nonStringSummaryEnvironmentCandidatePath = path.join(TEMP_DIR, "non-string-summary-environment-candidate.json");
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const wrongCompletionBlockerCoverageCandidatePath = path.join(TEMP_DIR, "wrong-completion-blocker-coverage-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
@@ -526,17 +547,49 @@ const negativeCases: NegativeCase[] = [
     candidatePath: malformedSummaryCandidatePath,
     expectedError: /candidate summary overallStatus must be pending, blocked, failed, or passed/,
     prepare: () => {
-      const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
-        summary: {
-          overallStatus: unknown;
-          completionClaim: string;
-          testedBy: string;
-          executionWindow: string;
-          environments: string[];
-        };
-      } & ManualResultsFixture;
-      liveResults.summary.overallStatus = "complete";
-      writeManualResultsFixture(malformedSummaryCandidatePath, liveResults);
+      writeMalformedSummaryFixture(malformedSummaryCandidatePath, (summary) => {
+        summary.overallStatus = "complete";
+      });
+    },
+  },
+  {
+    id: "reject-missing-summary-completion-claim",
+    candidatePath: missingSummaryCompletionClaimCandidatePath,
+    expectedError: /candidate summary must include completionClaim/,
+    prepare: () => {
+      writeMalformedSummaryFixture(missingSummaryCompletionClaimCandidatePath, (summary) => {
+        summary.completionClaim = "";
+      });
+    },
+  },
+  {
+    id: "reject-non-string-summary-tested-by",
+    candidatePath: nonStringSummaryTestedByCandidatePath,
+    expectedError: /candidate summary testedBy must be a string/,
+    prepare: () => {
+      writeMalformedSummaryFixture(nonStringSummaryTestedByCandidatePath, (summary) => {
+        summary.testedBy = ["TRAE CLI"];
+      });
+    },
+  },
+  {
+    id: "reject-non-string-summary-execution-window",
+    candidatePath: nonStringSummaryExecutionWindowCandidatePath,
+    expectedError: /candidate summary executionWindow must be a string/,
+    prepare: () => {
+      writeMalformedSummaryFixture(nonStringSummaryExecutionWindowCandidatePath, (summary) => {
+        summary.executionWindow = ["2026-07-30T00:00:00Z", "2026-07-30T00:01:00Z"];
+      });
+    },
+  },
+  {
+    id: "reject-non-string-summary-environment",
+    candidatePath: nonStringSummaryEnvironmentCandidatePath,
+    expectedError: /candidate summary environments must be an array of strings/,
+    prepare: () => {
+      writeMalformedSummaryFixture(nonStringSummaryEnvironmentCandidatePath, (summary) => {
+        summary.environments = ["Malformed apply candidate fixture", 35];
+      });
     },
   },
   {
