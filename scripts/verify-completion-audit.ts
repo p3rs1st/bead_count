@@ -13078,7 +13078,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-case-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case screenshot status evidence must record outputSha256/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with stale case screenshot status evidence",
 );
@@ -13086,7 +13086,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-output-case-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case screenshot status evidence must write adb screencap/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with wrong output case screenshot status evidence",
 );
@@ -13094,7 +13094,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-serial-mismatch-case-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case screenshot status evidence must use the same online adb device serial/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with serial mismatch case screenshot status evidence",
 );
@@ -14414,7 +14414,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-case-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case screenshot status evidence must record outputSha256/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with stale case screenshot status evidence",
 );
@@ -14422,7 +14422,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-output-case-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case screenshot status evidence must write adb screencap/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with wrong output case screenshot status evidence",
 );
@@ -14430,7 +14430,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-serial-mismatch-case-screenshot-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case screenshot status evidence must use the same online adb device serial/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with serial mismatch case screenshot status evidence",
 );

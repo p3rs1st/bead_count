@@ -1704,9 +1704,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-stale-case-screenshot-status-evidence",
     candidatePath: passedWithStaleCaseScreenshotStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
+    expectedError:
+      /candidate passed case screenshot status evidence must record outputSha256: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualStaleCaseScreenshotStatusFixture(passedWithStaleCaseScreenshotStatusCandidatePath);
@@ -1715,9 +1714,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-wrong-output-case-screenshot-status-evidence",
     candidatePath: passedWithWrongOutputCaseScreenshotStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
+    expectedError:
+      /candidate passed case screenshot status evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualWrongOutputCaseScreenshotStatusFixture(passedWithWrongOutputCaseScreenshotStatusCandidatePath);
@@ -1726,9 +1724,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-serial-mismatch-case-screenshot-status-evidence",
     candidatePath: passedWithSerialMismatchCaseScreenshotStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
+    expectedError:
+      /candidate passed case screenshot status evidence must use the same online adb device serial: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualSerialMismatchCaseScreenshotStatusFixture(passedWithSerialMismatchCaseScreenshotStatusCandidatePath);
