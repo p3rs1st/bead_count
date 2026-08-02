@@ -164,6 +164,14 @@ const parseIsoLikeTimestampRange = (value: string) => {
   }
   return { startMs, endMs };
 };
+const deriveOverallStatus = (statuses: string[]) =>
+  statuses.includes("blocked")
+    ? "blocked"
+    : statuses.includes("failed")
+      ? "failed"
+      : statuses.includes("pending")
+        ? "pending"
+        : "passed";
 
 const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
@@ -305,6 +313,12 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     if (!seenCaseIds.has(caseId)) {
       return `candidate is missing required manual/native case ${caseId}`;
     }
+  }
+  const derivedOverallStatus = deriveOverallStatus(
+    candidateRecord.results.map((result) => String((result as { status?: unknown }).status)),
+  );
+  if (summaryRecord.overallStatus !== derivedOverallStatus) {
+    return "candidate summary overallStatus must match required case result statuses";
   }
   return null;
 };

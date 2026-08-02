@@ -12341,6 +12341,7 @@ const requiredReadinessNegativeCases = [
   "reject-array-summary-object",
   "reject-non-object-summary",
   "reject-malformed-summary-object",
+  "reject-summary-overall-status-mismatch",
   "reject-missing-summary-completion-claim",
   "reject-non-string-summary-tested-by",
   "reject-blank-summary-tested-by",
@@ -12491,6 +12492,14 @@ assert(
       /candidate summary overallStatus must be pending, blocked, failed, or passed/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover candidates with malformed manual/native summaries",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-summary-overall-status-mismatch" &&
+      /candidate summary overallStatus must match required case result statuses/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover summary overallStatus mismatches",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13606,6 +13615,7 @@ const requiredApplyNegativeCases = [
   "reject-array-summary-object",
   "reject-non-object-summary",
   "reject-malformed-summary-object",
+  "reject-summary-overall-status-mismatch",
   "reject-missing-summary-completion-claim",
   "reject-non-string-summary-tested-by",
   "reject-blank-summary-tested-by",
@@ -13757,6 +13767,14 @@ assert(
       /candidate summary overallStatus must be pending, blocked, failed, or passed/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover candidates with malformed manual/native summaries",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-summary-overall-status-mismatch" &&
+      /candidate summary overallStatus must match required case result statuses/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover summary overallStatus mismatches",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(

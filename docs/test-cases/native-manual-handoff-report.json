@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T05:14:21.507Z",
+  "generatedAt": "2026-08-02T05:25:34.571Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "a9c170ee12d92053cf8a1e0d69037265a54a8f80e62b1d0a557a6ad415bf4d8f"
+      "sha256": "d0d9659a9c71ff68aec61ccd5086b76d86a30a3f48fde20e6bf1eb33a33585ac"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "2dd50b42cb360b00dba3a69be50bf4f74b2cdd95386f7a849d1e7ab80d01863c"
+      "sha256": "8e88b85a0de34be10a6a7c1caf0231ed063b2d1654e68976a1a2ae090bce80b4"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "2a5fc5af975c4d1d7300c1abdf8ab5db8b476f9bfb948902c8a151d23e6632a1"
+      "sha256": "4daa6e7e9a05293bd1348d2e2c80c9cb3e25fad2fcade5bf1277470b600466de"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "40a2210b6d96cc388f5e913c96c3203d80b372c32c5274b26d5cbdadbaeeb06d"
+      "sha256": "6cd74015e37ef03ba3c7c68ff897951c3e7156ecdf59c99f337ad149e2096e24"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "e9e5182671f25fbfae168f1d8c4f5e48831dfbad961f3bfb5996234bdc4f331a"
+      "sha256": "062e534dc7de2173a73b4ef910273c172e8199ae0781e111e1a4b89091d16336"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ea8e6d69a79bb09ebe491ff5c3417494335b3a82f0c1f2c5e9e816befc0d1a1a"
+      "sha256": "c1445882f6c767313881677ecacb6ce171fbba87d8c6ec566f1ca237a0c235b3"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -443,6 +443,7 @@
       "reject-array-summary-object",
       "reject-non-object-summary",
       "reject-malformed-summary-object",
+      "reject-summary-overall-status-mismatch",
       "reject-missing-summary-completion-claim",
       "reject-non-string-summary-tested-by",
       "reject-blank-summary-tested-by",

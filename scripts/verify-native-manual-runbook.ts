@@ -1444,6 +1444,7 @@ const requiredApplyNegativeCases = [
   "reject-array-summary-object",
   "reject-non-object-summary",
   "reject-malformed-summary-object",
+  "reject-summary-overall-status-mismatch",
   "reject-missing-summary-completion-claim",
   "reject-non-string-summary-tested-by",
   "reject-blank-summary-tested-by",

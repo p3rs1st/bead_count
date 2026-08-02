@@ -207,6 +207,7 @@ const missingSummaryObjectCandidatePath = path.join(TEMP_DIR, "missing-summary-o
 const arraySummaryObjectCandidatePath = path.join(TEMP_DIR, "array-summary-object-candidate.json");
 const nonObjectSummaryCandidatePath = path.join(TEMP_DIR, "non-object-summary-candidate.json");
 const malformedSummaryCandidatePath = path.join(TEMP_DIR, "malformed-summary-candidate.json");
+const mismatchedSummaryOverallStatusCandidatePath = path.join(TEMP_DIR, "mismatched-summary-overall-status-candidate.json");
 const missingSummaryCompletionClaimCandidatePath = path.join(TEMP_DIR, "missing-summary-completion-claim-candidate.json");
 const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-summary-tested-by-candidate.json");
 const blankSummaryTestedByCandidatePath = path.join(TEMP_DIR, "blank-summary-tested-by-candidate.json");
@@ -501,7 +502,7 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
     }>;
   };
   const caseId = liveResults.results[0].caseId;
-  liveResults.summary.overallStatus = "passed";
+  liveResults.summary.overallStatus = "blocked";
   liveResults.summary.completionClaim = "Invalid passed candidate fixture missing one required queue evidence path.";
   liveResults.summary.testedBy = "TRAE CLI";
   liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
@@ -709,6 +710,16 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeMalformedSummaryFixture(malformedSummaryCandidatePath, (summary) => {
         summary.overallStatus = "complete";
+      });
+    },
+  },
+  {
+    id: "reject-summary-overall-status-mismatch",
+    candidatePath: mismatchedSummaryOverallStatusCandidatePath,
+    expectedError: /candidate summary overallStatus must match required case result statuses/,
+    prepare: () => {
+      writeMalformedSummaryFixture(mismatchedSummaryOverallStatusCandidatePath, (summary) => {
+        summary.overallStatus = "passed";
       });
     },
   },
@@ -1271,7 +1282,7 @@ const negativeCases: NegativeCase[] = [
           observations: string;
         }>;
       };
-      liveResults.summary.overallStatus = "passed";
+      liveResults.summary.overallStatus = "blocked";
       liveResults.summary.completionClaim = "Invalid passed candidate fixture for readiness negative verification.";
       liveResults.summary.testedBy = "TRAE CLI";
       liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";

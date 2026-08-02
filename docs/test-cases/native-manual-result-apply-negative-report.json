@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T05:13:16.689Z",
+  "generatedAt": "2026-08-02T05:24:29.374Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "103cbbf4e75ea86c13b15c3606849921873a05841eb88f6f447aa2578da82f4a"
+      "sha256": "ab9ea0690bbb107a62b86cf76ae9825f020029b40720242cc25cdfed5d882edc"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "e9e5182671f25fbfae168f1d8c4f5e48831dfbad961f3bfb5996234bdc4f331a"
+      "sha256": "062e534dc7de2173a73b4ef910273c172e8199ae0781e111e1a4b89091d16336"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 103,
+  "caseCount": 104,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -483,6 +483,29 @@
       "signal": null,
       "expectedError": "candidate summary overallStatus must be pending, blocked, failed, or passed",
       "matchedError": "candidate summary overallStatus must be pending, blocked, failed, or passed",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-summary-overall-status-mismatch",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/mismatched-summary-overall-status-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate summary overallStatus must match required case result statuses",
+      "matchedError": "candidate summary overallStatus must match required case result statuses",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
