@@ -1082,12 +1082,12 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-clean-state", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
-  { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
-  { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-result-entry-checklist", command: "npm run test:native-manual-result-entry-checklist" },
   { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
   { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
   { id: "native-manual-session-preflight-negative", command: "npm run test:native-manual-session-preflight-negative" },
+  { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
+  { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -1203,6 +1203,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-session-preflight-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
@@ -4903,12 +4904,32 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
   resultEntryChecklist: {
     file: string;
     report: string;
+    sessionPreflightReport: string;
     command: string;
     status: string;
     caseCount: number;
     captureCommandCount: number;
     blockedResultEntryCaseCount: number;
+    resultEntrySummary: {
+      status: string;
+      caseCount: number;
+      pendingSkeletonCaseCount: number;
+      blockedResultEntryCaseCount: number;
+      requiredFieldCount: number;
+      requiredEvidencePromptCount: number;
+      requiredStepPromptCount: number;
+      expectedResultPromptCount: number;
+      requiredOutcomeNoteCount: number;
+      completionBlockerReferenceCount: number;
+      evidenceToListCount: number;
+      queueArtifactEvidenceCount: number;
+      captureManifestReadyCommandCount: number;
+      captureManifestMissingArtifactCount: number;
+      defaultCandidateExists: boolean;
+    };
     suggestedCandidateFile: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
     requiredFieldsToUpdate: string[];
     manualCasesStillRequired: boolean;
   };
@@ -15556,11 +15577,13 @@ assert.deepEqual(
   {
     file: "docs/test-cases/native-manual-result-entry-checklist.md",
     report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    sessionPreflightReport: "docs/test-cases/native-manual-session-preflight-report.json",
     command: "npm run test:native-manual-result-entry-checklist",
     status: nativeManualResultEntryChecklistReport.status,
     caseCount: nativeManualResultEntryChecklistReport.summary.caseCount,
     captureCommandCount: nativeManualResultEntryChecklistReport.summary.captureCommandCount,
     blockedResultEntryCaseCount: nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    resultEntrySummary: nativeManualSessionPreflightReport.resultEntrySummary,
     suggestedCandidateFile: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
     candidateCheckStatus: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckStatus,
     candidateCheckBlockedReason: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
@@ -15568,6 +15591,32 @@ assert.deepEqual(
     manualCasesStillRequired: nativeManualResultEntryChecklistReport.summary.manualCasesStillRequired,
   },
   "native manual handoff must expose result-entry checklist artifacts and summary",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.resultEntryChecklist.resultEntrySummary,
+  {
+    status: nativeManualResultEntryChecklistReport.summary.status,
+    caseCount: nativeManualResultEntryChecklistReport.summary.caseCount,
+    pendingSkeletonCaseCount: nativeManualResultEntryChecklistReport.summary.pendingSkeletonCaseCount,
+    blockedResultEntryCaseCount: nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    requiredFieldCount: nativeManualResultEntryChecklistReport.summary.requiredFieldCount,
+    requiredEvidencePromptCount: nativeManualResultEntryChecklistReport.summary.requiredEvidencePromptCount,
+    requiredStepPromptCount: nativeManualResultEntryChecklistReport.summary.requiredStepPromptCount,
+    expectedResultPromptCount: nativeManualResultEntryChecklistReport.summary.expectedResultPromptCount,
+    requiredOutcomeNoteCount: nativeManualResultEntryChecklistReport.summary.requiredOutcomeNoteCount,
+    completionBlockerReferenceCount: nativeManualResultEntryChecklistReport.summary.completionBlockerReferenceCount,
+    evidenceToListCount: nativeManualResultEntryChecklistReport.summary.evidenceToListCount,
+    queueArtifactEvidenceCount: nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount,
+    captureManifestReadyCommandCount: nativeManualResultEntryChecklistReport.summary.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualResultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+    defaultCandidateExists: nativeManualResultEntryChecklistReport.summary.defaultCandidateExists,
+  },
+  "native manual handoff result-entry workload must mirror the result-entry checklist summary",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.resultEntryChecklist.resultEntrySummary,
+  nativeManualSessionPreflightReport.resultEntrySummary,
+  "native manual handoff result-entry workload must mirror session preflight",
 );
 assert.equal(nativeManualHandoffReport.apply.status, nativeManualResultApplyReport.status, "native manual handoff apply status mismatch");
 assert.equal(nativeManualHandoffReport.apply.applied, nativeManualResultApplyReport.applied, "native manual handoff apply result mismatch");

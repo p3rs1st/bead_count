@@ -426,20 +426,6 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
   },
   {
-    id: "native-manual-handoff",
-    command: "npm run test:native-manual-handoff",
-    purpose:
-      "Validate that the native/manual plan, runbook, draft, apply helpers, next actions, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
-    requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
-  },
-  {
-    id: "native-manual-execution-queue-negative",
-    command: "npm run test:native-manual-execution-queue-negative",
-    purpose:
-      "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests fail queue generation, and durable queue inputs are restored.",
-    requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
-  },
-  {
     id: "native-manual-result-entry-checklist",
     command: "npm run test:native-manual-result-entry-checklist",
     purpose:
@@ -475,6 +461,20 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-session-preflight-negative-report.json",
       "docs/test-cases/native-manual-session-preflight-report.json",
     ],
+  },
+  {
+    id: "native-manual-handoff",
+    command: "npm run test:native-manual-handoff",
+    purpose:
+      "Validate that the native/manual plan, runbook, draft, apply helpers, next actions, session preflight, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
+    requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
+  },
+  {
+    id: "native-manual-execution-queue-negative",
+    command: "npm run test:native-manual-execution-queue-negative",
+    purpose:
+      "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests fail queue generation, and durable queue inputs are restored after the handoff report is current.",
+    requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
   },
   {
     id: "native-case-evidence-queue-preflight",

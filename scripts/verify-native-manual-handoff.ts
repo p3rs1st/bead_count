@@ -381,6 +381,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-session-preflight-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
 
@@ -474,6 +475,27 @@ const nextActionsReport = readJson<{
     ...unknown[],
   ];
 }>("docs/test-cases/native-manual-next-actions-report.json");
+const sessionPreflightReport = readJson<{
+  passed: boolean;
+  status: string;
+  resultEntrySummary: {
+    status: string;
+    caseCount: number;
+    pendingSkeletonCaseCount: number;
+    blockedResultEntryCaseCount: number;
+    requiredFieldCount: number;
+    requiredEvidencePromptCount: number;
+    requiredStepPromptCount: number;
+    expectedResultPromptCount: number;
+    requiredOutcomeNoteCount: number;
+    completionBlockerReferenceCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    defaultCandidateExists: boolean;
+  };
+}>("docs/test-cases/native-manual-session-preflight-report.json");
 const draft = readJson<{
   schemaVersion: number;
   summary: { overallStatus: string; completionClaim: string };
@@ -552,10 +574,21 @@ const resultEntryChecklistReport = readJson<{
   passed: boolean;
   status: string;
   summary: {
+    status: string;
     caseCount: number;
     captureCommandCount: number;
     pendingSkeletonCaseCount: number;
     blockedResultEntryCaseCount: number;
+    requiredFieldCount: number;
+    requiredEvidencePromptCount: number;
+    requiredStepPromptCount: number;
+    expectedResultPromptCount: number;
+    requiredOutcomeNoteCount: number;
+    completionBlockerReferenceCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
     defaultCandidateExists: boolean;
     manualCasesStillRequired: boolean;
   };
@@ -761,6 +794,7 @@ assertSameOrderedIds("manual/native plan cases", plan.cases.map((manualCase) => 
 assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native cases must remain required until completion");
 assert.equal(runbookReport.passed, true, "native manual runbook report must pass before handoff verification");
 assert.equal(nextActionsReport.passed, true, "native manual next-actions report must pass before handoff verification");
+assert.equal(sessionPreflightReport.passed, true, "native manual session preflight report must pass before handoff verification");
 assert.deepEqual(
   {
     recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
@@ -1270,6 +1304,27 @@ assert.equal(resultEntryChecklistReport.summary.pendingSkeletonCaseCount, REQUIR
 assert.equal(resultEntryChecklistReport.summary.blockedResultEntryCaseCount, REQUIRED_CASE_IDS.length, "result-entry checklist must keep every result entry blocked while evidence is missing");
 assert.equal(resultEntryChecklistReport.summary.defaultCandidateExists, false, "result-entry checklist must keep default completed candidate absent");
 assert.equal(resultEntryChecklistReport.summary.manualCasesStillRequired, true, "result-entry checklist must keep manual cases required");
+assert.deepEqual(
+  sessionPreflightReport.resultEntrySummary,
+  {
+    status: resultEntryChecklistReport.summary.status,
+    caseCount: resultEntryChecklistReport.summary.caseCount,
+    pendingSkeletonCaseCount: resultEntryChecklistReport.summary.pendingSkeletonCaseCount,
+    blockedResultEntryCaseCount: resultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    requiredFieldCount: resultEntryChecklistReport.summary.requiredFieldCount,
+    requiredEvidencePromptCount: resultEntryChecklistReport.summary.requiredEvidencePromptCount,
+    requiredStepPromptCount: resultEntryChecklistReport.summary.requiredStepPromptCount,
+    expectedResultPromptCount: resultEntryChecklistReport.summary.expectedResultPromptCount,
+    requiredOutcomeNoteCount: resultEntryChecklistReport.summary.requiredOutcomeNoteCount,
+    completionBlockerReferenceCount: resultEntryChecklistReport.summary.completionBlockerReferenceCount,
+    evidenceToListCount: resultEntryChecklistReport.summary.evidenceToListCount,
+    queueArtifactEvidenceCount: resultEntryChecklistReport.summary.queueArtifactEvidenceCount,
+    captureManifestReadyCommandCount: resultEntryChecklistReport.summary.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: resultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+    defaultCandidateExists: resultEntryChecklistReport.summary.defaultCandidateExists,
+  },
+  "native manual handoff must keep session preflight result-entry workload aligned with the checklist report",
+);
 assertSameOrderedIds("result-entry checklist cases", resultEntryChecklistReport.cases.map((manualCase) => manualCase.id));
 assert.equal(
   resultEntryChecklistReport.candidateFlow.initializationCommand,
@@ -1812,11 +1867,13 @@ const report = {
   resultEntryChecklist: {
     file: "docs/test-cases/native-manual-result-entry-checklist.md",
     report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    sessionPreflightReport: "docs/test-cases/native-manual-session-preflight-report.json",
     command: "npm run test:native-manual-result-entry-checklist",
     status: resultEntryChecklistReport.status,
     caseCount: resultEntryChecklistReport.summary.caseCount,
     captureCommandCount: resultEntryChecklistReport.summary.captureCommandCount,
     blockedResultEntryCaseCount: resultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    resultEntrySummary: sessionPreflightReport.resultEntrySummary,
     suggestedCandidateFile: resultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
     candidateCheckStatus: resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
     candidateCheckBlockedReason: resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,

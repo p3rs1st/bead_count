@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T13:26:11.536Z",
+  "generatedAt": "2026-08-02T13:50:20.712Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "57b5fe635061ebcda89ccaea33286da2792c1b1eb0f79130cd8235a1cc30e64e"
+      "sha256": "5787e6b0bd82418b245888d431ae2c3905cd542198ca8bae320ce07dbf357ae7"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "scripts/verify-local-audit.ts",
-      "sha256": "9d753e76973c1dac164195f8695d16e6cae37d6d2fa0f208afb3e6d75219ee8c"
+      "sha256": "60d571fb71dc437d2cba0adb0a5a93a4703c8e9417475f5ce46e65bc21c0033c"
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "dd9223ddc99aca289f1ae90f3951613ea9146708fea6d447354e59e2186abacf"
+      "sha256": "cfe793f882a95f6d2f142246f8c2112db339b6fb8a79cdc35a22e3355ad2cb45"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -95,7 +95,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "1f509d92b0711bc063e5e645ddcbf363d1ab6cf38fc4c155fb7d4e4e9146f315"
+      "sha256": "9c97eec817968bb2c21af17e2b28ced984f0f503d06c753d000a0c707d0d60ee"
+    },
+    {
+      "file": "docs/test-cases/native-manual-session-preflight-report.json",
+      "sha256": "c2909ba1a2247832da5726c6c432078da1196339e6fcba2e14c394f956bdf2a0"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -385,11 +389,29 @@
   "resultEntryChecklist": {
     "file": "docs/test-cases/native-manual-result-entry-checklist.md",
     "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+    "sessionPreflightReport": "docs/test-cases/native-manual-session-preflight-report.json",
     "command": "npm run test:native-manual-result-entry-checklist",
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
     "captureCommandCount": 31,
     "blockedResultEntryCaseCount": 8,
+    "resultEntrySummary": {
+      "status": "missing_native_manual_evidence",
+      "caseCount": 8,
+      "pendingSkeletonCaseCount": 8,
+      "blockedResultEntryCaseCount": 8,
+      "requiredFieldCount": 12,
+      "requiredEvidencePromptCount": 54,
+      "requiredStepPromptCount": 46,
+      "expectedResultPromptCount": 38,
+      "requiredOutcomeNoteCount": 44,
+      "completionBlockerReferenceCount": 47,
+      "evidenceToListCount": 280,
+      "queueArtifactEvidenceCount": 222,
+      "captureManifestReadyCommandCount": 0,
+      "captureManifestMissingArtifactCount": 222,
+      "defaultCandidateExists": false
+    },
     "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
     "candidateCheckStatus": "blocked_missing_evidence_files",
     "candidateCheckBlockedReason": "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
