@@ -47,6 +47,20 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 type RunResult = {
   command: string;
   exitCode: number | null;
@@ -106,6 +120,7 @@ type NativeCaseEvidenceCaptureReport = {
   caseCount: number;
   selectedCaseId: string;
   captureLabel: string;
+  rerunGate: NativeRerunGate;
   adb: {
     adbExists: boolean;
     devices: AdbDevice[];
@@ -171,6 +186,7 @@ const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
@@ -181,6 +197,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -761,8 +778,11 @@ const performanceIsSubstantive = (artifact?: TextArtifact) =>
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
+assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
+const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
 const manualPlanReportGate: ManualPlanReportGate = {
   path: path.relative(process.cwd(), PLAN_REPORT_PATH),
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
@@ -780,6 +800,16 @@ assert.deepEqual(
 assert(
   manualPlanReportGate.sourceSnapshotsCurrent,
   "native case capture requires current manual-native-plan-report.json source snapshots before collecting evidence",
+);
+assert.equal(nativeUnblockerReport.passed, true, "native case capture requires a passing native unblocker report");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native case capture must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native case capture requires a rerun gate reason that forbids repeated blocked native attempts",
 );
 
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
@@ -807,6 +837,9 @@ if (selectedCaseId) {
   );
 }
 if (validateOnly) {
+  console.log(`Native rerun gate: ${nativeRerunGate.status}`);
+  console.log(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`);
+  console.log(`Native rerun gate reason: ${nativeRerunGate.reason}`);
   console.log(`Native case evidence capture parameters valid: ${selectedCaseId || "no-case"}/${captureLabel}.`);
   process.exit(0);
 }
@@ -846,6 +879,7 @@ const baseReport = {
   caseCount: plan.cases.length,
   selectedCaseId,
   captureLabel,
+  rerunGate: nativeRerunGate,
   adb: {
     adbExists,
     devices: adbDevices,
@@ -1075,6 +1109,12 @@ if (!selectedCaseId) {
 assert.equal(report.passed, true, "native case evidence capture report must pass");
 assert.equal(report.plan, "docs/test-cases/manual-native-plan.json", "native case capture plan path changed unexpectedly");
 assert.equal(report.caseCount, plan.cases.length, "native case capture case count mismatch");
+assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native case capture report rerun gate must match native unblocker report");
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native case capture report must preserve the blocked native rerun gate",
+);
 assert.deepEqual(
   report.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
@@ -1225,4 +1265,7 @@ if (report.status === "captured") {
 }
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native rerun gate: ${report.rerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
 console.log(`Native case evidence capture: ${report.assessment.result}.`);

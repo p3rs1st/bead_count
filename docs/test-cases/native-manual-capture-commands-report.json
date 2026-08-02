@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T23:50:31.447Z",
+  "generatedAt": "2026-08-02T23:58:47.497Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "af345a39548ae653ec67d6d693035151b1a5764cbd040f3622f6cb634d64b6cf"
+      "sha256": "621dfe796fc4ba676b970f55bee1936293ef5eee0a56aac773bcd2c1b4e259e9"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "71a603f42543c6119e8565bc612b4b8e88aa3ecae3f7c9a98afc2034534d2bd3"
+      "sha256": "a06c584ebe10b9508e931df763edd2d553db1f97a907ce160d843daafd669e5a"
     }
   ],
   "manualPlanReport": {
@@ -380,15 +380,15 @@
       "provenanceChecklistPrinted": true,
       "stdoutTail": [
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native case evidence capture parameters valid: native-backup-import/corrupt-manifest.",
-        "> bead_count@1.0.0 test:native-case-evidence",
-        "> tsx scripts/capture-native-case-evidence.ts",
-        "Native case evidence capture parameters valid: native-backup-import/missing-manifest.",
-        "> bead_count@1.0.0 test:native-case-evidence",
-        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Native case evidence capture parameters valid: native-backup-import/incompatible-version.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Native case evidence capture parameters valid: native-backup-import/incomplete-failure.",
         "Native/manual capture preflight finished without executing adb capture."
       ],
@@ -413,9 +413,6 @@
       "stoppedBeforeAdbCapture": true,
       "provenanceChecklistPrinted": true,
       "stdoutTail": [
-        "Preflighting matched native/manual capture commands before adb-backed execution.",
-        "Capture provenance checklist:",
-        "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
         "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
         "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
         "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
@@ -423,6 +420,9 @@
         "6. Run native result readiness before apply; capture output alone is not completion evidence.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-export.",
         "Native/manual capture preflight finished without executing adb capture."
       ],
@@ -559,15 +559,15 @@
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native case evidence capture parameters valid: native-export-share-sheets/pattern-share-sheet.",
-        "> bead_count@1.0.0 test:native-case-evidence",
-        "> tsx scripts/capture-native-case-evidence.ts",
-        "Native case evidence capture parameters valid: native-export-share-sheets/completion.",
-        "> bead_count@1.0.0 test:native-case-evidence",
-        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/recognition.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-import."
       ],
       "stderrTail": [

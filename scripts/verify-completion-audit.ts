@@ -1679,6 +1679,7 @@ const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-negative.ts",
@@ -6522,6 +6523,7 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
   caseCount: number;
   selectedCaseId: string;
   captureLabel: string;
+  rerunGate: NativeRerunGate;
   adb: {
     adbExists: boolean;
     onlineDeviceCount: number;
@@ -9437,6 +9439,16 @@ assert.equal(
   manualPlanReport.plan.requiredCaseCount,
   "native case evidence capture case count must match manual plan",
 );
+assert.deepEqual(
+  nativeCaseEvidenceCaptureReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native case evidence capture rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeCaseEvidenceCaptureReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native case evidence capture must preserve the blocked native rerun gate",
+);
 assert.equal(nativeCaseEvidenceCaptureReport.adb.adbExists, true, "native case evidence capture must find adb");
 assert.equal(
   nativeCaseEvidenceCaptureReport.manualCasesStillRequired,
@@ -9471,8 +9483,11 @@ assert(
     nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO=1 is required for") &&
     nativeCaseEvidenceCaptureSource.includes("captureCommandNeedsVideo(selectedCaseId, captureLabel)") &&
     nativeCaseEvidenceCaptureSource.includes("CAPTURE_VALIDATE_ONLY") &&
-    nativeCaseEvidenceCaptureSource.includes("process.exit(0)"),
-  "native case evidence capture helper must reject capture labels outside the generated manual execution queue, require video capture for screenrecord labels, and support adb-free parameter preflight",
+    nativeCaseEvidenceCaptureSource.includes("process.exit(0)") &&
+    nativeCaseEvidenceCaptureSource.includes("Native rerun gate:") &&
+    nativeCaseEvidenceCaptureSource.includes("Repeat blocked native attempts:") &&
+    nativeCaseEvidenceCaptureSource.includes("Native rerun gate reason:"),
+  "native case evidence capture helper must reject capture labels outside the generated manual execution queue, require video capture for screenrecord labels, support adb-free parameter preflight, and print the native rerun gate",
 );
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
@@ -10005,6 +10020,20 @@ for (const result of nativeCaseEvidenceQueuePreflightReport.positiveResults) {
   assert(
     result.stdoutTail.some((line) => line.includes(`Native case evidence capture parameters valid: ${caseId}/${label}.`)),
     `${caseId}/${label} native case preflight must record the validated case and capture label`,
+  );
+  assert(
+    result.stdoutTail.some((line) => line.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`)),
+    `${caseId}/${label} native case preflight must record the native rerun gate`,
+  );
+  assert(
+    result.stdoutTail.some((line) =>
+      line.includes(`Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`),
+    ),
+    `${caseId}/${label} native case preflight must record whether blocked native attempts may repeat`,
+  );
+  assert(
+    result.stdoutTail.some((line) => line.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`)),
+    `${caseId}/${label} native case preflight must record the native rerun gate reason`,
   );
   assert.deepEqual(result.stderrTail, [], `${caseId}/${label} native case preflight must not record stderr`);
 }
