@@ -1470,8 +1470,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-reviewed-evidence-path",
     candidatePath: passedWithMissingReviewedEvidenceCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes Reviewed evidence files must list docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
+    expectedError:
+      /candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingReviewedEvidenceFixture(passedWithMissingReviewedEvidenceCandidatePath);
@@ -1480,8 +1480,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path",
     candidatePath: passedWithMissingReviewedBaseDeviceEvidenceCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes Reviewed evidence files must list docs\/test-cases\/native-device-evidence\/adb-devices\.txt/,
+    expectedError:
+      /candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/adb-devices\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingReviewedBaseDeviceEvidenceFixture(passedWithMissingReviewedBaseDeviceEvidenceCandidatePath);
@@ -1490,8 +1490,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-reviewed-evidence-narrative-only",
     candidatePath: passedWithNarrativeOnlyReviewedEvidenceCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes Reviewed evidence files must list docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-detail\.png/,
+    expectedError:
+      /candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-detail\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualNarrativeOnlyReviewedEvidenceFixture(passedWithNarrativeOnlyReviewedEvidenceCandidatePath);
@@ -1500,9 +1500,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-reviewed-notes-evidence-path",
     candidatePath: passedWithMissingReviewedNotesEvidenceCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed notes Reviewed evidence files must list notes evidence docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
+    expectedError:
+      /candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingReviewedNotesEvidenceFixture(passedWithMissingReviewedNotesEvidenceCandidatePath);
@@ -1522,8 +1521,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
     candidatePath: passedWithDuplicateReviewedEvidenceSectionCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes must include exactly one Reviewed evidence files section/,
+    expectedError:
+      /candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualDuplicateReviewedEvidenceSectionFixture(passedWithDuplicateReviewedEvidenceSectionCandidatePath);
@@ -1636,9 +1635,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence",
     candidatePath: passedWithMissingHumanReviewReviewedWebReportCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /human-visual-review passed notes Reviewed evidence files must list docs\/test-cases\/web-visual-review-report\.json/,
+    expectedError:
+      /candidate passed result notes must list every declared evidence file: human-visual-review docs\/test-cases\/web-visual-review-report\.json/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingHumanReviewReviewedWebReportFixture(passedWithMissingHumanReviewReviewedWebReportCandidatePath);

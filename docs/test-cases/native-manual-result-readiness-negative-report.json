@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T06:49:58.421Z",
+  "generatedAt": "2026-08-02T07:02:45.597Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "ea196194d526df8198565f1e7bb015c2bfaae056805dcf72d0595c1dc4ff22fe"
+      "sha256": "799774a09ff52b48b2531b5d9880b060165f54f782d218db37f56d9cc02e59a2"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "4bbc2edfc5dd32a77226b0ba09d1b1da47b8a53e8f571bb8a4933ecf59f5e8d0"
+      "sha256": "d3499bdee084b6c6e481900f298d76eb8446798796e602c055b1300748573f93"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -1916,21 +1916,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-missing-reviewed-evidence-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "matchedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -1940,21 +1940,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-missing-reviewed-base-device-evidence-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/adb-devices\\.txt",
+      "matchedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs/test-cases/native-device-evidence/adb-devices.txt",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -1964,21 +1964,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-narrative-only-reviewed-evidence-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-detail\\.png",
+      "matchedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -1988,21 +1988,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-missing-reviewed-notes-evidence-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
+      "matchedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -2036,21 +2036,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-duplicate-reviewed-evidence-section-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
+      "matchedError": "candidate passed result notes must list every declared evidence file: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -2300,21 +2300,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-missing-human-review-reviewed-web-report-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must list every declared evidence file: human-visual-review docs\\/test-cases\\/web-visual-review-report\\.json",
+      "matchedError": "candidate passed result notes must list every declared evidence file: human-visual-review docs/test-cases/web-visual-review-report.json",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

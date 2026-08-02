@@ -12890,7 +12890,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with missing reviewed evidence files",
 );
@@ -12898,7 +12898,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with missing reviewed base device evidence files",
 );
@@ -12906,7 +12906,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-reviewed-evidence-narrative-only" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with reviewed evidence mentioned only in notes prose",
 );
@@ -12914,7 +12914,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-notes-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with missing reviewed notes evidence files",
 );
@@ -12930,7 +12930,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-duplicate-reviewed-evidence-section" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with duplicate reviewed evidence sections",
 );
@@ -13020,7 +13020,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with human review notes missing reviewed Web report evidence",
 );
@@ -14224,7 +14224,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with missing reviewed evidence files",
 );
@@ -14232,7 +14232,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-base-device-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with missing reviewed base device evidence files",
 );
@@ -14240,7 +14240,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-reviewed-evidence-narrative-only" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with reviewed evidence mentioned only in notes prose",
 );
@@ -14248,7 +14248,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-reviewed-notes-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with missing reviewed notes evidence files",
 );
@@ -14264,7 +14264,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-duplicate-reviewed-evidence-section" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with duplicate reviewed evidence sections",
 );
@@ -14354,7 +14354,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with human review notes missing reviewed Web report evidence",
 );

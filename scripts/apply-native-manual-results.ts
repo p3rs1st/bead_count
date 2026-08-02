@@ -602,6 +602,48 @@ const findPassedResultsMissingExecutionQueueEvidence = (
       .filter((evidencePath) => !evidence.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
+const reviewedEvidenceFileEntries = (notesText: string) => {
+  const lines = notesText.split(/\r?\n/);
+  const sectionIndexes = lines
+    .map((line, index) => (/^\s*Reviewed evidence files\s*:/i.test(line) ? index : -1))
+    .filter((index) => index >= 0);
+  if (sectionIndexes.length !== 1) {
+    return null;
+  }
+  const entries = new Set<string>();
+  for (const line of lines.slice(sectionIndexes[0] + 1)) {
+    if (/^\s*[A-Z][A-Za-z /-]*\s*:\s*/.test(line) && !/^\s*docs\/test-cases\//.test(line)) {
+      break;
+    }
+    const match = line.trim().match(/^(?:[-*]\s*)?(docs\/test-cases\/\S+)$/);
+    if (match?.[1]) {
+      entries.add(match[1]);
+    }
+  }
+  return entries;
+};
+const findPassedResultsMissingReviewedEvidence = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [{ caseId: result.caseId, evidencePath: notesPath }];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [{ caseId: result.caseId, evidencePath: notesPath }];
+    }
+    const reviewedFiles = reviewedEvidenceFileEntries(readFileSync(absoluteNotesPath, "utf8"));
+    if (!reviewedFiles) {
+      return [{ caseId: result.caseId, evidencePath: notesPath }];
+    }
+    return result.evidence
+      .filter((evidencePath) => evidencePath.startsWith("docs/test-cases/"))
+      .filter((evidencePath) => !reviewedFiles.has(evidencePath))
+      .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -687,6 +729,15 @@ if (!queueEvidenceComplete) {
       : queueCaptureManifestComplete
         ? "candidate cannot be applied while the native/manual execution queue references missing capture artifact files"
         : "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts",
+  );
+}
+
+const passedEvidenceMissingReviewedEvidence = findPassedResultsMissingReviewedEvidence(candidateRecord as ManualResultCandidate);
+if (passedEvidenceMissingReviewedEvidence.length > 0) {
+  const firstMissing = passedEvidenceMissingReviewedEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes must list every declared evidence file: ${firstMissing.caseId} ${firstMissing.evidencePath}`,
   );
 }
 
