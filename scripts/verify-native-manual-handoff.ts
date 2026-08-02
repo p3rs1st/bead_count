@@ -32,6 +32,7 @@ type ManualPlanReport = {
     files: string[];
   };
   sourceSnapshots: SourceSnapshot[];
+  manualCompletionAchieved: boolean;
 };
 
 type ManualPlanReportGate = {
@@ -39,6 +40,7 @@ type ManualPlanReportGate = {
   appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
   appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
 };
 
 type RecommendedSession = {
@@ -470,6 +472,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
   appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 const runbook = readText("docs/test-cases/native-manual-runbook.md");
 const localAuditSource = readText("scripts/verify-local-audit.ts");

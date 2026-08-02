@@ -4941,6 +4941,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     appSourceFingerprint: AppSourceFingerprint;
     appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
   };
   runbook: {
     file: string;
@@ -16243,6 +16244,7 @@ assert.deepEqual(
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual handoff report must expose the current manual plan report gate",
 );
