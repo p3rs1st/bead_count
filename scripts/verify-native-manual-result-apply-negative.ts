@@ -1640,8 +1640,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
     candidatePath: passedWithInvalidUiHierarchyCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /UI hierarchy evidence must include native UI nodes/,
+    expectedError:
+      /candidate passed UI hierarchy evidence must include native UI nodes: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-recognition-ui\.xml/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualInvalidUiHierarchyFixture(passedWithInvalidUiHierarchyCandidatePath);

@@ -13046,7 +13046,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-ui-hierarchy-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed UI hierarchy evidence must include native UI nodes/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with invalid UI hierarchy evidence",
 );
@@ -14380,7 +14380,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-ui-hierarchy-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed UI hierarchy evidence must include native UI nodes/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with invalid UI hierarchy evidence",
 );

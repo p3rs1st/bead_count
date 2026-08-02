@@ -658,6 +658,40 @@ const findPassedResultsWithInvalidBaseDeviceProps = (candidateResults: ManualRes
     const reason = passedBaseDevicePropsError(readFileSync(absolutePath, "utf8"));
     return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
   });
+const passedUiHierarchyEvidenceError = (text: string) => {
+  const nodeCount = (text.match(/<node\b/g) ?? []).length;
+  const textLikeAttributeCount = (text.match(/\b(?:text|content-desc|resource-id)="[^"]+"/g) ?? []).length;
+  if (!/^\s*<\?xml\b/.test(text)) {
+    return "must start with XML declaration";
+  }
+  if (!/<hierarchy\b/.test(text)) {
+    return "must include a hierarchy root";
+  }
+  if (nodeCount === 0) {
+    return "must include native UI nodes";
+  }
+  if (textLikeAttributeCount === 0) {
+    return "must include text, content-desc, or resource-id attributes";
+  }
+  return null;
+};
+const findPassedResultsWithInvalidUiHierarchyEvidence = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    return result.evidence.flatMap((evidencePath) => {
+      if (!evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) || !evidencePath.endsWith("-ui.xml")) {
+        return [];
+      }
+      const absolutePath = path.join(process.cwd(), evidencePath);
+      if (!existsSync(absolutePath) || !statSync(absolutePath).isFile()) {
+        return [];
+      }
+      const reason = passedUiHierarchyEvidenceError(readFileSync(absolutePath, "utf8"));
+      return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
+    });
+  });
 
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
@@ -772,6 +806,7 @@ const writeReport = (
       passedNotesAppSourceFingerprintCurrent: null,
       passedNotesEvidenceReviewedSummaryComplete: null,
       passedBaseDevicePropsValid: null,
+      passedUiHierarchyEvidenceValid: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
@@ -833,6 +868,7 @@ const candidateChecks: Record<string, boolean | null> = {
   passedNotesAppSourceFingerprintCurrent: false,
   passedNotesEvidenceReviewedSummaryComplete: false,
   passedBaseDevicePropsValid: false,
+  passedUiHierarchyEvidenceValid: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
   queueEvidenceComplete,
@@ -997,6 +1033,20 @@ if (passedResultsWithInvalidBaseDeviceProps.length > 0) {
   );
 }
 candidateChecks.passedBaseDevicePropsValid = true;
+
+const passedResultsWithInvalidUiHierarchyEvidence = findPassedResultsWithInvalidUiHierarchyEvidence(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidUiHierarchyEvidence.length > 0) {
+  const firstInvalid = passedResultsWithInvalidUiHierarchyEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed UI hierarchy evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedUiHierarchyEvidenceValid = true;
 
 const validation = spawnSync("npm", ["run", "test:manual-plan"], {
   cwd: process.cwd(),
