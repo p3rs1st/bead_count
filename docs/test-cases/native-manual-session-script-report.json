@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T13:50:17.507Z",
+  "generatedAt": "2026-08-02T13:59:47.566Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,15 +19,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9c97eec817968bb2c21af17e2b28ced984f0f503d06c753d000a0c707d0d60ee"
+      "sha256": "d23e1005b513cb58a0d2c5e10c95357d64917810e0e588045cb5e6e61c9af338"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "88798a4b70432830c7f1a3ae33c62a774e75e7ae0f2dd436e06eb3e0dde04cac"
+      "sha256": "e4ff0039764c6ec07387671f12646f082692176b7b183a71dbc4c16854a7a68d"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "8895e8e900442a0bc9924e9dc229401e2f117570bdc99bf642ac19e3d528fd04"
+      "sha256": "19d4128d606a3b200e44d5574793fa7767c9bcd5080b303de47bfa16e4a646c7"
     }
   ],
   "passed": true,
@@ -135,30 +135,14 @@
       "name": "capture-dry-run",
       "exitCode": 0,
       "stdoutTail": [
-        "Capture: native-backup-import / missing-image-warning",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
-        "Capture: native-backup-import / dirty-sanitized",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
-        "Capture: native-backup-import / invalid-nonzip",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
-        "Capture: native-backup-import / corrupt-manifest",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
-        "Capture: native-backup-import / missing-manifest",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
-        "Capture: native-backup-import / incompatible-version",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
-        "Capture: native-backup-import / incomplete-failure",
-        "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
-        "Case: native-export-share-sheets (4 commands)",
-        "Capture: native-export-share-sheets / inventory-share-sheet",
-        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
-        "Capture: native-export-share-sheets / backup-share-sheet",
-        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
-        "Capture: native-export-share-sheets / pattern-share-sheet",
-        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
-        "Capture: native-export-share-sheets / completion",
-        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
-        "Case: native-runtime-responsiveness (3 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: missing_evidence_files",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+        "  Evidence paths to list after capture: 31",
+        "  Queue artifact paths expected from capture: 24",
         "Capture: native-runtime-responsiveness / recognition",
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
         "Capture: native-runtime-responsiveness / backup-import",
@@ -166,6 +150,14 @@
         "Capture: native-runtime-responsiveness / backup-export",
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
         "Case: native-zoom-gesture (4 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: missing_evidence_files",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
+        "  Evidence paths to list after capture: 35",
+        "  Queue artifact paths expected from capture: 28",
         "Capture: native-zoom-gesture / viewer-open",
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "Capture: native-zoom-gesture / pinch-zoomed",
@@ -175,6 +167,14 @@
         "Capture: native-zoom-gesture / viewer-closed",
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
         "Case: human-visual-review (3 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: missing_evidence_files",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "  Evidence paths to list after capture: 32",
+        "  Queue artifact paths expected from capture: 23",
         "Capture: human-visual-review / native-visual-review-inventory",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "Capture: human-visual-review / native-visual-review-pattern-detail",

@@ -266,175 +266,255 @@ fi
 echo "Native/manual capture commands from the generated queue: 31"
 echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}"
 
-echo "Case: native-pattern-generated-grid (2 commands)"
 COMMAND_1='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence'
+COMMAND_2='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence'
+if matches_filter "$COMMAND_1" || matches_filter "$COMMAND_2"; then
+echo "Case: native-pattern-generated-grid (2 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
+echo "  Evidence paths to list after capture: 21"
+echo "  Queue artifact paths expected from capture: 14"
 if matches_filter "$COMMAND_1"; then
 echo "Capture: native-pattern-generated-grid / busy"
 run_or_print "$COMMAND_1"
 fi
-COMMAND_2='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence'
 if matches_filter "$COMMAND_2"; then
 echo "Capture: native-pattern-generated-grid / detail"
 run_or_print "$COMMAND_2"
 fi
+fi
 
-echo "Case: native-pattern-downloaded-webp (2 commands)"
 COMMAND_3='CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence'
+COMMAND_4='CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence'
+if matches_filter "$COMMAND_3" || matches_filter "$COMMAND_4"; then
+echo "Case: native-pattern-downloaded-webp (2 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed."
+echo "  Evidence paths to list after capture: 21"
+echo "  Queue artifact paths expected from capture: 14"
 if matches_filter "$COMMAND_3"; then
 echo "Capture: native-pattern-downloaded-webp / picker"
 run_or_print "$COMMAND_3"
 fi
-COMMAND_4='CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence'
 if matches_filter "$COMMAND_4"; then
 echo "Capture: native-pattern-downloaded-webp / result"
 run_or_print "$COMMAND_4"
 fi
+fi
 
-echo "Case: native-excel-import (4 commands)"
 COMMAND_5='CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence'
+COMMAND_6='CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence'
+COMMAND_7='CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence'
+COMMAND_8='CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence'
+if matches_filter "$COMMAND_5" || matches_filter "$COMMAND_6" || matches_filter "$COMMAND_7" || matches_filter "$COMMAND_8"; then
+echo "Case: native-excel-import (4 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed."
+echo "  Evidence paths to list after capture: 35"
+echo "  Queue artifact paths expected from capture: 28"
 if matches_filter "$COMMAND_5"; then
 echo "Capture: native-excel-import / before"
 run_or_print "$COMMAND_5"
 fi
-COMMAND_6='CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence'
 if matches_filter "$COMMAND_6"; then
 echo "Capture: native-excel-import / after-main"
 run_or_print "$COMMAND_6"
 fi
-COMMAND_7='CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence'
 if matches_filter "$COMMAND_7"; then
 echo "Capture: native-excel-import / filtered-rows"
 run_or_print "$COMMAND_7"
 fi
-COMMAND_8='CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence'
 if matches_filter "$COMMAND_8"; then
 echo "Capture: native-excel-import / empty-failure"
 run_or_print "$COMMAND_8"
 fi
+fi
 
-echo "Case: native-backup-import (9 commands)"
 COMMAND_9='CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence'
+COMMAND_10='CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence'
+COMMAND_11='CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence'
+COMMAND_12='CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence'
+COMMAND_13='CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence'
+COMMAND_14='CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence'
+COMMAND_15='CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence'
+COMMAND_16='CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence'
+COMMAND_17='CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence'
+if matches_filter "$COMMAND_9" || matches_filter "$COMMAND_10" || matches_filter "$COMMAND_11" || matches_filter "$COMMAND_12" || matches_filter "$COMMAND_13" || matches_filter "$COMMAND_14" || matches_filter "$COMMAND_15" || matches_filter "$COMMAND_16" || matches_filter "$COMMAND_17"; then
+echo "Case: native-backup-import (9 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed."
+echo "  Evidence paths to list after capture: 70"
+echo "  Queue artifact paths expected from capture: 63"
 if matches_filter "$COMMAND_9"; then
 echo "Capture: native-backup-import / before"
 run_or_print "$COMMAND_9"
 fi
-COMMAND_10='CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence'
 if matches_filter "$COMMAND_10"; then
 echo "Capture: native-backup-import / after"
 run_or_print "$COMMAND_10"
 fi
-COMMAND_11='CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence'
 if matches_filter "$COMMAND_11"; then
 echo "Capture: native-backup-import / missing-image-warning"
 run_or_print "$COMMAND_11"
 fi
-COMMAND_12='CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence'
 if matches_filter "$COMMAND_12"; then
 echo "Capture: native-backup-import / dirty-sanitized"
 run_or_print "$COMMAND_12"
 fi
-COMMAND_13='CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence'
 if matches_filter "$COMMAND_13"; then
 echo "Capture: native-backup-import / invalid-nonzip"
 run_or_print "$COMMAND_13"
 fi
-COMMAND_14='CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence'
 if matches_filter "$COMMAND_14"; then
 echo "Capture: native-backup-import / corrupt-manifest"
 run_or_print "$COMMAND_14"
 fi
-COMMAND_15='CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence'
 if matches_filter "$COMMAND_15"; then
 echo "Capture: native-backup-import / missing-manifest"
 run_or_print "$COMMAND_15"
 fi
-COMMAND_16='CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence'
 if matches_filter "$COMMAND_16"; then
 echo "Capture: native-backup-import / incompatible-version"
 run_or_print "$COMMAND_16"
 fi
-COMMAND_17='CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence'
 if matches_filter "$COMMAND_17"; then
 echo "Capture: native-backup-import / incomplete-failure"
 run_or_print "$COMMAND_17"
 fi
+fi
 
-echo "Case: native-export-share-sheets (4 commands)"
 COMMAND_18='CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence'
+COMMAND_19='CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence'
+COMMAND_20='CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence'
+COMMAND_21='CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence'
+if matches_filter "$COMMAND_18" || matches_filter "$COMMAND_19" || matches_filter "$COMMAND_20" || matches_filter "$COMMAND_21"; then
+echo "Case: native-export-share-sheets (4 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed."
+echo "  Evidence paths to list after capture: 35"
+echo "  Queue artifact paths expected from capture: 28"
 if matches_filter "$COMMAND_18"; then
 echo "Capture: native-export-share-sheets / inventory-share-sheet"
 run_or_print "$COMMAND_18"
 fi
-COMMAND_19='CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence'
 if matches_filter "$COMMAND_19"; then
 echo "Capture: native-export-share-sheets / backup-share-sheet"
 run_or_print "$COMMAND_19"
 fi
-COMMAND_20='CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence'
 if matches_filter "$COMMAND_20"; then
 echo "Capture: native-export-share-sheets / pattern-share-sheet"
 run_or_print "$COMMAND_20"
 fi
-COMMAND_21='CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence'
 if matches_filter "$COMMAND_21"; then
 echo "Capture: native-export-share-sheets / completion"
 run_or_print "$COMMAND_21"
 fi
+fi
 
-echo "Case: native-runtime-responsiveness (3 commands)"
 COMMAND_22='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence'
+COMMAND_23='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence'
+COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
+if matches_filter "$COMMAND_22" || matches_filter "$COMMAND_23" || matches_filter "$COMMAND_24"; then
+echo "Case: native-runtime-responsiveness (3 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed."
+echo "  Evidence paths to list after capture: 31"
+echo "  Queue artifact paths expected from capture: 24"
 if matches_filter "$COMMAND_22"; then
 echo "Capture: native-runtime-responsiveness / recognition"
 run_or_print "$COMMAND_22"
 fi
-COMMAND_23='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence'
 if matches_filter "$COMMAND_23"; then
 echo "Capture: native-runtime-responsiveness / backup-import"
 run_or_print "$COMMAND_23"
 fi
-COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
 if matches_filter "$COMMAND_24"; then
 echo "Capture: native-runtime-responsiveness / backup-export"
 run_or_print "$COMMAND_24"
 fi
+fi
 
-echo "Case: native-zoom-gesture (4 commands)"
 COMMAND_25='CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence'
+COMMAND_26='CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence'
+COMMAND_27='CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence'
+COMMAND_28='CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence'
+if matches_filter "$COMMAND_25" || matches_filter "$COMMAND_26" || matches_filter "$COMMAND_27" || matches_filter "$COMMAND_28"; then
+echo "Case: native-zoom-gesture (4 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed."
+echo "  Evidence paths to list after capture: 35"
+echo "  Queue artifact paths expected from capture: 28"
 if matches_filter "$COMMAND_25"; then
 echo "Capture: native-zoom-gesture / viewer-open"
 run_or_print "$COMMAND_25"
 fi
-COMMAND_26='CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence'
 if matches_filter "$COMMAND_26"; then
 echo "Capture: native-zoom-gesture / pinch-zoomed"
 run_or_print "$COMMAND_26"
 fi
-COMMAND_27='CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence'
 if matches_filter "$COMMAND_27"; then
 echo "Capture: native-zoom-gesture / dragged-zoomed"
 run_or_print "$COMMAND_27"
 fi
-COMMAND_28='CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence'
 if matches_filter "$COMMAND_28"; then
 echo "Capture: native-zoom-gesture / viewer-closed"
 run_or_print "$COMMAND_28"
 fi
+fi
 
-echo "Case: human-visual-review (3 commands)"
 COMMAND_29='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence'
+COMMAND_30='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence'
+COMMAND_31='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
+if matches_filter "$COMMAND_29" || matches_filter "$COMMAND_30" || matches_filter "$COMMAND_31"; then
+echo "Case: human-visual-review (3 commands)"
+echo "  Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
+echo "  Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt"
+echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
+echo "  Result-entry status: missing_evidence_files"
+echo "  Candidate checks: blocked_missing_evidence_files"
+echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed."
+echo "  Evidence paths to list after capture: 32"
+echo "  Queue artifact paths expected from capture: 23"
 if matches_filter "$COMMAND_29"; then
 echo "Capture: human-visual-review / native-visual-review-inventory"
 run_or_print "$COMMAND_29"
 fi
-COMMAND_30='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence'
 if matches_filter "$COMMAND_30"; then
 echo "Capture: human-visual-review / native-visual-review-pattern-detail"
 run_or_print "$COMMAND_30"
 fi
-COMMAND_31='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
 if matches_filter "$COMMAND_31"; then
 echo "Capture: human-visual-review / native-visual-review-account-export"
 run_or_print "$COMMAND_31"
+fi
 fi
 
 echo "Matched command count: $MATCHED_COMMAND_COUNT"

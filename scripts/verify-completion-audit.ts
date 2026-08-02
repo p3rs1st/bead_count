@@ -1244,6 +1244,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script executes parsed capture commands directly without bash -lc",
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
+  "generated shell script prints case-specific canonical notes, candidate, blocked reason, and result-entry evidence counts beside capture commands",
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
   "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
@@ -5294,6 +5295,17 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   commandCount: number;
   videoCommandCount: number;
   caseCommandCounts: Array<{ id: string; commandCount: number }>;
+  caseResultEntryGuidance: Array<{
+    id: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    suggestedCandidateFile: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+  }>;
   filterExamples: Array<{ filter: string; expectedCommandCount: number }>;
   dryRunChecks: Array<{
     name: string;
@@ -5302,6 +5314,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     exitCode: number;
     signal: NodeJS.Signals | null;
     provenanceChecklistPrinted: boolean;
+    resultEntryGuidancePrinted: boolean;
     stdoutTail: string[];
     stderrTail: string[];
   }>;
@@ -11080,6 +11093,21 @@ assert.deepEqual(
   "native manual capture command per-case counts must match execution queue",
 );
 assert.deepEqual(
+  nativeManualCaptureCommandsReport.caseResultEntryGuidance,
+  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => ({
+    id: queueCase.id,
+    notesTemplate: queueCase.notesTemplate,
+    canonicalNotesFile: queueCase.resultEntry.canonicalNotesFile,
+    suggestedCandidateFile: queueCase.resultEntry.suggestedCandidateFile,
+    readyForResultEntry: queueCase.readyForResultEntry,
+    candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueCase.id} until every listed capture artifact exists and ${queueCase.resultEntry.canonicalNotesFile} is completed.`,
+    evidenceToListCount: queueCase.resultEntry.evidenceToList.length,
+    queueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
+  })),
+  "native manual capture command result-entry guidance must match execution queue",
+);
+assert.deepEqual(
   nativeManualCaptureCommandsReport.filterExamples,
   [
     { filter: "CAPTURE_CASE_ID=native-backup-import", expectedCommandCount: 9 },
@@ -11139,6 +11167,10 @@ for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
   assert(
     check.provenanceChecklistPrinted,
     `${check.name} must surface capture provenance guidance in dry-run mode`,
+  );
+  assert(
+    check.resultEntryGuidancePrinted,
+    `${check.name} must surface case-specific result-entry guidance in dry-run mode`,
   );
   assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
 }
@@ -11391,6 +11423,10 @@ assert(
     nativeManualCaptureCommandScript.includes("Native device evidence is not ready before capture") &&
     nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&
     nativeManualCaptureCommandScript.includes("Capture provenance checklist") &&
+    nativeManualCaptureCommandScript.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
+    nativeManualCaptureCommandScript.includes("Candidate checks: blocked_missing_evidence_files") &&
+    nativeManualCaptureCommandScript.includes("Evidence paths to list after capture:") &&
+    nativeManualCaptureCommandScript.includes("Queue artifact paths expected from capture:") &&
     nativeManualCaptureCommandScript.includes("selected adb serial matches the device used for every artifact") &&
     nativeManualCaptureCommandScript.includes("com.anonymous.bead_count is installed and foregrounded") &&
     nativeManualCaptureCommandScript.includes("canonical case notes file") &&

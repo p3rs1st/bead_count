@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T13:50:16.575Z",
+  "generatedAt": "2026-08-02T13:59:46.636Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "0d42581a4062df2a0f871450bbdc2a68a38e8e66029cd911175a2f6344fe40c5"
+      "sha256": "c9262a4158697c7a79b3406677ba1b0af3e9805c9ff2cb5a387d45688da03c78"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -15,15 +15,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2f393805b2fa9d353a72400f021fc43295121d2d64af61ab543a36be6a5a8a18"
+      "sha256": "856e5a51ad9d6ce1dcef00be196e3da60755c20bcaff0fe69ebdccea6c3e7f0a"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "69949a709da07a203bc87348928b8c6a8cb0e123d58ca39398c624f79444a2c9",
-    "lineCount": 454,
+    "sha256": "fde9cb400e6f56d3b8770038eaa8df48da2f06cefdd1add58589c9282b20e1ab",
+    "lineCount": 534,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -86,6 +86,96 @@
       "commandCount": 3
     }
   ],
+  "caseResultEntryGuidance": [
+    {
+      "id": "native-pattern-generated-grid",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+      "evidenceToListCount": 21,
+      "queueArtifactEvidenceCount": 14
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
+      "evidenceToListCount": 21,
+      "queueArtifactEvidenceCount": 14
+    },
+    {
+      "id": "native-excel-import",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
+      "evidenceToListCount": 35,
+      "queueArtifactEvidenceCount": 28
+    },
+    {
+      "id": "native-backup-import",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
+      "evidenceToListCount": 70,
+      "queueArtifactEvidenceCount": 63
+    },
+    {
+      "id": "native-export-share-sheets",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
+      "evidenceToListCount": 35,
+      "queueArtifactEvidenceCount": 28
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+      "evidenceToListCount": 31,
+      "queueArtifactEvidenceCount": 24
+    },
+    {
+      "id": "native-zoom-gesture",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
+      "evidenceToListCount": 35,
+      "queueArtifactEvidenceCount": 28
+    },
+    {
+      "id": "human-visual-review",
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+      "evidenceToListCount": 32,
+      "queueArtifactEvidenceCount": 23
+    }
+  ],
   "filterExamples": [
     {
       "filter": "CAPTURE_CASE_ID=native-backup-import",
@@ -108,11 +198,12 @@
       "exitCode": 0,
       "signal": null,
       "provenanceChecklistPrinted": true,
+      "resultEntryGuidancePrinted": true,
       "stdoutTail": [
-        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
-        "Capture: native-zoom-gesture / viewer-closed",
-        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
-        "Case: human-visual-review (3 commands)",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "  Evidence paths to list after capture: 32",
+        "  Queue artifact paths expected from capture: 23",
         "Capture: human-visual-review / native-visual-review-inventory",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "Capture: human-visual-review / native-visual-review-pattern-detail",
@@ -133,17 +224,18 @@
       "exitCode": 0,
       "signal": null,
       "provenanceChecklistPrinted": true,
+      "resultEntryGuidancePrinted": true,
       "stdoutTail": [
+        "Capture: native-backup-import / invalid-nonzip",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+        "Capture: native-backup-import / corrupt-manifest",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
         "Capture: native-backup-import / missing-manifest",
         "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
         "Capture: native-backup-import / incompatible-version",
         "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
         "Capture: native-backup-import / incomplete-failure",
         "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
-        "Case: native-export-share-sheets (4 commands)",
-        "Case: native-runtime-responsiveness (3 commands)",
-        "Case: native-zoom-gesture (4 commands)",
-        "Case: human-visual-review (3 commands)",
         "Matched command count: 9",
         "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
@@ -158,17 +250,18 @@
       "exitCode": 0,
       "signal": null,
       "provenanceChecklistPrinted": true,
+      "resultEntryGuidancePrinted": true,
       "stdoutTail": [
-        "Case: native-pattern-generated-grid (2 commands)",
-        "Case: native-pattern-downloaded-webp (2 commands)",
-        "Case: native-excel-import (4 commands)",
-        "Case: native-backup-import (9 commands)",
-        "Case: native-export-share-sheets (4 commands)",
-        "Case: native-runtime-responsiveness (3 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: missing_evidence_files",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+        "  Evidence paths to list after capture: 31",
+        "  Queue artifact paths expected from capture: 24",
         "Capture: native-runtime-responsiveness / backup-export",
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
-        "Case: native-zoom-gesture (4 commands)",
-        "Case: human-visual-review (3 commands)",
         "Matched command count: 1",
         "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
@@ -184,17 +277,18 @@
       "exitCode": 0,
       "signal": null,
       "provenanceChecklistPrinted": true,
+      "resultEntryGuidancePrinted": true,
       "stdoutTail": [
-        "Case: native-pattern-generated-grid (2 commands)",
-        "Case: native-pattern-downloaded-webp (2 commands)",
-        "Case: native-excel-import (4 commands)",
-        "Case: native-backup-import (9 commands)",
-        "Case: native-export-share-sheets (4 commands)",
-        "Case: native-runtime-responsiveness (3 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: missing_evidence_files",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+        "  Evidence paths to list after capture: 31",
+        "  Queue artifact paths expected from capture: 24",
         "Capture: native-runtime-responsiveness / backup-export",
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
-        "Case: native-zoom-gesture (4 commands)",
-        "Case: human-visual-review (3 commands)",
         "Matched command count: 1",
         "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
@@ -271,17 +365,17 @@
     "exitCode": 1,
     "signal": null,
     "stdoutTail": [
+      "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+      "Capture provenance checklist:",
+      "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+      "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+      "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+      "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "6. Run native result readiness before apply; capture output alone is not completion evidence.",
       "Command count: 31",
       "Native/manual capture commands from the generated queue: 31",
       "Active filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all",
-      "Case: native-pattern-generated-grid (2 commands)",
-      "Case: native-pattern-downloaded-webp (2 commands)",
-      "Case: native-excel-import (4 commands)",
-      "Case: native-backup-import (9 commands)",
-      "Case: native-export-share-sheets (4 commands)",
-      "Case: native-runtime-responsiveness (3 commands)",
-      "Case: native-zoom-gesture (4 commands)",
-      "Case: human-visual-review (3 commands)",
       "Matched command count: 0"
     ],
     "stderrTail": [
@@ -443,6 +537,7 @@
     "generated shell script executes parsed capture commands directly without bash -lc",
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
+    "generated shell script prints case-specific canonical notes, candidate, blocked reason, and result-entry evidence counts beside capture commands",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",

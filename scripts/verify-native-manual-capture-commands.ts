@@ -21,6 +21,14 @@ type QueueReport = {
     id: string;
     title: string;
     allCaptureCommands: string[];
+    notesTemplate: string;
+    readyForResultEntry: string;
+    resultEntry: {
+      suggestedCandidateFile: string;
+      canonicalNotesFile: string;
+      evidenceToList: string[];
+      queueArtifactEvidence: string[];
+    };
   }>;
   manualCasesStillRequired: boolean;
   limitation: string;
@@ -99,6 +107,18 @@ const caseCommandCounts = queueReport.caseQueue.map((manualCase) => ({
   id: manualCase.id,
   commandCount: manualCase.allCaptureCommands.length,
 }));
+const caseResultEntryGuidance = queueReport.caseQueue.map((manualCase) => ({
+  id: manualCase.id,
+  notesTemplate: manualCase.notesTemplate,
+  canonicalNotesFile: manualCase.resultEntry.canonicalNotesFile,
+  suggestedCandidateFile: manualCase.resultEntry.suggestedCandidateFile,
+  readyForResultEntry: manualCase.readyForResultEntry,
+  candidateCheckStatus: "blocked_missing_evidence_files",
+  candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${manualCase.resultEntry.canonicalNotesFile} is completed.`,
+  evidenceToListCount: manualCase.resultEntry.evidenceToList.length,
+  queueArtifactEvidenceCount: manualCase.resultEntry.queueArtifactEvidence.length,
+}));
+const resultEntryGuidanceByCaseId = new Map(caseResultEntryGuidance.map((guidance) => [guidance.id, guidance]));
 const countMatchingCommands = (caseId?: string, label?: string) =>
   queueReport.allCaptureCommands.filter((command) => {
     const matchesCase = !caseId || command.includes(`CASE_ID=${caseId} `);
@@ -358,17 +378,34 @@ const scriptLines = [
   "",
   `echo "Native/manual capture commands from the generated queue: ${queueReport.allCaptureCommands.length}"`,
   'echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}"',
-  ...queueReport.caseQueue.flatMap((manualCase) => [
-    "",
-    `echo "Case: ${manualCase.id} (${manualCase.allCaptureCommands.length} commands)"`,
-    ...manualCase.allCaptureCommands.flatMap((command) => [
-      `${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}=${shellSingleQuote(command)}`,
-      `if matches_filter "$${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}"; then`,
-      `echo "Capture: ${caseIdFromCommand(command)} / ${captureLabelFromCommand(command)}"`,
-      `run_or_print "$${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}"`,
+  ...queueReport.caseQueue.flatMap((manualCase) => {
+    const guidance = resultEntryGuidanceByCaseId.get(manualCase.id);
+    assert(guidance, `${manualCase.id} capture helper must have result-entry guidance`);
+    const commandVariables = manualCase.allCaptureCommands.map((command) =>
+      scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command)),
+    );
+    return [
+      "",
+      ...manualCase.allCaptureCommands.map((command) => `${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}=${shellSingleQuote(command)}`),
+      `if ${commandVariables.map((variableName) => `matches_filter "$${variableName}"`).join(" || ")}; then`,
+      `echo "Case: ${manualCase.id} (${manualCase.allCaptureCommands.length} commands)"`,
+      `echo "  Notes template: ${guidance.notesTemplate}"`,
+      `echo "  Canonical notes: ${guidance.canonicalNotesFile}"`,
+      `echo "  Suggested completed candidate: ${guidance.suggestedCandidateFile}"`,
+      `echo "  Result-entry status: ${guidance.readyForResultEntry}"`,
+      `echo "  Candidate checks: ${guidance.candidateCheckStatus}"`,
+      `echo "  Candidate blocked reason: ${guidance.candidateCheckBlockedReason}"`,
+      `echo "  Evidence paths to list after capture: ${guidance.evidenceToListCount}"`,
+      `echo "  Queue artifact paths expected from capture: ${guidance.queueArtifactEvidenceCount}"`,
+      ...manualCase.allCaptureCommands.flatMap((command) => [
+        `if matches_filter "$${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}"; then`,
+        `echo "Capture: ${caseIdFromCommand(command)} / ${captureLabelFromCommand(command)}"`,
+        `run_or_print "$${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}"`,
+        "fi",
+      ]),
       "fi",
-    ]),
-  ]),
+    ];
+  }),
   "",
   'echo "Matched command count: $MATCHED_COMMAND_COUNT"',
   'if [[ "$MATCHED_COMMAND_COUNT" -eq 0 ]]; then',
@@ -410,10 +447,13 @@ assert(
     scriptText.includes("ensure_device_evidence_ready") &&
     scriptText.includes("npm run test:native-device-evidence") &&
     scriptText.includes("deviceEvidenceReady") &&
+    scriptText.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
+    scriptText.includes("Candidate checks: blocked_missing_evidence_files") &&
+    scriptText.includes("Evidence paths to list after capture:") &&
     scriptText.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`) &&
     scriptText.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     scriptText.includes("No native/manual capture commands matched filters"),
-  "capture command script must expose case and label filters, preflight execution, a device-evidence gate, Android SDK PATH bootstrap, optional per-capture confirmation, and reject zero-match filters",
+  "capture command script must expose case and label filters, preflight execution, case-specific result-entry guidance, a device-evidence gate, Android SDK PATH bootstrap, optional per-capture confirmation, and reject zero-match filters",
 );
 assert(
   !scriptText.includes('bash -lc "$command"'),
@@ -478,11 +518,22 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
     `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
   );
   assert.equal(result.stderr.trim(), "", `${check.name} must not write stderr`);
+  if (check.env.CAPTURE_CASE_ID) {
+    assert(
+      result.stdout.includes(`Canonical notes: docs/test-cases/native-device-evidence/${check.env.CAPTURE_CASE_ID}-notes.txt`),
+      `${check.name} must print result-entry guidance for the filtered case`,
+    );
+    assert(
+      !result.stdout.includes("Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt"),
+      `${check.name} must not print result-entry guidance for unmatched cases`,
+    );
+  }
   return {
     ...check,
     exitCode: result.status,
     signal: result.signal,
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
+    resultEntryGuidancePrinted: result.stdout.includes("Canonical notes:") && result.stdout.includes("Candidate checks: blocked_missing_evidence_files"),
     stdoutTail: outputTail(result.stdout),
     stderrTail: outputTail(result.stderr),
   };
@@ -715,6 +766,7 @@ const report = {
   commandCount: queueReport.allCaptureCommands.length,
   videoCommandCount: queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
   caseCommandCounts,
+  caseResultEntryGuidance,
   filterExamples: [
     {
       filter: "CAPTURE_CASE_ID=native-backup-import",
@@ -752,6 +804,7 @@ const report = {
     "generated shell script executes parsed capture commands directly without bash -lc",
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
+    "generated shell script prints case-specific canonical notes, candidate, blocked reason, and result-entry evidence counts beside capture commands",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
