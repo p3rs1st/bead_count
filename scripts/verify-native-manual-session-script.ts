@@ -112,6 +112,7 @@ type ResultEntryChecklistReport = {
   };
   cases: Array<{
     id: string;
+    completionBlockersCoveredWhenPassed: string[];
     readyForResultEntry: string;
     missingEvidenceCount: number;
     captureCommandCount: number;
@@ -162,6 +163,7 @@ const assertions = [
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints every case result-entry handoff in plan mode",
+  "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -275,6 +277,7 @@ const resultEntrySummary = {
 };
 const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCase) => ({
   id: manualCase.id,
+  completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
   nextCaptureCommand: manualCase.nextCaptureCommand,
   notesTemplate: manualCase.notesTemplate,
   canonicalNotesFile: manualCase.canonicalNotesFile,
@@ -496,6 +499,7 @@ const sessionLines = [
   "  echo \"Result-entry case handoff:\"",
   ...resultEntryCaseSummaries.flatMap((manualCase) => [
     `  echo ${shellQuote(`  Case: ${manualCase.id}`)}`,
+    `  echo ${shellQuote(`    Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.join(", ")}`)}`,
     `  echo ${shellQuote(`    Next capture: ${manualCase.nextCaptureCommand}`)}`,
     `  echo ${shellQuote(`    Notes template: ${manualCase.notesTemplate}`)}`,
     `  echo ${shellQuote(`    Canonical notes: ${manualCase.canonicalNotesFile}`)}`,
@@ -625,6 +629,9 @@ assert(
     resultEntryCaseSummaries.every(
       (manualCase) =>
         dryRun.stdout.includes(`  Case: ${manualCase.id}`) &&
+        dryRun.stdout.includes(
+          `    Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.join(", ")}`,
+        ) &&
         dryRun.stdout.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
         dryRun.stdout.includes(`    Notes template: ${manualCase.notesTemplate}`) &&
         dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&

@@ -1295,6 +1295,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints every case result-entry handoff in plan mode",
+  "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -11714,6 +11715,7 @@ assert.deepEqual(
   nativeManualSessionScriptReport.resultEntryCaseSummaries,
   nativeManualResultEntryChecklistReport.cases.map((manualCase) => ({
     id: manualCase.id,
+    completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
     nextCaptureCommand: manualCase.nextCaptureCommand,
     notesTemplate: manualCase.notesTemplate,
     canonicalNotesFile: manualCase.canonicalNotesFile,
