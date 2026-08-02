@@ -18594,6 +18594,7 @@ const nativeManualBlockerSummary = {
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
+  rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   recommendedSession: nativeManualNextActionsReport.recommendedSession,
   resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => ({
@@ -18628,6 +18629,7 @@ assert.deepEqual(
     manualCasesStillRequired: true,
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
+    rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
     recommendedSession: nativeManualNextActionsReport.recommendedSession,
     resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     nextActions: nativeManualNextCaseActions.map((action) => {
@@ -18649,6 +18651,21 @@ assert.deepEqual(
     }),
   },
   "native manual blocker summary must mirror evidence gap and execution queue reports",
+);
+assert.deepEqual(
+  nativeManualBlockerSummary.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual blocker summary must expose the native unblocker rerun gate",
+);
+assert.deepEqual(
+  nativeManualBlockerSummary.rerunGate,
+  nativeManualHandoffReport.connectTarget.rerunGate,
+  "native manual blocker summary rerun gate must match the handoff connect target",
+);
+assert.equal(
+  nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual blocker summary must not permit repeating blocked native attempts without a new target signal",
 );
 assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession,
