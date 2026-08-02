@@ -663,6 +663,33 @@ const findPassedResultsMissingNotesAppSourceFingerprint = (candidateResults: Man
     }
     return [];
   });
+const passedNotesEvidenceReviewedSummaryError = (notesText: string) => {
+  const evidenceReviewedLines = notesText.split(/\r?\n/).filter((line) => /^\s*Evidence reviewed\s*:/i.test(line));
+  if (evidenceReviewedLines.length !== 1) {
+    return "must include exactly one Evidence reviewed summary";
+  }
+  if (evidenceReviewedLines[0].replace(/^\s*Evidence reviewed\s*:/i, "").trim().length < 24) {
+    return "Evidence reviewed summary is too thin";
+  }
+  return null;
+};
+const findPassedResultsWithInvalidEvidenceReviewedSummary = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [{ caseId: result.caseId, notesPath, reason: "must include exactly one Evidence reviewed summary" }];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [{ caseId: result.caseId, notesPath, reason: "must include exactly one Evidence reviewed summary" }];
+    }
+    const notesText = readFileSync(absoluteNotesPath, "utf8");
+    const reason = passedNotesEvidenceReviewedSummaryError(notesText);
+    return reason ? [{ caseId: result.caseId, notesPath, reason }] : [];
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -768,6 +795,17 @@ if (passedResultsMissingNotesAppSourceFingerprint.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed result notes must include current app source fingerprint: ${firstMissing.caseId} ${firstMissing.notesPath}`,
+  );
+}
+
+const passedResultsWithInvalidEvidenceReviewedSummary = findPassedResultsWithInvalidEvidenceReviewedSummary(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidEvidenceReviewedSummary.length > 0) {
+  const firstInvalid = passedResultsWithInvalidEvidenceReviewedSummary[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.notesPath}`,
   );
 }
 

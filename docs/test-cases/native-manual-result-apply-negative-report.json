@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T07:11:42.429Z",
+  "generatedAt": "2026-08-02T07:20:30.030Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "674463092a1d3bf382221455cd20dc953bad912b23463c935c7f7dc735d90357"
+      "sha256": "9fa64b7a2049ea2be2e0951902aa79e7141892a065ecc1e6318fa03c30fabcd1"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "5f154aeab3e41872bb5a50281624c5b31ddf2dafeacde8a740cd337b5c6be1cd"
+      "sha256": "58a2b6b9103e0bb633d6d5575fa9dc707ce71c42e774cac137aaa0124a396beb"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -1976,20 +1976,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-missing-evidence-review-summary-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes must include exactly one Evidence reviewed summary: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
+      "matchedError": "candidate passed result notes must include exactly one Evidence reviewed summary: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -1999,20 +1999,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-thin-evidence-review-summary-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed result notes Evidence reviewed summary is too thin: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
+      "matchedError": "candidate passed result notes Evidence reviewed summary is too thin: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

@@ -12938,7 +12938,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-evidence-review-summary" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must include exactly one Evidence reviewed summary/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with missing evidence review summary",
 );
@@ -12946,7 +12946,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-thin-evidence-review-summary" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes Evidence reviewed summary is too thin/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with thin evidence review summary",
 );
@@ -14272,7 +14272,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-evidence-review-summary" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must include exactly one Evidence reviewed summary/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with missing evidence review summary",
 );
@@ -14280,7 +14280,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-thin-evidence-review-summary" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes Evidence reviewed summary is too thin/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with thin evidence review summary",
 );

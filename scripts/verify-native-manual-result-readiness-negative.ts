@@ -1531,8 +1531,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-evidence-review-summary",
     candidatePath: passedWithMissingEvidenceReviewSummaryCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes must include exactly one Evidence reviewed summary/,
+    expectedError:
+      /candidate passed result notes must include exactly one Evidence reviewed summary: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingEvidenceReviewSummaryFixture(passedWithMissingEvidenceReviewSummaryCandidatePath);
@@ -1541,8 +1541,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-thin-evidence-review-summary",
     candidatePath: passedWithThinEvidenceReviewSummaryCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed notes Evidence reviewed summary is too thin/,
+    expectedError:
+      /candidate passed result notes Evidence reviewed summary is too thin: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualThinEvidenceReviewSummaryFixture(passedWithThinEvidenceReviewSummaryCandidatePath);
