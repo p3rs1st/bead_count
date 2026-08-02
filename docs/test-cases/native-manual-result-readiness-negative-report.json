@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T02:37:40.346Z",
+  "generatedAt": "2026-08-02T02:45:40.033Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "3e61ec8e79ed7e8f74a97c1eea6a359728a3404d867a7510f624a4d9ea9af201"
+      "sha256": "c06ed4a65bfb0a2f20d4ef2c4c1c09733af2c55df1f3561eb75180944d414f8d"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "7c16ff990076a469838667137e75728dba6911b87209ed88d6c5aa93d9c6ebfe"
+      "sha256": "1e6a56c02e2b106f0b15b636ac1bcb8f05251e8299774421c03711a7c424e2ed"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -500,21 +500,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/duplicate-case-with-complete-queue-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate result native-pattern-generated-grid is duplicated",
+      "matchedError": "candidate result native-pattern-generated-grid is duplicated",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -548,21 +548,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/missing-required-case-with-complete-queue-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate is missing required manual\\/native case human-visual-review",
+      "matchedError": "candidate is missing required manual/native case human-visual-review",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

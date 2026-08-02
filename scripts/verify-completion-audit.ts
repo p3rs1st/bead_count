@@ -12397,7 +12397,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-candidate-duplicate-case-with-complete-queue" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid is duplicated/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover candidates with duplicate manual/native cases",
 );
@@ -12415,7 +12415,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-candidate-missing-required-case-with-complete-queue" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate is missing required manual\\\/native case human-visual-review/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover candidates missing required manual/native cases",
 );
@@ -13319,7 +13319,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-candidate-duplicate-case-with-complete-queue" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid is duplicated/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover candidates with duplicate manual/native cases",
 );
@@ -13337,7 +13337,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-candidate-missing-required-case-with-complete-queue" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate is missing required manual\\\/native case human-visual-review/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover candidates missing required manual/native cases",
 );

@@ -659,10 +659,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-candidate-duplicate-case-with-complete-queue",
     candidatePath: duplicateCaseWithCompleteQueueCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /duplicate manual result case ids/,
+    expectedError: /candidate result native-pattern-generated-grid is duplicated/,
     prepare: () => {
-      writeQueueCompleteFixture();
       const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
         results: Array<{ caseId: string }>;
       };
@@ -692,10 +690,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-candidate-missing-required-case-with-complete-queue",
     candidatePath: missingRequiredCaseWithCompleteQueueCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /missing manual result entry for human-visual-review/,
+    expectedError: /candidate is missing required manual\/native case human-visual-review/,
     prepare: () => {
-      writeQueueCompleteFixture();
       const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
         results: Array<{ caseId: string }>;
       };

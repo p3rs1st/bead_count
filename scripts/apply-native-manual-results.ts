@@ -266,6 +266,7 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!Array.isArray(candidateRecord.results) || candidateRecord.results.length === 0) {
     return "candidate must include manual native result entries";
   }
+  const seenCaseIds = new Set<string>();
   for (const [index, result] of candidateRecord.results.entries()) {
     if (!result || typeof result !== "object" || Array.isArray(result)) {
       return `candidate result ${index} must be an object`;
@@ -286,6 +287,10 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     if (!completionBlockersByCase.has(resultRecord.caseId)) {
       return `candidate result ${resultRecord.caseId} is not linked to a known manual/native case`;
     }
+    if (seenCaseIds.has(resultRecord.caseId)) {
+      return `candidate result ${resultRecord.caseId} is duplicated`;
+    }
+    seenCaseIds.add(resultRecord.caseId);
     const expectedCompletionBlockers = completionBlockersByCase.get(resultRecord.caseId);
     if (
       !Array.isArray(resultRecord.completionBlockersCoveredWhenPassed) ||
@@ -305,6 +310,11 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     }
     if (typeof resultRecord.observations !== "string") {
       return `candidate result ${resultRecord.caseId} must include observations`;
+    }
+  }
+  for (const caseId of completionBlockersByCase.keys()) {
+    if (!seenCaseIds.has(caseId)) {
+      return `candidate is missing required manual/native case ${caseId}`;
     }
   }
   return null;

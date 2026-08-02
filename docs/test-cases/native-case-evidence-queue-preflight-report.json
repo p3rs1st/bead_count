@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T02:38:08.741Z",
+  "generatedAt": "2026-08-02T02:46:08.493Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "304a226384d690e047abb897086c370dac40517e5a071e32c45e55323db88d9f"
+      "sha256": "f90cf5ac96114718371a146069a193d9b2ecca4756a65f591c0df70102438f29"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "d08f626660eebcaa82bd271f080d2ec37fefa3774731f90f61e429c89bd9a045"
+      "sha256": "6dc25349d659beaaa406d45c952a2d4593f4214aefde77ea45b984b182c43e6c"
     }
   ],
   "passed": true,
@@ -569,7 +569,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "d08f626660eebcaa82bd271f080d2ec37fefa3774731f90f61e429c89bd9a045"
+    "sha256": "6dc25349d659beaaa406d45c952a2d4593f4214aefde77ea45b984b182c43e6c"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }
