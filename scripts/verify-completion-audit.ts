@@ -1108,12 +1108,12 @@ const expectedLocalAuditSteps = [
   { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
   { id: "native-fixture-staging", command: "npm run test:native-fixture-staging" },
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
+  { id: "manual-plan", command: "npm run test:manual-plan" },
+  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
   { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
   { id: "native-manual-evidence-gaps", command: "npm run test:native-manual-evidence-gaps" },
-  { id: "manual-plan", command: "npm run test:manual-plan" },
-  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-manual-execution-queue-bootstrap", command: "npm run test:native-manual-execution-queue" },
@@ -6346,6 +6346,7 @@ const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-ap
 };
 const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/native-case-evidence-capture-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
+  appSourceFingerprint: AppSourceFingerprint;
   passed: boolean;
   status: "not_requested" | "blocked" | "captured";
   plan: string;
@@ -6403,6 +6404,7 @@ const nativeCaseEvidenceNegativeReport = JSON.parse(readText("docs/test-cases/na
   preservedReport: {
     file: string;
     sha256: string;
+    appSourceFingerprint: AppSourceFingerprint;
   };
   limitation: string;
 };
@@ -6442,6 +6444,7 @@ const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-ca
   preservedReport: {
     file: string;
     sha256: string;
+    appSourceFingerprint: AppSourceFingerprint;
   };
   limitation: string;
 };
@@ -9175,6 +9178,11 @@ assertSourceSnapshotsCurrent(
   expectedNativeCaseEvidenceCaptureSourceSnapshotFiles,
 );
 assert.equal(nativeCaseEvidenceCaptureReport.passed, true, "native case evidence capture report must pass");
+assert.deepEqual(
+  nativeCaseEvidenceCaptureReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native case evidence capture report app source fingerprint must match manual plan report",
+);
 assert.equal(
   nativeCaseEvidenceCaptureReport.plan,
   "docs/test-cases/manual-native-plan.json",
@@ -9673,6 +9681,11 @@ assert.equal(
   sha256File("docs/test-cases/native-case-evidence-capture-report.json"),
   "native case evidence negative report preserved report hash must match the current capture report",
 );
+assert.deepEqual(
+  nativeCaseEvidenceNegativeReport.preservedReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native case evidence negative report preserved app source fingerprint must match manual plan report",
+);
 assert(
   /only checks native case evidence capture parameter validation/.test(nativeCaseEvidenceNegativeReport.limitation) &&
     /does not execute native picker/.test(nativeCaseEvidenceNegativeReport.limitation),
@@ -9878,6 +9891,11 @@ assert.equal(
   nativeCaseEvidenceQueuePreflightReport.preservedReport.sha256,
   sha256File("docs/test-cases/native-case-evidence-capture-report.json"),
   "native case evidence queue preflight preserved report hash must match the current capture report",
+);
+assert.deepEqual(
+  nativeCaseEvidenceQueuePreflightReport.preservedReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native case evidence queue preflight preserved app source fingerprint must match manual plan report",
 );
 assert(
   /CAPTURE_VALIDATE_ONLY=1/.test(nativeCaseEvidenceQueuePreflightReport.limitation) &&

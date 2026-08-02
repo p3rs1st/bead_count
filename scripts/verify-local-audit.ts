@@ -275,6 +275,21 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-app-launch-prep-report.json"],
   },
   {
+    id: "manual-plan",
+    command: "npm run test:manual-plan",
+    purpose: "Validate manual/native plan and current blocked or passed result evidence before dependent capture reports snapshot it.",
+    requiredArtifacts: [
+      "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.json",
+    ],
+  },
+  {
+    id: "manual-plan-negative",
+    command: "npm run test:manual-plan-negative",
+    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
+    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
+  },
+  {
     id: "native-case-evidence",
     command: "npm run test:native-case-evidence",
     purpose:
@@ -307,21 +322,6 @@ const steps: Step[] = [
     purpose:
       "Compare the native/manual result draft with currently saved device evidence and list missing evidence before result entry.",
     requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
-  },
-  {
-    id: "manual-plan",
-    command: "npm run test:manual-plan",
-    purpose: "Validate manual/native plan and current blocked or passed result evidence.",
-    requiredArtifacts: [
-      "docs/test-cases/manual-native-plan-report.json",
-      "docs/test-cases/manual-native-results.json",
-    ],
-  },
-  {
-    id: "manual-plan-negative",
-    command: "npm run test:manual-plan-negative",
-    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
-    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
   },
   {
     id: "native-result-apply-noop",

@@ -10,13 +10,29 @@ type NegativeCase = {
   expectedError: RegExp;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
+type CaptureReport = {
+  appSourceFingerprint: AppSourceFingerprint;
+};
+
+type ManualPlanReport = {
+  appSourceFingerprint: AppSourceFingerprint;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-negative-report.json");
 const CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
+const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-30);
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-case-evidence-negative.ts",
@@ -32,8 +48,16 @@ const buildSourceSnapshots = () =>
   }));
 
 assert(existsSync(CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
+assert(existsSync(MANUAL_PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
 const captureReportBefore = readFileSync(CAPTURE_REPORT_PATH, "utf8");
 const captureReportBeforeSha256 = sha256Path(CAPTURE_REPORT_PATH);
+const captureReport = readJson<CaptureReport>(CAPTURE_REPORT_PATH);
+const manualPlanReport = readJson<ManualPlanReport>(MANUAL_PLAN_REPORT_PATH);
+assert.deepEqual(
+  captureReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "preserved native case capture report app source fingerprint must match manual plan report",
+);
 
 const negativeCases: NegativeCase[] = [
   {
@@ -126,6 +150,7 @@ const report = {
   preservedReport: {
     file: path.relative(process.cwd(), CAPTURE_REPORT_PATH),
     sha256: captureReportBeforeSha256,
+    appSourceFingerprint: captureReport.appSourceFingerprint,
   },
   limitation:
     "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

@@ -28,6 +28,16 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
+type ManualPlanReport = {
+  appSourceFingerprint: AppSourceFingerprint;
+};
+
 type RunResult = {
   command: string;
   exitCode: number | null;
@@ -79,6 +89,7 @@ type TextArtifact = {
 type NativeCaseEvidenceCaptureReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
+  appSourceFingerprint: AppSourceFingerprint;
   passed: boolean;
   status: "not_requested" | "blocked" | "captured";
   plan: string;
@@ -147,6 +158,7 @@ type NativeManualExecutionQueueReport = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -193,6 +205,11 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const appSourceFingerprint: AppSourceFingerprint = {
+  algorithm: "sha256",
+  value: currentAppSourceFingerprint,
+  files: [...APP_SOURCE_FINGERPRINT_FILES],
+};
 
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
@@ -726,10 +743,17 @@ const performanceIsSubstantive = (artifact?: TextArtifact) =>
   Boolean(artifact?.present && artifact.nonblank && artifact.bytes > 128);
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
+assert(existsSync(PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
+const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
 assert(plan.cases.every((manualCase) => manualCase.required), "every native/manual case must remain required");
+assert.deepEqual(
+  appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native case capture app source fingerprint must match manual-native-plan-report.json",
+);
 
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
 const manualCaseById = new Map(plan.cases.map((manualCase) => [manualCase.id, manualCase]));
@@ -788,6 +812,7 @@ const adbDevicesArtifact = writeCommand("adb-devices.txt", adbDevicesResult);
 const baseReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
+  appSourceFingerprint,
   passed: true,
   plan: path.relative(process.cwd(), PLAN_PATH),
   caseCount: plan.cases.length,
@@ -1022,6 +1047,11 @@ if (!selectedCaseId) {
 assert.equal(report.passed, true, "native case evidence capture report must pass");
 assert.equal(report.plan, "docs/test-cases/manual-native-plan.json", "native case capture plan path changed unexpectedly");
 assert.equal(report.caseCount, plan.cases.length, "native case capture case count mismatch");
+assert.deepEqual(
+  report.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "native case capture report app source fingerprint must match manual plan report",
+);
 assert.equal(report.adb.adbExists, true, "native case evidence capture must find adb");
 assert.equal(Object.keys(report.commandExamples).length, plan.cases.length, "native case capture must include every case command");
 assert.equal(Object.keys(report.captureCommands).length, plan.cases.length, "native case capture must include every case command list");

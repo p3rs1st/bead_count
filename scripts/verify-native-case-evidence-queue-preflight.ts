@@ -21,10 +21,25 @@ type QueueReport = {
   };
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
+type CaptureReport = {
+  appSourceFingerprint: AppSourceFingerprint;
+};
+
+type ManualPlanReport = {
+  appSourceFingerprint: AppSourceFingerprint;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-queue-preflight-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
+const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
@@ -81,9 +96,17 @@ const commandWithoutCaptureVideo = (command: string) =>
 
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
+assert(existsSync(MANUAL_PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
 const queueReport = readJson<QueueReport>(QUEUE_REPORT_PATH);
+const captureReport = readJson<CaptureReport>(CAPTURE_REPORT_PATH);
+const manualPlanReport = readJson<ManualPlanReport>(MANUAL_PLAN_REPORT_PATH);
 const captureReportBefore = readFileSync(CAPTURE_REPORT_PATH, "utf8");
 const captureReportBeforeSha256 = sha256Path(CAPTURE_REPORT_PATH);
+assert.deepEqual(
+  captureReport.appSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "preserved native case capture report app source fingerprint must match manual plan report",
+);
 
 assert(queueReport.allCaptureCommands.length > 0, "native case queue preflight requires capture commands");
 assert.equal(
@@ -265,6 +288,7 @@ const report = {
   preservedReport: {
     file: path.relative(process.cwd(), CAPTURE_REPORT_PATH),
     sha256: captureReportBeforeSha256,
+    appSourceFingerprint: captureReport.appSourceFingerprint,
   },
   limitation:
     "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows.",
