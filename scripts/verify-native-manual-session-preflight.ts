@@ -188,7 +188,11 @@ type DeviceEvidenceReport = {
   passed: boolean;
   status: "blocked" | "evidence_collected";
   appSourceFingerprint: AppSourceFingerprint;
-  manualPlanReport: ManualPlanReportGate;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   adb: {
     onlineDeviceCount: number;
     selectedSerial: string;
@@ -245,6 +249,7 @@ type ManualPlanReport = {
 type ManualPlanReportGate = {
   path: string;
   appSourceFingerprint: AppSourceFingerprint;
+  appSourceFingerprintCurrent: boolean;
   sourceSnapshotsCurrent: boolean;
 };
 
@@ -255,6 +260,19 @@ const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.co
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS = path.join(SDK_ROOT, "platform-tools");
 const ADB = path.join(PLATFORM_TOOLS, "adb");
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -279,6 +297,7 @@ const assertions = [
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
+  "device session preflight verifies the manual plan report app source fingerprint matches current app source before device execution",
   "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
   "device session preflight verifies the direct-build APK app source fingerprint matches manual plan report before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
@@ -291,6 +310,19 @@ const assertions = [
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256" as const,
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const buildSourceSnapshots = () =>
   sourceSnapshotPaths.map((relativePath) => ({
     file: relativePath,
@@ -345,9 +377,11 @@ const deviceEvidenceReport = readJson<DeviceEvidenceReport>("docs/test-cases/nat
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const directBuildReport = readJson<DirectBuildReport>("docs/test-cases/native-direct-build-attempt-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  appSourceFingerprintCurrent: JSON.stringify(manualPlanReport.appSourceFingerprint) === JSON.stringify(currentAppSourceFingerprint),
   sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
 };
 
@@ -361,6 +395,10 @@ assert.equal(appLaunchPrepReport.passed, true, "session preflight requires a gen
 assert.equal(deviceEvidenceReport.passed, true, "session preflight requires a generated device evidence report");
 assert.equal(cleanStateReport.passed, true, "session preflight requires a passing clean-state report");
 assert.equal(directBuildReport.passed, true, "session preflight requires a passing native direct build report");
+assert(
+  manualPlanReportGate.appSourceFingerprintCurrent,
+  "session preflight requires manual-native-plan-report.json app source fingerprint to match current app source before device execution",
+);
 assert.deepEqual(
   sessionScriptReport.script.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
@@ -383,7 +421,11 @@ assert.deepEqual(
 );
 assert.deepEqual(
   deviceEvidenceReport.manualPlanReport,
-  manualPlanReportGate,
+  {
+    path: manualPlanReportGate.path,
+    appSourceFingerprint: manualPlanReportGate.appSourceFingerprint,
+    sourceSnapshotsCurrent: manualPlanReportGate.sourceSnapshotsCurrent,
+  },
   "session preflight requires device evidence to expose the current manual plan report gate",
 );
 assert(

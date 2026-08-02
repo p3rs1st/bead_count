@@ -31,6 +31,7 @@ const DEVICE_EVIDENCE_REPORT = path.join(ARTIFACT_DIR, "native-device-evidence-r
 const DIRECT_BUILD_REPORT = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
 const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
 const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
+const MANUAL_PLAN_REPORT = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const DEFAULT_CANDIDATE = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
@@ -57,6 +58,7 @@ const assertions = [
   "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
   "session preflight negative verifier rejects a stale device-evidence app source fingerprint",
+  "session preflight negative verifier rejects a stale manual plan report app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -86,6 +88,7 @@ const originalTexts = {
   directBuildReport: readFileSync(DIRECT_BUILD_REPORT, "utf8"),
   cleanStateReport: readFileSync(CLEAN_STATE_REPORT, "utf8"),
   preflightReport: readFileSync(PREFLIGHT_REPORT, "utf8"),
+  manualPlanReport: readFileSync(MANUAL_PLAN_REPORT, "utf8"),
 };
 const originalHashes = {
   sessionScript: sha256Path(SESSION_SCRIPT),
@@ -97,6 +100,7 @@ const originalHashes = {
   directBuildReport: sha256Path(DIRECT_BUILD_REPORT),
   cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
   preflightReport: sha256Path(PREFLIGHT_REPORT),
+  manualPlanReport: sha256Path(MANUAL_PLAN_REPORT),
 };
 
 const restoreInputs = () => {
@@ -109,6 +113,7 @@ const restoreInputs = () => {
   writeFileSync(DIRECT_BUILD_REPORT, originalTexts.directBuildReport);
   writeFileSync(CLEAN_STATE_REPORT, originalTexts.cleanStateReport);
   writeFileSync(PREFLIGHT_REPORT, originalTexts.preflightReport);
+  writeFileSync(MANUAL_PLAN_REPORT, originalTexts.manualPlanReport);
   rmSync(DEFAULT_CANDIDATE, { force: true });
 };
 const runPreflight = () =>
@@ -280,6 +285,23 @@ try {
 
   negativeCases.push(
     runNegativeCase(
+      "reject-stale-manual-plan-report-source-fingerprint",
+      "docs/test-cases/manual-native-plan-report.json",
+      "session preflight requires manual-native-plan-report.json app source fingerprint to match current app source before device execution",
+      () => {
+        const report = readJson<any>(MANUAL_PLAN_REPORT);
+        assert(
+          /^[a-f0-9]{64}$/.test(report.appSourceFingerprint?.value ?? ""),
+          "manual plan report must contain app source fingerprint before mutation",
+        );
+        report.appSourceFingerprint.value = "0".repeat(64);
+        writeJson(MANUAL_PLAN_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
       "reject-stale-fixture-hash",
       "docs/test-cases/native-fixture-staging-report.json",
       "local fixture inputs must match the fixture staging report",
@@ -330,6 +352,7 @@ assert.deepEqual(
     deviceEvidenceReport: sha256Path(DEVICE_EVIDENCE_REPORT),
     directBuildReport: sha256Path(DIRECT_BUILD_REPORT),
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
+    manualPlanReport: sha256Path(MANUAL_PLAN_REPORT),
     defaultCandidateAbsent: !existsSync(DEFAULT_CANDIDATE),
   },
   {
@@ -341,6 +364,7 @@ assert.deepEqual(
     deviceEvidenceReport: originalHashes.deviceEvidenceReport,
     directBuildReport: originalHashes.directBuildReport,
     cleanStateReport: originalHashes.cleanStateReport,
+    manualPlanReport: originalHashes.manualPlanReport,
     defaultCandidateAbsent: true,
   },
   "session preflight negative verifier must restore mutated dependency reports, generated shell, and default candidate state",
@@ -369,6 +393,7 @@ const report = {
     deviceEvidenceReport: sha256Path(DEVICE_EVIDENCE_REPORT) === originalHashes.deviceEvidenceReport,
     directBuildReport: sha256Path(DIRECT_BUILD_REPORT) === originalHashes.directBuildReport,
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT) === originalHashes.cleanStateReport,
+    manualPlanReport: sha256Path(MANUAL_PLAN_REPORT) === originalHashes.manualPlanReport,
     defaultCandidateAbsent: !existsSync(DEFAULT_CANDIDATE),
   },
   finalPreflight: {
@@ -382,10 +407,14 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 10, "session preflight negative verifier must cover every planned negative case");
+assert.equal(
+  report.caseCount,
+  assertions.filter((assertion) => assertion.startsWith("session preflight negative verifier rejects ")).length,
+  "session preflight negative verifier must cover every planned negative case",
+);
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true, true, true, true, true, true, true, true],
+  Array.from({ length: report.caseCount }, () => true),
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(
@@ -399,6 +428,7 @@ assert.deepEqual(
     deviceEvidenceReport: true,
     directBuildReport: true,
     cleanStateReport: true,
+    manualPlanReport: true,
     defaultCandidateAbsent: true,
   },
   "session preflight negative verifier must restore dependency reports and generated shell",

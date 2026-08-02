@@ -1357,6 +1357,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
+  "device session preflight verifies the manual plan report app source fingerprint matches current app source before device execution",
   "device session preflight verifies the session app source fingerprint matches manual plan report before device execution",
   "device session preflight verifies the direct-build APK app source fingerprint matches manual plan report before device execution",
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
@@ -1390,6 +1391,7 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-stale-session-app-source-fingerprint",
   "reject-stale-direct-build-apk-source-fingerprint",
   "reject-stale-device-evidence-source-fingerprint",
+  "reject-stale-manual-plan-report-source-fingerprint",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
   "reject-created-default-candidate-file",
@@ -1402,6 +1404,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
   "session preflight negative verifier rejects a stale device-evidence app source fingerprint",
+  "session preflight negative verifier rejects a stale manual plan report app source fingerprint",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
   "session preflight negative verifier rejects an accidentally created default completed-candidate file",
@@ -5644,6 +5647,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
     sourceSnapshotsCurrent: boolean;
   };
   sessionCommands: {
@@ -12459,6 +12463,7 @@ assert.deepEqual(
   {
     path: "docs/test-cases/manual-native-plan-report.json",
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
     sourceSnapshotsCurrent: true,
   },
   "native manual session preflight must expose the current manual plan report gate",
@@ -12700,6 +12705,7 @@ assert.deepEqual(
     deviceEvidenceReport: true,
     directBuildReport: true,
     cleanStateReport: true,
+    manualPlanReport: true,
     defaultCandidateAbsent: true,
   },
   "native manual session preflight negative verifier must restore every mutated report and generated shell",
