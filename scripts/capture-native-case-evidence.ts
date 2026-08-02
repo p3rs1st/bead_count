@@ -192,6 +192,7 @@ const buildAppSourceFingerprint = () => {
   }
   return hash.digest("hex");
 };
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
@@ -374,7 +375,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00",
     "Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count",
     "App build/source revision: TODO APK variant or source commit used for this native/manual run",
-    "App source fingerprint: TODO copy the current value from docs/test-cases/manual-native-plan-report.json",
+    `App source fingerprint: ${currentAppSourceFingerprint} (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)`,
     "Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result",
     "",
     "Representative capture command:",
@@ -587,7 +588,7 @@ const writeCaptureProvenance = (
       `Package installed: ${details.packageInstalled ? "yes" : "no"}`,
       `Main activity foreground: ${details.mainActivityForeground ? "yes" : "no"}`,
       `Capture ready: ${details.captureReady ? "yes" : "no"}`,
-      `App source fingerprint: ${buildAppSourceFingerprint()}`,
+      `App source fingerprint: ${currentAppSourceFingerprint}`,
       `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
       "ADB devices:",
       ...(details.adbDevices.length > 0 ? details.adbDevices.map((device) => `- ${device.raw}`) : ["- none"]),

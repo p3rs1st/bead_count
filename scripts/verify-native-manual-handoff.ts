@@ -25,6 +25,14 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+};
+
 type RecommendedSession = {
   helper: {
     file: string;
@@ -379,6 +387,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -411,6 +420,7 @@ for (const relativePath of sourceSnapshotPaths) {
 
 const packageJson = readJson<{ scripts: Record<string, string> }>("package.json");
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const runbook = readText("docs/test-cases/native-manual-runbook.md");
 const localAuditSource = readText("scripts/verify-local-audit.ts");
 const completionAuditSource = readText("scripts/verify-completion-audit.ts");
@@ -800,6 +810,12 @@ assert(
 );
 
 assert.equal(plan.schemaVersion, 1, "manual/native plan schema version changed unexpectedly");
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "manual plan report must expose a sha256 app source fingerprint");
+assert.match(
+  manualPlanReport.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "manual plan report app source fingerprint must be a sha256 hex string",
+);
 assertSameOrderedIds("manual/native plan cases", plan.cases.map((manualCase) => manualCase.id));
 assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native cases must remain required until completion");
 assert.equal(runbookReport.passed, true, "native manual runbook report must pass before handoff verification");
@@ -1449,6 +1465,14 @@ for (const caseId of REQUIRED_CASE_IDS) {
   );
   assert(templateText.includes("App build/source revision:"), `${caseId} notes template must request app build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${caseId} notes template must request app source fingerprint`);
+  assert(
+    templateText.includes(`App source fingerprint: ${manualPlanReport.appSourceFingerprint.value}`),
+    `${caseId} notes template must include the current app source fingerprint`,
+  );
+  assert(
+    templateText.includes("current value from docs/test-cases/manual-native-plan-report.json"),
+    `${caseId} notes template must name the fingerprint source report`,
+  );
   assert(templateText.includes("Q1:"), `${caseId} notes template must include Q-numbered outcome-note prompts`);
   assert(runbook.includes(`${caseId}-notes.txt`), `${caseId} runbook must name the passed notes evidence file`);
 }

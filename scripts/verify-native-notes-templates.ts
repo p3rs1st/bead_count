@@ -30,6 +30,14 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+};
+
 type NativeCaseEvidenceCaptureReport = {
   passed: boolean;
   caseCount: number;
@@ -94,6 +102,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualMediaEvidence.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -175,6 +184,7 @@ const extractTemplateArtifactsForLabel = (templateText: string, label: string) =
 };
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const planReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const captureReport = readJson<NativeCaseEvidenceCaptureReport>("docs/test-cases/native-case-evidence-capture-report.json");
 const draftReport = readJson<NativeManualDraftReport>("docs/test-cases/native-manual-result-draft-report.json");
 const queueReport = readJson<NativeManualExecutionQueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
@@ -183,6 +193,9 @@ const requiredCases = plan.cases.filter((manualCase) => manualCase.required);
 const requiredCaseIds = requiredCases.map((manualCase) => manualCase.id);
 assert(requiredCaseIds.length > 0, "native notes template verification requires manual cases");
 assertUnique("native notes template case ids", requiredCaseIds);
+assert.equal(planReport.appSourceFingerprint.algorithm, "sha256", "manual plan report must expose a sha256 app source fingerprint");
+assert.match(planReport.appSourceFingerprint.value, /^[a-f0-9]{64}$/, "manual plan report app source fingerprint must be a sha256 hex string");
+assert(planReport.appSourceFingerprint.files.includes("App.tsx"), "manual plan report app source fingerprint must include App.tsx");
 assert.equal(captureReport.passed, true, "native case evidence capture report must pass before notes template verification");
 assert.equal(draftReport.passed, true, "native manual draft report must pass before notes template verification");
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before notes template verification");
@@ -243,6 +256,14 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes("app package com.anonymous.bead_count"), `${manualCase.id} notes template must request app package`);
   assert(templateText.includes("App build/source revision:"), `${manualCase.id} notes template must request build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${manualCase.id} notes template must request app fingerprint`);
+  assert(
+    templateText.includes(`App source fingerprint: ${planReport.appSourceFingerprint.value}`),
+    `${manualCase.id} notes template must include the current app source fingerprint`,
+  );
+  assert(
+    templateText.includes("current value from docs/test-cases/manual-native-plan-report.json"),
+    `${manualCase.id} notes template must name the fingerprint source report`,
+  );
   const representativeCaptureCommand = captureReport.commandExamples[manualCase.id];
   assert(representativeCaptureCommand, `${manualCase.id} capture report must include a representative capture command`);
   assert.equal(

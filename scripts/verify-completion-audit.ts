@@ -313,6 +313,14 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
   assert(templateText.includes("app package com.anonymous.bead_count"), `${label} must request the app package name`);
   assert(templateText.includes("App build/source revision:"), `${label} must request app build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${label} must request app source fingerprint`);
+  assert(
+    templateText.includes(`App source fingerprint: ${currentAppSourceFingerprint}`),
+    `${label} must include the current app source fingerprint`,
+  );
+  assert(
+    templateText.includes("current value from docs/test-cases/manual-native-plan-report.json"),
+    `${label} must name the fingerprint source report`,
+  );
   assert(templateText.includes("E1:"), `${label} must include E-numbered required evidence prompts`);
   assert(templateText.includes("S1:"), `${label} must include S-numbered step prompts`);
   assert(templateText.includes("R1:"), `${label} must include R-numbered expected result prompts`);
@@ -1232,6 +1240,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
@@ -1642,6 +1651,7 @@ const expectedNativeNotesTemplateSourceSnapshotFiles = [
   "scripts/nativeManualMediaEvidence.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",

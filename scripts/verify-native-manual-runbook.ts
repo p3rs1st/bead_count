@@ -19,8 +19,17 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
@@ -196,6 +205,7 @@ assert(existsSync(RESULT_ENTRY_CHECKLIST_PATH), "native-manual-result-entry-chec
 assert(existsSync(RESULT_ENTRY_CHECKLIST_REPORT_PATH), "native-manual-result-entry-checklist-report.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
+const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
 const template = readJson<{
   schemaVersion: number;
@@ -409,6 +419,12 @@ const caseEvidenceCaptureReport = readJson<{
 }>(CASE_EVIDENCE_CAPTURE_REPORT_PATH);
 
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "manual plan report must expose a sha256 app source fingerprint");
+assert.match(
+  manualPlanReport.appSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "manual plan report app source fingerprint must be a sha256 hex string",
+);
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
 assert.equal(
   plan.cases.filter((manualCase) => manualCase.required).length,
@@ -1723,6 +1739,14 @@ for (const manualCase of plan.cases) {
   assert(
     templateText.includes("App source fingerprint:"),
     `${manualCase.id} native case notes template must request app source fingerprint`,
+  );
+  assert(
+    templateText.includes(`App source fingerprint: ${manualPlanReport.appSourceFingerprint.value}`),
+    `${manualCase.id} native case notes template must include the current app source fingerprint`,
+  );
+  assert(
+    templateText.includes("current value from docs/test-cases/manual-native-plan-report.json"),
+    `${manualCase.id} native case notes template must name the fingerprint source report`,
   );
   assert(templateText.includes("Q1:"), `${manualCase.id} native case notes template must include Q-numbered outcome-note prompts`);
 }
