@@ -1514,6 +1514,8 @@ const expectedNativeManualSessionCommandSummaries = [
 const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
   "scripts/verify-manual-plan.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-results.json",
 ] as const;
 const expectedNativeUnblockerSourceSnapshotFiles = [

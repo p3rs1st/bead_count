@@ -136,6 +136,8 @@ const buildSourceSnapshots = () =>
   [
     "scripts/verify-manual-plan-negative.ts",
     "scripts/verify-manual-plan.ts",
+    "scripts/nativeManualCaptureProvenance.ts",
+    "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/manual-native-results.json",
   ].map((relativePath) => ({
     file: relativePath,
