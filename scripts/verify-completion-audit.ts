@@ -5978,6 +5978,13 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
   readyForApply: boolean;
   candidate: string | null;
   target: string;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
+    sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
+  };
   queue: {
     status: string;
     caseCount: number;
@@ -12842,6 +12849,17 @@ assert.equal(
   "docs/test-cases/manual-native-results.json",
   "native manual result readiness target changed unexpectedly",
 );
+assert.deepEqual(
+  nativeManualResultReadinessReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
+    sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
+  },
+  "native manual result readiness must expose the current manual plan report gate",
+);
 assert.equal(
   nativeManualResultReadinessReport.queue.status,
   nativeManualExecutionQueueReport.status,
@@ -13029,6 +13047,16 @@ assert.equal(
   nativeManualResultReadinessReport.candidateChecks.passedEvidenceCoversExecutionQueue,
   null,
   "native manual result readiness no-op candidate checks must not claim passed evidence coverage without a candidate",
+);
+assert.equal(
+  nativeManualResultReadinessReport.candidateChecks.manualPlanReportAppSourceFingerprintCurrent,
+  true,
+  "native manual result readiness must verify the manual plan report app source fingerprint before trusting it",
+);
+assert.equal(
+  nativeManualResultReadinessReport.candidateChecks.manualPlanReportSourceSnapshotsCurrent,
+  true,
+  "native manual result readiness must verify manual plan report source snapshots before trusting it",
 );
 assert(
   nativeManualResultReadinessReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&

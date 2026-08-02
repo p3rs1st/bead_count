@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T17:46:44.977Z",
+  "generatedAt": "2026-08-02T18:03:24.467Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "eb8ca3a9220c1a7f80dbf119aad10a1fcaf4843668c6682119bdab6d361351dc"
+      "sha256": "8fe9e2c124264131ecbb7c4fbfa21768e017af2dd40ec4bde3c93a97e768a689"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -47,6 +47,29 @@
   "readyForApply": false,
   "candidate": null,
   "target": "docs/test-cases/manual-native-results.json",
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "appSourceFingerprintCurrent": true,
+    "sourceSnapshotsCurrent": true,
+    "manualCompletionAchieved": false
+  },
   "queue": {
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
@@ -391,6 +414,8 @@
     "passedMediaEvidenceContentValid": null,
     "passedCaptureProvenanceEvidenceValid": null,
     "passedBaseUiHierarchyStatusCurrent": null,
+    "manualPlanReportAppSourceFingerprintCurrent": true,
+    "manualPlanReportSourceSnapshotsCurrent": true,
     "queueCaptureManifestComplete": false,
     "queueCurrentCaptureArtifactsComplete": false,
     "queueEvidenceComplete": false,

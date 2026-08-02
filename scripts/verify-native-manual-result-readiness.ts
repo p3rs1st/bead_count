@@ -17,6 +17,20 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: AppSourceFingerprint;
+  appSourceFingerprintCurrent: boolean;
+  sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
+};
+
 type ExecutionQueueReport = {
   passed: boolean;
   status: string;
@@ -160,6 +174,12 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256RepoFile(relativePath),
   }));
+const areSourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every((snapshot) => (
+    isRepoRelativePath(snapshot.file) &&
+    existsSync(path.join(process.cwd(), snapshot.file)) &&
+    sha256RepoFile(snapshot.file) === snapshot.sha256
+  ));
 
 const disallowedSources = new Map([
   [path.resolve(RESULTS_PATH), "candidate must be separate from the live manual-native-results.json target"],
@@ -1105,6 +1125,34 @@ const findPassedResultsWithInvalidBaseUiHierarchyStatus = (candidateResults: Man
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
 const templateResults = readJson<ManualResultsTemplate>(TEMPLATE_PATH);
+const readManualPlanReportGate = (): ManualPlanReportGate => {
+  const manualPlanReport = readJson<{
+    sourceSnapshots: SourceSnapshot[];
+    appSourceFingerprint: AppSourceFingerprint;
+    manualCompletionAchieved: boolean;
+  }>(MANUAL_PLAN_REPORT_PATH);
+  const appSourceFingerprintCurrent =
+    manualPlanReport.appSourceFingerprint.algorithm === "sha256" &&
+    manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint &&
+    JSON.stringify(manualPlanReport.appSourceFingerprint.files) === JSON.stringify([...APP_SOURCE_FINGERPRINT_FILES]);
+  const sourceSnapshotsCurrent = areSourceSnapshotsCurrent(manualPlanReport.sourceSnapshots);
+  assert(
+    appSourceFingerprintCurrent,
+    "manual-native-plan-report.json app source fingerprint must match current app source before readiness can trust it",
+  );
+  assert(
+    sourceSnapshotsCurrent,
+    "manual-native-plan-report.json source snapshots must be current before readiness can trust it",
+  );
+  return {
+    path: repoRelative(MANUAL_PLAN_REPORT_PATH),
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent,
+    sourceSnapshotsCurrent,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
+  };
+};
+let manualPlanReportGate = readManualPlanReportGate();
 const completionBlockersByCase = new Map(
   templateResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
 );
@@ -1177,6 +1225,7 @@ const writeReport = (
     candidate: fields.candidate ?? null,
     candidateSha256: fields.candidateSha256,
     target: repoRelative(RESULTS_PATH),
+    manualPlanReport: manualPlanReportGate,
     queue: {
       status: queueReport.status,
       caseCount: queueReport.totals.caseCount,
@@ -1225,6 +1274,8 @@ const writeReport = (
       passedMediaEvidenceContentValid: null,
       passedCaptureProvenanceEvidenceValid: null,
       passedBaseUiHierarchyStatusCurrent: null,
+      manualPlanReportAppSourceFingerprintCurrent: manualPlanReportGate.appSourceFingerprintCurrent,
+      manualPlanReportSourceSnapshotsCurrent: manualPlanReportGate.sourceSnapshotsCurrent,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
@@ -1296,6 +1347,8 @@ const candidateChecks: Record<string, boolean | null> = {
   passedMediaEvidenceContentValid: false,
   passedCaptureProvenanceEvidenceValid: false,
   passedBaseUiHierarchyStatusCurrent: false,
+  manualPlanReportAppSourceFingerprintCurrent: manualPlanReportGate.appSourceFingerprintCurrent,
+  manualPlanReportSourceSnapshotsCurrent: manualPlanReportGate.sourceSnapshotsCurrent,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
   queueEvidenceComplete,
@@ -1631,9 +1684,11 @@ if (validation.status !== 0) {
   });
   throw new Error(`manual native result candidate failed verification: ${candidate}`);
 }
-const manualPlanReport = readJson<{ manualCompletionAchieved: boolean }>(MANUAL_PLAN_REPORT_PATH);
-candidateChecks.manualCompletionAchieved = manualPlanReport.manualCompletionAchieved === true;
-if (!manualPlanReport.manualCompletionAchieved) {
+manualPlanReportGate = readManualPlanReportGate();
+candidateChecks.manualPlanReportAppSourceFingerprintCurrent = manualPlanReportGate.appSourceFingerprintCurrent;
+candidateChecks.manualPlanReportSourceSnapshotsCurrent = manualPlanReportGate.sourceSnapshotsCurrent;
+candidateChecks.manualCompletionAchieved = manualPlanReportGate.manualCompletionAchieved;
+if (!manualPlanReportGate.manualCompletionAchieved) {
   writeReport("candidate_rejected", {
     passed: false,
     candidate,

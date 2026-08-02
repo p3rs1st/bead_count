@@ -1887,6 +1887,7 @@ try {
   });
 } finally {
   writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
+  writeFileSync(MANUAL_PLAN_REPORT_PATH, manualPlanReportTextBefore);
   cleanupNativeManualSerialMismatchFixture();
   cleanupPlaceholderCaptureArtifacts();
   rmSync(TEMP_DIR, { recursive: true, force: true });
@@ -1907,6 +1908,16 @@ const finalReadinessReport = JSON.parse(readFileSync(READINESS_REPORT_PATH, "utf
   status: string;
   readyForApply: boolean;
   candidate: string | null;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprintCurrent: boolean;
+    sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
+  };
+  candidateChecks: {
+    manualPlanReportAppSourceFingerprintCurrent: boolean | null;
+    manualPlanReportSourceSnapshotsCurrent: boolean | null;
+  };
   sourceSnapshots: Array<{ file: string; sha256: string }>;
 };
 assert.equal(finalReadinessReport.passed, true, "reset readiness report must pass");
@@ -1918,7 +1929,26 @@ assert.equal(
   undefined,
   "readiness report must not snapshot manual-native-plan-report.json and create a report dependency cycle",
 );
-writeFileSync(MANUAL_PLAN_REPORT_PATH, manualPlanReportTextBefore);
+assert.deepEqual(
+  {
+    path: finalReadinessReport.manualPlanReport.path,
+    appSourceFingerprintCurrent: finalReadinessReport.manualPlanReport.appSourceFingerprintCurrent,
+    sourceSnapshotsCurrent: finalReadinessReport.manualPlanReport.sourceSnapshotsCurrent,
+    manualCompletionAchieved: finalReadinessReport.manualPlanReport.manualCompletionAchieved,
+    candidateCheckAppSourceFingerprintCurrent:
+      finalReadinessReport.candidateChecks.manualPlanReportAppSourceFingerprintCurrent,
+    candidateCheckSourceSnapshotsCurrent: finalReadinessReport.candidateChecks.manualPlanReportSourceSnapshotsCurrent,
+  },
+  {
+    path: repoRelative(MANUAL_PLAN_REPORT_PATH),
+    appSourceFingerprintCurrent: true,
+    sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: false,
+    candidateCheckAppSourceFingerprintCurrent: true,
+    candidateCheckSourceSnapshotsCurrent: true,
+  },
+  "readiness report must expose current manual plan report gates without snapshotting the plan report",
+);
 assert.equal(
   sha256Path(MANUAL_PLAN_REPORT_PATH),
   createHash("sha256").update(manualPlanReportTextBefore).digest("hex"),
