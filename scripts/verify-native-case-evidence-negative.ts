@@ -22,6 +22,8 @@ const buildSourceSnapshots = () =>
     "scripts/verify-native-case-evidence-negative.ts",
     "scripts/capture-native-case-evidence.ts",
     "scripts/native-manual-prompts.ts",
+    "scripts/nativeManualCaptureProvenance.ts",
+    "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/native-case-evidence-capture-report.json",
   ].map((relativePath) => ({

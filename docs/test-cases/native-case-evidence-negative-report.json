@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T11:29:23.914Z",
+  "generatedAt": "2026-08-02T11:35:52.342Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-negative.ts",
-      "sha256": "71fbb1c5171c48ab790a801b9d4280d0bd5f5e6d0f0668b2a94d46ea95425e30"
+      "sha256": "eabf03305c3e22f19b45312b63820e005ad1b99bca07f57916a1fa1abd2a5ac9"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -14,12 +14,20 @@
       "sha256": "d6351e4a851eb002f34fff963de45617bc7e28ca8efdd61c142c89313dd0bf02"
     },
     {
+      "file": "scripts/nativeManualCaptureProvenance.ts",
+      "sha256": "73ad0c81d188c66004be8dbc5ec6b563a5f10cb72ceb0dce1700feb702d4816f"
+    },
+    {
+      "file": "scripts/nativeManualMediaEvidence.ts",
+      "sha256": "8c2e094cf5c352755640d6915b40d9e83335c05e3e8a43f48c474d0e498ef6d6"
+    },
+    {
       "file": "docs/test-cases/manual-native-plan.json",
       "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "b6299f9eb22f3a92fbab8e52315038baadb627ce15e043d1364561f6c1f0196c"
+      "sha256": "e5e214f734786cd8db150405056fe566068875f46a5cbf3d95c6c864908879e7"
     }
   ],
   "passed": true,
@@ -213,7 +221,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "b6299f9eb22f3a92fbab8e52315038baadb627ce15e043d1364561f6c1f0196c"
+    "sha256": "e5e214f734786cd8db150405056fe566068875f46a5cbf3d95c6c864908879e7"
   },
   "limitation": "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
 }
