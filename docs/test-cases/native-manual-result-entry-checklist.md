@@ -12,10 +12,10 @@ Required E prompts: 54
 Required S prompts: 46
 Required R prompts: 38
 Required Q prompts: 44
-Evidence entries to keep: 249
-Queue artifact evidence entries: 191
+Evidence entries to keep: 280
+Queue artifact evidence entries: 222
 Capture manifest ready commands: 0/31
-Capture manifest missing artifacts: 191
+Capture manifest missing artifacts: 222
 Default completed candidate exists: no
 
 ## Candidate Flow
@@ -43,9 +43,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.
-Evidence entries to keep: 19
-Queue artifact evidence entries: 12
-Capture manifest missing artifacts: 12
+Evidence entries to keep: 21
+Queue artifact evidence entries: 14
+Capture manifest missing artifacts: 14
 
 Required fields to replace in candidate:
 - status
@@ -93,12 +93,14 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
@@ -134,9 +136,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloade
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
-Evidence entries to keep: 19
-Queue artifact evidence entries: 12
-Capture manifest missing artifacts: 12
+Evidence entries to keep: 21
+Queue artifact evidence entries: 14
+Capture manifest missing artifacts: 14
 
 Required fields to replace in candidate:
 - status
@@ -184,12 +186,14 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
@@ -225,9 +229,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-excel-import-note
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
-Evidence entries to keep: 31
-Queue artifact evidence entries: 24
-Capture manifest missing artifacts: 24
+Evidence entries to keep: 35
+Queue artifact evidence entries: 28
+Capture manifest missing artifacts: 28
 
 Required fields to replace in candidate:
 - status
@@ -288,24 +292,28 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-excel-import-before.png
 - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
 - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
 - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
 - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
 - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
 - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
 - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
 - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
 - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
 - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
 - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
 - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
@@ -341,9 +349,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-backup-import-not
 Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.
-Evidence entries to keep: 61
-Queue artifact evidence entries: 54
-Capture manifest missing artifacts: 54
+Evidence entries to keep: 70
+Queue artifact evidence entries: 63
+Capture manifest missing artifacts: 63
 
 Required fields to replace in candidate:
 - status
@@ -431,54 +439,63 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-backup-import-before.png
 - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-after.png
 - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
 - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
 - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
 - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
 - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
 - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
 - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
@@ -514,9 +531,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-export-share-shee
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.
-Evidence entries to keep: 31
-Queue artifact evidence entries: 24
-Capture manifest missing artifacts: 24
+Evidence entries to keep: 35
+Queue artifact evidence entries: 28
+Capture manifest missing artifacts: 28
 
 Required fields to replace in candidate:
 - status
@@ -569,24 +586,28 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
 - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
 - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
 - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
 - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
 - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
 - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
@@ -622,9 +643,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiv
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.
-Evidence entries to keep: 28
-Queue artifact evidence entries: 21
-Capture manifest missing artifacts: 21
+Evidence entries to keep: 31
+Queue artifact evidence entries: 24
+Capture manifest missing artifacts: 24
 
 Required fields to replace in candidate:
 - status
@@ -676,6 +697,7 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
@@ -683,6 +705,7 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
@@ -690,6 +713,7 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
@@ -726,9 +750,9 @@ Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-note
 Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.
-Evidence entries to keep: 31
-Queue artifact evidence entries: 24
-Capture manifest missing artifacts: 24
+Evidence entries to keep: 35
+Queue artifact evidence entries: 28
+Capture manifest missing artifacts: 28
 
 Required fields to replace in candidate:
 - status
@@ -780,24 +804,28 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
 - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
 - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
 - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
 - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
@@ -833,9 +861,9 @@ Notes template: `docs/test-cases/native-device-evidence/human-visual-review-note
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.
-Evidence entries to keep: 29
-Queue artifact evidence entries: 20
-Capture manifest missing artifacts: 20
+Evidence entries to keep: 32
+Queue artifact evidence entries: 23
+Capture manifest missing artifacts: 23
 
 Required fields to replace in candidate:
 - status
@@ -886,18 +914,21 @@ Outcome notes:
 Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
 - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
 - docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
 - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
 - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
 - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
 - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
 - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
 - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
 - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4

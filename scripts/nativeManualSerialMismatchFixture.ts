@@ -101,12 +101,14 @@ const VISUAL_REVIEW_REPORT_EVIDENCE = [
 const CASE_CAPTURE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-capture-provenance.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-focus.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-activity-top.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-ui.xml`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy-ui-hierarchy-status.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail.png`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-capture-provenance.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-focus.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-activity-top.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail-ui.xml`,
@@ -115,18 +117,21 @@ const CASE_CAPTURE_EVIDENCE = [
 const HUMAN_VISUAL_REVIEW_SCREEN_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory.png`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-capture-provenance.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-focus.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-activity-top.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-ui.xml`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-inventory-ui-hierarchy-status.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail.png`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-capture-provenance.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-focus.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-activity-top.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-ui.xml`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-pattern-detail-ui-hierarchy-status.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.png`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-capture-provenance.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-focus.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-activity-top.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.mp4`,
@@ -301,6 +306,27 @@ const writeScreenrecordStatusEvidence = (relativePath: string, serial = MEDIA_SE
     "stdout:",
     "",
     "stderr:",
+  ]);
+};
+const writeCaptureProvenanceEvidence = (relativeMediaPath: string, serial = MEDIA_SERIAL) => {
+  const stem = relativeMediaPath.slice(0, -path.extname(relativeMediaPath).length);
+  writeTextEvidence(`${stem}-capture-provenance.txt`, [
+    `Case: ${relativeMediaPath.includes(RUNTIME_CASE_ID) ? RUNTIME_CASE_ID : relativeMediaPath.includes("native-visual-review-") ? HUMAN_VISUAL_REVIEW_CASE_ID : CASE_ID}`,
+    `Capture label: ${path.basename(stem)}`,
+    "Captured at: 2026-07-30T00:00:00Z",
+    `Selected adb serial: ${serial}`,
+    "Package: com.anonymous.bead_count",
+    "Package installed: yes",
+    "Main activity foreground: yes",
+    "Capture ready: yes",
+    `App source fingerprint: ${buildAppSourceFingerprint()}`,
+    `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
+    "ADB devices:",
+    "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+    "- emulator-5580          device product:sdk_gphone64_x86_64 model:Pixel_7 device:emu64x transport_id:2",
+    "Captured artifact references:",
+    `- media: ${relativeMediaPath}`,
+    "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
   ]);
 };
 const writeWrongOutputScreenrecordStatusEvidence = (relativePath: string, serial = MEDIA_SERIAL) => {
@@ -478,6 +504,7 @@ const writeCaseCaptureEvidence = (label: string, foregroundSerial = FOREGROUND_S
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), mediaPath));
   writeScreenshotStatusEvidence(mediaPath);
+  writeCaptureProvenanceEvidence(mediaPath);
   writeForegroundEvidence(mediaPath, foregroundSerial);
   writeUiHierarchyEvidence(uiPath, `${CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath);
@@ -487,6 +514,7 @@ const writeRuntimeScreenshotEvidence = (label: string, serial = MEDIA_SERIAL) =>
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), mediaPath));
   writeScreenshotStatusEvidence(mediaPath, serial);
+  writeCaptureProvenanceEvidence(mediaPath, serial);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath, serial);
@@ -497,6 +525,7 @@ const writeRuntimeInvalidVideoEvidence = (label: string, serial = MEDIA_SERIAL) 
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeInvalidMp4(path.join(process.cwd(), mediaPath));
   writeScreenrecordStatusEvidence(mediaPath, serial);
+  writeCaptureProvenanceEvidence(mediaPath, serial);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath, serial);
@@ -507,6 +536,7 @@ const writeRuntimeVideoEvidence = (label: string, serial = MEDIA_SERIAL) => {
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeValidMp4(path.join(process.cwd(), mediaPath));
   writeScreenrecordStatusEvidence(mediaPath, serial);
+  writeCaptureProvenanceEvidence(mediaPath, serial);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath, serial);
@@ -518,6 +548,7 @@ const writeHumanVisualReviewScreenEvidence = () => {
     const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-${label}-ui.xml`;
     writeSubstantivePng(path.join(process.cwd(), mediaPath));
     writeScreenshotStatusEvidence(mediaPath);
+    writeCaptureProvenanceEvidence(mediaPath);
     writeForegroundEvidence(mediaPath, MEDIA_SERIAL);
     writeUiHierarchyEvidence(uiPath, `native-visual-review-${label}`);
     writeUiHierarchyStatusEvidence(uiPath);
@@ -527,6 +558,7 @@ const writeHumanVisualReviewScreenEvidence = () => {
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), screenshotPath));
   writeScreenshotStatusEvidence(screenshotPath);
+  writeCaptureProvenanceEvidence(screenshotPath);
   writeValidMp4(path.join(process.cwd(), videoPath));
   writeScreenrecordStatusEvidence(videoPath);
   writeForegroundEvidence(screenshotPath, MEDIA_SERIAL);

@@ -179,9 +179,13 @@ type CleanStateReport = {
   guardrailReports: {
     readiness: {
       readyForApply: boolean;
+      missingEvidence: number;
+      captureManifestMissingArtifactCount: number;
     };
     apply: {
       applied: boolean;
+      missingEvidence: number;
+      captureManifestMissingArtifactCount: number;
     };
   };
 };
@@ -760,7 +764,16 @@ assert.equal(report.passed, true, "native manual session preflight report must p
 assert.equal(report.manualCasesStillRequired, true, "session preflight must not replace manual native cases");
 assert.equal(report.dependencyReports.nextActions.caseCount, 8, "session preflight must preserve all required native/manual cases");
 assert.equal(report.dependencyReports.nextActions.captureCommandCount, 31, "session preflight must preserve all native/manual capture commands");
-assert.equal(report.dependencyReports.nextActions.missingEvidence, 239, "session preflight must preserve current missing evidence count");
+assert.equal(
+  report.dependencyReports.nextActions.missingEvidence,
+  cleanStateReport.guardrailReports.readiness.missingEvidence,
+  "session preflight next-action missing evidence must match readiness clean-state snapshot",
+);
+assert.equal(
+  report.dependencyReports.nextActions.missingEvidence,
+  cleanStateReport.guardrailReports.apply.missingEvidence,
+  "session preflight next-action missing evidence must match apply clean-state snapshot",
+);
 assert.equal(report.dependencyReports.cleanState.defaultCandidateExists, false, "session preflight must keep default candidate absent");
 assert.deepEqual(report.dependencyReports.cleanState.topLevelTempEntries, [], "session preflight must keep temp files absent");
 assert.equal(report.resultCandidateSafety.skeleton.exists, true, "session preflight must expose the candidate skeleton");

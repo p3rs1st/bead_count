@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T23:52:43.213Z",
+  "generatedAt": "2026-08-02T00:16:36.369Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "48edb02e3700dd87f50bf7e47d85899c26ce9c8a3e5380e81e9b349a55c68927"
+      "sha256": "ddfc4e18caff3d0c93813480b986d1fae923b2cd393df6823b74fdda4722b0bd"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -39,7 +39,7 @@
     },
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "0a91376e17c69deedc64da6e07c87939cd656c380280019f77156343affc4ffa"
+      "sha256": "3abf247722818c15c463a41c4aee304e9cbcb32f31532db36481c9e66fb66b5a"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -51,7 +51,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "c8a7585cd1885d988d03d22f7b335749075f69f36e9433fb23aa2c349cadfb17"
+      "sha256": "1801a9173cc81e99965fe338b9a7e18e2d5a027dfbd9daed3619e699845ab701"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -87,11 +87,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "e6a5cc44436d53fa832e87ac0a37aec2b8bf6bb72b087ac32980c456bd4c740a"
+      "sha256": "c2cfae1dbad2a3c7f3401d771ab8823581598e880049add317347e44f0786c14"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "c9d8f0d6c84ee782532f2ae56c21103cdbe8ca61cb63b7f0eeac92bcdc206cc5"
+      "sha256": "d8caedbf73c0ad0cb7030cf29344b8cf08cb68a316dfeebbb043f68da9145bdc"
     }
   ],
   "passed": true,
@@ -356,7 +356,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 239,
+    "missingEvidence": 270,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",
@@ -520,7 +520,7 @@
       "category": "native-pattern-import",
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
-      "draftEvidenceCount": 19,
+      "draftEvidenceCount": 21,
       "requiredEvidenceChecklistCount": 4,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 4,
@@ -540,7 +540,7 @@
       "category": "native-pattern-import",
       "fixtureCount": 1,
       "requiredEvidenceCount": 5,
-      "draftEvidenceCount": 19,
+      "draftEvidenceCount": 21,
       "requiredEvidenceChecklistCount": 5,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 3,
@@ -560,7 +560,7 @@
       "category": "native-inventory-import",
       "fixtureCount": 3,
       "requiredEvidenceCount": 6,
-      "draftEvidenceCount": 31,
+      "draftEvidenceCount": 35,
       "requiredEvidenceChecklistCount": 6,
       "requiredStepChecklistCount": 8,
       "expectedResultChecklistCount": 6,
@@ -584,7 +584,7 @@
       "category": "native-backup",
       "fixtureCount": 8,
       "requiredEvidenceCount": 11,
-      "draftEvidenceCount": 61,
+      "draftEvidenceCount": 70,
       "requiredEvidenceChecklistCount": 11,
       "requiredStepChecklistCount": 12,
       "expectedResultChecklistCount": 12,
@@ -618,7 +618,7 @@
       "category": "native-export",
       "fixtureCount": 0,
       "requiredEvidenceCount": 6,
-      "draftEvidenceCount": 31,
+      "draftEvidenceCount": 35,
       "requiredEvidenceChecklistCount": 6,
       "requiredStepChecklistCount": 5,
       "expectedResultChecklistCount": 3,
@@ -642,7 +642,7 @@
       "category": "native-responsiveness",
       "fixtureCount": 2,
       "requiredEvidenceCount": 8,
-      "draftEvidenceCount": 28,
+      "draftEvidenceCount": 31,
       "requiredEvidenceChecklistCount": 8,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 4,
@@ -664,7 +664,7 @@
       "category": "native-gesture",
       "fixtureCount": 1,
       "requiredEvidenceCount": 6,
-      "draftEvidenceCount": 31,
+      "draftEvidenceCount": 35,
       "requiredEvidenceChecklistCount": 6,
       "requiredStepChecklistCount": 5,
       "expectedResultChecklistCount": 3,
@@ -688,7 +688,7 @@
       "category": "manual-visual-review",
       "fixtureCount": 1,
       "requiredEvidenceCount": 8,
-      "draftEvidenceCount": 29,
+      "draftEvidenceCount": 32,
       "requiredEvidenceChecklistCount": 8,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 3,

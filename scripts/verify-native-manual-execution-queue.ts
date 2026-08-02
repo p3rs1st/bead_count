@@ -335,6 +335,10 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
     expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-activity-top.txt")),
     `${caseId}/${label} capture manifest must include foreground activity evidence`,
   );
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-capture-provenance.txt")),
+    `${caseId}/${label} capture manifest must include capture provenance evidence`,
+  );
   if (command.includes("CAPTURE_VIDEO=1")) {
     assert(
       expectedArtifacts.some((evidencePath) => evidencePath.endsWith(".mp4")),

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T23:52:42.918Z",
+  "generatedAt": "2026-08-02T00:16:36.074Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -11,31 +11,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "754810d2d4ea6c809b9aa7d43b83bb84b122b11393e373f63e3015d8b54824b8"
+      "sha256": "f74e6db329a45af8c7e53d35cc557c08ab7994e317c6b32a30b60ae6f087d494"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "83f8c54a99a5923359d1ebd138cb2f552d36281c312b1ae0a71550e4b38d7a4c"
+      "sha256": "c568d2382b5a66af7df4703e568e45a9594bd3b4969f1992139d458047631c87"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "cc29fe620dc3c9f04dd767bfd9115e00b7ec98d53c6c7703b86903b436806ace"
+      "sha256": "9a79ea1076ab4887862e87a3b5466e6c89ba6790ecb666dae7a64d59d4d2cba0"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "cdc59a4a998584d2795ba1813b66a5ec72bcbebb6f8eb1beaceeb18f3e54c53c"
+      "sha256": "807bfb5564b9bcd5a1fc925854763420ac02a75c2642d6be7cbc005ed3bf16ea"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a18a65f23edd416f2a0dc8326bfb6d924e926d3d4c78952b5f8d472b7074f9f0"
+      "sha256": "11a9830d768098ed53b8f5d3979e9d5715c15c653482825e0975a9be320dc9f5"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "a5dadbe886da485979e1a1492d74f24515fdb7129e79b24e4b2d6655829b46b8"
+      "sha256": "80f3165b585e671d1c37841254af7533bac74df09922b1140d834c4e78df4c6c"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "5a37810fa523626aef8333ecf5cb31efb5e9852634976ddaf67c18551080e550"
+      "sha256": "45297e4c6464bd1850ad1c5aeb09bc14a05fc8c81fdb9494b64c118af2559bb9"
     }
   ],
   "passed": true,
@@ -50,14 +50,14 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 239,
+    "missingEvidence": 270,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 191
+    "captureManifestMissingArtifactCount": 222
   },
   "recommendedSession": {
     "helper": {
@@ -184,13 +184,13 @@
           "id": "native-pattern-generated-grid",
           "category": "native-pattern-import",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 18,
+          "missingEvidenceCount": 20,
           "missingRequiredEvidenceCount": 4,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 4,
           "missingRequiredOutcomeNoteCount": 4,
           "captureCommandCount": 2,
-          "captureManifestMissingArtifactCount": 12,
+          "captureManifestMissingArtifactCount": 14,
           "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "nextCaptureLabel": "busy",
           "allCaptureCommands": [
@@ -203,13 +203,13 @@
           "id": "native-pattern-downloaded-webp",
           "category": "native-pattern-import",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 18,
+          "missingEvidenceCount": 20,
           "missingRequiredEvidenceCount": 5,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 4,
           "captureCommandCount": 2,
-          "captureManifestMissingArtifactCount": 12,
+          "captureManifestMissingArtifactCount": 14,
           "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
           "nextCaptureLabel": "picker",
           "allCaptureCommands": [
@@ -222,13 +222,13 @@
           "id": "native-excel-import",
           "category": "native-inventory-import",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 30,
+          "missingEvidenceCount": 34,
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 8,
           "missingExpectedResultCount": 6,
           "missingRequiredOutcomeNoteCount": 7,
           "captureCommandCount": 4,
-          "captureManifestMissingArtifactCount": 24,
+          "captureManifestMissingArtifactCount": 28,
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "nextCaptureLabel": "before",
           "allCaptureCommands": [
@@ -243,13 +243,13 @@
           "id": "native-backup-import",
           "category": "native-backup",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 60,
+          "missingEvidenceCount": 69,
           "missingRequiredEvidenceCount": 11,
           "missingRequiredStepCount": 12,
           "missingExpectedResultCount": 12,
           "missingRequiredOutcomeNoteCount": 14,
           "captureCommandCount": 9,
-          "captureManifestMissingArtifactCount": 54,
+          "captureManifestMissingArtifactCount": 63,
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "nextCaptureLabel": "before",
           "allCaptureCommands": [
@@ -269,13 +269,13 @@
           "id": "native-export-share-sheets",
           "category": "native-export",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 30,
+          "missingEvidenceCount": 34,
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 5,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 5,
           "captureCommandCount": 4,
-          "captureManifestMissingArtifactCount": 24,
+          "captureManifestMissingArtifactCount": 28,
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
           "nextCaptureLabel": "inventory-share-sheet",
           "allCaptureCommands": [
@@ -290,13 +290,13 @@
           "id": "native-runtime-responsiveness",
           "category": "native-responsiveness",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 27,
+          "missingEvidenceCount": 30,
           "missingRequiredEvidenceCount": 8,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 4,
           "missingRequiredOutcomeNoteCount": 3,
           "captureCommandCount": 3,
-          "captureManifestMissingArtifactCount": 21,
+          "captureManifestMissingArtifactCount": 24,
           "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
           "nextCaptureLabel": "recognition",
           "allCaptureCommands": [
@@ -310,13 +310,13 @@
           "id": "native-zoom-gesture",
           "category": "native-gesture",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 30,
+          "missingEvidenceCount": 34,
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 5,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 4,
           "captureCommandCount": 4,
-          "captureManifestMissingArtifactCount": 24,
+          "captureManifestMissingArtifactCount": 28,
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
           "nextCaptureLabel": "viewer-open",
           "allCaptureCommands": [
@@ -331,13 +331,13 @@
           "id": "human-visual-review",
           "category": "manual-visual-review",
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 26,
+          "missingEvidenceCount": 29,
           "missingRequiredEvidenceCount": 8,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 3,
           "captureCommandCount": 3,
-          "captureManifestMissingArtifactCount": 20,
+          "captureManifestMissingArtifactCount": 23,
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
           "nextCaptureLabel": "native-visual-review-inventory",
           "allCaptureCommands": [

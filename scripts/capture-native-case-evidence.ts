@@ -134,6 +134,19 @@ const sourceSnapshotPaths = [
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
 ] as const;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
@@ -144,6 +157,15 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
 
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
@@ -212,31 +234,22 @@ const buildExpectedArtifactsForCapture = (caseId: string, label: string) => {
     artifact(`${artifactStem}-focus.txt`),
     artifact(`${artifactStem}-activity-top.txt`),
   ];
-  const expectedArtifacts =
+  const mediaArtifacts =
     captureCommandNeedsVideo(caseId, label) && caseId === "native-runtime-responsiveness"
-      ? [
-          artifact(`${artifactStem}.mp4`),
-          artifact(`${artifactStem}-screenrecord-status.txt`),
-          ...foregroundArtifacts,
-        ]
-      : [
-          artifact(`${artifactStem}.png`),
-          artifact(`${artifactStem}-screenshot-status.txt`),
-          ...foregroundArtifacts,
-          ...(captureCommandNeedsVideo(caseId, label)
-            ? [
-                artifact(`${artifactStem}.mp4`),
-                artifact(`${artifactStem}-screenrecord-status.txt`),
-                ...foregroundArtifacts,
-              ]
-            : []),
-        ];
+      ? [artifact(`${artifactStem}.mp4`), artifact(`${artifactStem}-screenrecord-status.txt`)]
+      : [artifact(`${artifactStem}.png`), artifact(`${artifactStem}-screenshot-status.txt`)];
+  const secondaryVideoArtifacts =
+    captureCommandNeedsVideo(caseId, label) && caseId !== "native-runtime-responsiveness"
+      ? [artifact(`${artifactStem}.mp4`), artifact(`${artifactStem}-screenrecord-status.txt`)]
+      : [];
 
   return unique([
-    ...expectedArtifacts,
+    ...mediaArtifacts,
+    artifact(`${artifactStem}-capture-provenance.txt`),
+    ...foregroundArtifacts,
+    ...secondaryVideoArtifacts,
     artifact(`${artifactStem}-ui.xml`),
     artifact(`${artifactStem}-ui-hierarchy-status.txt`),
-    ...foregroundArtifacts,
     ...(caseId === "native-runtime-responsiveness" ? [artifact(`${artifactStem}-gfxinfo.txt`)] : []),
   ]);
 };
@@ -439,6 +452,48 @@ const fileFingerprintLines = (relativePath: string) => {
     return ["outputBytes=0", "outputSha256=missing"];
   }
   return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256File(relativePath)}`];
+};
+const writeCaptureProvenance = (
+  artifactStem: string,
+  details: {
+    selectedCaseId: string;
+    captureLabel: string;
+    selectedSerial: string;
+    adbDevices: AdbDevice[];
+    packageInstalled: boolean;
+    mainActivityForeground: boolean;
+    captureReady: boolean;
+    capturedArtifacts: Record<string, string>;
+  },
+) => {
+  const relativePath = path.join("docs", "test-cases", "native-device-evidence", `${artifactStem}-capture-provenance.txt`);
+  const absolutePath = path.join(process.cwd(), relativePath);
+  const sourceSnapshots = buildSourceSnapshots();
+  writeFileSync(
+    absolutePath,
+    [
+      `Case: ${details.selectedCaseId}`,
+      `Capture label: ${details.captureLabel}`,
+      `Captured at: ${new Date().toISOString()}`,
+      `Selected adb serial: ${details.selectedSerial}`,
+      `Package: ${PACKAGE_NAME}`,
+      `Package installed: ${details.packageInstalled ? "yes" : "no"}`,
+      `Main activity foreground: ${details.mainActivityForeground ? "yes" : "no"}`,
+      `Capture ready: ${details.captureReady ? "yes" : "no"}`,
+      `App source fingerprint: ${buildAppSourceFingerprint()}`,
+      `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
+      "ADB devices:",
+      ...(details.adbDevices.length > 0 ? details.adbDevices.map((device) => `- ${device.raw}`) : ["- none"]),
+      "Capture helper source snapshots:",
+      ...sourceSnapshots.map((snapshot) => `- ${snapshot.file}: ${snapshot.sha256}`),
+      "Captured artifact references:",
+      ...Object.entries(details.capturedArtifacts).map(([key, value]) => `- ${key}: ${value}`),
+      "",
+      "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
+      "",
+    ].join("\n"),
+  );
+  return relativePath;
 };
 
 const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
@@ -767,7 +822,7 @@ if (!selectedCaseId) {
     uiHierarchyIsSubstantive(uiHierarchy) &&
     (selectedCaseId !== "native-runtime-responsiveness" || performanceIsSubstantive(performance)) &&
     (!captureVideo || videoIsSubstantive(video));
-  const caseArtifacts = {
+  const caseArtifactsBase = {
     adbDevices: adbDevicesArtifact,
     notesTemplate: notesTemplates[selectedCaseId],
     packagePath: writeCommand(`${artifactStem}-pm-path.txt`, packagePath),
@@ -800,6 +855,20 @@ if (!selectedCaseId) {
     performance: performanceArtifact,
     ...(videoArtifactPath ? { video: videoArtifactPath } : {}),
     ...(videoStatusArtifact ? { videoStatus: videoStatusArtifact } : {}),
+  };
+  const captureProvenance = writeCaptureProvenance(artifactStem, {
+    selectedCaseId,
+    captureLabel,
+    selectedSerial,
+    adbDevices,
+    packageInstalled,
+    mainActivityForeground,
+    captureReady,
+    capturedArtifacts: caseArtifactsBase,
+  });
+  const caseArtifacts = {
+    ...caseArtifactsBase,
+    captureProvenance,
   };
 
   report = {
@@ -935,6 +1004,23 @@ if (report.status === "captured") {
     assert(existsSync(path.join(process.cwd(), focusArtifact)), `captured native case focus artifact is missing: ${focusArtifact}`);
   }
   assert(report.capturedArtifacts.notesTemplate, "captured native case evidence must include a notes template artifact");
+  assert(report.capturedArtifacts.captureProvenance, "captured native case evidence must include capture provenance artifact");
+  assert(
+    existsSync(path.join(process.cwd(), report.capturedArtifacts.captureProvenance)),
+    `captured native case provenance artifact is missing: ${report.capturedArtifacts.captureProvenance}`,
+  );
+  const provenanceText = readFileSync(path.join(process.cwd(), report.capturedArtifacts.captureProvenance), "utf8");
+  assert(provenanceText.includes(`Case: ${report.selectedCaseId}`), "captured native case provenance must record the case id");
+  assert(provenanceText.includes(`Capture label: ${report.captureLabel}`), "captured native case provenance must record the label");
+  assert(provenanceText.includes(`Selected adb serial: ${report.adb.selectedSerial}`), "captured native case provenance must record adb serial");
+  assert(
+    provenanceText.includes("App source fingerprint:"),
+    "captured native case provenance must record app source fingerprint",
+  );
+  assert(
+    /not manual\/native completion evidence by itself/.test(provenanceText),
+    "captured native case provenance must keep completion boundary explicit",
+  );
   assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
   assert(uiHierarchyIsSubstantive(report.uiHierarchy), "captured native case evidence must save a substantive UI hierarchy XML");
   assert(report.capturedArtifacts.uiHierarchyStatus, "captured native case evidence must include a UI hierarchy status artifact");

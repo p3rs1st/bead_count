@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T23:51:10.555Z",
+  "generatedAt": "2026-08-02T00:15:03.429Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "c9d8f0d6c84ee782532f2ae56c21103cdbe8ca61cb63b7f0eeac92bcdc206cc5"
+      "sha256": "d8caedbf73c0ad0cb7030cf29344b8cf08cb68a316dfeebbb043f68da9145bdc"
     }
   ],
   "passed": true,
@@ -269,14 +269,14 @@
     "report": "docs/test-cases/native-manual-result-draft-report.json",
     "pending": 8,
     "evidenceCounts": {
-      "native-pattern-generated-grid": 19,
-      "native-pattern-downloaded-webp": 19,
-      "native-excel-import": 31,
-      "native-backup-import": 61,
-      "native-export-share-sheets": 31,
-      "native-runtime-responsiveness": 28,
-      "native-zoom-gesture": 31,
-      "human-visual-review": 29
+      "native-pattern-generated-grid": 21,
+      "native-pattern-downloaded-webp": 21,
+      "native-excel-import": 35,
+      "native-backup-import": 70,
+      "native-export-share-sheets": 35,
+      "native-runtime-responsiveness": 31,
+      "native-zoom-gesture": 35,
+      "human-visual-review": 32
     },
     "captureCommands": {
       "native-pattern-generated-grid": [
@@ -594,49 +594,49 @@
     "evidenceCoverage": [
       {
         "id": "native-pattern-generated-grid",
-        "evidenceCount": 19,
+        "evidenceCount": 21,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 13
+        "caseSpecificEvidenceCount": 15
       },
       {
         "id": "native-pattern-downloaded-webp",
-        "evidenceCount": 19,
+        "evidenceCount": 21,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 13
+        "caseSpecificEvidenceCount": 15
       },
       {
         "id": "native-excel-import",
-        "evidenceCount": 31,
+        "evidenceCount": 35,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 25
+        "caseSpecificEvidenceCount": 29
       },
       {
         "id": "native-backup-import",
-        "evidenceCount": 61,
+        "evidenceCount": 70,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 55
+        "caseSpecificEvidenceCount": 64
       },
       {
         "id": "native-export-share-sheets",
-        "evidenceCount": 31,
+        "evidenceCount": 35,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 25
+        "caseSpecificEvidenceCount": 29
       },
       {
         "id": "native-runtime-responsiveness",
-        "evidenceCount": 28,
-        "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 22
-      },
-      {
-        "id": "native-zoom-gesture",
         "evidenceCount": 31,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 25
       },
       {
+        "id": "native-zoom-gesture",
+        "evidenceCount": 35,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 29
+      },
+      {
         "id": "human-visual-review",
-        "evidenceCount": 29,
+        "evidenceCount": 32,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 1
       }
@@ -650,7 +650,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 239,
+    "missingEvidence": 270,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",
