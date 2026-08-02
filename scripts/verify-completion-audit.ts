@@ -12405,7 +12405,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-candidate-unknown-case-with-complete-queue" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result unknown-native-manual-case is not linked to a known manual\\\/native case/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover candidates with unknown manual/native cases",
 );
@@ -13325,7 +13327,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-candidate-unknown-case-with-complete-queue" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result unknown-native-manual-case is not linked to a known manual\\\/native case/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover candidates with unknown manual/native cases",
 );

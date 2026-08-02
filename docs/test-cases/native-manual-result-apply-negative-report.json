@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T02:27:40.554Z",
+  "generatedAt": "2026-08-02T02:37:04.025Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "c0995cef82dd3c445010770eb06cb31b83dd07f8a63f938188d5a91b2e9010df"
+      "sha256": "ce14559eb61d5b2a4dbe0133d7bf0a5591e8e3e32fa871fe7efc59d4b865fb7d"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "288fa63e1627cf9a02ff634c44c0ddd7506279b298a5129f8ceebe9fe70fba4a"
+      "sha256": "d76fa12128c17ee3bae68e58824197b7740e6be313f63f1349d5c4e9491d950c"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -504,20 +504,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/unknown-case-with-complete-queue-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate result unknown-native-manual-case is not linked to a known manual\\/native case",
+      "matchedError": "candidate result unknown-native-manual-case is not linked to a known manual/native case",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

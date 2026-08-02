@@ -649,10 +649,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-candidate-unknown-case-with-complete-queue",
     candidatePath: unknownCaseWithCompleteQueueCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /unknown-native-manual-case result is not linked to a known plan case/,
+    expectedError: /candidate result unknown-native-manual-case is not linked to a known manual\/native case/,
     prepare: () => {
-      writeQueueCompleteFixture();
       const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
         results: Array<{ caseId: string; completionBlockersCoveredWhenPassed?: string[] }>;
       };

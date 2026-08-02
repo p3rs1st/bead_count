@@ -283,6 +283,9 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     if (!["pending", "blocked", "failed", "passed"].includes(String(resultRecord.status))) {
       return `candidate result ${resultRecord.caseId} has invalid status`;
     }
+    if (!completionBlockersByCase.has(resultRecord.caseId)) {
+      return `candidate result ${resultRecord.caseId} is not linked to a known manual/native case`;
+    }
     const expectedCompletionBlockers = completionBlockersByCase.get(resultRecord.caseId);
     if (
       !Array.isArray(resultRecord.completionBlockersCoveredWhenPassed) ||
