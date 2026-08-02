@@ -1455,6 +1455,7 @@ const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualResultReadinessSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -6122,6 +6123,7 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
     manualCasesStillRequired: boolean;
   };
   candidateChecks: Record<string, boolean | null>;
+  resultEntryCompletionBoundary: CompletionBoundary;
   commands: {
     readinessCommand: string;
     validationCommand: string;
@@ -13325,6 +13327,16 @@ assert.equal(
   nativeManualResultReadinessReport.queue.manualCasesStillRequired,
   true,
   "native manual result readiness must keep manual cases required",
+);
+assert.deepEqual(
+  nativeManualResultReadinessReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual result readiness boundary must match the shared result-entry checklist boundary",
+);
+assert.equal(
+  nativeManualResultReadinessReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual result readiness boundary must not claim completion evidence",
 );
 assert.equal(
   nativeManualResultReadinessReport.candidateChecks.queueEvidenceComplete,

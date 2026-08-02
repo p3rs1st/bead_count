@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-02T22:17:39.504Z",
+  "generatedAt": "2026-08-02T22:24:14.804Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "8fe9e2c124264131ecbb7c4fbfa21768e017af2dd40ec4bde3c93a97e768a689"
+      "sha256": "ddccf9ed21d41e6c4251694e068c2c6f1c97ae31930b52b98df25b248a98ad30"
+    },
+    {
+      "file": "scripts/nativeManualCompletionBoundary.ts",
+      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -421,6 +425,16 @@
     "queueEvidenceComplete": false,
     "manualPlanValidationPassed": null,
     "manualCompletionAchieved": null
+  },
+  "resultEntryCompletionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": true,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "commands": {
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",

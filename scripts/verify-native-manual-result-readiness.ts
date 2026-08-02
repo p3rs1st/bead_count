@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 
@@ -132,6 +133,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -1282,6 +1284,7 @@ const writeReport = (
       manualPlanValidationPassed: null,
       manualCompletionAchieved: null,
     },
+    resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
     commands: {
       readinessCommand,
       validationCommand,
