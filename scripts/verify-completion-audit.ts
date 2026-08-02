@@ -1294,6 +1294,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
+  "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -5440,6 +5441,23 @@ const nativeManualSessionScriptReport = JSON.parse(
     captureManifestMissingArtifactCount: number;
     defaultCandidateExists: boolean;
   };
+  resultEntryCaseSummaries: Array<{
+    id: string;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    suggestedCandidateFile: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    captureManifestMissingArtifactCount: number;
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  }>;
+  planSummaryLines: string[];
   dryRunChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -11672,6 +11690,26 @@ assert.deepEqual(
   "native manual session script result-entry summary must mirror the result-entry checklist report",
 );
 assert.deepEqual(
+  nativeManualSessionScriptReport.resultEntryCaseSummaries,
+  nativeManualResultEntryChecklistReport.cases.map((manualCase) => ({
+    id: manualCase.id,
+    nextCaptureCommand: manualCase.nextCaptureCommand,
+    notesTemplate: manualCase.notesTemplate,
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+    suggestedCandidateFile: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    evidenceToListCount: manualCase.evidenceToListCount,
+    queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
+    captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
+    initializationCommand: manualCase.initializationCommand,
+    readinessCommand: manualCase.readinessCommand,
+    applyCommand: manualCase.applyCommand,
+  })),
+  "native manual session script result-entry case summaries must mirror the result-entry checklist report",
+);
+assert.deepEqual(
   nativeManualSessionScriptReport.dryRunChecks.map((check) => ({ name: check.name, exitCode: check.exitCode })),
   [
     { name: "plan", exitCode: 0 },
@@ -11694,18 +11732,67 @@ assert(
     nativeManualSessionScript.includes("Result-entry expected result prompts: 38") &&
     nativeManualSessionScript.includes("Result-entry required outcome notes: 44") &&
     nativeManualSessionScript.includes("Result-entry missing capture artifacts: 222") &&
-    nativeManualSessionScriptReport.dryRunChecks
-      .find((check) => check.name === "plan")
-      ?.stdoutTail.some((line) =>
-        line.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json"),
-      ) &&
-    nativeManualSessionScriptReport.dryRunChecks
-      .find((check) => check.name === "plan")
-      ?.stdoutTail.some((line) => line.includes("Result-entry required evidence prompts: 54")) &&
-    nativeManualSessionScriptReport.dryRunChecks
-      .find((check) => check.name === "plan")
-      ?.stdoutTail.some((line) => line.includes("Result-entry missing capture artifacts: 222")),
-  "native manual session script plan must print phase examples with the result candidate placeholder and result-entry prompt counts",
+    nativeManualSessionScript.includes("Result-entry case handoff:") &&
+    nativeManualSessionScriptReport.resultEntryCaseSummaries.every(
+      (manualCase) =>
+        nativeManualSessionScript.includes(`Case: ${manualCase.id}`) &&
+        nativeManualSessionScript.includes(`Next capture: ${manualCase.nextCaptureCommand}`) &&
+        nativeManualSessionScript.includes(`Notes template: ${manualCase.notesTemplate}`) &&
+        nativeManualSessionScript.includes(`Canonical notes: ${manualCase.canonicalNotesFile}`) &&
+        nativeManualSessionScript.includes(`Suggested completed candidate: ${manualCase.suggestedCandidateFile}`) &&
+        nativeManualSessionScript.includes(`Candidate init: ${manualCase.initializationCommand}`) &&
+        nativeManualSessionScript.includes(`Candidate readiness: ${manualCase.readinessCommand}`) &&
+        nativeManualSessionScript.includes(`Candidate apply: ${manualCase.applyCommand}`),
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.some((line) =>
+      line.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json"),
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.some((line) =>
+      line.includes("Result-entry required evidence prompts: 54"),
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.some((line) =>
+      line.includes("Result-entry missing capture artifacts: 222"),
+    ) &&
+    nativeManualSessionScriptReport.resultEntryCaseSummaries
+      .slice(-3)
+      .every((manualCase) =>
+        nativeManualSessionScriptReport.planSummaryLines.some((line) => line.includes(`Case: ${manualCase.id}`)),
+      ),
+  "native manual session script plan must print phase examples with the result candidate placeholder, result-entry prompt counts, and case handoff",
+);
+assert(
+  nativeManualSessionScriptReport.planSummaryLines.includes("Native/manual status: missing_native_manual_evidence") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required evidence prompts: 54") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required step prompts: 46") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry expected result prompts: 38") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required outcome notes: 44") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry missing capture artifacts: 222") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry case handoff:") &&
+    nativeManualSessionScriptReport.resultEntryCaseSummaries.every(
+      (manualCase) =>
+        nativeManualSessionScriptReport.planSummaryLines.includes(`  Case: ${manualCase.id}`) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(`    Notes template: ${manualCase.notesTemplate}`) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(
+          `    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`,
+        ) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(`    Candidate init: ${manualCase.initializationCommand}`) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(`    Candidate readiness: ${manualCase.readinessCommand}`) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(`    Candidate apply: ${manualCase.applyCommand}`),
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Capture provenance checklist:") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+    ),
+  "native manual session script report must preserve full plan output lines for result candidate, result-entry prompt counts, and case handoff",
 );
 for (const checklistItem of nativeManualCaptureCommandsReport.script.captureProvenanceChecklist) {
   assert(

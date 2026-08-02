@@ -86,6 +86,12 @@ type ResultEntryChecklistReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  candidateFlow: {
+    suggestedCandidateFile: string;
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  };
   summary: {
     caseCount: number;
     captureCommandCount: number;
@@ -104,6 +110,23 @@ type ResultEntryChecklistReport = {
     defaultCandidateExists: boolean;
     manualCasesStillRequired: boolean;
   };
+  cases: Array<{
+    id: string;
+    readyForResultEntry: string;
+    missingEvidenceCount: number;
+    captureCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    evidenceToListCount: number;
+    queueArtifactEvidenceCount: number;
+    canonicalNotesFile: string;
+    notesTemplate: string;
+    nextCaptureCommand: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  }>;
   limitation: string;
 };
 
@@ -138,6 +161,7 @@ const assertions = [
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
+  "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -163,7 +187,8 @@ const assertPackageScripts = (label: string, commands: readonly string[], packag
     }
   }
 };
-const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-48);
+const outputLines = (value: string) => value.trim().split(/\r?\n/).filter(Boolean);
+const outputTail = (value: string) => outputLines(value).slice(-48);
 const runSessionScriptPath = (scriptPath: string, env?: Record<string, string>, timeout = 30000) =>
   spawnSync("bash", [scriptPath], {
     cwd: process.cwd(),
@@ -248,6 +273,27 @@ const resultEntrySummary = {
   captureManifestMissingArtifactCount: resultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
   defaultCandidateExists: resultEntryChecklistReport.summary.defaultCandidateExists,
 };
+const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCase) => ({
+  id: manualCase.id,
+  nextCaptureCommand: manualCase.nextCaptureCommand,
+  notesTemplate: manualCase.notesTemplate,
+  canonicalNotesFile: manualCase.canonicalNotesFile,
+  suggestedCandidateFile: resultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+  readyForResultEntry: manualCase.readyForResultEntry,
+  candidateCheckStatus: manualCase.candidateCheckStatus,
+  candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+  evidenceToListCount: manualCase.evidenceToListCount,
+  queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
+  captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
+  initializationCommand: manualCase.initializationCommand,
+  readinessCommand: manualCase.readinessCommand,
+  applyCommand: manualCase.applyCommand,
+}));
+assert.deepEqual(
+  resultEntryCaseSummaries.map((manualCase) => manualCase.id),
+  capturePhase.cases.map((manualCase) => manualCase.id),
+  "session script result-entry cases must match capture phase case order",
+);
 assert.deepEqual(
   capturePhase.captureProvenanceChecklist,
   [
@@ -447,6 +493,24 @@ const sessionLines = [
   `  echo "Result-entry missing capture artifacts: ${resultEntrySummary.captureManifestMissingArtifactCount}"`,
   "  echo \"Use the checklist while filling the completed candidate; it is not completion evidence.\"",
   "  echo",
+  "  echo \"Result-entry case handoff:\"",
+  ...resultEntryCaseSummaries.flatMap((manualCase) => [
+    `  echo ${shellQuote(`  Case: ${manualCase.id}`)}`,
+    `  echo ${shellQuote(`    Next capture: ${manualCase.nextCaptureCommand}`)}`,
+    `  echo ${shellQuote(`    Notes template: ${manualCase.notesTemplate}`)}`,
+    `  echo ${shellQuote(`    Canonical notes: ${manualCase.canonicalNotesFile}`)}`,
+    `  echo ${shellQuote(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`)}`,
+    `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
+    `  echo ${shellQuote(`    Candidate checks: ${manualCase.candidateCheckStatus}`)}`,
+    `  echo ${shellQuote(`    Candidate blocked reason: ${manualCase.candidateCheckBlockedReason}`)}`,
+    `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
+    `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,
+    `  echo ${shellQuote(`    Missing capture artifacts: ${manualCase.captureManifestMissingArtifactCount}`)}`,
+    `  echo ${shellQuote(`    Candidate init: ${manualCase.initializationCommand}`)}`,
+    `  echo ${shellQuote(`    Candidate readiness: ${manualCase.readinessCommand}`)}`,
+    `  echo ${shellQuote(`    Candidate apply: ${manualCase.applyCommand}`)}`,
+  ]),
+  "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
   "  echo \"Capture provenance checklist:\"",
   ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
@@ -545,6 +609,7 @@ chmodSync(SESSION_SCRIPT_PATH, 0o755);
 
 const dryRun = runSessionScript();
 assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.stderr}`);
+const planSummaryLines = outputLines(dryRun.stdout);
 assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
     dryRun.stdout.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
@@ -557,6 +622,17 @@ assert(
     dryRun.stdout.includes("Result-entry expected result prompts: 38") &&
     dryRun.stdout.includes("Result-entry required outcome notes: 44") &&
     dryRun.stdout.includes("Result-entry missing capture artifacts: 222") &&
+    resultEntryCaseSummaries.every(
+      (manualCase) =>
+        dryRun.stdout.includes(`  Case: ${manualCase.id}`) &&
+        dryRun.stdout.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
+        dryRun.stdout.includes(`    Notes template: ${manualCase.notesTemplate}`) &&
+        dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
+        dryRun.stdout.includes(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`) &&
+        dryRun.stdout.includes(`    Candidate init: ${manualCase.initializationCommand}`) &&
+        dryRun.stdout.includes(`    Candidate readiness: ${manualCase.readinessCommand}`) &&
+        dryRun.stdout.includes(`    Candidate apply: ${manualCase.applyCommand}`),
+    ) &&
     dryRun.stdout.includes("CAPTURE_CASE_ID") &&
     dryRun.stdout.includes("Capture provenance checklist:") &&
     dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
@@ -746,6 +822,8 @@ const report = {
     resultEntryChecklist,
   },
   resultEntrySummary,
+  resultEntryCaseSummaries,
+  planSummaryLines,
   commandSummary: {
     prepareCommandCount: prepareCommands.length,
     captureCommandCount: captureCommandsReport.commandCount,
