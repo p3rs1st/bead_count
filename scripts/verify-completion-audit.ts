@@ -1193,6 +1193,8 @@ const expectedNativeManualDraftSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-case-evidence-capture-report.json",

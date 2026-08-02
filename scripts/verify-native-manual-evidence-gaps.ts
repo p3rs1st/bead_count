@@ -37,6 +37,8 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
