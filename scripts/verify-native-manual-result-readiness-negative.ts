@@ -1580,9 +1580,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-wrong-output-video-status-evidence",
     candidatePath: passedWithWrongOutputVideoStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native video evidence must pull screenrecord to docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
+    expectedError:
+      /candidate passed case video status evidence must pull screenrecord to docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export-screenrecord-status\.txt docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualWrongOutputVideoStatusFixture(passedWithWrongOutputVideoStatusCandidatePath);
@@ -1591,9 +1590,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-serial-mismatch-video-status-evidence",
     candidatePath: passedWithSerialMismatchVideoStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native video evidence must use the same online adb device serial for screenrecord docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
+    expectedError:
+      /candidate passed case video status evidence must use the same online adb device serial for screenrecord: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export-screenrecord-status\.txt docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualSerialMismatchVideoStatusFixture(passedWithSerialMismatchVideoStatusCandidatePath);
@@ -1602,9 +1600,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence",
     candidatePath: passedWithPullSerialMismatchVideoStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native video evidence must use the same adb serial for screenrecord and pull docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
+    expectedError:
+      /candidate passed case video status evidence must use the same adb serial for screenrecord and pull: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export-screenrecord-status\.txt docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualPullSerialMismatchVideoStatusFixture(passedWithPullSerialMismatchVideoStatusCandidatePath);
@@ -1613,9 +1610,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-stale-video-status-evidence",
     candidatePath: passedWithStaleVideoStatusCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed native video evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
+    expectedError:
+      /candidate passed case video status evidence must record outputSha256: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export-screenrecord-status\.txt docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualStaleVideoStatusFixture(passedWithStaleVideoStatusCandidatePath);

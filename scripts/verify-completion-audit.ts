@@ -12978,7 +12978,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-output-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must pull screenrecord/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with wrong output video status evidence",
 );
@@ -12986,7 +12986,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-serial-mismatch-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must use the same online adb device serial/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with serial mismatch video status evidence",
 );
@@ -12994,7 +12994,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must use the same adb serial for screenrecord and pull/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with pull serial mismatch video status evidence",
 );
@@ -13002,7 +13002,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must record outputSha256/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with stale video status evidence",
 );
@@ -14314,7 +14314,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-output-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must pull screenrecord/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with wrong output video status evidence",
 );
@@ -14322,7 +14322,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-serial-mismatch-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must use the same online adb device serial/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with serial mismatch video status evidence",
 );
@@ -14330,7 +14330,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-pull-serial-mismatch-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must use the same adb serial for screenrecord and pull/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with pull serial mismatch video status evidence",
 );
@@ -14338,7 +14338,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-video-status-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed case video status evidence must record outputSha256/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with stale video status evidence",
 );

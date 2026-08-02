@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T08:44:33.170Z",
+  "generatedAt": "2026-08-02T08:53:32.000Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "8895036a8d1d3e5ceb9600cdd1cb444079f344f7a67d34d707d165e4e1f8e6d1"
+      "sha256": "b16333f0d9015d110ecdeace02c1bbeb8c6fd623d1722c9dba540843c3fc70b3"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "933c00fc287043494b5a2d38ed4ed7ebef787ff949a1e007491ab568d717c108"
+      "sha256": "284e8f2a47144b21d7ce953767e5a0ece6f4b6fc13239455a844bf1dc9d63fda"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -2091,20 +2091,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-wrong-output-video-status-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed case video status evidence must pull screenrecord to docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export-screenrecord-status\\.txt docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "candidate passed case video status evidence must pull screenrecord to docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4: native-runtime-responsiveness docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -2114,20 +2114,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-serial-mismatch-video-status-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed case video status evidence must use the same online adb device serial for screenrecord: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export-screenrecord-status\\.txt docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "candidate passed case video status evidence must use the same online adb device serial for screenrecord: native-runtime-responsiveness docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -2137,20 +2137,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-pull-serial-mismatch-video-status-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed case video status evidence must use the same adb serial for screenrecord and pull: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export-screenrecord-status\\.txt docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "candidate passed case video status evidence must use the same adb serial for screenrecord and pull: native-runtime-responsiveness docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
@@ -2160,20 +2160,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-stale-video-status-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed case video status evidence must record outputSha256: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export-screenrecord-status\\.txt docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "candidate passed case video status evidence must record outputSha256: native-runtime-responsiveness docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

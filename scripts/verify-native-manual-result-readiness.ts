@@ -814,6 +814,32 @@ const screenshotCommandWritesPath = (value: string, evidencePath: string) =>
       const outputPath = line.match(/>\s+(.+)$/)?.[1]?.trim();
       return outputPath === evidencePath || outputPath === path.join(process.cwd(), evidencePath);
     });
+const pullCommandWritesPath = (value: string, evidencePath: string) =>
+  value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .some((line) => {
+      if (!line.startsWith("$") || !/\bpull\b/.test(line)) {
+        return false;
+      }
+      const parts = line.split(/\s+/);
+      const outputPath = parts.at(-1);
+      return outputPath === evidencePath || outputPath === path.join(process.cwd(), evidencePath);
+    });
+const screenrecordCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /\bshell\s+screenrecord\b/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+screenrecord\b/)?.[1] ?? null;
+};
+const screenrecordPullCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /\bpull\b/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+pull\b/)?.[1] ?? null;
+};
 const captureCommandCaseId = (command: string) => command.match(/\bCASE_ID=([^\s]+)/)?.[1] ?? "";
 const captureCommandLabel = (command: string) => command.match(/\bCAPTURE_LABEL=([^\s]+)/)?.[1] ?? "";
 const captureCommandNeedsVideo = (command: string) => /\bCAPTURE_VIDEO=1\b/.test(command);
@@ -821,6 +847,8 @@ const captureArtifactStem = (caseId: string, label: string) =>
   caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
 const caseScreenshotStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
+const caseVideoStatusPath = (evidencePath: string) =>
+  `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
 const captureCommandExpectedScreenshotArtifacts = (command: string) => {
   const caseId = captureCommandCaseId(command);
   const label = captureCommandLabel(command);
@@ -832,6 +860,19 @@ const captureCommandExpectedScreenshotArtifacts = (command: string) => {
     caseId,
     mediaPath,
     statusPath: caseScreenshotStatusPath(mediaPath),
+  };
+};
+const captureCommandExpectedVideoArtifacts = (command: string) => {
+  const caseId = captureCommandCaseId(command);
+  const label = captureCommandLabel(command);
+  if (!caseId || !label || !captureCommandNeedsVideo(command)) {
+    return null;
+  }
+  const mediaPath = `${DEVICE_EVIDENCE_DIR}/${captureArtifactStem(caseId, label)}.mp4`;
+  return {
+    caseId,
+    mediaPath,
+    statusPath: caseVideoStatusPath(mediaPath),
   };
 };
 const baseOnlineAdbDeviceSerials = () => {
@@ -858,6 +899,38 @@ const caseScreenshotStatusError = (statusText: string, mediaPath: string, online
   }
   if (onlineSerials && !onlineSerials.includes(serial)) {
     return "must use the same online adb device serial";
+  }
+  return outputFingerprintError(statusText, mediaPath);
+};
+const caseVideoStatusError = (statusText: string, mediaPath: string, onlineSerials: string[] | null) => {
+  if (!/\bshell\s+screenrecord\b/.test(statusText)) {
+    return "must include adb screenrecord command";
+  }
+  if (!/\bpull\b/.test(statusText)) {
+    return "must include adb pull command";
+  }
+  if (!/exitCode=0/.test(statusText)) {
+    return "must include successful adb screenrecord exitCode";
+  }
+  if (!/pullExitCode=0/.test(statusText)) {
+    return "must include successful adb pull exitCode";
+  }
+  if (!pullCommandWritesPath(statusText, mediaPath)) {
+    return `must pull screenrecord to ${mediaPath}`;
+  }
+  const recordSerial = screenrecordCommandSerial(statusText);
+  if (!recordSerial) {
+    return "must include adb screenrecord serial";
+  }
+  if (onlineSerials && !onlineSerials.includes(recordSerial)) {
+    return "must use the same online adb device serial for screenrecord";
+  }
+  const pullSerial = screenrecordPullCommandSerial(statusText);
+  if (!pullSerial) {
+    return "must include adb pull serial";
+  }
+  if (pullSerial !== recordSerial) {
+    return "must use the same adb serial for screenrecord and pull";
   }
   return outputFingerprintError(statusText, mediaPath);
 };
@@ -900,6 +973,43 @@ const findPassedResultsWithInvalidCaseScreenshotStatus = (candidateResults: Manu
         return [];
       }
       const reason = caseScreenshotStatusError(
+        readFileSync(absoluteStatusPath, "utf8"),
+        expectedArtifacts.mediaPath,
+        onlineSerials,
+      );
+      return reason
+        ? [{
+          caseId: result.caseId,
+          statusPath: expectedArtifacts.statusPath,
+          evidencePath: expectedArtifacts.mediaPath,
+          reason,
+        }]
+        : [];
+    });
+  });
+};
+const findPassedResultsWithInvalidCaseVideoStatus = (candidateResults: ManualResultCandidate) => {
+  const onlineSerials = baseOnlineAdbDeviceSerials();
+  return candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const evidence = new Set(result.evidence);
+    return (result.captureCommands ?? []).flatMap((command) => {
+      const expectedArtifacts = captureCommandExpectedVideoArtifacts(command);
+      if (
+        !expectedArtifacts ||
+        expectedArtifacts.caseId !== result.caseId ||
+        !evidence.has(expectedArtifacts.mediaPath) ||
+        !evidence.has(expectedArtifacts.statusPath)
+      ) {
+        return [];
+      }
+      const absoluteStatusPath = path.join(process.cwd(), expectedArtifacts.statusPath);
+      if (!existsSync(absoluteStatusPath) || !statSync(absoluteStatusPath).isFile()) {
+        return [];
+      }
+      const reason = caseVideoStatusError(
         readFileSync(absoluteStatusPath, "utf8"),
         expectedArtifacts.mediaPath,
         onlineSerials,
@@ -1051,6 +1161,7 @@ const writeReport = (
       passedForegroundEvidenceValid: null,
       passedBaseScreenshotStatusCurrent: null,
       passedCaseScreenshotStatusValid: null,
+      passedCaseVideoStatusValid: null,
       passedBaseUiHierarchyStatusCurrent: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
@@ -1118,6 +1229,7 @@ const candidateChecks: Record<string, boolean | null> = {
   passedForegroundEvidenceValid: false,
   passedBaseScreenshotStatusCurrent: false,
   passedCaseScreenshotStatusValid: false,
+  passedCaseVideoStatusValid: false,
   passedBaseUiHierarchyStatusCurrent: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
@@ -1353,6 +1465,20 @@ if (passedResultsWithInvalidCaseScreenshotStatus.length > 0) {
   );
 }
 candidateChecks.passedCaseScreenshotStatusValid = true;
+
+const passedResultsWithInvalidCaseVideoStatus = findPassedResultsWithInvalidCaseVideoStatus(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidCaseVideoStatus.length > 0) {
+  const firstInvalid = passedResultsWithInvalidCaseVideoStatus[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed case video status evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.evidencePath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedCaseVideoStatusValid = true;
 
 const passedResultsWithInvalidBaseUiHierarchyStatus = findPassedResultsWithInvalidBaseUiHierarchyStatus(
   candidateRecord as ManualResultCandidate,
