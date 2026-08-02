@@ -193,8 +193,12 @@ const nonObjectResultEntryCandidatePath = path.join(TEMP_DIR, "non-object-result
 const missingResultCaseIdCandidatePath = path.join(TEMP_DIR, "missing-result-case-id-candidate.json");
 const invalidResultStatusCandidatePath = path.join(TEMP_DIR, "invalid-result-status-candidate.json");
 const missingResultBlockerCoverageCandidatePath = path.join(TEMP_DIR, "missing-result-blocker-coverage-candidate.json");
+const emptyResultBlockerCoverageCandidatePath = path.join(TEMP_DIR, "empty-result-blocker-coverage-candidate.json");
+const nonStringResultBlockerCoverageCandidatePath = path.join(TEMP_DIR, "non-string-result-blocker-coverage-candidate.json");
 const missingResultObservationsCandidatePath = path.join(TEMP_DIR, "missing-result-observations-candidate.json");
+const nonStringResultObservationsCandidatePath = path.join(TEMP_DIR, "non-string-result-observations-candidate.json");
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
+const nonArrayResultEvidenceCandidatePath = path.join(TEMP_DIR, "non-array-result-evidence-candidate.json");
 const wrongCompletionBlockerCoverageCandidatePath = path.join(TEMP_DIR, "wrong-completion-blocker-coverage-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
@@ -779,12 +783,45 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-empty-result-blocker-coverage",
+    candidatePath: emptyResultBlockerCoverageCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed/,
+    prepare: () => {
+      writeMalformedResultFixture(emptyResultBlockerCoverageCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).completionBlockersCoveredWhenPassed = [];
+      });
+    },
+  },
+  {
+    id: "reject-non-string-result-blocker-coverage",
+    candidatePath: nonStringResultBlockerCoverageCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed/,
+    prepare: () => {
+      writeMalformedResultFixture(nonStringResultBlockerCoverageCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).completionBlockersCoveredWhenPassed = [
+          "导入拼豆图纸并自动识别数量",
+          35,
+        ];
+      });
+    },
+  },
+  {
     id: "reject-missing-result-observations",
     candidatePath: missingResultObservationsCandidatePath,
     expectedError: /candidate result native-pattern-generated-grid must include observations/,
     prepare: () => {
       writeMalformedResultFixture(missingResultObservationsCandidatePath, (results) => {
         delete (results[0] as Record<string, unknown>).observations;
+      });
+    },
+  },
+  {
+    id: "reject-non-string-result-observations",
+    candidatePath: nonStringResultObservationsCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include observations/,
+    prepare: () => {
+      writeMalformedResultFixture(nonStringResultObservationsCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).observations = ["blocked"];
       });
     },
   },
@@ -820,6 +857,16 @@ const negativeCases: NegativeCase[] = [
           2,
         )}\n`,
       );
+    },
+  },
+  {
+    id: "reject-non-array-result-evidence",
+    candidatePath: nonArrayResultEvidenceCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include evidence paths/,
+    prepare: () => {
+      writeMalformedResultFixture(nonArrayResultEvidenceCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).evidence = "docs/test-cases/native-manual-runbook.md";
+      });
     },
   },
   {

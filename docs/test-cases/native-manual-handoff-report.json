@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T03:47:56.151Z",
+  "generatedAt": "2026-08-02T03:57:18.391Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "3daf73b1e4eca04ede8cafea5573f290ab45c308c37fe6042cf6ebd5d9471151"
+      "sha256": "af037942b82a4b68957964317fb7216675721beff349366080e7ca5b89bf633f"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "cb2b7c7d862c7db241b82facd8fa59d8dec4b80c890440d901c50ea9f5d800c6"
+      "sha256": "627c6e52d898a6c733c19b70b2c2740342fd3f20766fc521584047f80508389b"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -63,7 +63,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "c2938f471fc7ee16abe2b6e4d826d5fe4559f5c29fd4379124c8c1025177de0c"
+      "sha256": "408d767e0a1474667b743f494d7d7fdc8606d77d3cdc6cc6a42e0539b19060c2"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "39a010a8f82c901f75cfbe92550874bc7c215286a7b079d83dc0f8b9b3d52216"
+      "sha256": "9255522183f852cc7ddfbe8faa82c25e234b9991db9798c22e05efb2149d2a0e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -454,8 +454,12 @@
       "reject-missing-result-case-id",
       "reject-invalid-result-status",
       "reject-missing-result-blocker-coverage",
+      "reject-empty-result-blocker-coverage",
+      "reject-non-string-result-blocker-coverage",
       "reject-missing-result-observations",
+      "reject-non-string-result-observations",
       "reject-malformed-result-object",
+      "reject-non-array-result-evidence",
       "reject-wrong-completion-blocker-coverage",
       "reject-pending-only-candidate",
       "block-valid-shaped-candidate-while-queue-has-missing-evidence",
