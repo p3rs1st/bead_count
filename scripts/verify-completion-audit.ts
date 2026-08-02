@@ -1206,6 +1206,8 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
 const expectedNativeManualCaptureCommandAssertions = [
