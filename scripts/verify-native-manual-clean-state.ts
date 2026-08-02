@@ -65,6 +65,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",

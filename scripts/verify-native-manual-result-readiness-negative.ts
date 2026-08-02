@@ -205,6 +205,8 @@ const buildSourceSnapshots = () =>
     "scripts/verify-native-manual-result-readiness-negative.ts",
     "scripts/verify-native-manual-result-readiness.ts",
     "scripts/verify-manual-plan.ts",
+    "scripts/nativeManualCaptureProvenance.ts",
+    "scripts/nativeManualMediaEvidence.ts",
     "scripts/nativeManualSerialMismatchFixture.ts",
     "docs/test-cases/manual-native-results.json",
     "docs/test-cases/manual-native-results.template.json",

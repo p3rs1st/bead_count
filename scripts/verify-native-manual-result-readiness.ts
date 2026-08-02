@@ -119,6 +119,8 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "scripts/verify-manual-plan.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.json",
