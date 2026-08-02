@@ -1389,8 +1389,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-serial-mismatched-capture-evidence",
     candidatePath: passedWithSerialMismatchCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed capture evidence must use the same adb serial for media and foreground/,
+    expectedError:
+      /candidate passed capture evidence must use the same adb serial for media and foreground: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-focus\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-activity-top\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualSerialMismatchFixture(passedWithSerialMismatchCandidatePath);

@@ -12832,7 +12832,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-serial-mismatched-capture-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed capture evidence must use the same adb serial for media and foreground/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover passed capture evidence with mismatched adb serials",
 );
@@ -14168,7 +14170,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-serial-mismatched-capture-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed capture evidence must use the same adb serial for media and foreground/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover passed capture evidence with mismatched adb serials",
 );

@@ -848,6 +848,11 @@ const passedForegroundEvidenceError = (focusText: string, activityText: string) 
   }
   return null;
 };
+const foregroundEvidenceSerial = (focusText: string, activityText: string) => {
+  const focusSerial = focusText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+window\b/)?.[1] ?? null;
+  const activitySerial = activityText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+activity\s+top\b/)?.[1] ?? null;
+  return focusSerial && activitySerial && focusSerial === activitySerial ? focusSerial : null;
+};
 const findPassedResultsWithInvalidForegroundEvidence = (candidateResults: ManualResultCandidate) =>
   candidateResults.results.flatMap((result) => {
     if (result.status !== "passed") {
@@ -1033,6 +1038,56 @@ const caseVideoStatusError = (statusText: string, mediaPath: string, onlineSeria
   }
   return outputFingerprintError(statusText, mediaPath);
 };
+const statusMediaSerial = (statusText: string, mediaPath: string) =>
+  mediaPath.endsWith(".mp4") ? screenrecordCommandSerial(statusText) : screenshotCommandSerial(statusText);
+const findPassedResultsWithMismatchedCaptureForegroundSerial = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const evidence = new Set(result.evidence);
+    return (result.captureCommands ?? []).flatMap((command) => {
+      const expectedArtifacts =
+        captureCommandExpectedVideoArtifacts(command) ?? captureCommandExpectedScreenshotArtifacts(command);
+      if (!expectedArtifacts || expectedArtifacts.caseId !== result.caseId) {
+        return [];
+      }
+      const foregroundStemPath = expectedArtifacts.mediaPath.slice(0, -path.extname(expectedArtifacts.mediaPath).length);
+      const focusPath = `${foregroundStemPath}-focus.txt`;
+      const activityPath = `${foregroundStemPath}-activity-top.txt`;
+      if (!evidence.has(expectedArtifacts.statusPath) || !evidence.has(focusPath) || !evidence.has(activityPath)) {
+        return [];
+      }
+      const absoluteStatusPath = path.join(process.cwd(), expectedArtifacts.statusPath);
+      const absoluteFocusPath = path.join(process.cwd(), focusPath);
+      const absoluteActivityPath = path.join(process.cwd(), activityPath);
+      if (
+        !existsSync(absoluteStatusPath) ||
+        !statSync(absoluteStatusPath).isFile() ||
+        !existsSync(absoluteFocusPath) ||
+        !statSync(absoluteFocusPath).isFile() ||
+        !existsSync(absoluteActivityPath) ||
+        !statSync(absoluteActivityPath).isFile()
+      ) {
+        return [];
+      }
+      const mediaSerial = statusMediaSerial(readFileSync(absoluteStatusPath, "utf8"), expectedArtifacts.mediaPath);
+      const foregroundSerial = foregroundEvidenceSerial(
+        readFileSync(absoluteFocusPath, "utf8"),
+        readFileSync(absoluteActivityPath, "utf8"),
+      );
+      return mediaSerial && foregroundSerial && mediaSerial !== foregroundSerial
+        ? [{
+          caseId: result.caseId,
+          statusPath: expectedArtifacts.statusPath,
+          focusPath,
+          activityPath,
+          mediaSerial,
+          foregroundSerial,
+        }]
+        : [];
+    });
+  });
 const findPassedResultsWithInvalidBaseScreenshotStatus = (candidateResults: ManualResultCandidate) =>
   candidateResults.results.flatMap((result) => {
     if (result.status !== "passed") {
@@ -1345,6 +1400,17 @@ if (passedResultsWithInvalidCaseVideoStatus.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed case video status evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.evidencePath}`,
+  );
+}
+
+const passedResultsWithMismatchedCaptureForegroundSerial = findPassedResultsWithMismatchedCaptureForegroundSerial(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithMismatchedCaptureForegroundSerial.length > 0) {
+  const firstInvalid = passedResultsWithMismatchedCaptureForegroundSerial[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed capture evidence must use the same adb serial for media and foreground: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.focusPath} ${firstInvalid.activityPath}`,
   );
 }
 

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T08:54:14.685Z",
+  "generatedAt": "2026-08-02T09:04:36.386Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "15bdcf0ebf76cf7b2c0321d52c5fa49772222c3fcb38085854e8b106f0b2921a"
+      "sha256": "873c0b3f0e0f922c37a511fd5c6e48415fd2b9abec03514ef4994e6dcbbd07f6"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "d5a3c3d68a8f7247abebed8d1988e089fcbca64c525469a74ae953abaec21000"
+      "sha256": "71497ef57bb67261a80a6f4c549f7803901e6fc3cdcc29dfb3e318929579bb05"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -1772,21 +1772,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-serial-mismatch-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed capture evidence must use the same adb serial for media and foreground: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-screenshot-status\\.txt docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-focus\\.txt docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-activity-top\\.txt",
+      "matchedError": "candidate passed capture evidence must use the same adb serial for media and foreground: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true
