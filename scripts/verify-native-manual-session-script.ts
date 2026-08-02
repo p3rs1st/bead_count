@@ -35,6 +35,14 @@ type NextActionsReport = {
       status: string;
       detail: string;
       recommendedAdbCommand: string;
+      rerunGate: {
+        status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+        shouldRepeatBlockedNativeAttempts: boolean;
+        hasOnlineAdbDevice: boolean;
+        hasHardwareAcceleratedEmulator: boolean;
+        acceptableNewSignals: string[];
+        reason: string;
+      };
     },
     {
       phase: "prepare-device";
@@ -218,6 +226,7 @@ const assertions = [
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
   "generated session shell prints current device-readiness blocker statuses in plan mode",
+  "generated session shell prints the native rerun gate in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -329,6 +338,11 @@ assert.equal(
   "session script must preserve current app launch blocker state",
 );
 assert.equal(nextActionsReport.recommendedSequence[0].phase, "connect-target", "session script connect phase changed");
+assert.equal(
+  nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "session script must preserve the blocked native rerun gate from next-actions",
+);
 assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "session script prepare phase changed");
 assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");
 assert.equal(nextActionsReport.recommendedSequence[3].phase, "record-and-apply-results", "session script finalization phase changed");
@@ -385,6 +399,7 @@ const deviceReadinessSummary = {
   preflightCommand: nextActionsReport.recommendedSession.preflightCommand,
   captureDeviceEvidenceGate: capturePhase.deviceEvidenceGate,
   captureDeviceEvidenceReadyCheck: capturePhase.deviceEvidenceReadyCheck,
+  rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
 };
 const resultEntrySummary = {
   status: resultEntryChecklistReport.status,
@@ -602,6 +617,9 @@ const sessionLines = [
   `  echo "Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}"`,
   `  echo "App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}"`,
   `  echo "Device-readiness blockers: device_evidence=${deviceReadinessSummary.deviceEvidenceStatus}, fixture_staging=${deviceReadinessSummary.fixtureStagingStatus}, app_launch=${deviceReadinessSummary.appLaunchPrepStatus}"`,
+  `  echo "Native rerun gate: ${deviceReadinessSummary.rerunGate.status}"`,
+  `  echo "Repeat blocked native attempts: ${String(deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}"`,
+  `  echo "Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}"`,
   `  echo "Session preflight gate: ${deviceReadinessSummary.preflightCommand}"`,
   `  echo "Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}"`,
   `  echo "Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}"`,
@@ -758,6 +776,9 @@ assert(
     dryRun.stdout.includes(
       `Device-readiness blockers: device_evidence=${deviceReadinessSummary.deviceEvidenceStatus}, fixture_staging=${deviceReadinessSummary.fixtureStagingStatus}, app_launch=${deviceReadinessSummary.appLaunchPrepStatus}`,
     ) &&
+    dryRun.stdout.includes(`Native rerun gate: ${deviceReadinessSummary.rerunGate.status}`) &&
+    dryRun.stdout.includes(`Repeat blocked native attempts: ${String(deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}`) &&
+    dryRun.stdout.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`) &&
     dryRun.stdout.includes(`Session preflight gate: ${deviceReadinessSummary.preflightCommand}`) &&
     dryRun.stdout.includes(`Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}`) &&
     dryRun.stdout.includes(`Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}`) &&

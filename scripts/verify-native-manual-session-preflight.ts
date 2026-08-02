@@ -54,6 +54,22 @@ type NextActionsReport = {
     };
     limitation: string;
   };
+  recommendedSequence: [
+    {
+      phase: "connect-target";
+      rerunGate: NativeRerunGate;
+    },
+    ...unknown[],
+  ];
+};
+
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
 };
 
 type SessionScriptReport = {
@@ -104,6 +120,9 @@ type SessionScriptReport = {
     defaultCandidateExists: boolean;
   };
   resultEntryCompletionBoundary: CompletionBoundary;
+  deviceReadinessSummary: {
+    rerunGate: NativeRerunGate;
+  };
   parserNegativeChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -306,6 +325,7 @@ const sourceSnapshotPaths = [
 ] as const;
 const assertions = [
   "device session preflight records current adb online-device state",
+  "device session preflight preserves the blocked native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
@@ -455,6 +475,16 @@ assert.match(
   "session preflight requires a concrete sha256 app source fingerprint",
 );
 assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
+assert.deepEqual(
+  sessionScriptReport.deviceReadinessSummary.rerunGate,
+  nextActionsReport.recommendedSequence[0].rerunGate,
+  "session preflight requires the session script rerun gate to mirror next-actions",
+);
+assert.equal(
+  sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "session preflight must preserve the blocked native rerun gate",
+);
 assert.equal(
   sessionScriptReport.resultEntrySummary.status,
   nextActionsReport.status,
@@ -894,6 +924,7 @@ const report = {
       caseCount: nextActionsReport.totals.caseCount,
       captureCommandCount: nextActionsReport.totals.captureCommandCount,
       missingEvidence: nextActionsReport.totals.missingEvidence,
+      rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
     },
     sessionScript: {
       file: sessionScriptReport.script.file,
@@ -907,6 +938,7 @@ const report = {
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
+      rerunGate: sessionScriptReport.deviceReadinessSummary.rerunGate,
       resultEntrySummary: sessionScriptReport.resultEntrySummary,
       parserNegativeChecks: sessionScriptReport.parserNegativeChecks.map((check) => ({
         name: check.name,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T22:51:39.849Z",
+  "generatedAt": "2026-08-02T23:04:07.410Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "367a3063a0b90cb7a59aad7c656acb5686db5000b5163a51a194a9264b912a29"
+      "sha256": "92c476c2e9965ba5ca68f16d1e383f7c61d20c7be8eaae48853396b1a6c68a3e"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "77a0e04ba3a26fa6aa1c34c097fcf858b684d2cc7b2e4e14f4268ae39b4fd5a3"
+      "sha256": "dcc38584671b94c3bc1b77926cf0833a51ea1beecc6a0b66ed52386a6b8762ce"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "8012f57362f8c1472d548e671f54dc369a238a3b579dfdec7446400dcc0eaddd"
+      "sha256": "b72e824fbb2f1c29fa402cf4803316e1276e1ad3a63cdf9c9eee92492770f48c"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "0ead405f14d03a2019af26410f65895b137b371908536f9469179477e865f31d"
+      "sha256": "cdc54fa6ec4696fa5cfbeac6e4626eb72e5a349f57ea58efb94869ae7661739d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "03654fcb65d37025c8e253dd69226002d2bed2ebb14c08d7ded2de18c7b16f39"
+      "sha256": "35ac40a0c3d90c0d14b03c0ebb2cd15ef3e32431619bf76eb6c9839d7d7cbdd3"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "d8896ab9c540481bf3e1cfb832613e985e2b0cfd014f5ad2a7c916fa865377ae"
+      "sha256": "1e22cded228a0913e3440138200c49dc0d81d1e4b49b128f7b168b80ca71a547"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "ef981af2afc0a920a556d156314e5705fbabf0b142698194afb69f284a0446bd"
+      "sha256": "66a81a22f98f25de4a04a1503d13d4dca9bc8c3e288377725a45e3815ad84ea2"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b2432414e74bb7ec79009f251bc8ac71fa83bfc20fb2f042b12bb425f518aeef"
+      "sha256": "f19b284b89e91b1a58f27be8dfe95a9bbf1d6022c5f941295b36d6d4beb4559d"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3313e0c288fcd1fdca11fb1a88a93372a2fa0ab060d1c6c65d0f02d85638b363"
+      "sha256": "8c82a29acb8c71bc42adea8d28bc5f8e1c64fd547f3d771c94f193385fafcac3"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "b4db49b0ab91beb1cb867c59114faa0331bbbf9cba9ef304a09c8f07fba0d79a"
+      "sha256": "7273431063b6474d5b25c72e3b03b56123c62fd81ac532dda25724685c028952"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "5de5c716d1b9307cdd231248d9db4a98b2702f4240080654c858420c07b572f8"
+      "sha256": "7688f46a2f1397ab20f8c2998ed6d925c29063c178e5d9e1ede92889f7487a9e"
     }
   ],
   "passed": true,
@@ -505,12 +505,24 @@
       "status": "missing_native_manual_evidence",
       "caseCount": 8,
       "captureCommandCount": 31,
-      "missingEvidence": 270
+      "missingEvidence": 270,
+      "rerunGate": {
+        "status": "blocked_until_new_native_target_signal",
+        "shouldRepeatBlockedNativeAttempts": false,
+        "hasOnlineAdbDevice": false,
+        "hasHardwareAcceleratedEmulator": false,
+        "acceptableNewSignals": [
+          "An adb device reports state=device and can launch the app UI.",
+          "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+          "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+        ],
+        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+      }
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "8012f57362f8c1472d548e671f54dc369a238a3b579dfdec7446400dcc0eaddd",
-      "lineCount": 399,
+      "sha256": "b72e824fbb2f1c29fa402cf4803316e1276e1ad3a63cdf9c9eee92492770f48c",
+      "lineCount": 402,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -539,6 +551,18 @@
       "prepareCommandCount": 5,
       "captureCommandCount": 31,
       "finalizationCommandCount": 9,
+      "rerunGate": {
+        "status": "blocked_until_new_native_target_signal",
+        "shouldRepeatBlockedNativeAttempts": false,
+        "hasOnlineAdbDevice": false,
+        "hasHardwareAcceleratedEmulator": false,
+        "acceptableNewSignals": [
+          "An adb device reports state=device and can launch the app UI.",
+          "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+          "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+        ],
+        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+      },
       "resultEntrySummary": {
         "status": "missing_native_manual_evidence",
         "caseCount": 8,
@@ -642,6 +666,7 @@
   "nextAction": "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture.",
   "assertions": [
     "device session preflight records current adb online-device state",
+    "device session preflight preserves the blocked native rerun gate from the generated session plan",
     "device session preflight requires the phase-gated session shell file and capture helper gates",
     "device session preflight requires session parser negative checks before device execution",
     "device session preflight verifies the APK and local fixture inputs exist before device execution",

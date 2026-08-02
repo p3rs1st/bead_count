@@ -1353,6 +1353,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
   "generated session shell prints current device-readiness blocker statuses in plan mode",
+  "generated session shell prints the native rerun gate in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -1375,6 +1376,7 @@ const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight records current adb online-device state",
+  "device session preflight preserves the blocked native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
@@ -5594,6 +5596,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     preflightCommand: string;
     captureDeviceEvidenceGate: string;
     captureDeviceEvidenceReadyCheck: string;
+    rerunGate: NativeRerunGate;
   };
   resultEntrySummary: {
     status: string;
@@ -5816,6 +5819,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
       caseCount: number;
       captureCommandCount: number;
       missingEvidence: number;
+      rerunGate: NativeRerunGate;
     };
     sessionScript: {
       file: string;
@@ -5837,6 +5841,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
       prepareCommandCount: number;
       captureCommandCount: number;
       finalizationCommandCount: number;
+      rerunGate: NativeRerunGate;
       resultEntrySummary: {
         status: string;
         caseCount: number;
@@ -12170,8 +12175,14 @@ assert.deepEqual(
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     captureDeviceEvidenceGate: nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
     captureDeviceEvidenceReadyCheck: nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
+    rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   },
   "native manual session script device-readiness summary must mirror next-actions and capture-helper gates",
+);
+assert.equal(
+  nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual session script must preserve the blocked native rerun gate",
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.resultEntrySummary,
@@ -12250,6 +12261,11 @@ assert(
     nativeManualSessionScript.includes(
       `Device-readiness blockers: device_evidence=${nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus}, fixture_staging=${nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus}, app_launch=${nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus}`,
     ) &&
+    nativeManualSessionScript.includes(`Native rerun gate: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.status}`) &&
+    nativeManualSessionScript.includes(
+      `Repeat blocked native attempts: ${String(nativeManualNextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ) &&
+    nativeManualSessionScript.includes(`Native rerun gate reason: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.reason}`) &&
     nativeManualSessionScript.includes(`Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`) &&
     nativeManualSessionScript.includes(`Capture device-evidence gate: ${nativeManualCaptureCommandsReport.script.deviceEvidenceGate}`) &&
     nativeManualSessionScript.includes(
@@ -12301,6 +12317,15 @@ assert(
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Device-readiness blockers: device_evidence=${nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus}, fixture_staging=${nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus}, app_launch=${nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Native rerun gate: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.status}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Repeat blocked native attempts: ${String(nativeManualNextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Native rerun gate reason: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.reason}`,
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`,
@@ -12786,6 +12811,7 @@ assert.deepEqual(
     caseCount: nativeManualNextActionsReport.totals.caseCount,
     captureCommandCount: nativeManualNextActionsReport.totals.captureCommandCount,
     missingEvidence: nativeManualNextActionsReport.totals.missingEvidence,
+    rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   },
   "native manual session preflight next-action summary must mirror next-actions report",
 );
@@ -12803,6 +12829,7 @@ assert.deepEqual(
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
+    rerunGate: nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate,
     resultEntrySummary: nativeManualSessionScriptReport.resultEntrySummary,
     parserNegativeChecks: nativeManualSessionScriptReport.parserNegativeChecks.map((check) => ({
       name: check.name,
