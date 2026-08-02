@@ -1650,8 +1650,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-invalid-device-props-evidence",
     candidatePath: passedWithInvalidDevicePropsCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed base device evidence must include non-placeholder manufacturer/,
+    expectedError:
+      /candidate passed base device props evidence must include non-placeholder manufacturer: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/device-props\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualInvalidDevicePropsFixture(passedWithInvalidDevicePropsCandidatePath);

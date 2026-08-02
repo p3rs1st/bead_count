@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T07:29:39.603Z",
+  "generatedAt": "2026-08-02T07:40:50.609Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "1704c80aff530f4538f14f7c755531e78754bdbead8c554c09edcfaa7a8468ae"
+      "sha256": "a2fb3247d31e0aa2f2fac40a1c221ca6be9a4c41c1c4009260633a12be25f18f"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "68e035d2c483db8820210f62250a0a86681f640fe15e728fbeb6eab933745896"
+      "sha256": "bc2e2c935a15e0f2cc4223912db7eee7e59df12bb67b199f5a9b1531f8856915"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -2298,20 +2298,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-invalid-device-props-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed base device props evidence must include non-placeholder manufacturer: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/device-props\\.txt",
+      "matchedError": "candidate passed base device props evidence must include non-placeholder manufacturer: native-runtime-responsiveness docs/test-cases/native-device-evidence/device-props.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

@@ -613,6 +613,51 @@ const findPassedResultsWithInvalidEvidenceReviewedSummary = (candidateResults: M
     const reason = passedNotesEvidenceReviewedSummaryError(notesText);
     return reason ? [{ caseId: result.caseId, notesPath, reason }] : [];
   });
+const commandStdoutLines = (value: string) => {
+  const lines = value.split(/\r?\n/);
+  const stdoutIndex = lines.findIndex((line) => line.trim() === "stdout:");
+  const stderrIndex = lines.findIndex((line, index) => index > stdoutIndex && line.trim() === "stderr:");
+  if (stdoutIndex === -1 || stderrIndex === -1) {
+    return [];
+  }
+  return lines.slice(stdoutIndex + 1, stderrIndex).map((line) => line.trim()).filter(Boolean);
+};
+const passedBaseDevicePropsError = (devicePropsText: string) => {
+  if (!/getprop ro\.product\.manufacturer/.test(devicePropsText)) {
+    return "must include device getprop command";
+  }
+  if (!/exitCode=0/.test(devicePropsText)) {
+    return "must include successful device getprop exitCode";
+  }
+  const props = commandStdoutLines(devicePropsText);
+  if (props.length < 5) {
+    return "must include manufacturer, model, OS, SDK, and ABI";
+  }
+  if (!/^\d+$/.test(props[3])) {
+    return "must include numeric Android SDK";
+  }
+  const propLabels = ["manufacturer", "model", "OS", "SDK", "ABI"];
+  const placeholderIndex = props
+    .slice(0, 5)
+    .findIndex((value) => /^(unknown|null|undefined|n\/a|na|-|todo)$/i.test(value));
+  return placeholderIndex >= 0 ? `must include non-placeholder ${propLabels[placeholderIndex]}` : null;
+};
+const findPassedResultsWithInvalidBaseDeviceProps = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const evidencePath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
+    if (!result.evidence.includes(evidencePath)) {
+      return [];
+    }
+    const absolutePath = path.join(process.cwd(), evidencePath);
+    if (!existsSync(absolutePath) || !statSync(absolutePath).isFile()) {
+      return [];
+    }
+    const reason = passedBaseDevicePropsError(readFileSync(absolutePath, "utf8"));
+    return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
+  });
 
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
@@ -726,6 +771,7 @@ const writeReport = (
       passedNotesReviewedEvidenceDeclared: null,
       passedNotesAppSourceFingerprintCurrent: null,
       passedNotesEvidenceReviewedSummaryComplete: null,
+      passedBaseDevicePropsValid: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
@@ -786,6 +832,7 @@ const candidateChecks: Record<string, boolean | null> = {
   passedNotesReviewedEvidenceDeclared: false,
   passedNotesAppSourceFingerprintCurrent: false,
   passedNotesEvidenceReviewedSummaryComplete: false,
+  passedBaseDevicePropsValid: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
   queueEvidenceComplete,
@@ -936,6 +983,20 @@ if (passedResultsWithInvalidEvidenceReviewedSummary.length > 0) {
   );
 }
 candidateChecks.passedNotesEvidenceReviewedSummaryComplete = true;
+
+const passedResultsWithInvalidBaseDeviceProps = findPassedResultsWithInvalidBaseDeviceProps(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidBaseDeviceProps.length > 0) {
+  const firstInvalid = passedResultsWithInvalidBaseDeviceProps[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed base device props evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedBaseDevicePropsValid = true;
 
 const validation = spawnSync("npm", ["run", "test:manual-plan"], {
   cwd: process.cwd(),
