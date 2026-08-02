@@ -2083,6 +2083,9 @@ const expectedNativeReadinessSourceSnapshotFiles = [
   "package.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/android-emulator-probe-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-result-candidate-init-report.json",
 ] as const;
 const expectedAndroidEmulatorProbeSourceSnapshotFiles = [
   "scripts/verify-android-emulator-probe.ts",
@@ -4236,6 +4239,33 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
       result: string;
     };
     limitation: string;
+  };
+  nativeManualStatus: {
+    status: string;
+    caseCount: number;
+    manualCasesStillRequired: boolean;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
+    captureCommandCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    captureManifestAllCommandsReady: boolean;
+    suggestedCandidate: string;
+    defaultCandidateExists: boolean;
+    defaultSuggestedCandidateBlocked: boolean;
+  };
+  recommendedNativeManualSession: {
+    preflightCommand: string;
+    recommendedConnectedDeviceSequence: string[];
+    guardedAllInOneCommand: string;
+    candidateCommands: {
+      initCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
+    };
   };
   blockers: Array<{ area: string; reason: string }>;
   limitation: string;
@@ -7763,7 +7793,10 @@ assert(
   "native contract limitation must stay explicit",
 );
 assert(
-  /does not execute picker, share-sheet, gesture, or responsiveness cases/.test(nativeReadinessReport.limitation),
+  /mirrors the current native\/manual execution queue/.test(nativeReadinessReport.limitation) &&
+    /does not execute picker, share-sheet, gesture, responsiveness, or visual-review cases/.test(
+      nativeReadinessReport.limitation,
+    ),
   "native readiness limitation must stay explicit",
 );
 assert.equal(nativeFileHelperReport.passed, true, "native file helper report must pass");
@@ -15853,6 +15886,45 @@ assert.equal(
   nativeReadinessReport.androidEmulatorProbe.bootProbe.bootCompleted,
   androidEmulatorProbeReport.bootProbe.bootCompleted,
   "native readiness emulator probe summary must match the saved probe report",
+);
+assert.deepEqual(
+  nativeReadinessReport.nativeManualStatus,
+  {
+    status: nativeManualExecutionQueueReport.status,
+    caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+    missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+    missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+    captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestAllCommandsReady: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady,
+    suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
+    defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+  },
+  "native readiness native/manual status must mirror execution queue and candidate init reports",
+);
+assert.deepEqual(
+  nativeReadinessReport.recommendedNativeManualSession,
+  {
+    preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+    recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+    guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    candidateCommands: nativeManualResultCandidateInitReport.commands,
+  },
+  "native readiness recommended native/manual session must mirror next-actions and candidate init reports",
+);
+assert(
+  nativeReadinessReport.blockers.some((blocker) => blocker.area === "native-manual-evidence"),
+  "native readiness blockers must keep remaining native/manual evidence explicit",
+);
+assert(
+  /mirrors the current native\/manual execution queue/.test(nativeReadinessReport.limitation),
+  "native readiness limitation must mention mirrored native/manual queue status",
 );
 assertSourceSnapshotsCurrent(
   "manual native plan report",

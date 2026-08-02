@@ -30,6 +30,9 @@ const sourceSnapshotPaths = [
   "package.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/android-emulator-probe-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-result-candidate-init-report.json",
 ] as const;
 
 const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
@@ -248,6 +251,48 @@ const manualPlan = readJson<{
   cases: Array<{ id: string; category: string; required: boolean }>;
   fixtures: Array<{ id: string; path: string; required: boolean }>;
 }>("docs/test-cases/manual-native-plan.json");
+const nativeManualExecutionQueueReport = readJson<{
+  status: string;
+  totals: {
+    caseCount: number;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
+    captureCommandCount: number;
+  };
+  captureEvidenceManifestSummary: {
+    commandCount: number;
+    readyCommandCount: number;
+    missingArtifactCount: number;
+    allCommandsReady: boolean;
+  };
+  manualCasesStillRequired: boolean;
+}>("docs/test-cases/native-manual-execution-queue-report.json");
+const nativeManualNextActionsReport = readJson<{
+  totals: {
+    caseCount: number;
+    captureCommandCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+  };
+  recommendedSession: {
+    recommendedConnectedDeviceSequence: string[];
+    guardedAllInOneCommand: string;
+    preflightCommand: string;
+  };
+}>("docs/test-cases/native-manual-next-actions-report.json");
+const nativeManualResultCandidateInitReport = readJson<{
+  suggestedCandidate: string;
+  defaultCandidateExists: boolean;
+  defaultSuggestedCandidateBlocked: boolean;
+  commands: {
+    initCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  };
+}>("docs/test-cases/native-manual-result-candidate-init-report.json");
 
 const requiredNativeDependencies = [
   "expo",
@@ -361,6 +406,23 @@ const androidAutomatedReady = commandChecks.expo.available && commandChecks.adb.
 const iosAutomatedReady = commandChecks.expo.available && commandChecks.xcrun.available;
 const automatedNativeReady = androidAutomatedReady || iosAutomatedReady;
 const manualExpoStartReady = commandChecks.expo.available;
+const nativeManualStatus = {
+  status: nativeManualExecutionQueueReport.status,
+  caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+  manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+  missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+  missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+  missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+  missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+  missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+  captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  captureManifestAllCommandsReady: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady,
+  suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+  defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
+  defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+};
 const blockers = [
   ...(!commandChecks.expo.available
     ? [
@@ -385,6 +447,14 @@ const blockers = [
         {
           area: "ios",
           reason: "Automated iOS native validation needs xcrun and an available simulator runtime.",
+        },
+      ]
+    : []),
+  ...(nativeManualStatus.manualCasesStillRequired
+    ? [
+        {
+          area: "native-manual-evidence",
+          reason: `${nativeManualStatus.caseCount} native/manual case(s) still require real device or stable simulator execution; ${nativeManualStatus.captureManifestMissingArtifactCount} capture artifact(s) are still missing.`,
         },
       ]
     : []),
@@ -421,22 +491,31 @@ const report = {
   scriptStatus,
   fixtureStatus,
   manualCategoryStatus,
+  nativeManualStatus,
+  recommendedNativeManualSession: {
+    preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+    recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+    guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    candidateCommands: nativeManualResultCandidateInitReport.commands,
+  },
   blockers,
   nextActions: automatedNativeReady
     ? [
         "Run the app on the available native target.",
-        "Execute the cases in docs/test-cases/manual-native-plan.json.",
-        "Record results in docs/test-cases/manual-native-results.json.",
+        nativeManualNextActionsReport.recommendedSession.preflightCommand,
+        "Execute the connected-device native/manual session sequence from recommendedNativeManualSession.",
+        "Record completed observations in a completed candidate and run readiness/apply commands.",
       ]
     : [
         androidEmulatorProbe?.bootProbe.attempted
           ? "Use a host with hardware virtualization/KVM, extend the emulator boot path until it reports sys.boot_completed=1, or connect a real Android device."
           : "Install or expose Android adb/emulator tools, or run on a machine with xcrun and iOS simulator support.",
-        "Alternatively run the Expo app on a real device and record manual evidence in docs/test-cases/manual-native-results.json.",
+        nativeManualNextActionsReport.recommendedSession.preflightCommand,
+        "Alternatively run the Expo app on a real device and execute the connected-device native/manual session sequence from recommendedNativeManualSession.",
         "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded.",
       ],
   limitation:
-    "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",
+    "This readiness report checks whether this machine can launch or support native validation and mirrors the current native/manual execution queue. It does not execute picker, share-sheet, gesture, responsiveness, or visual-review cases.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
