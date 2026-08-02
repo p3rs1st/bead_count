@@ -12922,7 +12922,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-undeclared-reviewed-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must not list undeclared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with undeclared reviewed evidence files",
 );
@@ -14256,7 +14256,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-undeclared-reviewed-evidence-path" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed result notes must not list undeclared evidence file/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with undeclared reviewed evidence files",
 );

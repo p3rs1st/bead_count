@@ -1486,9 +1486,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
     candidatePath: passedWithUndeclaredReviewedEvidenceCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError:
-      /passed notes Reviewed evidence files must not list undeclared evidence docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-unlisted\.png/,
+    expectedError:
+      /candidate passed result notes must not list undeclared evidence file: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-unlisted\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualUndeclaredReviewedEvidenceFixture(passedWithUndeclaredReviewedEvidenceCandidatePath);

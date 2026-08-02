@@ -644,6 +644,28 @@ const findPassedResultsMissingReviewedEvidence = (candidateResults: ManualResult
       .filter((evidencePath) => !reviewedFiles.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
+const findPassedResultsWithUndeclaredReviewedEvidence = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [];
+    }
+    const reviewedFiles = reviewedEvidenceFileEntries(readFileSync(absoluteNotesPath, "utf8"));
+    if (!reviewedFiles) {
+      return [];
+    }
+    const declaredEvidence = new Set(result.evidence);
+    return [...reviewedFiles]
+      .filter((evidencePath) => !declaredEvidence.has(evidencePath))
+      .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+  });
 const findPassedResultsMissingNotesAppSourceFingerprint = (candidateResults: ManualResultCandidate) =>
   candidateResults.results.flatMap((result) => {
     if (result.status !== "passed") {
@@ -784,6 +806,17 @@ if (passedEvidenceMissingReviewedEvidence.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed result notes must list every declared evidence file: ${firstMissing.caseId} ${firstMissing.evidencePath}`,
+  );
+}
+
+const passedResultsWithUndeclaredReviewedEvidence = findPassedResultsWithUndeclaredReviewedEvidence(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithUndeclaredReviewedEvidence.length > 0) {
+  const firstUndeclared = passedResultsWithUndeclaredReviewedEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes must not list undeclared evidence file: ${firstUndeclared.caseId} ${firstUndeclared.evidencePath}`,
   );
 }
 
