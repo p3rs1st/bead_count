@@ -5980,6 +5980,13 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
   applied: boolean;
   candidate: string | null;
   target: string;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
+    sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
+  };
   queue: {
     status: string;
     caseCount: number;
@@ -14442,6 +14449,17 @@ assert.equal(
   nativeManualResultApplyReport.target,
   "docs/test-cases/manual-native-results.json",
   "native manual result apply report target changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualResultApplyReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
+    sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
+  },
+  "native manual result apply report must expose the current manual plan report gate",
 );
 assert.equal(
   nativeManualResultApplyReport.queue.status,

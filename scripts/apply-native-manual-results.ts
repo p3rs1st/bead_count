@@ -8,6 +8,25 @@ import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManual
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
 
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type AppSourceFingerprint = {
+  algorithm: "sha256";
+  value: string;
+  files: string[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: AppSourceFingerprint;
+  appSourceFingerprintCurrent: boolean;
+  sourceSnapshotsCurrent: boolean;
+  manualCompletionAchieved: boolean;
+};
+
 type ExecutionQueueReport = {
   passed: boolean;
   status: string;
@@ -118,6 +137,7 @@ const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf
 const unique = (values: string[]) => Array.from(new Set(values));
 const isRepoRelativePath = (relativePath: string) =>
   relativePath.trim() === relativePath && !path.isAbsolute(relativePath) && !relativePath.split(/[\\/]+/).includes("..");
+const sha256RepoFile = (relativePath: string) => sha256File(path.join(process.cwd(), relativePath));
 const buildAppSourceFingerprint = () => {
   const hash = createHash("sha256");
   for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
@@ -130,6 +150,13 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256RepoFile(snapshot.file) === snapshot.sha256,
+  );
 const buildSourceSnapshots = () =>
   [
     "scripts/apply-native-manual-results.ts",
@@ -146,6 +173,23 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(path.join(process.cwd(), relativePath)),
   }));
+const readManualPlanReportGate = (): ManualPlanReportGate => {
+  const manualPlanReport = readJson<{
+    sourceSnapshots: SourceSnapshot[];
+    appSourceFingerprint: AppSourceFingerprint;
+    manualCompletionAchieved: boolean;
+  }>(MANUAL_PLAN_REPORT_PATH);
+  return {
+    path: repoRelative(MANUAL_PLAN_REPORT_PATH),
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent:
+      manualPlanReport.appSourceFingerprint.algorithm === "sha256" &&
+      manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint &&
+      JSON.stringify(manualPlanReport.appSourceFingerprint.files) === JSON.stringify([...APP_SOURCE_FINGERPRINT_FILES]),
+    sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
+  };
+};
 
 const commandTail = (value: string) => {
   const lines = value.trim().split(/\r?\n/).filter(Boolean);
@@ -221,6 +265,7 @@ const writeReport = (
     applied: status === "applied",
     candidate: fields.candidate ?? null,
     target: repoRelative(RESULTS_PATH),
+    manualPlanReport: readManualPlanReportGate(),
     queue: {
       status: queueReport.status,
       caseCount: queueReport.totals.caseCount,

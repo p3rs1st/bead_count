@@ -1871,6 +1871,12 @@ const manualPlanReset = spawnSync("npm", ["run", "test:manual-plan"], {
 assert.equal(manualPlanReset.status, 0, `failed to reset manual native plan report: ${manualPlanReset.stderr}`);
 const manualPlanReport = JSON.parse(readFileSync(MANUAL_PLAN_REPORT_PATH, "utf8")) as {
   resultSource: string;
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+  manualCompletionAchieved: boolean;
   sourceSnapshots: Array<{ file: string }>;
 };
 assert.equal(
@@ -1898,6 +1904,13 @@ const applyReport = JSON.parse(readFileSync(APPLY_REPORT_PATH, "utf8")) as {
   status: string;
   applied: boolean;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: typeof manualPlanReport.appSourceFingerprint;
+    appSourceFingerprintCurrent: boolean;
+    sourceSnapshotsCurrent: boolean;
+    manualCompletionAchieved: boolean;
+  };
 };
 assert.equal(applyReport.passed, true, "reset native manual result apply report must pass");
 assert.equal(applyReport.status, "not_requested", "reset native manual result apply report must be no-op");
@@ -1906,6 +1919,17 @@ assert.equal(
   applyReport.sourceSnapshots.find((snapshot) => snapshot.file === repoRelative(MANUAL_PLAN_REPORT_PATH))?.sha256,
   sha256Path(MANUAL_PLAN_REPORT_PATH),
   "reset native manual result apply report must snapshot the restored live manual plan report",
+);
+assert.deepEqual(
+  applyReport.manualPlanReport,
+  {
+    path: repoRelative(MANUAL_PLAN_REPORT_PATH),
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    appSourceFingerprintCurrent: true,
+    sourceSnapshotsCurrent: true,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
+  },
+  "reset native manual result apply report must expose the restored live manual plan report freshness gate",
 );
 
 const report = {

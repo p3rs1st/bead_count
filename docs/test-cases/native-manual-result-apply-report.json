@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T19:58:06.831Z",
+  "generatedAt": "2026-08-02T20:06:24.495Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "6ea7006ae05e4c914e8448b07a82401e04f6663d9ffa9e486cbbc17de34dd55c"
+      "sha256": "861ad687e6c99c09c71fe757120001925802854941cfc1ec722cef6759beacb8"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a858a3621a3060bb4c4ada330de79f7f58c05f0130d4551e10aeb48a4777889e"
+      "sha256": "50526d2e645e1c7f538ea31eb996ff4ddca478861005b8750d1846e3b5a2f35d"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -47,6 +47,29 @@
   "applied": false,
   "candidate": null,
   "target": "docs/test-cases/manual-native-results.json",
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "appSourceFingerprintCurrent": true,
+    "sourceSnapshotsCurrent": true,
+    "manualCompletionAchieved": false
+  },
   "queue": {
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
