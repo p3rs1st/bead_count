@@ -12,6 +12,7 @@ Required E prompts: 54
 Required S prompts: 46
 Required R prompts: 38
 Required Q prompts: 44
+Completion blocker references: 47
 Evidence entries to keep: 280
 Queue artifact evidence entries: 222
 Capture manifest ready commands: 0/31
@@ -49,6 +50,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 21
 Queue artifact evidence entries: 14
 Capture manifest missing artifacts: 14
@@ -143,6 +145,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloade
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 21
 Queue artifact evidence entries: 14
 Capture manifest missing artifacts: 14
@@ -237,6 +240,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-excel-import-note
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 35
 Queue artifact evidence entries: 28
 Capture manifest missing artifacts: 28
@@ -358,6 +362,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-backup-import-not
 Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `支持导入导出账号内容`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 70
 Queue artifact evidence entries: 63
 Capture manifest missing artifacts: 63
@@ -541,6 +546,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-export-share-shee
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `支持导入导出账号内容`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 35
 Queue artifact evidence entries: 28
 Capture manifest missing artifacts: 28
@@ -654,6 +660,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiv
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `使用功能按钮时不能无提示卡住，长操作完成时提示`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 31
 Queue artifact evidence entries: 24
 Capture manifest missing artifacts: 24
@@ -762,6 +769,7 @@ Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-note
 Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 35
 Queue artifact evidence entries: 28
 Capture manifest missing artifacts: 28
@@ -874,6 +882,7 @@ Notes template: `docs/test-cases/native-device-evidence/human-visual-review-note
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.
+Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 32
 Queue artifact evidence entries: 23
 Capture manifest missing artifacts: 23

@@ -1428,6 +1428,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
+  "every result entry names the completion blockers covered when the native/manual case passes",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -5885,6 +5886,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     requiredStepPromptCount: number;
     expectedResultPromptCount: number;
     requiredOutcomeNoteCount: number;
+    completionBlockerReferenceCount: number;
     evidenceToListCount: number;
     queueArtifactEvidenceCount: number;
     captureManifestReadyCommandCount: number;
@@ -5910,6 +5912,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     id: string;
     title: string;
     category: string;
+    completionBlockersCoveredWhenPassed: string[];
     candidateStatus: string;
     readyForResultEntry: string;
     missingEvidenceCount: number;
@@ -14034,6 +14037,10 @@ assert.deepEqual(
     requiredStepPromptCount: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
     expectedResultPromptCount: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
     requiredOutcomeNoteCount: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    completionBlockerReferenceCount: nextActionCapturePhase.cases.reduce(
+      (total, manualCase) => total + manualCase.completionBlockersCoveredWhenPassed.length,
+      0,
+    ),
     evidenceToListCount: nativeManualExecutionQueueReport.caseQueue.reduce(
       (total, manualCase) => total + manualCase.resultEntry.evidenceToList.length,
       0,
@@ -14149,6 +14156,15 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   );
   assert.equal(manualCase.title, queueCase.title, `${manualCase.id} result-entry title mismatch`);
   assert.equal(manualCase.category, queueCase.category, `${manualCase.id} result-entry category mismatch`);
+  assert.deepEqual(
+    manualCase.completionBlockersCoveredWhenPassed,
+    nextActionCase.completionBlockersCoveredWhenPassed,
+    `${manualCase.id} result-entry completion blocker coverage mismatch`,
+  );
+  assert(
+    manualCase.completionBlockersCoveredWhenPassed.length > 0,
+    `${manualCase.id} result-entry must list at least one completion blocker covered when passed`,
+  );
   assert.equal(manualCase.canonicalNotesFile, queueCase.resultEntry.canonicalNotesFile, `${manualCase.id} canonical notes mismatch`);
   assert.equal(manualCase.notesTemplate, queueCase.notesTemplate, `${manualCase.id} notes template mismatch`);
   assert.equal(manualCase.nextCaptureCommand, queueCase.nextCaptureCommand, `${manualCase.id} next capture command mismatch`);
@@ -14204,8 +14220,11 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
       nativeManualResultEntryChecklistText.includes(manualCase.nextCaptureCommand) &&
       nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile) &&
       nativeManualResultEntryChecklistText.includes(manualCase.candidateCheckBlockedReason) &&
+      manualCase.completionBlockersCoveredWhenPassed.every((requirement) =>
+        nativeManualResultEntryChecklistText.includes(`\`${requirement}\``),
+      ) &&
       manualCase.notesReviewGuardrails.every((guardrail) => nativeManualResultEntryChecklistText.includes(guardrail)),
-    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, candidate blocked reason, and notes review guardrails`,
+    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, candidate blocked reason, completion blockers, and notes review guardrails`,
   );
 }
 assert(
@@ -17391,6 +17410,8 @@ const report = {
       requiredStepPromptCount: nativeManualResultEntryChecklistReport.summary.requiredStepPromptCount,
       expectedResultPromptCount: nativeManualResultEntryChecklistReport.summary.expectedResultPromptCount,
       requiredOutcomeNoteCount: nativeManualResultEntryChecklistReport.summary.requiredOutcomeNoteCount,
+      completionBlockerReferenceCount:
+        nativeManualResultEntryChecklistReport.summary.completionBlockerReferenceCount,
       evidenceToListCount: nativeManualResultEntryChecklistReport.summary.evidenceToListCount,
       queueArtifactEvidenceCount: nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount,
       captureManifestReadyCommandCount:

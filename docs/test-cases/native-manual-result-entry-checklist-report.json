@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T01:41:11.268Z",
+  "generatedAt": "2026-08-02T01:48:23.596Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "a116b6ca7e162a741782b5a9a833c23148a8ec0304051e42c1ec0fb10fd43c30"
+      "sha256": "23a2efdb19705d12b489aa3f051d0df2c060f4a825837182185d3fa094dc88a1"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "523411e082b4244747ef0a5bd13a6abbeb3040fdc2e3b448aa851b3d1c279b80"
+      "sha256": "37d4ca57b13a494ab6282eada607770e0f404e924b573b60e82e922c70c1e53c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ed5b236d2db38c5e64057ccc8c9c20057119c347424eba2a201781ab38e1c68b"
+      "sha256": "5721fb7e0979ee1168ee007397333631402639062953e7970b7961b3763d62ce"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "fe5d9bdcfa833833d8fee08deee459943f0b4bbc9f5d26622959b51f64f83586"
+      "sha256": "5e3899743ca6f4228bb1ac0be9a503a44ab7eece7a80065dae151d28865aec3a"
     }
   ],
   "passed": true,
@@ -39,6 +39,7 @@
     "requiredStepPromptCount": 46,
     "expectedResultPromptCount": 38,
     "requiredOutcomeNoteCount": 44,
+    "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 280,
     "queueArtifactEvidenceCount": 222,
     "captureManifestReadyCommandCount": 0,
@@ -83,6 +84,14 @@
       "id": "native-pattern-generated-grid",
       "title": "Native import of generated grid JPEG",
       "category": "native-pattern-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 20,
@@ -199,6 +208,14 @@
       "id": "native-pattern-downloaded-webp",
       "title": "Native import of downloaded Pixelbeads WebP",
       "category": "native-pattern-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 20,
@@ -315,6 +332,13 @@
       "id": "native-excel-import",
       "title": "Native inventory Excel import through DocumentPicker",
       "category": "native-inventory-import",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 34,
@@ -472,6 +496,14 @@
       "id": "native-backup-import",
       "title": "Native backup ZIP import into another account",
       "category": "native-backup",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 69,
@@ -726,6 +758,14 @@
       "id": "native-export-share-sheets",
       "title": "Native inventory, backup, and pattern export share sheets",
       "category": "native-export",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 34,
@@ -875,6 +915,14 @@
       "id": "native-runtime-responsiveness",
       "title": "Native long-action responsiveness",
       "category": "native-responsiveness",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "使用功能按钮时不能无提示卡住，长操作完成时提示",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 30,
@@ -1015,6 +1063,14 @@
       "id": "native-zoom-gesture",
       "title": "Native full-screen pattern image pinch zoom and drag",
       "category": "native-gesture",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 34,
@@ -1163,6 +1219,14 @@
       "id": "human-visual-review",
       "title": "Human review of saved Web screenshots and native screens",
       "category": "manual-visual-review",
+      "completionBlockersCoveredWhenPassed": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
       "missingEvidenceCount": 29,
@@ -1307,6 +1371,7 @@
     "every candidate skeleton result still contains TODO placeholders and pending status",
     "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
     "every capture command remains represented in both next-actions and result-entry guidance",
+    "every result entry names the completion blockers covered when the native/manual case passes",
     "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
     "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
     "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",

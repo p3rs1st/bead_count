@@ -125,6 +125,7 @@ type NextActionsReport = {
       cases: Array<{
         id: string;
         category: string;
+        completionBlockersCoveredWhenPassed: string[];
         readyForResultEntry: string;
         missingEvidenceCount: number;
         missingRequiredEvidenceCount: number;
@@ -225,6 +226,7 @@ const assertions = [
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
+  "every result entry names the completion blockers covered when the native/manual case passes",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -362,6 +364,10 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   assert.equal(queueAction.readyForResultEntry, manualCase.readyForResultEntry, `${manualCase.id} queue next action readiness mismatch`);
   assert.deepEqual(queueAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} queue next action commands mismatch`);
   assert.deepEqual(nextAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} next-actions commands mismatch`);
+  assert(
+    nextAction.completionBlockersCoveredWhenPassed.length > 0,
+    `${manualCase.id} next-actions must list completion blockers covered when passed`,
+  );
   assert.equal(nextAction.captureCommandCount, manualCase.allCaptureCommands.length, `${manualCase.id} next-actions command count mismatch`);
   assert.equal(
     nextAction.captureManifestMissingArtifactCount,
@@ -414,6 +420,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     id: manualCase.id,
     title: manualCase.title,
     category: manualCase.category,
+    completionBlockersCoveredWhenPassed: nextAction.completionBlockersCoveredWhenPassed,
     candidateStatus: skeletonResult.status,
     readyForResultEntry: manualCase.readyForResultEntry,
     missingEvidenceCount: manualCase.missingEvidenceCount,
@@ -457,6 +464,10 @@ const summary = {
   requiredStepPromptCount: cases.reduce((total, manualCase) => total + manualCase.requiredStepChecklist.length, 0),
   expectedResultPromptCount: cases.reduce((total, manualCase) => total + manualCase.expectedResultChecklist.length, 0),
   requiredOutcomeNoteCount: cases.reduce((total, manualCase) => total + manualCase.requiredOutcomeNotes.length, 0),
+  completionBlockerReferenceCount: cases.reduce(
+    (total, manualCase) => total + manualCase.completionBlockersCoveredWhenPassed.length,
+    0,
+  ),
   evidenceToListCount: cases.reduce((total, manualCase) => total + manualCase.evidenceToListCount, 0),
   queueArtifactEvidenceCount: cases.reduce((total, manualCase) => total + manualCase.queueArtifactEvidenceCount, 0),
   captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
@@ -473,6 +484,10 @@ assert.equal(summary.requiredEvidencePromptCount, queueReport.totals.missingRequ
 assert.equal(summary.requiredStepPromptCount, queueReport.totals.missingRequiredSteps, "required step prompt count mismatch");
 assert.equal(summary.expectedResultPromptCount, queueReport.totals.missingExpectedResults, "expected result prompt count mismatch");
 assert.equal(summary.requiredOutcomeNoteCount, queueReport.totals.missingRequiredOutcomeNotes, "required outcome note count mismatch");
+assert(
+  summary.completionBlockerReferenceCount >= summary.caseCount,
+  "result entry checklist must reference at least one completion blocker per case",
+);
 assert.equal(summary.captureManifestReadyCommandCount, 0, "current result entry checklist must not claim ready capture commands");
 assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
 
@@ -543,6 +558,7 @@ const markdownLines = [
   `Required S prompts: ${summary.requiredStepPromptCount}`,
   `Required R prompts: ${summary.expectedResultPromptCount}`,
   `Required Q prompts: ${summary.requiredOutcomeNoteCount}`,
+  `Completion blocker references: ${summary.completionBlockerReferenceCount}`,
   `Evidence entries to keep: ${summary.evidenceToListCount}`,
   `Queue artifact evidence entries: ${summary.queueArtifactEvidenceCount}`,
   `Capture manifest ready commands: ${summary.captureManifestReadyCommandCount}/${summary.captureCommandCount}`,
@@ -577,6 +593,7 @@ const markdownLines = [
     `Canonical notes: \`${manualCase.canonicalNotesFile}\``,
     `Candidate checks now: \`${manualCase.candidateCheckStatus}\``,
     `Candidate checks blocked reason: ${manualCase.candidateCheckBlockedReason}`,
+    `Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.map((requirement) => `\`${requirement}\``).join(", ")}`,
     `Evidence entries to keep: ${manualCase.evidenceToListCount}`,
     `Queue artifact evidence entries: ${manualCase.queueArtifactEvidenceCount}`,
     `Capture manifest missing artifacts: ${manualCase.captureManifestMissingArtifactCount}`,
