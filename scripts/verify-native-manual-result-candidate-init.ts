@@ -9,8 +9,24 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
+const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
@@ -22,6 +38,36 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256RepoFile = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256RepoFile(snapshot.file) === snapshot.sha256,
+  );
+const readManualPlanReportGate = (): ManualPlanReportGate => {
+  const manualPlanReport = JSON.parse(readFileSync(PLAN_REPORT_PATH, "utf8")) as ManualPlanReport;
+  return {
+    path: repoRelative(PLAN_REPORT_PATH),
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  };
+};
+const expectedManualPlanReportGate = readManualPlanReportGate();
+const assertManualPlanReportGate = (manualPlanReportGate: ManualPlanReportGate | undefined, context: string) => {
+  assert(manualPlanReportGate, `${context} report must include manual-native-plan-report freshness gate`);
+  assert.deepEqual(
+    manualPlanReportGate,
+    expectedManualPlanReportGate,
+    `${context} report manual-native-plan-report gate must match the current plan report`,
+  );
+  assert.equal(
+    manualPlanReportGate.sourceSnapshotsCurrent,
+    true,
+    `${context} report must verify current manual-native-plan-report source snapshots`,
+  );
+};
 const expectedInitReportSourceSnapshotFiles = [
   "scripts/init-native-manual-result-candidate.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -144,12 +190,14 @@ assert(
 assert(!existsSync(DEFAULT_CANDIDATE_PATH), "missing MANUAL_NATIVE_RESULTS_PATH must not create the default completed candidate");
 const missingPathReport = JSON.parse(readFileSync(missingPathReportPath, "utf8")) as {
   sourceSnapshots?: SourceSnapshot[];
+  manualPlanReport?: ManualPlanReportGate;
   passed: boolean;
   status: string;
   candidate: string;
   rejectionReason: string;
 };
 assertInitReportSourceSnapshots(missingPathReport.sourceSnapshots, "missing-path candidate init");
+assertManualPlanReportGate(missingPathReport.manualPlanReport, "missing-path candidate init");
 assert.equal(missingPathReport.passed, false, "missing-path candidate init report must fail");
 assert.equal(missingPathReport.status, "rejected", "missing-path candidate init report must record rejection");
 assert.equal(
@@ -178,12 +226,14 @@ assert(
 );
 const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
   sourceSnapshots?: SourceSnapshot[];
+  manualPlanReport?: ManualPlanReportGate;
   passed: boolean;
   status: string;
   candidate: string;
   rejectionReason: string;
 };
 assertInitReportSourceSnapshots(defaultTargetBlockedReport.sourceSnapshots, "default target blocked candidate init");
+assertManualPlanReportGate(defaultTargetBlockedReport.manualPlanReport, "default target blocked candidate init");
 assert.equal(defaultTargetBlockedReport.passed, false, "default target blocked candidate init report must fail");
 assert.equal(defaultTargetBlockedReport.status, "rejected", "default target blocked candidate init report must record rejection");
 assert.equal(
@@ -204,6 +254,7 @@ assert(existsSync(tempCandidatePath), "candidate init must write the temp candid
 assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init output must match the skeleton");
 const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
   sourceSnapshots?: SourceSnapshot[];
+  manualPlanReport?: ManualPlanReportGate;
   passed: boolean;
   status: string;
   skeleton: string;
@@ -213,6 +264,7 @@ const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
   limitation: string;
 };
 assertInitReportSourceSnapshots(tempReport.sourceSnapshots, "temp candidate init");
+assertManualPlanReportGate(tempReport.manualPlanReport, "temp candidate init");
 assert.equal(tempReport.passed, true, "temp candidate init report must pass");
 assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
 assert.equal(tempReport.skeleton, repoRelative(SKELETON_PATH), "temp candidate init report skeleton path mismatch");
@@ -303,6 +355,7 @@ rmSync(TEMP_DIR, { recursive: true, force: true });
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
+  manualPlanReport: expectedManualPlanReportGate,
   passed: true,
   skeleton: repoRelative(SKELETON_PATH),
   suggestedCandidate: repoRelative(DEFAULT_CANDIDATE_PATH),

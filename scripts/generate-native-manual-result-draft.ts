@@ -38,8 +38,29 @@ type ManualResult = {
   observations: string;
 };
 
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
@@ -80,6 +101,14 @@ const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(
 const unique = (values: string[]) => Array.from(new Set(values));
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256File(snapshot.file) === snapshot.sha256,
+  );
 const buildSourceSnapshots = () =>
   [
     "scripts/generate-native-manual-result-draft.ts",
@@ -114,6 +143,27 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
+const manualPlanReportGate: ManualPlanReportGate = {
+  path: path.relative(process.cwd(), PLAN_REPORT_PATH),
+  appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+  sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+};
+
+assert.deepEqual(
+  manualPlanReport.appSourceFingerprint,
+  {
+    algorithm: "sha256",
+    value: currentAppSourceFingerprint,
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  },
+  "manual-native-plan-report.json app source fingerprint must be current before generating result-entry drafts",
+);
+assert.equal(
+  manualPlanReportGate.sourceSnapshotsCurrent,
+  true,
+  "manual-native-plan-report.json source snapshots must be current before generating result-entry drafts",
+);
 
 const suggestedEvidenceByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
@@ -440,6 +490,7 @@ const report = {
     value: currentAppSourceFingerprint,
     files: APP_SOURCE_FINGERPRINT_FILES,
   },
+  manualPlanReport: manualPlanReportGate,
   passed: true,
   draft: path.relative(process.cwd(), DRAFT_PATH),
   template: path.relative(process.cwd(), TEMPLATE_PATH),

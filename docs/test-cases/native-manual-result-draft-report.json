@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T18:40:52.461Z",
+  "generatedAt": "2026-08-02T18:56:52.864Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "cc627445c3e29de22293f7f5ec923b8f907351628290ca24f6c93444c1b21178"
+      "sha256": "8696ce9bb6e11aa7ebbdc2b09907677280ddc1b30a85e94b0a29b86932b14dd7"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -38,6 +38,27 @@
       "src/lib/storage.ts",
       "src/lib/types.ts"
     ]
+  },
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
   },
   "passed": true,
   "draft": "docs/test-cases/manual-native-results.device-draft.json",

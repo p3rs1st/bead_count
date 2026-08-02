@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T18:43:16.759Z",
+  "generatedAt": "2026-08-02T18:59:17.308Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "1998d35ecc02fae253192926a970c0d6a24d91338d70d846d196a31c5edcf64b"
+      "sha256": "5833ed10ecf1adff2543f337bee77129222768a0aa62fdc0857461b25011be3a"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "484bbecf36a251a74b86bc23be663a95658f946436bdd9f00718f7b71666e866"
+      "sha256": "913ea728066540a17c8729569b8847e6315fb1ccf0af4fa6d0c610e9cb9450ec"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,13 +19,34 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "75b096ab7cfb7e1196d41f7a84bacc6e1ea1ee7317be0eff4f518d18785171da"
+      "sha256": "6a0a9759bca9c011e81f1fb6a07d797cc030cf363d2fb7855c05124b870e2061"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
       "sha256": "064ce0a601cde7eb985512a10b27e93120da2d2bececbe5e3468b10803a4d1e3"
     }
   ],
+  "manualPlanReport": {
+    "path": "docs/test-cases/manual-native-plan-report.json",
+    "appSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "sourceSnapshotsCurrent": true
+  },
   "passed": true,
   "skeleton": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",

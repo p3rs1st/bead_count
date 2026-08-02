@@ -2,7 +2,28 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+  sourceSnapshots: SourceSnapshot[];
+};
+
+type ManualPlanReportGate = {
+  path: string;
+  appSourceFingerprint: ManualPlanReport["appSourceFingerprint"];
+  sourceSnapshotsCurrent: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
@@ -16,11 +37,54 @@ const candidatePath = explicitCandidatePath ? path.resolve(process.cwd(), explic
 const reportPath = process.env.MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH
   ? path.resolve(process.cwd(), process.env.MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH)
   : REPORT_PATH;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const isDefaultCandidateTarget = () => candidatePath === path.resolve(DEFAULT_CANDIDATE_PATH);
 const readJson = <T>(filePath: string): T => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const sha256RepoFile = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const isRepoRelativePath = (value: string) => value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
+const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
+  snapshots.every(
+    (snapshot) =>
+      isRepoRelativePath(snapshot.file) &&
+      existsSync(path.join(process.cwd(), snapshot.file)) &&
+      sha256RepoFile(snapshot.file) === snapshot.sha256,
+  );
+const readManualPlanReportGate = (): ManualPlanReportGate => {
+  const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
+  return {
+    path: repoRelative(PLAN_REPORT_PATH),
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: sourceSnapshotsCurrent(manualPlanReport.sourceSnapshots),
+  };
+};
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return {
+    algorithm: "sha256" as const,
+    value: hash.digest("hex"),
+    files: [...APP_SOURCE_FINGERPRINT_FILES],
+  };
+};
 const buildSourceSnapshots = () =>
   [
     "scripts/init-native-manual-result-candidate.ts",
@@ -93,6 +157,7 @@ const writeReport = (
   const report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
+    manualPlanReport: manualPlanReportGate,
     passed: fields.passed,
     status,
     skeleton: repoRelative(SKELETON_PATH),
@@ -117,6 +182,15 @@ const reject = (reason: string): never => {
   });
   throw new Error(reason);
 };
+
+const manualPlanReportGate = readManualPlanReportGate();
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
+if (JSON.stringify(manualPlanReportGate.appSourceFingerprint) !== JSON.stringify(currentAppSourceFingerprint)) {
+  reject("manual-native-plan-report.json app source fingerprint is stale; run npm run test:manual-plan before initializing a result candidate");
+}
+if (!manualPlanReportGate.sourceSnapshotsCurrent) {
+  reject("manual-native-plan-report.json source snapshots are stale; run npm run test:manual-plan before initializing a result candidate");
+}
 
 if (!explicitCandidatePath) {
   reject(

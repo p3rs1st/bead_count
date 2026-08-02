@@ -5918,6 +5918,11 @@ const nativeManualResultCandidateInitReport = JSON.parse(
   readText("docs/test-cases/native-manual-result-candidate-init-report.json"),
 ) as {
   sourceSnapshots: SourceSnapshot[];
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
+  };
   passed: boolean;
   skeleton: string;
   suggestedCandidate: string;
@@ -6559,6 +6564,11 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
     algorithm: "sha256";
     value: string;
     files: string[];
+  };
+  manualPlanReport: {
+    path: string;
+    appSourceFingerprint: AppSourceFingerprint;
+    sourceSnapshotsCurrent: boolean;
   };
   passed: boolean;
   draft: string;
@@ -12807,6 +12817,15 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualResultCandidateInitSourceSnapshotFiles,
 );
 assert.equal(nativeManualResultCandidateInitReport.passed, true, "native manual result candidate init report must pass");
+assert.deepEqual(
+  nativeManualResultCandidateInitReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual result candidate init report must expose the current manual plan report gate",
+);
 assert.equal(
   nativeManualResultCandidateInitReport.skeleton,
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -14135,6 +14154,15 @@ assert.deepEqual(
   nativeManualDraftReport.appSourceFingerprint.files,
   [...APP_SOURCE_FINGERPRINT_FILES],
   "native manual result draft app source fingerprint files changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualDraftReport.manualPlanReport,
+  {
+    path: "docs/test-cases/manual-native-plan-report.json",
+    appSourceFingerprint: manualPlanReport.appSourceFingerprint,
+    sourceSnapshotsCurrent: true,
+  },
+  "native manual result draft report must expose the current manual plan report gate",
 );
 assert.equal(nativeManualDraftReport.passed, true, "native manual result draft report must pass");
 assert.equal(
