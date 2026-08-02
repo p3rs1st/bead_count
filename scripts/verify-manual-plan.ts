@@ -164,6 +164,8 @@ const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const buildSourceSnapshots = (resultSourcePath: string) =>
   [
     "scripts/verify-manual-plan.ts",
+    "scripts/nativeManualCaptureProvenance.ts",
+    "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/manual-native-results.template.json",
     repoRelative(resultSourcePath),

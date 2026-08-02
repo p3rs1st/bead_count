@@ -1148,6 +1148,8 @@ const expectedDesignSystemSourceSnapshotFiles = [
 ] as const;
 const expectedManualPlanSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
+  "scripts/nativeManualCaptureProvenance.ts",
+  "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.json",
