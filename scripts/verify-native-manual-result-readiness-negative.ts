@@ -68,6 +68,31 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const buildPassedEnvironmentFixture = (label: string) =>
+  `Android device model Pixel 8 emulator, Android OS 35 SDK 35, app package com.anonymous.bead_count, source revision ${label}, App source fingerprint: ${currentAppSourceFingerprint}`;
 const placeholderCaptureArtifacts = new Set<string>();
 type ManualResultFixture = {
   caseId: string;
@@ -144,16 +169,17 @@ const writePassedAllSummaryTraceabilityFixture = (
   candidatePath: string,
   mutateSummary: (summary: ManualResultsWithSummaryFixture["summary"]) => void,
 ) => {
+  const environment = buildPassedEnvironmentFixture("summary-traceability-negative-fixture");
   const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsWithSummaryFixture;
   liveResults.summary.overallStatus = "passed";
   liveResults.summary.completionClaim = "Passed summary traceability negative verification fixture.";
   liveResults.summary.testedBy = "TRAE CLI";
   liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
-  liveResults.summary.environments = ["Passed summary traceability fixture"];
+  liveResults.summary.environments = [environment];
   for (const result of liveResults.results as Array<Record<string, unknown>>) {
     result.status = "passed";
     result.tester = "TRAE CLI";
-    result.environment = "Passed summary traceability fixture";
+    result.environment = environment;
     if (!result.executedAt) {
       result.executedAt = "2026-07-30T00:00:00Z";
     }
@@ -241,6 +267,7 @@ const blankSummaryTestedByCandidatePath = path.join(TEMP_DIR, "blank-summary-tes
 const summaryMissingPassedTesterCandidatePath = path.join(TEMP_DIR, "summary-missing-passed-tester-candidate.json");
 const summaryMissingPassedEnvironmentCandidatePath = path.join(TEMP_DIR, "summary-missing-passed-environment-candidate.json");
 const passedSummaryBlockedLanguageCandidatePath = path.join(TEMP_DIR, "passed-summary-blocked-language-candidate.json");
+const passedSummaryMissingFingerprintCandidatePath = path.join(TEMP_DIR, "passed-summary-missing-fingerprint-candidate.json");
 const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
 const blankSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "blank-summary-execution-window-candidate.json");
 const malformedSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "malformed-summary-execution-window-candidate.json");
@@ -799,7 +826,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate result native-pattern-generated-grid passed environment must be listed exactly in candidate summary environments/,
     prepare: () => {
       writePassedAllSummaryTraceabilityFixture(summaryMissingPassedEnvironmentCandidatePath, (summary) => {
-        summary.environments = ["Another passed environment"];
+        summary.environments = [buildPassedEnvironmentFixture("another-passed-environment")];
       });
     },
   },
@@ -810,6 +837,18 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writePassedAllSummaryTraceabilityFixture(passedSummaryBlockedLanguageCandidatePath, (summary) => {
         summary.completionClaim = "All cases passed, but no real-device evidence was recorded.";
+      });
+    },
+  },
+  {
+    id: "reject-passed-summary-missing-app-source-fingerprint",
+    candidatePath: passedSummaryMissingFingerprintCandidatePath,
+    expectedError: /candidate summary passed environment must include current app source fingerprint/,
+    prepare: () => {
+      writePassedAllSummaryTraceabilityFixture(passedSummaryMissingFingerprintCandidatePath, (summary) => {
+        summary.environments = [
+          "Android device model Pixel 8 emulator, Android OS 35 SDK 35, app package com.anonymous.bead_count, source revision missing-fingerprint-negative-fixture",
+        ];
       });
     },
   },

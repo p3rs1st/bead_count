@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T05:45:43.170Z",
+  "generatedAt": "2026-08-02T05:59:07.529Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "43a6c8b11375e1d17482e8b5e0c681325e9c0a55d1e2099def6d23f621d96e7d"
+      "sha256": "e5dcb3e8fae436a37a7ecfbe98e56e2649f52f506fb260a8980e1b4f3f8c8808"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "c2656a68f979c7070f8f9750410a3529e3e253ddc21c20ff0b31970ea14af302"
+      "sha256": "9ce7468c3844c68900c1ea2906d3791aec5b1dbb090112c4bddf38fbf352e397"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 107,
+  "caseCount": 108,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -644,6 +644,29 @@
       "signal": null,
       "expectedError": "candidate summary passed state must not describe blocked runtime evidence",
       "matchedError": "candidate summary passed state must not describe blocked runtime evidence",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-passed-summary-missing-app-source-fingerprint",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-summary-missing-fingerprint-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate summary passed environment must include current app source fingerprint",
+      "matchedError": "candidate summary passed environment must include current app source fingerprint",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

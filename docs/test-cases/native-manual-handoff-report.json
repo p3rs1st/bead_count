@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T05:46:49.344Z",
+  "generatedAt": "2026-08-02T06:00:14.613Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "a47dfb562dbcfb4d761b6a0205dd661923d5216382b228c4c5fa13e06aedb700"
+      "sha256": "ef1b6c8c4e5cc8cad0772fd696529b25c633cdb67c187419dbf0dd51faa2dbee"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "12802cb04e9e5ef63000d72f4ff0dd387c92aac91720a8f2457c330e9fce4eba"
+      "sha256": "fcc7174cef87ac5447c2e63a0c39473abc4dc1e202072af48b5f2bff40439381"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "62699fab15f16149a046239f960a361e9f7f9d0fa177a53b366ee54170692be2"
+      "sha256": "38b56ea73be7bf8222fa9bcffa28543a7b001b140714e49728b0112c6b113029"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "72f0b44e6e1df736cca7b12ddd2064d207add8c861b6b6c4ec430433b387df3f"
+      "sha256": "fbdeea1f0b408527a4c6c445c1cf8158e98ec143f1caed1a68e724f500247720"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "c2656a68f979c7070f8f9750410a3529e3e253ddc21c20ff0b31970ea14af302"
+      "sha256": "9ce7468c3844c68900c1ea2906d3791aec5b1dbb090112c4bddf38fbf352e397"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -87,7 +87,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7a19a2e53d301b3e9b3d4af5643dbe75517d2d46dfd3ea14888c25a686c047d6"
+      "sha256": "3f9f5d7c37a08f06200dd796620b4508523d6dbfa5d1eaa0b277dd4801073591"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -450,6 +450,7 @@
       "reject-summary-missing-passed-tester",
       "reject-summary-missing-passed-environment",
       "reject-passed-summary-blocked-language",
+      "reject-passed-summary-missing-app-source-fingerprint",
       "reject-non-string-summary-execution-window",
       "reject-blank-summary-execution-window",
       "reject-malformed-summary-execution-window",

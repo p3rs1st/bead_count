@@ -12348,6 +12348,7 @@ const requiredReadinessNegativeCases = [
   "reject-summary-missing-passed-tester",
   "reject-summary-missing-passed-environment",
   "reject-passed-summary-blocked-language",
+  "reject-passed-summary-missing-app-source-fingerprint",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
   "reject-malformed-summary-execution-window",
@@ -12555,6 +12556,14 @@ assert(
       /candidate summary passed state must not describe blocked runtime evidence/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed summaries that still describe blocked runtime evidence",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-summary-missing-app-source-fingerprint" &&
+      /candidate summary passed environment must include current app source fingerprint/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover passed summary environments missing the current app source fingerprint",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13653,6 +13662,7 @@ const requiredApplyNegativeCases = [
   "reject-summary-missing-passed-tester",
   "reject-summary-missing-passed-environment",
   "reject-passed-summary-blocked-language",
+  "reject-passed-summary-missing-app-source-fingerprint",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
   "reject-malformed-summary-execution-window",
@@ -13861,6 +13871,14 @@ assert(
       /candidate summary passed state must not describe blocked runtime evidence/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed summaries that still describe blocked runtime evidence",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-summary-missing-app-source-fingerprint" &&
+      /candidate summary passed environment must include current app source fingerprint/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover passed summary environments missing the current app source fingerprint",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(

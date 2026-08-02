@@ -84,6 +84,19 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
 ] as const;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 const buildLiveManualPlanEnv = () => {
   const env = { ...process.env };
   delete env.MANUAL_NATIVE_RESULTS_PATH;
@@ -97,6 +110,18 @@ const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf
 const unique = (values: string[]) => Array.from(new Set(values));
 const isRepoRelativePath = (relativePath: string) =>
   relativePath.trim() === relativePath && !path.isAbsolute(relativePath) && !relativePath.split(/[\\/]+/).includes("..");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    const absolutePath = path.join(process.cwd(), relativePath);
+    assert(existsSync(absolutePath), `app source fingerprint file is missing: ${relativePath}`);
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(absolutePath));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const buildSourceSnapshots = () =>
   [
     "scripts/apply-native-manual-results.ts",
@@ -274,6 +299,30 @@ const deriveOverallStatus = (statuses: string[]) =>
         : "passed";
 const PASSED_SUMMARY_BLOCKED_LANGUAGE =
   /blocked|pending|cannot execute|could not execute|no real-device evidence|no adb device|FallbackHome|ANR|not usable|仍.*阻塞|无法执行|未完成/i;
+const passedEnvironmentCoverageError = (caseId: string, environment: string) => {
+  if (!/com\.anonymous\.bead_count/.test(environment)) {
+    return `${caseId} passed environment must include app package com.anonymous.bead_count`;
+  }
+  if (!/Android/i.test(environment)) {
+    return `${caseId} passed environment must identify the Android runtime`;
+  }
+  if (!/device|simulator|emulator/i.test(environment)) {
+    return `${caseId} passed environment must identify the native device or stable simulator`;
+  }
+  if (!/model|Pixel|SM-|sdk_gphone|emulator|simulator/i.test(environment)) {
+    return `${caseId} passed environment must include a device or simulator model`;
+  }
+  if (!/OS|Android\s+\d+|SDK\s+\d+/i.test(environment)) {
+    return `${caseId} passed environment must include Android OS or SDK version`;
+  }
+  if (!/build|source|commit|revision|sha/i.test(environment)) {
+    return `${caseId} passed environment must include app build or source revision`;
+  }
+  if (!environment.includes(`App source fingerprint: ${currentAppSourceFingerprint}`)) {
+    return `${caseId} passed environment must include current app source fingerprint ${currentAppSourceFingerprint}`;
+  }
+  return null;
+};
 const assertManualResultsShape = (candidateResults: unknown): string | null => {
   if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
     return "candidate must be a manual native result object";
@@ -425,6 +474,12 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     if (PASSED_SUMMARY_BLOCKED_LANGUAGE.test(`${summaryRecord.completionClaim}\n${summaryRecord.environments.join("\n")}`)) {
       return "candidate summary passed state must not describe blocked runtime evidence";
     }
+    for (const environment of summaryRecord.environments) {
+      const environmentCoverageError = passedEnvironmentCoverageError("candidate summary", environment);
+      if (environmentCoverageError) {
+        return environmentCoverageError;
+      }
+    }
     const summaryTesters = new Set(summaryRecord.testedBy.split(/[,;\n]+/).map((tester) => tester.trim()).filter(Boolean));
     const summaryEnvironments = new Set(summaryRecord.environments);
     for (const result of candidateRecord.results) {
@@ -437,6 +492,10 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
       }
       if (!summaryEnvironments.has(String(resultRecord.environment))) {
         return `candidate result ${resultRecord.caseId} passed environment must be listed exactly in candidate summary environments`;
+      }
+      const environmentCoverageError = passedEnvironmentCoverageError(String(resultRecord.caseId), String(resultRecord.environment));
+      if (environmentCoverageError) {
+        return environmentCoverageError;
       }
     }
   }

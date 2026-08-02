@@ -1451,6 +1451,7 @@ const requiredApplyNegativeCases = [
   "reject-summary-missing-passed-tester",
   "reject-summary-missing-passed-environment",
   "reject-passed-summary-blocked-language",
+  "reject-passed-summary-missing-app-source-fingerprint",
   "reject-non-string-summary-execution-window",
   "reject-blank-summary-execution-window",
   "reject-malformed-summary-execution-window",
