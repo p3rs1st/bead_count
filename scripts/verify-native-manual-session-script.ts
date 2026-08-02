@@ -16,12 +16,18 @@ type NextActionsReport = {
   currentBlockers: {
     localUnblockerAvailable: boolean;
     onlineDeviceCount: number;
+    deviceEvidenceStatus: string;
+    fixtureStagingStatus: string;
+    appLaunchPrepStatus: string;
     manualCasesStillRequired: boolean;
   };
   totals: {
     caseCount: number;
     captureCommandCount: number;
     missingEvidence: number;
+  };
+  recommendedSession: {
+    preflightCommand: string;
   };
   recommendedSequence: [
     {
@@ -40,6 +46,8 @@ type NextActionsReport = {
       executionPreflightCommand: string;
       interactiveExecutionCommand: string;
       continuousExecutionCommand: string;
+      deviceEvidenceGate: string;
+      deviceEvidenceReadyCheck: string;
       filters: string[];
       captureProvenanceChecklist: string[];
       commandCount: number;
@@ -174,6 +182,7 @@ const assertions = [
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
+  "generated session shell prints current device-readiness blocker statuses in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -233,6 +242,21 @@ assert(
 assert.equal(nextActionsReport.passed, true, "session script requires a passing next-actions report");
 assert.equal(nextActionsReport.status, "missing_native_manual_evidence", "session script must preserve missing evidence status");
 assert.equal(nextActionsReport.currentBlockers.manualCasesStillRequired, true, "session script must keep manual cases required");
+assert.equal(
+  nextActionsReport.currentBlockers.deviceEvidenceStatus,
+  "blocked",
+  "session script must preserve current device evidence blocker state",
+);
+assert.equal(
+  nextActionsReport.currentBlockers.fixtureStagingStatus,
+  "blocked",
+  "session script must preserve current fixture staging blocker state",
+);
+assert.equal(
+  nextActionsReport.currentBlockers.appLaunchPrepStatus,
+  "blocked",
+  "session script must preserve current app launch blocker state",
+);
 assert.equal(nextActionsReport.recommendedSequence[0].phase, "connect-target", "session script connect phase changed");
 assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "session script prepare phase changed");
 assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");
@@ -281,6 +305,16 @@ const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
 const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
+const deviceReadinessSummary = {
+  localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
+  onlineDeviceCount: nextActionsReport.currentBlockers.onlineDeviceCount,
+  deviceEvidenceStatus: nextActionsReport.currentBlockers.deviceEvidenceStatus,
+  fixtureStagingStatus: nextActionsReport.currentBlockers.fixtureStagingStatus,
+  appLaunchPrepStatus: nextActionsReport.currentBlockers.appLaunchPrepStatus,
+  preflightCommand: nextActionsReport.recommendedSession.preflightCommand,
+  captureDeviceEvidenceGate: capturePhase.deviceEvidenceGate,
+  captureDeviceEvidenceReadyCheck: capturePhase.deviceEvidenceReadyCheck,
+};
 const resultEntrySummary = {
   status: resultEntryChecklistReport.status,
   caseCount: resultEntryChecklistReport.summary.caseCount,
@@ -496,6 +530,10 @@ const sessionLines = [
   '  echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"',
   `  echo "Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}"`,
   `  echo "App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}"`,
+  `  echo "Device-readiness blockers: device_evidence=${deviceReadinessSummary.deviceEvidenceStatus}, fixture_staging=${deviceReadinessSummary.fixtureStagingStatus}, app_launch=${deviceReadinessSummary.appLaunchPrepStatus}"`,
+  `  echo "Session preflight gate: ${deviceReadinessSummary.preflightCommand}"`,
+  `  echo "Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}"`,
+  `  echo "Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}"`,
   "  echo",
   "  echo \"Phases:\"",
   "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
@@ -646,6 +684,12 @@ assert(
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     dryRun.stdout.includes(`Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`) &&
     dryRun.stdout.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
+    dryRun.stdout.includes(
+      `Device-readiness blockers: device_evidence=${deviceReadinessSummary.deviceEvidenceStatus}, fixture_staging=${deviceReadinessSummary.fixtureStagingStatus}, app_launch=${deviceReadinessSummary.appLaunchPrepStatus}`,
+    ) &&
+    dryRun.stdout.includes(`Session preflight gate: ${deviceReadinessSummary.preflightCommand}`) &&
+    dryRun.stdout.includes(`Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}`) &&
+    dryRun.stdout.includes(`Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}`) &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     dryRun.stdout.includes("Result-entry required evidence prompts: 54") &&
@@ -856,6 +900,7 @@ const report = {
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     resultEntryChecklist,
   },
+  deviceReadinessSummary,
   resultEntrySummary,
   resultEntryCaseSummaries,
   planSummaryLines,

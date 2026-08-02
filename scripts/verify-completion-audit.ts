@@ -1298,6 +1298,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
+  "generated session shell prints current device-readiness blocker statuses in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
@@ -5442,6 +5443,16 @@ const nativeManualSessionScriptReport = JSON.parse(
     captureCommandCount: number;
     finalizationCommandCount: number;
     caseCount: number;
+  };
+  deviceReadinessSummary: {
+    localUnblockerAvailable: boolean;
+    onlineDeviceCount: number;
+    deviceEvidenceStatus: string;
+    fixtureStagingStatus: string;
+    appLaunchPrepStatus: string;
+    preflightCommand: string;
+    captureDeviceEvidenceGate: string;
+    captureDeviceEvidenceReadyCheck: string;
   };
   resultEntrySummary: {
     status: string;
@@ -11703,6 +11714,20 @@ assert.deepEqual(
   "native manual session script command summary must mirror next-actions and capture-helper reports",
 );
 assert.deepEqual(
+  nativeManualSessionScriptReport.deviceReadinessSummary,
+  {
+    localUnblockerAvailable: nativeManualNextActionsReport.currentBlockers.localUnblockerAvailable,
+    onlineDeviceCount: nativeManualNextActionsReport.currentBlockers.onlineDeviceCount,
+    deviceEvidenceStatus: nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus,
+    fixtureStagingStatus: nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus,
+    appLaunchPrepStatus: nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus,
+    preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+    captureDeviceEvidenceGate: nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
+    captureDeviceEvidenceReadyCheck: nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
+  },
+  "native manual session script device-readiness summary must mirror next-actions and capture-helper gates",
+);
+assert.deepEqual(
   nativeManualSessionScriptReport.resultEntrySummary,
   {
     status: nativeManualResultEntryChecklistReport.status,
@@ -11766,6 +11791,14 @@ assert(
       `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
     ) &&
     nativeManualSessionScript.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
+    nativeManualSessionScript.includes(
+      `Device-readiness blockers: device_evidence=${nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus}, fixture_staging=${nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus}, app_launch=${nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus}`,
+    ) &&
+    nativeManualSessionScript.includes(`Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`) &&
+    nativeManualSessionScript.includes(`Capture device-evidence gate: ${nativeManualCaptureCommandsReport.script.deviceEvidenceGate}`) &&
+    nativeManualSessionScript.includes(
+      `Capture device-evidence ready check: ${nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck}`,
+    ) &&
     nativeManualSessionScript.includes("Result-entry required evidence prompts: 54") &&
     nativeManualSessionScript.includes("Result-entry required step prompts: 46") &&
     nativeManualSessionScript.includes("Result-entry expected result prompts: 38") &&
@@ -11809,6 +11842,18 @@ assert(
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Device-readiness blockers: device_evidence=${nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus}, fixture_staging=${nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus}, app_launch=${nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Capture device-evidence gate: ${nativeManualCaptureCommandsReport.script.deviceEvidenceGate}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Capture device-evidence ready check: ${nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck}`,
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -11962,6 +12007,14 @@ assert(
       `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
     ) &&
     nativeManualSessionScript.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
+    nativeManualSessionScript.includes(
+      `Device-readiness blockers: device_evidence=${nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus}, fixture_staging=${nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus}, app_launch=${nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus}`,
+    ) &&
+    nativeManualSessionScript.includes(`Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`) &&
+    nativeManualSessionScript.includes(`Capture device-evidence gate: ${nativeManualCaptureCommandsReport.script.deviceEvidenceGate}`) &&
+    nativeManualSessionScript.includes(
+      `Capture device-evidence ready check: ${nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck}`,
+    ) &&
     nativeManualSessionScript.includes("run_command") &&
     nativeManualSessionScript.includes("run_parsed_command") &&
     nativeManualSessionScript.includes("allowed_session_env_name") &&
