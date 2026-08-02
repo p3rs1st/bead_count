@@ -12964,7 +12964,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-flat-screenshot-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed media evidence.*PNG evidence is visually too flat/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with flat screenshot evidence",
 );
@@ -12972,7 +12972,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-video-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed media evidence.*MP4 evidence/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with invalid video evidence",
 );
@@ -14302,7 +14302,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-flat-screenshot-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed media evidence.*PNG evidence is visually too flat/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with flat screenshot evidence",
 );
@@ -14310,7 +14310,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-video-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed media evidence.*MP4 evidence/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with invalid video evidence",
 );

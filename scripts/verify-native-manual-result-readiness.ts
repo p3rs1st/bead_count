@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 
 type ReadinessStatus =
   | "not_requested"
@@ -1218,6 +1219,7 @@ const writeReport = (
       passedBaseScreenshotStatusCurrent: null,
       passedCaseScreenshotStatusValid: null,
       passedCaseVideoStatusValid: null,
+      passedMediaEvidenceContentValid: null,
       passedBaseUiHierarchyStatusCurrent: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
@@ -1287,6 +1289,7 @@ const candidateChecks: Record<string, boolean | null> = {
   passedBaseScreenshotStatusCurrent: false,
   passedCaseScreenshotStatusValid: false,
   passedCaseVideoStatusValid: false,
+  passedMediaEvidenceContentValid: false,
   passedBaseUiHierarchyStatusCurrent: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
@@ -1550,6 +1553,22 @@ if (passedResultsWithMismatchedCaptureForegroundSerial.length > 0) {
   );
 }
 candidateChecks.passedCaptureForegroundSerialsMatch = true;
+
+const passedResultsWithInvalidMediaEvidenceContent = findPassedResultsWithInvalidMediaEvidenceContent(
+  candidateRecord as ManualResultCandidate,
+  process.cwd(),
+  DEVICE_EVIDENCE_DIR,
+);
+if (passedResultsWithInvalidMediaEvidenceContent.length > 0) {
+  const firstInvalid = passedResultsWithInvalidMediaEvidenceContent[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed media evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedMediaEvidenceContentValid = true;
 
 const passedResultsWithInvalidBaseUiHierarchyStatus = findPassedResultsWithInvalidBaseUiHierarchyStatus(
   candidateRecord as ManualResultCandidate,

@@ -1560,8 +1560,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-flat-screenshot-evidence",
     candidatePath: passedWithFlatScreenshotCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /PNG evidence is visually too flat/,
+    expectedError:
+      /candidate passed media evidence native-pattern-generated-grid PNG evidence is visually too flat: docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-[^ ]+\.png: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-[^ ]+\.png/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualFlatScreenshotFixture(passedWithFlatScreenshotCandidatePath);
@@ -1570,8 +1570,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-invalid-video-evidence",
     candidatePath: passedWithInvalidVideoCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /MP4 evidence has invalid first box size|MP4 evidence is missing ftyp signature|MP4 evidence is too small to be substantive/,
+    expectedError:
+      /candidate passed media evidence native-runtime-responsiveness MP4 evidence (?:has invalid first box size|is missing ftyp signature|is too small to be substantive): docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualInvalidVideoFixture(passedWithInvalidVideoCandidatePath);

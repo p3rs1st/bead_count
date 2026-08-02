@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
 
@@ -1411,6 +1412,19 @@ if (passedResultsWithMismatchedCaptureForegroundSerial.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed capture evidence must use the same adb serial for media and foreground: ${firstInvalid.caseId} ${firstInvalid.statusPath} ${firstInvalid.focusPath} ${firstInvalid.activityPath}`,
+  );
+}
+
+const passedResultsWithInvalidMediaEvidenceContent = findPassedResultsWithInvalidMediaEvidenceContent(
+  candidateRecord as ManualResultCandidate,
+  process.cwd(),
+  DEVICE_EVIDENCE_DIR,
+);
+if (passedResultsWithInvalidMediaEvidenceContent.length > 0) {
+  const firstInvalid = passedResultsWithInvalidMediaEvidenceContent[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed media evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
   );
 }
 
