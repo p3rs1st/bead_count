@@ -12840,7 +12840,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-app-source-fingerprint" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed environment must include current app source fingerprint/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover passed evidence with stale app source fingerprints",
 );
@@ -12878,7 +12880,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-environment-missing-package" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed environment must include app package com\\?\.anonymous\\?\.bead_count/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover passed evidence with environment missing app package",
 );
@@ -14170,7 +14174,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-stale-app-source-fingerprint" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed environment must include current app source fingerprint/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover passed evidence with stale app source fingerprints",
 );
@@ -14208,7 +14214,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-environment-missing-package" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed environment must include app package com\\?\.anonymous\\?\.bead_count/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover passed evidence with environment missing app package",
 );

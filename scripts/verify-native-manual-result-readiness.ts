@@ -391,6 +391,12 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     ) {
       return `candidate result ${resultRecord.caseId} passed environment still describes blocked runtime evidence`;
     }
+    if (resultRecord.status === "passed" && typeof resultRecord.environment === "string") {
+      const environmentCoverageError = passedEnvironmentCoverageError(String(resultRecord.caseId), resultRecord.environment);
+      if (environmentCoverageError) {
+        return `candidate result ${environmentCoverageError}`;
+      }
+    }
   }
   for (const caseId of completionBlockersByCase.keys()) {
     if (!seenCaseIds.has(caseId)) {
@@ -425,10 +431,6 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
       }
       if (!summaryEnvironments.has(String(resultRecord.environment))) {
         return `candidate result ${resultRecord.caseId} passed environment must be listed exactly in candidate summary environments`;
-      }
-      const environmentCoverageError = passedEnvironmentCoverageError(String(resultRecord.caseId), String(resultRecord.environment));
-      if (environmentCoverageError) {
-        return environmentCoverageError;
       }
     }
   }

@@ -94,6 +94,7 @@ const buildAppSourceFingerprint = () => {
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const buildPassedEnvironmentFixture = (label: string) =>
   `Android device model Pixel 8 emulator, Android OS 35 SDK 35, app package com.anonymous.bead_count, source revision ${label}, App source fingerprint: ${currentAppSourceFingerprint}`;
+const passedEnvironmentFixture = (label: string) => buildPassedEnvironmentFixture(label);
 const placeholderCaptureArtifacts = new Set<string>();
 type ManualResultFixture = {
   caseId: string;
@@ -568,13 +569,13 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
   liveResults.summary.testedBy = "TRAE CLI";
   liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
   liveResults.summary.environments = [
-    "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture",
+    passedEnvironmentFixture("missing-queue-evidence-negative-fixture"),
   ];
   liveResults.results[0].status = "passed";
   liveResults.results[0].tester = "TRAE CLI";
   liveResults.results[0].executedAt = "2026-07-30T00:00:00Z";
   liveResults.results[0].environment =
-    "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
+    passedEnvironmentFixture("missing-queue-evidence-negative-fixture");
   liveResults.results[0].captureCommands = [
     `CASE_ID=${caseId} CAPTURE_LABEL=missing-queue-evidence npm run test:native-case-evidence`,
   ];
@@ -1394,13 +1395,13 @@ const negativeCases: NegativeCase[] = [
       liveResults.summary.testedBy = "TRAE CLI";
       liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
       liveResults.summary.environments = [
-        "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture",
+        passedEnvironmentFixture("outside-evidence-negative-fixture"),
       ];
       liveResults.results[0].status = "passed";
       liveResults.results[0].tester = "TRAE CLI";
       liveResults.results[0].executedAt = "2026-07-30T00:00:00Z";
       liveResults.results[0].environment =
-        "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
+        passedEnvironmentFixture("outside-evidence-negative-fixture");
       liveResults.results[0].captureCommands = [
         `CASE_ID=${liveResults.results[0].caseId} CAPTURE_LABEL=outside-evidence npm run test:native-case-evidence`,
       ];
@@ -1422,8 +1423,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-stale-app-source-fingerprint",
     candidatePath: passedWithStaleFingerprintCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /app source fingerprint/i,
+    expectedError:
+      /candidate result native-pattern-generated-grid passed environment must include current app source fingerprint/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualStaleFingerprintFixture(passedWithStaleFingerprintCandidatePath);
@@ -1460,8 +1461,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-environment-missing-package",
     candidatePath: passedWithEnvironmentMissingPackageCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed environment must include app package com\.anonymous\.bead_count/,
+    expectedError: /candidate result native-pattern-generated-grid passed environment must include app package com\.anonymous\.bead_count/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualEnvironmentMissingPackageFixture(passedWithEnvironmentMissingPackageCandidatePath);
