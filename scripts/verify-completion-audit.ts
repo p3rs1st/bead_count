@@ -5589,6 +5589,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     captureManifestMissingArtifactCount: number;
     defaultCandidateExists: boolean;
   };
+  resultEntryCompletionBoundary: CompletionBoundary;
   resultEntryCaseSummaries: Array<{
     id: string;
     nextCaptureCommand: string;
@@ -5734,6 +5735,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
     captureManifestMissingArtifactCount: number;
     defaultCandidateExists: boolean;
   };
+  resultEntryCompletionBoundary: CompletionBoundary;
   resultCandidateSafety: {
     skeleton: {
       path: string;
@@ -12090,6 +12092,16 @@ assert.deepEqual(
   "native manual session script result-entry summary must mirror the result-entry checklist report",
 );
 assert.deepEqual(
+  nativeManualSessionScriptReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual session script result-entry completion boundary must mirror the result-entry checklist report",
+);
+assert.equal(
+  nativeManualSessionScriptReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual session script must not treat result-entry checklist as completion evidence",
+);
+assert.deepEqual(
   nativeManualSessionScriptReport.resultEntryCaseSummaries,
   nativeManualResultEntryChecklistReport.cases.map((manualCase) => ({
     id: manualCase.id,
@@ -12574,6 +12586,11 @@ assert.deepEqual(
   "native manual session preflight result-entry summary must mirror the session script report",
 );
 assert.deepEqual(
+  nativeManualSessionPreflightReport.resultEntryCompletionBoundary,
+  nativeManualSessionScriptReport.resultEntryCompletionBoundary,
+  "native manual session preflight result-entry completion boundary must mirror the session script report",
+);
+assert.deepEqual(
   nativeManualSessionPreflightReport.resultEntrySummary,
   {
     status: nativeManualResultEntryChecklistReport.status,
@@ -12593,6 +12610,16 @@ assert.deepEqual(
     defaultCandidateExists: nativeManualResultEntryChecklistReport.summary.defaultCandidateExists,
   },
   "native manual session preflight result-entry summary must mirror the result-entry checklist report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual session preflight result-entry completion boundary must mirror the result-entry checklist report",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual session preflight must not treat result-entry checklist as completion evidence",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.resultCandidateSafety,

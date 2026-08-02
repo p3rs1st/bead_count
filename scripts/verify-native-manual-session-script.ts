@@ -118,6 +118,7 @@ type ResultEntryChecklistReport = {
     defaultCandidateExists: boolean;
     manualCasesStillRequired: boolean;
   };
+  completionBoundary: CompletionBoundary;
   cases: Array<{
     id: string;
     completionBlockersCoveredWhenPassed: string[];
@@ -137,6 +138,17 @@ type ResultEntryChecklistReport = {
     applyCommand: string;
   }>;
   limitation: string;
+};
+
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  resultEntryAidOnly: boolean;
+  connectsToDevice: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
 };
 
 type ManualPlanReport = {
@@ -962,6 +974,7 @@ const report = {
   },
   deviceReadinessSummary,
   resultEntrySummary,
+  resultEntryCompletionBoundary: resultEntryChecklistReport.completionBoundary,
   resultEntryCaseSummaries,
   planSummaryLines,
   commandSummary: {

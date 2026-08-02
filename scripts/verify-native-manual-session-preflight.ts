@@ -103,6 +103,7 @@ type SessionScriptReport = {
     captureManifestMissingArtifactCount: number;
     defaultCandidateExists: boolean;
   };
+  resultEntryCompletionBoundary: CompletionBoundary;
   parserNegativeChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -110,6 +111,17 @@ type SessionScriptReport = {
     stderrTail: string[];
   }>;
   limitation: string;
+};
+
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  resultEntryAidOnly: boolean;
+  connectsToDevice: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
 };
 
 type CaptureCommandsReport = {
@@ -832,6 +844,7 @@ const report = {
   manualPlanReport: manualPlanReportGate,
   sessionCommands: nextActionsReport.recommendedSession,
   resultEntrySummary: sessionScriptReport.resultEntrySummary,
+  resultEntryCompletionBoundary: sessionScriptReport.resultEntryCompletionBoundary,
   resultCandidateSafety: {
     skeleton: {
       path: path.relative(process.cwd(), CANDIDATE_SKELETON_PATH),
