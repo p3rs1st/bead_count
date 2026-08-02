@@ -1654,8 +1654,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-invalid-gfxinfo-evidence",
     candidatePath: passedWithInvalidGfxinfoCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /gfxinfo evidence must include Android frame timing output/,
+    expectedError:
+      /candidate passed gfxinfo evidence must include Android frame timing output: native-runtime-responsiveness docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-import-gfxinfo\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualInvalidGfxinfoFixture(passedWithInvalidGfxinfoCandidatePath);

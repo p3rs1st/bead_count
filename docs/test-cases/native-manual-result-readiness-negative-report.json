@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T07:50:58.910Z",
+  "generatedAt": "2026-08-02T08:00:22.259Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "ade2c6f90e19747b1115d73f303aa44babdaaaf63f38b1f0fdcb5515a4bb911c"
+      "sha256": "9f700970abcb25abe80d07626f5faeff538483be838640677c62009a3f182499"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "8d02b81fe1ad1c74f93f15583674e8d375c2dd959c46c72a1a9160b2599d5fe3"
+      "sha256": "0e01a3bf6a80ac6b419a753a708c0760b36b09c5cefeaf8c1682372a1634f1e8"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -2348,21 +2348,21 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-invalid-gfxinfo-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate passed gfxinfo evidence must include Android frame timing output: native-runtime-responsiveness docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-import-gfxinfo\\.txt",
+      "matchedError": "candidate passed gfxinfo evidence must include Android frame timing output: native-runtime-responsiveness docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
         "> tsx scripts/verify-native-manual-result-readiness.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

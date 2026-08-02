@@ -13038,7 +13038,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-gfxinfo-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed gfxinfo evidence must include Android frame timing output/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover passed evidence with invalid gfxinfo evidence",
 );
@@ -14372,7 +14372,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-invalid-gfxinfo-evidence" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate passed gfxinfo evidence must include Android frame timing output/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover passed evidence with invalid gfxinfo evidence",
 );

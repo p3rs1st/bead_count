@@ -791,6 +791,37 @@ const findPassedResultsWithInvalidUiHierarchyEvidence = (candidateResults: Manua
       return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
     });
   });
+const passedGfxinfoEvidenceError = (text: string) => {
+  if (!/\bdumpsys\s+gfxinfo\s+com\.anonymous\.bead_count\b/.test(text)) {
+    return "must include the adb dumpsys command";
+  }
+  if (!/exitCode=0/.test(text)) {
+    return "must include successful exitCode";
+  }
+  if (
+    !/Profile data in ms|Janky frames|Total frames rendered|Stats since|Draw\s+Prepare\s+Process\s+Execute/i.test(text)
+  ) {
+    return "must include Android frame timing output";
+  }
+  return null;
+};
+const findPassedResultsWithInvalidGfxinfoEvidence = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    return result.evidence.flatMap((evidencePath) => {
+      if (!evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) || !evidencePath.endsWith("-gfxinfo.txt")) {
+        return [];
+      }
+      const absolutePath = path.join(process.cwd(), evidencePath);
+      if (!existsSync(absolutePath) || !statSync(absolutePath).isFile()) {
+        return [];
+      }
+      const reason = passedGfxinfoEvidenceError(readFileSync(absolutePath, "utf8"));
+      return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
+    });
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -940,6 +971,17 @@ if (passedResultsWithInvalidUiHierarchyEvidence.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed UI hierarchy evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
+  );
+}
+
+const passedResultsWithInvalidGfxinfoEvidence = findPassedResultsWithInvalidGfxinfoEvidence(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithInvalidGfxinfoEvidence.length > 0) {
+  const firstInvalid = passedResultsWithInvalidGfxinfoEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed gfxinfo evidence ${firstInvalid.reason}: ${firstInvalid.caseId} ${firstInvalid.evidencePath}`,
   );
 }
 
