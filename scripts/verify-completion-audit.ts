@@ -1510,6 +1510,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry names the completion blockers covered when the native/manual case passes",
+  "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -6131,6 +6132,16 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     readinessCommand: string;
     applyCommand: string;
   };
+  completionBlockerCoverage: Array<{
+    requirement: string;
+    caseIds: string[];
+    caseCount: number;
+    readyCaseCount: number;
+    blockedCaseCount: number;
+    nextCaptureCommands: string[];
+    candidateReadinessCommands: string[];
+    candidateApplyCommands: string[];
+  }>;
   cases: Array<{
     id: string;
     title: string;
@@ -15501,6 +15512,66 @@ assert(
     ),
   "native manual result-entry checklist candidate flow must require summary tester, environment, and execution-window traceability",
 );
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.completionBlockerCoverage.map((coverage) => coverage.requirement),
+  [
+    "方便使用：常用流程可快捷完成且状态清晰",
+    "导入拼豆图纸并自动识别数量",
+    "多次测试并保证功能正确性",
+    "测试所有功能",
+    "测试所有 UI",
+    "测试用例尽可能覆盖",
+    "支持导入导出账号内容",
+    "使用功能按钮时不能无提示卡住，长操作完成时提示",
+    "UI 符合现代审美且可读",
+  ],
+  "native manual result-entry blocker coverage matrix requirements changed unexpectedly",
+);
+for (const coverage of nativeManualResultEntryChecklistReport.completionBlockerCoverage) {
+  const matchingCases = nativeManualResultEntryChecklistReport.cases.filter((manualCase) =>
+    manualCase.completionBlockersCoveredWhenPassed.includes(coverage.requirement),
+  );
+  assert(coverage.caseCount > 0, `${coverage.requirement} result-entry blocker coverage must include at least one case`);
+  assert.deepEqual(
+    coverage.caseIds,
+    matchingCases.map((manualCase) => manualCase.id),
+    `${coverage.requirement} result-entry blocker coverage case ids must mirror case coverage`,
+  );
+  assert.equal(coverage.caseCount, matchingCases.length, `${coverage.requirement} result-entry blocker coverage case count mismatch`);
+  assert.equal(
+    coverage.blockedCaseCount,
+    matchingCases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+    `${coverage.requirement} result-entry blocker coverage blocked count mismatch`,
+  );
+  assert.equal(coverage.readyCaseCount, 0, `${coverage.requirement} result-entry blocker coverage must not claim ready cases`);
+  assert.equal(
+    coverage.blockedCaseCount,
+    coverage.caseCount,
+    `${coverage.requirement} result-entry blocker coverage must stay fully blocked until native/manual evidence exists`,
+  );
+  assert.deepEqual(
+    coverage.nextCaptureCommands,
+    matchingCases.map((manualCase) => manualCase.nextCaptureCommand),
+    `${coverage.requirement} result-entry blocker coverage next commands mismatch`,
+  );
+  assert.deepEqual(
+    coverage.candidateReadinessCommands,
+    [nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand],
+    `${coverage.requirement} result-entry blocker coverage readiness command mismatch`,
+  );
+  assert.deepEqual(
+    coverage.candidateApplyCommands,
+    [nativeManualResultEntryChecklistReport.candidateFlow.applyCommand],
+    `${coverage.requirement} result-entry blocker coverage apply command mismatch`,
+  );
+  assert(
+    nativeManualResultEntryChecklistText.includes(`### ${coverage.requirement}`) &&
+      coverage.caseIds.every((caseId) => nativeManualResultEntryChecklistText.includes(`\`${caseId}\``)) &&
+      coverage.nextCaptureCommands.every((command) => nativeManualResultEntryChecklistText.includes(command)) &&
+      nativeManualResultEntryChecklistText.includes(`Blocked cases now: ${coverage.blockedCaseCount}/${coverage.caseCount}`),
+    `${coverage.requirement} result-entry markdown must expose blocker coverage cases, commands, and blocked count`,
+  );
+}
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.cases.map((manualCase) => manualCase.id),
   nativeManualExecutionQueueReport.caseQueue.map((manualCase) => manualCase.id),

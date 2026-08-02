@@ -37,6 +37,129 @@ Default completed candidate exists: no
 - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
 - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
+## Completion Blocker Coverage
+
+Use this matrix before filling the completed candidate to confirm every remaining objective blocker is covered by at least one passed native/manual case.
+
+### 方便使用：常用流程可快捷完成且状态清晰
+
+Cases to pass: `native-pattern-generated-grid`, `native-pattern-downloaded-webp`, `native-excel-import`, `native-backup-import`, `native-export-share-sheets`, `native-runtime-responsiveness`, `native-zoom-gesture`, `human-visual-review`
+Blocked cases now: 8/8
+Next capture commands:
+- `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+- `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+- `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+- `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+- `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+- `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 导入拼豆图纸并自动识别数量
+
+Cases to pass: `native-pattern-generated-grid`, `native-pattern-downloaded-webp`
+Blocked cases now: 2/2
+Next capture commands:
+- `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+- `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 多次测试并保证功能正确性
+
+Cases to pass: `native-pattern-generated-grid`, `native-pattern-downloaded-webp`, `native-excel-import`, `native-backup-import`, `native-export-share-sheets`, `native-runtime-responsiveness`, `native-zoom-gesture`, `human-visual-review`
+Blocked cases now: 8/8
+Next capture commands:
+- `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+- `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+- `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+- `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+- `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+- `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 测试所有功能
+
+Cases to pass: `native-pattern-generated-grid`, `native-pattern-downloaded-webp`, `native-excel-import`, `native-backup-import`, `native-export-share-sheets`, `native-runtime-responsiveness`, `native-zoom-gesture`, `human-visual-review`
+Blocked cases now: 8/8
+Next capture commands:
+- `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+- `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+- `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+- `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+- `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+- `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 测试所有 UI
+
+Cases to pass: `native-pattern-generated-grid`, `native-pattern-downloaded-webp`, `native-excel-import`, `native-backup-import`, `native-export-share-sheets`, `native-runtime-responsiveness`, `native-zoom-gesture`, `human-visual-review`
+Blocked cases now: 8/8
+Next capture commands:
+- `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+- `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+- `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+- `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+- `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+- `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 测试用例尽可能覆盖
+
+Cases to pass: `native-pattern-generated-grid`, `native-pattern-downloaded-webp`, `native-excel-import`, `native-backup-import`, `native-export-share-sheets`, `native-runtime-responsiveness`, `native-zoom-gesture`, `human-visual-review`
+Blocked cases now: 8/8
+Next capture commands:
+- `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+- `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+- `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+- `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+- `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+- `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 支持导入导出账号内容
+
+Cases to pass: `native-backup-import`, `native-export-share-sheets`
+Blocked cases now: 2/2
+Next capture commands:
+- `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+- `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### 使用功能按钮时不能无提示卡住，长操作完成时提示
+
+Cases to pass: `native-runtime-responsiveness`
+Blocked cases now: 1/1
+Next capture commands:
+- `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### UI 符合现代审美且可读
+
+Cases to pass: `native-zoom-gesture`, `human-visual-review`
+Blocked cases now: 2/2
+Next capture commands:
+- `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+- `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+Readiness after evidence: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
 ## Case Entry Checklist
 
 ### 1. native-pattern-generated-grid

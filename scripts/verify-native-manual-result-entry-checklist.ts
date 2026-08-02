@@ -235,6 +235,7 @@ const assertions = [
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry names the completion blockers covered when the native/manual case passes",
+  "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -556,6 +557,61 @@ assert(
   "candidate flow summary requirements must cover tester, environment, and execution-window traceability",
 );
 
+const completionBlockerCoverage = unique(cases.flatMap((manualCase) => manualCase.completionBlockersCoveredWhenPassed)).map(
+  (requirement) => {
+    const coveredCases = cases.filter((manualCase) => manualCase.completionBlockersCoveredWhenPassed.includes(requirement));
+    return {
+      requirement,
+      caseIds: coveredCases.map((manualCase) => manualCase.id),
+      caseCount: coveredCases.length,
+      readyCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry !== "missing_evidence_files").length,
+      blockedCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+      nextCaptureCommands: coveredCases.map((manualCase) => manualCase.nextCaptureCommand),
+      candidateReadinessCommands: unique(coveredCases.map((manualCase) => manualCase.readinessCommand)),
+      candidateApplyCommands: unique(coveredCases.map((manualCase) => manualCase.applyCommand)),
+    };
+  },
+);
+assert.deepEqual(
+  completionBlockerCoverage.map((coverage) => coverage.requirement),
+  [
+    "方便使用：常用流程可快捷完成且状态清晰",
+    "导入拼豆图纸并自动识别数量",
+    "多次测试并保证功能正确性",
+    "测试所有功能",
+    "测试所有 UI",
+    "测试用例尽可能覆盖",
+    "支持导入导出账号内容",
+    "使用功能按钮时不能无提示卡住，长操作完成时提示",
+    "UI 符合现代审美且可读",
+  ],
+  "result entry blocker coverage matrix requirements changed unexpectedly",
+);
+for (const coverage of completionBlockerCoverage) {
+  assert(coverage.caseCount > 0, `${coverage.requirement} blocker coverage must include at least one native/manual case`);
+  assert.equal(
+    coverage.blockedCaseCount,
+    coverage.caseCount,
+    `${coverage.requirement} blocker coverage must remain fully blocked before native/manual evidence exists`,
+  );
+  assert.equal(coverage.readyCaseCount, 0, `${coverage.requirement} blocker coverage must not claim ready cases`);
+  assert.equal(
+    coverage.nextCaptureCommands.length,
+    coverage.caseCount,
+    `${coverage.requirement} blocker coverage must include one next capture command per case`,
+  );
+  assert.deepEqual(
+    coverage.candidateReadinessCommands,
+    [candidateFlow.readinessCommand],
+    `${coverage.requirement} blocker coverage must point to the canonical readiness command`,
+  );
+  assert.deepEqual(
+    coverage.candidateApplyCommands,
+    [candidateFlow.applyCommand],
+    `${coverage.requirement} blocker coverage must point to the canonical apply command`,
+  );
+}
+
 const markdownLines = [
   "# Native Manual Result Entry Checklist",
   "",
@@ -592,6 +648,21 @@ const markdownLines = [
   `- Readiness: \`${candidateFlow.readinessCommand}\``,
   `- Apply: \`${candidateFlow.applyCommand}\``,
   "",
+  "## Completion Blocker Coverage",
+  "",
+  "Use this matrix before filling the completed candidate to confirm every remaining objective blocker is covered by at least one passed native/manual case.",
+  "",
+  ...completionBlockerCoverage.flatMap((coverage) => [
+    `### ${coverage.requirement}`,
+    "",
+    `Cases to pass: ${coverage.caseIds.map((caseId) => `\`${caseId}\``).join(", ")}`,
+    `Blocked cases now: ${coverage.blockedCaseCount}/${coverage.caseCount}`,
+    "Next capture commands:",
+    ...coverage.nextCaptureCommands.map((command) => `- \`${command}\``),
+    `Readiness after evidence: \`${coverage.candidateReadinessCommands[0]}\``,
+    `Apply after readiness: \`${coverage.candidateApplyCommands[0]}\``,
+    "",
+  ]),
   "## Case Entry Checklist",
   "",
   ...cases.flatMap((manualCase, index) => [
@@ -658,6 +729,7 @@ const report = {
   status: queueReport.status,
   summary,
   candidateFlow,
+  completionBlockerCoverage,
   cases,
   assertions,
   limitation:
