@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T21:21:30.206Z",
+  "generatedAt": "2026-08-02T21:29:10.668Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "c70be4c680e80899ed1f771a6e943dc31f3cd3630e1da6c52047630747243dbb"
+      "sha256": "61fa88f859826ecf0b6ccbf4661b91f93fd1baa004fd98e185bbb04202ebb8c6"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "687d67ff2bf4d5ba70c39d606478cd2a06b50d93aaacefe80b46366b46b5efb8"
+      "sha256": "9ddeaeb8e61d8de23368867dfa56335e15363a9130ffd1c47492dec5e075ef85"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "6d5901dd2a9fcae19412d0768ac37bf5c997bf2fe4c74ba6359f7901d20e52f3"
+      "sha256": "e007485ab6b908fc7b1afef99349fcb69f5aaad29a8afd3f7f81e72d715658f7"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "65d850d288b763733d6f625892131ed8cba0aeedb1291d56ece4ab159827e18c"
+      "sha256": "5d4326f7959f82904092dcb596bdf7bced357e947b57da4575fe5e4f99889225"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "76f979de81e7a4d8a39216df0829b5d196074514fd430f4261923e3cfce2790a"
+      "sha256": "d629deacc03ae9fdd0315125f7ce4a9c588fce145f011e5a38624022a693d942"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -696,6 +696,16 @@
         ]
       }
     ],
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    },
     "manualCasesStillRequired": true
   },
   "apply": {

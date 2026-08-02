@@ -8,6 +8,17 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  resultEntryAidOnly: boolean;
+  connectsToDevice: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type ManualCase = {
   id: string;
   category: string;
@@ -674,6 +685,7 @@ const resultEntryChecklistReport = readJson<{
     candidateReadinessCommands: string[];
     candidateApplyCommands: string[];
   }>;
+  completionBoundary: CompletionBoundary;
   cases: Array<{
     id: string;
     readyForResultEntry: string;
@@ -1486,6 +1498,21 @@ assert(
     /provide native\/manual completion evidence/.test(resultEntryChecklistReport.limitation),
   "result-entry checklist limitation must keep completion boundary explicit",
 );
+assert.equal(
+  resultEntryChecklistReport.completionBoundary.isCompletionEvidence,
+  false,
+  "result-entry checklist structured boundary must keep it out of completion evidence",
+);
+assert.equal(
+  resultEntryChecklistReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "result-entry checklist structured boundary must not claim completed-candidate creation or application",
+);
+assert.equal(
+  resultEntryChecklistReport.completionBoundary.editsLiveManualResults,
+  false,
+  "result-entry checklist structured boundary must not claim live manual result edits",
+);
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
 assert.equal(caseEvidenceCaptureReport.plan, "docs/test-cases/manual-native-plan.json", "case evidence capture must use the manual/native plan");
@@ -2004,6 +2031,7 @@ const report = {
     candidateCheckBlockedReason: resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
     requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: resultEntryChecklistReport.completionBlockerCoverage,
+    completionBoundary: resultEntryChecklistReport.completionBoundary,
     manualCasesStillRequired: resultEntryChecklistReport.summary.manualCasesStillRequired,
   },
   apply: {

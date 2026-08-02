@@ -123,6 +123,17 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  resultEntryAidOnly: boolean;
+  connectsToDevice: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type QaToolingReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -5054,6 +5065,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
       candidateApplyCommands: string[];
     }>;
     manualCasesStillRequired: boolean;
+    completionBoundary: CompletionBoundary;
   };
   apply: {
     candidateInitReport: string;
@@ -6299,16 +6311,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     sourceSnapshotsCurrent: boolean;
     manualCompletionAchieved: boolean;
   };
-  completionBoundary: {
-    isCompletionEvidence: boolean;
-    resultEntryAidOnly: boolean;
-    connectsToDevice: boolean;
-    collectsNativeEvidence: boolean;
-    createsOrAppliesCompletedCandidate: boolean;
-    editsLiveManualResults: boolean;
-    requiresRealNativeManualEvidence: boolean;
-    blockedUntil: string;
-  };
+  completionBoundary: CompletionBoundary;
   summary: {
     status: string;
     caseCount: number;
@@ -16506,6 +16509,7 @@ assert.deepEqual(
     candidateCheckBlockedReason: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
     requiredFieldsToUpdate: nativeManualResultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: nativeManualResultEntryChecklistReport.completionBlockerCoverage,
+    completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     manualCasesStillRequired: nativeManualResultEntryChecklistReport.summary.manualCasesStillRequired,
   },
   "native manual handoff must expose result-entry checklist artifacts and summary",
@@ -16514,6 +16518,16 @@ assert.deepEqual(
   nativeManualHandoffReport.resultEntryChecklist.completionBlockerCoverage,
   nativeManualResultEntryChecklistReport.completionBlockerCoverage,
   "native manual handoff result-entry blocker coverage must mirror the result-entry checklist report",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.resultEntryChecklist.completionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual handoff result-entry completion boundary must mirror the result-entry checklist report",
+);
+assert.equal(
+  nativeManualHandoffReport.resultEntryChecklist.completionBoundary.isCompletionEvidence,
+  false,
+  "native manual handoff must not treat result-entry checklist as completion evidence",
 );
 assert.deepEqual(
   nativeManualHandoffReport.resultEntryChecklist.resultEntrySummary,
