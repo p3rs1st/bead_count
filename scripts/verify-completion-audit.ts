@@ -12868,7 +12868,9 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-capture-commands" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed result must keep capture commands used for evidence collection/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result readiness negative report must cover passed evidence with missing capture commands",
 );
@@ -14196,7 +14198,9 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-missing-capture-commands" &&
-      /manual native result candidate failed verification/.test(caseResult.expectedError),
+      /candidate result native-pattern-generated-grid passed result must keep capture commands used for evidence collection/.test(
+        caseResult.expectedError,
+      ),
   ),
   "native manual result apply negative report must cover passed evidence with missing capture commands",
 );

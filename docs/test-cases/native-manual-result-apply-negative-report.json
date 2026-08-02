@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-02T06:19:53.545Z",
+  "generatedAt": "2026-08-02T06:32:49.887Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "88966b5a4b275284173190eb8aed14874cde43e116648261f8a38795057e4ff8"
+      "sha256": "c336d2075b87babe67924c62c66625f8513bd15c3716da25b11c7c1f2f85ed5a"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "4f1e1fc2cf2bf6b8d455c8c17780ea6e1bcf27f106073296439d0c46e017d886"
+      "sha256": "2a5cd1cec0a56acf9adde91863f26041764d8a4a076d886176e077cd31d2331e"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -1792,20 +1792,20 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-missing-capture-commands-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "manual native result candidate failed verification",
-      "matchedError": "manual native result candidate failed verification",
+      "expectedError": "candidate result native-pattern-generated-grid passed result must keep capture commands used for evidence collection",
+      "matchedError": "candidate result native-pattern-generated-grid passed result must keep capture commands used for evidence collection",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
       ],
       "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
         "Node.js v22.16.0"
       ],
       "passed": true

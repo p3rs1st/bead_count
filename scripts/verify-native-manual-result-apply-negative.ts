@@ -183,6 +183,9 @@ const writePassedAllSummaryTraceabilityFixture = (
     if (!Array.isArray(result.evidence) || result.evidence.length === 0) {
       result.evidence = ["docs/test-cases/manual-native-plan.json"];
     }
+    result.captureCommands = [
+      `CASE_ID=${String(result.caseId)} CAPTURE_LABEL=summary-traceability npm run test:native-case-evidence`,
+    ];
     result.observations = "Passed summary traceability fixture records completed native result details for summary alignment checks.";
   }
   mutateSummary(liveResults.summary);
@@ -533,6 +536,7 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
       executedAt: string;
       environment: string;
       evidence: string[];
+      captureCommands?: string[];
       observations: string;
     }>;
   };
@@ -549,6 +553,9 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
   liveResults.results[0].executedAt = "2026-07-30T00:00:00Z";
   liveResults.results[0].environment =
     "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
+  liveResults.results[0].captureCommands = [
+    `CASE_ID=${caseId} CAPTURE_LABEL=missing-queue-evidence npm run test:native-case-evidence`,
+  ];
   liveResults.results[0].evidence = requiredEvidenceForCase(queueReport, caseId).slice(1);
   liveResults.results[0].observations = "Invalid passed candidate fixture missing one required native/manual execution queue artifact.";
   writeManualResultsFixture(candidatePath, liveResults);
@@ -1354,6 +1361,7 @@ const negativeCases: NegativeCase[] = [
           executedAt: string;
           environment: string;
           evidence: string[];
+          captureCommands?: string[];
           observations: string;
         }>;
       };
@@ -1369,6 +1377,9 @@ const negativeCases: NegativeCase[] = [
       liveResults.results[0].executedAt = "2026-07-30T00:00:00Z";
       liveResults.results[0].environment =
         "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
+      liveResults.results[0].captureCommands = [
+        `CASE_ID=${liveResults.results[0].caseId} CAPTURE_LABEL=outside-evidence npm run test:native-case-evidence`,
+      ];
       liveResults.results[0].evidence = ["docs/test-cases/native-readiness-report.json"];
       liveResults.results[0].observations = "Invalid passed candidate fixture using evidence outside the native execution queue.";
       writeManualResultsFixture(passedWithOutsideEvidenceCandidatePath, liveResults as ManualResultsFixture);
@@ -1415,8 +1426,8 @@ const negativeCases: NegativeCase[] = [
   {
     id: "reject-passed-candidate-with-missing-capture-commands",
     candidatePath: passedWithMissingCaptureCommandsCandidatePath,
-    expectedError: /manual native result candidate failed verification/,
-    expectedValidationError: /passed result must keep capture commands used for evidence collection/,
+    expectedError:
+      /candidate result native-pattern-generated-grid passed result must keep capture commands used for evidence collection/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingCaptureCommandsFixture(passedWithMissingCaptureCommandsCandidatePath);

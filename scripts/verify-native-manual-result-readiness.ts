@@ -66,7 +66,13 @@ type ManualPlan = {
 };
 
 type ManualResultCandidate = {
-  results: Array<{ caseId: string; status: string; evidence: string[]; completionBlockersCoveredWhenPassed: string[] }>;
+  results: Array<{
+    caseId: string;
+    status: string;
+    evidence: string[];
+    captureCommands?: string[];
+    completionBlockersCoveredWhenPassed: string[];
+  }>;
 };
 type ManualResultsTemplate = {
   results: Array<{ caseId: string; completionBlockersCoveredWhenPassed?: string[] }>;
@@ -289,6 +295,7 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
       environment?: unknown;
       completionBlockersCoveredWhenPassed?: unknown;
       evidence?: unknown;
+      captureCommands?: unknown;
       observations?: unknown;
     };
     if (typeof resultRecord.caseId !== "string" || !resultRecord.caseId.trim()) {
@@ -362,6 +369,14 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     }
     if (typeof resultRecord.observations !== "string" || !resultRecord.observations.trim()) {
       return `candidate result ${resultRecord.caseId} must include non-empty observations`;
+    }
+    if (
+      resultRecord.status === "passed" &&
+      (!Array.isArray(resultRecord.captureCommands) ||
+        resultRecord.captureCommands.length === 0 ||
+        !resultRecord.captureCommands.every((command) => typeof command === "string" && command.trim()))
+    ) {
+      return `candidate result ${resultRecord.caseId} passed result must keep capture commands used for evidence collection`;
     }
     if (
       resultRecord.status === "passed" &&
