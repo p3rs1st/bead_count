@@ -81,6 +81,9 @@ type ManualResultsWithSummaryFixture = ManualResultsFixture & {
     environments: unknown;
   };
 };
+type ManualResultsLooseFixture = Omit<ManualResultsWithSummaryFixture, "results"> & {
+  results: unknown[];
+};
 const templateResults = JSON.parse(readFileSync(TEMPLATE_PATH, "utf8")) as ManualResultsFixture;
 const completionBlockersByCase = new Map(
   templateResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
@@ -107,6 +110,24 @@ const writeMalformedSummaryFixture = (
   const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsWithSummaryFixture;
   mutateSummary(liveResults.summary);
   writeManualResultsFixture(candidatePath, liveResults);
+};
+const writeMalformedResultFixture = (
+  candidatePath: string,
+  mutateResults: (results: Array<Record<string, unknown> | unknown>) => void,
+) => {
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsLooseFixture;
+  for (const result of liveResults.results) {
+    if (result && typeof result === "object" && !Array.isArray(result)) {
+      const resultRecord = result as Record<string, unknown>;
+      const caseId = resultRecord.caseId;
+      const coverage = typeof caseId === "string" ? completionBlockersByCase.get(caseId) : undefined;
+      if (coverage?.length) {
+        resultRecord.completionBlockersCoveredWhenPassed = [...coverage];
+      }
+    }
+  }
+  mutateResults(liveResults.results as Array<Record<string, unknown> | unknown>);
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
 };
 const buildSourceSnapshots = () =>
   [
@@ -149,6 +170,11 @@ const missingSummaryCompletionClaimCandidatePath = path.join(TEMP_DIR, "missing-
 const nonStringSummaryTestedByCandidatePath = path.join(TEMP_DIR, "non-string-summary-tested-by-candidate.json");
 const nonStringSummaryExecutionWindowCandidatePath = path.join(TEMP_DIR, "non-string-summary-execution-window-candidate.json");
 const nonStringSummaryEnvironmentCandidatePath = path.join(TEMP_DIR, "non-string-summary-environment-candidate.json");
+const nonObjectResultEntryCandidatePath = path.join(TEMP_DIR, "non-object-result-entry-candidate.json");
+const missingResultCaseIdCandidatePath = path.join(TEMP_DIR, "missing-result-case-id-candidate.json");
+const invalidResultStatusCandidatePath = path.join(TEMP_DIR, "invalid-result-status-candidate.json");
+const missingResultBlockerCoverageCandidatePath = path.join(TEMP_DIR, "missing-result-blocker-coverage-candidate.json");
+const missingResultObservationsCandidatePath = path.join(TEMP_DIR, "missing-result-observations-candidate.json");
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const wrongCompletionBlockerCoverageCandidatePath = path.join(TEMP_DIR, "wrong-completion-blocker-coverage-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
@@ -589,6 +615,56 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeMalformedSummaryFixture(nonStringSummaryEnvironmentCandidatePath, (summary) => {
         summary.environments = ["Malformed apply candidate fixture", 35];
+      });
+    },
+  },
+  {
+    id: "reject-non-object-result-entry",
+    candidatePath: nonObjectResultEntryCandidatePath,
+    expectedError: /candidate result 0 must be an object/,
+    prepare: () => {
+      writeMalformedResultFixture(nonObjectResultEntryCandidatePath, (results) => {
+        results[0] = "native-pattern-generated-grid";
+      });
+    },
+  },
+  {
+    id: "reject-missing-result-case-id",
+    candidatePath: missingResultCaseIdCandidatePath,
+    expectedError: /candidate result 0 must include caseId/,
+    prepare: () => {
+      writeMalformedResultFixture(missingResultCaseIdCandidatePath, (results) => {
+        delete (results[0] as Record<string, unknown>).caseId;
+      });
+    },
+  },
+  {
+    id: "reject-invalid-result-status",
+    candidatePath: invalidResultStatusCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid has invalid status/,
+    prepare: () => {
+      writeMalformedResultFixture(invalidResultStatusCandidatePath, (results) => {
+        (results[0] as Record<string, unknown>).status = "complete";
+      });
+    },
+  },
+  {
+    id: "reject-missing-result-blocker-coverage",
+    candidatePath: missingResultBlockerCoverageCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed/,
+    prepare: () => {
+      writeMalformedResultFixture(missingResultBlockerCoverageCandidatePath, (results) => {
+        delete (results[0] as Record<string, unknown>).completionBlockersCoveredWhenPassed;
+      });
+    },
+  },
+  {
+    id: "reject-missing-result-observations",
+    candidatePath: missingResultObservationsCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include observations/,
+    prepare: () => {
+      writeMalformedResultFixture(missingResultObservationsCandidatePath, (results) => {
+        delete (results[0] as Record<string, unknown>).observations;
       });
     },
   },

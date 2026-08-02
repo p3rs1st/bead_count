@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-02T03:07:43.478Z",
+  "generatedAt": "2026-08-02T03:18:38.391Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "2957a29f651450c6593611a6b3538ea16c8507349fafb2502f37f8afa76393a4"
+      "sha256": "6f81ea177b1dbd0f1570f3210a1dd165e1af605f1cf75293994bdc249b5cabe1"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -37,7 +37,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 65,
+  "caseCount": 70,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -437,6 +437,121 @@
       "signal": null,
       "expectedError": "candidate summary environments must be an array of strings",
       "matchedError": "candidate summary environments must be an array of strings",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-non-object-result-entry",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/non-object-result-entry-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result 0 must be an object",
+      "matchedError": "candidate result 0 must be an object",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-missing-result-case-id",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/missing-result-case-id-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result 0 must include caseId",
+      "matchedError": "candidate result 0 must include caseId",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-invalid-result-status",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/invalid-result-status-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid has invalid status",
+      "matchedError": "candidate result native-pattern-generated-grid has invalid status",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-missing-result-blocker-coverage",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/missing-result-blocker-coverage-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed",
+      "matchedError": "candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-missing-result-observations",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/missing-result-observations-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid must include observations",
+      "matchedError": "candidate result native-pattern-generated-grid must include observations",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

@@ -12339,6 +12339,11 @@ const requiredReadinessNegativeCases = [
   "reject-non-string-summary-tested-by",
   "reject-non-string-summary-execution-window",
   "reject-non-string-summary-environment",
+  "reject-non-object-result-entry",
+  "reject-missing-result-case-id",
+  "reject-invalid-result-status",
+  "reject-missing-result-blocker-coverage",
+  "reject-missing-result-observations",
   "reject-malformed-result-object",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
@@ -12437,6 +12442,48 @@ assert(
       /candidate summary environments must be an array of strings/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover candidates with non-string summary environments",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-object-result-entry" &&
+      /candidate result 0 must be an object/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover non-object result entries",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-result-case-id" &&
+      /candidate result 0 must include caseId/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover result entries missing caseId",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-invalid-result-status" &&
+      /candidate result native-pattern-generated-grid has invalid status/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover result entries with invalid status",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-result-blocker-coverage" &&
+      /candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover result entries missing blocker coverage",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-result-observations" &&
+      /candidate result native-pattern-generated-grid must include observations/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover result entries missing observations",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -13305,6 +13352,11 @@ const requiredApplyNegativeCases = [
   "reject-non-string-summary-tested-by",
   "reject-non-string-summary-execution-window",
   "reject-non-string-summary-environment",
+  "reject-non-object-result-entry",
+  "reject-missing-result-case-id",
+  "reject-invalid-result-status",
+  "reject-missing-result-blocker-coverage",
+  "reject-missing-result-observations",
   "reject-malformed-result-object",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
@@ -13404,6 +13456,48 @@ assert(
       /candidate summary environments must be an array of strings/.test(caseResult.expectedError),
   ),
   "native manual result apply negative report must cover candidates with non-string summary environments",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-non-object-result-entry" &&
+      /candidate result 0 must be an object/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover non-object result entries",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-result-case-id" &&
+      /candidate result 0 must include caseId/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover result entries missing caseId",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-invalid-result-status" &&
+      /candidate result native-pattern-generated-grid has invalid status/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover result entries with invalid status",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-result-blocker-coverage" &&
+      /candidate result native-pattern-generated-grid must include completionBlockersCoveredWhenPassed/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover result entries missing blocker coverage",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-missing-result-observations" &&
+      /candidate result native-pattern-generated-grid must include observations/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover result entries missing observations",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
