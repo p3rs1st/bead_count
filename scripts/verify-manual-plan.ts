@@ -691,6 +691,7 @@ const caseVideoStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
 const caseUiHierarchyStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
+const caseCaptureProvenancePath = (artifactStemPath: string) => `${artifactStemPath}-capture-provenance.txt`;
 const caseForegroundFocusPath = (artifactStemPath: string) => `${artifactStemPath}-focus.txt`;
 const caseForegroundActivityPath = (artifactStemPath: string) => `${artifactStemPath}-activity-top.txt`;
 const captureCommandCaseId = (command: string) => command.match(/\bCASE_ID=([^\s]+)/)?.[1] ?? "";
@@ -713,11 +714,53 @@ const captureCommandExpectedArtifacts = (command: string) => {
     needsVideo: captureCommandNeedsVideo(command),
     mediaPath,
     mediaStatusPath: captureCommandNeedsVideo(command) ? caseVideoStatusPath(mediaPath) : caseScreenshotStatusPath(mediaPath),
+    captureProvenancePath: caseCaptureProvenancePath(`${DEVICE_EVIDENCE_DIR}/${stem}`),
     uiHierarchyPath: `${DEVICE_EVIDENCE_DIR}/${stem}-ui.xml`,
     uiHierarchyStatusPath: `${DEVICE_EVIDENCE_DIR}/${stem}-ui-hierarchy-status.txt`,
     foregroundFocusPath: `${DEVICE_EVIDENCE_DIR}/${stem}-focus.txt`,
     foregroundActivityPath: `${DEVICE_EVIDENCE_DIR}/${stem}-activity-top.txt`,
   };
+};
+
+const assertCaseCaptureProvenanceEvidence = (
+  caseId: string,
+  provenancePath: string,
+  expectedLabel: string,
+  expectedSerial: string,
+  expectedMediaPath: string,
+) => {
+  assert(existsInRepo(provenancePath), `${caseId} passed capture provenance evidence must include ${provenancePath}`);
+  const provenanceText = readFileSync(path.join(process.cwd(), provenancePath), "utf8");
+  assert(
+    provenanceText.includes(`Case: ${caseId}`),
+    `${caseId} passed capture provenance must record Case: ${caseId} in ${provenancePath}`,
+  );
+  assert(
+    provenanceText.includes(`Capture label: ${expectedLabel}`),
+    `${caseId} passed capture provenance must record Capture label: ${expectedLabel} in ${provenancePath}`,
+  );
+  assert(
+    provenanceText.includes(`Selected adb serial: ${expectedSerial}`),
+    `${caseId} passed capture provenance must record Selected adb serial: ${expectedSerial} in ${provenancePath}`,
+  );
+  assert(
+    provenanceText.includes("Package: com.anonymous.bead_count"),
+    `${caseId} passed capture provenance must record package com.anonymous.bead_count in ${provenancePath}`,
+  );
+  assert(
+    provenanceText.includes(`App source fingerprint: ${currentAppSourceFingerprint}`),
+    `${caseId} passed capture provenance must include current app source fingerprint ${currentAppSourceFingerprint} in ${provenancePath}`,
+  );
+  assert(
+    provenanceText.includes(expectedMediaPath),
+    `${caseId} passed capture provenance must reference captured media path ${expectedMediaPath} in ${provenancePath}`,
+  );
+  assert(
+    provenanceText.includes(
+      "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
+    ),
+    `${caseId} passed capture provenance must keep the non-completion boundary text in ${provenancePath}`,
+  );
 };
 
 const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, onlineSerials: string[]) => {
@@ -920,6 +963,10 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       `${result.caseId} passed evidence must include ${expectedArtifacts.label} media status from capture command: ${expectedArtifacts.mediaStatusPath}`,
     );
     assert(
+      result.evidence.includes(expectedArtifacts.captureProvenancePath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} capture provenance from capture command: ${expectedArtifacts.captureProvenancePath}`,
+    );
+    assert(
       result.evidence.includes(expectedArtifacts.uiHierarchyPath),
       `${result.caseId} passed evidence must include ${expectedArtifacts.label} UI hierarchy from capture command: ${expectedArtifacts.uiHierarchyPath}`,
     );
@@ -939,6 +986,13 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       ? assertCaseNativeVideoStatusEvidence(result.caseId, expectedArtifacts.mediaPath, onlineSerials)
       : assertCaseNativeScreenshotStatusEvidence(result.caseId, expectedArtifacts.mediaPath, onlineSerials);
     assert(mediaSerial, `${result.caseId} passed capture command must expose media adb serial for ${expectedArtifacts.label}`);
+    assertCaseCaptureProvenanceEvidence(
+      result.caseId,
+      expectedArtifacts.captureProvenancePath,
+      expectedArtifacts.label,
+      mediaSerial,
+      expectedArtifacts.mediaPath,
+    );
     const uiSerial = assertCaseUiHierarchyStatusEvidence(result.caseId, expectedArtifacts.uiHierarchyPath, onlineSerials);
     const foregroundSerial = assertCaseForegroundEvidence(
       result.caseId,

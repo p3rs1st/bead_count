@@ -1014,8 +1014,18 @@ if (report.status === "captured") {
   assert(provenanceText.includes(`Capture label: ${report.captureLabel}`), "captured native case provenance must record the label");
   assert(provenanceText.includes(`Selected adb serial: ${report.adb.selectedSerial}`), "captured native case provenance must record adb serial");
   assert(
+    provenanceText.includes(`Package: ${PACKAGE_NAME}`),
+    "captured native case provenance must record the app package",
+  );
+  assert(
     provenanceText.includes("App source fingerprint:"),
     "captured native case provenance must record app source fingerprint",
+  );
+  const expectedMediaPath = report.capturedArtifacts.video ?? report.capturedArtifacts.screenshot;
+  assert(expectedMediaPath, "captured native case evidence must include a media artifact path");
+  assert(
+    provenanceText.includes(expectedMediaPath),
+    "captured native case provenance must reference the captured media artifact",
   );
   assert(
     /not manual\/native completion evidence by itself/.test(provenanceText),

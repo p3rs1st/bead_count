@@ -398,6 +398,8 @@ const screenshotStatusPathFor = (relativeImagePath: string) =>
   path.join(process.cwd(), `${relativeImagePath.slice(0, -path.extname(relativeImagePath).length)}-screenshot-status.txt`);
 const screenrecordStatusPathFor = (relativeVideoPath: string) =>
   path.join(process.cwd(), `${relativeVideoPath.slice(0, -path.extname(relativeVideoPath).length)}-screenrecord-status.txt`);
+const captureProvenancePathFor = (relativeArtifactPath: string) =>
+  path.join(process.cwd(), `${relativeArtifactPath.slice(0, -path.extname(relativeArtifactPath).length)}-capture-provenance.txt`);
 const uiHierarchyStatusPathFor = (relativeUiPath: string) =>
   path.join(process.cwd(), `${relativeUiPath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`);
 const foregroundFocusPathFor = (relativeArtifactPath: string) =>
@@ -438,6 +440,43 @@ const wrappedForegroundActivityEvidence = (serial = "emulator-5554", packageName
     "stderr:",
     "",
   ].join("\n");
+const wrappedCaptureProvenanceEvidence = (
+  caseId: string,
+  label: string,
+  mediaPath: string,
+  serial = "emulator-5554",
+  fingerprint = currentAppSourceFingerprint,
+) =>
+  [
+    `Case: ${caseId}`,
+    `Capture label: ${label}`,
+    "Captured at: 2026-07-28T00:00:00Z",
+    `Selected adb serial: ${serial}`,
+    "Package: com.anonymous.bead_count",
+    "Package installed: yes",
+    "Main activity foreground: yes",
+    "Capture ready: yes",
+    `App source fingerprint: ${fingerprint}`,
+    `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
+    "ADB devices:",
+    "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+    "Captured artifact references:",
+    `- media: ${mediaPath}`,
+    "",
+    "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
+    "",
+  ].join("\n");
+const makeCaptureProvenanceEvidenceFor = (
+  caseId: string,
+  label: string,
+  relativeArtifactPath: string,
+  serial = "emulator-5554",
+) => {
+  const provenancePath = captureProvenancePathFor(relativeArtifactPath);
+  writeFileSync(provenancePath, wrappedCaptureProvenanceEvidence(caseId, label, relativeArtifactPath, serial));
+  createdTemporaryDeviceEvidencePaths.push(provenancePath);
+  return path.relative(process.cwd(), provenancePath);
+};
 const makeForegroundEvidenceFor = (relativeArtifactPath: string, packageName = "com.anonymous.bead_count") => {
   const focusPath = foregroundFocusPathFor(relativeArtifactPath);
   const activityPath = foregroundActivityPathFor(relativeArtifactPath);
@@ -670,11 +709,13 @@ const makeCaseSpecificUiHierarchyEvidence = (caseId: string, label = "negative-t
 };
 const makeCaseSpecificVisualEvidence = (caseId: string) => [
   ...(() => {
-    const imagePath = makeCaseSpecificImageEvidence(caseId);
-    const uiPath = makeCaseSpecificUiHierarchyEvidence(caseId);
+    const label = "negative-temp-detail";
+    const imagePath = makeCaseSpecificImageEvidence(caseId, label);
+    const uiPath = makeCaseSpecificUiHierarchyEvidence(caseId, label);
     return [
       imagePath,
       path.relative(process.cwd(), screenshotStatusPathFor(imagePath)),
+      makeCaptureProvenanceEvidenceFor(caseId, label, imagePath),
       ...makeForegroundEvidenceFor(imagePath),
       uiPath,
       path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
@@ -687,6 +728,7 @@ const makeCaseSpecificLabeledVisualEvidence = (caseId: string, label: string) =>
   return [
     imagePath,
     path.relative(process.cwd(), screenshotStatusPathFor(imagePath)),
+    makeCaptureProvenanceEvidenceFor(caseId, label, imagePath),
     ...makeForegroundEvidenceFor(imagePath),
     uiPath,
     path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
@@ -735,9 +777,11 @@ const makeVisualReviewScreenEvidence = () =>
     createdTemporaryDeviceEvidencePaths.push(uiStatusPath);
 
     const mediaStatusPath = label === "account-export" ? screenrecordStatusPathFor(relativeMediaPath) : screenshotStatusPathFor(relativeMediaPath);
+    const captureLabel = `native-visual-review-${label}`;
     return [
       relativeMediaPath,
       path.relative(process.cwd(), mediaStatusPath),
+      makeCaptureProvenanceEvidenceFor("human-visual-review", captureLabel, relativeMediaPath),
       ...makeForegroundEvidenceFor(relativeMediaPath),
       relativeUiPath,
       path.relative(process.cwd(), uiStatusPath),
@@ -769,6 +813,7 @@ const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
   const statusPath = screenrecordStatusPathFor(relativeVideoPath);
   writeFileSync(statusPath, wrappedScreenrecordStatusEvidence("emulator-5554", relativeVideoPath));
   createdTemporaryDeviceEvidencePaths.push(statusPath);
+  makeCaptureProvenanceEvidenceFor(caseId, "negative-temp", relativeVideoPath);
   makeForegroundEvidenceFor(relativeVideoPath);
   return relativeVideoPath;
 };
@@ -793,6 +838,7 @@ const makeLabeledCaseSpecificMp4Evidence = (caseId: string, label: string) => {
     ),
   );
   createdTemporaryDeviceEvidencePaths.push(statusPath);
+  makeCaptureProvenanceEvidenceFor(caseId, label, relativeVideoPath);
   makeForegroundEvidenceFor(relativeVideoPath);
   return relativeVideoPath;
 };
@@ -811,6 +857,7 @@ const makeResponsivenessActionEvidence = (caseId: string) =>
           return [
             videoPath,
             path.relative(process.cwd(), screenrecordStatusPathFor(videoPath)),
+            path.relative(process.cwd(), captureProvenancePathFor(videoPath)),
             ...makeForegroundEvidenceFor(videoPath),
             uiPath,
             path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
@@ -1891,6 +1938,141 @@ const negativeCases: NegativeCase[] = [
         wrappedScreenshotStatusEvidence("emulator-5554", mediaPath).replace(
           /^outputSha256=[a-f0-9]+$/m,
           "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+        ),
+      );
+    },
+  },
+  {
+    id: "passed-case-capture-provenance-missing",
+    expectedError: /passed evidence must include busy capture provenance from capture command/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = target.evidence.filter(
+        (evidencePath) =>
+          evidencePath !== "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+      );
+    },
+  },
+  {
+    id: "passed-case-capture-provenance-label-mismatch",
+    expectedError: /passed capture provenance must record Capture label: busy/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeFileSync(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "wrong-busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+        ),
+      );
+    },
+  },
+  {
+    id: "passed-case-capture-provenance-serial-mismatch",
+    expectedError: /passed capture provenance must record Selected adb serial: emulator-5554/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeFileSync(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "emulator-5580",
+        ),
+      );
+    },
+  },
+  {
+    id: "passed-case-capture-provenance-package-missing",
+    expectedError: /passed capture provenance must record package com\.anonymous\.bead_count/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeFileSync(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+        ).replace("Package: com.anonymous.bead_count", "Package: com.example.other"),
+      );
+    },
+  },
+  {
+    id: "passed-case-capture-provenance-stale-fingerprint",
+    expectedError: /passed capture provenance must include current app source fingerprint/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeFileSync(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "emulator-5554",
+          STALE_APP_SOURCE_FINGERPRINT,
+        ),
+      );
+    },
+  },
+  {
+    id: "passed-case-capture-provenance-boundary-missing",
+    expectedError: /passed capture provenance must keep the non-completion boundary text/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeFileSync(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+        ).replace(
+          "Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.",
+          "Boundary: missing.",
         ),
       );
     },

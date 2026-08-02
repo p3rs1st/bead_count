@@ -308,11 +308,11 @@ const writeScreenrecordStatusEvidence = (relativePath: string, serial = MEDIA_SE
     "stderr:",
   ]);
 };
-const writeCaptureProvenanceEvidence = (relativeMediaPath: string, serial = MEDIA_SERIAL) => {
+const writeCaptureProvenanceEvidence = (relativeMediaPath: string, serial = MEDIA_SERIAL, captureLabel?: string) => {
   const stem = relativeMediaPath.slice(0, -path.extname(relativeMediaPath).length);
   writeTextEvidence(`${stem}-capture-provenance.txt`, [
     `Case: ${relativeMediaPath.includes(RUNTIME_CASE_ID) ? RUNTIME_CASE_ID : relativeMediaPath.includes("native-visual-review-") ? HUMAN_VISUAL_REVIEW_CASE_ID : CASE_ID}`,
-    `Capture label: ${path.basename(stem)}`,
+    `Capture label: ${captureLabel ?? path.basename(stem)}`,
     "Captured at: 2026-07-30T00:00:00Z",
     `Selected adb serial: ${serial}`,
     "Package: com.anonymous.bead_count",
@@ -504,7 +504,7 @@ const writeCaseCaptureEvidence = (label: string, foregroundSerial = FOREGROUND_S
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), mediaPath));
   writeScreenshotStatusEvidence(mediaPath);
-  writeCaptureProvenanceEvidence(mediaPath);
+  writeCaptureProvenanceEvidence(mediaPath, MEDIA_SERIAL, label);
   writeForegroundEvidence(mediaPath, foregroundSerial);
   writeUiHierarchyEvidence(uiPath, `${CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath);
@@ -514,7 +514,7 @@ const writeRuntimeScreenshotEvidence = (label: string, serial = MEDIA_SERIAL) =>
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), mediaPath));
   writeScreenshotStatusEvidence(mediaPath, serial);
-  writeCaptureProvenanceEvidence(mediaPath, serial);
+  writeCaptureProvenanceEvidence(mediaPath, serial, label);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath, serial);
@@ -525,7 +525,7 @@ const writeRuntimeInvalidVideoEvidence = (label: string, serial = MEDIA_SERIAL) 
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeInvalidMp4(path.join(process.cwd(), mediaPath));
   writeScreenrecordStatusEvidence(mediaPath, serial);
-  writeCaptureProvenanceEvidence(mediaPath, serial);
+  writeCaptureProvenanceEvidence(mediaPath, serial, label);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath, serial);
@@ -536,7 +536,7 @@ const writeRuntimeVideoEvidence = (label: string, serial = MEDIA_SERIAL) => {
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeValidMp4(path.join(process.cwd(), mediaPath));
   writeScreenrecordStatusEvidence(mediaPath, serial);
-  writeCaptureProvenanceEvidence(mediaPath, serial);
+  writeCaptureProvenanceEvidence(mediaPath, serial, label);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
   writeUiHierarchyStatusEvidence(uiPath, serial);
@@ -548,7 +548,7 @@ const writeHumanVisualReviewScreenEvidence = () => {
     const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-${label}-ui.xml`;
     writeSubstantivePng(path.join(process.cwd(), mediaPath));
     writeScreenshotStatusEvidence(mediaPath);
-    writeCaptureProvenanceEvidence(mediaPath);
+    writeCaptureProvenanceEvidence(mediaPath, MEDIA_SERIAL, `native-visual-review-${label}`);
     writeForegroundEvidence(mediaPath, MEDIA_SERIAL);
     writeUiHierarchyEvidence(uiPath, `native-visual-review-${label}`);
     writeUiHierarchyStatusEvidence(uiPath);
@@ -558,9 +558,10 @@ const writeHumanVisualReviewScreenEvidence = () => {
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), screenshotPath));
   writeScreenshotStatusEvidence(screenshotPath);
-  writeCaptureProvenanceEvidence(screenshotPath);
+  writeCaptureProvenanceEvidence(screenshotPath, MEDIA_SERIAL, "native-visual-review-account-export");
   writeValidMp4(path.join(process.cwd(), videoPath));
   writeScreenrecordStatusEvidence(videoPath);
+  writeCaptureProvenanceEvidence(videoPath, MEDIA_SERIAL, "native-visual-review-account-export");
   writeForegroundEvidence(screenshotPath, MEDIA_SERIAL);
   writeUiHierarchyEvidence(uiPath, "native-visual-review-account-export");
   writeUiHierarchyStatusEvidence(uiPath);
