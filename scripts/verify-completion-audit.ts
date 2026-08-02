@@ -62,6 +62,7 @@ type NativeManualRecommendedSession = {
     report: string;
     purpose: string;
   };
+  resultEntryCompletionBoundary: CompletionBoundary;
   limitation: string;
 };
 
@@ -1523,6 +1524,7 @@ const expectedNativeManualCleanStateAssertions = [
 ] as const;
 const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
@@ -1550,6 +1552,7 @@ const expectedNativeManualNextActionsAssertions = [
 ] as const;
 const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -6289,6 +6292,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         report: string;
         purpose: string;
       };
+      resultEntryCompletionBoundary: CompletionBoundary;
       finalizationCommands: string[];
     },
   ];
@@ -15796,6 +15800,16 @@ assert.deepEqual(
   },
   "native manual next-actions session summary must expose result-entry checklist artifacts",
 );
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual next-actions recommended session must expose the result-entry completion boundary",
+);
+assert.equal(
+  nativeManualNextActionsReport.recommendedSession.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual next-actions recommended session must not treat result-entry checklist as completion evidence",
+);
 assert.equal(
   nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
   "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -15970,6 +15984,21 @@ assert.deepEqual(
   nextActionFinalizePhase.resultEntryChecklist,
   nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
   "native manual next-actions finalization phase must expose the same result-entry checklist artifacts",
+);
+assert.deepEqual(
+  nextActionFinalizePhase.resultEntryCompletionBoundary,
+  nativeManualNextActionsReport.recommendedSession.resultEntryCompletionBoundary,
+  "native manual next-actions finalization phase must expose the same result-entry completion boundary",
+);
+assert.deepEqual(
+  nextActionFinalizePhase.resultEntryCompletionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual next-actions finalization phase must mirror the result-entry checklist completion boundary",
+);
+assert.equal(
+  nextActionFinalizePhase.resultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "native manual next-actions finalization phase must not treat result-entry checklist as completion evidence",
 );
 assert.deepEqual(
   nextActionFinalizePhase.finalizationCommands,

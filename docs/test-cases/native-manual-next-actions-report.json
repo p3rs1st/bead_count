@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-02T21:43:51.977Z",
+  "generatedAt": "2026-08-02T21:52:12.756Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "4a28d083b8b3d9a7607baba9cea38abe886f7c7158a6083cfb199c0088f84632"
+      "sha256": "3d63ecf996f0df39731db0ae5edf0d66f098cd8c7a06ba087b76a5abd0c16e7a"
+    },
+    {
+      "file": "scripts/nativeManualCompletionBoundary.ts",
+      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "92a1dd750c9671691c7285ce034f2a47c0904b4f9150ce2bbf6594f58768f54e"
+      "sha256": "f5ae5e1e1f4da400e4c1515696b1c7a78421ad69f6f0ec8a7a0506f7fdee8409"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a30146ebf286043b47c7bb604350f8b04bc228bf2be7405bca10ebd5b4b95cfd"
+      "sha256": "bdedce47f5d2b5ce284196d31e9ee6e03a3c1950a2bdf399c65a4ab5e6ef97da"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "d79f462421175fcd05fe4e856671ebaf54d680565f1e26b648e42f1e951bb39b"
+      "sha256": "9062d6f0bc5a2440658947247c85e97aa0ea8a77be0456365e2f2c9c32f06882"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "ee92388a6205017da099624b49909f0fc0cebc24d5f59cf51b06a163d799d66d"
+      "sha256": "aca79c8514a6839ce2672f15ca4bad7e1259def2c7e88b909ef1f276041c451b"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "cbd2e30d6a0948332426b875bd8c30c4118151fe2203507cdd939a8aa49c39d7"
+      "sha256": "2267e621921dee386f0e3ab196b229ba9733ce5b9c471a31148250e6f1a0dc59"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "a3f66b323f3f7323a723affd72570b251ed62b47e8d42aa639f626f375b9c4cc"
+      "sha256": "b685e37f21fe050819b1281da42b9eef8f0f1183c56981459a41a75faccfea26"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "944ae50375709051e734339f2e76dfd9f0cf6d1ddeb0a2cd043560bd592dd505"
+      "sha256": "93f9f5d672bddddc60153aac5b7a078f7f6d8b4d6eaf818b754b3733bc712735"
     }
   ],
   "manualPlanReport": {
@@ -167,6 +171,16 @@
       "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
       "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    },
+    "resultEntryCompletionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
@@ -452,6 +466,16 @@
         "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
         "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
         "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+      },
+      "resultEntryCompletionBoundary": {
+        "isCompletionEvidence": false,
+        "resultEntryAidOnly": true,
+        "connectsToDevice": false,
+        "collectsNativeEvidence": false,
+        "createsOrAppliesCompletedCandidate": false,
+        "editsLiveManualResults": false,
+        "requiresRealNativeManualEvidence": true,
+        "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
       },
       "finalizationCommands": [
         "npm run test:native-manual-evidence-gaps",

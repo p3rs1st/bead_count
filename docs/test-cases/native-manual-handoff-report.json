@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T21:43:57.061Z",
+  "generatedAt": "2026-08-02T21:52:17.815Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "bbbf323293679a10f22f0d0438139721d6aeeb1878740b18daedd6ddf43f835f"
+      "sha256": "bb258a1783ed4b3877ab3122f78f35ff0ea1f1b18ae76919d31791add82943de"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -55,7 +55,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "e9562350117cef52f8629ae49fe4cab76e2067b36332916cde3e2c049d27d805"
+      "sha256": "4fae3508a942201c5d8aac9a844338fc47881b9e0e14cee7667ac1c49791c90b"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "fd16c2fa7589d7a2a6698964de9c7dbbc00d20322877fb6c686852f7bd5fda5d"
+      "sha256": "9b9cfffc5089a58a73f7cef260142ce7f675a742d877bbb87d2ed93a69babb51"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "68688bc07809c74a35d8210dc1459883f274e5f3bf5c724bd93ea7bd6d340b03"
+      "sha256": "75af84fdc904fcfd7c539485f1affacad9c24fa7c85412c1890fde1b37e2ac71"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "f95f92d567f39c19ef9d451d544c82b5199e0072d042518bc20d59232716617f"
+      "sha256": "93d31f973e236a3ce4ebad6a9a842fbe177a1146ef3b09998baf10e85a6c970a"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -289,6 +289,16 @@
       "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
       "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    },
+    "resultEntryCompletionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },

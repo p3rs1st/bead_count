@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 
 type SourceSnapshot = {
   file: string;
@@ -173,6 +174,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
@@ -350,6 +352,11 @@ const nativeAppLaunchPrepReport = readJson<BlockedNativeReport>("docs/test-cases
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 
 assert.equal(queueReport.passed, true, "next action report requires a passing execution queue report");
+assert.equal(
+  nativeManualResultEntryCompletionBoundary.isCompletionEvidence,
+  false,
+  "next action report must keep result-entry checklist out of completion evidence",
+);
 assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "next action report requires a sha256 app source fingerprint");
 assert.match(
   manualPlanReport.appSourceFingerprint.value,
@@ -523,6 +530,7 @@ const recommendedSequence = [
     defaultCandidate: cleanStateReport.defaultCandidate.path,
     defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
     resultEntryChecklist,
+    resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
     finalizationCommands: queueReport.finalizationCommands,
   },
 ] as const;
@@ -580,6 +588,7 @@ const recommendedSession = {
   preflightCommand: "npm run test:native-manual-session-preflight",
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,
+  resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
     "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
 } as const;

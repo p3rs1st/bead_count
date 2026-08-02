@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 
 type SourceSnapshot = {
   file: string;
@@ -231,6 +232,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -588,17 +590,7 @@ assert(
 assert.equal(summary.captureManifestReadyCommandCount, 0, "current result entry checklist must not claim ready capture commands");
 assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
 
-const completionBoundary = {
-  isCompletionEvidence: false,
-  resultEntryAidOnly: true,
-  connectsToDevice: false,
-  collectsNativeEvidence: false,
-  createsOrAppliesCompletedCandidate: false,
-  editsLiveManualResults: false,
-  requiresRealNativeManualEvidence: true,
-  blockedUntil:
-    "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
-};
+const completionBoundary = nativeManualResultEntryCompletionBoundary;
 assert.equal(completionBoundary.isCompletionEvidence, false, "result entry checklist must not mark itself as completion evidence");
 assert.equal(completionBoundary.resultEntryAidOnly, true, "result entry checklist must stay a recording aid");
 assert.equal(completionBoundary.connectsToDevice, false, "result entry checklist must not claim device execution");
