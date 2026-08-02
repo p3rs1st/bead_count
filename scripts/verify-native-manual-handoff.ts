@@ -83,6 +83,15 @@ type RecommendedSession = {
   limitation: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
 const APP_SOURCE_FINGERPRINT_FILES = [
@@ -545,6 +554,7 @@ const nextActionsReport = readJson<{
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
       diagnosticAdbCommand: string;
+      rerunGate: NativeRerunGate;
     },
     ...unknown[],
   ];
@@ -1974,6 +1984,7 @@ const report = {
     recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+    rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
   },
   recommendedSession: nextActionsReport.recommendedSession,
   fixtureStaging: {

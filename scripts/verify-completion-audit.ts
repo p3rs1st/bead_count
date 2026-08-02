@@ -135,6 +135,15 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 type QaToolingReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -4838,14 +4847,7 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     quickCaptureAlreadyTriedAndBlocked: boolean;
     quickCaptureResult: string;
   };
-  rerunGate: {
-    status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
-    shouldRepeatBlockedNativeAttempts: boolean;
-    hasOnlineAdbDevice: boolean;
-    hasHardwareAcceleratedEmulator: boolean;
-    acceptableNewSignals: string[];
-    reason: string;
-  };
+  rerunGate: NativeRerunGate;
   assessment: {
     localUnblockerAvailable: boolean;
     result: string;
@@ -5006,6 +5008,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
     diagnosticAdbCommand: string;
+    rerunGate: NativeRerunGate;
   };
   recommendedSession: NativeManualRecommendedSession;
   fixtureStaging: {
@@ -6267,6 +6270,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
       diagnosticAdbCommand: string;
+      rerunGate: NativeRerunGate;
     },
     {
       phase: "prepare-device";
@@ -15984,6 +15988,16 @@ assert.equal(
   nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
   "native manual next-actions connect phase must preserve the diagnostic absolute adb command",
 );
+assert.deepEqual(
+  nextActionConnectPhase.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual next-actions connect phase must mirror the native unblocker rerun gate",
+);
+assert.equal(
+  nextActionConnectPhase.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual next-actions connect phase must not permit blocked native reruns on this host",
+);
 const nextActionPreparePhase = nativeManualNextActionsReport.recommendedSequence[1];
 assert.deepEqual(
   nextActionPreparePhase.commands,
@@ -16568,6 +16582,7 @@ assert.deepEqual(
     recommendedAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+    rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   },
   "native manual handoff connect-target guidance must mirror next-actions adb handoff guidance",
 );

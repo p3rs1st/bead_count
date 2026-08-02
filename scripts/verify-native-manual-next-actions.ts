@@ -89,6 +89,14 @@ type NativeUnblockerReport = {
   adb: {
     onlineDeviceCount: number;
   };
+  rerunGate: {
+    status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+    shouldRepeatBlockedNativeAttempts: boolean;
+    hasOnlineAdbDevice: boolean;
+    hasHardwareAcceleratedEmulator: boolean;
+    acceptableNewSignals: string[];
+    reason: string;
+  };
   assessment: {
     localUnblockerAvailable: boolean;
     result: string;
@@ -437,6 +445,21 @@ assert.equal(
   false,
   "current next-action summary must preserve no local native unblocker state",
 );
+assert.equal(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "current next-action summary must preserve the blocked native rerun gate",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.hasOnlineAdbDevice,
+  nativeUnblockerReport.adb.onlineDeviceCount > 0,
+  "next-action rerun gate must mirror online adb availability",
+);
+assert.equal(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "next-action rerun gate must mirror local unblocker availability",
+);
 assert.equal(nativeDeviceEvidenceReport.manualCasesStillRequired, true, "device evidence report must keep manual cases required");
 assert.equal(nativeFixtureStagingReport.manualCasesStillRequired, true, "fixture staging report must keep manual cases required");
 assert.equal(nativeAppLaunchPrepReport.manualCasesStillRequired, true, "app launch prep report must keep manual cases required");
@@ -507,6 +530,7 @@ const recommendedSequence = [
     recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    rerunGate: nativeUnblockerReport.rerunGate,
   },
   {
     phase: "prepare-device",
