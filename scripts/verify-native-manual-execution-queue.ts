@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 
 type SourceSnapshot = {
   file: string;
@@ -94,6 +95,7 @@ const CAPTURE_COMMAND_CONFIRM_EACH = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_C
 const CAPTURE_COMMAND_CONTINUOUS = `RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -1036,6 +1038,7 @@ const report = {
       "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed.",
   },
   caseQueue,
+  resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   finalizationCommands,
   manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
   limitation:
