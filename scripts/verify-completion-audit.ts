@@ -876,7 +876,12 @@ const expectedInteractiveAccessibilityAssertions = [
   "all pattern images expose image roles and pattern-specific accessibility labels",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
+  "editable scroll containers keep tap handling while the keyboard is open",
 ] as const;
+const expectedInteractiveAccessibilityKeyboardTapPersistence = {
+  handledCount: 3,
+  containers: ["color-code suggestions", "main editable content", "pattern detail content"],
+} as const;
 const expectedDisabledStateConsistencyBreakdown = {
   complex: 48,
   busyOnly: 21,
@@ -4575,6 +4580,10 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     line: number;
     label: string;
   }>;
+  keyboardTapPersistence: {
+    handledCount: number;
+    containers: string[];
+  };
   assertions: string[];
   limitation: string;
 };
@@ -8369,6 +8378,11 @@ assert.deepEqual(
   interactiveAccessibilityReport.checkedLiveRegions.map((region) => region.label),
   [...expectedInteractiveAccessibilityLiveRegionLabels],
   "interactive accessibility live-region label list changed unexpectedly",
+);
+assert.deepEqual(
+  interactiveAccessibilityReport.keyboardTapPersistence,
+  expectedInteractiveAccessibilityKeyboardTapPersistence,
+  "interactive accessibility keyboard tap-persistence contract changed unexpectedly",
 );
 assert.deepEqual(
   interactiveAccessibilityReport.assertions,
@@ -25155,6 +25169,7 @@ const report = {
       checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
       checkedModalCount: interactiveAccessibilityReport.checkedModalCount,
       checkedLiveRegionCount: interactiveAccessibilityReport.checkedLiveRegionCount,
+      keyboardTapPersistence: interactiveAccessibilityReport.keyboardTapPersistence,
       assertions: interactiveAccessibilityReport.assertions,
       limitation: interactiveAccessibilityReport.limitation,
     },

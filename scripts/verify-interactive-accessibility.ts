@@ -31,6 +31,11 @@ type CheckedLiveRegion = {
   label: string;
 };
 
+type KeyboardTapPersistence = {
+  handledCount: number;
+  containers: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interactive-accessibility-report.json");
 const sourceSnapshotPaths = [
@@ -246,7 +251,26 @@ assert(
 assert(appSource.includes('accessibilityLabel={`${pattern.name} 图纸预览图片`}'), "pattern thumbnail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}'), "pattern detail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
+assert.equal(
+  (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
+  3,
+  "keyboard tap persistence must be pinned for code suggestions and editable content scroll containers",
+);
+assert(appSource.includes('<ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>'), "color-code suggestions must keep tap handling while the keyboard is open");
+assert(
+  appSource.includes('style={styles.content}\n        contentContainerStyle={styles.contentInner}\n        keyboardShouldPersistTaps="handled"'),
+  "main editable content must keep tap handling while the keyboard is open",
+);
+assert(
+  appSource.includes('accessibilityLabel="图纸明细内容"\n            keyboardShouldPersistTaps="handled"'),
+  "pattern detail content must keep tap handling while the keyboard is open",
+);
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
+
+const keyboardTapPersistence: KeyboardTapPersistence = {
+  handledCount: 3,
+  containers: ["color-code suggestions", "main editable content", "pattern detail content"],
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -263,6 +287,7 @@ const report = {
   checkedModals,
   checkedLiveRegionCount: checkedLiveRegions.length,
   checkedLiveRegions,
+  keyboardTapPersistence,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
@@ -273,6 +298,7 @@ const report = {
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
+    "editable scroll containers keep tap handling while the keyboard is open",
   ],
   limitation:
     "This verifier statically checks interactive accessibility labels, roles, and progress semantics in App.tsx. It does not replace native screen-reader or device accessibility testing.",

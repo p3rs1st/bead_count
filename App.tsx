@@ -3953,7 +3953,11 @@ export default function App() {
         </View>
       ) : null}
 
-      <ScrollView style={styles.content} contentContainerStyle={styles.contentInner}>
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={styles.contentInner}
+        keyboardShouldPersistTaps="handled"
+      >
         {tab === 'inventory' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>单色增删</Text>
@@ -5240,7 +5244,12 @@ export default function App() {
               <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{selectedPatternCloseActionText}</Text>
             </Pressable>
           </View>
-          <ScrollView style={styles.content} contentContainerStyle={styles.contentInner} accessibilityLabel="图纸明细内容">
+          <ScrollView
+            style={styles.content}
+            contentContainerStyle={styles.contentInner}
+            accessibilityLabel="图纸明细内容"
+            keyboardShouldPersistTaps="handled"
+          >
             {selectedPattern ? (
               <Text style={styles.itemMeta}>
                 {selectedPatternStatusText}
