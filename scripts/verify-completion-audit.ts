@@ -20256,6 +20256,41 @@ type NativeManualBlockerClosureAudit = {
   blockers: NativeManualBlockerClosureAuditItem[];
 };
 
+type NativeManualAppSourceFreshnessAudit = {
+  algorithm: AppSourceFingerprint["algorithm"];
+  currentFingerprint: string;
+  fingerprintFiles: string[];
+  syncedReports: Array<{
+    name: string;
+    report: string;
+    fingerprint: string;
+    current: boolean;
+  }>;
+  syncedReportCount: number;
+  staleReportCount: number;
+  candidateEnvironmentRequirement: string;
+  candidateNotesRequirement: string;
+  captureProvenanceRequirement: string;
+  negativeGuardrails: {
+    readiness: {
+      passed: boolean;
+      caseCount: number;
+      staleFingerprintCase: string;
+      missingSummaryFingerprintCase: string;
+      missingNotesFingerprintCase: string;
+    };
+    apply: {
+      passed: boolean;
+      caseCount: number;
+      staleFingerprintCase: string;
+      missingSummaryFingerprintCase: string;
+      missingNotesFingerprintCase: string;
+    };
+  };
+  completionBoundary: CompletionBoundary;
+  gateClosed: boolean;
+};
+
 type NativeManualCaseCoverageAuditItem = {
   caseId: string;
   title: string;
@@ -21624,6 +21659,175 @@ const nativeManualRerunTargetGateAudit: NativeManualRerunTargetGateAudit = {
   blockingSignal: "native_rerun_gate_blocked",
   newTargetSignalsRequired: completionRerunGate.acceptableNewSignals,
 };
+const nativeManualAppSourceFreshnessAudit: NativeManualAppSourceFreshnessAudit = {
+  algorithm: "sha256",
+  currentFingerprint: currentAppSourceFingerprint,
+  fingerprintFiles: [...APP_SOURCE_FINGERPRINT_FILES],
+  syncedReports: [
+    {
+      name: "manual-native-plan",
+      report: "docs/test-cases/manual-native-plan-report.json",
+      fingerprint: manualPlanReport.appSourceFingerprint.value,
+      current: manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-manual-result-draft",
+      report: "docs/test-cases/native-manual-result-draft-report.json",
+      fingerprint: nativeManualDraftReport.appSourceFingerprint.value,
+      current: nativeManualDraftReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-manual-result-entry-checklist",
+      report: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      fingerprint: nativeManualResultEntryChecklistReport.appSourceFingerprint.value,
+      current: nativeManualResultEntryChecklistReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-manual-next-actions",
+      report: "docs/test-cases/native-manual-next-actions-report.json",
+      fingerprint: nativeManualNextActionsReport.manualPlanReport.appSourceFingerprint.value,
+      current: nativeManualNextActionsReport.manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-manual-handoff",
+      report: "docs/test-cases/native-manual-handoff-report.json",
+      fingerprint: nativeManualHandoffReport.manualPlanReport.appSourceFingerprint.value,
+      current: nativeManualHandoffReport.manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-manual-session-script",
+      report: "docs/test-cases/native-manual-session-script-report.json",
+      fingerprint: nativeManualSessionScriptReport.script.appSourceFingerprint.value,
+      current: nativeManualSessionScriptReport.script.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-device-evidence",
+      report: "docs/test-cases/native-device-evidence-report.json",
+      fingerprint: nativeDeviceEvidenceReport.appSourceFingerprint.value,
+      current: nativeDeviceEvidenceReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-app-launch-prep",
+      report: "docs/test-cases/native-app-launch-prep-report.json",
+      fingerprint: nativeAppLaunchPrepReport.apk.appSourceFingerprint.value,
+      current: nativeAppLaunchPrepReport.apk.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-direct-build-debug-apk",
+      report: "docs/test-cases/native-direct-build-attempt-report.json",
+      fingerprint: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint.value,
+      current:
+        nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-direct-build-release-apk",
+      report: "docs/test-cases/native-direct-build-attempt-report.json",
+      fingerprint: nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value,
+      current:
+        nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-result-readiness",
+      report: "docs/test-cases/native-manual-result-readiness-report.json",
+      fingerprint: nativeManualResultReadinessReport.manualPlanReport.appSourceFingerprint.value,
+      current: nativeManualResultReadinessReport.manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+    {
+      name: "native-result-apply",
+      report: "docs/test-cases/native-manual-result-apply-report.json",
+      fingerprint: nativeManualResultApplyReport.manualPlanReport.appSourceFingerprint.value,
+      current: nativeManualResultApplyReport.manualPlanReport.appSourceFingerprint.value === currentAppSourceFingerprint,
+    },
+  ],
+  syncedReportCount: 12,
+  staleReportCount: 0,
+  candidateEnvironmentRequirement: `Passed candidate summary and result environments must include App source fingerprint: ${currentAppSourceFingerprint}.`,
+  candidateNotesRequirement: `Passed canonical notes must include App source fingerprint: ${currentAppSourceFingerprint}.`,
+  captureProvenanceRequirement: "Each capture-provenance file must record the matching App source fingerprint.",
+  negativeGuardrails: {
+    readiness: {
+      passed: nativeManualResultReadinessNegativeReport.passed,
+      caseCount: nativeManualResultReadinessNegativeReport.caseCount,
+      staleFingerprintCase: "reject-passed-candidate-with-stale-app-source-fingerprint",
+      missingSummaryFingerprintCase: "reject-passed-summary-missing-app-source-fingerprint",
+      missingNotesFingerprintCase: "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+    },
+    apply: {
+      passed: nativeManualResultApplyNegativeReport.passed,
+      caseCount: nativeManualResultApplyNegativeReport.caseCount,
+      staleFingerprintCase: "reject-passed-candidate-with-stale-app-source-fingerprint",
+      missingSummaryFingerprintCase: "reject-passed-summary-missing-app-source-fingerprint",
+      missingNotesFingerprintCase: "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+    },
+  },
+  completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
+  gateClosed: nativeManualResultEntryChecklistReport.completionBoundary.isCompletionEvidence === false,
+};
+assert.equal(
+  nativeManualAppSourceFreshnessAudit.currentFingerprint,
+  manualPlanReport.appSourceFingerprint.value,
+  "native manual app source freshness audit must mirror manual plan fingerprint",
+);
+assert.deepEqual(
+  nativeManualAppSourceFreshnessAudit.fingerprintFiles,
+  manualPlanReport.appSourceFingerprint.files,
+  "native manual app source freshness audit files must mirror manual plan fingerprint files",
+);
+assert.equal(
+  nativeManualAppSourceFreshnessAudit.syncedReportCount,
+  nativeManualAppSourceFreshnessAudit.syncedReports.length,
+  "native manual app source freshness audit synced report count mismatch",
+);
+assert.equal(
+  nativeManualAppSourceFreshnessAudit.staleReportCount,
+  nativeManualAppSourceFreshnessAudit.syncedReports.filter((item) => !item.current).length,
+  "native manual app source freshness audit stale report count mismatch",
+);
+assert.equal(
+  nativeManualAppSourceFreshnessAudit.staleReportCount,
+  0,
+  "native manual app source freshness audit must keep every report on the current app source fingerprint",
+);
+assert(
+  nativeManualAppSourceFreshnessAudit.syncedReports.every(
+    (item) => item.fingerprint === nativeManualAppSourceFreshnessAudit.currentFingerprint,
+  ),
+  "native manual app source freshness audit synced reports must all use the current fingerprint",
+);
+assert(
+  nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some((requirement) =>
+    requirement.includes(nativeManualAppSourceFreshnessAudit.currentFingerprint),
+  ),
+  "native manual app source freshness audit must mirror candidate summary fingerprint requirement",
+);
+assert(
+  nativeManualResultEntryChecklistReport.cases.every((manualCase) =>
+    manualCase.notesReviewGuardrails.some((guardrail) => guardrail.includes(nativeManualAppSourceFreshnessAudit.currentFingerprint)),
+  ),
+  "native manual app source freshness audit must mirror per-case notes fingerprint guardrails",
+);
+for (const [reportName, negativeReport] of [
+  ["readiness", nativeManualResultReadinessNegativeReport],
+  ["apply", nativeManualResultApplyNegativeReport],
+] as const) {
+  assert(
+    negativeReport.cases.some((caseResult) => caseResult.id === "reject-passed-summary-missing-app-source-fingerprint"),
+    `native manual app source freshness audit ${reportName} negatives must reject passed summaries missing fingerprints`,
+  );
+  assert(
+    negativeReport.cases.some((caseResult) => caseResult.id === "reject-passed-candidate-with-stale-app-source-fingerprint"),
+    `native manual app source freshness audit ${reportName} negatives must reject stale fingerprints`,
+  );
+  assert(
+    negativeReport.cases.some((caseResult) => caseResult.id === "reject-passed-candidate-with-missing-notes-app-source-fingerprint"),
+    `native manual app source freshness audit ${reportName} negatives must reject notes missing fingerprints`,
+  );
+}
+assert.equal(
+  nativeManualAppSourceFreshnessAudit.gateClosed,
+  true,
+  "native manual app source freshness audit must remain gated by non-completion native/manual evidence",
+);
 const nativeManualNextActionReadinessByCaseId = new Map(
   nativeManualNextActionReadinessAudit.cases.map((manualCase) => [manualCase.id, manualCase]),
 );
@@ -21808,6 +22012,7 @@ const objectiveCompletionSummary = {
     rerunTargetGateAudit: nativeManualRerunTargetGateAudit,
     nextActionReadinessAudit: nativeManualNextActionReadinessAudit,
     blockerClosureAudit: nativeManualBlockerClosureAudit,
+    appSourceFreshnessAudit: nativeManualAppSourceFreshnessAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -22218,6 +22423,11 @@ assert.deepEqual(
   nativeManualBlockerClosureAudit,
   "objective completion summary native manual blocker closure audit must mirror closure gate state",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.appSourceFreshnessAudit,
+  nativeManualAppSourceFreshnessAudit,
+  "objective completion summary native manual app source freshness audit must mirror fingerprint gate state",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -22503,6 +22713,7 @@ const report = {
   nativeManualRerunTargetGateAudit,
   nativeManualNextActionReadinessAudit,
   nativeManualBlockerClosureAudit,
+  nativeManualAppSourceFreshnessAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
