@@ -496,6 +496,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.
    - Records 9 remaining blocker groups while native/manual execution is unavailable: 5 app feature/UX/runtime blockers and 4 testing-coverage blockers derived from those missing native/manual cases.
    - Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.
+   - Exposes a 7-item exit-criteria unblock plan that maps each blocked completion gate to its next gate, command, evidence artifact, prerequisite criteria, native/manual dependency, and closure-phase link.
    - Saves `docs/test-cases/completion-audit-report.json`.
 
 ## Manual/UI Test Plan

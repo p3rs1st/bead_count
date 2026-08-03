@@ -157,6 +157,24 @@ type PromptToArtifactChecklistItem = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type ExitCriterionUnblockPlan = {
+  id: string;
+  status: "blocked" | "satisfied";
+  currentBlockingSignal: string;
+  unblockScope: "global-native-target" | "session-preflight" | "capture-evidence" | "completed-candidate" | "candidate-readiness" | "candidate-apply" | "completion-audit";
+  nextGate: string;
+  primaryCommand: string;
+  evidenceArtifact: string;
+  prerequisiteCriteria: string[];
+  dependsOnNativeManualEvidence: boolean;
+  relatedClosurePhase: string | null;
+  relatedClosureSignal: string | null;
+  relatedBlockerRequirementCount: number;
+  requiredNativeCaseCount: number;
+  missingCaptureArtifactCount: number;
+  detail: string;
+};
+
 type BlockerCategory = {
   id: string;
   label: string;
@@ -19388,6 +19406,26 @@ const assertKnownExecutionCommand = (command: string, context: string) => {
   const scriptName = npmRunScriptNameAnywhere(command);
   assert(scriptName && packageJson.scripts[scriptName], `${context} command must be a package script or git diff check: ${command}`);
 };
+const assertKnownUnblockCommand = (command: string, context: string) => {
+  const scriptName = npmRunScriptNameAnywhere(command);
+  if (scriptName) {
+    assert(packageJson.scripts[scriptName], `${context} command references unknown package script: ${command}`);
+    return;
+  }
+  const knownGeneratedCommands = [
+    nextActionCapturePhase.dryRunCommand,
+    nextActionCapturePhase.executionPreflightCommand,
+    nextActionCapturePhase.interactiveExecutionCommand,
+    nextActionCapturePhase.continuousExecutionCommand,
+    ...nativeManualNextActionsReport.recommendedSession.commands.map((sessionCommand) => sessionCommand.command),
+    ...nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+    nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+  ];
+  assert(
+    knownGeneratedCommands.includes(command),
+    `${context} command must be a package script or generated native/manual command: ${command}`,
+  );
+};
 const checklistByRequirement = new Map(checklist.map((item) => [item.requirement, item]));
 const uniqueStrings = (values: string[]) => [...new Set(values)];
 const combinedChecklistStatus = (items: ChecklistItem[]): ChecklistItem["status"] => {
@@ -22935,10 +22973,141 @@ const exitCriteriaClosureTraceSummary = {
   ),
   traces: exitCriteriaClosureTrace,
 };
+const exitCriterionUnblockPlanById = {
+  "native-target-signal": {
+    unblockScope: "global-native-target",
+    nextGate: "native rerun target signal",
+    primaryCommand: "npm run test:native-unblocker",
+    prerequisiteCriteria: [],
+    dependsOnNativeManualEvidence: false,
+    requiredNativeCaseCount: 0,
+    missingCaptureArtifactCount: 0,
+  },
+  "session-preflight-ready": {
+    unblockScope: "session-preflight",
+    nextGate: "native manual session preflight",
+    primaryCommand: nativeManualSessionPreflightGateAudit.preflightCommand,
+    prerequisiteCriteria: ["native-target-signal"],
+    dependsOnNativeManualEvidence: true,
+    requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingCaptureArtifactCount: 0,
+  },
+  "capture-artifacts-complete": {
+    unblockScope: "capture-evidence",
+    nextGate: "native manual capture manifest",
+    primaryCommand: nextActionCapturePhase.interactiveExecutionCommand,
+    prerequisiteCriteria: ["native-target-signal", "session-preflight-ready"],
+    dependsOnNativeManualEvidence: true,
+    requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+  "completed-candidate-present": {
+    unblockScope: "completed-candidate",
+    nextGate: "completed result candidate initialization",
+    primaryCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    prerequisiteCriteria: ["native-target-signal", "session-preflight-ready", "capture-artifacts-complete"],
+    dependsOnNativeManualEvidence: true,
+    requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+  "candidate-ready-for-apply": {
+    unblockScope: "candidate-readiness",
+    nextGate: "completed result candidate readiness",
+    primaryCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    prerequisiteCriteria: [
+      "native-target-signal",
+      "session-preflight-ready",
+      "capture-artifacts-complete",
+      "completed-candidate-present",
+    ],
+    dependsOnNativeManualEvidence: true,
+    requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+  "candidate-applied": {
+    unblockScope: "candidate-apply",
+    nextGate: "completed result candidate apply",
+    primaryCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    prerequisiteCriteria: [
+      "native-target-signal",
+      "session-preflight-ready",
+      "capture-artifacts-complete",
+      "completed-candidate-present",
+      "candidate-ready-for-apply",
+    ],
+    dependsOnNativeManualEvidence: true,
+    requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+  "zero-blocker-completion-audit": {
+    unblockScope: "completion-audit",
+    nextGate: "zero-blocker completion audit",
+    primaryCommand: "npm run test:completion-audit",
+    prerequisiteCriteria: [
+      "native-target-signal",
+      "session-preflight-ready",
+      "capture-artifacts-complete",
+      "completed-candidate-present",
+      "candidate-ready-for-apply",
+      "candidate-applied",
+    ],
+    dependsOnNativeManualEvidence: true,
+    requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+} satisfies Record<
+  string,
+  Omit<
+    ExitCriterionUnblockPlan,
+    | "id"
+    | "status"
+    | "currentBlockingSignal"
+    | "evidenceArtifact"
+    | "relatedClosurePhase"
+    | "relatedClosureSignal"
+    | "relatedBlockerRequirementCount"
+    | "detail"
+  >
+>;
+const exitCriteriaUnblockPlans: ExitCriterionUnblockPlan[] = completionExitCriteria.map((criterion) => {
+  const trace = exitCriteriaClosureTrace.find((traceItem) => traceItem.id === criterion.id);
+  assert(trace, `${criterion.id} exit criterion is missing closure trace`);
+  const plan = exitCriterionUnblockPlanById[criterion.id as keyof typeof exitCriterionUnblockPlanById];
+  assert(plan, `${criterion.id} exit criterion is missing an unblock plan`);
+  return {
+    id: criterion.id,
+    status: criterion.satisfied ? "satisfied" : "blocked",
+    currentBlockingSignal: criterion.blockingSignal,
+    unblockScope: plan.unblockScope,
+    nextGate: plan.nextGate,
+    primaryCommand: plan.primaryCommand,
+    evidenceArtifact: criterion.evidence,
+    prerequisiteCriteria: plan.prerequisiteCriteria,
+    dependsOnNativeManualEvidence: plan.dependsOnNativeManualEvidence,
+    relatedClosurePhase: trace.closurePhase,
+    relatedClosureSignal: trace.closureBlockingSignal,
+    relatedBlockerRequirementCount: trace.matchingPhaseReferenceCount,
+    requiredNativeCaseCount: plan.requiredNativeCaseCount,
+    missingCaptureArtifactCount: plan.missingCaptureArtifactCount,
+    detail: criterion.detail,
+  };
+});
+const exitCriteriaUnblockPlanSummary = {
+  total: exitCriteriaUnblockPlans.length,
+  blockedCount: exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked").length,
+  satisfiedCount: exitCriteriaUnblockPlans.filter((plan) => plan.status === "satisfied").length,
+  nativeManualDependentCount: exitCriteriaUnblockPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+  globalTargetGateCount: exitCriteriaUnblockPlans.filter((plan) => plan.unblockScope === "global-native-target").length,
+  maxPrerequisiteDepth: Math.max(...exitCriteriaUnblockPlans.map((plan) => plan.prerequisiteCriteria.length)),
+  requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+  missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  plans: exitCriteriaUnblockPlans,
+};
 const completionEvidenceBoundaryAudit = {
   ...completionEvidenceBoundaryAuditBase,
   completionExitCriteriaSummary,
   exitCriteriaClosureTraceSummary,
+  exitCriteriaUnblockPlanSummary,
 };
 assert.equal(
   completionExitCriteriaSummary.allSatisfied,
@@ -23002,6 +23171,95 @@ for (const trace of exitCriteriaClosureTraceSummary.traces) {
       ),
       `${trace.id} phase-linked trace must point only to blocked matching closure phases`,
     );
+  }
+}
+assert.equal(
+  exitCriteriaUnblockPlanSummary.total,
+  completionExitCriteriaSummary.total,
+  "exit criteria unblock plan must include every completion exit criterion",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.blockedCount,
+  completionExitCriteriaSummary.blockedCount,
+  "exit criteria unblock plan blocked count must mirror completion exit criteria",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.satisfiedCount,
+  completionExitCriteriaSummary.satisfiedCount,
+  "exit criteria unblock plan satisfied count must mirror completion exit criteria",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+  completionExitCriteriaSummary.total - 1,
+  "exit criteria unblock plan must keep only the target-signal gate independent from native/manual evidence",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.globalTargetGateCount,
+  1,
+  "exit criteria unblock plan must expose exactly one global target-signal gate",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.maxPrerequisiteDepth,
+  completionExitCriteriaSummary.total - 1,
+  "exit criteria unblock plan prerequisite depth must reach the final zero-blocker audit",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.requiredNativeCaseCount,
+  nativeManualExecutionQueueReport.totals.caseCount,
+  "exit criteria unblock plan native case count must mirror the execution queue",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.missingCaptureArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  "exit criteria unblock plan missing capture artifacts must mirror the execution queue",
+);
+assert.deepEqual(
+  exitCriteriaUnblockPlanSummary.plans.map((plan) => plan.id),
+  completionExitCriteriaSummary.criteria.map((criterion) => criterion.id),
+  "exit criteria unblock plan must preserve criterion order",
+);
+for (const [index, plan] of exitCriteriaUnblockPlanSummary.plans.entries()) {
+  const criterion = completionExitCriteriaSummary.criteria[index];
+  const trace = exitCriteriaClosureTraceSummary.traces[index];
+  assert.equal(plan.id, criterion.id, `${plan.id} unblock plan criterion order mismatch`);
+  assert.equal(
+    plan.status,
+    criterion.satisfied ? "satisfied" : "blocked",
+    `${plan.id} unblock plan status must mirror criterion`,
+  );
+  assert.equal(plan.currentBlockingSignal, criterion.blockingSignal, `${plan.id} unblock plan blocking signal mismatch`);
+  assert.equal(plan.evidenceArtifact, criterion.evidence, `${plan.id} unblock plan evidence artifact mismatch`);
+  assert.equal(plan.relatedClosurePhase, trace.closurePhase, `${plan.id} unblock plan closure phase mismatch`);
+  assert.equal(plan.relatedClosureSignal, trace.closureBlockingSignal, `${plan.id} unblock plan closure signal mismatch`);
+  assert.equal(
+    plan.relatedBlockerRequirementCount,
+    trace.matchingPhaseReferenceCount,
+    `${plan.id} unblock plan closure blocker count mismatch`,
+  );
+  assertKnownUnblockCommand(plan.primaryCommand, `${plan.id} unblock plan`);
+  assertArtifactReadyOrGeneratedByCompletionAudit(plan.evidenceArtifact, `${plan.id} unblock plan`);
+  assert(plan.nextGate.length > 0, `${plan.id} unblock plan must name the next gate`);
+  assert(plan.detail.length > 0, `${plan.id} unblock plan detail must not be empty`);
+  assert.deepEqual(
+    plan.prerequisiteCriteria,
+    completionExitCriteriaSummary.criteria.slice(0, index).map((previousCriterion) => previousCriterion.id),
+    `${plan.id} unblock plan prerequisites must be the prior exit criteria in order`,
+  );
+  for (const prerequisiteId of plan.prerequisiteCriteria) {
+    assert(
+      completionExitCriteriaSummary.criteria.some((candidate) => candidate.id === prerequisiteId),
+      `${plan.id} unblock plan references unknown prerequisite ${prerequisiteId}`,
+    );
+  }
+  if (plan.dependsOnNativeManualEvidence) {
+    assert.equal(
+      plan.requiredNativeCaseCount,
+      nativeManualExecutionQueueReport.totals.caseCount,
+      `${plan.id} native-dependent unblock plan must expose required native/manual case count`,
+    );
+  } else {
+    assert.equal(plan.requiredNativeCaseCount, 0, `${plan.id} non-native unblock plan must not claim native/manual cases`);
+    assert.equal(plan.missingCaptureArtifactCount, 0, `${plan.id} non-native unblock plan must not claim capture artifacts`);
   }
 }
 assert.deepEqual(
@@ -23482,6 +23740,16 @@ assert.deepEqual(
   exitCriteriaClosureTraceSummary,
   "completion evidence boundary audit must expose exit-criteria closure trace summary",
 );
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.exitCriteriaUnblockPlanSummary,
+  exitCriteriaUnblockPlanSummary,
+  "completion evidence boundary audit must expose exit-criteria unblock plan summary",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.exitCriteriaUnblockPlanSummary.blockedCount,
+  completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
+  "completion evidence boundary audit unblock plan count must mirror blocked exit criteria",
+);
 assert.equal(
   completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.tracedPhaseReferenceCount,
   nativeManualBlockerClosureSequenceSummary.rowCount *
@@ -23681,6 +23949,12 @@ assert(
     "Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
   ),
   "verification doc must describe the current native manual blocker summary",
+);
+assert(
+  verificationDoc.includes(
+    "Exposes a 7-item exit-criteria unblock plan that maps each blocked completion gate to its next gate, command, evidence artifact, prerequisite criteria, native/manual dependency, and closure-phase link.",
+  ),
+  "verification doc must describe the current exit-criteria unblock plan",
 );
 for (const fixture of expectedVerificationDocStagedFixtures) {
   assert(
