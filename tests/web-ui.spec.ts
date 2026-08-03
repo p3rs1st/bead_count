@@ -1473,6 +1473,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("B2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +20");
+  await expect(page.getByLabel("批量预览")).toContainText("解析方式：共享数量 10 会应用到每一行；行内数量会被忽略。");
   await expect(page.getByLabel("批量预览")).toContainText("库存总数 25 → 45");
   const beforeBatchInventorySaveFailure = await snapshotActiveAccountData(page);
   await page.evaluate((storageKey: string) => {
@@ -1750,6 +1751,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("F2 C02 0\n无效行");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
+  await expect(page.getByLabel("批量预览")).toContainText("解析方式：使用每行数量；未填写数量的行会被忽略。");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0");
   await expect(page.getByLabel("批量库存影响明细")).toHaveCount(0);
   await page.getByLabel("应用批量库存").click();
@@ -2237,6 +2239,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory apply succeeds after save failure retry",
         "successful batch inventory apply clears rows and shared amount",
         "batch preview summarizes valid rows before applying",
+        "batch preview explains active quantity parsing mode",
         "batch preview shows ignored invalid rows before applying",
         "batch apply notice reports ignored invalid rows",
         "batch inventory supports per-row quantities",

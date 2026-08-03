@@ -2672,6 +2672,11 @@ export default function App() {
     const hiddenImpactSummaryText = hiddenImpactDelta
       ? `还有 ${Math.max(0, count - impactPreviewRows.length)} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}`
       : '';
+    const batchParseSummaryText = batchDelta.trim()
+      ? preview.invalidSharedAmount
+        ? `解析方式：共享数量 ${batchDelta.trim()} 需为非 0 整数。`
+        : `解析方式：共享数量 ${batchDelta.trim()} 会应用到每一行；行内数量会被忽略。`
+      : '解析方式：使用每行数量；未填写数量的行会被忽略。';
     return {
       ...preview,
       impactPreviewRows,
@@ -2685,6 +2690,7 @@ export default function App() {
       actualTotalDelta,
       previousTotal,
       nextTotal: previousTotal + actualTotalDelta,
+      batchParseSummaryText,
     };
   }, [activeInventoryCountMap, batchCodes, batchDelta, totalBeads]);
   const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
@@ -4164,6 +4170,9 @@ export default function App() {
                     : batchPreview.truncatedLineCount
                     ? '当前预览窗口没有有效记录'
                     : '没有可处理的有效颜色或数量'}
+                </Text>
+                <Text style={styles.itemMeta}>
+                  {batchPreview.batchParseSummaryText}
                 </Text>
                 {batchPreview.ignored ? (
                   <Text style={styles.itemMeta}>

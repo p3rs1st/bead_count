@@ -3464,6 +3464,7 @@ const expectedFeatureEntryEvidence = [
       "batch inventory apply button recovers after save failure",
       "batch inventory apply succeeds after save failure retry",
       "batch preview summarizes valid rows before applying",
+      "batch preview explains active quantity parsing mode",
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",
       "batch inventory supports per-row quantities",
