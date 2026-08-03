@@ -266,6 +266,11 @@ type NativeAcceptableSignalMismatch = {
   path: string;
   actual: string[];
 };
+type NativeRerunGateMismatch = {
+  file: string;
+  path: string;
+  actual: unknown;
+};
 const collectNativeRerunGateStdoutTailGaps = (
   value: unknown,
   file: string,
@@ -324,6 +329,40 @@ const collectNativeAcceptableSignalMismatches = (
       ...currentMismatch,
       ...entries.flatMap(([key, item]) =>
         collectNativeAcceptableSignalMismatches(item, file, expectedSignals, valuePath ? `${valuePath}.${key}` : key),
+      ),
+    ];
+  }
+  return [];
+};
+const collectNativeRerunGateMismatches = (
+  value: unknown,
+  file: string,
+  expectedGate: NativeRerunGate,
+  valuePath = "",
+): NativeRerunGateMismatch[] => {
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) =>
+      collectNativeRerunGateMismatches(item, file, expectedGate, `${valuePath}[${index}]`),
+    );
+  }
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value);
+    const currentMismatch =
+      "rerunGate" in value
+        ? JSON.stringify((value as { rerunGate?: unknown }).rerunGate) === JSON.stringify(expectedGate)
+          ? []
+          : [
+              {
+                file,
+                path: valuePath ? `${valuePath}.rerunGate` : "rerunGate",
+                actual: (value as { rerunGate?: unknown }).rerunGate,
+              },
+            ]
+        : [];
+    return [
+      ...currentMismatch,
+      ...entries.flatMap(([key, item]) =>
+        collectNativeRerunGateMismatches(item, file, expectedGate, valuePath ? `${valuePath}.${key}` : key),
       ),
     ];
   }
@@ -9367,6 +9406,21 @@ assert.deepEqual(
   nativeAcceptableSignalMismatches,
   [],
   "saved acceptableNewSignals arrays must match the canonical native unblocker signal list",
+);
+const nativeRerunGateMismatches = readdirSync(ARTIFACT_DIR)
+  .filter((entry) => entry.endsWith(".json"))
+  .flatMap((entry) => {
+    const relativePath = path.join("docs", "test-cases", entry);
+    return collectNativeRerunGateMismatches(
+      parseJsonArtifact(relativePath),
+      relativePath,
+      nativeUnblockerReport.rerunGate,
+    );
+  });
+assert.deepEqual(
+  nativeRerunGateMismatches,
+  [],
+  "saved native rerunGate objects must match the canonical native unblocker rerun gate",
 );
 assertSourceSnapshotsCurrent(
   "native device evidence report",
@@ -20370,6 +20424,7 @@ const report = {
     nativeRerunGateOutputFiles,
     nativeRerunGateStdoutTailGapCount: nativeRerunGateStdoutTailGaps.length,
     nativeAcceptableSignalMismatchCount: nativeAcceptableSignalMismatches.length,
+    nativeRerunGateMismatchCount: nativeRerunGateMismatches.length,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
