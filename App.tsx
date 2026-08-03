@@ -4278,7 +4278,13 @@ export default function App() {
                 </Pressable>
               ))}
             </ScrollView>
-            <Text style={styles.note} accessibilityLabel="批量增删格式说明">
+            <Text
+              style={styles.note}
+              accessibilityLabel="批量增删格式说明"
+              numberOfLines={2}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
               每行填写 MARD、COCO 和数量，也可只填一个色号；共享数量留空时使用每行数量。
             </Text>
             <TextInput
@@ -4421,7 +4427,13 @@ export default function App() {
                 {excelImportActionText}
               </Text>
             </Pressable>
-            <Text style={styles.note} accessibilityLabel="Excel导入格式说明">
+            <Text
+              style={styles.note}
+              accessibilityLabel="Excel导入格式说明"
+              numberOfLines={2}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
               Excel 列：mard / coco / 数量；正数增加库存，负数扣减库存。
             </Text>
 
@@ -4471,7 +4483,7 @@ export default function App() {
                   </Pressable>
                 </View>
                 {lowStockTargetInputInvalid ? (
-                  <Text style={styles.lowStockTargetHint}>
+                  <Text style={styles.lowStockTargetHint} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     补货目标需填写正整数，已按默认 {defaultLowStockTarget} 个统计。
                   </Text>
                 ) : null}
