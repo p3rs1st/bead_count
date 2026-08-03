@@ -5075,20 +5075,26 @@ export default function App() {
                 </View>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入目标提示">
-                <Text style={styles.dataTransferHintTitle}>{dataImportTargetText}</Text>
-                <Text style={styles.dataTransferHintText}>
+                <Text style={styles.dataTransferHintTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {dataImportTargetText}
+                </Text>
+                <Text style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   备份会合并到当前账号，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。
                 </Text>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="导出文件用途说明">
-                <Text style={styles.dataTransferHintTitle}>导出选择</Text>
-                <Text style={styles.dataTransferHintText}>
+                <Text style={styles.dataTransferHintTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  导出选择
+                </Text>
+                <Text style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   库存 Excel 适合补货核对；完整备份用于换机或迁移，并包含图纸记录和图片。
                 </Text>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入文件说明">
-                <Text style={styles.dataTransferHintTitle}>导入文件</Text>
-                <Text style={styles.dataTransferHintText}>
+                <Text style={styles.dataTransferHintTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  导入文件
+                </Text>
+                <Text style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   请选择由本应用导出的完整备份 ZIP；库存 Excel 增删记录请从库存页导入。
                 </Text>
               </View>
@@ -5135,7 +5141,9 @@ export default function App() {
             >
               <Text style={[styles.secondaryButtonText, isBackupImportDisabled && styles.disabledButtonText]}>{backupImportActionText}</Text>
             </Pressable>
-            <Text style={styles.note}>完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。</Text>
+            <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+              完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。
+            </Text>
           </View>
         ) : null}
 

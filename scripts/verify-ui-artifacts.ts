@@ -2284,6 +2284,9 @@ const dataSummaryCopyCoverage = {
     "{dataSummaryPatternStatusText}",
     "{dataSummaryLowStockText}",
     "{dataImportTargetText}",
+    "style={styles.dataTransferHintTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
+    "style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
+    "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n              完整备份包含当前账号库存、图纸记录和图纸图片",
     "disabled={isDataLowStockFillDisabled}",
   ],
   absentSourceChecks: [

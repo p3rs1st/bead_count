@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T20:05:33.396Z",
+  "generatedAt": "2026-08-03T20:13:57.543Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "77daba7fcfe3f28d46f18cbf6f90fc0dd9b3feefd8bf866bde248360af8978c5"
+      "sha256": "bf37d88d7994490577ab1eff1ceb616007cd9d44b357d0adc9822c936caf060a"
     },
     {
       "file": "index.ts",
@@ -98,7 +98,7 @@
         "bytes": 136872173,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "eeab85252874a525fe382e49289ccd81561e6bd14697e4acbe01156e5ffb732b",
+          "value": "371abf11b836754eb58ebec91fbdba97fab8b8bd5cabce2f1a32d699c504c9e7",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,14 +151,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 03 Aug 2026 20:05:12 GMT",
+            "Date: Mon, 03 Aug 2026 20:13:36 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a257ef90c95bda41-LAX"
+            "CF-RAY: a257fbdf9d114383-LAX"
           ],
           "stderrTail": []
         },
@@ -171,10 +171,10 @@
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "remote_ip=104.16.72.101",
-            "time_total=10.808527"
+            "time_total=10.820818"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -209,7 +209,7 @@
         "bytes": 28516931,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "eeab85252874a525fe382e49289ccd81561e6bd14697e4acbe01156e5ffb732b",
+          "value": "371abf11b836754eb58ebec91fbdba97fab8b8bd5cabce2f1a32d699c504c9e7",
           "files": [
             "App.tsx",
             "app.json",
