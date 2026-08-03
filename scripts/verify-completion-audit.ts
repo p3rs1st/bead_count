@@ -3074,7 +3074,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 135,
+    sourceCheckCount: 138,
   },
   {
     id: "backup-export",
@@ -3114,7 +3114,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 130,
+    sourceCheckCount: 132,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3957,7 +3957,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 91,
+    sourceCheckCount: 94,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,
@@ -3985,7 +3985,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 171,
+    sourceCheckCount: 174,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,
@@ -4745,9 +4745,9 @@ const expectedDesignSystemTypography = {
   letterSpacingUsed: false,
 } as const;
 const expectedDesignSystemPalette = {
-  uniqueHexColors: 62,
+  uniqueHexColors: 63,
   familyCounts: {
-    neutral: 28,
+    neutral: 29,
     green: 6,
     blue: 16,
     red: 3,
@@ -4761,6 +4761,7 @@ const expectedDesignSystemStableDimensions = [
   "pattern thumbnails use fixed width and height",
   "buttons and tabs keep explicit minHeight touch targets",
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
+  "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

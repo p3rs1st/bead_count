@@ -81,9 +81,9 @@ const expectedTypography = {
   letterSpacingUsed: false,
 } as const;
 const expectedPalette = {
-  uniqueHexColors: 62,
+  uniqueHexColors: 63,
   familyCounts: {
-    neutral: 28,
+    neutral: 29,
     green: 6,
     blue: 16,
     red: 3,
@@ -113,6 +113,15 @@ const requiredStyleSnippets = [
       "pressed && !isBusy && (item.selected ? styles.tabActivePressed : styles.tabPressed)",
       "tabPressed: {\n    backgroundColor: '#D9E0E8'",
       "tabActivePressed: {\n    backgroundColor: '#0D47A1'",
+    ],
+  },
+  {
+    id: "high-frequency-card-touch-feedback",
+    snippets: [
+      "pressed && !isBusy && styles.inventoryCellPressed",
+      "inventoryCellPressed: {\n    borderColor: '#1565C0',\n    opacity: 0.88",
+      "pressed && !isAccountMainDisabled && styles.accountMainPressed",
+      "accountMainPressed: {\n    backgroundColor: '#F0F6FF'",
     ],
   },
   {
@@ -220,6 +229,7 @@ const report = {
       "pattern thumbnails use fixed width and height",
       "buttons and tabs keep explicit minHeight touch targets",
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
+      "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

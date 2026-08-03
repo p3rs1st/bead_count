@@ -4432,7 +4432,12 @@ export default function App() {
                   {visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel }) => (
                     <Pressable
                       key={item.id}
-                      style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
+                      style={({ pressed }) => [
+                        styles.inventoryCell,
+                        pressed && !isBusy && styles.inventoryCellPressed,
+                        isBusy && styles.disabledButton,
+                        { backgroundColor },
+                      ]}
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={accessibilityLabel}
@@ -5079,7 +5084,11 @@ export default function App() {
                   ) : (
                     <>
                       <Pressable
-                        style={[styles.accountMain, isAccountMainDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.accountMain,
+                          pressed && !isAccountMainDisabled && styles.accountMainPressed,
+                          isAccountMainDisabled && styles.disabledButton,
+                        ]}
                         accessibilityLabel={accountMainAccessibilityLabel}
                         accessibilityHint={accountSummaryHint}
                         disabled={isAccountMainDisabled}
@@ -6258,6 +6267,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 8,
   },
+  inventoryCellPressed: {
+    borderColor: '#1565C0',
+    opacity: 0.88,
+  },
   inventoryCodeText: {
     width: '100%',
     textAlign: 'center',
@@ -6721,6 +6734,9 @@ const styles = StyleSheet.create({
   accountMain: {
     minHeight: 42,
     justifyContent: 'center',
+  },
+  accountMainPressed: {
+    backgroundColor: '#F0F6FF',
   },
   accountTitleRow: {
     minHeight: 22,

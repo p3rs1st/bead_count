@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T14:18:18.612Z",
+  "generatedAt": "2026-08-03T14:33:07.860Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "530368819a7529f78e582ed6dc47317aeffaa888d29a7e5c16c4cbc0c258f741"
+      "sha256": "143c9e5b487c2f41d1f089c017cd059d2900833dc105f032499137ca2e168f80"
     },
     {
       "file": "App.tsx",
-      "sha256": "18a10debd086da5220f97bc883fb2c324fe655ccb61c6a5c4cb88a1c11f9b79e"
+      "sha256": "982988d154b866cab4623e5f143f3aa37c86e0864f17f1ef466edd4aebb14d4c"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -27,9 +27,9 @@
       "letterSpacingUsed": false
     },
     "palette": {
-      "uniqueHexColors": 62,
+      "uniqueHexColors": 63,
       "familyCounts": {
-        "neutral": 28,
+        "neutral": 29,
         "green": 6,
         "blue": 16,
         "red": 3,
@@ -48,7 +48,8 @@
       "inventory grid uses width, minWidth, and aspectRatio",
       "pattern thumbnails use fixed width and height",
       "buttons and tabs keep explicit minHeight touch targets",
-      "bottom tabs expose pressed visual feedback without changing busy-disabled state"
+      "bottom tabs expose pressed visual feedback without changing busy-disabled state",
+      "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",
