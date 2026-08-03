@@ -161,6 +161,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/native-bundle-report.json`
 - `docs/test-cases/android-emulator-probe-report.json`
 - `docs/test-cases/native-readiness-report.json`
+- `docs/test-cases/native-target-gate.md`
 - `docs/test-cases/native-unblocker-report.json`
 - `docs/test-cases/native-device-evidence-report.json`
 - `docs/test-cases/native-fixture-staging-report.json`
@@ -408,7 +409,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Checks current `adb devices -l`, configured AVDs, `/dev/kvm`, and emulator acceleration status without launching another emulator.
    - Cross-checks prior persisted-package reuse and quick UI capture evidence from `docs/test-cases/native-launch-attempt-report.json`.
    - Records the current blocker result: no adb device is online, hardware-accelerated emulator execution is unavailable on this host, and the prior package-reuse/quick-capture paths did not produce usable bead_count app UI.
-   - Saves `docs/test-cases/native-unblocker-report.json`.
+   - Saves `docs/test-cases/native-unblocker-report.json` plus `docs/test-cases/native-target-gate.md`, a generated Markdown gate summary with the current adb/KVM/AVD signals, acceptable new native target signals, next actions, and completion boundary.
    - This does not execute picker, share-sheet, gesture, responsiveness, or native visual review cases; it only records whether there is a current local path worth using for those cases.
 
 24. Native device evidence collector:
@@ -512,7 +513,7 @@ The executable plan is saved in `docs/test-cases/manual-native-plan.json`. The e
 
 Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. The readiness report now mirrors the native/manual execution queue and records 8 required cases, 270 missing evidence entries, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts. It also records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands, while confirming `docs/test-cases/manual-native-results.completed-candidate.json` is absent and default candidate initialization is blocked until capture artifacts and canonical notes exist. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
-Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`. It records that no adb device is currently online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
+Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`, with a generated gate summary in `docs/test-cases/native-target-gate.md`. It records that no adb device is currently online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
 
 Current native device evidence collection is saved in `docs/test-cases/native-device-evidence-report.json`. With no device connected, it records a blocked no-device result. After connecting a real Android device or stable emulator, run `npm run test:native-device-evidence` to capture device properties, package state, foreground focus, screenshot, and logcat artifacts under `docs/test-cases/native-device-evidence/`; then execute the manual cases and update `docs/test-cases/manual-native-results.json`.
 

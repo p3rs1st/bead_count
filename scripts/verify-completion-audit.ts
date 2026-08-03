@@ -1564,7 +1564,7 @@ const expectedTestEvidenceCountsByExtension = {
   ".jpg": 8,
   ".json": 86,
   ".log": 8,
-  ".md": 5,
+  ".md": 6,
   ".pid": 8,
   ".png": 30,
   ".sh": 2,
@@ -4120,6 +4120,7 @@ const requiredFiles = [
   "docs/test-cases/native-file-helper-report.json",
   "docs/test-cases/native-bundle-report.json",
   "docs/test-cases/native-launch-attempt-report.json",
+  "docs/test-cases/native-target-gate.md",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -5255,8 +5256,10 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     result: string;
     reason: string;
   };
+  nextActions: string[];
   limitation: string;
 };
+const nativeTargetGateMarkdown = readText("docs/test-cases/native-target-gate.md");
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
@@ -9619,6 +9622,34 @@ assert.equal(
   nativeUnblockerReport.rerunGate.status,
   "blocked_until_new_native_target_signal",
   "native unblocker rerun gate must block repeated attempts until a new native target signal exists",
+);
+assert(
+  nativeTargetGateMarkdown.includes("# Native Target Gate") &&
+    nativeTargetGateMarkdown.includes("## Current Gate") &&
+    nativeTargetGateMarkdown.includes("## Acceptable New Native Target Signals") &&
+    nativeTargetGateMarkdown.includes("## Completion Boundary"),
+  "native target gate markdown must expose current gate, acceptable signals, and completion boundary sections",
+);
+assert(
+  nativeTargetGateMarkdown.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
+    nativeTargetGateMarkdown.includes(
+      `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ) &&
+    nativeTargetGateMarkdown.includes(nativeUnblockerReport.rerunGate.reason),
+  "native target gate markdown must mirror native unblocker rerun gate state",
+);
+assert(
+  nativeUnblockerReport.rerunGate.acceptableNewSignals.every((signal) => nativeTargetGateMarkdown.includes(signal)),
+  "native target gate markdown must include every acceptable new native target signal",
+);
+assert(
+  nativeUnblockerReport.nextActions.every((action) => nativeTargetGateMarkdown.includes(action)),
+  "native target gate markdown must include every native unblocker next action",
+);
+assert(
+  nativeTargetGateMarkdown.includes("not native/manual completion evidence") &&
+    nativeTargetGateMarkdown.includes("zero-blocker completion audit"),
+  "native target gate markdown must keep completion evidence boundary explicit",
 );
 assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,

@@ -254,7 +254,10 @@ const steps: Step[] = [
     id: "native-unblocker",
     command: "npm run test:native-unblocker",
     purpose: "Record whether this machine has a currently viable native unblocker target.",
-    requiredArtifacts: ["docs/test-cases/native-unblocker-report.json"],
+    requiredArtifacts: [
+      "docs/test-cases/native-unblocker-report.json",
+      "docs/test-cases/native-target-gate.md",
+    ],
   },
   {
     id: "native-device-evidence",
