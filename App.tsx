@@ -4721,7 +4721,14 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}
                 onPress={clearPatternNameInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isPatternNameClearDisabled && styles.disabledButtonText]}>{patternNameClearActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isPatternNameClearDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {patternNameClearActionText}
+                </Text>
               </Pressable>
             </View>
             <Text style={styles.note}>可留空，导入后默认使用图片文件名。</Text>
@@ -4740,7 +4747,14 @@ export default function App() {
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportPattern}
             >
-              <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>{patternImportActionText}</Text>
+              <Text
+                style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {patternImportActionText}
+              </Text>
             </Pressable>
             {patternError ? (
               <View style={styles.errorPanel}>
@@ -4780,7 +4794,12 @@ export default function App() {
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => switchPatternFilter(filter.key)}
                     >
-                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
+                      <Text
+                        style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {patternFilterActionText(filter.label, patternFilterCounts[filter.key])}
                       </Text>
                     </Pressable>
@@ -4816,7 +4835,14 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternSearchClearDisabled, busy: isBusy }}
                   onPress={clearPatternSearch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isPatternSearchClearDisabled && styles.disabledButtonText]}>{patternSearchClearActionText}</Text>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isPatternSearchClearDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {patternSearchClearActionText}
+                  </Text>
                 </Pressable>
               </View>
             ) : null}
@@ -4843,7 +4869,12 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternListViewResetDisabled, busy: isBusy }}
                   onPress={resetPatternListView}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isPatternListViewResetDisabled && styles.disabledButtonText]}>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isPatternListViewResetDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
                     {patternListViewResetActionText}
                   </Text>
                 </Pressable>
@@ -4862,7 +4893,12 @@ export default function App() {
                 accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}
                 onPress={fillFilteredPatternShortageToBatch}
               >
-                <Text style={[styles.secondaryButtonText, isFilteredPatternShortageFillDisabled && styles.disabledButtonText]}>
+                <Text
+                  style={[styles.secondaryButtonText, isFilteredPatternShortageFillDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
                   {filteredPatternShortageFillText}
                 </Text>
               </Pressable>
@@ -4966,7 +5002,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 明细`}
                             onPress={() => openSelectedPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isInspectDisabled && styles.disabledButtonText]}>{patternInspectActionText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isInspectDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternInspectActionText}
+                            </Text>
                           </Pressable>
                           <Pressable
                             style={({ pressed }) => [
@@ -4981,7 +5024,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 放大`}
                             onPress={() => openZoomedPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isZoomDisabled && styles.disabledButtonText]}>{patternZoomActionText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isZoomDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternZoomActionText}
+                            </Text>
                           </Pressable>
                           <Pressable
                             style={({ pressed }) => [
@@ -4996,7 +5046,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 重新识别`}
                             onPress={() => rerunPatternRecognition(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isRerunRecognitionDisabled && styles.disabledButtonText]}>{patternRerunActionText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isRerunRecognitionDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternRerunActionText}
+                            </Text>
                           </Pressable>
                           <Pressable
                             style={({ pressed }) => [
@@ -5011,7 +5068,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 扣减`}
                             onPress={() => onPatternUsePress(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isDeductDisabled && styles.disabledButtonText]}>{patternDeductActionText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isDeductDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternDeductActionText}
+                            </Text>
                           </Pressable>
                           <Pressable
                             style={({ pressed }) => [
@@ -5026,7 +5090,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 回退`}
                             onPress={() => requestRollbackPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isRollbackDisabled && styles.disabledButtonText]}>{patternRollbackActionText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isRollbackDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternRollbackActionText}
+                            </Text>
                           </Pressable>
                           <Pressable
                             style={({ pressed }) => [
@@ -5041,7 +5112,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 导出`}
                             onPress={() => onExportPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isPatternExportDisabled && styles.disabledButtonText]}>{patternExportActionText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isPatternExportDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternExportActionText}
+                            </Text>
                           </Pressable>
                           <Pressable
                             style={({ pressed }) => [
@@ -5056,7 +5134,14 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 删除`}
                             onPress={() => requestDeletePattern(pattern)}
                           >
-                            <Text style={[styles.dangerSmallButtonText, isPatternDeleteDisabled && styles.disabledButtonText]}>{patternDeleteActionText}</Text>
+                            <Text
+                              style={[styles.dangerSmallButtonText, isPatternDeleteDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {patternDeleteActionText}
+                            </Text>
                           </Pressable>
                         </View>
                       </View>
