@@ -1028,6 +1028,11 @@ const expectedVerificationDocSnippets = [
     snippet:
       "verifies that the plan, runbook, generated draft, capture helper, session helper, fixture staging, app launch prep, readiness helper, apply helper, local audit, completion audit, and canonical `recommendedSession` sequence agree before a tester-supplied result candidate is applied.",
   },
+  {
+    id: "native-finalization-sequence",
+    snippet:
+      "Exposes a native/manual finalization sequence audit that pins the ordered path from target signal through session preflight, capture artifacts, completed-candidate init, readiness, apply, and zero-blocker completion audit.",
+  },
 ] as const;
 const expectedVerificationDocCommandSequences = [
   {
@@ -20534,6 +20539,39 @@ type NativeManualCandidateGateAudit = {
   gateClosed: boolean;
 };
 
+type NativeManualFinalizationSequenceStep = {
+  order: number;
+  id: string;
+  exitCriterionId: string;
+  status: "blocked" | "satisfied";
+  currentBlockingSignal: string;
+  command: string;
+  evidenceArtifacts: string[];
+  prerequisiteCriteria: string[];
+  requiresConnectedNativeTarget: boolean;
+  requiresCompletedCandidate: boolean;
+  requiresAppliedResults: boolean;
+  completionEvidence: boolean;
+  detail: string;
+};
+
+type NativeManualFinalizationSequenceAudit = {
+  status: "blocked" | "ready";
+  stepCount: number;
+  blockedStepCount: number;
+  satisfiedStepCount: number;
+  requiresConnectedNativeTargetCount: number;
+  requiresCompletedCandidateCount: number;
+  requiresAppliedResultsCount: number;
+  completionEvidenceStepCount: number;
+  firstBlockedStep: NativeManualFinalizationSequenceStep;
+  candidatePath: string;
+  liveResultPath: string;
+  recommendedSessionPreflightCommand: string;
+  guardedAllInOneCommand: string;
+  steps: NativeManualFinalizationSequenceStep[];
+};
+
 type NativeManualRerunTargetGateAudit = {
   status: NativeRerunGate["status"];
   gateClosed: boolean;
@@ -23139,6 +23177,136 @@ const exitCriteriaUnblockPlanSummary = {
   missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   plans: exitCriteriaUnblockPlans,
 };
+const finalizationSequenceStepByCriterionId = {
+  "native-target-signal": {
+    id: "connect-native-target",
+    command: "npm run test:native-unblocker",
+    evidenceArtifacts: ["docs/test-cases/native-unblocker-report.json"],
+    requiresConnectedNativeTarget: false,
+    requiresCompletedCandidate: false,
+    requiresAppliedResults: false,
+    completionEvidence: false,
+  },
+  "session-preflight-ready": {
+    id: "run-session-preflight",
+    command: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+    evidenceArtifacts: ["docs/test-cases/native-manual-session-preflight-report.json"],
+    requiresConnectedNativeTarget: true,
+    requiresCompletedCandidate: false,
+    requiresAppliedResults: false,
+    completionEvidence: false,
+  },
+  "capture-artifacts-complete": {
+    id: "capture-native-manual-evidence",
+    command: nextActionCapturePhase.interactiveExecutionCommand,
+    evidenceArtifacts: [
+      "docs/test-cases/native-manual-execution-queue-report.json",
+      "docs/test-cases/native-device-evidence/",
+      "docs/test-cases/native-manual-result-entry-checklist.md",
+    ],
+    requiresConnectedNativeTarget: true,
+    requiresCompletedCandidate: false,
+    requiresAppliedResults: false,
+    completionEvidence: false,
+  },
+  "completed-candidate-present": {
+    id: "initialize-completed-candidate",
+    command:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    evidenceArtifacts: [
+      "docs/test-cases/manual-native-results.completed-candidate.json",
+      "docs/test-cases/native-manual-result-candidate-init-report.json",
+    ],
+    requiresConnectedNativeTarget: true,
+    requiresCompletedCandidate: false,
+    requiresAppliedResults: false,
+    completionEvidence: false,
+  },
+  "candidate-ready-for-apply": {
+    id: "verify-completed-candidate-readiness",
+    command:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    evidenceArtifacts: [
+      "docs/test-cases/manual-native-results.completed-candidate.json",
+      "docs/test-cases/native-manual-result-readiness-report.json",
+    ],
+    requiresConnectedNativeTarget: true,
+    requiresCompletedCandidate: true,
+    requiresAppliedResults: false,
+    completionEvidence: false,
+  },
+  "candidate-applied": {
+    id: "apply-completed-candidate",
+    command:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    evidenceArtifacts: [
+      "docs/test-cases/manual-native-results.completed-candidate.json",
+      "docs/test-cases/manual-native-results.json",
+      "docs/test-cases/native-manual-result-apply-report.json",
+    ],
+    requiresConnectedNativeTarget: true,
+    requiresCompletedCandidate: true,
+    requiresAppliedResults: false,
+    completionEvidence: false,
+  },
+  "zero-blocker-completion-audit": {
+    id: "run-zero-blocker-completion-audit",
+    command: "npm run test:completion-audit",
+    evidenceArtifacts: [COMPLETION_AUDIT_REPORT_ARTIFACT],
+    requiresConnectedNativeTarget: true,
+    requiresCompletedCandidate: true,
+    requiresAppliedResults: true,
+    completionEvidence: true,
+  },
+} satisfies Record<
+  string,
+  Omit<
+    NativeManualFinalizationSequenceStep,
+    "order" | "exitCriterionId" | "status" | "currentBlockingSignal" | "prerequisiteCriteria" | "detail"
+  >
+>;
+const nativeManualFinalizationSequenceSteps: NativeManualFinalizationSequenceStep[] = exitCriteriaUnblockPlans.map(
+  (plan, index) => {
+    const step = finalizationSequenceStepByCriterionId[plan.id as keyof typeof finalizationSequenceStepByCriterionId];
+    assert(step, `${plan.id} finalization sequence step is missing`);
+    return {
+      order: index + 1,
+      id: step.id,
+      exitCriterionId: plan.id,
+      status: plan.status,
+      currentBlockingSignal: plan.currentBlockingSignal,
+      command: step.command,
+      evidenceArtifacts: step.evidenceArtifacts,
+      prerequisiteCriteria: plan.prerequisiteCriteria,
+      requiresConnectedNativeTarget: step.requiresConnectedNativeTarget,
+      requiresCompletedCandidate: step.requiresCompletedCandidate,
+      requiresAppliedResults: step.requiresAppliedResults,
+      completionEvidence: step.completionEvidence,
+      detail: plan.detail,
+    };
+  },
+);
+const firstBlockedFinalizationStep = nativeManualFinalizationSequenceSteps.find((step) => step.status === "blocked");
+assert(firstBlockedFinalizationStep, "native manual finalization sequence must have a blocked first step before completion");
+const nativeManualFinalizationSequenceAudit: NativeManualFinalizationSequenceAudit = {
+  status: firstBlockedFinalizationStep ? "blocked" : "ready",
+  stepCount: nativeManualFinalizationSequenceSteps.length,
+  blockedStepCount: nativeManualFinalizationSequenceSteps.filter((step) => step.status === "blocked").length,
+  satisfiedStepCount: nativeManualFinalizationSequenceSteps.filter((step) => step.status === "satisfied").length,
+  requiresConnectedNativeTargetCount: nativeManualFinalizationSequenceSteps.filter(
+    (step) => step.requiresConnectedNativeTarget,
+  ).length,
+  requiresCompletedCandidateCount: nativeManualFinalizationSequenceSteps.filter((step) => step.requiresCompletedCandidate)
+    .length,
+  requiresAppliedResultsCount: nativeManualFinalizationSequenceSteps.filter((step) => step.requiresAppliedResults).length,
+  completionEvidenceStepCount: nativeManualFinalizationSequenceSteps.filter((step) => step.completionEvidence).length,
+  firstBlockedStep: firstBlockedFinalizationStep,
+  candidatePath: "docs/test-cases/manual-native-results.completed-candidate.json",
+  liveResultPath: "docs/test-cases/manual-native-results.json",
+  recommendedSessionPreflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+  guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+  steps: nativeManualFinalizationSequenceSteps,
+};
 const exitCriterionCoverageFromPlan = (plan: ExitCriterionUnblockPlan): DeliverableExitCriterionCoverage => ({
   id: plan.id,
   unblockScope: plan.unblockScope,
@@ -23199,6 +23367,7 @@ const completionEvidenceBoundaryAudit = {
   completionExitCriteriaSummary,
   exitCriteriaClosureTraceSummary,
   exitCriteriaUnblockPlanSummary,
+  nativeManualFinalizationSequenceAudit,
   deliverableExitCriteriaCoverageSummary,
   promptExitCriteriaCoverageSummary,
 };
@@ -23353,6 +23522,134 @@ for (const [index, plan] of exitCriteriaUnblockPlanSummary.plans.entries()) {
   } else {
     assert.equal(plan.requiredNativeCaseCount, 0, `${plan.id} non-native unblock plan must not claim native/manual cases`);
     assert.equal(plan.missingCaptureArtifactCount, 0, `${plan.id} non-native unblock plan must not claim capture artifacts`);
+  }
+}
+assert.equal(
+  nativeManualFinalizationSequenceAudit.status,
+  "blocked",
+  "native manual finalization sequence must remain blocked before native/manual completion",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.stepCount,
+  completionExitCriteriaSummary.total,
+  "native manual finalization sequence must include every completion exit criterion",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.blockedStepCount,
+  completionExitCriteriaSummary.blockedCount,
+  "native manual finalization sequence blocked count must mirror completion exit criteria",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.satisfiedStepCount,
+  completionExitCriteriaSummary.satisfiedCount,
+  "native manual finalization sequence satisfied count must mirror completion exit criteria",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.requiresConnectedNativeTargetCount,
+  completionExitCriteriaSummary.total - 1,
+  "native manual finalization sequence must require a native target for every step after target discovery",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.requiresCompletedCandidateCount,
+  3,
+  "native manual finalization sequence must require the completed candidate for readiness, apply, and final audit",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.requiresAppliedResultsCount,
+  1,
+  "native manual finalization sequence must require applied live results only for the final audit",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.completionEvidenceStepCount,
+  1,
+  "native manual finalization sequence must expose exactly one completion-evidence step",
+);
+assert.deepEqual(
+  nativeManualFinalizationSequenceAudit.steps.map((step) => step.exitCriterionId),
+  completionExitCriteriaSummary.criteria.map((criterion) => criterion.id),
+  "native manual finalization sequence must preserve exit criterion order",
+);
+assert.deepEqual(
+  nativeManualFinalizationSequenceAudit.steps.map((step) => step.id),
+  [
+    "connect-native-target",
+    "run-session-preflight",
+    "capture-native-manual-evidence",
+    "initialize-completed-candidate",
+    "verify-completed-candidate-readiness",
+    "apply-completed-candidate",
+    "run-zero-blocker-completion-audit",
+  ],
+  "native manual finalization sequence step ids changed unexpectedly",
+);
+assert.deepEqual(
+  nativeManualFinalizationSequenceAudit.steps.map((step) => step.order),
+  nativeManualFinalizationSequenceAudit.steps.map((_, index) => index + 1),
+  "native manual finalization sequence order must be contiguous",
+);
+assert.deepEqual(
+  nativeManualFinalizationSequenceAudit.firstBlockedStep,
+  nativeManualFinalizationSequenceAudit.steps[0],
+  "native manual finalization sequence first blocker must be the target-discovery gate",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.candidatePath,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "native manual finalization sequence candidate path changed unexpectedly",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.liveResultPath,
+  "docs/test-cases/manual-native-results.json",
+  "native manual finalization sequence live result path changed unexpectedly",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand,
+  nativeManualNextActionsReport.recommendedSession.preflightCommand,
+  "native manual finalization sequence preflight command must mirror next-actions recommended session",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.guardedAllInOneCommand,
+  nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+  "native manual finalization sequence guarded all-in-one command must mirror next-actions recommended session",
+);
+for (const [index, step] of nativeManualFinalizationSequenceAudit.steps.entries()) {
+  const plan = exitCriteriaUnblockPlanSummary.plans[index];
+  assert.equal(step.exitCriterionId, plan.id, `${step.id} finalization step criterion mismatch`);
+  assert.equal(step.status, plan.status, `${step.id} finalization step status mismatch`);
+  assert.equal(
+    step.currentBlockingSignal,
+    plan.currentBlockingSignal,
+    `${step.id} finalization step blocking signal mismatch`,
+  );
+  assert.deepEqual(
+    step.prerequisiteCriteria,
+    plan.prerequisiteCriteria,
+    `${step.id} finalization step prerequisites must mirror the unblock plan`,
+  );
+  assert(step.evidenceArtifacts.length > 0, `${step.id} finalization step must expose evidence artifacts`);
+  assert(step.detail.length > 0, `${step.id} finalization step detail must not be empty`);
+  assertKnownUnblockCommand(step.command, `${step.id} finalization step`);
+  if (step.id === "initialize-completed-candidate") {
+    assert(
+      step.evidenceArtifacts.includes(nativeManualFinalizationSequenceAudit.candidatePath),
+      `${step.id} finalization step must expose the completed candidate path`,
+    );
+  }
+  if (step.id === "apply-completed-candidate") {
+    assert(
+      step.evidenceArtifacts.includes(nativeManualFinalizationSequenceAudit.liveResultPath),
+      `${step.id} finalization step must expose the live result path`,
+    );
+  }
+  if (step.completionEvidence) {
+    assert.equal(
+      step.id,
+      "run-zero-blocker-completion-audit",
+      `${step.id} finalization step is the only allowed completion evidence step`,
+    );
+    assert(step.requiresAppliedResults, `${step.id} completion evidence step must require applied live results`);
+  } else {
+    assert.equal(step.status, "blocked", `${step.id} non-finalization-evidence step must remain blocked`);
   }
 }
 assert.equal(
@@ -24061,6 +24358,11 @@ assert.deepEqual(
   exitCriteriaUnblockPlanSummary,
   "completion evidence boundary audit must expose exit-criteria unblock plan summary",
 );
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.nativeManualFinalizationSequenceAudit,
+  nativeManualFinalizationSequenceAudit,
+  "completion evidence boundary audit must expose the native/manual finalization sequence audit",
+);
 assert.equal(
   completionEvidenceBoundaryAudit.exitCriteriaUnblockPlanSummary.blockedCount,
   completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
@@ -24397,6 +24699,7 @@ const report = {
   nativeManualBlockerClosureAudit,
   nativeManualCompletionBlockerGateMatrix,
   nativeManualAppSourceFreshnessAudit,
+  nativeManualFinalizationSequenceAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,

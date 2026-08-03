@@ -499,6 +499,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Exposes a 7-item exit-criteria unblock plan that maps each blocked completion gate to its next gate, command, evidence artifact, prerequisite criteria, native/manual dependency, and closure-phase link.
    - Exposes a deliverable-to-exit-criteria coverage matrix that maps each concrete deliverable to the blocked completion gates still preventing final completion.
    - Exposes a prompt-to-exit-criteria coverage matrix that maps each explicit objective phrase to the blocked completion gates still preventing final completion.
+   - Exposes a native/manual finalization sequence audit that pins the ordered path from target signal through session preflight, capture artifacts, completed-candidate init, readiness, apply, and zero-blocker completion audit.
    - Saves `docs/test-cases/completion-audit-report.json`.
 
 ## Manual/UI Test Plan
