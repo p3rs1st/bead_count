@@ -175,6 +175,29 @@ type ExitCriterionUnblockPlan = {
   detail: string;
 };
 
+type DeliverableExitCriterionCoverage = {
+  id: string;
+  unblockScope: ExitCriterionUnblockPlan["unblockScope"];
+  nextGate: string;
+  primaryCommand: string;
+  evidenceArtifact: string;
+  prerequisiteCriteria: string[];
+  dependsOnNativeManualEvidence: boolean;
+  relatedClosurePhase: string | null;
+  missingCaptureArtifactCount: number;
+};
+
+type DeliverableExitCriteriaCoverageRow = {
+  deliverableId: string;
+  status: ChecklistItem["status"];
+  nativeCaseIds: string[];
+  nativeCaseCount: number;
+  blockedExitCriteriaCount: number;
+  nativeManualDependentBlockedCount: number;
+  blockedExitCriteriaIds: string[];
+  criteria: DeliverableExitCriterionCoverage[];
+};
+
 type BlockerCategory = {
   id: string;
   label: string;
@@ -23103,11 +23126,43 @@ const exitCriteriaUnblockPlanSummary = {
   missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   plans: exitCriteriaUnblockPlans,
 };
+const deliverableExitCriteriaCoverageRows: DeliverableExitCriteriaCoverageRow[] = objectiveDeliverables.map((deliverable) => {
+  const blockedPlans =
+    deliverable.status === "covered" ? [] : exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked");
+  return {
+    deliverableId: deliverable.id,
+    status: deliverable.status,
+    nativeCaseIds: deliverable.nativeCaseIds ?? [],
+    nativeCaseCount: deliverable.nativeCaseIds?.length ?? 0,
+    blockedExitCriteriaCount: blockedPlans.length,
+    nativeManualDependentBlockedCount: blockedPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+    blockedExitCriteriaIds: blockedPlans.map((plan) => plan.id),
+    criteria: blockedPlans.map((plan) => ({
+      id: plan.id,
+      unblockScope: plan.unblockScope,
+      nextGate: plan.nextGate,
+      primaryCommand: plan.primaryCommand,
+      evidenceArtifact: plan.evidenceArtifact,
+      prerequisiteCriteria: plan.prerequisiteCriteria,
+      dependsOnNativeManualEvidence: plan.dependsOnNativeManualEvidence,
+      relatedClosurePhase: plan.relatedClosurePhase,
+      missingCaptureArtifactCount: plan.missingCaptureArtifactCount,
+    })),
+  };
+});
+const deliverableExitCriteriaCoverageSummary = {
+  deliverableCount: deliverableExitCriteriaCoverageRows.length,
+  blockedDeliverableCount: deliverableExitCriteriaCoverageRows.filter((row) => row.blockedExitCriteriaCount > 0).length,
+  blockedExitCriteriaCount: exitCriteriaUnblockPlanSummary.blockedCount,
+  nativeManualDependentBlockedCount: exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+  rows: deliverableExitCriteriaCoverageRows,
+};
 const completionEvidenceBoundaryAudit = {
   ...completionEvidenceBoundaryAuditBase,
   completionExitCriteriaSummary,
   exitCriteriaClosureTraceSummary,
   exitCriteriaUnblockPlanSummary,
+  deliverableExitCriteriaCoverageSummary,
 };
 assert.equal(
   completionExitCriteriaSummary.allSatisfied,
@@ -23260,6 +23315,128 @@ for (const [index, plan] of exitCriteriaUnblockPlanSummary.plans.entries()) {
   } else {
     assert.equal(plan.requiredNativeCaseCount, 0, `${plan.id} non-native unblock plan must not claim native/manual cases`);
     assert.equal(plan.missingCaptureArtifactCount, 0, `${plan.id} non-native unblock plan must not claim capture artifacts`);
+  }
+}
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.deliverableCount,
+  objectiveDeliverables.length,
+  "deliverable exit criteria coverage must include every objective deliverable",
+);
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.blockedDeliverableCount,
+  objectiveDeliverables.filter((deliverable) => deliverable.status !== "covered").length,
+  "deliverable exit criteria coverage blocked deliverable count must mirror deliverable status",
+);
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.blockedExitCriteriaCount,
+  exitCriteriaUnblockPlanSummary.blockedCount,
+  "deliverable exit criteria coverage must mirror blocked exit criterion count",
+);
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.nativeManualDependentBlockedCount,
+  exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+  "deliverable exit criteria coverage must mirror native/manual-dependent criterion count",
+);
+assert.deepEqual(
+  deliverableExitCriteriaCoverageSummary.rows.map((row) => row.deliverableId),
+  objectiveDeliverables.map((deliverable) => deliverable.id),
+  "deliverable exit criteria coverage must preserve deliverable order",
+);
+for (const row of deliverableExitCriteriaCoverageSummary.rows) {
+  const deliverable = objectiveDeliverables.find((item) => item.id === row.deliverableId);
+  assert(deliverable, `${row.deliverableId} exit criteria coverage row references unknown deliverable`);
+  assert.equal(row.status, deliverable.status, `${row.deliverableId} exit criteria coverage status mismatch`);
+  assert.deepEqual(
+    row.nativeCaseIds,
+    deliverable.nativeCaseIds ?? [],
+    `${row.deliverableId} exit criteria coverage native case ids must mirror deliverable`,
+  );
+  assert.equal(
+    row.nativeCaseCount,
+    deliverable.nativeCaseIds?.length ?? 0,
+    `${row.deliverableId} exit criteria coverage native case count must mirror deliverable`,
+  );
+  assert.equal(
+    row.blockedExitCriteriaCount,
+    exitCriteriaUnblockPlanSummary.blockedCount,
+    `${row.deliverableId} exit criteria coverage blocked count must mirror global exit criteria`,
+  );
+  assert.equal(
+    row.nativeManualDependentBlockedCount,
+    exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+    `${row.deliverableId} exit criteria coverage native/manual-dependent count must mirror global exit criteria`,
+  );
+  assert.deepEqual(
+    row.blockedExitCriteriaIds,
+    exitCriteriaUnblockPlanSummary.plans.filter((plan) => plan.status === "blocked").map((plan) => plan.id),
+    `${row.deliverableId} exit criteria coverage blocked ids must mirror unblock plans`,
+  );
+  assert.equal(
+    row.criteria.length,
+    row.blockedExitCriteriaCount,
+    `${row.deliverableId} exit criteria coverage criteria count mismatch`,
+  );
+  if (deliverable.status === "covered") {
+    assert.equal(
+      row.blockedExitCriteriaCount,
+      0,
+      `${row.deliverableId} covered deliverable must not expose blocked exit criteria`,
+    );
+  } else {
+    assert(row.blockedExitCriteriaCount > 0, `${row.deliverableId} unfinished deliverable must expose blocked exit criteria`);
+    assert(
+      row.criteria.some((criterion) => criterion.dependsOnNativeManualEvidence),
+      `${row.deliverableId} unfinished deliverable must expose native/manual-dependent exit criteria`,
+    );
+  }
+  for (const criterionCoverage of row.criteria) {
+    const plan = exitCriteriaUnblockPlanSummary.plans.find((candidate) => candidate.id === criterionCoverage.id);
+    assert(plan, `${row.deliverableId} exit criteria coverage references unknown criterion ${criterionCoverage.id}`);
+    assert.equal(
+      criterionCoverage.unblockScope,
+      plan.unblockScope,
+      `${row.deliverableId} ${criterionCoverage.id} coverage unblock scope mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.nextGate,
+      plan.nextGate,
+      `${row.deliverableId} ${criterionCoverage.id} coverage next gate mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.primaryCommand,
+      plan.primaryCommand,
+      `${row.deliverableId} ${criterionCoverage.id} coverage primary command mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.evidenceArtifact,
+      plan.evidenceArtifact,
+      `${row.deliverableId} ${criterionCoverage.id} coverage artifact mismatch`,
+    );
+    assert.deepEqual(
+      criterionCoverage.prerequisiteCriteria,
+      plan.prerequisiteCriteria,
+      `${row.deliverableId} ${criterionCoverage.id} coverage prerequisites mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.dependsOnNativeManualEvidence,
+      plan.dependsOnNativeManualEvidence,
+      `${row.deliverableId} ${criterionCoverage.id} coverage native/manual dependency mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.relatedClosurePhase,
+      plan.relatedClosurePhase,
+      `${row.deliverableId} ${criterionCoverage.id} coverage closure phase mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.missingCaptureArtifactCount,
+      plan.missingCaptureArtifactCount,
+      `${row.deliverableId} ${criterionCoverage.id} coverage missing artifact count mismatch`,
+    );
+    assertKnownUnblockCommand(criterionCoverage.primaryCommand, `${row.deliverableId} ${criterionCoverage.id} exit criteria coverage`);
+    assertArtifactReadyOrGeneratedByCompletionAudit(
+      criterionCoverage.evidenceArtifact,
+      `${row.deliverableId} ${criterionCoverage.id} exit criteria coverage`,
+    );
   }
 }
 assert.deepEqual(
@@ -23956,6 +24133,12 @@ assert(
   ),
   "verification doc must describe the current exit-criteria unblock plan",
 );
+assert(
+  verificationDoc.includes(
+    "Exposes a deliverable-to-exit-criteria coverage matrix that maps each concrete deliverable to the blocked completion gates still preventing final completion.",
+  ),
+  "verification doc must describe the deliverable-to-exit-criteria coverage matrix",
+);
 for (const fixture of expectedVerificationDocStagedFixtures) {
   assert(
     verificationDoc.includes(`docs/test-cases/ui/${fixture}`),
@@ -24075,6 +24258,7 @@ const report = {
   checklistSummary,
   objectiveCompletionSummary,
   completionEvidenceBoundaryAudit,
+  deliverableExitCriteriaCoverageSummary,
   objective: {
     sourceText: objectiveSourceText,
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
