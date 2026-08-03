@@ -4790,6 +4790,7 @@ const expectedDesignSystemStableDimensions = [
   "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
   "query result card dynamic counts and pattern demand summaries cap lines and font-fit",
   "single and batch inventory preview dynamic summaries cap lines and font-fit impact rows",
+  "high-frequency inventory action labels stay single-line and font-fit inside stable buttons and chips",
   "pattern deduct dialog dynamic summaries cap lines and font-fit preview rows",
 ] as const;
 const expectedDesignSystemReadability = [

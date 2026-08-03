@@ -4020,7 +4020,14 @@ export default function App() {
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={onSingleApply}
               >
-                <Text style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>{singleApplyActionText}</Text>
+                <Text
+                  style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {singleApplyActionText}
+                </Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
@@ -4034,7 +4041,14 @@ export default function App() {
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={clearSingleEditInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>{singleClearActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {singleClearActionText}
+                </Text>
               </Pressable>
             </View>
             {singlePreview ? (
@@ -4100,7 +4114,14 @@ export default function App() {
                   accessibilityState={{ disabled: isQueryEditDisabled, busy: isBusy }}
                   onPress={selectQueryColorForEdit}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isQueryEditDisabled && styles.disabledButtonText]}>{queryEditActionText}</Text>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isQueryEditDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {queryEditActionText}
+                  </Text>
                 </Pressable>
                 <Pressable
                   style={({ pressed }) => [
@@ -4114,7 +4135,14 @@ export default function App() {
                   accessibilityState={{ disabled: isQueryReplenishDisabled, busy: isBusy }}
                   onPress={fillQueryColorToBatch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}>{queryReplenishFillText}</Text>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {queryReplenishFillText}
+                  </Text>
                 </Pressable>
                 <Pressable
                   style={({ pressed }) => [
@@ -4128,7 +4156,14 @@ export default function App() {
                   accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}
                   onPress={fillQueryPatternDemandToBatch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}>{queryPatternDemandFillText}</Text>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {queryPatternDemandFillText}
+                  </Text>
                 </Pressable>
                 <Pressable
                   style={({ pressed }) => [
@@ -4142,7 +4177,14 @@ export default function App() {
                   accessibilityState={{ disabled: isQueryClearDisabled, busy: isBusy }}
                   onPress={clearQueryColor}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isQueryClearDisabled && styles.disabledButtonText]}>{queryClearActionText}</Text>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isQueryClearDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {queryClearActionText}
+                  </Text>
                 </Pressable>
               </View>
               {queryPatternDemand ? (
@@ -4198,7 +4240,14 @@ export default function App() {
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >
-                  <Text style={[styles.collectionChipText, isBusy && styles.disabledButtonText]}>{collectionFillActionText(collection.label)}</Text>
+                  <Text
+                    style={[styles.collectionChipText, isBusy && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {collectionFillActionText(collection.label)}
+                  </Text>
                 </Pressable>
               ))}
             </ScrollView>
@@ -4293,7 +4342,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={onBatchApply}
               >
-                <Text style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>{batchApplyActionText}</Text>
+                <Text
+                  style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {batchApplyActionText}
+                </Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
@@ -4307,7 +4363,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={resetBatchInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>{batchResetActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {batchResetActionText}
+                </Text>
               </Pressable>
             </View>
             <Pressable
@@ -4322,7 +4385,14 @@ export default function App() {
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportExcel}
             >
-              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>{excelImportActionText}</Text>
+              <Text
+                style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {excelImportActionText}
+              </Text>
             </Pressable>
             <Text style={styles.note} accessibilityLabel="Excel导入格式说明">
               Excel 列：mard / coco / 数量；正数增加库存，负数扣减库存。
@@ -4363,7 +4433,14 @@ export default function App() {
                     accessibilityState={{ disabled: isLowStockTargetResetDisabled, busy: isBusy }}
                     onPress={resetLowStockTargetInput}
                   >
-                    <Text style={[styles.compactSecondaryButtonText, isLowStockTargetResetDisabled && styles.disabledButtonText]}>{lowStockTargetResetActionText}</Text>
+                    <Text
+                      style={[styles.compactSecondaryButtonText, isLowStockTargetResetDisabled && styles.disabledButtonText]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
+                      {lowStockTargetResetActionText}
+                    </Text>
                   </Pressable>
                 </View>
                 {lowStockTargetInputInvalid ? (
@@ -4407,7 +4484,12 @@ export default function App() {
                       accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}
                       onPress={fillLowStockToBatch}
                     >
-                      <Text style={[styles.secondaryButtonText, isLowStockReplenishmentDisabled && styles.disabledButtonText]}>
+                      <Text
+                        style={[styles.secondaryButtonText, isLowStockReplenishmentDisabled && styles.disabledButtonText]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {lowStockReplenishmentActionText}
                       </Text>
                     </Pressable>
