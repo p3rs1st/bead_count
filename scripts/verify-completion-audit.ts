@@ -1448,6 +1448,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-bundles.ts",
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
+  "scripts/verify-native-target-signal.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/stage-native-fixtures.ts",
   "scripts/verify-native-direct-build-attempt.ts",
@@ -1506,6 +1507,7 @@ const expectedLocalAuditSteps = [
   { id: "native-direct-build-attempt", command: "npm run test:native-direct-build-attempt" },
   { id: "native-launch-attempt", command: "npm run test:native-launch-attempt" },
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
+  { id: "native-target-signal", command: "npm run test:native-target-signal" },
   { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
   { id: "native-fixture-staging", command: "npm run test:native-fixture-staging" },
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
@@ -1562,7 +1564,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 86,
+  ".json": 87,
   ".log": 8,
   ".md": 6,
   ".pid": 8,
@@ -4069,6 +4071,7 @@ const requiredFiles = [
   "scripts/verify-native-bundles.ts",
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
+  "scripts/verify-native-target-signal.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
   "scripts/stage-native-fixtures.ts",
@@ -4122,6 +4125,7 @@ const requiredFiles = [
   "docs/test-cases/native-launch-attempt-report.json",
   "docs/test-cases/native-target-gate.md",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -5260,6 +5264,29 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
   limitation: string;
 };
 const nativeTargetGateMarkdown = readText("docs/test-cases/native-target-gate.md");
+const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-target-signal-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  mirrorsNativeUnblocker: boolean;
+  rerunGate: NativeRerunGate;
+  observedSignals: {
+    onlineAdbDeviceCount: number;
+    devKvmExists: boolean;
+    emulatorAccelExitCode: number | null;
+    localTargetSignalAvailable: boolean;
+  };
+  nextCommands: string[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+  limitation: string;
+};
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
@@ -9679,6 +9706,68 @@ assert.equal(
 assert(
   /does not launch the app/.test(nativeUnblockerReport.limitation),
   "native unblocker limitation must keep runtime validation gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native target signal report",
+  nativeTargetSignalReport.sourceSnapshots,
+  [
+    "scripts/verify-native-target-signal.ts",
+    "docs/test-cases/native-unblocker-report.json",
+  ],
+);
+assert.equal(nativeTargetSignalReport.passed, true, "native target signal report must pass");
+assert.equal(
+  nativeTargetSignalReport.status,
+  nativeUnblockerReport.rerunGate.status,
+  "native target signal report status must mirror refreshed native unblocker gate",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native target signal rerun gate must mirror refreshed native unblocker gate",
+);
+assert.equal(
+  nativeTargetSignalReport.mirrorsNativeUnblocker,
+  true,
+  "native target signal report must record that it mirrors the refreshed native unblocker gate",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
+  nativeUnblockerReport.adb.onlineDeviceCount,
+  "native target signal adb count must mirror native unblocker",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.devKvmExists,
+  nativeUnblockerReport.currentEnvironment.devKvmExists,
+  "native target signal KVM state must mirror native unblocker",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "native target signal availability must mirror native unblocker assessment",
+);
+assert(
+  nativeTargetSignalReport.nextCommands.some((command) => command.includes("npm run test:native-unblocker")) &&
+    nativeTargetSignalReport.nextCommands.some(
+      (command) => command.includes("native/manual") || command.includes("Do not repeat prior blocked"),
+    ),
+  "native target signal report must expose the next native/manual gate commands or blocked boundary",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+  },
+  "native target signal report must keep the completion boundary explicit",
+);
+assert(
+  /does not install or launch the app/.test(nativeTargetSignalReport.limitation),
+  "native target signal limitation must keep runtime validation gap explicit",
 );
 const nativeRerunGateOutputFiles = [
   ...collectNativeRerunGateOutputFiles("scripts"),
@@ -24769,6 +24858,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualCleanState",
   "nativeContract",
   "nativeUnblocker",
+  "nativeTargetSignal",
   "nativeDeviceEvidence",
   "nativeFixtureStaging",
   "nativeAppLaunchPrep",
@@ -24891,6 +24981,7 @@ const report = {
       nativeManualCleanState: nativeManualCleanStateReport.sourceSnapshots,
       nativeContract: nativeContractReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
+      nativeTargetSignal: nativeTargetSignalReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,

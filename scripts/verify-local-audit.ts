@@ -44,6 +44,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-bundles.ts",
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
+  "scripts/verify-native-target-signal.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/stage-native-fixtures.ts",
   "scripts/verify-native-direct-build-attempt.ts",
@@ -258,6 +259,13 @@ const steps: Step[] = [
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-target-gate.md",
     ],
+  },
+  {
+    id: "native-target-signal",
+    command: "npm run test:native-target-signal",
+    purpose:
+      "Check the current adb and KVM target signals without installing, launching, or repeating blocked native attempts.",
+    requiredArtifacts: ["docs/test-cases/native-target-signal-report.json"],
   },
   {
     id: "native-device-evidence",
