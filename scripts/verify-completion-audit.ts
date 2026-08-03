@@ -1653,6 +1653,7 @@ const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
 ] as const;
 const expectedNativeFixtureStagingSourceSnapshotFiles = [
   "scripts/stage-native-fixtures.ts",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
   "scripts/prepare-native-app-launch.ts",
@@ -6445,6 +6446,7 @@ const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-f
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "blocked" | "staged";
+  rerunGate: NativeRerunGate;
   adb: {
     adbExists: boolean;
     onlineDeviceCount: number;
@@ -9290,6 +9292,16 @@ assertSourceSnapshotsCurrent(
   expectedNativeFixtureStagingSourceSnapshotFiles,
 );
 assert.equal(nativeFixtureStagingReport.passed, true, "native fixture staging report must pass");
+assert.deepEqual(
+  nativeFixtureStagingReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native fixture staging rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeFixtureStagingReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native fixture staging must preserve the blocked native rerun gate",
+);
 assert.equal(
   nativeFixtureStagingReport.deviceDirectory,
   "/sdcard/Download/bead-count-test-fixtures",

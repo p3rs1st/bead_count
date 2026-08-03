@@ -19,12 +19,27 @@ type Fixture = {
   purpose: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
+const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const DEVICE_DIR = "/sdcard/Download/bead-count-test-fixtures";
-const sourceSnapshotPaths = ["scripts/stage-native-fixtures.ts"] as const;
+const sourceSnapshotPaths = ["scripts/stage-native-fixtures.ts", "docs/test-cases/native-unblocker-report.json"] as const;
 
 const fixtures: Fixture[] = [
   {
@@ -147,6 +162,20 @@ const parseOnlineDevices = (output: string) =>
       return { serial, state, raw: line };
     })
     .filter((device) => device.state === "device");
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
+const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
+assert.equal(nativeUnblockerReport.passed, true, "native fixture staging requires a passing native unblocker report");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native fixture staging must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native fixture staging requires a rerun gate reason that forbids repeated blocked native attempts",
+);
 const fixtureStatus = fixtures.map((fixture) => {
   const absolutePath = path.join(process.cwd(), fixture.localPath);
   return {
@@ -217,6 +246,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status,
+  rerunGate: nativeRerunGate,
   adb: {
     adbExists,
     onlineDeviceCount: onlineDevices.length,
@@ -244,6 +274,12 @@ const report = {
 };
 
 assert.equal(report.passed, true, "native fixture staging report must be generated");
+assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native fixture staging rerun gate must match native unblocker report");
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native fixture staging report must preserve the blocked native rerun gate",
+);
 assert.equal(report.localFixtures.length, fixtures.length, "native fixture staging must track every required fixture");
 assert.deepEqual(missingFixtures, [], "native fixture staging local fixtures must exist before reporting");
 assert.equal(report.manualCasesStillRequired, true, "fixture staging must not replace manual native cases");
@@ -258,4 +294,7 @@ if (report.status === "staged") {
 }
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native rerun gate: ${report.rerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
 console.log(`Native fixture staging generated: ${report.assessment.result}.`);
