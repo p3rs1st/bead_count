@@ -424,7 +424,7 @@ assertExcludes(appSource, "库存 {bead.inventoryCount} · {bead.missing ? `缺 
 assertExcludes(appSource, "accessibilityLabel={`${displayCode(bead.mard, bead.coco)} 编辑库存`}", "render-time selected pattern detail edit label");
 assertExcludes(appSource, "{selectedPatternDetail.colorCount} 色 / {selectedPatternDetail.total} 个", "render-time selected pattern detail usage text");
 assertExcludes(patternDetailSummaryRenderSource, "缺 ${selectedPatternDetail.shortageCount} 色 / ${selectedPatternDetail.missingTotal} 个", "render-time selected pattern detail stock text");
-assertExcludes(patternDetailSummaryRenderSource, "补齐后库存 {selectedPatternDetail.afterRefillTotal} 个", "render-time selected pattern detail refill text");
+assertExcludes(patternDetailSummaryRenderSource, "补齐后当前账号库存 {selectedPatternDetail.afterRefillTotal} 个", "render-time selected pattern detail refill text");
 assertExcludes(patternDetailContentRenderSource, "{recognitionStatusLabel(selectedPattern.recognitionStatus)}", "render-time selected pattern detail status text");
 assertExcludes(patternDetailContentRenderSource, "{selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''}", "render-time selected pattern detail method text");
 assertExcludes(patternDetailContentRenderSource, "{selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}", "render-time selected pattern detail status text");
@@ -439,7 +439,7 @@ assertExcludes(appSource, "getPatternShortage(activeData.inventory, pattern.bead
 assertIncludes(appSource, "previewText: `${label} 当前 ${current} · 需 ${bead.count} · 扣后 ${next}`", "pattern action dialog display copy");
 assertIncludes(appSource, "shortageText: `${label} 缺 ${missing}`", "pattern action dialog display copy");
 assertIncludes(appSource, "shortageSummaryText: `库存不足 ${shortage.length} 种 · 共缺 ${shortageTotal} 个，可强制扣减到 0。`", "pattern action dialog display copy");
-assertIncludes(appSource, "afterRefillText: `补齐后库存 ${totalBeads + shortageTotal} 个。`", "pattern action dialog display copy");
+assertIncludes(appSource, "afterRefillText: `补齐后当前账号库存 ${totalBeads + shortageTotal} 个。`", "pattern action dialog display copy");
 assertIncludes(appSource, "hiddenShortageText: hiddenShortageCount", "pattern action dialog display copy");
 assertIncludes(appSource, "hiddenRowText: hiddenRowCount", "pattern action dialog display copy");
 assertIncludes(appSource, "summaryText: `将扣减 ${requestedTotal} 个 · 实扣 ${actualDeductTotal} 个 · 扣后库存 ${remainingTotal} 个`", "pattern action dialog display copy");
@@ -454,7 +454,7 @@ assertExcludes(appSource, "将扣减 {patternActionPreview.requestedTotal} 个 �
 assertExcludes(appSource, "{item.label} 当前 {item.current} · 需 {item.required} · 扣后 {item.next}", "render-time pattern action preview row text");
 assertExcludes(appSource, "还有 {patternActionPreview.hiddenRowCount} 种颜色未展开，确认后会一并扣减。", "render-time pattern action hidden row text");
 assertExcludes(appSource, "库存不足 {patternActionShortageCount} 种 · 共缺 {patternActionShortageTotal} 个，可强制扣减到 0。", "render-time pattern action shortage text");
-assertExcludes(appSource, "补齐后库存 {patternActionAfterRefillTotal} 个。", "render-time pattern action shortage text");
+assertExcludes(appSource, "补齐后当前账号库存 {patternActionAfterRefillTotal} 个。", "render-time pattern action shortage text");
 assertExcludes(appSource, "{item.label} 缺 {item.missing}", "render-time pattern action shortage row text");
 assertExcludes(appSource, "还有 {hiddenPatternActionShortageCount} 种缺口未展开，补齐缺口按钮会一并填入。", "render-time pattern action hidden shortage text");
 assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "account list summary");

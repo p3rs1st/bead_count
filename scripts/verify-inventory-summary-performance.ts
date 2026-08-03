@@ -323,7 +323,7 @@ assertExcludes(appSource, ".slice(0, 6);", "hard-coded low-stock preview slice")
 assertExcludes(appSource, ".slice(0, lowStockPreviewLimit);", "post-sort low-stock preview slice");
 assertExcludes(appSource, "{displayCode(item.mard, item.coco)}", "render-time low stock display code");
 assertExcludes(appSource, "{lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockTarget} 个` : '全部充足'}", "render-time low stock summary text");
-assertExcludes(appSource, "`补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个，补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`", "render-time low stock replenish text");
+assertExcludes(appSource, "`补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个，补齐后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`", "render-time low stock replenish text");
 assertExcludes(appSource, "还有 {hiddenLowStockCount} 色低库存未展开，补货按钮会一并填入。", "render-time low stock hidden text");
 assertExcludes(appSource, "暂无 {lowStockTarget} 个及以下的颜色。", "render-time low stock empty text");
 assertExcludes(appSource, "const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);", "synchronous low-stock refill total");

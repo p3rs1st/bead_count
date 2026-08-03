@@ -1635,7 +1635,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("C5 / H07");
   await expect(queryResult).toContainText("7");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
-  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后库存 48 个。");
+  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后当前账号库存 48 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
 
   const lowStockTargetInput = page.getByRole("textbox", { name: "低库存补货目标" });
@@ -1644,7 +1644,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockTargetResetButton).toContainText("已默认");
   await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
-  await expect(lowStockPanel).toContainText("补到 12 个还需 7 个，补齐后库存 52 个。");
+  await expect(lowStockPanel).toContainText("补到 12 个还需 7 个，补齐后当前账号库存 52 个。");
   await expect(lowStockPanel).toContainText("当前 10 · 需补 2");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 5");
   await expect(lowStockTargetResetButton).not.toHaveAttribute("aria-disabled", "true");
@@ -1656,14 +1656,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
   await expect(lowStockTargetResetButton).toContainText("已默认");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
-  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后库存 48 个。");
+  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后当前账号库存 48 个。");
   await lowStockTargetInput.fill("12");
   await expect(lowStockTargetResetButton).toContainText("重置");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await lowStockTargetInput.fill("abc");
   await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
-  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后库存 48 个。");
+  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后当前账号库存 48 个。");
   await lowStockTargetInput.fill("0.5");
   await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
@@ -1728,7 +1728,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
 
   await lowStockTargetInput.fill("10");
-  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后库存 48 个。");
+  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后当前账号库存 48 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
   await page.getByText("数据", { exact: true }).click();
   const directActionDataSummary = page.getByLabel("导入导出账号概览");
@@ -4031,7 +4031,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const currentPatternList = page.getByLabel("当前图纸列表");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
-  await expect(patternFilterSummary).toContainText("补齐后库存 80 个");
+  await expect(patternFilterSummary).toContainText("补齐后当前账号库存 80 个");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(clearPatternSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(clearPatternSearchButton).toContainText("无内容");
@@ -4051,7 +4051,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await patternSearchInput.fill("不足");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 搜索：不足 · 1 张 · 总用量 10 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
-  await expect(patternFilterSummary).toContainText("补齐后库存 80 个");
+  await expect(patternFilterSummary).toContainText("补齐后当前账号库存 80 个");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
   await fillFilteredPatternShortageButton.click();
   await expect(operationNotice(page)).toContainText("已填入筛选缺口");
@@ -4073,7 +4073,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await patternSearchInput.fill("h7");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 搜索：H07 · 1 张 · 总用量 10 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
-  await expect(patternFilterSummary).toContainText("补齐后库存 80 个");
+  await expect(patternFilterSummary).toContainText("补齐后当前账号库存 80 个");
   await expect(currentPatternList.getByText("库存不足图纸", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("匹配：色号 M C5 / C H07", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
@@ -4140,7 +4140,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("1 色 / 10 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("缺 1 色 / 4 个");
-  await expect(page.getByLabel("图纸明细用量摘要")).toContainText("补齐后库存 80 个");
+  await expect(page.getByLabel("图纸明细用量摘要")).toContainText("补齐后当前账号库存 80 个");
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
   await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
@@ -4357,7 +4357,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M C5 / C H07 当前 6 · 需 10 · 扣后 0");
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
-  await expect(page.getByText("补齐后库存 80 个。")).toBeVisible();
+  await expect(page.getByText("补齐后当前账号库存 80 个。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toContainText("先补缺口");
@@ -4513,7 +4513,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("还有 4 种颜色未展开，确认后会一并扣减。");
   await expect(page.getByText("库存不足 8 种 · 共缺 48 个，可强制扣减到 0。")).toBeVisible();
-  await expect(page.getByText("补齐后库存 48 个。")).toBeVisible();
+  await expect(page.getByText("补齐后当前账号库存 48 个。")).toBeVisible();
   await expect(page.getByText("M A1 / C E02 缺 6", { exact: true })).toBeVisible();
   await expect(page.getByText("M A5 / C D03 缺 6", { exact: true })).toBeVisible();
   await expect(page.getByText("还有 3 种缺口未展开，补齐缺口按钮会一并填入。")).toBeVisible();

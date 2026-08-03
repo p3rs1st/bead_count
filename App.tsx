@@ -532,7 +532,7 @@ const buildPatternActionDialogDataResponsive = async (
     shortageCount: shortage.length,
     shortageTotal,
     shortageSummaryText: `库存不足 ${shortage.length} 种 · 共缺 ${shortageTotal} 个，可强制扣减到 0。`,
-    afterRefillText: `补齐后库存 ${totalBeads + shortageTotal} 个。`,
+    afterRefillText: `补齐后当前账号库存 ${totalBeads + shortageTotal} 个。`,
     afterRefillTotal: totalBeads + shortageTotal,
     hiddenShortageCount,
     hiddenShortageText: hiddenShortageCount
@@ -751,7 +751,7 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
   summary.lowStockSummaryText = summary.lowStockTotal ? `${summary.lowStockTotal} 色 ≤ ${lowStockTarget} 个` : '全部充足';
   summary.lowStockReplenishText = summary.lowStockTotal
     ? summary.lowStockReplenishTotal > 0
-      ? `补到 ${lowStockTarget} 个还需 ${summary.lowStockReplenishTotal} 个，补齐后库存 ${summary.totalBeads + summary.lowStockReplenishTotal} 个。`
+      ? `补到 ${lowStockTarget} 个还需 ${summary.lowStockReplenishTotal} 个，补齐后当前账号库存 ${summary.totalBeads + summary.lowStockReplenishTotal} 个。`
       : '阈值内颜色均已达到补货目标。'
     : '';
   summary.hiddenLowStockText = summary.hiddenLowStockCount
@@ -2002,7 +2002,7 @@ export default function App() {
       `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`,
       filteredPatternCombinedShortage.activePatternCount
         ? firstFilteredPatternShortage
-          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(firstFilteredPatternShortage.mard, firstFilteredPatternShortage.coco)} 缺 ${firstFilteredPatternShortage.missing} · 补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个`
+          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(firstFilteredPatternShortage.mard, firstFilteredPatternShortage.coco)} 缺 ${firstFilteredPatternShortage.missing} · 补齐后当前账号库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个`
           : '合并制作库存充足'
         : '当前筛选无可制作图纸',
     ].join(' · ')
@@ -2264,7 +2264,7 @@ export default function App() {
     ? `缺 ${selectedPatternDetail.shortageCount} 色 / ${selectedPatternDetail.missingTotal} 个`
     : '库存充足';
   const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount
-    ? `补齐后库存 ${selectedPatternDetail.afterRefillTotal} 个`
+    ? `补齐后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个`
     : '';
   const isPatternNameClearDisabled = !patternName.trim() || isBusy;
   const selectedPatternName = selectedPattern?.name ?? '';
