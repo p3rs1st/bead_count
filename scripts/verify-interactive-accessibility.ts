@@ -34,6 +34,8 @@ type CheckedLiveRegion = {
 type KeyboardTapPersistence = {
   handledCount: number;
   containers: string[];
+  dragDismissCount: number;
+  dragDismissContainers: string[];
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -256,13 +258,18 @@ assert.equal(
   3,
   "keyboard tap persistence must be pinned for code suggestions and editable content scroll containers",
 );
+assert.equal(
+  (appSource.match(/keyboardDismissMode="on-drag"/gu) ?? []).length,
+  2,
+  "editable content scroll containers must dismiss the keyboard on drag",
+);
 assert(appSource.includes('<ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>'), "color-code suggestions must keep tap handling while the keyboard is open");
 assert(
-  appSource.includes('style={styles.content}\n        contentContainerStyle={styles.contentInner}\n        keyboardShouldPersistTaps="handled"'),
+  appSource.includes('style={styles.content}\n        contentContainerStyle={styles.contentInner}\n        keyboardDismissMode="on-drag"\n        keyboardShouldPersistTaps="handled"'),
   "main editable content must keep tap handling while the keyboard is open",
 );
 assert(
-  appSource.includes('accessibilityLabel="图纸明细内容"\n            keyboardShouldPersistTaps="handled"'),
+  appSource.includes('accessibilityLabel="图纸明细内容"\n            keyboardDismissMode="on-drag"\n            keyboardShouldPersistTaps="handled"'),
   "pattern detail content must keep tap handling while the keyboard is open",
 );
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
@@ -270,6 +277,8 @@ assert.deepEqual(issues, [], "interactive accessibility issues were found");
 const keyboardTapPersistence: KeyboardTapPersistence = {
   handledCount: 3,
   containers: ["color-code suggestions", "main editable content", "pattern detail content"],
+  dragDismissCount: 2,
+  dragDismissContainers: ["main editable content", "pattern detail content"],
 };
 
 const report = {
@@ -299,6 +308,7 @@ const report = {
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable scroll containers keep tap handling while the keyboard is open",
+    "editable scroll containers dismiss the keyboard when dragged",
   ],
   limitation:
     "This verifier statically checks interactive accessibility labels, roles, and progress semantics in App.tsx. It does not replace native screen-reader or device accessibility testing.",

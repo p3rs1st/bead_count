@@ -877,10 +877,13 @@ const expectedInteractiveAccessibilityAssertions = [
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable scroll containers keep tap handling while the keyboard is open",
+  "editable scroll containers dismiss the keyboard when dragged",
 ] as const;
 const expectedInteractiveAccessibilityKeyboardTapPersistence = {
   handledCount: 3,
   containers: ["color-code suggestions", "main editable content", "pattern detail content"],
+  dragDismissCount: 2,
+  dragDismissContainers: ["main editable content", "pattern detail content"],
 } as const;
 const expectedDisabledStateConsistencyBreakdown = {
   complex: 48,
@@ -4583,6 +4586,8 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
   keyboardTapPersistence: {
     handledCount: number;
     containers: string[];
+    dragDismissCount: number;
+    dragDismissContainers: string[];
   };
   assertions: string[];
   limitation: string;

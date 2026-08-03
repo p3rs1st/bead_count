@@ -3956,6 +3956,7 @@ export default function App() {
       <ScrollView
         style={styles.content}
         contentContainerStyle={styles.contentInner}
+        keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
       >
         {tab === 'inventory' ? (
@@ -5248,6 +5249,7 @@ export default function App() {
             style={styles.content}
             contentContainerStyle={styles.contentInner}
             accessibilityLabel="图纸明细内容"
+            keyboardDismissMode="on-drag"
             keyboardShouldPersistTaps="handled"
           >
             {selectedPattern ? (
