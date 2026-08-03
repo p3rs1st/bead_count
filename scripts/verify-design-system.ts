@@ -107,6 +107,15 @@ const requiredStyleSnippets = [
     snippets: ["secondaryButton: {\n    minHeight: 44", "compactSecondaryButton: {\n    minWidth: 68,\n    minHeight: 44"],
   },
   {
+    id: "bottom-tab-touch-feedback",
+    snippets: [
+      "style={({ pressed }) => [\n              styles.tab,",
+      "pressed && !isBusy && (item.selected ? styles.tabActivePressed : styles.tabPressed)",
+      "tabPressed: {\n    backgroundColor: '#D9E0E8'",
+      "tabActivePressed: {\n    backgroundColor: '#0D47A1'",
+    ],
+  },
+  {
     id: "compact-touch-target-floor",
     snippets: [
       "smallButton: {\n    minHeight: 44",
@@ -210,6 +219,7 @@ const report = {
       "inventory grid uses width, minWidth, and aspectRatio",
       "pattern thumbnails use fixed width and height",
       "buttons and tabs keep explicit minHeight touch targets",
+      "bottom tabs expose pressed visual feedback without changing busy-disabled state",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

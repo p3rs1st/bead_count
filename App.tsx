@@ -5231,7 +5231,12 @@ export default function App() {
         {tabItems.map((item) => (
           <Pressable
             key={item.key}
-            style={[styles.tab, item.selected && styles.tabActive, isBusy && styles.disabledButton]}
+            style={({ pressed }) => [
+              styles.tab,
+              item.selected && styles.tabActive,
+              pressed && !isBusy && (item.selected ? styles.tabActivePressed : styles.tabPressed),
+              isBusy && styles.disabledButton,
+            ]}
             disabled={isBusy}
             accessibilityRole="button"
             accessibilityLabel={item.accessibilityLabel}
@@ -6767,6 +6772,12 @@ const styles = StyleSheet.create({
   },
   tabActive: {
     backgroundColor: '#1565C0',
+  },
+  tabPressed: {
+    backgroundColor: '#D9E0E8',
+  },
+  tabActivePressed: {
+    backgroundColor: '#0D47A1',
   },
   tabText: {
     color: '#42505E',

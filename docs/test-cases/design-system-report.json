@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T14:04:04.321Z",
+  "generatedAt": "2026-08-03T14:18:18.612Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "d06df219cf2159cced0b17de73fa0862cd7ab2b1599793580e560abcf3d624fe"
+      "sha256": "530368819a7529f78e582ed6dc47317aeffaa888d29a7e5c16c4cbc0c258f741"
     },
     {
       "file": "App.tsx",
-      "sha256": "3be634dd314f61c025191a863ee2f7ff5919089ed86bf2e3758e02e006f7851c"
+      "sha256": "18a10debd086da5220f97bc883fb2c324fe655ccb61c6a5c4cb88a1c11f9b79e"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -47,7 +47,8 @@
     "stableDimensions": [
       "inventory grid uses width, minWidth, and aspectRatio",
       "pattern thumbnails use fixed width and height",
-      "buttons and tabs keep explicit minHeight touch targets"
+      "buttons and tabs keep explicit minHeight touch targets",
+      "bottom tabs expose pressed visual feedback without changing busy-disabled state"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",

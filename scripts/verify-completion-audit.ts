@@ -3922,7 +3922,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 164,
+    sourceCheckCount: 168,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4760,6 +4760,7 @@ const expectedDesignSystemStableDimensions = [
   "inventory grid uses width, minWidth, and aspectRatio",
   "pattern thumbnails use fixed width and height",
   "buttons and tabs keep explicit minHeight touch targets",
+  "bottom tabs expose pressed visual feedback without changing busy-disabled state",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

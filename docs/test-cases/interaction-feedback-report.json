@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T14:04:02.779Z",
+  "generatedAt": "2026-08-03T14:18:17.075Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ca3b0ef7ca8939a8e2ea1216a1f9f40ae7759ad68e82b23af7a6d6e97bff21da"
+      "sha256": "c1377beb99af0df0c2617a22a4f87f273a9a16a13b0f884e9d0ebe8c85b3e576"
     },
     {
       "file": "App.tsx",
-      "sha256": "3be634dd314f61c025191a863ee2f7ff5919089ed86bf2e3758e02e006f7851c"
+      "sha256": "18a10debd086da5220f97bc883fb2c324fe655ccb61c6a5c4cb88a1c11f9b79e"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 836,
+    "sourceCheckCount": 840,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 164,
+      "sourceCheckCount": 168,
       "reportEvidence": [
         {
           "reports": [
