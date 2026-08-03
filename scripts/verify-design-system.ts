@@ -116,9 +116,11 @@ const requiredStyleSnippets = [
       "pressed && !isLowStockTargetResetDisabled && styles.compactSecondaryButtonPressed",
       "pressed && !isInventorySearchClearDisabled && styles.compactSecondaryButtonPressed",
       "pressed && !isShowMoreInventoryDisabled && styles.compactSecondaryButtonPressed",
+      "style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}",
       "primaryButtonPressed: {\n    backgroundColor: '#0D47A1'",
       "compactSecondaryButtonPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'",
       "collectionChipPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'",
+      "suggestionItemPressed: {\n    backgroundColor: '#F0F6FF'",
     ],
   },
   {
@@ -271,6 +273,7 @@ const report = {
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
+      "color-code suggestion options expose pressed visual feedback while keeping stable row height",
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
     ],
     readability: [

@@ -1002,6 +1002,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';" },
       { file: "App.tsx", snippet: "pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed" },
       { file: "App.tsx", snippet: "pressed && !isSingleEditActionDisabled && styles.compactSecondaryButtonPressed" },
+      { file: "App.tsx", snippet: "style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}" },
+      { file: "App.tsx", snippet: "suggestionItemPressed: {\n    backgroundColor: '#F0F6FF'" },
       { file: "App.tsx", snippet: "{singleApplyActionText}" },
       { file: "App.tsx", snippet: "{singleClearActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"清空单色编辑\"" },

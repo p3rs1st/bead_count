@@ -3284,7 +3284,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 21,
+    sourceCheckCount: 23,
   },
   {
     id: "input-purpose-labels",
@@ -3957,7 +3957,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 110,
+    sourceCheckCount: 112,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,
@@ -4764,6 +4764,7 @@ const expectedDesignSystemStableDimensions = [
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
   "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
+  "color-code suggestion options expose pressed visual feedback while keeping stable row height",
   "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
 ] as const;
 const expectedDesignSystemReadability = [

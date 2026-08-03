@@ -148,7 +148,7 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
     }
   } else {
     const isColorSuggestionOption =
-      block.includes("style={styles.suggestionItem}") &&
+      block.includes("style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}") &&
       block.includes('accessibilityLabel={`${label} 色号 ${option}`}') &&
       block.includes("onChangeText(option);") &&
       appSource.includes("{focused && !disabled ? (");

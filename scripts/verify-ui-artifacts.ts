@@ -1886,6 +1886,8 @@ const accessibilityStateCoverage = [
       "<View style={styles.dropdownPanel}>",
       "placeholder={`输入或搜索 ${label}`}",
       "keyboardShouldPersistTaps=\"handled\"",
+      "style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}",
+      "suggestionItemPressed: {\n    backgroundColor: '#F0F6FF'",
       "const closeColorFieldIfFocused = (field: ColorField) =>",
       "const closeColorSuggestionMenu = () => setFocusedColorField(null);",
       "const switchTab = (nextTab: Tab) => {\n    if (isActionBlockedByBusy())",

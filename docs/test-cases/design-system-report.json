@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T15:50:21.152Z",
+  "generatedAt": "2026-08-03T16:05:16.233Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "32f031aaae71c4fb7a1a2c12e7786a62c793129d84dd41bbd9782971d4cb3b74"
+      "sha256": "6d6bc39a49cdae1baeb3ea1373afaf5563b05764e98e26954bad9a7420ea3188"
     },
     {
       "file": "App.tsx",
-      "sha256": "2ddd7f09a53dc2bd912a852890f25f1e6a935986246a6036c28df8301012bf6a"
+      "sha256": "19eac3e5febdae14ae0e575ec0c14bf76a5eea31b421c1bbd9b6629ecdadc478"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -52,6 +52,7 @@
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
+      "color-code suggestion options expose pressed visual feedback while keeping stable row height",
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state"
     ],
     "readability": [

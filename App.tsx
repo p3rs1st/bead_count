@@ -1549,7 +1549,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
             {suggestions.length ? suggestions.map((option) => (
               <Pressable
                 key={option}
-                style={styles.suggestionItem}
+                style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}
                 accessibilityRole="button"
                 accessibilityLabel={`${label} 色号 ${option}`}
                 onPress={() => {
@@ -6137,6 +6137,9 @@ const styles = StyleSheet.create({
     borderBottomColor: '#EDF1F5',
     paddingHorizontal: 12,
     zIndex: 43,
+  },
+  suggestionItemPressed: {
+    backgroundColor: '#F0F6FF',
   },
   suggestionText: {
     color: '#1C242C',
