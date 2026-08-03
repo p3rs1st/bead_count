@@ -4005,7 +4005,11 @@ export default function App() {
                 selectTextOnFocus
               />
               <Pressable
-                style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed,
+                  isSingleEditActionDisabled && styles.disabledButton,
+                ]}
                 disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="应用单色库存"
@@ -4015,7 +4019,11 @@ export default function App() {
                 <Text style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>{singleApplyActionText}</Text>
               </Pressable>
               <Pressable
-                style={[styles.compactSecondaryButton, isSingleEditActionDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isSingleEditActionDisabled && styles.compactSecondaryButtonPressed,
+                  isSingleEditActionDisabled && styles.disabledButton,
+                ]}
                 disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空单色编辑"
@@ -4077,7 +4085,11 @@ export default function App() {
               </View>
               <View style={styles.queryResultActions}>
                 <Pressable
-                  style={[styles.compactSecondaryButton, isQueryEditDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isQueryEditDisabled && styles.compactSecondaryButtonPressed,
+                    isQueryEditDisabled && styles.disabledButton,
+                  ]}
                   disabled={isQueryEditDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="编辑查询颜色"
@@ -4087,7 +4099,11 @@ export default function App() {
                   <Text style={[styles.compactSecondaryButtonText, isQueryEditDisabled && styles.disabledButtonText]}>{queryEditActionText}</Text>
                 </Pressable>
                 <Pressable
-                  style={[styles.compactSecondaryButton, isQueryReplenishDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isQueryReplenishDisabled && styles.compactSecondaryButtonPressed,
+                    isQueryReplenishDisabled && styles.disabledButton,
+                  ]}
                   disabled={isQueryReplenishDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="补齐查询颜色"
@@ -4097,7 +4113,11 @@ export default function App() {
                   <Text style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}>{queryReplenishFillText}</Text>
                 </Pressable>
                 <Pressable
-                  style={[styles.compactSecondaryButton, isQueryPatternDemandFillDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isQueryPatternDemandFillDisabled && styles.compactSecondaryButtonPressed,
+                    isQueryPatternDemandFillDisabled && styles.disabledButton,
+                  ]}
                   disabled={isQueryPatternDemandFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="填入查询颜色图纸缺口到批量输入"
@@ -4107,7 +4127,11 @@ export default function App() {
                   <Text style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}>{queryPatternDemandFillText}</Text>
                 </Pressable>
                 <Pressable
-                  style={[styles.compactSecondaryButton, isQueryClearDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isQueryClearDisabled && styles.compactSecondaryButtonPressed,
+                    isQueryClearDisabled && styles.disabledButton,
+                  ]}
                   disabled={isQueryClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="清空查询颜色"
@@ -4149,7 +4173,11 @@ export default function App() {
               {COLOR_COLLECTIONS.map((collection) => (
                 <Pressable
                   key={collection.id}
-                  style={[styles.collectionChip, isBusy && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.collectionChip,
+                    pressed && !isBusy && styles.collectionChipPressed,
+                    isBusy && styles.disabledButton,
+                  ]}
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityLabel={`填入${collection.label}到批量输入`}
@@ -4240,7 +4268,11 @@ export default function App() {
                 selectTextOnFocus
               />
               <Pressable
-                style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  pressed && !isBatchActionDisabled && styles.primaryButtonPressed,
+                  isBatchActionDisabled && styles.disabledButton,
+                ]}
                 disabled={isBatchActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="应用批量库存"
@@ -4250,7 +4282,11 @@ export default function App() {
                 <Text style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>{batchApplyActionText}</Text>
               </Pressable>
               <Pressable
-                style={[styles.compactSecondaryButton, isBatchActionDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isBatchActionDisabled && styles.compactSecondaryButtonPressed,
+                  isBatchActionDisabled && styles.disabledButton,
+                ]}
                 disabled={isBatchActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="重置批量输入"
@@ -4364,7 +4400,12 @@ export default function App() {
                   return (
                     <Pressable
                       key={filter.key}
-                      style={[styles.collectionChip, selected && styles.collectionChipActive, isBusy && styles.disabledButton]}
+                      style={({ pressed }) => [
+                        styles.collectionChip,
+                        selected && styles.collectionChipActive,
+                        pressed && !isBusy && styles.collectionChipPressed,
+                        isBusy && styles.disabledButton,
+                      ]}
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
@@ -5890,6 +5931,10 @@ const styles = StyleSheet.create({
     borderColor: '#1565C0',
     backgroundColor: '#E8F1FF',
   },
+  collectionChipPressed: {
+    borderColor: '#1565C0',
+    backgroundColor: '#F0F6FF',
+  },
   collectionChipText: {
     color: '#263238',
     fontSize: 13,
@@ -6041,6 +6086,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#1565C0',
     paddingHorizontal: 14,
   },
+  primaryButtonPressed: {
+    backgroundColor: '#0D47A1',
+  },
   primaryButtonWide: {
     minHeight: 46,
     alignItems: 'center',
@@ -6079,6 +6127,10 @@ const styles = StyleSheet.create({
     borderColor: '#A9B4C0',
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 12,
+  },
+  compactSecondaryButtonPressed: {
+    borderColor: '#1565C0',
+    backgroundColor: '#F0F6FF',
   },
   compactSecondaryButtonText: {
     color: '#263238',

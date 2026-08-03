@@ -107,6 +107,18 @@ const requiredStyleSnippets = [
     snippets: ["secondaryButton: {\n    minHeight: 44", "compactSecondaryButton: {\n    minWidth: 68,\n    minHeight: 44"],
   },
   {
+    id: "high-frequency-button-touch-feedback",
+    snippets: [
+      "pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed",
+      "pressed && !isBatchActionDisabled && styles.primaryButtonPressed",
+      "pressed && !isQueryEditDisabled && styles.compactSecondaryButtonPressed",
+      "pressed && !isBusy && styles.collectionChipPressed",
+      "primaryButtonPressed: {\n    backgroundColor: '#0D47A1'",
+      "compactSecondaryButtonPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'",
+      "collectionChipPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'",
+    ],
+  },
+  {
     id: "bottom-tab-touch-feedback",
     snippets: [
       "style={({ pressed }) => [\n              styles.tab,",
@@ -228,6 +240,7 @@ const report = {
       "inventory grid uses width, minWidth, and aspectRatio",
       "pattern thumbnails use fixed width and height",
       "buttons and tabs keep explicit minHeight touch targets",
+      "high-frequency inventory buttons and chips expose pressed visual feedback",
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
     ],

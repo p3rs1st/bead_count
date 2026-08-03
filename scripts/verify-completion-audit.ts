@@ -3074,7 +3074,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 138,
+    sourceCheckCount: 142,
   },
   {
     id: "backup-export",
@@ -3957,7 +3957,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 94,
+    sourceCheckCount: 106,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,
@@ -4760,6 +4760,7 @@ const expectedDesignSystemStableDimensions = [
   "inventory grid uses width, minWidth, and aspectRatio",
   "pattern thumbnails use fixed width and height",
   "buttons and tabs keep explicit minHeight touch targets",
+  "high-frequency inventory buttons and chips expose pressed visual feedback",
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
 ] as const;

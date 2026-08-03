@@ -237,12 +237,14 @@ assertIncludes(appSource, "appliedInventoryWindowResetKey,", "synchronous invent
 assertIncludes(appSource, "inventoryWindowResetKey,", "synchronous inventory window reset");
 assertIncludes(appSource, "() => filteredInventory.slice(0, effectiveVisibleInventoryCount)", "synchronous inventory window reset");
 assertExcludes(appSource, "() => filteredInventory.slice(0, visibleInventoryCount)", "stale inventory window reset render");
-assertIncludes(appSource, "style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed", "precomputed inventory disabled states");
+assertIncludes(appSource, "isSingleEditActionDisabled && styles.disabledButton", "precomputed inventory disabled states");
 assertIncludes(appSource, "disabled={isSingleEditActionDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{singleApplyActionText}", "empty inventory action labels");
 assertIncludes(appSource, "{singleClearActionText}", "empty inventory action labels");
-assertIncludes(appSource, "style={[styles.compactSecondaryButton, isQueryEditDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "pressed && !isQueryEditDisabled && styles.compactSecondaryButtonPressed", "precomputed inventory disabled states");
+assertIncludes(appSource, "isQueryEditDisabled && styles.disabledButton", "precomputed inventory disabled states");
 assertIncludes(appSource, "{queryEditActionText}", "empty query action labels");
 assertIncludes(appSource, "disabled={isQueryReplenishDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}", "precomputed inventory disabled states");
@@ -250,7 +252,8 @@ assertIncludes(appSource, "disabled={isQueryClearDisabled}", "precomputed invent
 assertIncludes(appSource, "{queryReplenishFillText}", "empty query action labels");
 assertIncludes(appSource, "{queryPatternDemandFillText}", "empty query action labels");
 assertIncludes(appSource, "{queryClearActionText}", "empty query action labels");
-assertIncludes(appSource, "style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "pressed && !isBatchActionDisabled && styles.primaryButtonPressed", "precomputed inventory disabled states");
+assertIncludes(appSource, "isBatchActionDisabled && styles.disabledButton", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{batchApplyActionText}", "empty inventory action labels");
 assertIncludes(appSource, "{batchResetActionText}", "empty inventory action labels");
