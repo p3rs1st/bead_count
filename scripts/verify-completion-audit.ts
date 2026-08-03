@@ -19219,6 +19219,17 @@ const nativeManualCompletionActionFor = (caseId: string, context: string): Nativ
 };
 const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
   (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => nativeManualCompletionActionFor(caseId, `${requirement} blocker`));
+const assertTraceabilityEvidenceReady = (artifacts: string[], commands: string[], context: string) => {
+  assert(artifacts.length > 0, `${context} must expose artifacts`);
+  assert(commands.length > 0, `${context} must expose commands`);
+  for (const artifact of artifacts) {
+    assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${context} artifact`);
+  }
+  for (const command of commands) {
+    const scriptName = npmRunScriptName(command);
+    assert(scriptName && packageJson.scripts[scriptName], `${context} command must be a package script: ${command}`);
+  }
+};
 const nativeManualBlockerSummary = {
   status: nativeManualExecutionQueueReport.status,
   caseCount: nativeManualExecutionQueueReport.totals.caseCount,
@@ -19397,6 +19408,11 @@ for (const requirement of requiredChecklistRequirements) {
   assert(tracedChecklistRequirements.has(requirement), `objective traceability does not reference checklist requirement: ${requirement}`);
 }
 for (const traceabilityItem of objectiveTraceability) {
+  assertTraceabilityEvidenceReady(
+    traceabilityItem.artifacts,
+    traceabilityItem.commands,
+    `${traceabilityItem.sourceText} objective traceability`,
+  );
   if (traceabilityItem.status === "covered") {
     assert.equal(traceabilityItem.nativeCaseIds, undefined, `${traceabilityItem.sourceText} covered traceability must not expose native cases`);
     assert.equal(traceabilityItem.nextActions, undefined, `${traceabilityItem.sourceText} covered traceability must not expose native actions`);
@@ -19571,8 +19587,7 @@ const objectiveDeliverables: ObjectiveDeliverable[] = objectiveDeliverableSource
   };
 });
 for (const deliverable of objectiveDeliverables) {
-  assert(deliverable.artifacts.length > 0, `${deliverable.id} objective deliverable must expose artifacts`);
-  assert(deliverable.commands.length > 0, `${deliverable.id} objective deliverable must expose commands`);
+  assertTraceabilityEvidenceReady(deliverable.artifacts, deliverable.commands, `${deliverable.id} objective deliverable`);
   if (deliverable.status === "covered") {
     assert.equal(deliverable.nativeCaseIds, undefined, `${deliverable.id} covered deliverable must not expose native cases`);
     assert.equal(deliverable.nextActions, undefined, `${deliverable.id} covered deliverable must not expose native actions`);
