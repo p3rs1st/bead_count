@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T06:03:01.935Z",
+  "generatedAt": "2026-08-03T06:06:19.431Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "2e5c8ec88a414b6fd26ad892c516a29f1bfa6b06e74ec45529afd2f86d7bf173"
+      "sha256": "8a989b6651c1ed890209ed3504433f921f1a549fb3951ff7c1b72a7d9af149b5"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "9c30e746ceca1204e6ba6b0e9abe1835aad1373da4a90cf16b35c06d2e89129f"
+      "sha256": "ca6879d53af6f7e62a225625454da0fee3b7d23e39c3b2113816e90ed1fb1fd7"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "07b122275c04a51d0db819c1666f2ca0e3b0d0a2eb13260c4efd3c500fbe451b"
+      "sha256": "f13db178969e59d3e9a1c2654a4d5f1e2cd31052ac409424f3813791dc5183c4"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7692,6 +7692,352 @@
           "evidence": "docs/test-cases/completion-audit-report.json",
           "command": "npm run test:completion-audit",
           "detail": "9 blocker group(s) remain"
+        }
+      ]
+    },
+    "exitCriteriaClosureTraceSummary": {
+      "total": 7,
+      "globalGateCount": 2,
+      "closurePhaseLinkedCount": 5,
+      "tracedPhaseReferenceCount": 45,
+      "traces": [
+        {
+          "id": "native-target-signal",
+          "blockingSignal": "native_rerun_gate_blocked",
+          "closureBlockingSignal": null,
+          "closurePhase": null,
+          "globalGate": true,
+          "matchingPhaseReferenceCount": 0,
+          "matchingPhaseReferences": []
+        },
+        {
+          "id": "session-preflight-ready",
+          "blockingSignal": "session_preflight_gate_closed",
+          "closureBlockingSignal": "session_preflight_gate_closed",
+          "closurePhase": "session-preflight",
+          "globalGate": false,
+          "matchingPhaseReferenceCount": 9,
+          "matchingPhaseReferences": [
+            {
+              "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "导入拼豆图纸并自动识别数量",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "支持导入导出账号内容",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "UI 符合现代审美且可读",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "多次测试并保证功能正确性",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "测试所有功能",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "测试所有 UI",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            },
+            {
+              "requirement": "测试用例尽可能覆盖",
+              "phase": "session-preflight",
+              "status": "blocked",
+              "blockingSignal": "session_preflight_gate_closed"
+            }
+          ]
+        },
+        {
+          "id": "capture-artifacts-complete",
+          "blockingSignal": "native_capture_artifacts_missing",
+          "closureBlockingSignal": "capture_artifacts_missing",
+          "closurePhase": "capture-evidence",
+          "globalGate": false,
+          "matchingPhaseReferenceCount": 9,
+          "matchingPhaseReferences": [
+            {
+              "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "导入拼豆图纸并自动识别数量",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "支持导入导出账号内容",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "UI 符合现代审美且可读",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "多次测试并保证功能正确性",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "测试所有功能",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "测试所有 UI",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            },
+            {
+              "requirement": "测试用例尽可能覆盖",
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "blockingSignal": "capture_artifacts_missing"
+            }
+          ]
+        },
+        {
+          "id": "completed-candidate-present",
+          "blockingSignal": "default_completed_candidate_absent",
+          "closureBlockingSignal": null,
+          "closurePhase": null,
+          "globalGate": true,
+          "matchingPhaseReferenceCount": 0,
+          "matchingPhaseReferences": []
+        },
+        {
+          "id": "candidate-ready-for-apply",
+          "blockingSignal": "readiness_not_ready_for_apply",
+          "closureBlockingSignal": "candidate_not_ready_for_apply",
+          "closurePhase": "candidate-readiness",
+          "globalGate": false,
+          "matchingPhaseReferenceCount": 9,
+          "matchingPhaseReferences": [
+            {
+              "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "导入拼豆图纸并自动识别数量",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "支持导入导出账号内容",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "UI 符合现代审美且可读",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "多次测试并保证功能正确性",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "测试所有功能",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "测试所有 UI",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            },
+            {
+              "requirement": "测试用例尽可能覆盖",
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_ready_for_apply"
+            }
+          ]
+        },
+        {
+          "id": "candidate-applied",
+          "blockingSignal": "manual_native_results_not_applied",
+          "closureBlockingSignal": "candidate_not_applied",
+          "closurePhase": "candidate-apply",
+          "globalGate": false,
+          "matchingPhaseReferenceCount": 9,
+          "matchingPhaseReferences": [
+            {
+              "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "导入拼豆图纸并自动识别数量",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "支持导入导出账号内容",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "UI 符合现代审美且可读",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "多次测试并保证功能正确性",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "测试所有功能",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "测试所有 UI",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            },
+            {
+              "requirement": "测试用例尽可能覆盖",
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "blockingSignal": "candidate_not_applied"
+            }
+          ]
+        },
+        {
+          "id": "zero-blocker-completion-audit",
+          "blockingSignal": "manual_cases_still_required",
+          "closureBlockingSignal": "manual_cases_still_required",
+          "closurePhase": "completion-audit",
+          "globalGate": false,
+          "matchingPhaseReferenceCount": 9,
+          "matchingPhaseReferences": [
+            {
+              "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "导入拼豆图纸并自动识别数量",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "支持导入导出账号内容",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "UI 符合现代审美且可读",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "多次测试并保证功能正确性",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "测试所有功能",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "测试所有 UI",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            },
+            {
+              "requirement": "测试用例尽可能覆盖",
+              "phase": "completion-audit",
+              "status": "blocked",
+              "blockingSignal": "manual_cases_still_required"
+            }
+          ]
         }
       ]
     }
@@ -17092,7 +17438,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "2e5c8ec88a414b6fd26ad892c516a29f1bfa6b06e74ec45529afd2f86d7bf173"
+          "sha256": "8a989b6651c1ed890209ed3504433f921f1a549fb3951ff7c1b72a7d9af149b5"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -17312,7 +17658,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "9c30e746ceca1204e6ba6b0e9abe1835aad1373da4a90cf16b35c06d2e89129f"
+          "sha256": "ca6879d53af6f7e62a225625454da0fee3b7d23e39c3b2113816e90ed1fb1fd7"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -19504,7 +19850,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "9c30e746ceca1204e6ba6b0e9abe1835aad1373da4a90cf16b35c06d2e89129f"
+        "handoffReport": "ca6879d53af6f7e62a225625454da0fee3b7d23e39c3b2113816e90ed1fb1fd7"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

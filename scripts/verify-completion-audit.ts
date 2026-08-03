@@ -22875,9 +22875,70 @@ const completionExitCriteriaSummary = {
   blockedIds: completionExitCriteria.filter((criterion) => !criterion.satisfied).map((criterion) => criterion.id),
   criteria: completionExitCriteria,
 };
+const exitCriterionClosurePhaseById = {
+  "native-target-signal": null,
+  "session-preflight-ready": "session-preflight",
+  "capture-artifacts-complete": "capture-evidence",
+  "completed-candidate-present": null,
+  "candidate-ready-for-apply": "candidate-readiness",
+  "candidate-applied": "candidate-apply",
+  "zero-blocker-completion-audit": "completion-audit",
+} as const;
+const exitCriterionClosureSignalById = {
+  "native-target-signal": null,
+  "session-preflight-ready": "session_preflight_gate_closed",
+  "capture-artifacts-complete": "capture_artifacts_missing",
+  "completed-candidate-present": null,
+  "candidate-ready-for-apply": "candidate_not_ready_for_apply",
+  "candidate-applied": "candidate_not_applied",
+  "zero-blocker-completion-audit": "manual_cases_still_required",
+} as const;
+const exitCriteriaClosureTrace = completionExitCriteria.map((criterion) => {
+  const phase = exitCriterionClosurePhaseById[criterion.id as keyof typeof exitCriterionClosurePhaseById];
+  const closureBlockingSignal =
+    exitCriterionClosureSignalById[criterion.id as keyof typeof exitCriterionClosureSignalById];
+  const matchingPhaseReferences =
+    phase === null
+      ? []
+      : nativeManualBlockerClosureSequenceSummary.rows.flatMap((row) =>
+          row.phases
+            .filter(
+              (phaseItem) =>
+                phaseItem.phase === phase &&
+                closureBlockingSignal !== null &&
+                phaseItem.blockingSignal === closureBlockingSignal,
+            )
+            .map((phaseItem) => ({
+              requirement: row.requirement,
+              phase: phaseItem.phase,
+              status: phaseItem.status,
+              blockingSignal: phaseItem.blockingSignal,
+            })),
+        );
+  return {
+    id: criterion.id,
+    blockingSignal: criterion.blockingSignal,
+    closureBlockingSignal,
+    closurePhase: phase,
+    globalGate: phase === null,
+    matchingPhaseReferenceCount: matchingPhaseReferences.length,
+    matchingPhaseReferences,
+  };
+});
+const exitCriteriaClosureTraceSummary = {
+  total: exitCriteriaClosureTrace.length,
+  globalGateCount: exitCriteriaClosureTrace.filter((trace) => trace.globalGate).length,
+  closurePhaseLinkedCount: exitCriteriaClosureTrace.filter((trace) => !trace.globalGate).length,
+  tracedPhaseReferenceCount: exitCriteriaClosureTrace.reduce(
+    (total, trace) => total + trace.matchingPhaseReferenceCount,
+    0,
+  ),
+  traces: exitCriteriaClosureTrace,
+};
 const completionEvidenceBoundaryAudit = {
   ...completionEvidenceBoundaryAuditBase,
   completionExitCriteriaSummary,
+  exitCriteriaClosureTraceSummary,
 };
 assert.equal(
   completionExitCriteriaSummary.allSatisfied,
@@ -22903,6 +22964,45 @@ for (const criterion of completionExitCriteriaSummary.criteria) {
   assertArtifactReadyOrGeneratedByCompletionAudit(criterion.evidence, `${criterion.id} exit criterion`);
   assertKnownExecutionCommand(criterion.command, `${criterion.id} exit criterion`);
   assert(criterion.detail.length > 0, `${criterion.id} exit criterion detail must not be empty`);
+}
+assert.equal(
+  exitCriteriaClosureTraceSummary.total,
+  completionExitCriteriaSummary.total,
+  "exit criteria closure trace must include every completion exit criterion",
+);
+assert.equal(
+  exitCriteriaClosureTraceSummary.globalGateCount,
+  2,
+  "exit criteria closure trace must keep native-target and completed-candidate as global gates",
+);
+assert.equal(
+  exitCriteriaClosureTraceSummary.closurePhaseLinkedCount,
+  completionExitCriteriaSummary.total - exitCriteriaClosureTraceSummary.globalGateCount,
+  "exit criteria closure trace phase-linked count must add up",
+);
+for (const trace of exitCriteriaClosureTraceSummary.traces) {
+  const criterion = completionExitCriteria.find((item) => item.id === trace.id);
+  assert(criterion, `${trace.id} exit criterion trace references unknown criterion`);
+  assert.equal(trace.blockingSignal, criterion.blockingSignal, `${trace.id} exit criterion trace signal mismatch`);
+  if (trace.globalGate) {
+    assert.equal(trace.closurePhase, null, `${trace.id} global gate trace must not claim a closure phase`);
+    assert.equal(trace.closureBlockingSignal, null, `${trace.id} global gate trace must not claim a closure signal`);
+    assert.equal(trace.matchingPhaseReferenceCount, 0, `${trace.id} global gate trace must not claim phase references`);
+  } else {
+    assert(trace.closurePhase, `${trace.id} phase-linked trace must expose a closure phase`);
+    assert(trace.closureBlockingSignal, `${trace.id} phase-linked trace must expose a closure signal`);
+    assert.equal(
+      trace.matchingPhaseReferenceCount,
+      nativeManualBlockerClosureSequenceSummary.rowCount,
+      `${trace.id} phase-linked trace must map to every blocker closure row`,
+    );
+    assert(
+      trace.matchingPhaseReferences.every(
+        (reference) => reference.status === "blocked" && reference.blockingSignal === trace.closureBlockingSignal,
+      ),
+      `${trace.id} phase-linked trace must point only to blocked matching closure phases`,
+    );
+  }
 }
 assert.deepEqual(
   completionRerunGate,
@@ -23376,6 +23476,17 @@ assert.equal(
   completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
   completionExitCriteria.length,
   "completion evidence boundary audit exit criteria must remain blocked before native/manual completion",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary,
+  exitCriteriaClosureTraceSummary,
+  "completion evidence boundary audit must expose exit-criteria closure trace summary",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.tracedPhaseReferenceCount,
+  nativeManualBlockerClosureSequenceSummary.rowCount *
+    completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.closurePhaseLinkedCount,
+  "completion evidence boundary audit exit-criteria trace references must cover every linked blocker phase",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,
