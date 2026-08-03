@@ -845,15 +845,15 @@ const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/invalid-pattern.txt", bytes: 12 },
 ] as const;
 const expectedInteractiveAccessibilityCounts = {
-  Pressable: 67,
+  Pressable: 69,
   TextInput: 12,
   Image: 2,
   ActivityIndicator: 2,
   progressbar: 2,
 } as const;
 const expectedInteractiveAccessibilityMatrix = {
-  checkedElementCount: 85,
-  checkedDisabledPressableCount: 66,
+  checkedElementCount: 87,
+  checkedDisabledPressableCount: 68,
   checkedEnabledPressableExceptionCount: 1,
   checkedModalCount: 6,
   checkedLiveRegionCount: 6,
@@ -878,7 +878,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "startup and busy progress containers expose progressbar roles and polite live regions",
 ] as const;
 const expectedDisabledStateConsistencyBreakdown = {
-  complex: 45,
+  complex: 47,
   busyOnly: 21,
   dynamicTextColorExceptions: 1,
 } as const;
@@ -3268,7 +3268,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 17,
+    sourceCheckCount: 21,
   },
   {
     id: "input-purpose-labels",
@@ -3278,12 +3278,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 7,
+    sourceCheckCount: 11,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 8,
+    sourceCheckCount: 12,
   },
   {
     id: "query-result-live-region",
@@ -3501,6 +3501,7 @@ const expectedFeatureEntryEvidence = [
       "inventory search result swatches show the matched MARD or COCO source",
       "inventory list search empty state distinguishes search from filter-only empty states",
       "inventory list search can be cleared",
+      "inventory filter and search can be restored together",
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut closes pending color suggestions",
       "batch palette shortcut notice summarizes inserted rows",
@@ -3703,6 +3704,7 @@ const expectedFeatureEntryEvidence = [
       "pattern search result cards show the matched pattern name or color source",
       "pattern list search empty state is explicit",
       "pattern list search can be cleared",
+      "pattern filter and search can be restored together",
       "pattern detail rows show current stock and shortage",
       "pattern detail summary shows total usage and stock readiness",
       "pattern detail summary shows inventory total after filling shortage",

@@ -38,14 +38,14 @@ const sourceSnapshotPaths = [
   "App.tsx",
 ] as const;
 const expectedCounts = {
-  Pressable: 67,
+  Pressable: 69,
   TextInput: 12,
   Image: 2,
   ActivityIndicator: 2,
   progressbar: 2,
 } as const;
 const expectedCheckedElementCount = Object.values(expectedCounts).reduce((total, count) => total + count, 0);
-const expectedDisabledPressableCount = 66;
+const expectedDisabledPressableCount = 68;
 const expectedEnabledPressableExceptionCount = 1;
 const expectedModalCount = 6;
 const expectedLiveRegionCount = 6;

@@ -17,7 +17,7 @@ const sourceSnapshotPaths = [
   "App.tsx",
 ] as const;
 const expectedControlBreakdown = {
-  complex: 45,
+  complex: 47,
   busyOnly: 21,
   dynamicTextColorExceptions: 1,
 } as const;

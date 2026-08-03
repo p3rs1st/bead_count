@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T09:07:28.861Z",
+  "generatedAt": "2026-08-03T09:31:22.597Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "05294f6d6055184fb0c572831f5a69a569af264fd2f1ed35be154ea8a017cce9"
+      "sha256": "94a5f3c90d805f5ebd665d7a60c029aae951b5ef511843adb5a81d8fc425d480"
     },
     {
       "file": "index.ts",
@@ -98,7 +98,7 @@
         "bytes": 136872173,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "622c545c8044a64a3291ff3543215d46f64d06733b41f9b9eda8e7cde7fe980a",
+          "value": "f88bc63da1c2134189b91871a61a05095decab5bfc6a6e9a7b78b04a40c39910",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,14 +151,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 03 Aug 2026 09:07:07 GMT",
+            "Date: Mon, 03 Aug 2026 09:31:01 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2542b9468f32378-LAX"
+            "CF-RAY: a2544e973bb69d92-LAX"
           ],
           "stderrTail": []
         },
@@ -170,11 +170,11 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.73.101",
-            "time_total=11.126278"
+            "remote_ip=104.16.72.101",
+            "time_total=10.816806"
           ],
           "stderrTail": [
-            "curl: (28) Connection timeout after 10000 ms"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -209,7 +209,7 @@
         "bytes": 28516931,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "622c545c8044a64a3291ff3543215d46f64d06733b41f9b9eda8e7cde7fe980a",
+          "value": "f88bc63da1c2134189b91871a61a05095decab5bfc6a6e9a7b78b04a40c39910",
           "files": [
             "App.tsx",
             "app.json",

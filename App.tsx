@@ -1843,6 +1843,9 @@ export default function App() {
   const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;
   const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;
   const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
+  const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
+  const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;
+  const inventoryListViewResetActionText = canResetInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
@@ -1983,6 +1986,9 @@ export default function App() {
   const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;
   const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;
   const patternFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
+  const canResetPatternListView = patternFilter !== 'all' || hasPatternSearch;
+  const isPatternListViewResetDisabled = !canResetPatternListView || isBusy;
+  const patternListViewResetActionText = canResetPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const filteredPatternCombinedShortage = useMemo(() => {
@@ -2034,6 +2040,26 @@ export default function App() {
     }
     closeColorSuggestionMenu();
     setPatternFilter(nextFilter);
+  };
+  const resetInventoryListView = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    closeColorSuggestionMenu();
+    setInventoryFilter('all');
+    setInventorySearch('');
+    setVisibleInventoryCount(inventoryListInitialVisibleCount);
+    notify('库存筛选已恢复', '已显示全部库存并清空搜索。', 'info');
+  };
+  const resetPatternListView = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    closeColorSuggestionMenu();
+    setPatternFilter('all');
+    setPatternSearch('');
+    setVisiblePatternCount(patternListInitialVisibleCount);
+    notify('图纸筛选已恢复', '已显示全部图纸并清空搜索。', 'info');
   };
   const showMoreInventory = () => {
     if (isActionBlockedByBusy()) {
@@ -4333,9 +4359,25 @@ export default function App() {
                 </Pressable>
               </View>
             ) : null}
-            <Text style={styles.inventorySummaryText} accessibilityLabel="当前库存筛选摘要">
-              {inventorySummaryText}
-            </Text>
+            <View style={styles.summaryActionRow}>
+              <Text style={styles.inventorySummaryText} accessibilityLabel="当前库存筛选摘要">
+                {inventorySummaryText}
+              </Text>
+              {activeData.inventory.length ? (
+                <Pressable
+                  style={[styles.compactSecondaryButton, isInventoryListViewResetDisabled && styles.disabledButton]}
+                  disabled={isInventoryListViewResetDisabled}
+                  accessibilityRole="button"
+                  accessibilityLabel="恢复全部库存筛选和搜索"
+                  accessibilityState={{ disabled: isInventoryListViewResetDisabled, busy: isBusy }}
+                  onPress={resetInventoryListView}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, isInventoryListViewResetDisabled && styles.disabledButtonText]}>
+                    {inventoryListViewResetActionText}
+                  </Text>
+                </Pressable>
+              ) : null}
+            </View>
             {filteredInventory.length ? (
               <View style={styles.windowedListWrap}>
                 <View style={styles.inventoryGrid} accessibilityLabel="当前库存列表">
@@ -4518,9 +4560,25 @@ export default function App() {
                 </Pressable>
               </View>
             ) : null}
-            <Text style={styles.inventorySummaryText} accessibilityLabel="当前图纸筛选摘要">
-              {patternSummaryText}
-            </Text>
+            <View style={styles.summaryActionRow}>
+              <Text style={styles.inventorySummaryText} accessibilityLabel="当前图纸筛选摘要">
+                {patternSummaryText}
+              </Text>
+              {activeData.patterns.length ? (
+                <Pressable
+                  style={[styles.compactSecondaryButton, isPatternListViewResetDisabled && styles.disabledButton]}
+                  disabled={isPatternListViewResetDisabled}
+                  accessibilityRole="button"
+                  accessibilityLabel="恢复全部图纸筛选和搜索"
+                  accessibilityState={{ disabled: isPatternListViewResetDisabled, busy: isBusy }}
+                  onPress={resetPatternListView}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, isPatternListViewResetDisabled && styles.disabledButtonText]}>
+                    {patternListViewResetActionText}
+                  </Text>
+                </Pressable>
+              ) : null}
+            </View>
             {activeData.patterns.length ? (
               <Pressable
                 style={[styles.secondaryButton, isFilteredPatternShortageFillDisabled && styles.disabledButton]}
@@ -6083,7 +6141,16 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     lineHeight: 17,
   },
+  summaryActionRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
   inventorySummaryText: {
+    flex: 1,
+    minWidth: 190,
     color: '#52616F',
     fontSize: 13,
     fontWeight: '700',
