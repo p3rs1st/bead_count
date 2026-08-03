@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T22:45:58.176Z",
+  "generatedAt": "2026-08-03T22:54:30.335Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "dd4c95ab7293d1b880dbda4f8e31a67296133a03c2d2a01992d2c182f340fb3a"
+      "sha256": "51ceccfc54ddf420f9e5fe21c3540f066f3183acadf58aca97d0ca458dc528b2"
     },
     {
       "file": "App.tsx",
-      "sha256": "acce82047a1fb07aac94ba431fe6e60071e3508e9b310c50e5139ff86eadf82b"
+      "sha256": "21e39500fc04a7752de5cfb6d4e2d434b7eb6ed4e5ef2a257ba7dee14bf27859"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -58,6 +58,7 @@
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
       "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
       "header summaries, user names, pattern names, dialog bodies, and detail counts font-fit with explicit minimum scale",
+      "busy notices, inventory cells, account metadata, and zoom titles font-fit with explicit minimum scale",
       "account guard explanations cap lines inside account cards while preserving action access",
       "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
       "operation notices cap long text while preserving the dismiss button hit target",

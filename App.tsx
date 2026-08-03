@@ -3925,10 +3925,10 @@ export default function App() {
           >
             <ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />
             <View style={styles.busyTextGroup}>
-              <Text style={styles.busy} numberOfLines={1} adjustsFontSizeToFit>
+              <Text style={styles.busy} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {busyStatusText}
               </Text>
-              <Text style={styles.busyHint} numberOfLines={1} adjustsFontSizeToFit>
+              <Text style={styles.busyHint} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {busyCompletionHintText}
               </Text>
             </View>
@@ -3946,7 +3946,7 @@ export default function App() {
           accessibilityLiveRegion="polite"
         >
           <View style={styles.noticeContent}>
-            <Text style={styles.noticeTitle} numberOfLines={1} adjustsFontSizeToFit>{notice.title}</Text>
+            <Text style={styles.noticeTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{notice.title}</Text>
             {notice.message ? (
               <Text style={styles.noticeMessage} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {notice.message}
@@ -4679,13 +4679,13 @@ export default function App() {
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
                     >
-                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {mardLabel}
                       </Text>
-                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {cocoLabel}
                       </Text>
-                      <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                      <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {item.count}
                       </Text>
                       {inventorySearchMatchText ? (
@@ -4699,7 +4699,7 @@ export default function App() {
                         </Text>
                       ) : null}
                       {inventoryCellStatusText ? (
-                        <Text style={[styles.inventoryCellStatusText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        <Text style={[styles.inventoryCellStatusText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                           {inventoryCellStatusText}
                         </Text>
                       ) : null}
@@ -5686,18 +5686,18 @@ export default function App() {
                         onPress={() => switchAccount(account.id)}
                       >
                         <View style={styles.accountTitleRow}>
-                          <Text style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit>
+                          <Text style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                             {account.name}
                           </Text>
                           {accountMainStatusText ? (
                             <Text style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}>{accountMainStatusText}</Text>
                           ) : null}
                         </View>
-                        <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit>
+                        <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                           {accountMetaText}
                         </Text>
                         {accountData.patterns.length ? (
-                          <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit>
+                          <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                             {accountPatternMetaText}
                           </Text>
                         ) : null}
@@ -6527,7 +6527,7 @@ export default function App() {
         <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框" accessibilityViewIsModal>
           <View style={styles.zoomHeader}>
             <View style={styles.zoomTitleGroup}>
-              <Text style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit>{zoomedPatternTitleText}</Text>
+              <Text style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{zoomedPatternTitleText}</Text>
               {zoomedPattern ? (
                 <Text style={styles.zoomSubtitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {zoomedPatternSubtitleText}
