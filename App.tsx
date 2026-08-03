@@ -4076,7 +4076,7 @@ export default function App() {
                 <Text style={styles.batchPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}
                 </Text>
-                <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit>
+                <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}
                 </Text>
               </View>
@@ -4114,15 +4114,15 @@ export default function App() {
             >
               <View style={styles.queryResultTopRow}>
                 <View style={styles.queryResultBody}>
-                  <Text style={styles.queryResultLabel} numberOfLines={1} adjustsFontSizeToFit>{queryResultLabel}</Text>
-                  {queryInputSummary ? <Text style={styles.queryInputSummaryText} numberOfLines={1} adjustsFontSizeToFit>{queryInputSummary}</Text> : null}
+                  <Text style={styles.queryResultLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{queryResultLabel}</Text>
+                  {queryInputSummary ? <Text style={styles.queryInputSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{queryInputSummary}</Text> : null}
                   {queryResultStatus ? (
                     <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                       {queryResultStatus}
                     </Text>
                   ) : null}
                 </View>
-                <Text style={styles.queryResultCount} numberOfLines={1} adjustsFontSizeToFit>{queryResultCount}</Text>
+                <Text style={styles.queryResultCount} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{queryResultCount}</Text>
               </View>
               <View style={styles.queryResultActions}>
                 <Pressable
@@ -4334,14 +4334,14 @@ export default function App() {
                   </Text>
                 ) : null}
                 {batchPreview.count ? (
-                  <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit>
+                  <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     库存总数 {batchPreview.previousTotal} → {batchPreview.nextTotal}
                   </Text>
                 ) : null}
                 {batchPreview.impactPreviewRows.length ? (
                   <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
                     {batchPreview.impactPreviewDisplayRows.map((item) => (
-                      <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText} numberOfLines={1} adjustsFontSizeToFit>
+                      <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {item.label} 当前 {item.current} · {item.impactText}
                       </Text>
                     ))}
@@ -4449,7 +4449,7 @@ export default function App() {
                   <Text style={styles.lowStockTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     低库存预警
                   </Text>
-                  <Text style={styles.lowStockSummary} numberOfLines={1} adjustsFontSizeToFit>
+                  <Text style={styles.lowStockSummary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {lowStockSummaryText}
                   </Text>
                 </View>
@@ -4507,10 +4507,10 @@ export default function App() {
                     <View style={styles.lowStockList}>
                       {lowStockItems.map((item) => (
                         <View key={item.id} style={styles.lowStockItem}>
-                          <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit>
+                          <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                             {item.codeLabel}
                           </Text>
-                          <Text style={styles.lowStockCount} numberOfLines={1} adjustsFontSizeToFit>
+                          <Text style={styles.lowStockCount} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                             {item.countText}
                           </Text>
                         </View>
@@ -5327,7 +5327,7 @@ export default function App() {
                   <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     库存规模
                   </Text>
-                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {dataSummaryInventoryText}
                   </Text>
                 </View>
@@ -5335,7 +5335,7 @@ export default function App() {
                   <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     图纸用量
                   </Text>
-                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {dataSummaryPatternUsageText}
                   </Text>
                 </View>
@@ -5343,7 +5343,7 @@ export default function App() {
                   <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     图纸状态
                   </Text>
-                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {dataSummaryPatternStatusText}
                   </Text>
                 </View>
@@ -5351,7 +5351,7 @@ export default function App() {
                   <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     低库存
                   </Text>
-                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {dataSummaryLowStockText}
                   </Text>
                   <Pressable
@@ -6006,7 +6006,7 @@ export default function App() {
                     <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                       总用量
                     </Text>
-                    <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
+                    <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                       {patternDetailUsageText}
                     </Text>
                   </View>
