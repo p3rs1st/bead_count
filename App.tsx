@@ -4294,6 +4294,7 @@ export default function App() {
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
                     returnKeyType="done"
+                    onSubmitEditing={Keyboard.dismiss}
                     selectTextOnFocus
                   />
                   <Pressable
@@ -4523,6 +4524,7 @@ export default function App() {
                 autoCapitalize="none"
                 autoCorrect={false}
                 returnKeyType="done"
+                onSubmitEditing={Keyboard.dismiss}
               />
               <Pressable
                 style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}

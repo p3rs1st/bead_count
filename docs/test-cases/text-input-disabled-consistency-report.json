@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T13:51:05.228Z",
+  "generatedAt": "2026-08-03T14:04:04.035Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "59a702190aac77ce12827901c863565b0efeee5e8b442017367fa1f4148aaf38"
+      "sha256": "a1e69ad1fa05bb457fb32ac9ab085b202806a362f5795a1b1a465687417ea0a1"
     },
     {
       "file": "App.tsx",
-      "sha256": "57820f502b83bedcc21c738db4b350f6cccafe89ac57bf593ce69f791e542965"
+      "sha256": "3be634dd314f61c025191a863ee2f7ff5919089ed86bf2e3758e02e006f7851c"
     }
   ],
   "checkedInputCount": 12,
@@ -44,32 +44,32 @@
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4383,
+      "line": 4384,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4514,
+      "line": 4515,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4589,
+      "line": 4591,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4946,
+      "line": 4948,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5028,
+      "line": 5030,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5189,
+      "line": 5191,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -184,6 +184,13 @@
       "搜索账号、库存或图纸"
     ]
   },
+  "passiveDoneDismiss": {
+    "inputLabels": [
+      "低库存补货目标",
+      "图纸名称"
+    ],
+    "action": "dismissKeyboard"
+  },
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -198,7 +205,8 @@
     "numeric count inputs select existing text on focus for quick replacement",
     "user-provided names keep typed capitalization and disable autocorrect",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
-    "search key submits close color-code suggestions or dismiss list-search keyboards"
+    "search key submits close color-code suggestions or dismiss list-search keyboards",
+    "passive done inputs dismiss the mobile keyboard without triggering another action"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }

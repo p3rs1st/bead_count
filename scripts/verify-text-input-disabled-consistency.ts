@@ -45,6 +45,11 @@ type SearchSubmitBehavior = {
   listSearchInputLabels: string[];
 };
 
+type PassiveDoneDismiss = {
+  inputLabels: string[];
+  action: "dismissKeyboard";
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -63,6 +68,7 @@ const expectedSubmitShortcuts = [
   { label: "重命名账号名称", onSubmitEditing: "saveRenameAccount" },
   { label: "新账号名称", onSubmitEditing: "addAccount" },
 ] as const;
+const expectedPassiveDoneDismissInputLabels = ["低库存补货目标", "图纸名称"] as const;
 const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
@@ -242,6 +248,13 @@ for (const label of expectedListSearchInputLabels) {
     `${label} must dismiss the mobile keyboard on search submit`,
   );
 }
+for (const label of expectedPassiveDoneDismissInputLabels) {
+  const passiveDoneInputBlock = findTextInputBlockByLabel(label).block;
+  assert(
+    passiveDoneInputBlock.includes("onSubmitEditing={Keyboard.dismiss}"),
+    `${label} must dismiss the mobile keyboard on done without triggering another action`,
+  );
+}
 for (const label of expectedNameInputLabels) {
   const nameInputBlock = findTextInputBlockByLabel(label).block;
   assert(nameInputBlock.includes('autoCapitalize="none"'), `${label} must not auto-capitalize user-provided names`);
@@ -278,6 +291,10 @@ const searchSubmitBehavior: SearchSubmitBehavior = {
   listSearchAction: "dismissKeyboard",
   listSearchInputLabels: [...expectedListSearchInputLabels],
 };
+const passiveDoneDismiss: PassiveDoneDismiss = {
+  inputLabels: [...expectedPassiveDoneDismissInputLabels],
+  action: "dismissKeyboard",
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -311,6 +328,7 @@ const report = {
   nameInputErgonomics,
   submitShortcuts,
   searchSubmitBehavior,
+  passiveDoneDismiss,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -326,6 +344,7 @@ const report = {
     "user-provided names keep typed capitalization and disable autocorrect",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
+    "passive done inputs dismiss the mobile keyboard without triggering another action",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

@@ -916,6 +916,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "user-provided names keep typed capitalization and disable autocorrect",
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
+  "passive done inputs dismiss the mobile keyboard without triggering another action",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4696,6 +4697,10 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     colorCodeInputAction: string;
     listSearchAction: string;
     listSearchInputLabels: string[];
+  };
+  passiveDoneDismiss: {
+    inputLabels: string[];
+    action: string;
   };
   assertions: string[];
   limitation: string;
@@ -8629,6 +8634,14 @@ assert.deepEqual(
     listSearchInputLabels: ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"],
   },
   "TextInput disabled-state consistency report must pin mobile search-key submit behavior",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.passiveDoneDismiss,
+  {
+    inputLabels: ["低库存补货目标", "图纸名称"],
+    action: "dismissKeyboard",
+  },
+  "TextInput disabled-state consistency report must pin passive done-key dismiss behavior",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
