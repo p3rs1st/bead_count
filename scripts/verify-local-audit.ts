@@ -268,6 +268,21 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-target-signal-report.json"],
   },
   {
+    id: "manual-plan",
+    command: "npm run test:manual-plan",
+    purpose: "Validate manual/native plan and current blocked or passed result evidence before dependent capture reports snapshot it.",
+    requiredArtifacts: [
+      "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.json",
+    ],
+  },
+  {
+    id: "manual-plan-negative",
+    command: "npm run test:manual-plan-negative",
+    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
+    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
+  },
+  {
     id: "native-device-evidence",
     command: "npm run test:native-device-evidence",
     purpose: "Collect native device evidence when a target is already connected, or record the current no-device blocker.",
@@ -284,21 +299,6 @@ const steps: Step[] = [
     command: "npm run test:native-app-launch-prep",
     purpose: "Install and foreground the current Android APK on a connected target, or record the current no-device blocker.",
     requiredArtifacts: ["docs/test-cases/native-app-launch-prep-report.json"],
-  },
-  {
-    id: "manual-plan",
-    command: "npm run test:manual-plan",
-    purpose: "Validate manual/native plan and current blocked or passed result evidence before dependent capture reports snapshot it.",
-    requiredArtifacts: [
-      "docs/test-cases/manual-native-plan-report.json",
-      "docs/test-cases/manual-native-results.json",
-    ],
-  },
-  {
-    id: "manual-plan-negative",
-    command: "npm run test:manual-plan-negative",
-    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
-    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
   },
   {
     id: "native-case-evidence",

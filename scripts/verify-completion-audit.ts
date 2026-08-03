@@ -1531,11 +1531,11 @@ const expectedLocalAuditSteps = [
   { id: "native-launch-attempt", command: "npm run test:native-launch-attempt" },
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
   { id: "native-target-signal", command: "npm run test:native-target-signal" },
+  { id: "manual-plan", command: "npm run test:manual-plan" },
+  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
   { id: "native-fixture-staging", command: "npm run test:native-fixture-staging" },
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
-  { id: "manual-plan", command: "npm run test:manual-plan" },
-  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
   { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
@@ -4782,6 +4782,7 @@ const expectedDesignSystemStableDimensions = [
   "full-screen zoom headers cap long pattern names while preserving close button access",
   "pattern detail bead rows cap long color labels while preserving count and edit controls",
   "data summary values stay single-line and font-fit inside compact overview cells",
+  "pattern detail summary values cap lines and font-fit inside compact overview cells",
   "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
 ] as const;
 const expectedDesignSystemReadability = [
@@ -7457,6 +7458,11 @@ assert.deepEqual(
   localAuditReport.steps.map((step) => ({ id: step.id, command: step.command })),
   [...expectedLocalAuditSteps],
   "local audit step command matrix changed unexpectedly",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "manual-plan") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence"),
+  "local audit must refresh manual-native-plan-report fingerprint before native device evidence depends on it",
 );
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),

@@ -5548,15 +5548,22 @@ export default function App() {
                 <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
                   <View style={styles.dataSummaryItem}>
                     <Text style={styles.dataSummaryLabel}>总用量</Text>
-                    <Text style={styles.dataSummaryValue}>{patternDetailUsageText}</Text>
+                    <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
+                      {patternDetailUsageText}
+                    </Text>
                   </View>
                   <View style={styles.dataSummaryItem}>
                     <Text style={styles.dataSummaryLabel}>库存状态</Text>
-                    <Text style={selectedPatternDetail.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
+                    <Text
+                      style={selectedPatternDetail.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}
+                      numberOfLines={2}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
                       {patternDetailStockStatusText}
                     </Text>
                     {selectedPatternDetail.shortageCount ? (
-                      <Text style={styles.itemMeta}>
+                      <Text style={styles.itemMeta} numberOfLines={2}>
                         {patternDetailAfterRefillText}
                       </Text>
                     ) : null}
