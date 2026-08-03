@@ -4081,11 +4081,11 @@ export default function App() {
             >
               <View style={styles.queryResultTopRow}>
                 <View style={styles.queryResultBody}>
-                  <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
-                  {queryInputSummary ? <Text style={styles.queryInputSummaryText}>{queryInputSummary}</Text> : null}
-                  {queryResultStatus ? <Text style={styles.itemMeta}>{queryResultStatus}</Text> : null}
+                  <Text style={styles.queryResultLabel} numberOfLines={1} adjustsFontSizeToFit>{queryResultLabel}</Text>
+                  {queryInputSummary ? <Text style={styles.queryInputSummaryText} numberOfLines={1} adjustsFontSizeToFit>{queryInputSummary}</Text> : null}
+                  {queryResultStatus ? <Text style={styles.itemMeta} numberOfLines={2}>{queryResultStatus}</Text> : null}
                 </View>
-                <Text style={styles.queryResultCount}>{queryResultCount}</Text>
+                <Text style={styles.queryResultCount} numberOfLines={1} adjustsFontSizeToFit>{queryResultCount}</Text>
               </View>
               <View style={styles.queryResultActions}>
                 <Pressable
@@ -4148,21 +4148,26 @@ export default function App() {
               {queryPatternDemand ? (
                 <View style={styles.queryPatternDemandPanel} accessibilityLabel="查询颜色图纸需求">
                   <Text style={styles.queryPatternDemandLabel}>图纸需求</Text>
-                  <Text style={styles.queryPatternDemandText}>
+                  <Text style={styles.queryPatternDemandText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {queryPatternDemand.demandSummaryText}
                   </Text>
                   {queryPatternDemand.patternCount ? (
                     <>
-                      <Text style={queryPatternDemand.combinedMissing ? styles.queryPatternDemandWarningText : styles.queryPatternDemandOkText}>
+                      <Text
+                        style={queryPatternDemand.combinedMissing ? styles.queryPatternDemandWarningText : styles.queryPatternDemandOkText}
+                        numberOfLines={2}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {queryPatternDemand.demandStatusText}
                       </Text>
                       {queryPatternDemand.previewRows.map((item) => (
-                        <Text key={item.id} style={styles.queryPatternDemandMeta}>
+                        <Text key={item.id} style={styles.queryPatternDemandMeta} numberOfLines={2}>
                           {item.demandText}
                         </Text>
                       ))}
                       {queryPatternDemand.hiddenPatternCount ? (
-                        <Text style={styles.queryPatternDemandMoreText}>
+                        <Text style={styles.queryPatternDemandMoreText} numberOfLines={2}>
                           {queryPatternDemand.hiddenPatternText}
                         </Text>
                       ) : null}

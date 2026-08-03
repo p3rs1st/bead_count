@@ -4784,6 +4784,7 @@ const expectedDesignSystemStableDimensions = [
   "data summary values stay single-line and font-fit inside compact overview cells",
   "pattern detail summary values cap lines and font-fit inside compact overview cells",
   "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
+  "query result card dynamic counts and pattern demand summaries cap lines and font-fit",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",
