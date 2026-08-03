@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:38:32.852Z",
+  "generatedAt": "2026-08-03T05:41:13.312Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "0ab8d0568dcf34f6ae2343c6516ba5edc3d1f914745f0bbfaead70dfe26e89fa"
+      "sha256": "309e01735488dd7e8962fb02fcc8f75c3848a9dcef1240fb70262a27be6c17d0"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "045290c5a7632a6fd9f0f3c13eff2526f7982d97f0982ce96258b52f23c3433b"
+      "sha256": "fef56eb5dc6f75601b1e004b4a309f6ae9bd4d6bbd2266f07d78274c4774d0c8"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "5b08868d9b1d36c50504b50ed4bf9ac34557f156c10975631548f8c54559c28d"
+      "sha256": "74d1d2b586e84b12b26026b71993b1478a53b51c31d7ee309a1ce8e55dba14b2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -4711,6 +4711,305 @@
       }
     ]
   },
+  "nativeManualCompletionBlockerGateMatrix": {
+    "status": "missing_native_manual_evidence",
+    "blockerCount": 9,
+    "gateNames": [
+      "resultEntryReady",
+      "captureArtifactsReady",
+      "completedCandidateExists",
+      "candidateReadyForApply",
+      "candidateApplied",
+      "rerunTargetAvailable",
+      "sessionPreflightReady"
+    ],
+    "closedGateCount": 63,
+    "openGateCount": 0,
+    "allBlockersClosed": true,
+    "rows": [
+      {
+        "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ]
+      },
+      {
+        "requirement": "导入拼豆图纸并自动识别数量",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp"
+        ]
+      },
+      {
+        "requirement": "支持导入导出账号内容",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-backup-import",
+          "native-export-share-sheets"
+        ]
+      },
+      {
+        "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-runtime-responsiveness"
+        ]
+      },
+      {
+        "requirement": "UI 符合现代审美且可读",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-zoom-gesture",
+          "human-visual-review"
+        ]
+      },
+      {
+        "requirement": "多次测试并保证功能正确性",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ]
+      },
+      {
+        "requirement": "测试所有功能",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ]
+      },
+      {
+        "requirement": "测试所有 UI",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ]
+      },
+      {
+        "requirement": "测试用例尽可能覆盖",
+        "status": "partial",
+        "gateClosed": true,
+        "closedGates": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "openGates": [],
+        "blockingSignals": [
+          "result_entry_not_ready",
+          "capture_artifacts_missing",
+          "completed_candidate_absent",
+          "candidate_not_ready_for_apply",
+          "candidate_not_applied",
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
+        ],
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ]
+      }
+    ]
+  },
   "nativeManualAppSourceFreshnessAudit": {
     "algorithm": "sha256",
     "currentFingerprint": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
@@ -5914,6 +6213,305 @@
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
+          }
+        ]
+      },
+      "completionBlockerGateMatrix": {
+        "status": "missing_native_manual_evidence",
+        "blockerCount": 9,
+        "gateNames": [
+          "resultEntryReady",
+          "captureArtifactsReady",
+          "completedCandidateExists",
+          "candidateReadyForApply",
+          "candidateApplied",
+          "rerunTargetAvailable",
+          "sessionPreflightReady"
+        ],
+        "closedGateCount": 63,
+        "openGateCount": 0,
+        "allBlockersClosed": true,
+        "rows": [
+          {
+            "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-pattern-generated-grid",
+              "native-pattern-downloaded-webp",
+              "native-excel-import",
+              "native-backup-import",
+              "native-export-share-sheets",
+              "native-runtime-responsiveness",
+              "native-zoom-gesture",
+              "human-visual-review"
+            ]
+          },
+          {
+            "requirement": "导入拼豆图纸并自动识别数量",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-pattern-generated-grid",
+              "native-pattern-downloaded-webp"
+            ]
+          },
+          {
+            "requirement": "支持导入导出账号内容",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-backup-import",
+              "native-export-share-sheets"
+            ]
+          },
+          {
+            "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-runtime-responsiveness"
+            ]
+          },
+          {
+            "requirement": "UI 符合现代审美且可读",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-zoom-gesture",
+              "human-visual-review"
+            ]
+          },
+          {
+            "requirement": "多次测试并保证功能正确性",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-pattern-generated-grid",
+              "native-pattern-downloaded-webp",
+              "native-excel-import",
+              "native-backup-import",
+              "native-export-share-sheets",
+              "native-runtime-responsiveness",
+              "native-zoom-gesture",
+              "human-visual-review"
+            ]
+          },
+          {
+            "requirement": "测试所有功能",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-pattern-generated-grid",
+              "native-pattern-downloaded-webp",
+              "native-excel-import",
+              "native-backup-import",
+              "native-export-share-sheets",
+              "native-runtime-responsiveness",
+              "native-zoom-gesture",
+              "human-visual-review"
+            ]
+          },
+          {
+            "requirement": "测试所有 UI",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-pattern-generated-grid",
+              "native-pattern-downloaded-webp",
+              "native-excel-import",
+              "native-backup-import",
+              "native-export-share-sheets",
+              "native-runtime-responsiveness",
+              "native-zoom-gesture",
+              "human-visual-review"
+            ]
+          },
+          {
+            "requirement": "测试用例尽可能覆盖",
+            "status": "partial",
+            "gateClosed": true,
+            "closedGates": [
+              "resultEntryReady",
+              "captureArtifactsReady",
+              "completedCandidateExists",
+              "candidateReadyForApply",
+              "candidateApplied",
+              "rerunTargetAvailable",
+              "sessionPreflightReady"
+            ],
+            "openGates": [],
+            "blockingSignals": [
+              "result_entry_not_ready",
+              "capture_artifacts_missing",
+              "completed_candidate_absent",
+              "candidate_not_ready_for_apply",
+              "candidate_not_applied",
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
+            ],
+            "nativeCaseIds": [
+              "native-pattern-generated-grid",
+              "native-pattern-downloaded-webp",
+              "native-excel-import",
+              "native-backup-import",
+              "native-export-share-sheets",
+              "native-runtime-responsiveness",
+              "native-zoom-gesture",
+              "human-visual-review"
+            ]
           }
         ]
       },
@@ -15541,7 +16139,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "0ab8d0568dcf34f6ae2343c6516ba5edc3d1f914745f0bbfaead70dfe26e89fa"
+          "sha256": "309e01735488dd7e8962fb02fcc8f75c3848a9dcef1240fb70262a27be6c17d0"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -15761,7 +16359,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "045290c5a7632a6fd9f0f3c13eff2526f7982d97f0982ce96258b52f23c3433b"
+          "sha256": "fef56eb5dc6f75601b1e004b4a309f6ae9bd4d6bbd2266f07d78274c4774d0c8"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -17953,7 +18551,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "045290c5a7632a6fd9f0f3c13eff2526f7982d97f0982ce96258b52f23c3433b"
+        "handoffReport": "fef56eb5dc6f75601b1e004b4a309f6ae9bd4d6bbd2266f07d78274c4774d0c8"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

@@ -20262,6 +20262,24 @@ type NativeManualBlockerClosureAudit = {
   blockers: NativeManualBlockerClosureAuditItem[];
 };
 
+type NativeManualCompletionBlockerGateMatrix = {
+  status: string;
+  blockerCount: number;
+  gateNames: Array<keyof NativeManualBlockerClosureAuditItem["closureGates"]>;
+  closedGateCount: number;
+  openGateCount: number;
+  allBlockersClosed: boolean;
+  rows: Array<{
+    requirement: string;
+    status: ChecklistItem["status"];
+    gateClosed: boolean;
+    closedGates: string[];
+    openGates: string[];
+    blockingSignals: string[];
+    nativeCaseIds: string[];
+  }>;
+};
+
 type NativeManualAppSourceFreshnessAudit = {
   algorithm: AppSourceFingerprint["algorithm"];
   currentFingerprint: string;
@@ -22167,6 +22185,77 @@ for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
     `${closureItem.requirement} closure mirror flags must be true`,
   );
 }
+const nativeManualClosureGateNames = [
+  "resultEntryReady",
+  "captureArtifactsReady",
+  "completedCandidateExists",
+  "candidateReadyForApply",
+  "candidateApplied",
+  "rerunTargetAvailable",
+  "sessionPreflightReady",
+] as const;
+const nativeManualCompletionBlockerGateMatrix: NativeManualCompletionBlockerGateMatrix = {
+  status: nativeManualBlockerClosureAudit.status,
+  blockerCount: nativeManualBlockerClosureAudit.blockerCount,
+  gateNames: [...nativeManualClosureGateNames],
+  closedGateCount: nativeManualBlockerClosureAudit.blockers.reduce(
+    (total, blocker) =>
+      total + nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === false).length,
+    0,
+  ),
+  openGateCount: nativeManualBlockerClosureAudit.blockers.reduce(
+    (total, blocker) =>
+      total + nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === true).length,
+    0,
+  ),
+  allBlockersClosed: nativeManualBlockerClosureAudit.blockers.every((blocker) => blocker.gateClosed),
+  rows: nativeManualBlockerClosureAudit.blockers.map((blocker) => ({
+    requirement: blocker.requirement,
+    status: blocker.status,
+    gateClosed: blocker.gateClosed,
+    closedGates: nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === false),
+    openGates: nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === true),
+    blockingSignals: blocker.blockingSignals,
+    nativeCaseIds: blocker.nativeCaseIds,
+  })),
+};
+assert.deepEqual(
+  nativeManualCompletionBlockerGateMatrix.rows.map((row) => row.requirement),
+  nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
+  "native manual completion blocker gate matrix must preserve blocker order",
+);
+assert.equal(
+  nativeManualCompletionBlockerGateMatrix.blockerCount,
+  nativeManualBlockerClosureAudit.blockerCount,
+  "native manual completion blocker gate matrix blocker count must mirror closure audit",
+);
+assert.equal(
+  nativeManualCompletionBlockerGateMatrix.closedGateCount,
+  nativeManualBlockerClosureAudit.blockerCount * nativeManualClosureGateNames.length,
+  "native manual completion blocker gate matrix must keep every gate closed while native/manual evidence is missing",
+);
+assert.equal(
+  nativeManualCompletionBlockerGateMatrix.openGateCount,
+  0,
+  "native manual completion blocker gate matrix must not expose open gates before native/manual completion",
+);
+assert.equal(
+  nativeManualCompletionBlockerGateMatrix.allBlockersClosed,
+  true,
+  "native manual completion blocker gate matrix must keep all blockers closed",
+);
+for (const row of nativeManualCompletionBlockerGateMatrix.rows) {
+  const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);
+  assert(closureItem, `${row.requirement} gate matrix references unknown closure item`);
+  assert.deepEqual(row.blockingSignals, closureItem.blockingSignals, `${row.requirement} gate matrix signals mismatch`);
+  assert.deepEqual(row.nativeCaseIds, closureItem.nativeCaseIds, `${row.requirement} gate matrix case ids mismatch`);
+  assert.deepEqual(
+    row.closedGates,
+    [...nativeManualClosureGateNames],
+    `${row.requirement} gate matrix must list every closure gate as closed`,
+  );
+  assert.deepEqual(row.openGates, [], `${row.requirement} gate matrix must not list open gates`);
+}
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -22208,6 +22297,7 @@ const objectiveCompletionSummary = {
     sessionPreflightGateAudit: nativeManualSessionPreflightGateAudit,
     nextActionReadinessAudit: nativeManualNextActionReadinessAudit,
     blockerClosureAudit: nativeManualBlockerClosureAudit,
+    completionBlockerGateMatrix: nativeManualCompletionBlockerGateMatrix,
     appSourceFreshnessAudit: nativeManualAppSourceFreshnessAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
@@ -22638,6 +22728,11 @@ assert.deepEqual(
   "objective completion summary native manual blocker closure audit must mirror closure gate state",
 );
 assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.completionBlockerGateMatrix,
+  nativeManualCompletionBlockerGateMatrix,
+  "objective completion summary native manual blocker gate matrix must mirror closure gate state",
+);
+assert.deepEqual(
   objectiveCompletionSummary.nativeManual.appSourceFreshnessAudit,
   nativeManualAppSourceFreshnessAudit,
   "objective completion summary native manual app source freshness audit must mirror fingerprint gate state",
@@ -22986,6 +23081,7 @@ const report = {
   nativeManualSessionPreflightGateAudit,
   nativeManualNextActionReadinessAudit,
   nativeManualBlockerClosureAudit,
+  nativeManualCompletionBlockerGateMatrix,
   nativeManualAppSourceFreshnessAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
