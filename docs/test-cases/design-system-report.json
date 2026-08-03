@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T22:15:03.736Z",
+  "generatedAt": "2026-08-03T22:22:44.674Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "30edb86595c7c9041cdbfbcf1aef4c9581c9910e8fe26332f2fd43af42254de7"
+      "sha256": "3ef73ae1557c6f178b1a3b24bbe6d58937461b294e8d1e56274013a93bace242"
     },
     {
       "file": "App.tsx",
-      "sha256": "a031ae9f64158428b82f0bc2916db27c83be5dcc6f490f6284384983634a0ceb"
+      "sha256": "d39440f68726d4b2f3466c1d4cbaed2d0ba1e01dfb765c4f8a697f4424ee93c1"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -76,6 +76,7 @@
       "pattern import guidance, method explanations, and error messages cap lines and font-fit near import controls",
       "inventory, pattern, account, and detail empty states cap lines and font-fit without resizing nearby controls",
       "batch, Excel, and low-stock helper text cap lines and font-fit near form controls",
+      "preview, low-stock, demand, and data summary labels stay single-line and font-fit beside dynamic values",
       "pattern card total counts and detail status summaries cap lines and font-fit",
       "pattern detail summary values cap lines and font-fit inside compact overview cells",
       "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",

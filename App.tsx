@@ -4070,7 +4070,9 @@ export default function App() {
             </View>
             {singlePreview ? (
               <View style={styles.batchPreviewCard} accessibilityLabel="单色预览" accessibilityLiveRegion="polite">
-                <Text style={styles.batchPreviewLabel}>单色预览</Text>
+                <Text style={styles.batchPreviewLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  单色预览
+                </Text>
                 <Text style={styles.batchPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}
                 </Text>
@@ -4210,7 +4212,9 @@ export default function App() {
               </View>
               {queryPatternDemand ? (
                 <View style={styles.queryPatternDemandPanel} accessibilityLabel="查询颜色图纸需求">
-                  <Text style={styles.queryPatternDemandLabel}>图纸需求</Text>
+                  <Text style={styles.queryPatternDemandLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    图纸需求
+                  </Text>
                   <Text style={styles.queryPatternDemandText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {queryPatternDemand.demandSummaryText}
                   </Text>
@@ -4304,7 +4308,9 @@ export default function App() {
             />
             {batchCodes.trim() || batchDelta.trim() ? (
               <View style={styles.batchPreviewCard} accessibilityLabel="批量预览" accessibilityLiveRegion="polite">
-                <Text style={styles.batchPreviewLabel}>批量预览</Text>
+                <Text style={styles.batchPreviewLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  批量预览
+                </Text>
                 <Text style={styles.batchPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {batchPreview.invalidSharedAmount
                     ? '共享数量需填写非 0 整数'
@@ -4440,13 +4446,17 @@ export default function App() {
             {activeData.inventory.length ? (
               <View style={styles.lowStockPanel} accessibilityLabel="低库存预警" accessibilityLiveRegion="polite">
                 <View style={styles.lowStockHeaderRow}>
-                  <Text style={styles.lowStockTitle}>低库存预警</Text>
+                  <Text style={styles.lowStockTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    低库存预警
+                  </Text>
                   <Text style={styles.lowStockSummary} numberOfLines={1} adjustsFontSizeToFit>
                     {lowStockSummaryText}
                   </Text>
                 </View>
                 <View style={styles.lowStockTargetRow}>
-                  <Text style={styles.lowStockTargetLabel}>补货目标</Text>
+                  <Text style={styles.lowStockTargetLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    补货目标
+                  </Text>
                   <TextInput
                     style={[styles.lowStockTargetInput, isBusy && styles.disabledInput]}
                     value={lowStockTargetText}
@@ -5307,30 +5317,40 @@ export default function App() {
             <Text style={styles.sectionTitle}>导入导出</Text>
             <View style={styles.dataSummaryPanel} accessibilityLabel="导入导出账号概览">
               <View>
-                <Text style={styles.batchPreviewLabel}>当前账号</Text>
+                <Text style={styles.batchPreviewLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  当前账号
+                </Text>
                 <Text style={styles.dataSummaryTitle} numberOfLines={1} adjustsFontSizeToFit>{activeAccountName}</Text>
               </View>
               <View style={styles.dataSummaryGrid}>
                 <View style={styles.dataSummaryItem}>
-                  <Text style={styles.dataSummaryLabel}>库存规模</Text>
+                  <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    库存规模
+                  </Text>
                   <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryInventoryText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
-                  <Text style={styles.dataSummaryLabel}>图纸用量</Text>
+                  <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    图纸用量
+                  </Text>
                   <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryPatternUsageText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
-                  <Text style={styles.dataSummaryLabel}>图纸状态</Text>
+                  <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    图纸状态
+                  </Text>
                   <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryPatternStatusText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
-                  <Text style={styles.dataSummaryLabel}>低库存</Text>
+                  <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    低库存
+                  </Text>
                   <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryLowStockText}
                   </Text>
@@ -5983,13 +6003,17 @@ export default function App() {
               <View style={styles.patternDetailSummaryWrap}>
                 <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
                   <View style={styles.dataSummaryItem}>
-                    <Text style={styles.dataSummaryLabel}>总用量</Text>
+                    <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      总用量
+                    </Text>
                     <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                       {patternDetailUsageText}
                     </Text>
                   </View>
                   <View style={styles.dataSummaryItem}>
-                    <Text style={styles.dataSummaryLabel}>库存状态</Text>
+                    <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      库存状态
+                    </Text>
                     <Text
                       style={selectedPatternDetail.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}
                       numberOfLines={2}
