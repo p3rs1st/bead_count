@@ -6192,9 +6192,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#F0F6FF',
   },
   collectionChipText: {
+    flexShrink: 1,
     color: '#263238',
     fontSize: 13,
     fontWeight: '700',
+    textAlign: 'center',
   },
   collectionChipActiveText: {
     color: '#0D47A1',
@@ -6354,9 +6356,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   primaryButtonText: {
+    flexShrink: 1,
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
+    textAlign: 'center',
   },
   secondaryButton: {
     minHeight: 44,
@@ -6369,9 +6373,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   secondaryButtonText: {
+    flexShrink: 1,
     color: '#263238',
     fontSize: 15,
     fontWeight: '600',
+    textAlign: 'center',
   },
   compactSecondaryButton: {
     minWidth: 68,
@@ -6389,9 +6395,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#F0F6FF',
   },
   compactSecondaryButtonText: {
+    flexShrink: 1,
     color: '#263238',
     fontSize: 14,
     fontWeight: '700',
+    textAlign: 'center',
   },
   batchPreviewCard: {
     minHeight: 50,
@@ -6811,9 +6819,11 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   smallButtonText: {
+    flexShrink: 1,
     color: '#263238',
     fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
   },
   disabledButton: {
     borderColor: '#D9E0E8',
@@ -6884,9 +6894,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF1F0',
   },
   dangerSmallButtonText: {
+    flexShrink: 1,
     color: '#C62828',
     fontSize: 13,
     fontWeight: '700',
+    textAlign: 'center',
   },
   dangerButton: {
     minHeight: 44,
@@ -7115,9 +7127,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#0D47A1',
   },
   tabText: {
+    flexShrink: 1,
     color: '#42505E',
     fontSize: 14,
     fontWeight: '600',
+    textAlign: 'center',
   },
   tabTextActive: {
     color: '#FFFFFF',

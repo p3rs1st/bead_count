@@ -107,6 +107,25 @@ const requiredStyleSnippets = [
     snippets: ["secondaryButton: {\n    minHeight: 44", "compactSecondaryButton: {\n    minWidth: 68,\n    minHeight: 44"],
   },
   {
+    id: "stable-action-text-fitting",
+    snippets: [
+      "primaryButtonText: {\n    flexShrink: 1",
+      "primaryButtonText: {\n    flexShrink: 1,\n    color: '#FFFFFF',\n    fontSize: 15,\n    fontWeight: '700',\n    textAlign: 'center'",
+      "secondaryButtonText: {\n    flexShrink: 1",
+      "secondaryButtonText: {\n    flexShrink: 1,\n    color: '#263238',\n    fontSize: 15,\n    fontWeight: '600',\n    textAlign: 'center'",
+      "compactSecondaryButtonText: {\n    flexShrink: 1",
+      "compactSecondaryButtonText: {\n    flexShrink: 1,\n    color: '#263238',\n    fontSize: 14,\n    fontWeight: '700',\n    textAlign: 'center'",
+      "smallButtonText: {\n    flexShrink: 1",
+      "smallButtonText: {\n    flexShrink: 1,\n    color: '#263238',\n    fontSize: 13,\n    fontWeight: '600',\n    textAlign: 'center'",
+      "dangerSmallButtonText: {\n    flexShrink: 1",
+      "dangerSmallButtonText: {\n    flexShrink: 1,\n    color: '#C62828',\n    fontSize: 13,\n    fontWeight: '700',\n    textAlign: 'center'",
+      "collectionChipText: {\n    flexShrink: 1",
+      "collectionChipText: {\n    flexShrink: 1,\n    color: '#263238',\n    fontSize: 13,\n    fontWeight: '700',\n    textAlign: 'center'",
+      "tabText: {\n    flexShrink: 1",
+      "tabText: {\n    flexShrink: 1,\n    color: '#42505E',\n    fontSize: 14,\n    fontWeight: '600',\n    textAlign: 'center'",
+    ],
+  },
+  {
     id: "high-frequency-button-touch-feedback",
     snippets: [
       "pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed",
@@ -275,6 +294,7 @@ const report = {
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
       "color-code suggestion options expose pressed visual feedback while keeping stable row height",
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
+      "shared button, chip, and tab labels center and shrink text inside stable touch targets",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

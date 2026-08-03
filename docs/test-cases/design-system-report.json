@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T16:32:10.062Z",
+  "generatedAt": "2026-08-03T16:44:57.610Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "6d6bc39a49cdae1baeb3ea1373afaf5563b05764e98e26954bad9a7420ea3188"
+      "sha256": "5d4d7d1ad4e1861751812025abcb75ac91da15facfc443ed2b85929adae8a527"
     },
     {
       "file": "App.tsx",
-      "sha256": "faf668bf854d89531bdb6a8e011bf73dc9f11cac7676cfaac24475a99ed1db75"
+      "sha256": "79a1980d961e0a353e4fc9ae9ac507446435a798ace8eb9df2b3da8602c2b7fa"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -53,7 +53,8 @@
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
       "color-code suggestion options expose pressed visual feedback while keeping stable row height",
-      "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state"
+      "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
+      "shared button, chip, and tab labels center and shrink text inside stable touch targets"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",
