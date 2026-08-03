@@ -4332,7 +4332,7 @@ export default function App() {
               <View style={styles.lowStockPanel} accessibilityLabel="低库存预警" accessibilityLiveRegion="polite">
                 <View style={styles.lowStockHeaderRow}>
                   <Text style={styles.lowStockTitle}>低库存预警</Text>
-                  <Text style={styles.lowStockSummary}>
+                  <Text style={styles.lowStockSummary} numberOfLines={1} adjustsFontSizeToFit>
                     {lowStockSummaryText}
                   </Text>
                 </View>
@@ -4372,7 +4372,7 @@ export default function App() {
                   </Text>
                 ) : null}
                 {lowStockTotal ? (
-                  <Text style={styles.note}>
+                  <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {lowStockReplenishText}
                   </Text>
                 ) : null}
@@ -4391,7 +4391,7 @@ export default function App() {
                       ))}
                     </View>
                     {hiddenLowStockCount ? (
-                      <Text style={styles.lowStockMoreText}>
+                      <Text style={styles.lowStockMoreText} numberOfLines={2}>
                         {hiddenLowStockText}
                       </Text>
                     ) : null}
@@ -4413,7 +4413,7 @@ export default function App() {
                     </Pressable>
                   </>
                 ) : (
-                  <Text style={styles.lowStockOkText}>{lowStockEmptyText}</Text>
+                  <Text style={styles.lowStockOkText} numberOfLines={2} adjustsFontSizeToFit>{lowStockEmptyText}</Text>
                 )}
               </View>
             ) : null}
