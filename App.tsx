@@ -5002,7 +5002,9 @@ export default function App() {
                           </Text>
                         ) : null}
                         {canInspect ? (
-                          <Text style={styles.itemMeta}>总用量 {cardSummary.beadTotal} 个</Text>
+                          <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                            总用量 {cardSummary.beadTotal} 个
+                          </Text>
                         ) : null}
                         {canDeduct ? (
                           <Text
@@ -5921,7 +5923,7 @@ export default function App() {
             keyboardShouldPersistTaps="handled"
           >
             {selectedPattern ? (
-              <Text style={styles.itemMeta}>
+              <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {selectedPatternStatusText}
               </Text>
             ) : null}
