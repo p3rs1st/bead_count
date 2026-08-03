@@ -22270,6 +22270,7 @@ const completionEvidenceBoundaryAudit = {
       ? ["native_capture_artifacts_missing"]
       : []),
     ...(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false ? ["native_rerun_gate_blocked"] : []),
+    ...(nativeManualSessionPreflightGateAudit.gateClosed ? ["session_preflight_gate_closed"] : []),
   ],
 };
 assert.deepEqual(
@@ -22739,8 +22740,18 @@ if (!completionEvidenceBoundaryAudit.completionAchieved) {
       "manual_cases_still_required",
       "native_capture_artifacts_missing",
       "native_rerun_gate_blocked",
+      "session_preflight_gate_closed",
     ],
     "unfinished completion evidence boundary audit must expose every completion-blocking signal",
+  );
+  assert.equal(
+    completionEvidenceBoundaryAudit.blockingSignals.includes("session_preflight_gate_closed"),
+    nativeManualSessionPreflightGateAudit.gateClosed,
+    "completion evidence boundary audit must mirror the session preflight gate blocker",
+  );
+  assert(
+    nativeManualBlockerClosureAudit.blockingSignals.includes("session_preflight_gate_closed"),
+    "completion evidence boundary audit session preflight blocker must also be present in blocker closure",
   );
   assert.equal(
     completionEvidenceBoundaryAudit.defaultCompletedCandidate.exists,
