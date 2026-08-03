@@ -23,6 +23,11 @@ type BatchCodeInputErgonomics = {
   returnKeyType: "done";
 };
 
+type NumericInputErgonomics = {
+  inputLabels: string[];
+  selectTextOnFocus: true;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -195,6 +200,10 @@ assert(batchCodeInputBlock.includes('autoCapitalize="characters"'), "batch color
 assert(batchCodeInputBlock.includes("autoCorrect={false}"), "batch color-list input must disable autocorrect for bead codes");
 assert(batchCodeInputBlock.includes("multiline"), "batch color-list input must remain multiline");
 assert(batchCodeInputBlock.includes('returnKeyType="done"'), "batch color-list input must keep a done return key");
+for (const label of expectedNumericKeyboardInputLabels) {
+  const numericInputBlock = findTextInputBlockByLabel(label).block;
+  assert(numericInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus`);
+}
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
@@ -203,6 +212,10 @@ const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
   autoCorrect: false,
   multiline: true,
   returnKeyType: "done",
+};
+const numericInputErgonomics: NumericInputErgonomics = {
+  inputLabels: [...expectedNumericKeyboardInputLabels],
+  selectTextOnFocus: true,
 };
 
 const report = {
@@ -233,6 +246,7 @@ const report = {
     },
   },
   batchCodeInputErgonomics,
+  numericInputErgonomics,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -244,6 +258,7 @@ const report = {
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
+    "numeric count inputs select existing text on focus for quick replacement",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

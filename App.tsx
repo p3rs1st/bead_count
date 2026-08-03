@@ -3993,6 +3993,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
+                selectTextOnFocus
               />
               <Pressable
                 style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}
@@ -4226,6 +4227,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
+                selectTextOnFocus
               />
               <Pressable
                 style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}
@@ -4282,6 +4284,7 @@ export default function App() {
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
                     returnKeyType="done"
+                    selectTextOnFocus
                   />
                   <Pressable
                     style={[styles.compactSecondaryButton, isLowStockTargetResetDisabled && styles.disabledButton]}

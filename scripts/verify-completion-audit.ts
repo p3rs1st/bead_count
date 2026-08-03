@@ -904,6 +904,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "Color-code and search inputs expose a search return key on mobile keyboards",
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
   "batch color-list input auto-capitalizes bead codes and disables autocorrect",
+  "numeric count inputs select existing text on focus for quick replacement",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4660,6 +4661,10 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     autoCorrect: boolean;
     multiline: boolean;
     returnKeyType: string;
+  };
+  numericInputErgonomics: {
+    inputLabels: string[];
+    selectTextOnFocus: boolean;
   };
   assertions: string[];
   limitation: string;
@@ -8552,6 +8557,14 @@ assert.deepEqual(
     returnKeyType: "done",
   },
   "TextInput disabled-state consistency report must pin batch code-list keyboard ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.numericInputErgonomics,
+  {
+    inputLabels: ["单色增删数量", "批量同增删数量", "低库存补货目标"],
+    selectTextOnFocus: true,
+  },
+  "TextInput disabled-state consistency report must pin numeric input replacement ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
