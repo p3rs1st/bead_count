@@ -76,6 +76,12 @@ type NextActionsReport = {
         report: string;
         purpose: string;
       };
+      candidateInitialization: {
+        command: string;
+        candidate: string;
+        report: string;
+        purpose: string;
+      };
       finalizationCommands: string[];
     },
   ];
@@ -351,6 +357,16 @@ assert.equal(
   "npm run test:native-manual-result-entry-checklist",
   "session script requires the result-entry checklist command in next-actions",
 );
+assert.equal(
+  nextActionsReport.recommendedSequence[3].candidateInitialization.command,
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "session script requires the completed-candidate initialization command in next-actions",
+);
+assert.equal(
+  nextActionsReport.recommendedSequence[3].candidateInitialization.candidate,
+  nextActionsReport.recommendedSequence[3].defaultCandidate,
+  "session script candidate initialization target must match the default candidate path",
+);
 assert.equal(captureCommandsReport.passed, true, "session script requires a passing capture command report");
 assert.equal(captureCommandsReport.commandCount, nextActionsReport.totals.captureCommandCount, "capture helper command count mismatch");
 assert.equal(captureCommandsReport.caseCount, nextActionsReport.totals.caseCount, "capture helper case count mismatch");
@@ -390,6 +406,7 @@ const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
 const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
+const candidateInitialization = nextActionsReport.recommendedSequence[3].candidateInitialization;
 const deviceReadinessSummary = {
   localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
   onlineDeviceCount: nextActionsReport.currentBlockers.onlineDeviceCount,
@@ -637,6 +654,9 @@ const sessionLines = [
   `  echo "Result-entry checklist: ${resultEntryChecklist.command}"`,
   `  echo "Result-entry checklist markdown: ${resultEntryChecklist.markdown}"`,
   `  echo "Result-entry checklist report: ${resultEntryChecklist.report}"`,
+  `  echo "Completed-candidate initialization: ${candidateInitialization.command}"`,
+  `  echo "Completed-candidate initialization report: ${candidateInitialization.report}"`,
+  `  echo "Completed-candidate initialization note: ${candidateInitialization.purpose}"`,
   `  echo "Result-entry pending skeleton cases: ${resultEntrySummary.pendingSkeletonCaseCount}"`,
   `  echo "Result-entry blocked cases: ${resultEntrySummary.blockedResultEntryCaseCount}"`,
   `  echo "Result-entry required fields to update: ${resultEntrySummary.requiredFieldCount}"`,
@@ -788,6 +808,10 @@ assert(
     dryRun.stdout.includes(`Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}`) &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
+    dryRun.stdout.includes(
+      "Completed-candidate initialization: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    ) &&
+    dryRun.stdout.includes("Completed-candidate initialization report: docs/test-cases/native-manual-result-candidate-init-report.json") &&
     dryRun.stdout.includes("Result-entry required evidence prompts: 54") &&
     dryRun.stdout.includes("Result-entry required step prompts: 46") &&
     dryRun.stdout.includes("Result-entry expected result prompts: 38") &&
@@ -997,6 +1021,7 @@ const report = {
     phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     resultEntryChecklist,
+    candidateInitialization,
   },
   deviceReadinessSummary,
   resultEntrySummary,

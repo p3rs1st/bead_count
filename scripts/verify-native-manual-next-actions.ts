@@ -216,6 +216,13 @@ const resultEntryChecklist = {
   purpose:
     "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply.",
 } as const;
+const candidateInitialization = {
+  command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  candidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  report: "docs/test-cases/native-manual-result-candidate-init-report.json",
+  purpose:
+    "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply.",
+} as const;
 const requiredCaseIds = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -554,6 +561,7 @@ const recommendedSequence = [
     defaultCandidate: cleanStateReport.defaultCandidate.path,
     defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
     resultEntryChecklist,
+    candidateInitialization,
     resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
     finalizationCommands: queueReport.finalizationCommands,
   },
@@ -612,6 +620,7 @@ const recommendedSession = {
   preflightCommand: "npm run test:native-manual-session-preflight",
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,
+  candidateInitialization,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
     "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",

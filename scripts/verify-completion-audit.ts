@@ -106,6 +106,12 @@ type NativeManualRecommendedSession = {
     report: string;
     purpose: string;
   };
+  candidateInitialization: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
   resultEntryCompletionBoundary: CompletionBoundary;
   limitation: string;
 };
@@ -6727,6 +6733,12 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         report: string;
         purpose: string;
       };
+      candidateInitialization: {
+        command: string;
+        candidate: string;
+        report: string;
+        purpose: string;
+      };
       resultEntryCompletionBoundary: CompletionBoundary;
       finalizationCommands: string[];
     },
@@ -13251,6 +13263,10 @@ assert(
     nativeManualSessionScript.includes("npm run test:native-manual-result-entry-checklist") &&
     nativeManualSessionScript.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     nativeManualSessionScript.includes("docs/test-cases/native-manual-result-entry-checklist-report.json") &&
+    nativeManualSessionScript.includes(
+      "Completed-candidate initialization: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    ) &&
+    nativeManualSessionScript.includes("docs/test-cases/native-manual-result-candidate-init-report.json") &&
     nativeManualSessionScript.includes("Result-entry required evidence prompts") &&
     nativeManualSessionScript.includes("Result-entry required outcome notes") &&
     nativeManualSessionScript.includes("Result-entry missing capture artifacts") &&
@@ -16962,6 +16978,22 @@ assert.deepEqual(
   nextActionFinalizePhase.resultEntryChecklist,
   nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
   "native manual next-actions finalization phase must expose the same result-entry checklist artifacts",
+);
+assert.deepEqual(
+  nextActionFinalizePhase.candidateInitialization,
+  nativeManualNextActionsReport.recommendedSession.candidateInitialization,
+  "native manual next-actions finalization phase must expose the same candidate initialization entrypoint",
+);
+assert.deepEqual(
+  nextActionFinalizePhase.candidateInitialization,
+  {
+    command: nativeManualResultEntryChecklistReport.candidateFlow.initializationCommand,
+    candidate: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+    report: "docs/test-cases/native-manual-result-candidate-init-report.json",
+    purpose:
+      "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply.",
+  },
+  "native manual next-actions candidate initialization must mirror the result-entry candidate flow",
 );
 assert.deepEqual(
   nextActionFinalizePhase.resultEntryCompletionBoundary,
