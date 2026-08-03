@@ -502,4 +502,8 @@ writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native rerun gate: ${report.rerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
 console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
+console.log("Acceptable new native target signals:");
+for (const signal of report.rerunGate.acceptableNewSignals) {
+  console.log(`- ${signal}`);
+}
 console.log(`Native app launch prep generated: ${report.assessment.result}.`);

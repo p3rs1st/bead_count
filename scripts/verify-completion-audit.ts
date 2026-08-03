@@ -3790,6 +3790,7 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
     passed: boolean;
     reusedExistingArtifacts?: boolean;
     env?: Record<string, string>;
+    stdoutTail: string[];
   }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
@@ -6954,6 +6955,24 @@ assert(
   /records optional QA tooling availability/.test(localAuditReport.limitation),
   "local audit limitation must mention optional QA tooling availability",
 );
+const assertLocalAuditNativeRerunGateOutput = (stepId: string) => {
+  const step = localAuditReport.steps.find((candidate) => candidate.id === stepId);
+  assert(step, `local audit must include ${stepId}`);
+  assert.equal(step.passed, true, `local audit ${stepId} must pass`);
+  assert(
+    step.stdoutTail.some((line) => line.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`)) &&
+      step.stdoutTail.some((line) =>
+        line.includes(`Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`),
+      ) &&
+      step.stdoutTail.some((line) => line.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`)) &&
+      step.stdoutTail.includes("Acceptable new native target signals:") &&
+      nativeUnblockerReport.rerunGate.acceptableNewSignals.every((signal) => step.stdoutTail.includes(`- ${signal}`)),
+    `local audit ${stepId} stdout must surface native rerun gate and acceptable new target signals`,
+  );
+};
+assertLocalAuditNativeRerunGateOutput("native-device-evidence");
+assertLocalAuditNativeRerunGateOutput("native-fixture-staging");
+assertLocalAuditNativeRerunGateOutput("native-app-launch-prep");
 const localQaToolingStep = localAuditReport.steps.find((step) => step.id === "qa-tooling");
 assert(localQaToolingStep, "local audit must include QA tooling availability verification");
 assert.equal(localQaToolingStep.passed, true, "local audit QA tooling availability verification must pass");
