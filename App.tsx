@@ -5356,7 +5356,14 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountSearchClearDisabled, busy: isBusy }}
                 onPress={clearAccountSearch}
               >
-                <Text style={[styles.compactSecondaryButtonText, isAccountSearchClearDisabled && styles.disabledButtonText]}>{accountSearchClearActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isAccountSearchClearDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {accountSearchClearActionText}
+                </Text>
               </Pressable>
             </View>
             <View style={styles.summaryActionRow}>
@@ -5381,7 +5388,12 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}
                 onPress={restoreAccountSearch}
               >
-                <Text style={[styles.compactSecondaryButtonText, isAccountSearchRestoreDisabled && styles.disabledButtonText]}>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isAccountSearchRestoreDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
                   {accountSearchRestoreActionText}
                 </Text>
               </Pressable>
@@ -5454,7 +5466,14 @@ export default function App() {
                           accessibilityState={{ disabled: isRenameClearDisabled, busy: isBusy }}
                           onPress={clearRenameAccountInput}
                         >
-                          <Text style={[styles.compactSecondaryButtonText, isRenameClearDisabled && styles.disabledButtonText]}>{renameClearActionText}</Text>
+                          <Text
+                            style={[styles.compactSecondaryButtonText, isRenameClearDisabled && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {renameClearActionText}
+                          </Text>
                         </Pressable>
                       </View>
                       <View style={styles.accountActions}>
@@ -5470,7 +5489,14 @@ export default function App() {
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={cancelRenameAccount}
                         >
-                          <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{renameCancelActionText}</Text>
+                          <Text
+                            style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {renameCancelActionText}
+                          </Text>
                         </Pressable>
                         <Pressable
                           style={({ pressed }) => [
@@ -5484,7 +5510,14 @@ export default function App() {
                           accessibilityState={{ disabled: isRenameSaveDisabled, busy: isBusy }}
                           onPress={saveRenameAccount}
                         >
-                          <Text style={[styles.primaryButtonText, isRenameSaveDisabled && styles.disabledButtonText]}>{renameSaveActionText}</Text>
+                          <Text
+                            style={[styles.primaryButtonText, isRenameSaveDisabled && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {renameSaveActionText}
+                          </Text>
                         </Pressable>
                       </View>
                     </View>
@@ -5565,7 +5598,14 @@ export default function App() {
                             accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}
                             onPress={fillLowStockToBatch}
                           >
-                            <Text style={[styles.smallButtonText, isAccountLowStockFillDisabled && styles.disabledButtonText]}>{accountLowStockFillText}</Text>
+                            <Text
+                              style={[styles.smallButtonText, isAccountLowStockFillDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {accountLowStockFillText}
+                            </Text>
                           </Pressable>
                         ) : null}
                         <Pressable
@@ -5580,7 +5620,14 @@ export default function App() {
                           accessibilityState={{ disabled: isAccountRenameDisabled, busy: isBusy }}
                           onPress={() => startRenameAccount(account.id, account.name)}
                         >
-                          <Text style={[styles.smallButtonText, isAccountRenameDisabled && styles.disabledButtonText]}>{accountRenameActionText}</Text>
+                          <Text
+                            style={[styles.smallButtonText, isAccountRenameDisabled && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {accountRenameActionText}
+                          </Text>
                         </Pressable>
                         <Pressable
                           style={({ pressed }) => [
@@ -5594,7 +5641,14 @@ export default function App() {
                           accessibilityState={{ disabled: isAccountDeleteDisabled, busy: isBusy }}
                           onPress={() => requestDeleteAccount(account.id)}
                         >
-                          <Text style={[styles.dangerSmallButtonText, isAccountDeleteDisabled && styles.disabledButtonText]}>{accountDeleteActionText}</Text>
+                          <Text
+                            style={[styles.dangerSmallButtonText, isAccountDeleteDisabled && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {accountDeleteActionText}
+                          </Text>
                         </Pressable>
                       </View>
                     </>
@@ -5621,7 +5675,14 @@ export default function App() {
                         accessibilityState={{ disabled: isShowMoreAccountsDisabled, busy: isBusy }}
                         onPress={showMoreAccounts}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isShowMoreAccountsDisabled && styles.disabledButtonText]}>{showMoreAccountsActionText}</Text>
+                        <Text
+                          style={[styles.compactSecondaryButtonText, isShowMoreAccountsDisabled && styles.disabledButtonText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {showMoreAccountsActionText}
+                        </Text>
                       </Pressable>
                     ) : null}
                     {canCollapseAccounts ? (
@@ -5637,7 +5698,14 @@ export default function App() {
                         accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}
                         onPress={collapseAccountList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isCollapseAccountsDisabled && styles.disabledButtonText]}>{collapseAccountsActionText}</Text>
+                        <Text
+                          style={[styles.compactSecondaryButtonText, isCollapseAccountsDisabled && styles.disabledButtonText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {collapseAccountsActionText}
+                        </Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -5674,7 +5742,14 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountNameClearDisabled, busy: isBusy }}
                 onPress={clearAccountNameInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isAccountNameClearDisabled && styles.disabledButtonText]}>{accountNameClearActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isAccountNameClearDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {accountNameClearActionText}
+                </Text>
               </Pressable>
             </View>
             <Pressable
@@ -5689,7 +5764,14 @@ export default function App() {
               accessibilityState={{ disabled: isAccountCreateDisabled, busy: isBusy }}
               onPress={addAccount}
             >
-              <Text style={[styles.primaryButtonText, isAccountCreateDisabled && styles.disabledButtonText]}>{accountCreateActionText}</Text>
+              <Text
+                style={[styles.primaryButtonText, isAccountCreateDisabled && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {accountCreateActionText}
+              </Text>
             </Pressable>
           </View>
         ) : null}

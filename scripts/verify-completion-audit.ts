@@ -4778,6 +4778,7 @@ const expectedDesignSystemStableDimensions = [
   "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
   "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
   "account guard explanations cap lines inside account cards while preserving action access",
+  "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
   "operation notices cap long text while preserving the dismiss button hit target",
   "confirmation dialogs cap long user-provided names while preserving action button access",
   "full-screen zoom headers cap long pattern names while preserving close button access",
