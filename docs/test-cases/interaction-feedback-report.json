@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T08:33:57.345Z",
+  "generatedAt": "2026-08-03T09:06:46.945Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "74d39e7628c4bab837124b4e51fede3b55c7e820cf1f059923568bffb934fb33"
+      "sha256": "7de03f2da4171814ee15683544ba0dbbfcce643aaa0c718fa8f6a4d5afd29414"
     },
     {
       "file": "App.tsx",
-      "sha256": "7d2f816a133df918b9dcc76895ec21185222d5dfdf51a8d6dec3d9f19098079c"
+      "sha256": "05294f6d6055184fb0c572831f5a69a569af264fd2f1ed35be154ea8a017cce9"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9958fd90f8f9f516d201dce756ad55bab4624756c382252bd64314b6a1110350"
+      "sha256": "d5dc0af13f3f57563cc81e9d9ce65614e425b546defc40ab73fdde7ae269c6ce"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 830,
+    "sourceCheckCount": 833,
     "reportReferenceCount": 104,
-    "checkedItemCount": 411
+    "checkedItemCount": 412
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 161,
+      "sourceCheckCount": 164,
       "reportEvidence": [
         {
           "reports": [
@@ -68,6 +68,7 @@
             "single inventory save shows busy live region before local persistence completes",
             "busy live region is exposed as a progressbar",
             "busy live region includes a visible progress indicator",
+            "busy live region explains completion feedback",
             "bottom tabs are disabled while a long action is pending",
             "pattern tab is disabled while a long action is pending",
             "account tab is disabled while a long action is pending",

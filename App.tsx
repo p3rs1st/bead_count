@@ -1642,6 +1642,7 @@ export default function App() {
   const busyRef = useRef('');
   const isBusy = Boolean(busy);
   const busyStatusText = busy ? `正在处理：${busy}` : '';
+  const busyCompletionHintText = busy ? '完成后会提示结果' : '';
   const busyProgressAccessibilityLabel = busyStatusText;
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const isActionBusy = () => Boolean(busyRef.current || busy);
@@ -3865,9 +3866,14 @@ export default function App() {
             style={styles.busyPill}
           >
             <ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />
-            <Text style={styles.busy}>
-              {busyStatusText}
-            </Text>
+            <View style={styles.busyTextGroup}>
+              <Text style={styles.busy} numberOfLines={1} adjustsFontSizeToFit>
+                {busyStatusText}
+              </Text>
+              <Text style={styles.busyHint} numberOfLines={1} adjustsFontSizeToFit>
+                {busyCompletionHintText}
+              </Text>
+            </View>
           </View>
         ) : null}
       </View>
@@ -5549,10 +5555,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#ECF8F0',
     paddingHorizontal: 10,
   },
+  busyTextGroup: {
+    flexShrink: 1,
+    minWidth: 0,
+  },
   busy: {
     color: '#0F766E',
     fontSize: 13,
     fontWeight: '700',
+    lineHeight: 17,
+  },
+  busyHint: {
+    color: '#0F766E',
+    fontSize: 11,
+    fontWeight: '600',
+    lineHeight: 14,
   },
   noticeBar: {
     minHeight: 58,

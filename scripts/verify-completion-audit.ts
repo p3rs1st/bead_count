@@ -3034,7 +3034,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 37,
+    sourceCheckCount: 39,
   },
   {
     id: "pattern-import",
@@ -3111,6 +3111,7 @@ const expectedBusyInteractionReportEvidence = [
       "single inventory save shows busy live region before local persistence completes",
       "busy live region is exposed as a progressbar",
       "busy live region includes a visible progress indicator",
+      "busy live region explains completion feedback",
       "single inventory save disables edit controls while local persistence is pending",
       "single inventory code input is disabled during inventory save",
       "single inventory amount input is disabled during inventory save",
@@ -3252,7 +3253,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "busy-live-region",
     requirement: "busy state is announced with visible progress feedback while long actions are running",
-    sourceCheckCount: 9,
+    sourceCheckCount: 11,
   },
   {
     id: "windowed-list-busy-action-labels",
@@ -3899,10 +3900,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 161,
+    sourceCheckCount: 164,
     reportEvidenceCount: 1,
     reportCount: 2,
-    checkedItemCount: 7,
+    checkedItemCount: 8,
   },
   {
     id: "windowed-list-busy-label-feedback",
@@ -4671,7 +4672,7 @@ const expectedDesignSystemRadius = {
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 87,
+  count: 88,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

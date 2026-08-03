@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-03T08:33:55.600Z",
+  "generatedAt": "2026-08-03T09:06:45.242Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "50c186996ca443f68e68d39389e875c7e75ece73ffac48cb534d69b0660e1e65"
+      "sha256": "f9de41eb3d8f34d62f7842c53c73dc8c76e77694d1de046217df32daa577e2ed"
     },
     {
       "file": "App.tsx",
-      "sha256": "7d2f816a133df918b9dcc76895ec21185222d5dfdf51a8d6dec3d9f19098079c"
+      "sha256": "05294f6d6055184fb0c572831f5a69a569af264fd2f1ed35be154ea8a017cce9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9958fd90f8f9f516d201dce756ad55bab4624756c382252bd64314b6a1110350"
+      "sha256": "d5dc0af13f3f57563cc81e9d9ce65614e425b546defc40ab73fdde7ae269c6ce"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31703,
+      "bytes": 33254,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30997,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 78477,
+      "bytes": 87139,
       "width": 1081,
       "height": 1999
     },
@@ -287,7 +287,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 88,
+      "checkedCount": 89,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -404,7 +404,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 88,
+      "checkedCount": 89,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1020,7 +1020,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 37
+        "sourceCheckCount": 39
       },
       {
         "id": "pattern-import",
@@ -1148,6 +1148,7 @@
           "single inventory save shows busy live region before local persistence completes",
           "busy live region is exposed as a progressbar",
           "busy live region includes a visible progress indicator",
+          "busy live region explains completion feedback",
           "single inventory save disables edit controls while local persistence is pending",
           "single inventory code input is disabled during inventory save",
           "single inventory amount input is disabled during inventory save",
@@ -1295,7 +1296,7 @@
       {
         "id": "busy-live-region",
         "requirement": "busy state is announced with visible progress feedback while long actions are running",
-        "sourceCheckCount": 9
+        "sourceCheckCount": 11
       },
       {
         "id": "windowed-list-busy-action-labels",

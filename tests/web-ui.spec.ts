@@ -3497,6 +3497,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存库存")).toHaveAttribute("role", "progressbar");
   await expect(page.getByLabel("处理进度指示器")).toBeVisible();
+  await expect(page.getByText("完成后会提示结果")).toBeVisible();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "单色增删数量" })).not.toBeEditable();
@@ -3699,6 +3700,7 @@ test("busy states disable long-action controls before file selection completes",
         "single inventory save shows busy live region before local persistence completes",
         "busy live region is exposed as a progressbar",
         "busy live region includes a visible progress indicator",
+        "busy live region explains completion feedback",
         "single inventory save disables edit controls while local persistence is pending",
         "single inventory code input is disabled during inventory save",
         "single inventory amount input is disabled during inventory save",
