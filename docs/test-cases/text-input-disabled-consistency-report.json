@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T13:10:31.326Z",
+  "generatedAt": "2026-08-03T13:24:35.360Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "04173281c7c68c406c861b3d4f8ce22627e13cc2bddd2d18e1a4121ccf55998d"
+      "sha256": "e84b00ea7ea1f58b6b4c3e20eeae9286cfb8d943407de4b7c5e4213dc240b9db"
     },
     {
       "file": "App.tsx",
-      "sha256": "19c60503211508f3d8642bc77b7bfb0a44bf232e0544c66f8e668e8ba39f361d"
+      "sha256": "b9f67d33587e0ac4260684c9079c25cea9e754945c71ba62230ed885faa6475e"
     }
   ],
   "checkedInputCount": 12,
@@ -54,22 +54,22 @@
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4581,
+      "line": 4583,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4937,
+      "line": 4939,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5018,
+      "line": 5020,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5176,
+      "line": 5180,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -148,6 +148,15 @@
     ],
     "selectTextOnFocus": true
   },
+  "nameInputErgonomics": {
+    "inputLabels": [
+      "图纸名称",
+      "重命名账号名称",
+      "新账号名称"
+    ],
+    "autoCapitalize": "none",
+    "autoCorrect": false
+  },
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -159,7 +168,8 @@
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
-    "numeric count inputs select existing text on focus for quick replacement"
+    "numeric count inputs select existing text on focus for quick replacement",
+    "user-provided names keep typed capitalization and disable autocorrect"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }

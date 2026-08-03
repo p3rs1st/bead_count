@@ -913,6 +913,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
   "batch color-list input auto-capitalizes bead codes and disables autocorrect",
   "numeric count inputs select existing text on focus for quick replacement",
+  "user-provided names keep typed capitalization and disable autocorrect",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4679,6 +4680,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
   numericInputErgonomics: {
     inputLabels: string[];
     selectTextOnFocus: boolean;
+  };
+  nameInputErgonomics: {
+    inputLabels: string[];
+    autoCapitalize: string;
+    autoCorrect: boolean;
   };
   assertions: string[];
   limitation: string;
@@ -8584,6 +8590,15 @@ assert.deepEqual(
     selectTextOnFocus: true,
   },
   "TextInput disabled-state consistency report must pin numeric input replacement ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.nameInputErgonomics,
+  {
+    inputLabels: ["图纸名称", "重命名账号名称", "新账号名称"],
+    autoCapitalize: "none",
+    autoCorrect: false,
+  },
+  "TextInput disabled-state consistency report must pin user-provided name keyboard ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,

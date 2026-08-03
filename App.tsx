@@ -4514,6 +4514,8 @@ export default function App() {
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="图纸名称"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                autoCapitalize="none"
+                autoCorrect={false}
                 returnKeyType="done"
               />
               <Pressable
@@ -5024,6 +5026,8 @@ export default function App() {
                           onFocus={closeColorSuggestionMenu}
                           accessibilityLabel="重命名账号名称"
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          autoCapitalize="none"
+                          autoCorrect={false}
                           returnKeyType="done"
                           autoFocus
                         />
@@ -5182,6 +5186,8 @@ export default function App() {
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="新账号名称"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                autoCapitalize="none"
+                autoCorrect={false}
                 returnKeyType="done"
               />
               <Pressable
