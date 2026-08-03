@@ -1176,7 +1176,7 @@ const expectedInventorySummaryPerformanceMatrix = {
     },
     "mapped-inventory-preview-counts": {
       requirement: "Query, single-edit preview, batch preview, selected-color notices, visible inventory cells, query pattern demand, and pattern detail rows reuse optimized mapped or memoized paths.",
-      evidenceCount: 11,
+      evidenceCount: 12,
     },
     "low-stock-action-reuse": {
       requirement: "The low-stock refill action reuses precomputed low-stock rows and totals, then yields while building long batch input.",
@@ -3058,7 +3058,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 134,
+    sourceCheckCount: 135,
   },
   {
     id: "backup-export",
@@ -3523,6 +3523,7 @@ const expectedFeatureEntryEvidence = [
       "inventory swatch fills single-edit inputs",
       "inventory swatch selection closes pending color suggestions",
       "inventory swatch selection notice includes current stock",
+      "inventory swatch selection notice explains reused single-edit amount",
       "inventory swatch labels include current counts",
       "missing single inventory amount shows failure notice and preserves inventory",
       "invalid single inventory edit preserves editable input without entering save busy state",
@@ -3940,7 +3941,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 90,
+    sourceCheckCount: 91,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,

@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-03T10:30:08.102Z",
+  "generatedAt": "2026-08-03T10:56:58.504Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "bcc7da737635489bda57445365d48b5b4b09b27273668006a38112e83c940394"
+      "sha256": "b47489d4432ae37cd36d27f3f607926bc54694159c5cfd89ba685e30be4ac056"
     },
     {
       "file": "App.tsx",
-      "sha256": "57fe6e62f366f0e587a50cc5aecbc023017cdfe753a2ea2cd5502ed16ae86a0e"
+      "sha256": "0c8d9954edf465efce1deda01e3f5e475059ea79d3e2551e8691adec8e8771ab"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "af648b4f4b1ac84b9b2f4af09eadcfc97cb7ad8a2687f805a3545318e921077d"
+      "sha256": "43c10842a4602c865829e9d0feb29c027e745cb30d418326afb651b236aa8864"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "51c3d7a8384ecd5816990623e82a5480e3426ebacce47ec7c8623b503ebf86d0"
+      "sha256": "0669bd21da28ea68aaebc3f7072074630df9c3f64f1c6029fe415465a20466ad"
     }
   ],
   "passed": true,
@@ -47,7 +47,8 @@
         "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
         "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
         "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
-        "selected color and pattern detail rows read inventory count from activeInventoryCountMap"
+        "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
+        "selected color notices append reused single-edit quantity text without changing the mapped count lookup"
       ]
     },
     {

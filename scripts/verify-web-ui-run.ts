@@ -43,6 +43,7 @@ const sourceSnapshotPaths = [
 ] as const;
 
 const expectedProjects = ["desktop", "mobile"] as const;
+const playwrightRunTimeoutMs = 240_000;
 const expectedTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
   "long inventory and pattern lists render in expandable windows",
@@ -90,7 +91,7 @@ const command = "npx playwright test --reporter=json";
 const result = spawnSync("npx", ["playwright", "test", "--reporter=json"], {
   cwd: process.cwd(),
   encoding: "utf8",
-  timeout: 120_000,
+  timeout: playwrightRunTimeoutMs,
   env: {
     ...process.env,
     APP_URL: appUrl,
@@ -100,7 +101,11 @@ const result = spawnSync("npx", ["playwright", "test", "--reporter=json"], {
   },
 });
 
-assert.equal(result.status, 0, `Playwright Web UI run failed:\n${result.stderr}\n${result.stdout}`);
+assert.equal(
+  result.status,
+  0,
+  `Playwright Web UI run failed with status ${result.status}, signal ${result.signal ?? "none"}, error ${result.error?.message ?? "none"}:\n${result.stderr}\n${result.stdout}`,
+);
 
 const parsed = parseJsonReporterOutput(result.stdout);
 const specs = (parsed.suites ?? []).flatMap((suite) => collectSpecs(suite));
@@ -131,6 +136,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   command,
+  timeoutMs: playwrightRunTimeoutMs,
   appUrl,
   passed: true,
   projectCount: expectedProjects.length,

@@ -158,7 +158,7 @@ print_plan() {
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
-  echo "Current app source fingerprint (sha256): 9d414c3c4b243207f90f6e87b638406035e43b1bbb2c4186aba6be2861f30e1b"
+  echo "Current app source fingerprint (sha256): ff93d031a1e75bc527eafb22cabfd506630fe4df8b1270899a24729067ac198b"
   echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
   echo "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked"
   echo "Native rerun gate: blocked_until_new_native_target_signal"

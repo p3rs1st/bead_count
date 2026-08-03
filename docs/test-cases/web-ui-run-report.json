@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-03T10:23:29.235Z",
+  "generatedAt": "2026-08-03T10:50:59.654Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-web-ui-run.ts",
-      "sha256": "3b200f259b099569089816c546c4ec62f17208fe6adb52ff627dbb61526b9398"
+      "sha256": "0917c33e6105e4e860ff7f7123e3aa176aed975c094e4e2f6325f3caf73e8c93"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f35835cd5d033b8240f31bfb2f85df564a0588d36b570591feae48d1a10f8380"
+      "sha256": "211c917e326c2e88d1d94d0bbd5207067d7b4004437dba2ecf93d5e3230a204e"
     },
     {
       "file": "playwright.config.ts",
@@ -19,6 +19,7 @@
     }
   ],
   "command": "npx playwright test --reporter=json",
+  "timeoutMs": 240000,
   "appUrl": "http://localhost:8082",
   "passed": true,
   "projectCount": 2,
@@ -49,169 +50,169 @@
       "project": "desktop",
       "title": "inventory, query, patterns, data, and accounts render without layout regressions",
       "status": "passed",
-      "durationMs": 4099
+      "durationMs": 3421
     },
     {
       "project": "desktop",
       "title": "long inventory and pattern lists render in expandable windows",
       "status": "passed",
-      "durationMs": 5114
+      "durationMs": 5197
     },
     {
       "project": "desktop",
       "title": "single and batch inventory edits plus account creation work from UI controls",
       "status": "passed",
-      "durationMs": 16869
+      "durationMs": 17032
     },
     {
       "project": "desktop",
       "title": "account rename and safe delete work from UI controls",
       "status": "passed",
-      "durationMs": 10489
+      "durationMs": 10423
     },
     {
       "project": "desktop",
       "title": "Excel inventory import merges deltas from the web file picker",
       "status": "passed",
-      "durationMs": 2011
+      "durationMs": 2026
     },
     {
       "project": "desktop",
       "title": "pattern image import recognizes a local file from the web picker",
       "status": "passed",
-      "durationMs": 2340
+      "durationMs": 2375
     },
     {
       "project": "desktop",
       "title": "real downloaded WebP pattern imports through the web picker",
       "status": "passed",
-      "durationMs": 5422
+      "durationMs": 5442
     },
     {
       "project": "desktop",
       "title": "pattern recognition can be rerun without deleting the pattern",
       "status": "passed",
-      "durationMs": 3899
+      "durationMs": 3896
     },
     {
       "project": "desktop",
       "title": "failed pattern recognition can recover through re-recognition",
       "status": "passed",
-      "durationMs": 1970
+      "durationMs": 2104
     },
     {
       "project": "desktop",
       "title": "full backup import merges inventory and patterns into the active web account",
       "status": "passed",
-      "durationMs": 5966
+      "durationMs": 6149
     },
     {
       "project": "desktop",
       "title": "busy states disable long-action controls before file selection completes",
       "status": "passed",
-      "durationMs": 7506
+      "durationMs": 7448
     },
     {
       "project": "desktop",
       "title": "UI changes persist across reloads and stay account-isolated",
       "status": "passed",
-      "durationMs": 5113
+      "durationMs": 5172
     },
     {
       "project": "desktop",
       "title": "key screens pass automated layout quality checks",
       "status": "passed",
-      "durationMs": 1291
+      "durationMs": 1304
     },
     {
       "project": "desktop",
       "title": "pattern deduct, rollback, force deduct, and delete work from UI controls",
       "status": "passed",
-      "durationMs": 19438
+      "durationMs": 19390
     },
     {
       "project": "mobile",
       "title": "inventory, query, patterns, data, and accounts render without layout regressions",
       "status": "passed",
-      "durationMs": 4230
+      "durationMs": 3451
     },
     {
       "project": "mobile",
       "title": "long inventory and pattern lists render in expandable windows",
       "status": "passed",
-      "durationMs": 5140
+      "durationMs": 5134
     },
     {
       "project": "mobile",
       "title": "single and batch inventory edits plus account creation work from UI controls",
       "status": "passed",
-      "durationMs": 16940
+      "durationMs": 17143
     },
     {
       "project": "mobile",
       "title": "account rename and safe delete work from UI controls",
       "status": "passed",
-      "durationMs": 10543
+      "durationMs": 10425
     },
     {
       "project": "mobile",
       "title": "Excel inventory import merges deltas from the web file picker",
       "status": "passed",
-      "durationMs": 2059
+      "durationMs": 2056
     },
     {
       "project": "mobile",
       "title": "pattern image import recognizes a local file from the web picker",
       "status": "passed",
-      "durationMs": 2408
+      "durationMs": 2387
     },
     {
       "project": "mobile",
       "title": "real downloaded WebP pattern imports through the web picker",
       "status": "passed",
-      "durationMs": 5514
+      "durationMs": 5484
     },
     {
       "project": "mobile",
       "title": "pattern recognition can be rerun without deleting the pattern",
       "status": "passed",
-      "durationMs": 3939
+      "durationMs": 3956
     },
     {
       "project": "mobile",
       "title": "failed pattern recognition can recover through re-recognition",
       "status": "passed",
-      "durationMs": 2130
+      "durationMs": 2132
     },
     {
       "project": "mobile",
       "title": "full backup import merges inventory and patterns into the active web account",
       "status": "passed",
-      "durationMs": 6301
+      "durationMs": 6334
     },
     {
       "project": "mobile",
       "title": "busy states disable long-action controls before file selection completes",
       "status": "passed",
-      "durationMs": 7535
+      "durationMs": 7522
     },
     {
       "project": "mobile",
       "title": "UI changes persist across reloads and stay account-isolated",
       "status": "passed",
-      "durationMs": 5164
+      "durationMs": 5159
     },
     {
       "project": "mobile",
       "title": "key screens pass automated layout quality checks",
       "status": "passed",
-      "durationMs": 1308
+      "durationMs": 1341
     },
     {
       "project": "mobile",
       "title": "pattern deduct, rollback, force deduct, and delete work from UI controls",
       "status": "passed",
-      "durationMs": 21221
+      "durationMs": 21623
     }
   ],
   "stdoutTail": [
@@ -219,8 +220,8 @@
     "  ],",
     "  \"errors\": [],",
     "  \"stats\": {",
-    "    \"startTime\": \"2026-08-03T10:21:53.139Z\",",
-    "    \"duration\": 96067.9,",
+    "    \"startTime\": \"2026-08-03T10:49:24.414Z\",",
+    "    \"duration\": 95219.675,",
     "    \"expected\": 28,",
     "    \"skipped\": 0,",
     "    \"unexpected\": 0,",

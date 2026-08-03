@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T10:34:13.601Z",
+  "generatedAt": "2026-08-03T11:01:03.939Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "331db5b0142cbc9f40fd2c94915de15c76a14db995838dea14e82e8e32e36a80"
+      "sha256": "cbec60ff1cb4994ade27276eb14ac081e3fd64b54084b1952d50fa8abac9770f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5f575473c61f7bd777d9ba8bd8f4f4b58a6d8021e30c8728b81b3610a20d13ae"
+      "sha256": "f9a9ef67fe9b6e05583023be61ffcc92e1edb57d20fb1a7ef01fd21807e2b90e"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "780ad5965120bceae25c1e6c815131061a3232d4730ffb9f43e42500d2aacc25"
+      "sha256": "f5ddac5401346552dd33240c0f567159ac3070935d9a92f59ccbaf44f9a30661"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "fc982582c22e76c5d875a8e63a79f790b1f448092727846eeabbb6c7f9bfce57"
+      "sha256": "ab95605f1555ae2650e5c969e4791881ac387cee6fce5e738d5ef2bbe52d3d7f"
     }
   ],
   "passed": true,
@@ -52,7 +52,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "9d414c3c4b243207f90f6e87b638406035e43b1bbb2c4186aba6be2861f30e1b",
+      "value": "ff93d031a1e75bc527eafb22cabfd506630fe4df8b1270899a24729067ac198b",
       "files": [
         "App.tsx",
         "app.json",
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "378ac8565de00218289e5e0c2e5ac2d03044ac4ebe364ea085a1fa124c5e8159",
+    "sha256": "28799509f0be444d36bcbcd6239fe46d2afd30c5701a8dc0e08a8cd485214b82",
     "lineCount": 409,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -98,7 +98,7 @@
     ],
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "9d414c3c4b243207f90f6e87b638406035e43b1bbb2c4186aba6be2861f30e1b",
+      "value": "ff93d031a1e75bc527eafb22cabfd506630fe4df8b1270899a24729067ac198b",
       "files": [
         "App.tsx",
         "app.json",
@@ -375,7 +375,7 @@
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
-    "Current app source fingerprint (sha256): 9d414c3c4b243207f90f6e87b638406035e43b1bbb2c4186aba6be2861f30e1b",
+    "Current app source fingerprint (sha256): ff93d031a1e75bc527eafb22cabfd506630fe4df8b1270899a24729067ac198b",
     "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
     "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked",
     "Native rerun gate: blocked_until_new_native_target_signal",

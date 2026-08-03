@@ -1836,12 +1836,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   });
   await page.waitForTimeout(150);
   const queryMardForSwatchSelect = page.getByRole("textbox", { name: "查询 MARD 色号", exact: true });
+  await replaceInputValue(singleDeltaInput, "-4");
   await queryMardForSwatchSelect.click();
   await queryMardForSwatchSelect.fill("C");
   await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByLabel(/^M C5 \/ C H07 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
-  await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 7 个");
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 7 个。");
+  await expect(operationNotice(page)).toContainText("将沿用当前数量 -4。");
   await expect(singleMardInput).toHaveValue("C5");
   await expect(singleCocoInput).toHaveValue("H07");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
@@ -2301,6 +2303,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory swatch fills single-edit inputs",
         "inventory swatch selection closes pending color suggestions",
         "inventory swatch selection notice includes current stock",
+        "inventory swatch selection notice explains reused single-edit amount",
         "inventory swatch labels include current counts",
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
@@ -4151,7 +4154,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("M C5 / C H07 编辑库存").click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
-  await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 6 个");
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 6 个。");
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
   await expect(page.getByPlaceholder("mard").nth(1)).toHaveValue("C5");

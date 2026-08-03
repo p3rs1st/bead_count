@@ -71,7 +71,8 @@ const checks: Check[] = [
       "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
       "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
       "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
-      "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
+      "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
+      "selected color notices append reused single-edit quantity text without changing the mapped count lookup",
     ],
   },
   {
@@ -297,7 +298,8 @@ assertIncludes(appSource, "{visibleInventoryCells.map(({ item, backgroundColor, 
 assertIncludes(appSource, "accessibilityLabel={accessibilityLabel}", "visible inventory cell render");
 assertIncludes(appSource, "{mardLabel}", "visible inventory cell render");
 assertIncludes(appSource, "{cocoLabel}", "visible inventory cell render");
-assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
+assertIncludes(appSource, "const singleDeltaReuseText = singleDelta.trim() ? `将沿用当前数量 ${singleDelta.trim()}。` : '';", "mapped selected color notice");
+assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。${singleDeltaReuseText}`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
 assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>", "low stock responsive batch helper");
 assertIncludes(appSource, "await runBusy('生成补库存', async () =>", "low stock responsive batch action");

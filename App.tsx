@@ -2848,7 +2848,8 @@ export default function App() {
     setSingleCoco(normalizedCoco);
     setQueryMard(normalizedMard);
     setQueryCoco(normalizedCoco);
-    notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');
+    const singleDeltaReuseText = singleDelta.trim() ? `将沿用当前数量 ${singleDelta.trim()}。` : '';
+    notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。${singleDeltaReuseText}`, 'info');
   };
 
   const editPatternBeadInventory = (mard: string, coco: string) => {
