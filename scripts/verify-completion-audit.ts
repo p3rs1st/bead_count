@@ -271,6 +271,12 @@ type NativeRerunGateMismatch = {
   path: string;
   actual: unknown;
 };
+type NativeCompletionClaimMismatch = {
+  file: string;
+  path: string;
+  expected: unknown[];
+  actual: unknown;
+};
 const collectNativeRerunGateStdoutTailGaps = (
   value: unknown,
   file: string,
@@ -365,6 +371,40 @@ const collectNativeRerunGateMismatches = (
         collectNativeRerunGateMismatches(item, file, expectedGate, valuePath ? `${valuePath}.${key}` : key),
       ),
     ];
+  }
+  return [];
+};
+const collectNativeCompletionClaimMismatches = (
+  value: unknown,
+  file: string,
+  expectedClaims: Record<string, unknown[]>,
+  valuePath = "",
+): NativeCompletionClaimMismatch[] => {
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) =>
+      collectNativeCompletionClaimMismatches(item, file, expectedClaims, `${valuePath}[${index}]`),
+    );
+  }
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) => {
+      const pathToItem = valuePath ? `${valuePath}.${key}` : key;
+      const expected = expectedClaims[key];
+      const currentMismatch =
+        Array.isArray(expected) && !expected.some((expectedValue) => Object.is(item, expectedValue))
+          ? [
+              {
+                file,
+                path: pathToItem,
+                expected,
+                actual: item,
+              },
+            ]
+          : [];
+      return [
+        ...currentMismatch,
+        ...collectNativeCompletionClaimMismatches(item, file, expectedClaims, pathToItem),
+      ];
+    });
   }
   return [];
 };
@@ -9421,6 +9461,33 @@ assert.deepEqual(
   nativeRerunGateMismatches,
   [],
   "saved native rerunGate objects must match the canonical native unblocker rerun gate",
+);
+const expectedIncompleteNativeCompletionClaims = {
+  applied: [false],
+  completionAchieved: [false],
+  isCompletionEvidence: [false],
+  manualCasesStillRequired: [true],
+  manualCompletionAchieved: [false, null],
+  notCompletionEvidence: [true],
+  readyForApply: [false],
+  requiresRealNativeManualEvidence: [true],
+};
+const nativeCompletionClaimMismatches = manualPlanReport.manualCompletionAchieved
+  ? []
+  : readdirSync(ARTIFACT_DIR)
+      .filter((entry) => entry.endsWith(".json"))
+      .flatMap((entry) => {
+        const relativePath = path.join("docs", "test-cases", entry);
+        return collectNativeCompletionClaimMismatches(
+          parseJsonArtifact(relativePath),
+          relativePath,
+          expectedIncompleteNativeCompletionClaims,
+        );
+      });
+assert.deepEqual(
+  nativeCompletionClaimMismatches,
+  [],
+  "saved native/manual completion claim fields must remain incomplete until native/manual completion is achieved",
 );
 assertSourceSnapshotsCurrent(
   "native device evidence report",
@@ -20425,6 +20492,7 @@ const report = {
     nativeRerunGateStdoutTailGapCount: nativeRerunGateStdoutTailGaps.length,
     nativeAcceptableSignalMismatchCount: nativeAcceptableSignalMismatches.length,
     nativeRerunGateMismatchCount: nativeRerunGateMismatches.length,
+    nativeCompletionClaimMismatchCount: nativeCompletionClaimMismatches.length,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
