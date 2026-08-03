@@ -482,6 +482,8 @@ const scriptLines = [
   `echo "Native rerun gate: ${nativeRerunGate.status}"`,
   `echo "Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}"`,
   `echo "Native rerun gate reason: ${nativeRerunGate.reason}"`,
+  'echo "Acceptable new native target signals:"',
+  ...nativeRerunGate.acceptableNewSignals.map((signal) => `echo ${shellSingleQuote(`- ${signal}`)}`),
   "",
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
@@ -567,6 +569,8 @@ assert(
     scriptText.includes(`Native rerun gate: ${nativeRerunGate.status}`) &&
     scriptText.includes(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`) &&
     scriptText.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`) &&
+    scriptText.includes("Acceptable new native target signals:") &&
+    nativeRerunGate.acceptableNewSignals.every((signal) => scriptText.includes(`- ${signal}`)) &&
     scriptText.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
     scriptText.includes("Candidate checks: blocked_missing_evidence_files") &&
     scriptText.includes("Evidence paths to list after capture:") &&
@@ -657,6 +661,7 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
       `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ),
     rerunGateReasonPrinted: result.stdout.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`),
+    acceptableNewSignalsPrinted: nativeRerunGate.acceptableNewSignals.every((signal) => result.stdout.includes(`- ${signal}`)),
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
     resultEntryGuidancePrinted: result.stdout.includes("Canonical notes:") && result.stdout.includes("Candidate checks: blocked_missing_evidence_files"),
     stdoutTail: outputTail(result.stdout),
@@ -814,6 +819,7 @@ const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((chec
       `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ),
     rerunGateReasonPrinted: result.stdout.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`),
+    acceptableNewSignalsPrinted: nativeRerunGate.acceptableNewSignals.every((signal) => result.stdout.includes(`- ${signal}`)),
     preflightStarted: result.stdout.includes("Preflighting matched native/manual capture commands before adb-backed execution."),
     stoppedBeforeAdbCapture: result.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),

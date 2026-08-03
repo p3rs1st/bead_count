@@ -164,6 +164,10 @@ print_plan() {
   echo "Native rerun gate: blocked_until_new_native_target_signal"
   echo "Repeat blocked native attempts: false"
   echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  echo "Acceptable new native target signals:"
+  echo '- An adb device reports state=device and can launch the app UI.'
+  echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.'
+  echo '- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.'
   echo "Session preflight gate: npm run test:native-manual-session-preflight"
   echo "Capture device-evidence gate: npm run test:native-device-evidence"
   echo "Capture device-evidence ready check: docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady"

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T01:32:16.133Z",
+  "generatedAt": "2026-08-03T01:46:12.187Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "0fb003390a006c5d8b9114e6e76ef1de28c25d1f2ee5886c0f7fdd1e6944fa4e"
+      "sha256": "fa8fe443de5626ed52ba4ce61486c7a3008ccd78d1c97ec1b072e3e70be4514d"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "e5cee885d7bd187b970f5ccf59273b3b6231e7fbf544047090ec94a85b591795"
+      "sha256": "f8004f401be10d6f12d6dcfb9adcfa58d8fc17e6dcdc06d53e29657ecfc27294"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "0398f5b7a221ef9d20886fd47e05631de62dec1677cdbe23085f0b0eed00322d"
+      "sha256": "dd1ba84f11b266beaf75b6b65da78d37d32a5cf4cdb45212bd680bbb5162c38a"
     }
   ],
   "manualPlanReport": {
@@ -65,8 +65,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "6cfbd951f1d5e1ce811dec7308efca3ef3c9aa3dbee6111e290bf79fc14391b0",
-    "lineCount": 538,
+    "sha256": "0e5028c05a8e8f380b88654d44e6f60c5b75d43521045d8fbe6937a9dbcf431a",
+    "lineCount": 542,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -265,6 +265,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -294,6 +295,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -323,6 +325,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -353,6 +356,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
@@ -387,6 +391,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "acceptableNewSignalsPrinted": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
       "provenanceChecklistPrinted": true,
@@ -421,6 +426,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "acceptableNewSignalsPrinted": true,
       "preflightStarted": true,
       "stoppedBeforeAdbCapture": true,
       "provenanceChecklistPrinted": true,

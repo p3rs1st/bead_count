@@ -5502,6 +5502,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     rerunGatePrinted: boolean;
     repeatBlockedNativeAttemptsPrinted: boolean;
     rerunGateReasonPrinted: boolean;
+    acceptableNewSignalsPrinted: boolean;
     provenanceChecklistPrinted: boolean;
     resultEntryGuidancePrinted: boolean;
     stdoutTail: string[];
@@ -5517,6 +5518,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     rerunGatePrinted: boolean;
     repeatBlockedNativeAttemptsPrinted: boolean;
     rerunGateReasonPrinted: boolean;
+    acceptableNewSignalsPrinted: boolean;
     preflightStarted: boolean;
     stoppedBeforeAdbCapture: boolean;
     provenanceChecklistPrinted: boolean;
@@ -12225,6 +12227,13 @@ assert(
     nativeManualCaptureCommandScript.includes(
       `Native rerun gate reason: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.reason}`,
     ) &&
+    nativeManualNextActionsReport.recommendedSequence[0].rerunGate.acceptableNewSignals.every((signal) =>
+      nativeManualCaptureCommandScript.includes(`- ${signal}`),
+    ) &&
+    nativeManualCaptureCommandsReport.dryRunChecks.every((check) => check.acceptableNewSignalsPrinted === true) &&
+    nativeManualCaptureCommandsReport.executionPreflightOnlyChecks.every(
+      (check) => check.acceptableNewSignalsPrinted === true,
+    ) &&
     nativeManualCaptureCommandScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
     nativeManualCaptureCommandScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualCaptureCommandScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
@@ -12458,6 +12467,9 @@ assert(
       `Repeat blocked native attempts: ${String(nativeManualNextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ) &&
     nativeManualSessionScript.includes(`Native rerun gate reason: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.reason}`) &&
+    nativeManualNextActionsReport.recommendedSequence[0].rerunGate.acceptableNewSignals.every((signal) =>
+      nativeManualSessionScript.includes(`- ${signal}`),
+    ) &&
     nativeManualSessionScript.includes(`Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`) &&
     nativeManualSessionScript.includes(`Capture device-evidence gate: ${nativeManualCaptureCommandsReport.script.deviceEvidenceGate}`) &&
     nativeManualSessionScript.includes(
@@ -12518,6 +12530,9 @@ assert(
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Native rerun gate reason: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.reason}`,
+    ) &&
+    nativeManualNextActionsReport.recommendedSequence[0].rerunGate.acceptableNewSignals.every((signal) =>
+      nativeManualSessionScriptReport.planSummaryLines.includes(`- ${signal}`),
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Session preflight gate: ${nativeManualNextActionsReport.recommendedSession.preflightCommand}`,

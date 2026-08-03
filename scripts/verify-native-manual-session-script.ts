@@ -620,6 +620,8 @@ const sessionLines = [
   `  echo "Native rerun gate: ${deviceReadinessSummary.rerunGate.status}"`,
   `  echo "Repeat blocked native attempts: ${String(deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}"`,
   `  echo "Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}"`,
+  '  echo "Acceptable new native target signals:"',
+  ...deviceReadinessSummary.rerunGate.acceptableNewSignals.map((signal) => `  echo ${shellQuote(`- ${signal}`)}`),
   `  echo "Session preflight gate: ${deviceReadinessSummary.preflightCommand}"`,
   `  echo "Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}"`,
   `  echo "Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}"`,
@@ -779,6 +781,8 @@ assert(
     dryRun.stdout.includes(`Native rerun gate: ${deviceReadinessSummary.rerunGate.status}`) &&
     dryRun.stdout.includes(`Repeat blocked native attempts: ${String(deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}`) &&
     dryRun.stdout.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`) &&
+    dryRun.stdout.includes("Acceptable new native target signals:") &&
+    deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) => dryRun.stdout.includes(`- ${signal}`)) &&
     dryRun.stdout.includes(`Session preflight gate: ${deviceReadinessSummary.preflightCommand}`) &&
     dryRun.stdout.includes(`Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}`) &&
     dryRun.stdout.includes(`Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}`) &&

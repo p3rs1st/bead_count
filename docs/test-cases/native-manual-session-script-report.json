@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T01:32:17.099Z",
+  "generatedAt": "2026-08-03T01:46:13.140Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "80f44793b7e64acdd55c35491e36c838475329bd156cd8553d60682a51bb4022"
+      "sha256": "c9ca28f408375bab6cee3337d96a2284cbb5f09ac13c58ae3f9711208ca2ea58"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8d4f6e5346b190767b269ff198c4d1afa75b421d603ba91e1bca5dfdbce52366"
+      "sha256": "63cfd950826e7fc41e3b9646c079429af9bbe18bd9e71df3c94201aec24592f5"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b65eb8631abd29e1e0d97e72f35b5de05c8170733311f0b3c89c2b58009d7f30"
+      "sha256": "1ad826d277502f9fdd0b52cd963bba9cbb40387f44ca0ef58fb46c28c4760bae"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "30bf3f89d048e1d2005babc30c55dbd3a9bd4351ea4f608278d7cf50da55a33e"
+      "sha256": "ef6f0c718d33260cfe61937b558d38b51cd8b544e021a1a52a0a7782e0104691"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "94b4a94a5f3c280d4228ccbb876f5ae00f1538258456c5f3ba96707f38f74d44"
+      "sha256": "8cdc52d0cbdfd64ebb58e1b6d2b54a997c74c5ede9d9dc23eb06795001a09576"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "b72e824fbb2f1c29fa402cf4803316e1276e1ad3a63cdf9c9eee92492770f48c",
-    "lineCount": 402,
+    "sha256": "9354601930ea8420881feea08e468d1756a3699610becba3176fef02f92a559a",
+    "lineCount": 406,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -375,6 +375,10 @@
     "Native rerun gate: blocked_until_new_native_target_signal",
     "Repeat blocked native attempts: false",
     "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+    "Acceptable new native target signals:",
+    "- An adb device reports state=device and can launch the app UI.",
+    "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+    "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
     "Session preflight gate: npm run test:native-manual-session-preflight",
     "Capture device-evidence gate: npm run test:native-device-evidence",
     "Capture device-evidence ready check: docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
