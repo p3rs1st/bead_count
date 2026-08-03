@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-03T15:14:04.903Z",
+  "generatedAt": "2026-08-03T15:33:01.675Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3188d3f1f4412ba6193a8f68438632452b8fb51f7ff4b5ee72a0334b48503773"
+      "sha256": "fa96a27d22df704ecb03998c112baaa1c370b518044398f13008c0fd89c9dd46"
     },
     {
       "file": "App.tsx",
-      "sha256": "af489d9e5244d4b898057e5369f991079979a8af5a3569959bcbe09c03804688"
+      "sha256": "72336c4b6d93a54393535c85de7bb89e5470d8c8e7af47eed202913505a3dc9e"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -1032,7 +1032,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 29
+        "sourceCheckCount": 30
       },
       {
         "id": "inventory-export",
@@ -1046,7 +1046,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 17
+        "sourceCheckCount": 18
       },
       {
         "id": "inventory-mutating-actions",
@@ -1074,7 +1074,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 21
+        "sourceCheckCount": 22
       },
       {
         "id": "backup-import",
@@ -1087,7 +1087,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 26
+        "sourceCheckCount": 27
       },
       {
         "id": "pattern-export",
@@ -1117,7 +1117,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 228
+        "sourceCheckCount": 232
       },
       {
         "id": "account-mutating-actions",
@@ -1132,7 +1132,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 132
+        "sourceCheckCount": 134
       }
     ],
     "busyInteractionReports": [

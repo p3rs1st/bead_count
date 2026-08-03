@@ -3058,7 +3058,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 29,
+    sourceCheckCount: 30,
   },
   {
     id: "inventory-export",
@@ -3066,7 +3066,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存", "生成库存表", "准备库存文件", "保存库存文件", "分享库存文件"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 17,
+    sourceCheckCount: 18,
   },
   {
     id: "inventory-mutating-actions",
@@ -3082,7 +3082,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 21,
+    sourceCheckCount: 22,
   },
   {
     id: "backup-import",
@@ -3090,7 +3090,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 26,
+    sourceCheckCount: 27,
   },
   {
     id: "pattern-export",
@@ -3106,7 +3106,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 228,
+    sourceCheckCount: 232,
   },
   {
     id: "account-mutating-actions",
@@ -3114,7 +3114,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 132,
+    sourceCheckCount: 134,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3971,21 +3971,21 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 35,
+    sourceCheckCount: 36,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 46,
+    sourceCheckCount: 49,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 32,
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 183,
+    sourceCheckCount: 190,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,
@@ -4764,6 +4764,7 @@ const expectedDesignSystemStableDimensions = [
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
   "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
+  "data transfer and confirmation buttons expose pressed visual feedback without changing busy-disabled state",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

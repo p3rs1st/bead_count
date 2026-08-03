@@ -146,6 +146,18 @@ const requiredStyleSnippets = [
     ],
   },
   {
+    id: "data-and-confirm-touch-feedback",
+    snippets: [
+      "pressed && !isInventoryExportDisabled && styles.compactSecondaryButtonPressed",
+      "pressed && !isBackupImportDisabled && styles.compactSecondaryButtonPressed",
+      "pressed && !isPatternDeductConfirmDisabled && styles.primaryButtonPressed",
+      "pressed && !isPatternDeleteConfirmDisabled && styles.dangerButtonPressed",
+      "pressed && !isAccountCreateDisabled && styles.primaryButtonPressed",
+      "pressed && !isAccountDeleteConfirmDisabled && styles.dangerButtonPressed",
+      "dangerButtonPressed: {\n    opacity: 0.9",
+    ],
+  },
+  {
     id: "compact-touch-target-floor",
     snippets: [
       "smallButton: {\n    minHeight: 44",
@@ -253,6 +265,7 @@ const report = {
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
+      "data transfer and confirmation buttons expose pressed visual feedback without changing busy-disabled state",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

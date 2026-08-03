@@ -4297,7 +4297,11 @@ export default function App() {
               </Pressable>
             </View>
             <Pressable
-              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.secondaryButton,
+                pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                isBusy && styles.disabledButton,
+              ]}
               disabled={isBusy}
               accessibilityRole="button"
               accessibilityLabel="导入 Excel 库存增删记录"
@@ -4588,7 +4592,11 @@ export default function App() {
               选择图片后会先加入图纸列表并显示识别中，识别在后台继续；完成或失败都会提示。
             </Text>
             <Pressable
-              style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.primaryButtonWide,
+                pressed && !isBusy && styles.primaryButtonPressed,
+                isBusy && styles.disabledButton,
+              ]}
               disabled={isBusy}
               accessibilityRole="button"
               accessibilityLabel="选择图纸图片并识别"
@@ -4989,7 +4997,11 @@ export default function App() {
               </View>
             </View>
             <Pressable
-              style={[styles.secondaryButton, isInventoryExportDisabled && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.secondaryButton,
+                pressed && !isInventoryExportDisabled && styles.compactSecondaryButtonPressed,
+                isInventoryExportDisabled && styles.disabledButton,
+              ]}
               disabled={isInventoryExportDisabled}
               accessibilityRole="button"
               accessibilityLabel="导出当前账号库存 Excel"
@@ -4999,7 +5011,11 @@ export default function App() {
               <Text style={[styles.secondaryButtonText, isInventoryExportDisabled && styles.disabledButtonText]}>{inventoryExportActionText}</Text>
             </Pressable>
             <Pressable
-              style={[styles.secondaryButton, isBackupExportDisabled && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.secondaryButton,
+                pressed && !isBackupExportDisabled && styles.compactSecondaryButtonPressed,
+                isBackupExportDisabled && styles.disabledButton,
+              ]}
               disabled={isBackupExportDisabled}
               accessibilityRole="button"
               accessibilityLabel="导出当前账号完整数据备份"
@@ -5009,7 +5025,11 @@ export default function App() {
               <Text style={[styles.secondaryButtonText, isBackupExportDisabled && styles.disabledButtonText]}>{backupExportActionText}</Text>
             </Pressable>
             <Pressable
-              style={[styles.secondaryButton, isBackupImportDisabled && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.secondaryButton,
+                pressed && !isBackupImportDisabled && styles.compactSecondaryButtonPressed,
+                isBackupImportDisabled && styles.disabledButton,
+              ]}
               disabled={isBackupImportDisabled}
               accessibilityRole="button"
               accessibilityLabel="导入完整数据备份到当前账号"
@@ -5299,7 +5319,11 @@ export default function App() {
               </Pressable>
             </View>
             <Pressable
-              style={[styles.primaryButtonWide, isAccountCreateDisabled && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.primaryButtonWide,
+                pressed && !isAccountCreateDisabled && styles.primaryButtonPressed,
+                isAccountCreateDisabled && styles.disabledButton,
+              ]}
               disabled={isAccountCreateDisabled}
               accessibilityRole="button"
               accessibilityLabel="创建账号并切换"
@@ -5343,7 +5367,11 @@ export default function App() {
           <View style={styles.header}>
             <Text style={styles.title}>{selectedPatternName}</Text>
             <Pressable
-              style={[styles.smallButton, isBusy && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.smallButton,
+                pressed && !isBusy && styles.smallButtonPressed,
+                isBusy && styles.disabledButton,
+              ]}
               disabled={isBusy}
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -5386,7 +5414,11 @@ export default function App() {
                 </View>
                 {selectedPatternDetail.shortageCount && selectedPattern ? (
                   <Pressable
-                    style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+                    style={({ pressed }) => [
+                      styles.secondaryButton,
+                      pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                      isBusy && styles.disabledButton,
+                    ]}
                     disabled={isBusy}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -5410,7 +5442,11 @@ export default function App() {
                   accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}
                 />
                 <Pressable
-                  style={[styles.imageHintButton, isBusy && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.imageHintButton,
+                    pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                    isBusy && styles.disabledButton,
+                  ]}
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -5435,7 +5471,11 @@ export default function App() {
                   <View style={styles.detailRowActions}>
                     <Text style={styles.count}>{bead.count}</Text>
                     <Pressable
-                      style={[styles.smallButton, isBusy && styles.disabledButton]}
+                      style={({ pressed }) => [
+                        styles.smallButton,
+                        pressed && !isBusy && styles.smallButtonPressed,
+                        isBusy && styles.disabledButton,
+                      ]}
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -5544,7 +5584,12 @@ export default function App() {
             )}
             <View style={[styles.dialogActions, styles.patternActionDialogActions]}>
               <Pressable
-                style={[styles.compactSecondaryButton, styles.patternActionDialogButton, isBusy && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  styles.patternActionDialogButton,
+                  pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                  isBusy && styles.disabledButton,
+                ]}
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="取消图纸扣减"
@@ -5555,7 +5600,12 @@ export default function App() {
               </Pressable>
               {patternActionShortageCount ? (
                 <Pressable
-                  style={[styles.secondaryButton, styles.patternActionDialogButton, isPatternShortageFillDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.secondaryButton,
+                    styles.patternActionDialogButton,
+                    pressed && !isPatternShortageFillDisabled && styles.compactSecondaryButtonPressed,
+                    isPatternShortageFillDisabled && styles.disabledButton,
+                  ]}
                   disabled={isPatternShortageFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="填入图纸缺口到批量输入"
@@ -5566,7 +5616,12 @@ export default function App() {
                 </Pressable>
               ) : null}
               <Pressable
-                style={[styles.primaryButton, styles.patternActionDialogButton, isPatternDeductConfirmDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  styles.patternActionDialogButton,
+                  pressed && !isPatternDeductConfirmDisabled && styles.primaryButtonPressed,
+                  isPatternDeductConfirmDisabled && styles.disabledButton,
+                ]}
                 disabled={isPatternDeductConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="确认扣减图纸库存"
@@ -5577,7 +5632,12 @@ export default function App() {
               </Pressable>
               {patternActionShortageCount ? (
                 <Pressable
-                  style={[styles.dangerButton, styles.patternActionDialogButton, isPatternForceDeductDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.dangerButton,
+                    styles.patternActionDialogButton,
+                    pressed && !isPatternForceDeductDisabled && styles.dangerButtonPressed,
+                    isPatternForceDeductDisabled && styles.disabledButton,
+                  ]}
                   disabled={isPatternForceDeductDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="强制扣减图纸库存到零"
@@ -5600,7 +5660,11 @@ export default function App() {
             {rollbackPatternImpactText ? <Text style={styles.note}>{rollbackPatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
-                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                  isBusy && styles.disabledButton,
+                ]}
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="取消回退图纸"
@@ -5610,7 +5674,11 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               <Pressable
-                style={[styles.primaryButton, isPatternRollbackConfirmDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  pressed && !isPatternRollbackConfirmDisabled && styles.primaryButtonPressed,
+                  isPatternRollbackConfirmDisabled && styles.disabledButton,
+                ]}
                 accessibilityLabel="确认回退图纸库存"
                 disabled={isPatternRollbackConfirmDisabled}
                 accessibilityRole="button"
@@ -5632,7 +5700,11 @@ export default function App() {
             {deletePatternImpactText ? <Text style={styles.note}>{deletePatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
-                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                  isBusy && styles.disabledButton,
+                ]}
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="取消删除图纸"
@@ -5642,7 +5714,11 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               <Pressable
-                style={[styles.dangerButton, isPatternDeleteConfirmDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.dangerButton,
+                  pressed && !isPatternDeleteConfirmDisabled && styles.dangerButtonPressed,
+                  isPatternDeleteConfirmDisabled && styles.disabledButton,
+                ]}
                 accessibilityLabel="确认删除图纸"
                 disabled={isPatternDeleteConfirmDisabled}
                 accessibilityRole="button"
@@ -5664,7 +5740,11 @@ export default function App() {
             {deleteAccountImpactText ? <Text style={styles.note}>{deleteAccountImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
-                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                  isBusy && styles.disabledButton,
+                ]}
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="取消删除账号"
@@ -5674,7 +5754,11 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               <Pressable
-                style={[styles.dangerButton, isAccountDeleteConfirmDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.dangerButton,
+                  pressed && !isAccountDeleteConfirmDisabled && styles.dangerButtonPressed,
+                  isAccountDeleteConfirmDisabled && styles.disabledButton,
+                ]}
                 accessibilityLabel="确认删除账号"
                 disabled={isAccountDeleteConfirmDisabled}
                 accessibilityRole="button"
@@ -5700,7 +5784,11 @@ export default function App() {
               ) : null}
             </View>
             <Pressable
-              style={[styles.smallButton, isBusy && styles.disabledButton]}
+              style={({ pressed }) => [
+                styles.smallButton,
+                pressed && !isBusy && styles.smallButtonPressed,
+                isBusy && styles.disabledButton,
+              ]}
               disabled={isBusy}
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -6674,6 +6762,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#C62828',
     paddingHorizontal: 14,
+  },
+  dangerButtonPressed: {
+    opacity: 0.9,
   },
   dangerButtonText: {
     color: '#FFFFFF',
