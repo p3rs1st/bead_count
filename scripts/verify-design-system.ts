@@ -150,6 +150,11 @@ const requiredStyleSnippets = [
       "zoomTitle: {\n    flexShrink: 1",
       "zoomSubtitle: {\n    flexShrink: 1",
       "zoomCloseButton: {\n    flexShrink: 0",
+      "detailColorTextGroup: {\n    flex: 1,\n    minWidth: 0",
+      "style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{bead.label}</Text>",
+      "style={bead.missing ? styles.detailStockWarningText : styles.detailStockText} numberOfLines={2}",
+      "style={styles.count} numberOfLines={1} adjustsFontSizeToFit>{bead.count}</Text>",
+      "detailRowActions: {\n    flexShrink: 0",
     ],
   },
   {
@@ -327,6 +332,7 @@ const report = {
       "operation notices cap long text while preserving the dismiss button hit target",
       "confirmation dialogs cap long user-provided names while preserving action button access",
       "full-screen zoom headers cap long pattern names while preserving close button access",
+      "pattern detail bead rows cap long color labels while preserving count and edit controls",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

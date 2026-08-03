@@ -4780,6 +4780,7 @@ const expectedDesignSystemStableDimensions = [
   "operation notices cap long text while preserving the dismiss button hit target",
   "confirmation dialogs cap long user-provided names while preserving action button access",
   "full-screen zoom headers cap long pattern names while preserving close button access",
+  "pattern detail bead rows cap long color labels while preserving count and edit controls",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

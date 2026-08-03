@@ -5595,15 +5595,15 @@ export default function App() {
                 <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>
                   <View style={styles.colorName}>
                     <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
-                    <View>
-                      <Text style={styles.itemTitle}>{bead.label}</Text>
-                      <Text style={bead.missing ? styles.detailStockWarningText : styles.detailStockText}>
+                    <View style={styles.detailColorTextGroup}>
+                      <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{bead.label}</Text>
+                      <Text style={bead.missing ? styles.detailStockWarningText : styles.detailStockText} numberOfLines={2}>
                         {bead.stockText}
                       </Text>
                     </View>
                   </View>
                   <View style={styles.detailRowActions}>
-                    <Text style={styles.count}>{bead.count}</Text>
+                    <Text style={styles.count} numberOfLines={1} adjustsFontSizeToFit>{bead.count}</Text>
                     <Pressable
                       style={({ pressed }) => [
                         styles.smallButton,
@@ -6787,6 +6787,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   detailRowActions: {
+    flexShrink: 0,
     minWidth: 72,
     alignItems: 'flex-end',
     gap: 6,
@@ -7256,9 +7257,14 @@ const styles = StyleSheet.create({
   },
   colorName: {
     flex: 1,
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+  },
+  detailColorTextGroup: {
+    flex: 1,
+    minWidth: 0,
   },
   swatch: {
     width: 24,

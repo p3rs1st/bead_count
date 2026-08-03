@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T18:10:00.592Z",
+  "generatedAt": "2026-08-03T18:22:56.230Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -23,23 +23,23 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "b148cefe78146dde86e618bc766d0c56cce5f3be572f3494748fff8103788ea1"
+      "sha256": "b51443460657dcd256586490ecfc7226321ae1ede32c300b8935ea21bc14acde"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "b1ddd0408555270ce1c14031e20679adc482465dd0bd05f481b6fcce0dff29bd"
+      "sha256": "60c172afb666af67ca7decfdca7e6fd21a8c963a122e82ae6210579efb49b655"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "15809989985d53893a29b6db5afe77ff286752faa42a462ef20fdde61ae9075d"
+      "sha256": "82573df1373c75ca147ca9d4a4842e82e1d85abe5a1b40dfb69fdc6f4e760834"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "fd9209374dc02e60a4942114f93b65a619055f25be17e17f088be0db24b5058e"
+      "sha256": "c052ce2712f7b9a03537855b2dccf5da3254187b7466d2629384353775fcba2d"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "2d005501defa1dd557dda172a3156e4c67279a1ce0da45e405a8e0c16118c1e4"
+      "sha256": "10c78b3959e950fc7e91cc216377659c76a44c7ce0daa576699b095585546819"
     }
   ],
   "passed": true,
@@ -87,7 +87,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "no_adb_device_online_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
