@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T21:22:13.659Z",
+  "generatedAt": "2026-08-03T21:29:07.686Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,421 +8,421 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "4e99a661493b697b7e90dff54afceff5faaaa4c975a0157dd6a1f9be3a784500"
+      "sha256": "f861dc7285de4d5d1bd6fa202e5467c5eb008588677aa4bfdda7139aa7cef656"
     }
   ],
   "checkedControlCount": 69,
   "checkedControls": [
     {
-      "line": 3946,
+      "line": 3950,
       "label": "关闭操作通知",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4018,
+      "line": 4022,
       "label": "应用单色库存",
       "disabledCondition": "isSingleEditActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 4039,
+      "line": 4043,
       "label": "清空单色编辑",
       "disabledCondition": "isSingleEditActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 4112,
+      "line": 4116,
       "label": "编辑查询颜色",
       "disabledCondition": "isQueryEditDisabled",
       "kind": "complex"
     },
     {
-      "line": 4133,
+      "line": 4137,
       "label": "补齐查询颜色",
       "disabledCondition": "isQueryReplenishDisabled",
       "kind": "complex"
     },
     {
-      "line": 4154,
+      "line": 4158,
       "label": "填入查询颜色图纸缺口到批量输入",
       "disabledCondition": "isQueryPatternDemandFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 4175,
+      "line": 4179,
       "label": "清空查询颜色",
       "disabledCondition": "isQueryClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 4237,
+      "line": 4241,
       "label": "`填入${collection.label}到批量输入`",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4340,
+      "line": 4344,
       "label": "应用批量库存",
       "disabledCondition": "isBatchActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 4361,
+      "line": 4365,
       "label": "重置批量输入",
       "disabledCondition": "isBatchActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 4383,
+      "line": 4387,
       "label": "导入 Excel 库存增删记录",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4431,
+      "line": 4435,
       "label": "重置补货目标",
       "disabledCondition": "isLowStockTargetResetDisabled",
       "kind": "complex"
     },
     {
-      "line": 4482,
+      "line": 4486,
       "label": "填入低库存补货到批量输入",
       "disabledCondition": "isLowStockReplenishmentDisabled",
       "kind": "complex"
     },
     {
-      "line": 4522,
+      "line": 4526,
       "label": "filter.accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4565,
+      "line": 4569,
       "label": "清空库存搜索",
       "disabledCondition": "isInventorySearchClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 4599,
+      "line": 4603,
       "label": "恢复全部库存筛选和搜索",
       "disabledCondition": "isInventoryListViewResetDisabled",
       "kind": "complex"
     },
     {
-      "line": 4626,
+      "line": 4630,
       "label": "accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4673,
+      "line": 4677,
       "label": "showMoreInventoryAccessibilityLabel",
       "disabledCondition": "isShowMoreInventoryDisabled",
       "kind": "complex"
     },
     {
-      "line": 4696,
+      "line": 4700,
       "label": "collapseInventoryAccessibilityLabel",
       "disabledCondition": "isCollapseInventoryDisabled",
       "kind": "complex"
     },
     {
-      "line": 4750,
+      "line": 4754,
       "label": "清空图纸名称",
       "disabledCondition": "isPatternNameClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 4776,
+      "line": 4780,
       "label": "选择图纸图片并识别",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4821,
+      "line": 4825,
       "label": "filter.accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4864,
+      "line": 4868,
       "label": "清空图纸搜索",
       "disabledCondition": "isPatternSearchClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 4898,
+      "line": 4902,
       "label": "恢复全部图纸筛选和搜索",
       "disabledCondition": "isPatternListViewResetDisabled",
       "kind": "complex"
     },
     {
-      "line": 4922,
+      "line": 4926,
       "label": "填入当前筛选图纸合并缺口到批量输入",
       "disabledCondition": "isFilteredPatternShortageFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 5030,
+      "line": 5034,
       "label": "`${pattern.name} 明细`",
       "disabledCondition": "isInspectDisabled",
       "kind": "complex"
     },
     {
-      "line": 5052,
+      "line": 5056,
       "label": "`${pattern.name} 放大`",
       "disabledCondition": "isZoomDisabled",
       "kind": "complex"
     },
     {
-      "line": 5074,
+      "line": 5078,
       "label": "`${pattern.name} 重新识别`",
       "disabledCondition": "isRerunRecognitionDisabled",
       "kind": "complex"
     },
     {
-      "line": 5096,
+      "line": 5100,
       "label": "`${pattern.name} 扣减`",
       "disabledCondition": "isDeductDisabled",
       "kind": "complex"
     },
     {
-      "line": 5118,
+      "line": 5122,
       "label": "`${pattern.name} 回退`",
       "disabledCondition": "isRollbackDisabled",
       "kind": "complex"
     },
     {
-      "line": 5140,
+      "line": 5144,
       "label": "`${pattern.name} 导出`",
       "disabledCondition": "isPatternExportDisabled",
       "kind": "complex"
     },
     {
-      "line": 5162,
+      "line": 5166,
       "label": "`${pattern.name} 删除`",
       "disabledCondition": "isPatternDeleteDisabled",
       "kind": "complex"
     },
     {
-      "line": 5195,
+      "line": 5199,
       "label": "showMorePatternsAccessibilityLabel",
       "disabledCondition": "isShowMorePatternsDisabled",
       "kind": "complex"
     },
     {
-      "line": 5211,
+      "line": 5215,
       "label": "collapsePatternsAccessibilityLabel",
       "disabledCondition": "isCollapsePatternsDisabled",
       "kind": "complex"
     },
     {
-      "line": 5271,
+      "line": 5275,
       "label": "从数据概览填入低库存补货到批量输入",
       "disabledCondition": "isDataLowStockFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 5322,
+      "line": 5326,
       "label": "导出当前账号库存 Excel",
       "disabledCondition": "isInventoryExportDisabled",
       "kind": "busy-only"
     },
     {
-      "line": 5343,
+      "line": 5347,
       "label": "导出当前账号完整数据备份",
       "disabledCondition": "isBackupExportDisabled",
       "kind": "busy-only"
     },
     {
-      "line": 5364,
+      "line": 5368,
       "label": "导入完整数据备份到当前账号",
       "disabledCondition": "isBackupImportDisabled",
       "kind": "busy-only"
     },
     {
-      "line": 5409,
+      "line": 5413,
       "label": "清空账号搜索",
       "disabledCondition": "isAccountSearchClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 5441,
+      "line": 5445,
       "label": "恢复全部账号搜索",
       "disabledCondition": "isAccountSearchRestoreDisabled",
       "kind": "complex"
     },
     {
-      "line": 5519,
+      "line": 5523,
       "label": "清空重命名账号名称",
       "disabledCondition": "isRenameClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 5542,
+      "line": 5546,
       "label": "取消重命名账号",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5563,
+      "line": 5567,
       "label": "保存重命名账号",
       "disabledCondition": "isRenameSaveDisabled",
       "kind": "complex"
     },
     {
-      "line": 5588,
+      "line": 5592,
       "label": "accountMainAccessibilityLabel",
       "disabledCondition": "isAccountMainDisabled",
       "kind": "complex"
     },
     {
-      "line": 5651,
+      "line": 5655,
       "label": "`${account.name} 从账号卡片填入低库存补货到批量输入`",
       "disabledCondition": "isAccountLowStockFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 5673,
+      "line": 5677,
       "label": "`${account.name} 重命名`",
       "disabledCondition": "isAccountRenameDisabled",
       "kind": "complex"
     },
     {
-      "line": 5694,
+      "line": 5698,
       "label": "`${account.name} 删除`",
       "disabledCondition": "isAccountDeleteDisabled",
       "kind": "complex"
     },
     {
-      "line": 5728,
+      "line": 5732,
       "label": "showMoreAccountsAccessibilityLabel",
       "disabledCondition": "isShowMoreAccountsDisabled",
       "kind": "complex"
     },
     {
-      "line": 5751,
+      "line": 5755,
       "label": "collapseAccountsAccessibilityLabel",
       "disabledCondition": "isCollapseAccountsDisabled",
       "kind": "complex"
     },
     {
-      "line": 5795,
+      "line": 5799,
       "label": "清空新账号名称",
       "disabledCondition": "isAccountNameClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 5817,
+      "line": 5821,
       "label": "创建账号并切换",
       "disabledCondition": "isAccountCreateDisabled",
       "kind": "complex"
     },
     {
-      "line": 5844,
+      "line": 5848,
       "label": "item.accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5880,
+      "line": 5884,
       "label": "关闭图纸明细",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5941,
+      "line": 5945,
       "label": "selectedPatternShortageFillLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5976,
+      "line": 5980,
       "label": "selectedPatternZoomLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6012,
+      "line": 6016,
       "label": "bead.editAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6043,
+      "line": 6047,
       "label": "showMorePatternDetailAccessibilityLabel",
       "disabledCondition": "isShowMorePatternDetailRowsDisabled",
       "kind": "complex"
     },
     {
-      "line": 6070,
+      "line": 6074,
       "label": "collapsePatternDetailAccessibilityLabel",
       "disabledCondition": "isCollapsePatternDetailRowsDisabled",
       "kind": "complex"
     },
     {
-      "line": 6156,
+      "line": 6160,
       "label": "取消图纸扣减",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6179,
+      "line": 6183,
       "label": "填入图纸缺口到批量输入",
       "disabledCondition": "isPatternShortageFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 6202,
+      "line": 6206,
       "label": "确认扣减图纸库存",
       "disabledCondition": "isPatternDeductConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6225,
+      "line": 6229,
       "label": "强制扣减图纸库存到零",
       "disabledCondition": "isPatternForceDeductDisabled",
       "kind": "complex"
     },
     {
-      "line": 6264,
+      "line": 6268,
       "label": "取消回退图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6285,
+      "line": 6289,
       "label": "确认回退图纸库存",
       "disabledCondition": "isPatternRollbackConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6322,
+      "line": 6326,
       "label": "取消删除图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6343,
+      "line": 6347,
       "label": "确认删除图纸",
       "disabledCondition": "isPatternDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6380,
+      "line": 6384,
       "label": "取消删除账号",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6401,
+      "line": 6405,
       "label": "确认删除账号",
       "disabledCondition": "isAccountDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6438,
+      "line": 6442,
       "label": "关闭全屏图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
@@ -435,7 +435,7 @@
   },
   "dynamicTextColorExceptions": [
     {
-      "line": 4626,
+      "line": 4630,
       "label": "accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"

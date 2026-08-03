@@ -4780,6 +4780,7 @@ const expectedDesignSystemStableDimensions = [
   "account guard explanations cap lines inside account cards while preserving action access",
   "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
   "operation notices cap long text while preserving the dismiss button hit target",
+  "operation notices and full-screen zoom status subtitles cap lines and font-fit long dynamic status text",
   "confirmation dialogs cap long user-provided names while preserving action button access",
   "confirmation dialog action labels stay single-line and font-fit inside stable buttons",
   "full-screen zoom headers cap long pattern names while preserving close button access",

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T21:22:14.256Z",
+  "generatedAt": "2026-08-03T21:29:08.274Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "d7fb01f8f2e6b0b7bceaccc607262a8c832be6af9e3d3eaa824133ab1517672f"
+      "sha256": "c562a7eb8776ce68a810d59b7144c16ffd6f74180abee1698da8a323b0b6249f"
     },
     {
       "file": "App.tsx",
-      "sha256": "4e99a661493b697b7e90dff54afceff5faaaa4c975a0157dd6a1f9be3a784500"
+      "sha256": "f861dc7285de4d5d1bd6fa202e5467c5eb008588677aa4bfdda7139aa7cef656"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -60,6 +60,7 @@
       "account guard explanations cap lines inside account cards while preserving action access",
       "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
       "operation notices cap long text while preserving the dismiss button hit target",
+      "operation notices and full-screen zoom status subtitles cap lines and font-fit long dynamic status text",
       "confirmation dialogs cap long user-provided names while preserving action button access",
       "confirmation dialog action labels stay single-line and font-fit inside stable buttons",
       "full-screen zoom headers cap long pattern names while preserving close button access",

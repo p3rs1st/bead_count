@@ -3941,7 +3941,11 @@ export default function App() {
         >
           <View style={styles.noticeContent}>
             <Text style={styles.noticeTitle} numberOfLines={1} adjustsFontSizeToFit>{notice.title}</Text>
-            {notice.message ? <Text style={styles.noticeMessage} numberOfLines={2}>{notice.message}</Text> : null}
+            {notice.message ? (
+              <Text style={styles.noticeMessage} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {notice.message}
+              </Text>
+            ) : null}
           </View>
           <Pressable
             accessibilityRole="button"
@@ -6430,7 +6434,7 @@ export default function App() {
             <View style={styles.zoomTitleGroup}>
               <Text style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit>{zoomedPatternTitleText}</Text>
               {zoomedPattern ? (
-                <Text style={styles.zoomSubtitle} numberOfLines={2}>
+                <Text style={styles.zoomSubtitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {zoomedPatternSubtitleText}
                 </Text>
               ) : null}
