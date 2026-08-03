@@ -5247,6 +5247,9 @@ export default function App() {
                         styles.compactSecondaryButtonText,
                         isDataLowStockFillDisabled && styles.disabledButtonText,
                       ]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
                     >
                       {dataLowStockFillActionText}
                     </Text>
@@ -5290,7 +5293,14 @@ export default function App() {
               accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}
               onPress={onExportInventory}
             >
-              <Text style={[styles.secondaryButtonText, isInventoryExportDisabled && styles.disabledButtonText]}>{inventoryExportActionText}</Text>
+              <Text
+                style={[styles.secondaryButtonText, isInventoryExportDisabled && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {inventoryExportActionText}
+              </Text>
             </Pressable>
             <Pressable
               style={({ pressed }) => [
@@ -5304,7 +5314,14 @@ export default function App() {
               accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}
               onPress={onExportBackup}
             >
-              <Text style={[styles.secondaryButtonText, isBackupExportDisabled && styles.disabledButtonText]}>{backupExportActionText}</Text>
+              <Text
+                style={[styles.secondaryButtonText, isBackupExportDisabled && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {backupExportActionText}
+              </Text>
             </Pressable>
             <Pressable
               style={({ pressed }) => [
@@ -5318,7 +5335,14 @@ export default function App() {
               accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}
               onPress={onImportBackup}
             >
-              <Text style={[styles.secondaryButtonText, isBackupImportDisabled && styles.disabledButtonText]}>{backupImportActionText}</Text>
+              <Text
+                style={[styles.secondaryButtonText, isBackupImportDisabled && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {backupImportActionText}
+              </Text>
             </Pressable>
             <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
               完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。
