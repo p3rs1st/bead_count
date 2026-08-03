@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:46:32.593Z",
+  "generatedAt": "2026-08-03T05:49:31.973Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "d8595626b186e696ae3182129d37c936c4c113cb0eea93b7a3eb28e52ffa53c5"
+      "sha256": "73655ef54457bd6f8c0674d7f405b9c50ab8598a924ea427994bf2484af2fb51"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "9268f296e63274afcdbde0f0c0fd383d51efe120ca9283795f451478176e6c43"
+      "sha256": "5caa53b7715289e11c49eb13d3745b4b5f92756572c0f13ac29943db04140983"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "cd9c3dad09058408faa7e108e13bb8257e55019739d1e6da6ffa8693ef37e4ac"
+      "sha256": "722065afe60d558bbffc3bf35c04bfe19dc26b67c0bf9795f599684773c8b79a"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -6667,6 +6667,35 @@
         "测试所有功能",
         "测试所有 UI",
         "测试用例尽可能覆盖"
+      ],
+      "closedBlockerCategoryBreakdown": [
+        {
+          "id": "app-feature-ux-runtime",
+          "label": "App feature, UX, and runtime blockers",
+          "kind": "app-feature-ux-runtime",
+          "blockerCount": 5,
+          "closedBlockerCount": 5,
+          "closedBlockerRequirements": [
+            "方便使用：常用流程可快捷完成且状态清晰",
+            "导入拼豆图纸并自动识别数量",
+            "支持导入导出账号内容",
+            "使用功能按钮时不能无提示卡住，长操作完成时提示",
+            "UI 符合现代审美且可读"
+          ]
+        },
+        {
+          "id": "testing-coverage",
+          "label": "Testing coverage blockers derived from missing native/manual cases",
+          "kind": "testing-coverage",
+          "blockerCount": 4,
+          "closedBlockerCount": 4,
+          "closedBlockerRequirements": [
+            "多次测试并保证功能正确性",
+            "测试所有功能",
+            "测试所有 UI",
+            "测试用例尽可能覆盖"
+          ]
+        }
       ]
     },
     "evidenceBoundary": {
@@ -16157,7 +16186,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "d8595626b186e696ae3182129d37c936c4c113cb0eea93b7a3eb28e52ffa53c5"
+          "sha256": "73655ef54457bd6f8c0674d7f405b9c50ab8598a924ea427994bf2484af2fb51"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -16377,7 +16406,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "9268f296e63274afcdbde0f0c0fd383d51efe120ca9283795f451478176e6c43"
+          "sha256": "5caa53b7715289e11c49eb13d3745b4b5f92756572c0f13ac29943db04140983"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -18569,7 +18598,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "9268f296e63274afcdbde0f0c0fd383d51efe120ca9283795f451478176e6c43"
+        "handoffReport": "5caa53b7715289e11c49eb13d3745b4b5f92756572c0f13ac29943db04140983"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

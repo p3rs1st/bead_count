@@ -22256,6 +22256,38 @@ for (const row of nativeManualCompletionBlockerGateMatrix.rows) {
   );
   assert.deepEqual(row.openGates, [], `${row.requirement} gate matrix must not list open gates`);
 }
+const nativeManualClosedBlockerCategoryBreakdown = blockerCategories.map((category) => {
+  const closedBlockerRequirements = category.requirements.filter((requirement) =>
+    nativeManualCompletionBlockerGateMatrix.rows.some((row) => row.requirement === requirement && row.gateClosed),
+  );
+  return {
+    id: category.id,
+    label: category.label,
+    kind: category.kind,
+    blockerCount: category.blockerCount,
+    closedBlockerCount: closedBlockerRequirements.length,
+    closedBlockerRequirements,
+  };
+});
+assert.deepEqual(
+  nativeManualClosedBlockerCategoryBreakdown.map((category) => category.id),
+  blockerCategories.map((category) => category.id),
+  "native manual closed blocker category breakdown must preserve blocker category order",
+);
+for (const category of nativeManualClosedBlockerCategoryBreakdown) {
+  const blockerCategory = blockerCategories.find((item) => item.id === category.id);
+  assert(blockerCategory, `${category.id} closed blocker category references unknown blocker category`);
+  assert.deepEqual(
+    category.closedBlockerRequirements,
+    blockerCategory.requirements,
+    `${category.id} closed blocker category must list every requirement closed by native/manual gates`,
+  );
+  assert.equal(
+    category.closedBlockerCount,
+    blockerCategory.blockerCount,
+    `${category.id} closed blocker category count must mirror blocker category count`,
+  );
+}
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -22321,6 +22353,7 @@ const completionEvidenceBoundaryAudit = {
     closedBlockerRequirements: nativeManualCompletionBlockerGateMatrix.rows
       .filter((row) => row.gateClosed)
       .map((row) => row.requirement),
+    closedBlockerCategoryBreakdown: nativeManualClosedBlockerCategoryBreakdown,
   },
   evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   defaultCompletedCandidate: {
@@ -22797,6 +22830,7 @@ assert.deepEqual(
     closedBlockerRequirements: nativeManualCompletionBlockerGateMatrix.rows
       .filter((row) => row.gateClosed)
       .map((row) => row.requirement),
+    closedBlockerCategoryBreakdown: nativeManualClosedBlockerCategoryBreakdown,
   },
   "completion evidence boundary audit gate matrix summary must mirror blocker gate matrix",
 );
@@ -22809,6 +22843,13 @@ assert.deepEqual(
   completionEvidenceBoundaryAudit.blockerGateMatrixSummary.closedBlockerRequirements,
   nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
   "completion evidence boundary audit must expose every blocker still closed by native/manual gates",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.blockerGateMatrixSummary.closedBlockerCategoryBreakdown.map(
+    (category) => category.closedBlockerRequirements,
+  ),
+  blockerCategories.map((category) => category.requirements),
+  "completion evidence boundary audit must expose closed blocker requirements by category",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,
