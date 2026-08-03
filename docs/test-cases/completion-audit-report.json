@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:22:42.571Z",
+  "generatedAt": "2026-08-03T05:27:50.670Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "b5c974e17502e05cebd0e49d0526963c15727b696537f41329f89dbe7f65c5b8"
+      "sha256": "f8e7cfc1b8bc604406e62ddd92209b73ffdb3532fc29f048062b249df501c6ca"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "3d6ef0aaf0dd313710b4d6727a24e47f58bbea92fce6795b40d77f9ae9c032af"
+      "sha256": "001db352fcca9c67a67ca1d05fb5b6da81f456bf2cf2244d4804d605a2cc4d23"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "bbb84a1501f880551008db51d268ab577b8a6008b65d46f84d654b13bca17342"
+      "sha256": "1af0b36c0f08089e87dd9c0792aeabd1c281eb5a571958de87ef0983873602c9"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -3835,6 +3835,72 @@
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ]
   },
+  "nativeManualSessionPreflightGateAudit": {
+    "status": "blocked_no_adb_device",
+    "gateClosed": true,
+    "passed": true,
+    "onlineDeviceCount": 0,
+    "adbReportCountsAligned": true,
+    "rerunGateStatus": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "sessionExecutionGate": "RUN_NATIVE_SESSION=1",
+    "sessionPhaseVariable": "NATIVE_SESSION_PHASE",
+    "sessionPhases": [
+      "plan",
+      "prepare",
+      "capture-dry-run",
+      "capture-preflight",
+      "capture-interactive",
+      "capture-continuous",
+      "finalize",
+      "all"
+    ],
+    "connectedDevicePhases": [
+      "prepare",
+      "capture-preflight",
+      "capture-interactive",
+      "all"
+    ],
+    "allConnectedDevicePhasesRequireDevice": true,
+    "preflightCommand": "npm run test:native-manual-session-preflight",
+    "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "apkPresentNow": true,
+    "localFixtureCount": 13,
+    "localFixtureReadyCount": 13,
+    "resultCandidateSafety": {
+      "defaultCandidateExistsNow": false,
+      "requiresRealNativeExecution": true,
+      "requiresSeparateCompletedCandidate": true,
+      "requiresReadinessBeforeApply": true,
+      "notCompletionEvidence": true,
+      "candidateCheckStatus": "blocked_missing_evidence_files"
+    },
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    },
+    "manualCasesStillRequired": true,
+    "negativeGuardrails": {
+      "passed": true,
+      "caseCount": 11,
+      "restored": true,
+      "finalPreflightStatus": "blocked_no_adb_device"
+    },
+    "blockingSignals": [
+      "no_online_adb_device",
+      "native_rerun_gate_blocked",
+      "manual_cases_still_required",
+      "default_completed_candidate_absent",
+      "result_candidate_preflight_not_completion_evidence",
+      "result_entry_checklist_not_completion_evidence"
+    ]
+  },
   "nativeManualNextActionReadinessAudit": {
     "status": "missing_native_manual_evidence",
     "gateClosed": true,
@@ -4954,6 +5020,72 @@
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+        ]
+      },
+      "sessionPreflightGateAudit": {
+        "status": "blocked_no_adb_device",
+        "gateClosed": true,
+        "passed": true,
+        "onlineDeviceCount": 0,
+        "adbReportCountsAligned": true,
+        "rerunGateStatus": "blocked_until_new_native_target_signal",
+        "shouldRepeatBlockedNativeAttempts": false,
+        "sessionExecutionGate": "RUN_NATIVE_SESSION=1",
+        "sessionPhaseVariable": "NATIVE_SESSION_PHASE",
+        "sessionPhases": [
+          "plan",
+          "prepare",
+          "capture-dry-run",
+          "capture-preflight",
+          "capture-interactive",
+          "capture-continuous",
+          "finalize",
+          "all"
+        ],
+        "connectedDevicePhases": [
+          "prepare",
+          "capture-preflight",
+          "capture-interactive",
+          "all"
+        ],
+        "allConnectedDevicePhasesRequireDevice": true,
+        "preflightCommand": "npm run test:native-manual-session-preflight",
+        "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "apkPresentNow": true,
+        "localFixtureCount": 13,
+        "localFixtureReadyCount": 13,
+        "resultCandidateSafety": {
+          "defaultCandidateExistsNow": false,
+          "requiresRealNativeExecution": true,
+          "requiresSeparateCompletedCandidate": true,
+          "requiresReadinessBeforeApply": true,
+          "notCompletionEvidence": true,
+          "candidateCheckStatus": "blocked_missing_evidence_files"
+        },
+        "completionBoundary": {
+          "isCompletionEvidence": false,
+          "resultEntryAidOnly": true,
+          "connectsToDevice": false,
+          "collectsNativeEvidence": false,
+          "createsOrAppliesCompletedCandidate": false,
+          "editsLiveManualResults": false,
+          "requiresRealNativeManualEvidence": true,
+          "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+        },
+        "manualCasesStillRequired": true,
+        "negativeGuardrails": {
+          "passed": true,
+          "caseCount": 11,
+          "restored": true,
+          "finalPreflightStatus": "blocked_no_adb_device"
+        },
+        "blockingSignals": [
+          "no_online_adb_device",
+          "native_rerun_gate_blocked",
+          "manual_cases_still_required",
+          "default_completed_candidate_absent",
+          "result_candidate_preflight_not_completion_evidence",
+          "result_entry_checklist_not_completion_evidence"
         ]
       },
       "nextActionReadinessAudit": {
@@ -15338,7 +15470,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "b5c974e17502e05cebd0e49d0526963c15727b696537f41329f89dbe7f65c5b8"
+          "sha256": "f8e7cfc1b8bc604406e62ddd92209b73ffdb3532fc29f048062b249df501c6ca"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -15558,7 +15690,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "3d6ef0aaf0dd313710b4d6727a24e47f58bbea92fce6795b40d77f9ae9c032af"
+          "sha256": "001db352fcca9c67a67ca1d05fb5b6da81f456bf2cf2244d4804d605a2cc4d23"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -17750,7 +17882,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "3d6ef0aaf0dd313710b4d6727a24e47f58bbea92fce6795b40d77f9ae9c032af"
+        "handoffReport": "001db352fcca9c67a67ca1d05fb5b6da81f456bf2cf2244d4804d605a2cc4d23"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

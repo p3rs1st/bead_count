@@ -20460,6 +20460,43 @@ type NativeManualRerunTargetGateAudit = {
   newTargetSignalsRequired: string[];
 };
 
+type NativeManualSessionPreflightGateAudit = {
+  status: "blocked_no_adb_device" | "device_connected_prepare_required" | "ready_for_native_manual_capture";
+  gateClosed: boolean;
+  passed: boolean;
+  onlineDeviceCount: number;
+  adbReportCountsAligned: boolean;
+  rerunGateStatus: NativeRerunGate["status"];
+  shouldRepeatBlockedNativeAttempts: boolean;
+  sessionExecutionGate: string;
+  sessionPhaseVariable: string;
+  sessionPhases: string[];
+  connectedDevicePhases: string[];
+  allConnectedDevicePhasesRequireDevice: boolean;
+  preflightCommand: string;
+  guardedAllInOneCommand: string;
+  apkPresentNow: boolean;
+  localFixtureCount: number;
+  localFixtureReadyCount: number;
+  resultCandidateSafety: {
+    defaultCandidateExistsNow: boolean;
+    requiresRealNativeExecution: boolean;
+    requiresSeparateCompletedCandidate: boolean;
+    requiresReadinessBeforeApply: boolean;
+    notCompletionEvidence: boolean;
+    candidateCheckStatus: string;
+  };
+  completionBoundary: CompletionBoundary;
+  manualCasesStillRequired: boolean;
+  negativeGuardrails: {
+    passed: boolean;
+    caseCount: number;
+    restored: boolean;
+    finalPreflightStatus: string;
+  };
+  blockingSignals: string[];
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -21659,6 +21696,145 @@ const nativeManualRerunTargetGateAudit: NativeManualRerunTargetGateAudit = {
   blockingSignal: "native_rerun_gate_blocked",
   newTargetSignalsRequired: completionRerunGate.acceptableNewSignals,
 };
+const nativeManualSessionPreflightGateAudit: NativeManualSessionPreflightGateAudit = {
+  status: nativeManualSessionPreflightReport.status,
+  gateClosed: nativeManualSessionPreflightReport.nextAction !== "run_capture_interactive",
+  passed: nativeManualSessionPreflightReport.passed,
+  onlineDeviceCount: nativeManualSessionPreflightReport.adb.onlineDeviceCount,
+  adbReportCountsAligned: nativeManualSessionPreflightReport.adb.reportCountsAligned,
+  rerunGateStatus: nativeManualSessionPreflightReport.rerunGate.status,
+  shouldRepeatBlockedNativeAttempts: nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  sessionExecutionGate: nativeManualSessionPreflightReport.gates.sessionExecutionGate,
+  sessionPhaseVariable: nativeManualSessionPreflightReport.gates.sessionPhaseVariable,
+  sessionPhases: nativeManualSessionPreflightReport.gates.sessionPhases,
+  connectedDevicePhases: nativeManualSessionPreflightReport.sessionCommands.commands
+    .filter((command) => command.requiresConnectedDevice)
+    .map((command) => command.phase),
+  allConnectedDevicePhasesRequireDevice: nativeManualSessionPreflightReport.sessionCommands.commands
+    .filter((command) => command.phase !== "plan" && command.phase !== "finalize")
+    .every((command) => command.requiresConnectedDevice),
+  preflightCommand: nativeManualSessionPreflightReport.sessionCommands.preflightCommand,
+  guardedAllInOneCommand: nativeManualSessionPreflightReport.sessionCommands.guardedAllInOneCommand,
+  apkPresentNow: nativeManualSessionPreflightReport.inputs.apk.presentNow,
+  localFixtureCount: nativeManualSessionPreflightReport.inputs.localFixtureCount,
+  localFixtureReadyCount: nativeManualSessionPreflightReport.inputs.localFixtures.filter(
+    (fixture) => fixture.presentNow && fixture.bytesNow > 0 && fixture.sha256Now === fixture.sha256InReport,
+  ).length,
+  resultCandidateSafety: {
+    defaultCandidateExistsNow: nativeManualSessionPreflightReport.resultCandidateSafety.defaultCandidate.existsNow,
+    requiresRealNativeExecution: nativeManualSessionPreflightReport.resultCandidateSafety.requiresRealNativeExecution,
+    requiresSeparateCompletedCandidate: nativeManualSessionPreflightReport.resultCandidateSafety.requiresSeparateCompletedCandidate,
+    requiresReadinessBeforeApply: nativeManualSessionPreflightReport.resultCandidateSafety.requiresReadinessBeforeApply,
+    notCompletionEvidence: nativeManualSessionPreflightReport.resultCandidateSafety.notCompletionEvidence,
+    candidateCheckStatus: nativeManualSessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
+  },
+  completionBoundary: nativeManualSessionPreflightReport.resultEntryCompletionBoundary,
+  manualCasesStillRequired: nativeManualSessionPreflightReport.manualCasesStillRequired,
+  negativeGuardrails: {
+    passed: nativeManualSessionPreflightNegativeReport.passed,
+    caseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+    restored: Object.values(nativeManualSessionPreflightNegativeReport.restored).every(Boolean),
+    finalPreflightStatus: nativeManualSessionPreflightNegativeReport.finalPreflight.status,
+  },
+  blockingSignals: [
+    ...(nativeManualSessionPreflightReport.adb.onlineDeviceCount > 0 ? [] : ["no_online_adb_device"]),
+    ...(nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts ? [] : ["native_rerun_gate_blocked"]),
+    ...(nativeManualSessionPreflightReport.manualCasesStillRequired ? ["manual_cases_still_required"] : []),
+    ...(nativeManualSessionPreflightReport.resultCandidateSafety.defaultCandidate.existsNow
+      ? []
+      : ["default_completed_candidate_absent"]),
+    ...(nativeManualSessionPreflightReport.resultCandidateSafety.notCompletionEvidence
+      ? ["result_candidate_preflight_not_completion_evidence"]
+      : []),
+    ...(nativeManualSessionPreflightReport.resultEntryCompletionBoundary.isCompletionEvidence
+      ? []
+      : ["result_entry_checklist_not_completion_evidence"]),
+  ],
+};
+assert.equal(
+  nativeManualSessionPreflightGateAudit.passed,
+  true,
+  "native manual session preflight gate audit must be backed by a passing preflight report",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.status,
+  "blocked_no_adb_device",
+  "native manual session preflight gate audit must expose the current blocked no-device state",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.gateClosed,
+  true,
+  "native manual session preflight gate audit must remain closed before real native/manual execution",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.onlineDeviceCount,
+  0,
+  "native manual session preflight gate audit must not claim connected devices",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.adbReportCountsAligned,
+  true,
+  "native manual session preflight gate audit must keep adb counts aligned with dependency reports",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightGateAudit.sessionPhases,
+  nativeManualSessionScriptReport.script.phases,
+  "native manual session preflight gate audit phases must mirror generated session script",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightGateAudit.connectedDevicePhases,
+  ["prepare", "capture-preflight", "capture-interactive", "all"],
+  "native manual session preflight gate audit must identify every connected-device phase",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.allConnectedDevicePhasesRequireDevice,
+  true,
+  "native manual session preflight gate audit must keep device phases gated",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.preflightCommand,
+  nativeManualNextActionsReport.recommendedSession.preflightCommand,
+  "native manual session preflight gate audit command must mirror next-actions",
+);
+assert.equal(
+  nativeManualSessionPreflightGateAudit.localFixtureReadyCount,
+  nativeManualSessionPreflightGateAudit.localFixtureCount,
+  "native manual session preflight gate audit must verify every local fixture input is ready",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightGateAudit.resultCandidateSafety,
+  {
+    defaultCandidateExistsNow: false,
+    requiresRealNativeExecution: true,
+    requiresSeparateCompletedCandidate: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+    candidateCheckStatus: "blocked_missing_evidence_files",
+  },
+  "native manual session preflight gate audit must preserve candidate safety boundaries",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightGateAudit.completionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual session preflight gate audit completion boundary must mirror result-entry checklist",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightGateAudit.negativeGuardrails,
+  {
+    passed: true,
+    caseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+    restored: true,
+    finalPreflightStatus: "blocked_no_adb_device",
+  },
+  "native manual session preflight gate audit must expose restored negative guardrails",
+);
+assert(
+  nativeManualSessionPreflightGateAudit.blockingSignals.includes("no_online_adb_device") &&
+    nativeManualSessionPreflightGateAudit.blockingSignals.includes("native_rerun_gate_blocked") &&
+    nativeManualSessionPreflightGateAudit.blockingSignals.includes("manual_cases_still_required") &&
+    nativeManualSessionPreflightGateAudit.blockingSignals.includes("result_entry_checklist_not_completion_evidence"),
+  "native manual session preflight gate audit must expose session-blocking signals",
+);
 const nativeManualAppSourceFreshnessAudit: NativeManualAppSourceFreshnessAudit = {
   algorithm: "sha256",
   currentFingerprint: currentAppSourceFingerprint,
@@ -22010,6 +22186,7 @@ const objectiveCompletionSummary = {
     artifactCoverageSummary: nativeManualArtifactCoverageSummary,
     candidateGateAudit: nativeManualCandidateGateAudit,
     rerunTargetGateAudit: nativeManualRerunTargetGateAudit,
+    sessionPreflightGateAudit: nativeManualSessionPreflightGateAudit,
     nextActionReadinessAudit: nativeManualNextActionReadinessAudit,
     blockerClosureAudit: nativeManualBlockerClosureAudit,
     appSourceFreshnessAudit: nativeManualAppSourceFreshnessAudit,
@@ -22414,6 +22591,11 @@ assert.deepEqual(
   "objective completion summary native manual rerun target gate audit must mirror rerun gate state",
 );
 assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.sessionPreflightGateAudit,
+  nativeManualSessionPreflightGateAudit,
+  "objective completion summary native manual session preflight gate audit must mirror preflight gate state",
+);
+assert.deepEqual(
   objectiveCompletionSummary.nativeManual.nextActionReadinessAudit,
   nativeManualNextActionReadinessAudit,
   "objective completion summary native manual next-action readiness audit must mirror execution queue state",
@@ -22711,6 +22893,7 @@ const report = {
   nativeManualArtifactCoverageSummary,
   nativeManualCandidateGateAudit,
   nativeManualRerunTargetGateAudit,
+  nativeManualSessionPreflightGateAudit,
   nativeManualNextActionReadinessAudit,
   nativeManualBlockerClosureAudit,
   nativeManualAppSourceFreshnessAudit,
