@@ -141,6 +141,10 @@ const requiredStyleSnippets = [
       "style={styles.noticeMessage} numberOfLines={2}>{notice.message}</Text>",
       "noticeContent: {\n    flex: 1,\n    minWidth: 0",
       "noticeCloseButton: {\n    flexShrink: 0",
+      "style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit",
+      "style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit",
+      "dialogTitle: {\n    flexShrink: 1",
+      "dialogBody: {\n    flexShrink: 1",
     ],
   },
   {
@@ -316,6 +320,7 @@ const report = {
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
       "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
       "operation notices cap long text while preserving the dismiss button hit target",
+      "confirmation dialogs cap long user-provided names while preserving action button access",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

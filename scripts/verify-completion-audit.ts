@@ -4778,6 +4778,7 @@ const expectedDesignSystemStableDimensions = [
   "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
   "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
   "operation notices cap long text while preserving the dismiss button hit target",
+  "confirmation dialogs cap long user-provided names while preserving action button access",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

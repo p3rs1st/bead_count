@@ -1582,7 +1582,7 @@ const busyProtectedActionCoverage = [
       "summaryText: `将扣减 ${requestedTotal} 个 · 实扣 ${actualDeductTotal} 个 · 扣后库存 ${remainingTotal} 个`",
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!canRollbackPattern(pattern))",
       "notify(\n        '无法扣减图纸'",
-      "<Text style={styles.dialogTitle}>扣减图纸库存</Text>",
+      "<Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>扣减图纸库存</Text>",
       "notify(\n        '无法回退图纸'",
       "notify('需要确认缺口'",
       "const buildPatternShortageBatchInputResponsive = async (shortage: PatternShortageRows) =>",

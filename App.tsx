@@ -5680,8 +5680,8 @@ export default function App() {
       <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={[styles.dialogPanel, styles.patternActionDialogPanel]} accessibilityLabel="图纸扣减对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle}>扣减图纸库存</Text>
-            <Text style={styles.dialogBody}>{patternAction?.name}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>扣减图纸库存</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{patternAction?.name}</Text>
             {patternActionPreview ? (
               <View style={[styles.deductPreviewPanel, styles.patternActionPreviewPanel]} accessibilityLabel="图纸扣减预览">
                 <Text style={styles.deductPreviewTitle}>
@@ -5797,8 +5797,8 @@ export default function App() {
       <Modal visible={Boolean(rollbackPatternTarget)} transparent animationType="fade" onRequestClose={closeRollbackPatternDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle}>回退图纸库存</Text>
-            <Text style={styles.dialogBody}>{rollbackPatternConfirmText}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>回退图纸库存</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{rollbackPatternConfirmText}</Text>
             {rollbackPatternImpactText ? <Text style={styles.note}>{rollbackPatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
@@ -5837,8 +5837,8 @@ export default function App() {
       <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle}>删除图纸</Text>
-            <Text style={styles.dialogBody}>{deletePatternConfirmText}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>删除图纸</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{deletePatternConfirmText}</Text>
             {deletePatternImpactText ? <Text style={styles.note}>{deletePatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
@@ -5877,8 +5877,8 @@ export default function App() {
       <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle}>删除账号</Text>
-            <Text style={styles.dialogBody}>{deleteAccountConfirmText}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>删除账号</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{deleteAccountConfirmText}</Text>
             {deleteAccountImpactText ? <Text style={styles.note}>{deleteAccountImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
@@ -6965,11 +6965,13 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   dialogTitle: {
+    flexShrink: 1,
     color: '#1C242C',
     fontSize: 18,
     fontWeight: '700',
   },
   dialogBody: {
+    flexShrink: 1,
     color: '#42505E',
     fontSize: 14,
     lineHeight: 20,
