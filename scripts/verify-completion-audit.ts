@@ -3106,7 +3106,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 218,
+    sourceCheckCount: 228,
   },
   {
     id: "account-mutating-actions",
@@ -3985,7 +3985,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 174,
+    sourceCheckCount: 183,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,
@@ -4745,9 +4745,9 @@ const expectedDesignSystemTypography = {
   letterSpacingUsed: false,
 } as const;
 const expectedDesignSystemPalette = {
-  uniqueHexColors: 63,
+  uniqueHexColors: 64,
   familyCounts: {
-    neutral: 29,
+    neutral: 30,
     green: 6,
     blue: 16,
     red: 3,
@@ -4763,6 +4763,7 @@ const expectedDesignSystemStableDimensions = [
   "high-frequency inventory buttons and chips expose pressed visual feedback",
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
+  "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

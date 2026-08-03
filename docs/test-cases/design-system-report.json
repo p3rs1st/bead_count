@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T14:50:14.414Z",
+  "generatedAt": "2026-08-03T15:14:08.170Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "1692095f7493fc2cc485969912b45af0b40311b327d146b1c7bb76d644d82999"
+      "sha256": "2961431992659fc2db2328d626446e26f84070031548f6438bc894074551e09b"
     },
     {
       "file": "App.tsx",
-      "sha256": "124770a8809783d657cf91764631500e76f5e8de7b346f63dd033e56f35c19c8"
+      "sha256": "af489d9e5244d4b898057e5369f991079979a8af5a3569959bcbe09c03804688"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -27,9 +27,9 @@
       "letterSpacingUsed": false
     },
     "palette": {
-      "uniqueHexColors": 63,
+      "uniqueHexColors": 64,
       "familyCounts": {
-        "neutral": 29,
+        "neutral": 30,
         "green": 6,
         "blue": 16,
         "red": 3,
@@ -50,7 +50,8 @@
       "buttons and tabs keep explicit minHeight touch targets",
       "high-frequency inventory buttons and chips expose pressed visual feedback",
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
-      "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color"
+      "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
+      "pattern action buttons expose pressed visual feedback without changing busy-disabled state"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",

@@ -4764,7 +4764,12 @@ export default function App() {
                         ) : null}
                         <View style={styles.patternActions}>
                           <Pressable
-                            style={[styles.smallButton, styles.patternActionButton, isInspectDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              styles.patternActionButton,
+                              pressed && !isInspectDisabled && styles.smallButtonPressed,
+                              isInspectDisabled && styles.disabledButton,
+                            ]}
                             disabled={isInspectDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isInspectDisabled, busy: isBusy }}
@@ -4774,7 +4779,12 @@ export default function App() {
                             <Text style={[styles.smallButtonText, isInspectDisabled && styles.disabledButtonText]}>{patternInspectActionText}</Text>
                           </Pressable>
                           <Pressable
-                            style={[styles.smallButton, styles.patternActionButton, isZoomDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              styles.patternActionButton,
+                              pressed && !isZoomDisabled && styles.smallButtonPressed,
+                              isZoomDisabled && styles.disabledButton,
+                            ]}
                             disabled={isZoomDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isZoomDisabled, busy: isBusy }}
@@ -4784,7 +4794,12 @@ export default function App() {
                             <Text style={[styles.smallButtonText, isZoomDisabled && styles.disabledButtonText]}>{patternZoomActionText}</Text>
                           </Pressable>
                           <Pressable
-                            style={[styles.smallButton, styles.patternActionButton, isRerunRecognitionDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              styles.patternActionButton,
+                              pressed && !isRerunRecognitionDisabled && styles.smallButtonPressed,
+                              isRerunRecognitionDisabled && styles.disabledButton,
+                            ]}
                             disabled={isRerunRecognitionDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRerunRecognitionDisabled, busy: isBusy }}
@@ -4794,7 +4809,12 @@ export default function App() {
                             <Text style={[styles.smallButtonText, isRerunRecognitionDisabled && styles.disabledButtonText]}>{patternRerunActionText}</Text>
                           </Pressable>
                           <Pressable
-                            style={[styles.smallButton, styles.patternActionButton, isDeductDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              styles.patternActionButton,
+                              pressed && !isDeductDisabled && styles.smallButtonPressed,
+                              isDeductDisabled && styles.disabledButton,
+                            ]}
                             disabled={isDeductDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isDeductDisabled, busy: isBusy }}
@@ -4804,7 +4824,12 @@ export default function App() {
                             <Text style={[styles.smallButtonText, isDeductDisabled && styles.disabledButtonText]}>{patternDeductActionText}</Text>
                           </Pressable>
                           <Pressable
-                            style={[styles.smallButton, styles.patternActionButton, isRollbackDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              styles.patternActionButton,
+                              pressed && !isRollbackDisabled && styles.smallButtonPressed,
+                              isRollbackDisabled && styles.disabledButton,
+                            ]}
                             disabled={isRollbackDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRollbackDisabled, busy: isBusy }}
@@ -4814,7 +4839,12 @@ export default function App() {
                             <Text style={[styles.smallButtonText, isRollbackDisabled && styles.disabledButtonText]}>{patternRollbackActionText}</Text>
                           </Pressable>
                           <Pressable
-                            style={[styles.smallButton, styles.patternActionButton, isPatternExportDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              styles.patternActionButton,
+                              pressed && !isPatternExportDisabled && styles.smallButtonPressed,
+                              isPatternExportDisabled && styles.disabledButton,
+                            ]}
                             disabled={isPatternExportDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternExportDisabled, busy: isBusy }}
@@ -4824,7 +4854,12 @@ export default function App() {
                             <Text style={[styles.smallButtonText, isPatternExportDisabled && styles.disabledButtonText]}>{patternExportActionText}</Text>
                           </Pressable>
                           <Pressable
-                            style={[styles.dangerSmallButton, styles.patternActionButton, isPatternDeleteDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.dangerSmallButton,
+                              styles.patternActionButton,
+                              pressed && !isPatternDeleteDisabled && styles.dangerSmallButtonPressed,
+                              isPatternDeleteDisabled && styles.disabledButton,
+                            ]}
                             disabled={isPatternDeleteDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternDeleteDisabled, busy: isBusy }}
@@ -6544,6 +6579,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 10,
   },
+  smallButtonPressed: {
+    borderColor: '#1565C0',
+    backgroundColor: '#F0F6FF',
+  },
   patternActionButton: {
     minWidth: 0,
     flexBasis: 74,
@@ -6618,6 +6657,10 @@ const styles = StyleSheet.create({
     borderColor: '#C62828',
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 10,
+  },
+  dangerSmallButtonPressed: {
+    borderColor: '#B42318',
+    backgroundColor: '#FFF1F0',
   },
   dangerSmallButtonText: {
     color: '#C62828',

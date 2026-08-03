@@ -81,9 +81,9 @@ const expectedTypography = {
   letterSpacingUsed: false,
 } as const;
 const expectedPalette = {
-  uniqueHexColors: 63,
+  uniqueHexColors: 64,
   familyCounts: {
-    neutral: 29,
+    neutral: 30,
     green: 6,
     blue: 16,
     red: 3,
@@ -134,6 +134,15 @@ const requiredStyleSnippets = [
       "inventoryCellPressed: {\n    borderColor: '#1565C0',\n    opacity: 0.88",
       "pressed && !isAccountMainDisabled && styles.accountMainPressed",
       "accountMainPressed: {\n    backgroundColor: '#F0F6FF'",
+    ],
+  },
+  {
+    id: "pattern-action-touch-feedback",
+    snippets: [
+      "pressed && !isInspectDisabled && styles.smallButtonPressed",
+      "pressed && !isPatternDeleteDisabled && styles.dangerSmallButtonPressed",
+      "smallButtonPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'",
+      "dangerSmallButtonPressed: {\n    borderColor: '#B42318',\n    backgroundColor: '#FFF1F0'",
     ],
   },
   {
@@ -243,6 +252,7 @@ const report = {
       "high-frequency inventory buttons and chips expose pressed visual feedback",
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
+      "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",
