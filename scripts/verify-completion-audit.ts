@@ -915,6 +915,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "numeric count inputs select existing text on focus for quick replacement",
   "user-provided names keep typed capitalization and disable autocorrect",
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
+  "search key submits close color-code suggestions or dismiss list-search keyboards",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4691,6 +4692,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     label: string;
     onSubmitEditing: string;
   }>;
+  searchSubmitBehavior: {
+    colorCodeInputAction: string;
+    listSearchAction: string;
+    listSearchInputLabels: string[];
+  };
   assertions: string[];
   limitation: string;
 };
@@ -8614,6 +8620,15 @@ assert.deepEqual(
     { label: "新账号名称", onSubmitEditing: "addAccount" },
   ],
   "TextInput disabled-state consistency report must pin mobile keyboard submit shortcuts",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.searchSubmitBehavior,
+  {
+    colorCodeInputAction: "closeSuggestions",
+    listSearchAction: "dismissKeyboard",
+    listSearchInputLabels: ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"],
+  },
+  "TextInput disabled-state consistency report must pin mobile search-key submit behavior",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,

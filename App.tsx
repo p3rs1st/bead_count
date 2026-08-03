@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import {
   ActivityIndicator,
   Image,
+  Keyboard,
   Modal,
   Platform,
   Pressable,
@@ -1525,6 +1526,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
         autoCapitalize="characters"
         keyboardType={colorCodeKeyboard}
         returnKeyType="search"
+        onSubmitEditing={onBlur}
       />
       {focused && !disabled ? (
         <View style={styles.dropdownPanel}>
@@ -1541,6 +1543,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
             autoCapitalize="characters"
             keyboardType={colorCodeKeyboard}
             returnKeyType="search"
+            onSubmitEditing={onBlur}
           />
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
             {suggestions.length ? suggestions.map((option) => (
@@ -4389,6 +4392,7 @@ export default function App() {
                   autoCapitalize="characters"
                   autoCorrect={false}
                   returnKeyType="search"
+                  onSubmitEditing={Keyboard.dismiss}
                 />
                 <Pressable
                   style={[styles.compactSecondaryButton, isInventorySearchClearDisabled && styles.disabledButton]}
@@ -4594,6 +4598,7 @@ export default function App() {
                   autoCapitalize="characters"
                   autoCorrect={false}
                   returnKeyType="search"
+                  onSubmitEditing={Keyboard.dismiss}
                 />
                 <Pressable
                   style={[styles.compactSecondaryButton, isPatternSearchClearDisabled && styles.disabledButton]}
@@ -4950,6 +4955,7 @@ export default function App() {
                 autoCapitalize="characters"
                 autoCorrect={false}
                 returnKeyType="search"
+                onSubmitEditing={Keyboard.dismiss}
               />
               <Pressable
                 style={[styles.compactSecondaryButton, isAccountSearchClearDisabled && styles.disabledButton]}

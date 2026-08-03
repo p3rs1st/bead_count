@@ -39,6 +39,12 @@ type SubmitShortcut = {
   onSubmitEditing: string;
 };
 
+type SearchSubmitBehavior = {
+  colorCodeInputAction: "closeSuggestions";
+  listSearchAction: "dismissKeyboard";
+  listSearchInputLabels: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -57,6 +63,7 @@ const expectedSubmitShortcuts = [
   { label: "重命名账号名称", onSubmitEditing: "saveRenameAccount" },
   { label: "新账号名称", onSubmitEditing: "addAccount" },
 ] as const;
+const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
 
@@ -193,6 +200,7 @@ assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCod
 assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown must stay closed while disabled");
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
+assert(appSource.includes("  Keyboard,\n  Modal,"), "search inputs must import Keyboard so search submit can dismiss the keyboard");
 assert.equal(
   (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
   expectedColorCodeKeyboardInputCount,
@@ -218,9 +226,21 @@ assert(batchCodeInputBlock.includes('autoCapitalize="characters"'), "batch color
 assert(batchCodeInputBlock.includes("autoCorrect={false}"), "batch color-list input must disable autocorrect for bead codes");
 assert(batchCodeInputBlock.includes("multiline"), "batch color-list input must remain multiline");
 assert(batchCodeInputBlock.includes('returnKeyType="done"'), "batch color-list input must keep a done return key");
+assert.equal(
+  (appSource.match(/onSubmitEditing=\{onBlur\}/gu) ?? []).length,
+  expectedColorCodeKeyboardInputCount,
+  "ColorCodeInput search submits must close suggestions through onBlur",
+);
 for (const label of expectedNumericKeyboardInputLabels) {
   const numericInputBlock = findTextInputBlockByLabel(label).block;
   assert(numericInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus`);
+}
+for (const label of expectedListSearchInputLabels) {
+  const searchInputBlock = findTextInputBlockByLabel(label).block;
+  assert(
+    searchInputBlock.includes("onSubmitEditing={Keyboard.dismiss}"),
+    `${label} must dismiss the mobile keyboard on search submit`,
+  );
 }
 for (const label of expectedNameInputLabels) {
   const nameInputBlock = findTextInputBlockByLabel(label).block;
@@ -253,6 +273,11 @@ const nameInputErgonomics: NameInputErgonomics = {
   autoCorrect: false,
 };
 const submitShortcuts: SubmitShortcut[] = expectedSubmitShortcuts.map((shortcut) => ({ ...shortcut }));
+const searchSubmitBehavior: SearchSubmitBehavior = {
+  colorCodeInputAction: "closeSuggestions",
+  listSearchAction: "dismissKeyboard",
+  listSearchInputLabels: [...expectedListSearchInputLabels],
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -285,6 +310,7 @@ const report = {
   numericInputErgonomics,
   nameInputErgonomics,
   submitShortcuts,
+  searchSubmitBehavior,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -299,6 +325,7 @@ const report = {
     "numeric count inputs select existing text on focus for quick replacement",
     "user-provided names keep typed capitalization and disable autocorrect",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
+    "search key submits close color-code suggestions or dismiss list-search keyboards",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
