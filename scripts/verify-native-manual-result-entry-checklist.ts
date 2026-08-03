@@ -895,3 +895,7 @@ console.log(`Native manual result-entry checklist generated: ${cases.length} cas
 console.log(`Native rerun gate: ${nativeRerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`);
 console.log(`Native rerun gate reason: ${nativeRerunGate.reason}`);
+console.log("Acceptable new native target signals:");
+for (const signal of nativeRerunGate.acceptableNewSignals) {
+  console.log(`- ${signal}`);
+}

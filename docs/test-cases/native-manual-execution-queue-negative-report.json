@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T02:30:58.998Z",
+  "generatedAt": "2026-08-03T02:38:53.929Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "18ed5339794c9811b8b5a30aa45cb4a2f0ef7563cef685664d5ab9da12aa66ad"
+      "sha256": "c83e39fd17041e58e040fa2b55c903f610c63900c5b4186c822702f742a22067"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "2301c039dd94b493468caae094af54a829473a43f67ae2acd160bce02150671e"
+      "sha256": "ed0dbace09dd7a034db3abfeae2cef881b88c4e3b3957265ace7d2e05553da0a"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "6b7862a7f58e2559858dda512a0e90651b3e12e873a35f334d6808ad7caf1f5e"
+      "sha256": "cea335e415522c3d75d50e745acf4e0d923c172fa179d53945ca39daa6b5d056"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "ecf96e9d8387eaf291ff86883beb2fd5afcfc9140aa78a15d2a3be2650503583"
+      "sha256": "9dde478f0060418914de472fbdcac067e10ea3a84f9917ba7b818233697d6df0"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "76671ddee179c2740ee81e58ea9bbdd07d7e6935f8a07dfce87622e2a3a7c70f"
+      "sha256": "df6e4c12c2181e751f1c80624944bd7d1ff0b848fc543439af85d515268e2e39"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -53,6 +53,10 @@
       "Native rerun gate: blocked_until_new_native_target_signal",
       "Repeat blocked native attempts: false",
       "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Acceptable new native target signals:",
+      "- An adb device reports state=device and can launch the app UI.",
+      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
       "Native manual execution queue generated: 8 cases, 31 capture commands, checklist docs/test-cases/native-manual-execution-queue.md."
     ],
     "stderrTail": []
@@ -75,7 +79,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:518:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:478:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1114:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1118:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -89,12 +93,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "76671ddee179c2740ee81e58ea9bbdd07d7e6935f8a07dfce87622e2a3a7c70f",
+    "queueReport": "df6e4c12c2181e751f1c80624944bd7d1ff0b848fc543439af85d515268e2e39",
     "queueChecklist": "ae0685710586b7aab3aaa8bf08f227d47b4a0423a4f18b625ac4b1f38f18a58d",
     "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
-    "draftReport": "2301c039dd94b493468caae094af54a829473a43f67ae2acd160bce02150671e",
-    "evidenceGapsReport": "6b7862a7f58e2559858dda512a0e90651b3e12e873a35f334d6808ad7caf1f5e",
-    "handoffReport": "ecf96e9d8387eaf291ff86883beb2fd5afcfc9140aa78a15d2a3be2650503583"
+    "draftReport": "ed0dbace09dd7a034db3abfeae2cef881b88c4e3b3957265ace7d2e05553da0a",
+    "evidenceGapsReport": "cea335e415522c3d75d50e745acf4e0d923c172fa179d53945ca39daa6b5d056",
+    "handoffReport": "9dde478f0060418914de472fbdcac067e10ea3a84f9917ba7b818233697d6df0"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

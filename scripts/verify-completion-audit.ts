@@ -256,6 +256,40 @@ const collectNativeRerunGateOutputFiles = (relativeRoot: string): string[] => {
   }
   return files.sort();
 };
+type NativeRerunGateStdoutTailGap = {
+  file: string;
+  path: string;
+  missing: string[];
+};
+const collectNativeRerunGateStdoutTailGaps = (
+  value: unknown,
+  file: string,
+  requiredLines: string[],
+  valuePath = "",
+): NativeRerunGateStdoutTailGap[] => {
+  if (Array.isArray(value)) {
+    const gaps = value.flatMap((item, index) =>
+      collectNativeRerunGateStdoutTailGaps(item, file, requiredLines, `${valuePath}[${index}]`),
+    );
+    if (
+      valuePath.endsWith("stdoutTail") &&
+      value.some((item) => typeof item === "string" && item.includes("Native rerun gate:"))
+    ) {
+      const stringItems = value.filter((item): item is string => typeof item === "string");
+      const missing = requiredLines.filter((line) => !stringItems.includes(line));
+      if (missing.length > 0) {
+        return [...gaps, { file, path: valuePath, missing }];
+      }
+    }
+    return gaps;
+  }
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) =>
+      collectNativeRerunGateStdoutTailGaps(item, file, requiredLines, valuePath ? `${valuePath}.${key}` : key),
+    );
+  }
+  return [];
+};
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -9265,6 +9299,20 @@ assert(
     nativeRerunGateOutputFiles.includes("docs/test-cases/native-manual-runbook.md") &&
     nativeRerunGateOutputFiles.includes("scripts/capture-native-case-evidence.ts"),
   "native rerun gate output scan must cover representative script, runbook, and case capture entry points",
+);
+const nativeRerunGateStdoutTailGaps = readdirSync(ARTIFACT_DIR)
+  .filter((entry) => entry.endsWith(".json"))
+  .flatMap((entry) => {
+    const relativePath = path.join("docs", "test-cases", entry);
+    return collectNativeRerunGateStdoutTailGaps(parseJsonArtifact(relativePath), relativePath, [
+      "Acceptable new native target signals:",
+      ...nativeUnblockerReport.rerunGate.acceptableNewSignals.map((signal) => `- ${signal}`),
+    ]);
+  });
+assert.deepEqual(
+  nativeRerunGateStdoutTailGaps,
+  [],
+  "saved stdoutTail evidence with native rerun gates must include acceptable new native target signals",
 );
 assertSourceSnapshotsCurrent(
   "native device evidence report",
@@ -20266,6 +20314,7 @@ const report = {
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerRerunGate: nativeUnblockerReport.rerunGate,
     nativeRerunGateOutputFiles,
+    nativeRerunGateStdoutTailGapCount: nativeRerunGateStdoutTailGaps.length,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
