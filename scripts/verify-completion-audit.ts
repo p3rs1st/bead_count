@@ -4781,6 +4781,7 @@ const expectedDesignSystemStableDimensions = [
   "confirmation dialogs cap long user-provided names while preserving action button access",
   "full-screen zoom headers cap long pattern names while preserving close button access",
   "pattern detail bead rows cap long color labels while preserving count and edit controls",
+  "data summary values stay single-line and font-fit inside compact overview cells",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

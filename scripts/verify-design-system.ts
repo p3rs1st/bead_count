@@ -155,6 +155,8 @@ const requiredStyleSnippets = [
       "style={bead.missing ? styles.detailStockWarningText : styles.detailStockText} numberOfLines={2}",
       "style={styles.count} numberOfLines={1} adjustsFontSizeToFit>{bead.count}</Text>",
       "detailRowActions: {\n    flexShrink: 0",
+      "style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit",
+      "dataSummaryValue: {\n    flexShrink: 1",
     ],
   },
   {
@@ -333,6 +335,7 @@ const report = {
       "confirmation dialogs cap long user-provided names while preserving action button access",
       "full-screen zoom headers cap long pattern names while preserving close button access",
       "pattern detail bead rows cap long color labels while preserving count and edit controls",
+      "data summary values stay single-line and font-fit inside compact overview cells",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

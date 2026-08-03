@@ -5009,25 +5009,25 @@ export default function App() {
               <View style={styles.dataSummaryGrid}>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>库存规模</Text>
-                  <Text style={styles.dataSummaryValue}>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryInventoryText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>图纸用量</Text>
-                  <Text style={styles.dataSummaryValue}>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryPatternUsageText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>图纸状态</Text>
-                  <Text style={styles.dataSummaryValue}>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryPatternStatusText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>低库存</Text>
-                  <Text style={styles.dataSummaryValue}>
+                  <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit>
                     {dataSummaryLowStockText}
                   </Text>
                   <Pressable
@@ -6500,6 +6500,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   dataSummaryValue: {
+    flexShrink: 1,
     marginTop: 3,
     color: '#1C242C',
     fontSize: 14,
