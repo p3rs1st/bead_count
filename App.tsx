@@ -3940,8 +3940,8 @@ export default function App() {
           accessibilityLiveRegion="polite"
         >
           <View style={styles.noticeContent}>
-            <Text style={styles.noticeTitle}>{notice.title}</Text>
-            {notice.message ? <Text style={styles.noticeMessage}>{notice.message}</Text> : null}
+            <Text style={styles.noticeTitle} numberOfLines={1} adjustsFontSizeToFit>{notice.title}</Text>
+            {notice.message ? <Text style={styles.noticeMessage} numberOfLines={2}>{notice.message}</Text> : null}
           </View>
           <Pressable
             accessibilityRole="button"
@@ -6060,19 +6060,23 @@ const styles = StyleSheet.create({
   },
   noticeContent: {
     flex: 1,
+    minWidth: 0,
     gap: 2,
   },
   noticeTitle: {
+    flexShrink: 1,
     color: '#1C242C',
     fontSize: 14,
     fontWeight: '700',
   },
   noticeMessage: {
+    flexShrink: 1,
     color: '#52616F',
     fontSize: 12,
     lineHeight: 17,
   },
   noticeCloseButton: {
+    flexShrink: 0,
     minHeight: 34,
     justifyContent: 'center',
     borderRadius: 8,

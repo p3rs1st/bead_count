@@ -137,6 +137,10 @@ const requiredStyleSnippets = [
       "patternBody: {\n    flex: 1,\n    minWidth: 0",
       "dataSummaryItem: {\n    flex: 1,\n    minWidth: 0",
       "accountTitleRow: {\n    minHeight: 22,\n    flexDirection: 'row',\n    alignItems: 'center',\n    justifyContent: 'space-between',\n    gap: 10,\n    minWidth: 0",
+      "style={styles.noticeTitle} numberOfLines={1} adjustsFontSizeToFit>{notice.title}</Text>",
+      "style={styles.noticeMessage} numberOfLines={2}>{notice.message}</Text>",
+      "noticeContent: {\n    flex: 1,\n    minWidth: 0",
+      "noticeCloseButton: {\n    flexShrink: 0",
     ],
   },
   {
@@ -311,6 +315,7 @@ const report = {
       "shared button, chip, and tab labels center and shrink text inside stable touch targets",
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
       "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
+      "operation notices cap long text while preserving the dismiss button hit target",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

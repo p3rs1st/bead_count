@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T17:10:56.405Z",
+  "generatedAt": "2026-08-03T17:24:20.009Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "05cc231d45241ff1d45daff2e33edaf32ea274dc70f0d1f46d44bc7f95b228ed"
+      "sha256": "6fa52bcb60ed597304ea17df4051acb6a1f4001d16898da8c7438f6dd1b77069"
     },
     {
       "file": "App.tsx",
-      "sha256": "41d56bffa0dbdb0ae211f65d217cd079946eb2a5bac7c83ed4799365bcf94f3c"
+      "sha256": "d28bab9ee34e161f5f78a9e1af584cfd6cb5ec570ab816cc71ef5a29ab500d6b"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -56,7 +56,8 @@
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
       "shared button, chip, and tab labels center and shrink text inside stable touch targets",
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
-      "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow"
+      "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
+      "operation notices cap long text while preserving the dismiss button hit target"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",
