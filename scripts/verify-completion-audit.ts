@@ -1658,6 +1658,7 @@ const expectedNativeFixtureStagingSourceSnapshotFiles = [
 const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
   "scripts/prepare-native-app-launch.ts",
   "docs/test-cases/native-direct-build-attempt-report.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeDirectBuildAttemptSourceSnapshotFiles = [
   "scripts/verify-native-direct-build-attempt.ts",
@@ -6476,6 +6477,7 @@ const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-ap
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "blocked" | "launched";
+  rerunGate: NativeRerunGate;
   apk: {
     path: string;
     source: string;
@@ -9382,6 +9384,16 @@ assert.deepEqual(
   nativeAppLaunchPrepReport.apk.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "native app launch prep APK fingerprint must match manual plan app source fingerprint",
+);
+assert.deepEqual(
+  nativeAppLaunchPrepReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native app launch prep rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeAppLaunchPrepReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native app launch prep report must preserve the blocked native rerun gate",
 );
 assert(nativeAppLaunchPrepReport.evidenceArtifacts.adbDevices, "native app launch prep must save adb devices output");
 assert.equal(

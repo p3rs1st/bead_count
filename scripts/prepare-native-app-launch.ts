@@ -51,11 +51,26 @@ type DirectBuildReport = {
   };
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 type NativeAppLaunchPrepReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
   passed: boolean;
   status: "blocked" | "launched";
+  rerunGate: NativeRerunGate;
   apk: {
     path: string;
     source: "APK_PATH" | "native-direct-build-attempt-report";
@@ -99,6 +114,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const DIRECT_BUILD_REPORT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
+const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
@@ -107,6 +123,7 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 const sourceSnapshotPaths = [
   "scripts/prepare-native-app-launch.ts",
   "docs/test-cases/native-direct-build-attempt-report.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
@@ -299,8 +316,21 @@ const pngIsSubstantive = (artifact?: PngArtifact) =>
   Boolean(artifact?.present && artifact.validPng && artifact.bytes > 1024 && (artifact.width ?? 0) > 0 && (artifact.height ?? 0) > 0);
 
 assert(existsSync(DIRECT_BUILD_REPORT_PATH), "native-direct-build-attempt-report.json is missing");
+assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
 const directBuildReport = readJson<DirectBuildReport>(DIRECT_BUILD_REPORT_PATH);
+const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
 assert.equal(directBuildReport.passed, true, "native direct build report must pass before app launch prep");
+assert.equal(nativeUnblockerReport.passed, true, "native app launch prep requires a passing native unblocker report");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native app launch prep must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native app launch prep requires a rerun gate reason that forbids repeated blocked native attempts",
+);
 const reportedApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
 assert(reportedApk?.path, "native direct build report must expose a debug APK path");
 assert.equal(reportedApk.applicationId, PACKAGE_NAME, "native direct build report application id changed unexpectedly");
@@ -330,6 +360,7 @@ const baseReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
+  rerunGate: nativeRerunGate,
   apk: {
     path: apkPath,
     source: apkSource,
@@ -447,6 +478,12 @@ assert.equal(report.adb.adbExists, true, "native app launch prep must find adb")
 assert.equal(report.app.packageName, PACKAGE_NAME, "native app launch prep package changed unexpectedly");
 assert.equal(report.app.mainActivity, MAIN_ACTIVITY, "native app launch prep activity changed unexpectedly");
 assert(report.evidenceArtifacts.adbDevices, "native app launch prep must save adb devices output");
+assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native app launch prep rerun gate must match native unblocker report");
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native app launch prep report must preserve the blocked native rerun gate",
+);
 assert.equal(report.manualCasesStillRequired, true, "native app launch prep must not replace manual native cases");
 assert(
   /does not execute native picker/.test(report.limitation) && /must not be treated as completion evidence/.test(report.limitation),
@@ -462,4 +499,7 @@ if (report.status === "launched") {
 }
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native rerun gate: ${report.rerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
 console.log(`Native app launch prep generated: ${report.assessment.result}.`);
