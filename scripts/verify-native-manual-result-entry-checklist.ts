@@ -770,6 +770,8 @@ const markdownLines = [
   `Native rerun gate: ${nativeRerunGate.status}`,
   `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
   `Native rerun gate reason: ${nativeRerunGate.reason}`,
+  "Acceptable new native target signals:",
+  ...nativeRerunGate.acceptableNewSignals.map((signal) => `- ${signal}`),
   `Completion evidence: ${completionBoundary.isCompletionEvidence ? "yes" : "no"}`,
   `Completion boundary: ${completionBoundary.blockedUntil}`,
   `Current app source fingerprint: ${currentAppSourceFingerprintValue}`,

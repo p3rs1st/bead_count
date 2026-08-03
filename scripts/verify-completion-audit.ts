@@ -16486,8 +16486,11 @@ assert(
     nativeManualResultEntryChecklistText.includes(
       `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ) &&
-    nativeManualResultEntryChecklistText.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`),
-  "native manual result-entry checklist markdown must surface the native rerun gate",
+    nativeManualResultEntryChecklistText.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`) &&
+    nativeUnblockerReport.rerunGate.acceptableNewSignals.every((signal) =>
+      nativeManualResultEntryChecklistText.includes(`- ${signal}`),
+    ),
+  "native manual result-entry checklist markdown must surface the native rerun gate and acceptable new target signals",
 );
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.appSourceFingerprint,
