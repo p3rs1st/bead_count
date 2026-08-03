@@ -32,6 +32,7 @@ type NameInputErgonomics = {
   inputLabels: string[];
   autoCapitalize: "none";
   autoCorrect: false;
+  selectTextOnFocus: true;
 };
 
 type SubmitShortcut = {
@@ -259,6 +260,7 @@ for (const label of expectedNameInputLabels) {
   const nameInputBlock = findTextInputBlockByLabel(label).block;
   assert(nameInputBlock.includes('autoCapitalize="none"'), `${label} must not auto-capitalize user-provided names`);
   assert(nameInputBlock.includes("autoCorrect={false}"), `${label} must disable autocorrect for user-provided names`);
+  assert(nameInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus for quick replacement`);
 }
 for (const { label, onSubmitEditing } of expectedSubmitShortcuts) {
   const shortcutInputBlock = findTextInputBlockByLabel(label).block;
@@ -284,6 +286,7 @@ const nameInputErgonomics: NameInputErgonomics = {
   inputLabels: [...expectedNameInputLabels],
   autoCapitalize: "none",
   autoCorrect: false,
+  selectTextOnFocus: true,
 };
 const submitShortcuts: SubmitShortcut[] = expectedSubmitShortcuts.map((shortcut) => ({ ...shortcut }));
 const searchSubmitBehavior: SearchSubmitBehavior = {
@@ -341,7 +344,7 @@ const report = {
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
     "numeric count inputs select existing text on focus for quick replacement",
-    "user-provided names keep typed capitalization and disable autocorrect",
+    "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "passive done inputs dismiss the mobile keyboard without triggering another action",

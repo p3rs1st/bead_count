@@ -4614,6 +4614,7 @@ export default function App() {
                 autoCorrect={false}
                 returnKeyType="done"
                 onSubmitEditing={Keyboard.dismiss}
+                selectTextOnFocus
               />
               <Pressable
                 style={({ pressed }) => [
@@ -5224,6 +5225,7 @@ export default function App() {
                           autoCorrect={false}
                           returnKeyType="done"
                           onSubmitEditing={saveRenameAccount}
+                          selectTextOnFocus
                           autoFocus
                         />
                         <Pressable
@@ -5421,6 +5423,7 @@ export default function App() {
                 autoCorrect={false}
                 returnKeyType="done"
                 onSubmitEditing={addAccount}
+                selectTextOnFocus
               />
               <Pressable
                 style={({ pressed }) => [

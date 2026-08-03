@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T16:19:00.660Z",
+  "generatedAt": "2026-08-03T16:32:09.775Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "a1e69ad1fa05bb457fb32ac9ab085b202806a362f5795a1b1a465687417ea0a1"
+      "sha256": "c3be0fe494634ee6d9eafffb8a022ebf7844ef931165ea833c2632c3c4431701"
     },
     {
       "file": "App.tsx",
-      "sha256": "06b4eef45b3b8c61dd9299f742d0c7582c1aa2f0eeab9ddc08816914a7499b68"
+      "sha256": "faf668bf854d89531bdb6a8e011bf73dc9f11cac7676cfaac24475a99ed1db75"
     }
   ],
   "checkedInputCount": 12,
@@ -54,22 +54,22 @@
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4699,
+      "line": 4700,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5124,
+      "line": 5125,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5214,
+      "line": 5215,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5411,
+      "line": 5413,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -155,7 +155,8 @@
       "新账号名称"
     ],
     "autoCapitalize": "none",
-    "autoCorrect": false
+    "autoCorrect": false,
+    "selectTextOnFocus": true
   },
   "submitShortcuts": [
     {
@@ -203,7 +204,7 @@
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
     "numeric count inputs select existing text on focus for quick replacement",
-    "user-provided names keep typed capitalization and disable autocorrect",
+    "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "passive done inputs dismiss the mobile keyboard without triggering another action"

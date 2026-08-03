@@ -920,7 +920,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
   "batch color-list input auto-capitalizes bead codes and disables autocorrect",
   "numeric count inputs select existing text on focus for quick replacement",
-  "user-provided names keep typed capitalization and disable autocorrect",
+  "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
@@ -4695,6 +4695,7 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     inputLabels: string[];
     autoCapitalize: string;
     autoCorrect: boolean;
+    selectTextOnFocus: boolean;
   };
   submitShortcuts: Array<{
     label: string;
@@ -8626,6 +8627,7 @@ assert.deepEqual(
     inputLabels: ["图纸名称", "重命名账号名称", "新账号名称"],
     autoCapitalize: "none",
     autoCorrect: false,
+    selectTextOnFocus: true,
   },
   "TextInput disabled-state consistency report must pin user-provided name keyboard ergonomics",
 );
