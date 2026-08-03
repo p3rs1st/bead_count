@@ -85,6 +85,7 @@ type ObjectiveDeliverable = {
   status: ChecklistItem["status"];
   artifacts: string[];
   commands: string[];
+  gates: PromptArtifactGate[];
   gaps: string[];
   nativeCaseIds?: string[];
   nextActions?: NativeManualNextCaseAction[];
@@ -19723,6 +19724,42 @@ const deliverableRequirementSet = new Set(objectiveDeliverableSource.flatMap((it
 for (const requirement of requiredChecklistRequirements) {
   assert(deliverableRequirementSet.has(requirement), `objective deliverables do not cover checklist requirement: ${requirement}`);
 }
+const completionGatesFor = (status: ChecklistItem["status"], nativeCaseCount: number): PromptArtifactGate[] => {
+  const gates: PromptArtifactGate[] = [
+    {
+      name: "local-audit",
+      status: localAuditReport.passed ? "passed" : "blocked",
+      artifact: "docs/test-cases/local-audit-report.json",
+      command: "npm run test:local-audit",
+      detail: `${localAuditReport.steps.length} prerequisite verification steps recorded`,
+    },
+  ];
+  if (status !== "covered") {
+    gates.push({
+      name: "native-manual-evidence",
+      status: "blocked",
+      artifact: "docs/test-cases/native-manual-execution-queue-report.json",
+      command: "npm run test:native-manual-execution-queue",
+      detail: `${nativeCaseCount} native/manual case(s) still require device or simulator evidence`,
+    });
+    gates.push({
+      name: "completion-audit",
+      status: "blocked",
+      artifact: COMPLETION_AUDIT_REPORT_ARTIFACT,
+      command: "npm run test:completion-audit",
+      detail: "completionAchieved remains false until every mapped requirement is covered",
+    });
+  } else {
+    gates.push({
+      name: "completion-audit",
+      status: "passed",
+      artifact: COMPLETION_AUDIT_REPORT_ARTIFACT,
+      command: "npm run test:completion-audit",
+      detail: "mapped requirements are covered by current repo evidence",
+    });
+  }
+  return gates;
+};
 const objectiveDeliverables: ObjectiveDeliverable[] = objectiveDeliverableSource.map((deliverableSource) => {
   const mappedItems = deliverableSource.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
   const gaps = uniqueStrings(mappedItems.flatMap((item) => (item.gap ? [item.gap] : [])));
@@ -19745,6 +19782,7 @@ const objectiveDeliverables: ObjectiveDeliverable[] = objectiveDeliverableSource
     status,
     artifacts: uniqueStrings(mappedItems.flatMap((item) => item.artifacts)),
     commands: uniqueStrings(mappedItems.flatMap((item) => item.commands)),
+    gates: completionGatesFor(status, nativeCaseIds.length),
     gaps,
     ...(nativeCaseIds.length
       ? {
@@ -19756,12 +19794,41 @@ const objectiveDeliverables: ObjectiveDeliverable[] = objectiveDeliverableSource
 });
 for (const deliverable of objectiveDeliverables) {
   assertTraceabilityEvidenceReady(deliverable.artifacts, deliverable.commands, `${deliverable.id} objective deliverable`);
+  assert(deliverable.gates.some((gate) => gate.name === "local-audit"), `${deliverable.id} objective deliverable must expose the local audit gate`);
+  assert(
+    deliverable.gates.some((gate) => gate.name === "completion-audit"),
+    `${deliverable.id} objective deliverable must expose the completion audit gate`,
+  );
+  for (const gate of deliverable.gates) {
+    assert(gate.name.length > 0, `${deliverable.id} objective deliverable gate name must not be empty`);
+    assertArtifactReadyOrGeneratedByCompletionAudit(gate.artifact, `${deliverable.id} objective deliverable gate`);
+    const scriptName = npmRunScriptName(gate.command);
+    assert(scriptName && packageJson.scripts[scriptName], `${deliverable.id} objective deliverable gate command must be a package script: ${gate.command}`);
+    assert(gate.detail.length > 0, `${deliverable.id} objective deliverable gate detail must not be empty`);
+  }
   if (deliverable.status === "covered") {
     assert.equal(deliverable.nativeCaseIds, undefined, `${deliverable.id} covered deliverable must not expose native cases`);
     assert.equal(deliverable.nextActions, undefined, `${deliverable.id} covered deliverable must not expose native actions`);
+    assert.equal(
+      deliverable.gates.some((gate) => gate.name === "native-manual-evidence"),
+      false,
+      `${deliverable.id} covered deliverable must not expose a native manual blocker gate`,
+    );
+    assert(deliverable.gates.every((gate) => gate.status === "passed"), `${deliverable.id} covered deliverable gates must pass`);
   } else {
     assert(deliverable.gaps.length > 0, `${deliverable.id} unfinished deliverable must expose gaps`);
     assert(deliverable.nativeCaseIds && deliverable.nativeCaseIds.length > 0, `${deliverable.id} unfinished deliverable must expose native cases`);
+    const nativeManualGate = deliverable.gates.find((gate) => gate.name === "native-manual-evidence");
+    assert(nativeManualGate, `${deliverable.id} unfinished deliverable must expose a native manual blocker gate`);
+    assert.equal(nativeManualGate.status, "blocked", `${deliverable.id} native manual gate must remain blocked while native evidence is missing`);
+    assert(
+      nativeManualGate.detail.includes(`${deliverable.nativeCaseIds.length} native/manual case(s)`),
+      `${deliverable.id} native manual gate must name the deliverable native case count`,
+    );
+    assert(
+      deliverable.gates.some((gate) => gate.name === "completion-audit" && gate.status === "blocked"),
+      `${deliverable.id} unfinished deliverable must expose a blocked completion audit gate`,
+    );
     assert.equal(
       deliverable.nextActions?.length,
       deliverable.nativeCaseIds?.length,
@@ -19794,39 +19861,7 @@ const promptToArtifactChecklist: PromptToArtifactChecklistItem[] = objectiveTrac
     .filter((deliverable) => deliverable.sourcePhrases.includes(traceabilityItem.sourceText))
     .map((deliverable) => deliverable.id);
   assert(deliverableIds.length > 0, `${traceabilityItem.sourceText} prompt artifact checklist item must map to a deliverable`);
-  const gates: PromptArtifactGate[] = [
-    {
-      name: "local-audit",
-      status: localAuditReport.passed ? "passed" : "blocked",
-      artifact: "docs/test-cases/local-audit-report.json",
-      command: "npm run test:local-audit",
-      detail: `${localAuditReport.steps.length} prerequisite verification steps recorded`,
-    },
-  ];
-  if (traceabilityItem.status !== "covered") {
-    gates.push({
-      name: "native-manual-evidence",
-      status: "blocked",
-      artifact: "docs/test-cases/native-manual-execution-queue-report.json",
-      command: "npm run test:native-manual-execution-queue",
-      detail: `${traceabilityItem.nativeCaseIds?.length ?? 0} native/manual case(s) still require device or simulator evidence`,
-    });
-    gates.push({
-      name: "completion-audit",
-      status: "blocked",
-      artifact: COMPLETION_AUDIT_REPORT_ARTIFACT,
-      command: "npm run test:completion-audit",
-      detail: "completionAchieved remains false until every mapped requirement is covered",
-    });
-  } else {
-    gates.push({
-      name: "completion-audit",
-      status: "passed",
-      artifact: COMPLETION_AUDIT_REPORT_ARTIFACT,
-      command: "npm run test:completion-audit",
-      detail: "mapped requirements are covered by current repo evidence",
-    });
-  }
+  const gates = completionGatesFor(traceabilityItem.status, traceabilityItem.nativeCaseIds?.length ?? 0);
   return {
     id: `prompt-${String(index + 1).padStart(2, "0")}`,
     promptItem: traceabilityItem.sourceText,
