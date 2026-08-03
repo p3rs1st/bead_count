@@ -22492,6 +22492,133 @@ for (const command of [
 ]) {
   assertKnownExecutionCommand(command, "native manual blocker command summary unique commands");
 }
+const nativeManualBlockerClosureSequencePhaseOrder = [
+  "session-preflight",
+  "capture-evidence",
+  "candidate-readiness",
+  "candidate-apply",
+  "completion-audit",
+] as const;
+const nativeManualBlockerClosureSequenceRows = nativeManualBlockerClosureAudit.blockers.map((blocker) => ({
+  requirement: blocker.requirement,
+  gateClosed: blocker.gateClosed,
+  phaseCount: nativeManualBlockerClosureSequencePhaseOrder.length,
+  phases: [
+    {
+      phase: "session-preflight",
+      status: blocker.closureGates.sessionPreflightReady ? "ready" : "blocked",
+      command: nativeManualSessionPreflightGateAudit.preflightCommand,
+      blockingSignal: "session_preflight_gate_closed",
+      detail: nativeManualSessionPreflightGateAudit.status,
+    },
+    {
+      phase: "capture-evidence",
+      status: blocker.closureGates.captureArtifactsReady ? "ready" : "blocked",
+      commands: blocker.nextCaptureCommands,
+      blockingSignal: "capture_artifacts_missing",
+      missingCaptureArtifactCount: blocker.missingCaptureArtifactCount,
+    },
+    {
+      phase: "candidate-readiness",
+      status: blocker.closureGates.candidateReadyForApply ? "ready" : "blocked",
+      commands: blocker.candidateReadinessCommands,
+      blockingSignal: "candidate_not_ready_for_apply",
+      candidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    },
+    {
+      phase: "candidate-apply",
+      status: blocker.closureGates.candidateApplied ? "ready" : "blocked",
+      commands: blocker.candidateApplyCommands,
+      blockingSignal: "candidate_not_applied",
+      target: "docs/test-cases/manual-native-results.json",
+    },
+    {
+      phase: "completion-audit",
+      status: blockerCount === 0 ? "ready" : "blocked",
+      command: "npm run test:completion-audit",
+      blockingSignal: "manual_cases_still_required",
+      detail: "completionAchieved remains false until every blocker is covered",
+    },
+  ],
+}));
+const nativeManualBlockerClosureSequenceSummary = {
+  blockerCount: nativeManualBlockerClosureAudit.blockerCount,
+  phaseOrder: [...nativeManualBlockerClosureSequencePhaseOrder],
+  phaseCount: nativeManualBlockerClosureSequencePhaseOrder.length,
+  rowCount: nativeManualBlockerClosureSequenceRows.length,
+  blockedPhaseReferenceCount: nativeManualBlockerClosureSequenceRows.reduce(
+    (total, row) => total + row.phases.filter((phase) => phase.status === "blocked").length,
+    0,
+  ),
+  rows: nativeManualBlockerClosureSequenceRows,
+};
+assert.deepEqual(
+  nativeManualBlockerClosureSequenceSummary.rows.map((row) => row.requirement),
+  nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
+  "native manual blocker closure sequence summary must preserve closure blocker order",
+);
+assert.equal(
+  nativeManualBlockerClosureSequenceSummary.rowCount,
+  nativeManualBlockerClosureSequenceSummary.blockerCount,
+  "native manual blocker closure sequence summary row count must mirror blocker count",
+);
+assert.equal(
+  nativeManualBlockerClosureSequenceSummary.blockedPhaseReferenceCount,
+  nativeManualBlockerClosureSequenceSummary.rowCount * nativeManualBlockerClosureSequenceSummary.phaseCount,
+  "native manual blocker closure sequence summary must keep every phase blocked before native/manual completion",
+);
+for (const row of nativeManualBlockerClosureSequenceSummary.rows) {
+  const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);
+  assert(closureItem, `${row.requirement} closure sequence references unknown closure blocker`);
+  assert.equal(row.gateClosed, true, `${row.requirement} closure sequence must remain gated before completion`);
+  assert.equal(row.phaseCount, nativeManualBlockerClosureSequencePhaseOrder.length, `${row.requirement} closure sequence phase count mismatch`);
+  assert.deepEqual(
+    row.phases.map((phase) => phase.phase),
+    [...nativeManualBlockerClosureSequencePhaseOrder],
+    `${row.requirement} closure sequence phase order changed unexpectedly`,
+  );
+  assert.deepEqual(
+    row.phases.map((phase) => phase.status),
+    row.phases.map(() => "blocked"),
+    `${row.requirement} closure sequence must not claim ready phases before native/manual completion`,
+  );
+  const capturePhase = row.phases.find((phase) => phase.phase === "capture-evidence");
+  assert(capturePhase && "commands" in capturePhase, `${row.requirement} closure sequence must include capture commands`);
+  assert.deepEqual(
+    capturePhase.commands,
+    closureItem.nextCaptureCommands,
+    `${row.requirement} closure sequence capture commands mismatch`,
+  );
+  assert.equal(
+    capturePhase.missingCaptureArtifactCount,
+    closureItem.missingCaptureArtifactCount,
+    `${row.requirement} closure sequence missing capture artifact count mismatch`,
+  );
+  const readinessPhase = row.phases.find((phase) => phase.phase === "candidate-readiness");
+  const applyPhase = row.phases.find((phase) => phase.phase === "candidate-apply");
+  assert(readinessPhase && "commands" in readinessPhase, `${row.requirement} closure sequence must include readiness commands`);
+  assert(applyPhase && "commands" in applyPhase, `${row.requirement} closure sequence must include apply commands`);
+  assert.deepEqual(
+    readinessPhase.commands,
+    closureItem.candidateReadinessCommands,
+    `${row.requirement} closure sequence readiness commands mismatch`,
+  );
+  assert.deepEqual(
+    applyPhase.commands,
+    closureItem.candidateApplyCommands,
+    `${row.requirement} closure sequence apply commands mismatch`,
+  );
+  for (const phase of row.phases) {
+    if ("command" in phase && typeof phase.command === "string") {
+      assertKnownExecutionCommand(phase.command, `${row.requirement} closure sequence phase`);
+    }
+    if ("commands" in phase && Array.isArray(phase.commands)) {
+      for (const command of phase.commands) {
+        assertKnownExecutionCommand(command, `${row.requirement} closure sequence phase`);
+      }
+    }
+  }
+}
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -22560,6 +22687,7 @@ const completionEvidenceBoundaryAudit = {
     closedBlockerCategoryBreakdown: nativeManualClosedBlockerCategoryBreakdown,
   },
   blockerCommandSummary: nativeManualBlockerCommandSummary,
+  blockerClosureSequenceSummary: nativeManualBlockerClosureSequenceSummary,
   evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   defaultCompletedCandidate: {
     path: nativeManualCleanStateReport.defaultCandidate.path,
@@ -23065,6 +23193,16 @@ assert.deepEqual(
   completionEvidenceBoundaryAudit.blockerCommandSummary.rows.map((row) => row.requirement),
   nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
   "completion evidence boundary audit blocker command summary must preserve closure blocker order",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.blockerClosureSequenceSummary,
+  nativeManualBlockerClosureSequenceSummary,
+  "completion evidence boundary audit must expose blocker closure sequence summary",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.phaseOrder,
+  [...nativeManualBlockerClosureSequencePhaseOrder],
+  "completion evidence boundary audit blocker closure sequence must preserve phase order",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,

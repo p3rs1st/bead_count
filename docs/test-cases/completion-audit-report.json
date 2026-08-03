@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:53:55.982Z",
+  "generatedAt": "2026-08-03T05:56:54.602Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f569e4566c9ec2b6b42f28a4e50a4d27bec2f9fe6d3238fe2ad34e05b437d34c"
+      "sha256": "98d93625ec359aace0337beb5c04962e429c1294681a53670d3b462b3bef5b96"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "0c5ae3ad71e81a150ffd60ca218cc5b0cad8fba5a421c32ca1d30447a72246c3"
+      "sha256": "091712e46cff29d24089324fa25aacacbcdb3d1f9b4660f48b98985acfb9c9dd"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "d773bb4aed7b88e8f2f66b5b8a0bc2b3561f9dc2de37b1ca7ecc72986533918a"
+      "sha256": "e61739a12f0ea700e5a29ee5a5060b214d755412f53ac47b90895b9a9c8dc66f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7013,6 +7013,491 @@
             "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
           ],
           "commandReferenceCount": 10
+        }
+      ]
+    },
+    "blockerClosureSequenceSummary": {
+      "blockerCount": 9,
+      "phaseOrder": [
+        "session-preflight",
+        "capture-evidence",
+        "candidate-readiness",
+        "candidate-apply",
+        "completion-audit"
+      ],
+      "phaseCount": 5,
+      "rowCount": 9,
+      "blockedPhaseReferenceCount": 45,
+      "rows": [
+        {
+          "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+                "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+                "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+                "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+                "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+                "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 222
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "导入拼豆图纸并自动识别数量",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+                "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 28
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "支持导入导出账号内容",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 91
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 24
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "UI 符合现代审美且可读",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+                "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 51
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "多次测试并保证功能正确性",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+                "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+                "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+                "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+                "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+                "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 222
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "测试所有功能",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+                "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+                "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+                "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+                "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+                "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 222
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "测试所有 UI",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+                "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+                "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+                "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+                "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+                "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 222
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
+        },
+        {
+          "requirement": "测试用例尽可能覆盖",
+          "gateClosed": true,
+          "phaseCount": 5,
+          "phases": [
+            {
+              "phase": "session-preflight",
+              "status": "blocked",
+              "command": "npm run test:native-manual-session-preflight",
+              "blockingSignal": "session_preflight_gate_closed",
+              "detail": "blocked_no_adb_device"
+            },
+            {
+              "phase": "capture-evidence",
+              "status": "blocked",
+              "commands": [
+                "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+                "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+                "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+                "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+                "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+                "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+                "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+              ],
+              "blockingSignal": "capture_artifacts_missing",
+              "missingCaptureArtifactCount": 222
+            },
+            {
+              "phase": "candidate-readiness",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+              ],
+              "blockingSignal": "candidate_not_ready_for_apply",
+              "candidate": "docs/test-cases/manual-native-results.completed-candidate.json"
+            },
+            {
+              "phase": "candidate-apply",
+              "status": "blocked",
+              "commands": [
+                "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+              ],
+              "blockingSignal": "candidate_not_applied",
+              "target": "docs/test-cases/manual-native-results.json"
+            },
+            {
+              "phase": "completion-audit",
+              "status": "blocked",
+              "command": "npm run test:completion-audit",
+              "blockingSignal": "manual_cases_still_required",
+              "detail": "completionAchieved remains false until every blocker is covered"
+            }
+          ]
         }
       ]
     },
@@ -16504,7 +16989,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f569e4566c9ec2b6b42f28a4e50a4d27bec2f9fe6d3238fe2ad34e05b437d34c"
+          "sha256": "98d93625ec359aace0337beb5c04962e429c1294681a53670d3b462b3bef5b96"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -16724,7 +17209,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "0c5ae3ad71e81a150ffd60ca218cc5b0cad8fba5a421c32ca1d30447a72246c3"
+          "sha256": "091712e46cff29d24089324fa25aacacbcdb3d1f9b4660f48b98985acfb9c9dd"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -18916,7 +19401,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "0c5ae3ad71e81a150ffd60ca218cc5b0cad8fba5a421c32ca1d30447a72246c3"
+        "handoffReport": "091712e46cff29d24089324fa25aacacbcdb3d1f9b4660f48b98985acfb9c9dd"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
