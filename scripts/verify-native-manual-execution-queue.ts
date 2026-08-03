@@ -827,6 +827,8 @@ const checklistLines = [
   `Native rerun gate: ${nativeRerunGate.status}`,
   `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
   `Native rerun gate reason: ${nativeRerunGate.reason}`,
+  "Acceptable new native target signals:",
+  ...nativeRerunGate.acceptableNewSignals.map((signal) => `- ${signal}`),
   "",
   "## Next Actions",
   "",
@@ -1093,6 +1095,12 @@ assert(
   checklistText.includes(`Native rerun gate reason: ${report.rerunGate.reason}`),
   "native/manual execution queue checklist must print native rerun gate reason",
 );
+for (const signal of report.rerunGate.acceptableNewSignals) {
+  assert(
+    checklistText.includes(`- ${signal}`),
+    `native/manual execution queue checklist must print acceptable new target signal: ${signal}`,
+  );
+}
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

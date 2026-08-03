@@ -11233,9 +11233,12 @@ assert(
       `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ) &&
     nativeManualExecutionQueueChecklist.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`) &&
+    nativeUnblockerReport.rerunGate.acceptableNewSignals.every((signal) =>
+      nativeManualExecutionQueueChecklist.includes(`- ${signal}`),
+    ) &&
     nativeManualExecutionQueueChecklist.includes("must not be treated as completion evidence") &&
     nativeManualExecutionQueueChecklist.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"),
-  "native manual execution queue checklist must preserve preparation, case, finalization, rerun-gate, and boundary sections",
+  "native manual execution queue checklist must preserve preparation, case, finalization, rerun-gate signal, and boundary sections",
 );
 assert(
   nativeManualExecutionQueueReport.finalizationCommands.includes(
