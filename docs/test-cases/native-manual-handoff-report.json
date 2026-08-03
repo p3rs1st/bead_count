@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T00:52:08.192Z",
+  "generatedAt": "2026-08-03T00:59:43.663Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "77b80fc8d257c3435414c7c92c34900b9276c39d829ae4b813b018fef00b694f"
+      "sha256": "8ca3741bf2117bb7f45eadd381e771eab10770e64d5d90f065f3d6348b13f9d2"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f18fe19504df5629bc95a2a4da20e3e53c48ed0cebe6845a5c628b5e66627770"
+      "sha256": "41edfe38e63a5fda41404a34ea4ea0925f893525b1a65bec38286e43071c4388"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a5deeca1a952f8802f3cda279e398c0aa9ffaacb4aa0f509cf1060d2d14d4928"
+      "sha256": "125aa7b03a3e4c91dc74277b0aa6bc327bde1ba597bb78da6c8ce644734fbd56"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "3cf8a54a1056a2dd86e02a87ca0a68465cf2ec9db846875f5f03e3357dbbf104"
+      "sha256": "f0ebd23458d8c06f7db940b9feac2a78c67a25495fb3285c970984805900431f"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "c07e56d53dbbce63aec741553a009cfe13bff8730c425f3bc0f3cd75cd02e418"
+      "sha256": "5026ebdc5efcb1bdcda4dc9c00559adb936d1c6c426551fa88aaeb49b63170d5"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -111,6 +111,18 @@
     }
   ],
   "passed": true,
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  },
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
     "caseCount": 8,

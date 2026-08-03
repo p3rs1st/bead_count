@@ -506,6 +506,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   automatedNativeReady,
   manualExpoStartReady,
+  rerunGate: nativeManualStatus.rerunGate,
   readiness: {
     androidAutomatedReady,
     iosAutomatedReady,

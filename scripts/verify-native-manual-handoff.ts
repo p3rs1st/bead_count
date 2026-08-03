@@ -1973,6 +1973,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
+  rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
   plan: {
     file: "docs/test-cases/manual-native-plan.json",
     caseCount: plan.cases.length,

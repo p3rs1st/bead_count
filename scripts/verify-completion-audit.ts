@@ -4314,6 +4314,7 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
   sourceSnapshots: SourceSnapshot[];
   automatedNativeReady: boolean;
   manualExpoStartReady: boolean;
+  rerunGate: NativeRerunGate;
   readiness: {
     androidAutomatedReady: boolean;
     iosAutomatedReady: boolean;
@@ -4996,6 +4997,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
 const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-manual-handoff-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
+  rerunGate: NativeRerunGate;
   plan: {
     caseCount: number;
     requiredCaseCount: number;
@@ -16764,6 +16766,21 @@ assert.deepEqual(
   },
   "native manual handoff report must expose the current manual plan report gate",
 );
+assert.deepEqual(
+  nativeManualHandoffReport.rerunGate,
+  nativeManualHandoffReport.connectTarget.rerunGate,
+  "native manual handoff top-level rerun gate must mirror connect target",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual handoff top-level rerun gate must mirror native unblocker",
+);
+assert.equal(
+  nativeManualHandoffReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual handoff top-level rerun gate must block repeated native attempts",
+);
 assert.equal(
   nativeManualHandoffReport.plan.caseCount,
   manualPlanReport.plan.caseCount,
@@ -17465,6 +17482,21 @@ assert.equal(
   nativeReadinessReport.androidEmulatorProbe.bootProbe.bootCompleted,
   androidEmulatorProbeReport.bootProbe.bootCompleted,
   "native readiness emulator probe summary must match the saved probe report",
+);
+assert.deepEqual(
+  nativeReadinessReport.rerunGate,
+  nativeReadinessReport.nativeManualStatus.rerunGate,
+  "native readiness top-level rerun gate must mirror native/manual status",
+);
+assert.deepEqual(
+  nativeReadinessReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native readiness top-level rerun gate must mirror native unblocker",
+);
+assert.equal(
+  nativeReadinessReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native readiness top-level rerun gate must block repeated native attempts",
 );
 assert.deepEqual(
   nativeReadinessReport.nativeManualStatus,
