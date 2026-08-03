@@ -1530,7 +1530,9 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
       />
       {focused && !disabled ? (
         <View style={styles.dropdownPanel}>
-          <Text style={styles.dropdownTitle}>{label} 色号</Text>
+          <Text style={styles.dropdownTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+            {label} 色号
+          </Text>
           <TextInput
             style={[styles.dropdownInput, disabled && styles.disabledInput]}
             placeholder={`输入或搜索 ${label}`}
@@ -1557,11 +1559,15 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
                   onBlur();
                 }}
               >
-                <Text style={styles.suggestionText}>{option}</Text>
+                <Text style={styles.suggestionText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {option}
+                </Text>
               </Pressable>
             )) : (
               <View style={styles.suggestionItem}>
-                <Text style={styles.suggestionMutedText}>无匹配色号，可继续手动输入</Text>
+                <Text style={styles.suggestionMutedText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  无匹配色号，可继续手动输入
+                </Text>
               </View>
             )}
           </ScrollView>
@@ -5220,7 +5226,14 @@ export default function App() {
                         accessibilityState={{ disabled: isShowMorePatternsDisabled, busy: isBusy }}
                         onPress={showMorePatterns}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isShowMorePatternsDisabled && styles.disabledButtonText]}>{showMorePatternsActionText}</Text>
+                        <Text
+                          style={[styles.compactSecondaryButtonText, isShowMorePatternsDisabled && styles.disabledButtonText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {showMorePatternsActionText}
+                        </Text>
                       </Pressable>
                     ) : null}
                     {canCollapsePatterns ? (
@@ -5236,7 +5249,14 @@ export default function App() {
                         accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}
                         onPress={collapsePatternList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isCollapsePatternsDisabled && styles.disabledButtonText]}>{collapsePatternsActionText}</Text>
+                        <Text
+                          style={[styles.compactSecondaryButtonText, isCollapsePatternsDisabled && styles.disabledButtonText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {collapsePatternsActionText}
+                        </Text>
                       </Pressable>
                     ) : null}
                   </View>
