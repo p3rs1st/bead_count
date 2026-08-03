@@ -20100,6 +20100,23 @@ type NativeManualResultEntryCoverageAuditCase = {
   mirrorsCandidateSkeleton: boolean;
 };
 
+type NativeManualArtifactCoverageAuditCase = {
+  caseId: string;
+  status: string;
+  captureCommandCount: number;
+  expectedCaptureArtifactCount: number;
+  presentCaptureArtifactCount: number;
+  missingCaptureArtifactCount: number;
+  queueArtifactEvidenceCount: number;
+  candidateEvidenceCount: number;
+  canonicalNotesFile: string;
+  baseDeviceEvidenceCount: number;
+  allCaptureArtifactsReady: boolean;
+  mirrorsCaptureManifest: boolean;
+  mirrorsResultEntryEvidence: boolean;
+  mirrorsCandidateSkeleton: boolean;
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -20823,6 +20840,188 @@ for (const resultEntryCoverage of nativeManualResultEntryCoverageAudit.cases) {
     `${resultEntryCoverage.caseId} result-entry coverage mirror flags must be true`,
   );
 }
+const nativeManualArtifactCoverageAuditCases: NativeManualArtifactCoverageAuditCase[] =
+  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => {
+    const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === queueCase.id);
+    const skeletonCase = nativeManualCandidateSkeleton.results.find((item) => item.caseId === queueCase.id);
+    assert(manualCase, `${queueCase.id} artifact coverage is missing result-entry checklist case`);
+    assert(skeletonCase, `${queueCase.id} artifact coverage is missing candidate skeleton case`);
+    const expectedCaptureArtifacts = queueCase.captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts);
+    const presentCaptureArtifacts = queueCase.captureEvidenceManifest.flatMap((entry) => entry.presentArtifacts);
+    const missingCaptureArtifacts = queueCase.captureEvidenceManifest.flatMap((entry) => entry.missingArtifacts);
+    const baseDeviceEvidenceCount = queueCase.resultEntry.evidenceToList.filter(
+      (artifact) => !expectedCaptureArtifacts.includes(artifact) && artifact !== queueCase.resultEntry.canonicalNotesFile,
+    ).length;
+    return {
+      caseId: queueCase.id,
+      status: queueCase.readyForResultEntry,
+      captureCommandCount: queueCase.captureEvidenceManifest.length,
+      expectedCaptureArtifactCount: expectedCaptureArtifacts.length,
+      presentCaptureArtifactCount: presentCaptureArtifacts.length,
+      missingCaptureArtifactCount: missingCaptureArtifacts.length,
+      queueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
+      candidateEvidenceCount: queueCase.resultEntry.evidenceToList.length,
+      canonicalNotesFile: queueCase.resultEntry.canonicalNotesFile,
+      baseDeviceEvidenceCount,
+      allCaptureArtifactsReady: queueCase.captureEvidenceManifestSummary.allCommandsReady,
+      mirrorsCaptureManifest: true,
+      mirrorsResultEntryEvidence: true,
+      mirrorsCandidateSkeleton: true,
+    };
+  });
+const nativeManualArtifactCoverageSummary = {
+  status: nativeManualExecutionQueueReport.status,
+  caseCount: nativeManualArtifactCoverageAuditCases.length,
+  captureCommandCount: nativeManualArtifactCoverageAuditCases.reduce((total, item) => total + item.captureCommandCount, 0),
+  expectedCaptureArtifactCount: nativeManualArtifactCoverageAuditCases.reduce(
+    (total, item) => total + item.expectedCaptureArtifactCount,
+    0,
+  ),
+  presentCaptureArtifactCount: nativeManualArtifactCoverageAuditCases.reduce(
+    (total, item) => total + item.presentCaptureArtifactCount,
+    0,
+  ),
+  missingCaptureArtifactCount: nativeManualArtifactCoverageAuditCases.reduce(
+    (total, item) => total + item.missingCaptureArtifactCount,
+    0,
+  ),
+  queueArtifactEvidenceCount: nativeManualArtifactCoverageAuditCases.reduce(
+    (total, item) => total + item.queueArtifactEvidenceCount,
+    0,
+  ),
+  candidateEvidenceCount: nativeManualArtifactCoverageAuditCases.reduce((total, item) => total + item.candidateEvidenceCount, 0),
+  canonicalNotesFileCount: uniqueStrings(nativeManualArtifactCoverageAuditCases.map((item) => item.canonicalNotesFile)).length,
+  baseDeviceEvidenceReferenceCount: nativeManualArtifactCoverageAuditCases.reduce(
+    (total, item) => total + item.baseDeviceEvidenceCount,
+    0,
+  ),
+  readyCaseCount: nativeManualArtifactCoverageAuditCases.filter((item) => item.allCaptureArtifactsReady).length,
+  blockedCaseCount: nativeManualArtifactCoverageAuditCases.filter((item) => !item.allCaptureArtifactsReady).length,
+  artifactMatrixComplete: nativeManualArtifactCoverageAuditCases.every(
+    (item) =>
+      item.captureCommandCount > 0 &&
+      item.expectedCaptureArtifactCount > 0 &&
+      item.queueArtifactEvidenceCount === item.expectedCaptureArtifactCount &&
+      item.candidateEvidenceCount >= item.queueArtifactEvidenceCount + 1 &&
+      item.canonicalNotesFile.length > 0,
+  ),
+};
+const nativeManualArtifactCoverageAudit = {
+  status: nativeManualExecutionQueueReport.status,
+  manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+  summary: nativeManualArtifactCoverageSummary,
+  cases: nativeManualArtifactCoverageAuditCases,
+  captureEvidenceManifestSummary: nativeManualExecutionQueueReport.captureEvidenceManifestSummary,
+  completionBoundary: nativeManualExecutionQueueReport.resultEntryCompletionBoundary,
+};
+assert.deepEqual(
+  nativeManualArtifactCoverageAudit.cases.map((item) => item.caseId),
+  nativeManualExecutionQueueReport.plan.caseIds,
+  "native manual artifact coverage audit must preserve execution queue case order",
+);
+assert.deepEqual(
+  nativeManualArtifactCoverageSummary,
+  {
+    status: nativeManualExecutionQueueReport.status,
+    caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    captureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
+    expectedCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+    presentCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    queueArtifactEvidenceCount: nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount,
+    candidateEvidenceCount: nativeManualResultEntryChecklistReport.summary.evidenceToListCount,
+    canonicalNotesFileCount: nativeManualResultEntryChecklistReport.summary.caseCount,
+    baseDeviceEvidenceReferenceCount:
+      nativeManualResultEntryChecklistReport.summary.evidenceToListCount -
+      nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount -
+      nativeManualResultEntryChecklistReport.summary.caseCount,
+    readyCaseCount: 0,
+    blockedCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    artifactMatrixComplete: true,
+  },
+  "native manual artifact coverage summary must add up to capture manifest and result-entry evidence totals",
+);
+assert.equal(
+  nativeManualArtifactCoverageSummary.presentCaptureArtifactCount,
+  0,
+  "native manual artifact coverage must not claim present capture artifacts before native/manual execution",
+);
+assert.equal(
+  nativeManualArtifactCoverageSummary.missingCaptureArtifactCount,
+  nativeManualArtifactCoverageSummary.expectedCaptureArtifactCount,
+  "native manual artifact coverage must keep all capture artifacts missing while native/manual execution is blocked",
+);
+for (const artifactCoverage of nativeManualArtifactCoverageAudit.cases) {
+  const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === artifactCoverage.caseId);
+  const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === artifactCoverage.caseId);
+  const skeletonCase = nativeManualCandidateSkeleton.results.find((item) => item.caseId === artifactCoverage.caseId);
+  assert(queueCase, `${artifactCoverage.caseId} artifact coverage references unknown queue case`);
+  assert(manualCase, `${artifactCoverage.caseId} artifact coverage references unknown result-entry case`);
+  assert(skeletonCase, `${artifactCoverage.caseId} artifact coverage references unknown candidate skeleton case`);
+  const expectedCaptureArtifacts = queueCase.captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts);
+  const presentCaptureArtifacts = queueCase.captureEvidenceManifest.flatMap((entry) => entry.presentArtifacts);
+  const missingCaptureArtifacts = queueCase.captureEvidenceManifest.flatMap((entry) => entry.missingArtifacts);
+  assert.deepEqual(
+    queueCase.resultEntry.queueArtifactEvidence,
+    expectedCaptureArtifacts,
+    `${artifactCoverage.caseId} artifact coverage queue artifacts must match expected capture artifacts`,
+  );
+  assert.deepEqual(
+    manualCase.queueArtifactEvidence,
+    expectedCaptureArtifacts,
+    `${artifactCoverage.caseId} artifact coverage result-entry queue artifacts must match capture manifest`,
+  );
+  assert.deepEqual(
+    skeletonCase.evidence,
+    queueCase.resultEntry.evidenceToList,
+    `${artifactCoverage.caseId} artifact coverage candidate skeleton evidence must match queue result entry`,
+  );
+  assert.equal(
+    artifactCoverage.expectedCaptureArtifactCount,
+    expectedCaptureArtifacts.length,
+    `${artifactCoverage.caseId} artifact coverage expected artifact count mismatch`,
+  );
+  assert.equal(
+    artifactCoverage.presentCaptureArtifactCount,
+    presentCaptureArtifacts.length,
+    `${artifactCoverage.caseId} artifact coverage present artifact count mismatch`,
+  );
+  assert.equal(
+    artifactCoverage.missingCaptureArtifactCount,
+    missingCaptureArtifacts.length,
+    `${artifactCoverage.caseId} artifact coverage missing artifact count mismatch`,
+  );
+  assert.equal(
+    artifactCoverage.queueArtifactEvidenceCount,
+    expectedCaptureArtifacts.length,
+    `${artifactCoverage.caseId} artifact coverage queue artifact count mismatch`,
+  );
+  assert.equal(
+    artifactCoverage.candidateEvidenceCount,
+    queueCase.resultEntry.evidenceToList.length,
+    `${artifactCoverage.caseId} artifact coverage candidate evidence count mismatch`,
+  );
+  assert(
+    queueCase.resultEntry.evidenceToList.includes(artifactCoverage.canonicalNotesFile) &&
+      skeletonCase.evidence.includes(artifactCoverage.canonicalNotesFile),
+    `${artifactCoverage.caseId} artifact coverage evidence must include canonical notes`,
+  );
+  assert(
+    expectedCaptureArtifacts.every((artifact) => queueCase.resultEntry.evidenceToList.includes(artifact)),
+    `${artifactCoverage.caseId} artifact coverage candidate evidence must include every expected capture artifact`,
+  );
+  assert.equal(
+    artifactCoverage.allCaptureArtifactsReady,
+    false,
+    `${artifactCoverage.caseId} artifact coverage must remain not ready while capture artifacts are missing`,
+  );
+  assert(
+    artifactCoverage.mirrorsCaptureManifest &&
+      artifactCoverage.mirrorsResultEntryEvidence &&
+      artifactCoverage.mirrorsCandidateSkeleton,
+    `${artifactCoverage.caseId} artifact coverage mirror flags must be true`,
+  );
+}
 const blockerCategories: BlockerCategory[] = [
   {
     id: "app-feature-ux-runtime",
@@ -20925,6 +21124,7 @@ const objectiveCompletionSummary = {
     caseCoverageSummary: nativeManualCaseCoverageSummary,
     commandCoverageSummary: nativeManualCommandCoverageSummary,
     resultEntryCoverageSummary: nativeManualResultEntryCoverageSummary,
+    artifactCoverageSummary: nativeManualArtifactCoverageSummary,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -21257,6 +21457,11 @@ assert.deepEqual(
   nativeManualResultEntryCoverageSummary,
   "objective completion summary native manual result-entry coverage summary must mirror result-entry coverage totals",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.artifactCoverageSummary,
+  nativeManualArtifactCoverageSummary,
+  "objective completion summary native manual artifact coverage summary must mirror artifact coverage totals",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -21536,6 +21741,8 @@ const report = {
   nativeManualCommandCoverageSummary,
   nativeManualResultEntryCoverageAudit,
   nativeManualResultEntryCoverageSummary,
+  nativeManualArtifactCoverageAudit,
+  nativeManualArtifactCoverageSummary,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
