@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T23:11:18.931Z",
+  "generatedAt": "2026-08-03T23:19:55.880Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "c3be0fe494634ee6d9eafffb8a022ebf7844ef931165ea833c2632c3c4431701"
+      "sha256": "3a4f453d1ad56cae9268d644c1ad30f8ddf2e9964e2176cfac6bfd2d87b93ef6"
     },
     {
       "file": "App.tsx",
-      "sha256": "3e544ed810800bd45cd09449767c029fa5b88f478b2289dc0cb5b198a7494506"
+      "sha256": "63ad834e1bf586c5ec5ba240cac33c047f431b4dc32712c07bcadf18a00723c6"
     }
   ],
   "checkedInputCount": 12,
@@ -185,6 +185,18 @@
       "搜索账号、库存或图纸"
     ]
   },
+  "searchInputErgonomics": {
+    "codeOnlyInputLabels": [
+      "搜索库存色号"
+    ],
+    "mixedNameAndCodeInputLabels": [
+      "搜索图纸或色号",
+      "搜索账号、库存或图纸"
+    ],
+    "codeOnlyAutoCapitalize": "characters",
+    "mixedNameAndCodeAutoCapitalize": "none",
+    "autoCorrect": false
+  },
   "passiveDoneDismiss": {
     "inputLabels": [
       "低库存补货目标",
@@ -207,6 +219,7 @@
     "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
+    "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "passive done inputs dismiss the mobile keyboard without triggering another action"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."

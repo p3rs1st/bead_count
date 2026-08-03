@@ -4932,7 +4932,7 @@ export default function App() {
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索图纸或色号"
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                  autoCapitalize="characters"
+                  autoCapitalize="none"
                   autoCorrect={false}
                   returnKeyType="search"
                   onSubmitEditing={Keyboard.dismiss}
@@ -5507,7 +5507,7 @@ export default function App() {
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="搜索账号、库存或图纸"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                autoCapitalize="characters"
+                autoCapitalize="none"
                 autoCorrect={false}
                 returnKeyType="search"
                 onSubmitEditing={Keyboard.dismiss}

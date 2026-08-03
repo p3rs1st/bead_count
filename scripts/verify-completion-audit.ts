@@ -923,6 +923,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
+  "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
 ] as const;
 const expectedVerificationDocSnippets = [
@@ -4705,6 +4706,13 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     colorCodeInputAction: string;
     listSearchAction: string;
     listSearchInputLabels: string[];
+  };
+  searchInputErgonomics: {
+    codeOnlyInputLabels: string[];
+    mixedNameAndCodeInputLabels: string[];
+    codeOnlyAutoCapitalize: string;
+    mixedNameAndCodeAutoCapitalize: string;
+    autoCorrect: boolean;
   };
   passiveDoneDismiss: {
     inputLabels: string[];
@@ -8691,6 +8699,17 @@ assert.deepEqual(
     listSearchInputLabels: ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"],
   },
   "TextInput disabled-state consistency report must pin mobile search-key submit behavior",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.searchInputErgonomics,
+  {
+    codeOnlyInputLabels: ["搜索库存色号"],
+    mixedNameAndCodeInputLabels: ["搜索图纸或色号", "搜索账号、库存或图纸"],
+    codeOnlyAutoCapitalize: "characters",
+    mixedNameAndCodeAutoCapitalize: "none",
+    autoCorrect: false,
+  },
+  "TextInput disabled-state consistency report must pin mixed search keyboard capitalization ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.passiveDoneDismiss,

@@ -46,6 +46,14 @@ type SearchSubmitBehavior = {
   listSearchInputLabels: string[];
 };
 
+type SearchInputErgonomics = {
+  codeOnlyInputLabels: string[];
+  mixedNameAndCodeInputLabels: string[];
+  codeOnlyAutoCapitalize: "characters";
+  mixedNameAndCodeAutoCapitalize: "none";
+  autoCorrect: false;
+};
+
 type PassiveDoneDismiss = {
   inputLabels: string[];
   action: "dismissKeyboard";
@@ -71,6 +79,8 @@ const expectedSubmitShortcuts = [
 ] as const;
 const expectedPassiveDoneDismissInputLabels = ["低库存补货目标", "图纸名称"] as const;
 const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"] as const;
+const expectedCodeOnlySearchInputLabels = ["搜索库存色号"] as const;
+const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜索账号、库存或图纸"] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
 
@@ -249,6 +259,16 @@ for (const label of expectedListSearchInputLabels) {
     `${label} must dismiss the mobile keyboard on search submit`,
   );
 }
+for (const label of expectedCodeOnlySearchInputLabels) {
+  const searchInputBlock = findTextInputBlockByLabel(label).block;
+  assert(searchInputBlock.includes('autoCapitalize="characters"'), `${label} must auto-capitalize code-only searches`);
+  assert(searchInputBlock.includes("autoCorrect={false}"), `${label} must disable autocorrect for bead-code searches`);
+}
+for (const label of expectedMixedNameAndCodeSearchInputLabels) {
+  const searchInputBlock = findTextInputBlockByLabel(label).block;
+  assert(searchInputBlock.includes('autoCapitalize="none"'), `${label} must preserve typed case for user names`);
+  assert(searchInputBlock.includes("autoCorrect={false}"), `${label} must disable autocorrect for mixed name and bead-code searches`);
+}
 for (const label of expectedPassiveDoneDismissInputLabels) {
   const passiveDoneInputBlock = findTextInputBlockByLabel(label).block;
   assert(
@@ -294,6 +314,13 @@ const searchSubmitBehavior: SearchSubmitBehavior = {
   listSearchAction: "dismissKeyboard",
   listSearchInputLabels: [...expectedListSearchInputLabels],
 };
+const searchInputErgonomics: SearchInputErgonomics = {
+  codeOnlyInputLabels: [...expectedCodeOnlySearchInputLabels],
+  mixedNameAndCodeInputLabels: [...expectedMixedNameAndCodeSearchInputLabels],
+  codeOnlyAutoCapitalize: "characters",
+  mixedNameAndCodeAutoCapitalize: "none",
+  autoCorrect: false,
+};
 const passiveDoneDismiss: PassiveDoneDismiss = {
   inputLabels: [...expectedPassiveDoneDismissInputLabels],
   action: "dismissKeyboard",
@@ -331,6 +358,7 @@ const report = {
   nameInputErgonomics,
   submitShortcuts,
   searchSubmitBehavior,
+  searchInputErgonomics,
   passiveDoneDismiss,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
@@ -347,6 +375,7 @@ const report = {
     "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
+    "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
   ],
   limitation:
