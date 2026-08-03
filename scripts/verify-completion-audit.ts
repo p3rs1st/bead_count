@@ -22260,6 +22260,12 @@ const nativeManualClosedBlockerCategoryBreakdown = blockerCategories.map((catego
   const closedBlockerRequirements = category.requirements.filter((requirement) =>
     nativeManualCompletionBlockerGateMatrix.rows.some((row) => row.requirement === requirement && row.gateClosed),
   );
+  const closureItems = category.requirements.map((requirement) => {
+    const blocker = nativeManualBlockerClosureAudit.blockers.find((item) => item.requirement === requirement);
+    assert(blocker, `${category.id} closed blocker category references unknown closure blocker: ${requirement}`);
+    return blocker;
+  });
+  const uniqueNativeCaseIds = uniqueStrings(closureItems.flatMap((item) => item.nativeCaseIds));
   return {
     id: category.id,
     label: category.label,
@@ -22267,6 +22273,30 @@ const nativeManualClosedBlockerCategoryBreakdown = blockerCategories.map((catego
     blockerCount: category.blockerCount,
     closedBlockerCount: closedBlockerRequirements.length,
     closedBlockerRequirements,
+    uniqueNativeCaseCount: uniqueNativeCaseIds.length,
+    uniqueNativeCaseIds,
+    caseReferenceCount: closureItems.reduce((total, item) => total + item.caseCount, 0),
+    missingCaptureArtifactReferences: closureItems.reduce(
+      (total, item) => total + item.missingCaptureArtifactCount,
+      0,
+    ),
+    missingRequiredEvidenceReferences: closureItems.reduce(
+      (total, item) => total + item.missingRequiredEvidenceCount,
+      0,
+    ),
+    missingRequiredStepReferences: closureItems.reduce(
+      (total, item) => total + item.missingRequiredStepCount,
+      0,
+    ),
+    missingExpectedResultReferences: closureItems.reduce(
+      (total, item) => total + item.missingExpectedResultCount,
+      0,
+    ),
+    missingRequiredOutcomeNoteReferences: closureItems.reduce(
+      (total, item) => total + item.missingRequiredOutcomeNoteCount,
+      0,
+    ),
+    blockingSignals: uniqueStrings(closureItems.flatMap((item) => item.blockingSignals)),
   };
 });
 assert.deepEqual(
@@ -22287,7 +22317,77 @@ for (const category of nativeManualClosedBlockerCategoryBreakdown) {
     blockerCategory.blockerCount,
     `${category.id} closed blocker category count must mirror blocker category count`,
   );
+  assert(category.uniqueNativeCaseCount > 0, `${category.id} closed blocker category must expose native/manual case ids`);
+  assert.equal(
+    category.uniqueNativeCaseCount,
+    category.uniqueNativeCaseIds.length,
+    `${category.id} closed blocker category unique case count must match ids`,
+  );
+  assert.equal(
+    new Set(category.uniqueNativeCaseIds).size,
+    category.uniqueNativeCaseIds.length,
+    `${category.id} closed blocker category native case ids must be unique`,
+  );
+  assert(category.caseReferenceCount > 0, `${category.id} closed blocker category must expose case references`);
+  assert(
+    category.missingCaptureArtifactReferences > 0 &&
+      category.missingRequiredEvidenceReferences > 0 &&
+      category.missingRequiredStepReferences > 0 &&
+      category.missingExpectedResultReferences > 0 &&
+      category.missingRequiredOutcomeNoteReferences > 0,
+    `${category.id} closed blocker category must expose missing native/manual evidence counters`,
+  );
+  assert(
+    category.blockingSignals.includes("session_preflight_gate_closed") &&
+      category.blockingSignals.includes("native_rerun_target_unavailable"),
+    `${category.id} closed blocker category must expose native target and preflight blocking signals`,
+  );
 }
+assert.equal(
+  nativeManualClosedBlockerCategoryBreakdown.reduce((total, category) => total + category.caseReferenceCount, 0),
+  nativeManualBlockerClosureAudit.totalCaseReferences,
+  "native manual closed blocker category case references must add up to closure audit total",
+);
+assert.equal(
+  nativeManualClosedBlockerCategoryBreakdown.reduce(
+    (total, category) => total + category.missingCaptureArtifactReferences,
+    0,
+  ),
+  nativeManualBlockerClosureAudit.totalMissingCaptureArtifactReferences,
+  "native manual closed blocker category missing capture artifact references must add up to closure audit total",
+);
+assert.equal(
+  nativeManualClosedBlockerCategoryBreakdown.reduce(
+    (total, category) => total + category.missingRequiredEvidenceReferences,
+    0,
+  ),
+  nativeManualBlockerClosureAudit.totalMissingRequiredEvidenceReferences,
+  "native manual closed blocker category missing required evidence references must add up to closure audit total",
+);
+assert.equal(
+  nativeManualClosedBlockerCategoryBreakdown.reduce(
+    (total, category) => total + category.missingRequiredStepReferences,
+    0,
+  ),
+  nativeManualBlockerClosureAudit.totalMissingRequiredStepReferences,
+  "native manual closed blocker category missing required step references must add up to closure audit total",
+);
+assert.equal(
+  nativeManualClosedBlockerCategoryBreakdown.reduce(
+    (total, category) => total + category.missingExpectedResultReferences,
+    0,
+  ),
+  nativeManualBlockerClosureAudit.totalMissingExpectedResultReferences,
+  "native manual closed blocker category missing expected result references must add up to closure audit total",
+);
+assert.equal(
+  nativeManualClosedBlockerCategoryBreakdown.reduce(
+    (total, category) => total + category.missingRequiredOutcomeNoteReferences,
+    0,
+  ),
+  nativeManualBlockerClosureAudit.totalMissingRequiredOutcomeNoteReferences,
+  "native manual closed blocker category missing required outcome-note references must add up to closure audit total",
+);
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {

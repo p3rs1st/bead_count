@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:49:31.973Z",
+  "generatedAt": "2026-08-03T05:51:17.819Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "73655ef54457bd6f8c0674d7f405b9c50ab8598a924ea427994bf2484af2fb51"
+      "sha256": "f1cff0cda22ae095bcc052e831cef81d9867bc5c862340fdeeacafc18c3e34c3"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "5caa53b7715289e11c49eb13d3745b4b5f92756572c0f13ac29943db04140983"
+      "sha256": "298d23d8bc7445e3eeaf4af7f3ddfaa9c82dec0a73968917c39ba575d5a1d777"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "722065afe60d558bbffc3bf35c04bfe19dc26b67c0bf9795f599684773c8b79a"
+      "sha256": "4561d895c8458ff6b51ba1a6103c6cfa7858b20212530fff2051ebac7745f9bb"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -6681,6 +6681,32 @@
             "支持导入导出账号内容",
             "使用功能按钮时不能无提示卡住，长操作完成时提示",
             "UI 符合现代审美且可读"
+          ],
+          "uniqueNativeCaseCount": 8,
+          "uniqueNativeCaseIds": [
+            "native-pattern-generated-grid",
+            "native-pattern-downloaded-webp",
+            "native-excel-import",
+            "native-backup-import",
+            "native-export-share-sheets",
+            "native-runtime-responsiveness",
+            "native-zoom-gesture",
+            "human-visual-review"
+          ],
+          "caseReferenceCount": 15,
+          "missingCaptureArtifactReferences": 416,
+          "missingRequiredEvidenceReferences": 102,
+          "missingRequiredStepReferences": 84,
+          "missingExpectedResultReferences": 70,
+          "missingRequiredOutcomeNoteReferences": 81,
+          "blockingSignals": [
+            "result_entry_not_ready",
+            "capture_artifacts_missing",
+            "completed_candidate_absent",
+            "candidate_not_ready_for_apply",
+            "candidate_not_applied",
+            "native_rerun_target_unavailable",
+            "session_preflight_gate_closed"
           ]
         },
         {
@@ -6694,6 +6720,32 @@
             "测试所有功能",
             "测试所有 UI",
             "测试用例尽可能覆盖"
+          ],
+          "uniqueNativeCaseCount": 8,
+          "uniqueNativeCaseIds": [
+            "native-pattern-generated-grid",
+            "native-pattern-downloaded-webp",
+            "native-excel-import",
+            "native-backup-import",
+            "native-export-share-sheets",
+            "native-runtime-responsiveness",
+            "native-zoom-gesture",
+            "human-visual-review"
+          ],
+          "caseReferenceCount": 32,
+          "missingCaptureArtifactReferences": 888,
+          "missingRequiredEvidenceReferences": 216,
+          "missingRequiredStepReferences": 184,
+          "missingExpectedResultReferences": 152,
+          "missingRequiredOutcomeNoteReferences": 176,
+          "blockingSignals": [
+            "result_entry_not_ready",
+            "capture_artifacts_missing",
+            "completed_candidate_absent",
+            "candidate_not_ready_for_apply",
+            "candidate_not_applied",
+            "native_rerun_target_unavailable",
+            "session_preflight_gate_closed"
           ]
         }
       ]
@@ -16186,7 +16238,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "73655ef54457bd6f8c0674d7f405b9c50ab8598a924ea427994bf2484af2fb51"
+          "sha256": "f1cff0cda22ae095bcc052e831cef81d9867bc5c862340fdeeacafc18c3e34c3"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -16406,7 +16458,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "5caa53b7715289e11c49eb13d3745b4b5f92756572c0f13ac29943db04140983"
+          "sha256": "298d23d8bc7445e3eeaf4af7f3ddfaa9c82dec0a73968917c39ba575d5a1d777"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -18598,7 +18650,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "5caa53b7715289e11c49eb13d3745b4b5f92756572c0f13ac29943db04140983"
+        "handoffReport": "298d23d8bc7445e3eeaf4af7f3ddfaa9c82dec0a73968917c39ba575d5a1d777"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
