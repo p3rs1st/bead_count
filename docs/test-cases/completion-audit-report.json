@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:27:50.670Z",
+  "generatedAt": "2026-08-03T05:29:59.614Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f8e7cfc1b8bc604406e62ddd92209b73ffdb3532fc29f048062b249df501c6ca"
+      "sha256": "88a7023d9eb9208f9767d2f403da109ac64f28597a520807845a63528c8cbaa5"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "001db352fcca9c67a67ca1d05fb5b6da81f456bf2cf2244d4804d605a2cc4d23"
+      "sha256": "f3d2d83b4afad6ff2d2fceb9db14b8fe218f2b294797e986b7ea7bb7a10c5f6c"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "1af0b36c0f08089e87dd9c0792aeabd1c281eb5a571958de87ef0983873602c9"
+      "sha256": "ccd9179656de313c24f06413aeb87c597e4e904fe024dbf7553d2a237b4880ec"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -4159,7 +4159,8 @@
       "completed_candidate_absent",
       "candidate_not_ready_for_apply",
       "candidate_not_applied",
-      "native_rerun_target_unavailable"
+      "native_rerun_target_unavailable",
+      "session_preflight_gate_closed"
     ],
     "blockers": [
       {
@@ -4216,7 +4217,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4224,7 +4226,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4265,7 +4268,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4273,7 +4277,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4314,7 +4319,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4322,7 +4328,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4360,7 +4367,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4368,7 +4376,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4409,7 +4418,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4417,7 +4427,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4476,7 +4487,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4484,7 +4496,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4543,7 +4556,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4551,7 +4565,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4610,7 +4625,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4618,7 +4634,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -4677,7 +4694,8 @@
           "completedCandidateExists": false,
           "candidateReadyForApply": false,
           "candidateApplied": false,
-          "rerunTargetAvailable": false
+          "rerunTargetAvailable": false,
+          "sessionPreflightReady": false
         },
         "blockingSignals": [
           "result_entry_not_ready",
@@ -4685,7 +4703,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "mirrorsBlockerCoverage": true,
         "mirrorsNextActionReadiness": true
@@ -5346,7 +5365,8 @@
           "completed_candidate_absent",
           "candidate_not_ready_for_apply",
           "candidate_not_applied",
-          "native_rerun_target_unavailable"
+          "native_rerun_target_unavailable",
+          "session_preflight_gate_closed"
         ],
         "blockers": [
           {
@@ -5403,7 +5423,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5411,7 +5432,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5452,7 +5474,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5460,7 +5483,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5501,7 +5525,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5509,7 +5534,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5547,7 +5573,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5555,7 +5582,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5596,7 +5624,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5604,7 +5633,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5663,7 +5693,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5671,7 +5702,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5730,7 +5762,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5738,7 +5771,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5797,7 +5831,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5805,7 +5840,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -5864,7 +5900,8 @@
               "completedCandidateExists": false,
               "candidateReadyForApply": false,
               "candidateApplied": false,
-              "rerunTargetAvailable": false
+              "rerunTargetAvailable": false,
+              "sessionPreflightReady": false
             },
             "blockingSignals": [
               "result_entry_not_ready",
@@ -5872,7 +5909,8 @@
               "completed_candidate_absent",
               "candidate_not_ready_for_apply",
               "candidate_not_applied",
-              "native_rerun_target_unavailable"
+              "native_rerun_target_unavailable",
+              "session_preflight_gate_closed"
             ],
             "mirrorsBlockerCoverage": true,
             "mirrorsNextActionReadiness": true
@@ -15470,7 +15508,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f8e7cfc1b8bc604406e62ddd92209b73ffdb3532fc29f048062b249df501c6ca"
+          "sha256": "88a7023d9eb9208f9767d2f403da109ac64f28597a520807845a63528c8cbaa5"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -15690,7 +15728,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "001db352fcca9c67a67ca1d05fb5b6da81f456bf2cf2244d4804d605a2cc4d23"
+          "sha256": "f3d2d83b4afad6ff2d2fceb9db14b8fe218f2b294797e986b7ea7bb7a10c5f6c"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -17882,7 +17920,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "001db352fcca9c67a67ca1d05fb5b6da81f456bf2cf2244d4804d605a2cc4d23"
+        "handoffReport": "f3d2d83b4afad6ff2d2fceb9db14b8fe218f2b294797e986b7ea7bb7a10c5f6c"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

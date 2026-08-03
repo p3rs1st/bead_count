@@ -20234,6 +20234,7 @@ type NativeManualBlockerClosureAuditItem = {
     candidateReadyForApply: boolean;
     candidateApplied: boolean;
     rerunTargetAvailable: boolean;
+    sessionPreflightReady: boolean;
   };
   blockingSignals: string[];
   mirrorsBlockerCoverage: boolean;
@@ -22021,6 +22022,7 @@ const nativeManualBlockerClosureAuditItems: NativeManualBlockerClosureAuditItem[
       candidateReadyForApply: nativeManualCandidateGateAudit.readiness.readyForApply,
       candidateApplied: nativeManualCandidateGateAudit.apply.applied,
       rerunTargetAvailable: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
+      sessionPreflightReady: nativeManualSessionPreflightGateAudit.gateClosed === false,
     };
     const blockingSignals = [
       ...(closureGates.resultEntryReady ? [] : ["result_entry_not_ready"]),
@@ -22029,6 +22031,7 @@ const nativeManualBlockerClosureAuditItems: NativeManualBlockerClosureAuditItem[
       ...(closureGates.candidateReadyForApply ? [] : ["candidate_not_ready_for_apply"]),
       ...(closureGates.candidateApplied ? [] : ["candidate_not_applied"]),
       ...(closureGates.rerunTargetAvailable ? [] : ["native_rerun_target_unavailable"]),
+      ...(closureGates.sessionPreflightReady ? [] : ["session_preflight_gate_closed"]),
     ];
     return {
       requirement: coverage.requirement,
@@ -22109,7 +22112,8 @@ assert(
     nativeManualBlockerClosureAudit.blockingSignals.includes("completed_candidate_absent") &&
     nativeManualBlockerClosureAudit.blockingSignals.includes("candidate_not_ready_for_apply") &&
     nativeManualBlockerClosureAudit.blockingSignals.includes("candidate_not_applied") &&
-    nativeManualBlockerClosureAudit.blockingSignals.includes("native_rerun_target_unavailable"),
+    nativeManualBlockerClosureAudit.blockingSignals.includes("native_rerun_target_unavailable") &&
+    nativeManualBlockerClosureAudit.blockingSignals.includes("session_preflight_gate_closed"),
   "native manual blocker closure audit must expose the closure gate blockers",
 );
 for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
@@ -22132,6 +22136,16 @@ for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
     `${closureItem.requirement} closure apply commands mismatch`,
   );
   assert.equal(closureItem.gateClosed, true, `${closureItem.requirement} closure gate must remain closed`);
+  assert.equal(
+    closureItem.closureGates.sessionPreflightReady,
+    false,
+    `${closureItem.requirement} closure must remain blocked by session preflight gate`,
+  );
+  assert.deepEqual(
+    closureItem.blockingSignals.filter((signal) => signal === "session_preflight_gate_closed"),
+    ["session_preflight_gate_closed"],
+    `${closureItem.requirement} closure must expose exactly one session preflight blocker`,
+  );
   assert.equal(closureItem.readyCaseCount, 0, `${closureItem.requirement} closure must not claim ready cases`);
   assert.equal(
     closureItem.blockedCaseCount,
