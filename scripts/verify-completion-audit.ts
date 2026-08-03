@@ -20178,6 +20178,30 @@ type NativeManualCandidateGateAudit = {
   gateClosed: boolean;
 };
 
+type NativeManualRerunTargetGateAudit = {
+  status: NativeRerunGate["status"];
+  gateClosed: boolean;
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  localUnblockerAvailable: boolean;
+  mirrorsNativeUnblocker: boolean;
+  acceptableNewSignals: string[];
+  acceptableSignalCoverage: {
+    adbDevice: boolean;
+    hardwareAcceleration: boolean;
+    stableSimulator: boolean;
+    complete: boolean;
+  };
+  reason: string;
+  outputFileCount: number;
+  stdoutTailGapCount: number;
+  acceptableSignalMismatchCount: number;
+  rerunGateMismatchCount: number;
+  blockingSignal: string;
+  newTargetSignalsRequired: string[];
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -21347,6 +21371,36 @@ const deliverableStatusCounts = countChecklistStatuses(objectiveDeliverables.map
 const promptChecklistStatusCounts = countChecklistStatuses(promptToArtifactChecklist.map((item) => item.status));
 const deliverableGateStatusCounts = countGateStatuses(objectiveDeliverables.flatMap((deliverable) => deliverable.gates));
 const promptChecklistGateStatusCounts = countGateStatuses(promptToArtifactChecklist.flatMap((item) => item.gates));
+const completionRerunGate = nativeUnblockerReport.rerunGate;
+const nativeManualRerunTargetGateAudit: NativeManualRerunTargetGateAudit = {
+  status: completionRerunGate.status,
+  gateClosed: completionRerunGate.shouldRepeatBlockedNativeAttempts === false,
+  shouldRepeatBlockedNativeAttempts: completionRerunGate.shouldRepeatBlockedNativeAttempts,
+  hasOnlineAdbDevice: completionRerunGate.hasOnlineAdbDevice,
+  hasHardwareAcceleratedEmulator: completionRerunGate.hasHardwareAcceleratedEmulator,
+  localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
+  mirrorsNativeUnblocker:
+    JSON.stringify(completionRerunGate) === JSON.stringify(nativeUnblockerReport.rerunGate) &&
+    nativeAcceptableSignalMismatches.length === 0 &&
+    nativeRerunGateMismatches.length === 0,
+  acceptableNewSignals: completionRerunGate.acceptableNewSignals,
+  acceptableSignalCoverage: {
+    adbDevice: completionRerunGate.acceptableNewSignals.some((signal) => /adb device/.test(signal)),
+    hardwareAcceleration: completionRerunGate.acceptableNewSignals.some((signal) => /\/dev\/kvm|KVM/.test(signal)),
+    stableSimulator: completionRerunGate.acceptableNewSignals.some((signal) => /stable simulator/.test(signal)),
+    complete:
+      completionRerunGate.acceptableNewSignals.some((signal) => /adb device/.test(signal)) &&
+      completionRerunGate.acceptableNewSignals.some((signal) => /\/dev\/kvm|KVM/.test(signal)) &&
+      completionRerunGate.acceptableNewSignals.some((signal) => /stable simulator/.test(signal)),
+  },
+  reason: completionRerunGate.reason,
+  outputFileCount: nativeRerunGateOutputFiles.length,
+  stdoutTailGapCount: nativeRerunGateStdoutTailGaps.length,
+  acceptableSignalMismatchCount: nativeAcceptableSignalMismatches.length,
+  rerunGateMismatchCount: nativeRerunGateMismatches.length,
+  blockingSignal: "native_rerun_gate_blocked",
+  newTargetSignalsRequired: completionRerunGate.acceptableNewSignals,
+};
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -21384,6 +21438,7 @@ const objectiveCompletionSummary = {
     resultEntryCoverageSummary: nativeManualResultEntryCoverageSummary,
     artifactCoverageSummary: nativeManualArtifactCoverageSummary,
     candidateGateAudit: nativeManualCandidateGateAudit,
+    rerunTargetGateAudit: nativeManualRerunTargetGateAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -21452,7 +21507,6 @@ const completionEvidenceBoundaryAudit = {
     ...(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false ? ["native_rerun_gate_blocked"] : []),
   ],
 };
-const completionRerunGate = nativeUnblockerReport.rerunGate;
 assert.deepEqual(
   completionRerunGate,
   nativeManualBlockerSummary.rerunGate,
@@ -21467,6 +21521,60 @@ assert.equal(
   completionRerunGate.shouldRepeatBlockedNativeAttempts,
   false,
   "completion audit top-level rerun gate must not permit repeating blocked native attempts without a new target signal",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.status,
+  "blocked_until_new_native_target_signal",
+  "native manual rerun target gate audit must expose the blocked rerun status",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.gateClosed,
+  true,
+  "native manual rerun target gate audit must keep blocked native attempts closed",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.localUnblockerAvailable,
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "native manual rerun target gate audit must mirror native unblocker availability",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.mirrorsNativeUnblocker,
+  true,
+  "native manual rerun target gate audit must mirror the canonical native unblocker gate and saved report scans",
+);
+assert.deepEqual(
+  nativeManualRerunTargetGateAudit.acceptableNewSignals,
+  nativeUnblockerReport.rerunGate.acceptableNewSignals,
+  "native manual rerun target gate audit must expose canonical acceptable target signals",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.acceptableSignalCoverage.complete,
+  true,
+  "native manual rerun target gate audit must cover adb device, hardware acceleration, and stable simulator unblock signals",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.outputFileCount,
+  nativeRerunGateOutputFiles.length,
+  "native manual rerun target gate audit output count must mirror rerun gate output scan",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.stdoutTailGapCount,
+  0,
+  "native manual rerun target gate audit must expose zero stdout tail signal gaps",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.acceptableSignalMismatchCount,
+  0,
+  "native manual rerun target gate audit must expose zero acceptable signal mismatches",
+);
+assert.equal(
+  nativeManualRerunTargetGateAudit.rerunGateMismatchCount,
+  0,
+  "native manual rerun target gate audit must expose zero saved rerun gate mismatches",
+);
+assert(
+  nativeManualRerunTargetGateAudit.newTargetSignalsRequired.length >= 3,
+  "native manual rerun target gate audit must list the required new native target signals",
 );
 const requiredUnfinishedNativeBlockers = [
   {
@@ -21725,6 +21833,11 @@ assert.deepEqual(
   objectiveCompletionSummary.nativeManual.candidateGateAudit,
   nativeManualCandidateGateAudit,
   "objective completion summary native manual candidate gate audit must mirror candidate gate state",
+);
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.rerunTargetGateAudit,
+  nativeManualRerunTargetGateAudit,
+  "objective completion summary native manual rerun target gate audit must mirror rerun gate state",
 );
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
@@ -22008,6 +22121,7 @@ const report = {
   nativeManualArtifactCoverageAudit,
   nativeManualArtifactCoverageSummary,
   nativeManualCandidateGateAudit,
+  nativeManualRerunTargetGateAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
