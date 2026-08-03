@@ -5451,6 +5451,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     sourceSnapshotsCurrent: boolean;
     manualCompletionAchieved: boolean;
   };
+  rerunGate: NativeRerunGate;
   passed: boolean;
   status: string;
   script: {
@@ -6023,6 +6024,7 @@ const nativeManualResultCandidateInitReport = JSON.parse(
     sourceSnapshotsCurrent: boolean;
     manualCompletionAchieved: boolean;
   };
+  rerunGate: NativeRerunGate;
   passed: boolean;
   skeleton: string;
   suggestedCandidate: string;
@@ -6078,6 +6080,7 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     sourceSnapshotsCurrent: boolean;
     manualCompletionAchieved: boolean;
   };
+  rerunGate: NativeRerunGate;
   queue: {
     status: string;
     caseCount: number;
@@ -6129,6 +6132,7 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
     sourceSnapshotsCurrent: boolean;
     manualCompletionAchieved: boolean;
   };
+  rerunGate: NativeRerunGate;
   queue: {
     status: string;
     caseCount: number;
@@ -13229,6 +13233,21 @@ assert.deepEqual(
   },
   "native manual result candidate init report must expose the current manual plan report gate",
 );
+assert.deepEqual(
+  nativeManualResultCandidateInitReport.rerunGate,
+  nativeManualExecutionQueueReport.rerunGate,
+  "native manual result candidate init report rerun gate must mirror execution queue",
+);
+assert.deepEqual(
+  nativeManualResultCandidateInitReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual result candidate init report rerun gate must mirror native unblocker",
+);
+assert.equal(
+  nativeManualResultCandidateInitReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual result candidate init report must preserve the blocked native rerun gate",
+);
 assert.equal(
   nativeManualResultCandidateInitReport.skeleton,
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -13395,6 +13414,21 @@ assert.deepEqual(
     manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual result readiness must expose the current manual plan report gate",
+);
+assert.deepEqual(
+  nativeManualResultReadinessReport.rerunGate,
+  nativeManualExecutionQueueReport.rerunGate,
+  "native manual result readiness report rerun gate must mirror execution queue",
+);
+assert.deepEqual(
+  nativeManualResultReadinessReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual result readiness report rerun gate must mirror native unblocker",
+);
+assert.equal(
+  nativeManualResultReadinessReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual result readiness report must preserve the blocked native rerun gate",
 );
 assert.equal(
   nativeManualResultReadinessReport.queue.status,
@@ -14849,6 +14883,21 @@ assert.deepEqual(
     manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native manual result apply report must expose the current manual plan report gate",
+);
+assert.deepEqual(
+  nativeManualResultApplyReport.rerunGate,
+  nativeManualExecutionQueueReport.rerunGate,
+  "native manual result apply report rerun gate must mirror execution queue",
+);
+assert.deepEqual(
+  nativeManualResultApplyReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual result apply report rerun gate must mirror native unblocker",
+);
+assert.equal(
+  nativeManualResultApplyReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual result apply report must preserve the blocked native rerun gate",
 );
 assert.equal(
   nativeManualResultApplyReport.queue.status,

@@ -25,6 +25,15 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
@@ -107,6 +116,7 @@ const defaultCandidateEvidenceGate = () => {
     };
   }
   const queueReport = readJson<{
+    rerunGate: NativeRerunGate;
     captureEvidenceManifestSummary: {
       allCommandsReady: boolean;
       missingArtifactCount: number;
@@ -158,11 +168,15 @@ const writeReport = (
     candidateSha256?: string;
   },
 ) => {
+  const queueReport = existsSync(EXECUTION_QUEUE_REPORT_PATH)
+    ? readJson<{ rerunGate: NativeRerunGate }>(EXECUTION_QUEUE_REPORT_PATH)
+    : null;
   mkdirSync(path.dirname(reportPath), { recursive: true });
   const report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
     manualPlanReport: manualPlanReportGate,
+    rerunGate: queueReport?.rerunGate ?? null,
     passed: fields.passed,
     status,
     skeleton: repoRelative(SKELETON_PATH),

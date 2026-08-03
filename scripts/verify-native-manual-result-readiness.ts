@@ -32,9 +32,19 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 type ExecutionQueueReport = {
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   totals: {
     caseCount: number;
     missingEvidence: number;
@@ -1228,6 +1238,7 @@ const writeReport = (
     candidateSha256: fields.candidateSha256,
     target: repoRelative(RESULTS_PATH),
     manualPlanReport: manualPlanReportGate,
+    rerunGate: queueReport.rerunGate,
     queue: {
       status: queueReport.status,
       caseCount: queueReport.totals.caseCount,

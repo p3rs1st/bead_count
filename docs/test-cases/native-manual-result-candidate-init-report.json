@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-03T00:42:29.629Z",
+  "generatedAt": "2026-08-03T00:51:52.231Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "bca3635c640e75e8232488aa74484bd6e14bceaffa1712454a76dde155fff86e"
+      "sha256": "67e2c1d4b6c466343e2420b730b44da3f73becd64fbd56f63d53dc5286de5b8a"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "c279a3ed67964b1bb9d0928242f5b564d745f733e0f1938faf03e2b9fe467628"
+      "sha256": "0c38b615e59b866df460cc1ab2f2845ebfb3cf684d7cd783156017702b335efb"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6b1dd8321884f07eca5b7412b39920d84e90afaa4228e058ff55954f304aa823"
+      "sha256": "1c9256af5f9b98059e50ab07fee7ae52f5f6caff78f69ea4421c4ad5f1f0e3e6"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -48,6 +48,18 @@
     "appSourceFingerprintCurrent": true,
     "sourceSnapshotsCurrent": true,
     "manualCompletionAchieved": false
+  },
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "passed": true,
   "skeleton": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",

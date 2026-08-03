@@ -27,6 +27,15 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -35,6 +44,7 @@ const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.co
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const EXECUTION_QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-candidate-init");
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -85,7 +95,10 @@ const readManualPlanReportGate = (): ManualPlanReportGate => {
     manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
   };
 };
+const readNativeRerunGate = () =>
+  (JSON.parse(readFileSync(EXECUTION_QUEUE_REPORT_PATH, "utf8")) as { rerunGate: NativeRerunGate }).rerunGate;
 const expectedManualPlanReportGate = readManualPlanReportGate();
+const nativeRerunGate = readNativeRerunGate();
 const assertManualPlanReportGate = (manualPlanReportGate: ManualPlanReportGate | undefined, context: string) => {
   assert(manualPlanReportGate, `${context} report must include manual-native-plan-report freshness gate`);
   assert.deepEqual(
@@ -268,6 +281,7 @@ assert(
 const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
   sourceSnapshots?: SourceSnapshot[];
   manualPlanReport?: ManualPlanReportGate;
+  rerunGate?: NativeRerunGate | null;
   passed: boolean;
   status: string;
   candidate: string;
@@ -275,6 +289,11 @@ const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedR
 };
 assertInitReportSourceSnapshots(defaultTargetBlockedReport.sourceSnapshots, "default target blocked candidate init");
 assertManualPlanReportGate(defaultTargetBlockedReport.manualPlanReport, "default target blocked candidate init");
+assert.deepEqual(
+  defaultTargetBlockedReport.rerunGate,
+  nativeRerunGate,
+  "default target blocked candidate init report must inherit the native rerun gate",
+);
 assert.equal(defaultTargetBlockedReport.passed, false, "default target blocked candidate init report must fail");
 assert.equal(defaultTargetBlockedReport.status, "rejected", "default target blocked candidate init report must record rejection");
 assert.equal(
@@ -296,6 +315,7 @@ assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidat
 const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
   sourceSnapshots?: SourceSnapshot[];
   manualPlanReport?: ManualPlanReportGate;
+  rerunGate?: NativeRerunGate | null;
   passed: boolean;
   status: string;
   skeleton: string;
@@ -306,6 +326,7 @@ const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
 };
 assertInitReportSourceSnapshots(tempReport.sourceSnapshots, "temp candidate init");
 assertManualPlanReportGate(tempReport.manualPlanReport, "temp candidate init");
+assert.deepEqual(tempReport.rerunGate, nativeRerunGate, "temp candidate init report must inherit the native rerun gate");
 assert.equal(tempReport.passed, true, "temp candidate init report must pass");
 assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
 assert.equal(tempReport.skeleton, repoRelative(SKELETON_PATH), "temp candidate init report skeleton path mismatch");
@@ -397,6 +418,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   manualPlanReport: expectedManualPlanReportGate,
+  rerunGate: nativeRerunGate,
   passed: true,
   skeleton: repoRelative(SKELETON_PATH),
   suggestedCandidate: repoRelative(DEFAULT_CANDIDATE_PATH),
