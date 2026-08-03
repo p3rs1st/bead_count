@@ -4789,8 +4789,16 @@ export default function App() {
                 </Text>
               </Pressable>
             </View>
-            <Text style={styles.note}>可留空，导入后默认使用图片文件名。</Text>
-            <Text style={styles.note} accessibilityLabel="图纸导入流程说明">
+            <Text style={styles.note} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              可留空，导入后默认使用图片文件名。
+            </Text>
+            <Text
+              style={styles.note}
+              accessibilityLabel="图纸导入流程说明"
+              numberOfLines={2}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
               选择图片后会先加入图纸列表并显示识别中，识别在后台继续；完成或失败都会提示。
             </Text>
             <Pressable
@@ -4816,14 +4824,24 @@ export default function App() {
             </Pressable>
             {patternError ? (
               <View style={styles.errorPanel}>
-                <Text style={styles.errorText}>{patternError}</Text>
+                <Text style={styles.errorText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {patternError}
+                </Text>
               </View>
             ) : null}
             <View style={styles.infoPanel}>
-              <Text style={styles.infoTitle}>识别方式</Text>
-              <Text style={styles.note}>a. 优先读取图纸中的色号用量栏，识别常见“色号 + 数量”标签。</Text>
-              <Text style={styles.note}>b. 未读取到可信色号栏时，按图纸主体豆子格颜色统计。</Text>
-              <Text style={styles.note}>c. 仍无法按格统计时，按主体颜色聚类估算并提示低置信度。</Text>
+              <Text style={styles.infoTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                识别方式
+              </Text>
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                a. 优先读取图纸中的色号用量栏，识别常见“色号 + 数量”标签。
+              </Text>
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                b. 未读取到可信色号栏时，按图纸主体豆子格颜色统计。
+              </Text>
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                c. 仍无法按格统计时，按主体颜色聚类估算并提示低置信度。
+              </Text>
             </View>
 
             <Text style={styles.sectionTitle}>图纸管理</Text>
