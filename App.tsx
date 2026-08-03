@@ -3907,8 +3907,8 @@ export default function App() {
       <View style={styles.header}>
         <View style={styles.headerTitleGroup} accessibilityLabel="当前账号总览">
           <Text style={styles.title}>拼豆库存</Text>
-          <Text style={styles.subtitle}>{headerSummaryPrimary}</Text>
-          <Text style={styles.subtitleDetail}>{headerSummaryDetail}</Text>
+          <Text style={styles.subtitle} numberOfLines={1} adjustsFontSizeToFit>{headerSummaryPrimary}</Text>
+          <Text style={styles.subtitleDetail} numberOfLines={1} adjustsFontSizeToFit>{headerSummaryDetail}</Text>
         </View>
         {busy ? (
           <View
@@ -4807,8 +4807,8 @@ export default function App() {
                         />
                       ) : null}
                       <View style={styles.patternBody}>
-                        <Text style={styles.itemTitle}>{pattern.name}</Text>
-                        <Text style={styles.itemMeta}>{statusMetaText}</Text>
+                        <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{pattern.name}</Text>
+                        <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit>{statusMetaText}</Text>
                         {patternSearchMatchText ? (
                           <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
                         ) : null}
@@ -5004,7 +5004,7 @@ export default function App() {
             <View style={styles.dataSummaryPanel} accessibilityLabel="导入导出账号概览">
               <View>
                 <Text style={styles.batchPreviewLabel}>当前账号</Text>
-                <Text style={styles.dataSummaryTitle}>{activeAccountName}</Text>
+                <Text style={styles.dataSummaryTitle} numberOfLines={1} adjustsFontSizeToFit>{activeAccountName}</Text>
               </View>
               <View style={styles.dataSummaryGrid}>
                 <View style={styles.dataSummaryItem}>
@@ -5291,14 +5291,18 @@ export default function App() {
                         onPress={() => switchAccount(account.id)}
                       >
                         <View style={styles.accountTitleRow}>
-                          <Text style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]}>{account.name}</Text>
+                          <Text style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit>
+                            {account.name}
+                          </Text>
                           {accountMainStatusText ? (
                             <Text style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}>{accountMainStatusText}</Text>
                           ) : null}
                         </View>
-                        <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]}>{accountMetaText}</Text>
+                        <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit>
+                          {accountMetaText}
+                        </Text>
                         {accountData.patterns.length ? (
-                          <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]}>
+                          <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit>
                             {accountPatternMetaText}
                           </Text>
                         ) : null}
@@ -5495,7 +5499,7 @@ export default function App() {
       <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
         <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框" accessibilityViewIsModal>
           <View style={styles.header}>
-            <Text style={styles.title}>{selectedPatternName}</Text>
+            <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>{selectedPatternName}</Text>
             <Pressable
               style={({ pressed }) => [
                 styles.smallButton,
@@ -5982,20 +5986,24 @@ const styles = StyleSheet.create({
   },
   headerTitleGroup: {
     flex: 1,
+    minWidth: 0,
     paddingRight: 12,
   },
   title: {
+    flexShrink: 1,
     color: '#1C242C',
     fontSize: 24,
     fontWeight: '700',
   },
   subtitle: {
+    flexShrink: 1,
     marginTop: 4,
     color: '#62707D',
     fontSize: 13,
     lineHeight: 18,
   },
   subtitleDetail: {
+    flexShrink: 1,
     marginTop: 2,
     color: '#52616F',
     fontSize: 12,
@@ -6461,6 +6469,7 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   dataSummaryTitle: {
+    flexShrink: 1,
     color: '#1C242C',
     fontSize: 18,
     fontWeight: '800',
@@ -6472,6 +6481,7 @@ const styles = StyleSheet.create({
   },
   dataSummaryItem: {
     flex: 1,
+    minWidth: 0,
     minHeight: 58,
     justifyContent: 'center',
     borderRadius: 8,
@@ -6729,11 +6739,13 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   itemTitle: {
+    flexShrink: 1,
     color: '#1C242C',
     fontSize: 15,
     fontWeight: '600',
   },
   itemMeta: {
+    flexShrink: 1,
     marginTop: 3,
     color: '#52616F',
     fontSize: 12,
@@ -6798,6 +6810,7 @@ const styles = StyleSheet.create({
   },
   patternBody: {
     flex: 1,
+    minWidth: 0,
     justifyContent: 'space-between',
   },
   patternActions: {
@@ -7083,6 +7096,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 10,
+    minWidth: 0,
   },
   accountActions: {
     flexDirection: 'row',
