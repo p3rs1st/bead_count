@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T11:58:41.669Z",
+  "generatedAt": "2026-08-03T12:15:09.670Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "4623cb33c9b67b8c1950562de887b7027e24d4bb90ed1d1243580ecf4038c763"
+      "sha256": "ef25b87c31bbeb87b59a0efcf051ad3aebcaad90ba7a2567096ed7dc87b3c764"
     },
     {
       "file": "App.tsx",
-      "sha256": "607e0f9f79a03d5f6772b482d6d652fb2083c0afb43950bf01489033c4315f16"
+      "sha256": "20386225e0f6fe648d25966112a8d7e9d602e0e4f9bea980a208a537f0129457"
     }
   ],
   "checkedInputCount": 12,
@@ -34,42 +34,42 @@
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4215,
+      "line": 4216,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4272,
+      "line": 4273,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4367,
+      "line": 4368,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4497,
+      "line": 4498,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4570,
+      "line": 4571,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4926,
+      "line": 4927,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5007,
+      "line": 5008,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5165,
+      "line": 5166,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -121,8 +121,9 @@
       ]
     },
     "done": {
-      "inputCount": 6,
+      "inputCount": 7,
       "inputGroups": [
+        "batch color list",
         "single amount",
         "batch shared amount",
         "low-stock target",
@@ -141,7 +142,7 @@
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     "Color-code and search inputs expose a search return key on mobile keyboards",
-    "count and naming inputs expose a done return key on mobile keyboards"
+    "batch entry, count, and naming inputs expose a done return key on mobile keyboards"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }

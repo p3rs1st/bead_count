@@ -4163,6 +4163,7 @@ export default function App() {
               accessibilityLabel="批量增删颜色列表"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               multiline
+              returnKeyType="done"
               scrollEnabled
             />
             {batchCodes.trim() || batchDelta.trim() ? (

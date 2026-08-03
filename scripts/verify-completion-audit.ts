@@ -902,7 +902,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
   "Color-code and search inputs expose a search return key on mobile keyboards",
-  "count and naming inputs expose a done return key on mobile keyboards",
+  "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -8528,8 +8528,8 @@ assert.deepEqual(
       inputGroups: ["ColorCodeInput main and dropdown inputs", "inventory search", "pattern search", "account search"],
     },
     done: {
-      inputCount: 6,
-      inputGroups: ["single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
+      inputCount: 7,
+      inputGroups: ["batch color list", "single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
     },
   },
   "TextInput disabled-state consistency report must pin mobile return-key ergonomics",

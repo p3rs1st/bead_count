@@ -27,7 +27,7 @@ const expectedColorCodeKeyboardInputCount = 2;
 const expectedNumericKeyboardInputCount = 3;
 const expectedNumericKeyboardInputLabels = ["单色增删数量", "批量同增删数量", "低库存补货目标"] as const;
 const expectedSearchReturnKeyCount = 5;
-const expectedDoneReturnKeyCount = 6;
+const expectedDoneReturnKeyCount = 7;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -202,7 +202,7 @@ const report = {
     },
     done: {
       inputCount: expectedDoneReturnKeyCount,
-      inputGroups: ["single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
+      inputGroups: ["batch color list", "single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
     },
   },
   assertions: [
@@ -214,7 +214,7 @@ const report = {
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     "Color-code and search inputs expose a search return key on mobile keyboards",
-    "count and naming inputs expose a done return key on mobile keyboards",
+    "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
