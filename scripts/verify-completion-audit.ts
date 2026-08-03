@@ -35,6 +35,50 @@ type NativeManualNextCaseAction = {
   readyForResultEntry: string;
 };
 
+type NativeManualNextActionReadinessAuditCase = {
+  id: string;
+  category: string;
+  blockedUntil: string;
+  readyForResultEntry: string;
+  firstMissingCaptureCommand: string;
+  captureCommandCount: number;
+  readyCaptureCommandCount: number;
+  missingCaptureArtifactCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
+  canonicalNotesFile: string;
+  notesTemplate: string;
+  readinessCommand: string;
+  applyCommand: string;
+  completionBlockersCoveredWhenPassed: string[];
+};
+
+type NativeManualNextActionReadinessAudit = {
+  status: string;
+  gateClosed: boolean;
+  caseCount: number;
+  blockedCaseCount: number;
+  readyCaseCount: number;
+  captureCommandCount: number;
+  readyCaptureCommandCount: number;
+  missingCaptureArtifactCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
+  firstExecutablePhase: string;
+  connectTargetStatus: string;
+  rerunGateStatus: NativeRerunGate["status"];
+  sessionPreflightCommand: string;
+  resultEntryChecklistCommand: string;
+  candidateInitializationCommand: string;
+  candidateReadinessCommand: string;
+  candidateApplyCommand: string;
+  cases: NativeManualNextActionReadinessAuditCase[];
+};
+
 type NativeManualRecommendedSession = {
   helper: {
     file: string;
@@ -19503,6 +19547,139 @@ assert.equal(
   false,
   "native manual blocker summary must not permit repeating blocked native attempts without a new target signal",
 );
+const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit = {
+  status: nativeManualExecutionQueueReport.status,
+  gateClosed: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady === false,
+  caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+  blockedCaseCount: nativeManualExecutionQueueReport.nextActions.filter(
+    (action) => action.readyForResultEntry === "missing_evidence_files",
+  ).length,
+  readyCaseCount: nativeManualExecutionQueueReport.nextActions.filter(
+    (action) => action.readyForResultEntry !== "missing_evidence_files",
+  ).length,
+  captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+  readyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  missingRequiredEvidenceCount: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+  missingRequiredStepCount: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+  missingExpectedResultCount: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+  missingRequiredOutcomeNoteCount: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  firstExecutablePhase: "connect-target",
+  connectTargetStatus: nativeManualNextActionsReport.recommendedSequence[0].status,
+  rerunGateStatus: nativeManualNextActionsReport.rerunGate.status,
+  sessionPreflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+  resultEntryChecklistCommand: nativeManualNextActionsReport.recommendedSession.resultEntryChecklist.command,
+  candidateInitializationCommand: nativeManualResultEntryChecklistReport.candidateFlow.initializationCommand,
+  candidateReadinessCommand: nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand,
+  candidateApplyCommand: nativeManualResultEntryChecklistReport.candidateFlow.applyCommand,
+  cases: nativeManualExecutionQueueReport.nextActions.map((action) => ({
+    id: action.id,
+    category: action.category,
+    blockedUntil: "real_native_manual_capture_artifacts_and_completed_canonical_notes_exist",
+    readyForResultEntry: action.readyForResultEntry,
+    firstMissingCaptureCommand: action.nextCaptureCommand,
+    captureCommandCount: action.allCaptureCommands.length,
+    readyCaptureCommandCount: action.captureEvidenceManifestSummary.readyCommandCount,
+    missingCaptureArtifactCount: action.captureEvidenceManifestSummary.missingArtifactCount,
+    missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+    missingRequiredStepCount: action.missingRequiredStepCount,
+    missingExpectedResultCount: action.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+    canonicalNotesFile: action.resultEntry.canonicalNotesFile,
+    notesTemplate: action.notesTemplate,
+    readinessCommand: action.resultEntry.readinessCommand,
+    applyCommand: action.resultEntry.applyCommand,
+    completionBlockersCoveredWhenPassed: action.completionBlockersCoveredWhenPassed,
+  })),
+};
+assert.deepEqual(
+  nativeManualNextActionReadinessAudit.cases.map((manualCase) => manualCase.id),
+  nativeManualExecutionQueueReport.nextActions.map((action) => action.id),
+  "native manual next-action readiness audit case order must mirror execution queue",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.caseCount,
+  nativeManualBlockerSummary.caseCount,
+  "native manual next-action readiness audit case count must mirror blocker summary",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.blockedCaseCount,
+  nativeManualNextActionReadinessAudit.caseCount,
+  "native manual next-action readiness audit must keep every case blocked until real native/manual evidence exists",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.readyCaseCount,
+  0,
+  "native manual next-action readiness audit must not claim result-entry-ready cases",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.readyCaptureCommandCount,
+  0,
+  "native manual next-action readiness audit must not claim capture-ready commands without artifacts",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.missingCaptureArtifactCount,
+  nativeManualBlockerSummary.captureManifestMissingArtifactCount,
+  "native manual next-action readiness audit missing artifacts must mirror blocker summary",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.resultEntryChecklistCommand,
+  nativeManualNextActionsReport.recommendedSession.resultEntryChecklist.command,
+  "native manual next-action readiness audit must expose the result-entry checklist aid command",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.candidateInitializationCommand,
+  nativeManualResultEntryChecklistReport.candidateFlow.initializationCommand,
+  "native manual next-action readiness audit must expose the candidate initialization entry point",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.candidateReadinessCommand,
+  nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand,
+  "native manual next-action readiness audit must expose the candidate readiness gate",
+);
+assert.equal(
+  nativeManualNextActionReadinessAudit.candidateApplyCommand,
+  nativeManualResultEntryChecklistReport.candidateFlow.applyCommand,
+  "native manual next-action readiness audit must expose the candidate apply gate",
+);
+for (const auditCase of nativeManualNextActionReadinessAudit.cases) {
+  const queueAction = nativeManualExecutionQueueActionByCaseId.get(auditCase.id);
+  const resultEntryCase = nativeManualResultEntryChecklistReport.cases.find((manualCase) => manualCase.id === auditCase.id);
+  const handoffCase = nativeManualHandoffReport.caseHandoff.find((manualCase) => manualCase.id === auditCase.id);
+  assert(queueAction, `${auditCase.id} next-action readiness audit case must match execution queue`);
+  assert(resultEntryCase, `${auditCase.id} next-action readiness audit case must match result-entry checklist`);
+  assert(handoffCase, `${auditCase.id} next-action readiness audit case must match handoff`);
+  assert.equal(auditCase.readyForResultEntry, "missing_evidence_files", `${auditCase.id} readiness audit case must remain blocked`);
+  assert.equal(
+    auditCase.firstMissingCaptureCommand,
+    queueAction.nextCaptureCommand,
+    `${auditCase.id} readiness audit command must mirror execution queue`,
+  );
+  assert.equal(
+    auditCase.firstMissingCaptureCommand,
+    resultEntryCase.nextCaptureCommand,
+    `${auditCase.id} readiness audit command must mirror result-entry checklist`,
+  );
+  assert.deepEqual(
+    handoffCase.captureCommands,
+    queueAction.allCaptureCommands,
+    `${auditCase.id} readiness audit handoff commands must mirror execution queue`,
+  );
+  assert(
+    handoffCase.captureCommands.includes(auditCase.firstMissingCaptureCommand),
+    `${auditCase.id} readiness audit first command must be present in handoff commands`,
+  );
+  assert.equal(auditCase.canonicalNotesFile, resultEntryCase.canonicalNotesFile, `${auditCase.id} readiness audit canonical notes mismatch`);
+  assert.equal(auditCase.notesTemplate, queueAction.notesTemplate, `${auditCase.id} readiness audit notes template mismatch`);
+  assert.equal(auditCase.readinessCommand, resultEntryCase.readinessCommand, `${auditCase.id} readiness audit readiness command mismatch`);
+  assert.equal(auditCase.applyCommand, resultEntryCase.applyCommand, `${auditCase.id} readiness audit apply command mismatch`);
+  assert.deepEqual(
+    auditCase.completionBlockersCoveredWhenPassed,
+    resultEntryCase.completionBlockersCoveredWhenPassed,
+    `${auditCase.id} readiness audit completion blocker coverage mismatch`,
+  );
+  assert(auditCase.completionBlockersCoveredWhenPassed.length > 0, `${auditCase.id} readiness audit must map to completion blockers`);
+}
 assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession,
   nativeManualNextActionsReport.recommendedSession,
@@ -21439,6 +21616,7 @@ const objectiveCompletionSummary = {
     artifactCoverageSummary: nativeManualArtifactCoverageSummary,
     candidateGateAudit: nativeManualCandidateGateAudit,
     rerunTargetGateAudit: nativeManualRerunTargetGateAudit,
+    nextActionReadinessAudit: nativeManualNextActionReadinessAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -21839,6 +22017,11 @@ assert.deepEqual(
   nativeManualRerunTargetGateAudit,
   "objective completion summary native manual rerun target gate audit must mirror rerun gate state",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.nextActionReadinessAudit,
+  nativeManualNextActionReadinessAudit,
+  "objective completion summary native manual next-action readiness audit must mirror execution queue state",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -22122,6 +22305,7 @@ const report = {
   nativeManualArtifactCoverageSummary,
   nativeManualCandidateGateAudit,
   nativeManualRerunTargetGateAudit,
+  nativeManualNextActionReadinessAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
