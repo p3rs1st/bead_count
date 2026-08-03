@@ -2326,6 +2326,7 @@ const accountDeleteGuardCoverage = {
   sourceChecks: [
     "至少保留一个账号，当前账号不能删除。",
     "styles.accountGuardText",
+    "style={[styles.accountGuardText, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
     "disabled={isAccountDeleteDisabled}",
   ],
 } as const;

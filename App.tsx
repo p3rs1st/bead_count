@@ -5356,7 +5356,14 @@ export default function App() {
                           </Text>
                         ) : null}
                         {isOnlyAccount ? (
-                          <Text style={[styles.accountGuardText, isAccountMainDisabled && styles.disabledButtonText]}>至少保留一个账号，当前账号不能删除。</Text>
+                          <Text
+                            style={[styles.accountGuardText, isAccountMainDisabled && styles.disabledButtonText]}
+                            numberOfLines={2}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            至少保留一个账号，当前账号不能删除。
+                          </Text>
                         ) : null}
                       </Pressable>
                       <View style={styles.accountActions}>

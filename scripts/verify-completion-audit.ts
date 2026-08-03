@@ -3435,7 +3435,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "last remaining account delete controls explain why deletion is disabled",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "last remaining account delete explains why it is disabled and labels the retained account",
-    sourceCheckCount: 3,
+    sourceCheckCount: 4,
     reportCount: 2,
   },
   {
@@ -4777,6 +4777,7 @@ const expectedDesignSystemStableDimensions = [
   "shared button, chip, and tab labels center and shrink text inside stable touch targets",
   "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
   "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
+  "account guard explanations cap lines inside account cards while preserving action access",
   "operation notices cap long text while preserving the dismiss button hit target",
   "confirmation dialogs cap long user-provided names while preserving action button access",
   "full-screen zoom headers cap long pattern names while preserving close button access",
