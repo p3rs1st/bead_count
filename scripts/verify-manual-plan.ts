@@ -1636,6 +1636,9 @@ for (const result of results.results) {
 }
 
 const requiredResults = plan.cases.map((manualCase) => resultByCase.get(manualCase.id) as ManualResult);
+const expectedCompletionBlockersCoveredWhenPassedByCase = Object.fromEntries(
+  plan.cases.map((manualCase) => [manualCase.id, expectedCompletionBlockersForCase(manualCase.id)]),
+);
 const statusCounts = {
   passed: requiredResults.filter((result) => result.status === "passed").length,
   pending: requiredResults.filter((result) => result.status === "pending").length,
@@ -1764,6 +1767,7 @@ const report = {
     completionBlockersCoveredWhenPassed: Object.fromEntries(
       requiredResults.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
     ),
+    expectedCompletionBlockersCoveredWhenPassed: expectedCompletionBlockersCoveredWhenPassedByCase,
   },
   blockers,
   limitation: manualCompletionAchieved

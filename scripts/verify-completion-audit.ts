@@ -7143,6 +7143,8 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
     blocked: number;
     failed: number;
     evidenceCounts: Record<string, number>;
+    completionBlockersCoveredWhenPassed: Record<string, string[]>;
+    expectedCompletionBlockersCoveredWhenPassed: Record<string, string[]>;
     requiredOutcomeNoteIds: Record<string, string[]>;
   };
   blockers: Array<{ caseId: string; status: string; evidenceCount: number; evidence: string[]; observations: string }>;
@@ -16798,12 +16800,14 @@ const expectedNextActionCompletionBlockerCaseIdsByRequirement: Record<string, st
   "测试所有 UI": [...expectedNativeDeviceCaseIds],
   "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
 };
+const expectedCompletionBlockersCoveredWhenPassedForCase = (caseId: string) =>
+  Object.entries(expectedNextActionCompletionBlockerCaseIdsByRequirement)
+    .filter(([, caseIds]) => caseIds.includes(caseId))
+    .map(([requirement]) => requirement);
 for (const manualCase of nextActionCapturePhase.cases) {
   const queueAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === manualCase.id);
   assert(queueAction, `${manualCase.id} next action must match an execution queue action`);
-  const expectedCompletionBlockersCoveredWhenPassed = Object.entries(expectedNextActionCompletionBlockerCaseIdsByRequirement)
-    .filter(([, caseIds]) => caseIds.includes(manualCase.id))
-    .map(([requirement]) => requirement);
+  const expectedCompletionBlockersCoveredWhenPassed = expectedCompletionBlockersCoveredWhenPassedForCase(manualCase.id);
   assert.deepEqual(
     manualCase,
     {
@@ -17709,17 +17713,6 @@ assert.equal(
   manualPlanReport.plan.requiredCaseCount,
   "native manual handoff must include every case handoff entry",
 );
-const expectedHandoffCompletionBlockerCaseIdsByRequirement: Record<string, string[]> = {
-  "方便使用：常用流程可快捷完成且状态清晰": [...expectedNativeDeviceCaseIds],
-  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
-  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
-  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
-  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
-  "多次测试并保证功能正确性": [...expectedNativeDeviceCaseIds],
-  "测试所有功能": [...expectedNativeDeviceCaseIds],
-  "测试所有 UI": [...expectedNativeDeviceCaseIds],
-  "测试用例尽可能覆盖": [...expectedNativeDeviceCaseIds],
-};
 for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   assert(
     expectedNativeDeviceCaseIds.includes(caseHandoff.id as (typeof expectedNativeDeviceCaseIds)[number]),
@@ -17730,9 +17723,7 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   const expectedCaseMatrix =
     expectedNativeManualExecutionQueueCaseMatrix[caseHandoff.id as keyof typeof expectedNativeManualExecutionQueueCaseMatrix];
   assert(expectedCaseMatrix, `${caseHandoff.id} handoff must have an expected case matrix`);
-  const expectedCompletionBlockersCoveredWhenPassed = Object.entries(expectedHandoffCompletionBlockerCaseIdsByRequirement)
-    .filter(([, caseIds]) => caseIds.includes(caseHandoff.id))
-    .map(([requirement]) => requirement);
+  const expectedCompletionBlockersCoveredWhenPassed = expectedCompletionBlockersCoveredWhenPassedForCase(caseHandoff.id);
   assert.deepEqual(
     caseHandoff.completionBlockersCoveredWhenPassed,
     expectedCompletionBlockersCoveredWhenPassed,
@@ -18128,6 +18119,47 @@ assert.deepEqual(
   expectedManualNativeEvidenceCounts,
   "manual/native result evidence count matrix changed unexpectedly",
 );
+const manualExpectedCompletionBlockerCaseIds = new Set(
+  Object.keys(manualPlanReport.results.expectedCompletionBlockersCoveredWhenPassed),
+);
+assert.equal(
+  manualExpectedCompletionBlockerCaseIds.size,
+  expectedNativeDeviceCaseIds.length,
+  "manual/native expected completion blocker coverage must keep every required case id",
+);
+for (const caseId of expectedNativeDeviceCaseIds) {
+  const expectedCompletionBlockersCoveredWhenPassed = expectedCompletionBlockersCoveredWhenPassedForCase(caseId);
+  const resultEntryCase = nativeManualResultEntryChecklistReport.cases.find((manualCase) => manualCase.id === caseId);
+  const nextActionCase = nextActionCapturePhase.cases.find((manualCase) => manualCase.id === caseId);
+  const runbookCase = nativeManualRunbookReport.caseCoverage.find((manualCase) => manualCase.id === caseId);
+  assert(resultEntryCase, `${caseId} expected blocker coverage is missing result-entry checklist case`);
+  assert(nextActionCase, `${caseId} expected blocker coverage is missing next-actions case`);
+  assert(runbookCase, `${caseId} expected blocker coverage is missing runbook case`);
+  assert(
+    expectedCompletionBlockersCoveredWhenPassed.length > 0,
+    `${caseId} expected blocker coverage must list at least one objective blocker`,
+  );
+  assert.deepEqual(
+    manualPlanReport.results.expectedCompletionBlockersCoveredWhenPassed[caseId],
+    expectedCompletionBlockersCoveredWhenPassed,
+    `${caseId} manual/native plan expected blocker coverage must match objective blocker coverage`,
+  );
+  assert.deepEqual(
+    manualPlanReport.results.expectedCompletionBlockersCoveredWhenPassed[caseId],
+    resultEntryCase.completionBlockersCoveredWhenPassed,
+    `${caseId} manual/native plan expected blocker coverage must mirror result-entry checklist`,
+  );
+  assert.deepEqual(
+    manualPlanReport.results.expectedCompletionBlockersCoveredWhenPassed[caseId],
+    nextActionCase.completionBlockersCoveredWhenPassed,
+    `${caseId} manual/native plan expected blocker coverage must mirror next-actions`,
+  );
+  assert.deepEqual(
+    manualPlanReport.results.expectedCompletionBlockersCoveredWhenPassed[caseId],
+    runbookCase.completionBlockersCoveredWhenPassed,
+    `${caseId} manual/native plan expected blocker coverage must mirror runbook coverage`,
+  );
+}
 const manualRunbookCaseIds = new Set(nativeManualRunbookReport.caseCoverage.map((manualCase) => manualCase.id));
 const manualDraftCoverageCaseIds = new Set(nativeManualRunbookReport.draft.evidenceCoverage.map((draftCase) => draftCase.id));
 for (const caseId of expectedNativeDeviceCaseIds) {
@@ -18145,6 +18177,11 @@ if (!manualPlanReport.manualCompletionAchieved) {
   for (const caseId of expectedNativeDeviceCaseIds) {
     assert(manualBlockerCaseIds.has(caseId), `unfinished manual/native results are missing blocker case: ${caseId}`);
     const blocker = manualBlockerByCaseId.get(caseId) as { evidenceCount: number; evidence: string[] };
+    assert.deepEqual(
+      manualPlanReport.results.completionBlockersCoveredWhenPassed[caseId],
+      [],
+      `${caseId} unfinished manual/native live result must not claim completion blocker coverage`,
+    );
     assert.equal(
       blocker.evidenceCount,
       manualPlanReport.results.evidenceCounts[caseId],
