@@ -623,6 +623,7 @@ const report = {
   manualPlanReport: manualPlanReportGate,
   passed: true,
   status: queueReport.status,
+  rerunGate: nativeUnblockerReport.rerunGate,
   currentBlockers: {
     localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
     onlineDeviceCount: nativeUnblockerReport.adb.onlineDeviceCount,

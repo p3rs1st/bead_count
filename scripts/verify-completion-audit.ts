@@ -6276,6 +6276,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
   };
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   currentBlockers: {
     localUnblockerAvailable: boolean;
     onlineDeviceCount: number;
@@ -11797,12 +11798,22 @@ assert.deepEqual(
   "native manual capture script rerun gate must match next-actions connect-target gate",
 );
 assert.deepEqual(
+  nativeManualCaptureCommandsReport.rerunGate,
+  nativeManualCaptureCommandsReport.script.rerunGate,
+  "native manual capture commands top-level rerun gate must mirror script rerun gate",
+);
+assert.deepEqual(
   nativeManualCaptureCommandsReport.script.rerunGate,
   nativeUnblockerReport.rerunGate,
   "native manual capture script rerun gate must match native unblocker report",
 );
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual capture commands top-level rerun gate must match native unblocker report",
+);
 assert.equal(
-  nativeManualCaptureCommandsReport.script.rerunGate.shouldRepeatBlockedNativeAttempts,
+  nativeManualCaptureCommandsReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   false,
   "native manual capture script must preserve the blocked native rerun gate",
 );
@@ -16263,8 +16274,18 @@ assert.deepEqual(
   nativeUnblockerReport.rerunGate,
   "native manual next-actions connect phase must mirror the native unblocker rerun gate",
 );
+assert.deepEqual(
+  nativeManualNextActionsReport.rerunGate,
+  nextActionConnectPhase.rerunGate,
+  "native manual next-actions top-level rerun gate must mirror connect phase",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual next-actions top-level rerun gate must mirror the native unblocker report",
+);
 assert.equal(
-  nextActionConnectPhase.rerunGate.shouldRepeatBlockedNativeAttempts,
+  nativeManualNextActionsReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   false,
   "native manual next-actions connect phase must not permit blocked native reruns on this host",
 );

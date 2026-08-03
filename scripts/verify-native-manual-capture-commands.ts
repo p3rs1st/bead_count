@@ -873,6 +873,7 @@ const report = {
   manualPlanReport: manualPlanReportGate,
   passed: true,
   status: queueReport.status,
+  rerunGate: nativeRerunGate,
   script: {
     file: path.relative(process.cwd(), COMMAND_SCRIPT_PATH),
     sha256: sha256Text(scriptText),
