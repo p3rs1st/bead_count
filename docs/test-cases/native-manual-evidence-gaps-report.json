@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T00:17:27.319Z",
+  "generatedAt": "2026-08-03T00:24:01.162Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "2e8f5341fd0c500f3645a3591e002b55f63cf2b57e0c970283ce1e8d15b5e5fa"
+      "sha256": "49106baffd2f777366d1eaf5f6285bbbe4c4935a4b7a588e7441476ad60b3b55"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,19 +27,35 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "6599a6a33a03e29174471b922e27be241bfe7a1365c10406956321edf963f057"
+      "sha256": "80f53fb640be518dd676122635707e8ab4e43a691d27e2e8d45dc00339ef3db2"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "0aad4c34e7a2497fe9d71c3d700c578284460de0374a6722c1fcf5ca436139b5"
+      "sha256": "08cdb8dc4783ab7ae295d4d34dbbca4c10fbd0351108875d64100d9a9cf9ac06"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8f9191ecaa8c6e8d0c6f422f6d2c0db1b180f00a7fb785efaa9ab18177b5d0ee"
+      "sha256": "9134e1759200e2f3000daf7ed79ce5e2c93439a1b3d306390ddbcd076d5ae83f"
+    },
+    {
+      "file": "docs/test-cases/native-unblocker-report.json",
+      "sha256": "201ee54a4f3f347de8192d93474a1c0ddaa1eefff5f6677f340573ec3b85d1bc"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  },
   "plan": "docs/test-cases/manual-native-plan.json",
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
   "caseCount": 8,

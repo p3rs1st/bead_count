@@ -1290,6 +1290,7 @@ const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
@@ -5162,6 +5163,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   plan: string;
   draft: string;
   caseCount: number;
@@ -10527,6 +10529,16 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualEvidenceGapsSourceSnapshotFiles,
 );
 assert.equal(nativeManualEvidenceGapsReport.passed, true, "native manual evidence gap report must pass");
+assert.deepEqual(
+  nativeManualEvidenceGapsReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual evidence gap rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual evidence gap report must preserve the blocked native rerun gate",
+);
 assert.equal(
   nativeManualEvidenceGapsReport.plan,
   "docs/test-cases/manual-native-plan.json",

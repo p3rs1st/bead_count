@@ -33,6 +33,20 @@ type DraftResult = {
   observations: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
@@ -46,6 +60,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 
 const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
@@ -115,6 +130,8 @@ const appLaunchPrepReport = readJson<{
   manualCasesStillRequired: boolean;
   limitation: string;
 }>("docs/test-cases/native-app-launch-prep-report.json");
+const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
 
 assert.equal(plan.schemaVersion, 1, "manual native plan schema version changed unexpectedly");
 assert.equal(draft.schemaVersion, 1, "manual native draft schema version changed unexpectedly");
@@ -123,9 +140,19 @@ assert(/Draft only/.test(draft.summary.completionClaim), "manual native draft mu
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before gap analysis");
 assert.equal(fixtureStagingReport.passed, true, "fixture staging report must pass before gap analysis");
 assert.equal(appLaunchPrepReport.passed, true, "app launch prep report must pass before gap analysis");
+assert.equal(nativeUnblockerReport.passed, true, "native/manual gap analysis requires a passing native unblocker report");
 assert.equal(caseEvidenceCaptureReport.manualCasesStillRequired, true, "case evidence capture must not replace manual cases");
 assert.equal(fixtureStagingReport.manualCasesStillRequired, true, "fixture staging must not replace manual cases");
 assert.equal(appLaunchPrepReport.manualCasesStillRequired, true, "app launch prep must not replace manual cases");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native/manual gap analysis must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native/manual gap analysis requires a rerun gate reason that forbids repeated blocked native attempts",
+);
 
 const draftByCase = new Map(draft.results.map((result) => [result.caseId, result]));
 const requiredCases = plan.cases.filter((manualCase) => manualCase.required);
@@ -252,6 +279,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: totalMissingEvidence === 0 ? "evidence_files_present_manual_result_still_required" : "missing_native_manual_evidence",
+  rerunGate: nativeRerunGate,
   plan: "docs/test-cases/manual-native-plan.json",
   draft: "docs/test-cases/manual-native-results.device-draft.json",
   caseCount: requiredCases.length,
@@ -302,6 +330,16 @@ const report = {
     "This read-only gap report compares the native/manual plan and generated draft with files currently present in docs/test-cases/native-device-evidence. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
 };
 
+assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native/manual gap report rerun gate must match native unblocker report");
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native/manual gap report must preserve the blocked native rerun gate",
+);
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native rerun gate: ${report.rerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
 console.log(`Native manual evidence gap report generated: ${totalMissingEvidence} missing evidence entries.`);
