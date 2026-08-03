@@ -3113,7 +3113,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 242,
+    sourceCheckCount: 243,
   },
   {
     id: "account-mutating-actions",
@@ -4781,6 +4781,7 @@ const expectedDesignSystemStableDimensions = [
   "confirmation dialogs cap long user-provided names while preserving action button access",
   "full-screen zoom headers cap long pattern names while preserving close button access",
   "pattern detail bead rows cap long color labels while preserving count and edit controls",
+  "pattern detail recognition notes cap lines and font-fit below compact summaries",
   "data summary values stay single-line and font-fit inside compact overview cells",
   "pattern detail summary values cap lines and font-fit inside compact overview cells",
   "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",

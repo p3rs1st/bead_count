@@ -1611,6 +1611,7 @@ const busyProtectedActionCoverage = [
       "const selectedPatternName = selectedPattern?.name ?? '';",
       "const selectedPatternStatusText = selectedPattern",
       "const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';",
+      "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n              {selectedPatternNoteText}",
       "const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;",
       "const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;",
       "{selectedPatternCloseActionText}",

@@ -5606,7 +5606,9 @@ export default function App() {
                 ) : null}
               </View>
             ) : null}
-            <Text style={styles.note}>{selectedPatternNoteText}</Text>
+            <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+              {selectedPatternNoteText}
+            </Text>
             {selectedPattern?.imageUri ? (
               <View style={styles.detailImageWrap}>
                 <ZoomableImage
