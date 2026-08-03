@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:59:11.461Z",
+  "generatedAt": "2026-08-03T06:03:01.935Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "79faa848e42ed57f4be4d13535d2fed4018782e0e4c6dafd996dac2c30eb242d"
+      "sha256": "2e5c8ec88a414b6fd26ad892c516a29f1bfa6b06e74ec45529afd2f86d7bf173"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "432c34abcce349d9358f8257d3b3dfdfc6552ba061ed681e79d1198daa749d70"
+      "sha256": "9c30e746ceca1204e6ba6b0e9abe1835aad1373da4a90cf16b35c06d2e89129f"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "45ff34ea64f20926bb3aa35228f883a3fca65d18194e58568b02fb167ffafea1"
+      "sha256": "07b122275c04a51d0db819c1666f2ca0e3b0d0a2eb13260c4efd3c500fbe451b"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7621,7 +7621,80 @@
       "native_capture_artifacts_missing",
       "native_rerun_gate_blocked",
       "session_preflight_gate_closed"
-    ]
+    ],
+    "completionExitCriteriaSummary": {
+      "total": 7,
+      "satisfiedCount": 0,
+      "blockedCount": 7,
+      "allSatisfied": false,
+      "blockedIds": [
+        "native-target-signal",
+        "session-preflight-ready",
+        "capture-artifacts-complete",
+        "completed-candidate-present",
+        "candidate-ready-for-apply",
+        "candidate-applied",
+        "zero-blocker-completion-audit"
+      ],
+      "criteria": [
+        {
+          "id": "native-target-signal",
+          "satisfied": false,
+          "blockingSignal": "native_rerun_gate_blocked",
+          "evidence": "docs/test-cases/native-unblocker-report.json",
+          "command": "npm run test:native-unblocker",
+          "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        },
+        {
+          "id": "session-preflight-ready",
+          "satisfied": false,
+          "blockingSignal": "session_preflight_gate_closed",
+          "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+          "command": "npm run test:native-manual-session-preflight",
+          "detail": "blocked_no_adb_device"
+        },
+        {
+          "id": "capture-artifacts-complete",
+          "satisfied": false,
+          "blockingSignal": "native_capture_artifacts_missing",
+          "evidence": "docs/test-cases/native-manual-execution-queue-report.json",
+          "command": "npm run test:native-manual-execution-queue",
+          "detail": "222 capture artifact(s) still missing"
+        },
+        {
+          "id": "completed-candidate-present",
+          "satisfied": false,
+          "blockingSignal": "default_completed_candidate_absent",
+          "evidence": "docs/test-cases/native-manual-clean-state-report.json",
+          "command": "npm run test:native-result-candidate-init",
+          "detail": "default completed-candidate target requires all native/manual capture artifacts to exist before initialization; run the connected-device capture flow first"
+        },
+        {
+          "id": "candidate-ready-for-apply",
+          "satisfied": false,
+          "blockingSignal": "readiness_not_ready_for_apply",
+          "evidence": "docs/test-cases/native-manual-result-readiness-report.json",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "detail": "not_requested"
+        },
+        {
+          "id": "candidate-applied",
+          "satisfied": false,
+          "blockingSignal": "manual_native_results_not_applied",
+          "evidence": "docs/test-cases/native-manual-result-apply-report.json",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "detail": "not_requested"
+        },
+        {
+          "id": "zero-blocker-completion-audit",
+          "satisfied": false,
+          "blockingSignal": "manual_cases_still_required",
+          "evidence": "docs/test-cases/completion-audit-report.json",
+          "command": "npm run test:completion-audit",
+          "detail": "9 blocker group(s) remain"
+        }
+      ]
+    }
   },
   "objective": {
     "sourceText": "终极目标：基础功能正常、方便使用、使用过程无卡顿、UI符合现代审美\n\napp总体说明：\n该app是一个拼豆计数软件，核心功能是向用户展示拼豆库存数量，方便用户在下次拼豆时统计拼豆数量是否充足\n\n目标说明：\n- 基础功能：查看库存数量、单色/批量增删库存数量、查询指定颜色库存数量、导入拼豆图纸、自动识别拼豆图纸中的拼豆数量、识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’、识别方式显示标明、支持切换账号、支持导入导出账号内容\n- 使用过程中无卡顿：在使用任何功能按钮时不能出现突然卡住且无提示的情况，较长时间的操作放在后台，完成时提示\n- UI符合现代审美：参考流行app的ui配色、框架\n\n测试方式：\n- 自行生成测试用例，多次测试，要求保证功能的正确性\n- 测试所有功能\n- 测试所有ui\n- 测试的用例、方式均保存下来\n- 部分功能需要从网上下载测试用例，比如拼豆图纸\n- 测试用例要求尽可能覆盖",
@@ -17019,7 +17092,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "79faa848e42ed57f4be4d13535d2fed4018782e0e4c6dafd996dac2c30eb242d"
+          "sha256": "2e5c8ec88a414b6fd26ad892c516a29f1bfa6b06e74ec45529afd2f86d7bf173"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -17239,7 +17312,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "432c34abcce349d9358f8257d3b3dfdfc6552ba061ed681e79d1198daa749d70"
+          "sha256": "9c30e746ceca1204e6ba6b0e9abe1835aad1373da4a90cf16b35c06d2e89129f"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -19431,7 +19504,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "432c34abcce349d9358f8257d3b3dfdfc6552ba061ed681e79d1198daa749d70"
+        "handoffReport": "9c30e746ceca1204e6ba6b0e9abe1835aad1373da4a90cf16b35c06d2e89129f"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

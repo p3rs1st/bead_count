@@ -22722,7 +22722,7 @@ const objectiveCompletionSummary = {
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   },
 };
-const completionEvidenceBoundaryAudit = {
+const completionEvidenceBoundaryAuditBase = {
   completionAchieved: blockerCount === 0,
   manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   nativeManualStatus: nativeManualExecutionQueueReport.status,
@@ -22809,6 +22809,101 @@ const completionEvidenceBoundaryAudit = {
     ...(nativeManualSessionPreflightGateAudit.gateClosed ? ["session_preflight_gate_closed"] : []),
   ],
 };
+const completionExitCriteria = [
+  {
+    id: "native-target-signal",
+    satisfied: completionEvidenceBoundaryAuditBase.nativeTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
+    blockingSignal: "native_rerun_gate_blocked",
+    evidence: "docs/test-cases/native-unblocker-report.json",
+    command: "npm run test:native-unblocker",
+    detail: completionEvidenceBoundaryAuditBase.nativeTargetSignalSummary.reason,
+  },
+  {
+    id: "session-preflight-ready",
+    satisfied: !nativeManualSessionPreflightGateAudit.gateClosed,
+    blockingSignal: "session_preflight_gate_closed",
+    evidence: "docs/test-cases/native-manual-session-preflight-report.json",
+    command: nativeManualSessionPreflightGateAudit.preflightCommand,
+    detail: nativeManualSessionPreflightGateAudit.status,
+  },
+  {
+    id: "capture-artifacts-complete",
+    satisfied: completionEvidenceBoundaryAuditBase.readiness.captureManifestMissingArtifactCount === 0,
+    blockingSignal: "native_capture_artifacts_missing",
+    evidence: "docs/test-cases/native-manual-execution-queue-report.json",
+    command: "npm run test:native-manual-execution-queue",
+    detail: `${completionEvidenceBoundaryAuditBase.readiness.captureManifestMissingArtifactCount} capture artifact(s) still missing`,
+  },
+  {
+    id: "completed-candidate-present",
+    satisfied: completionEvidenceBoundaryAuditBase.defaultCompletedCandidate.exists,
+    blockingSignal: "default_completed_candidate_absent",
+    evidence: "docs/test-cases/native-manual-clean-state-report.json",
+    command: "npm run test:native-result-candidate-init",
+    detail: completionEvidenceBoundaryAuditBase.defaultCompletedCandidate.defaultSuggestedCandidateBlockedReason,
+  },
+  {
+    id: "candidate-ready-for-apply",
+    satisfied: completionEvidenceBoundaryAuditBase.readiness.readyForApply,
+    blockingSignal: "readiness_not_ready_for_apply",
+    evidence: "docs/test-cases/native-manual-result-readiness-report.json",
+    command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    detail: completionEvidenceBoundaryAuditBase.readiness.status,
+  },
+  {
+    id: "candidate-applied",
+    satisfied: completionEvidenceBoundaryAuditBase.apply.applied,
+    blockingSignal: "manual_native_results_not_applied",
+    evidence: "docs/test-cases/native-manual-result-apply-report.json",
+    command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    detail: completionEvidenceBoundaryAuditBase.apply.status,
+  },
+  {
+    id: "zero-blocker-completion-audit",
+    satisfied: completionEvidenceBoundaryAuditBase.completionAchieved,
+    blockingSignal: "manual_cases_still_required",
+    evidence: COMPLETION_AUDIT_REPORT_ARTIFACT,
+    command: "npm run test:completion-audit",
+    detail: `${completionEvidenceBoundaryAuditBase.blockerCount} blocker group(s) remain`,
+  },
+];
+const completionExitCriteriaSummary = {
+  total: completionExitCriteria.length,
+  satisfiedCount: completionExitCriteria.filter((criterion) => criterion.satisfied).length,
+  blockedCount: completionExitCriteria.filter((criterion) => !criterion.satisfied).length,
+  allSatisfied: completionExitCriteria.every((criterion) => criterion.satisfied),
+  blockedIds: completionExitCriteria.filter((criterion) => !criterion.satisfied).map((criterion) => criterion.id),
+  criteria: completionExitCriteria,
+};
+const completionEvidenceBoundaryAudit = {
+  ...completionEvidenceBoundaryAuditBase,
+  completionExitCriteriaSummary,
+};
+assert.equal(
+  completionExitCriteriaSummary.allSatisfied,
+  false,
+  "completion exit criteria must remain unsatisfied before native/manual completion",
+);
+assert.equal(
+  completionExitCriteriaSummary.blockedCount,
+  completionExitCriteriaSummary.total,
+  "completion exit criteria must keep every criterion blocked before native/manual completion",
+);
+assert.deepEqual(
+  completionExitCriteriaSummary.blockedIds,
+  completionExitCriteria.map((criterion) => criterion.id),
+  "completion exit criteria blocked ids must preserve criterion order",
+);
+for (const criterion of completionExitCriteriaSummary.criteria) {
+  assert.equal(criterion.satisfied, false, `${criterion.id} exit criterion must remain blocked`);
+  assert(
+    completionEvidenceBoundaryAuditBase.blockingSignals.includes(criterion.blockingSignal),
+    `${criterion.id} exit criterion blocking signal must be present in completion boundary`,
+  );
+  assertArtifactReadyOrGeneratedByCompletionAudit(criterion.evidence, `${criterion.id} exit criterion`);
+  assertKnownExecutionCommand(criterion.command, `${criterion.id} exit criterion`);
+  assert(criterion.detail.length > 0, `${criterion.id} exit criterion detail must not be empty`);
+}
 assert.deepEqual(
   completionRerunGate,
   nativeManualBlockerSummary.rerunGate,
@@ -23271,6 +23366,16 @@ assert.equal(
   completionEvidenceBoundaryAudit.nativeTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
   false,
   "completion evidence boundary audit must keep blocked native attempts closed until a new target signal appears",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.completionExitCriteriaSummary,
+  completionExitCriteriaSummary,
+  "completion evidence boundary audit must expose completion exit criteria summary",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
+  completionExitCriteria.length,
+  "completion evidence boundary audit exit criteria must remain blocked before native/manual completion",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,
