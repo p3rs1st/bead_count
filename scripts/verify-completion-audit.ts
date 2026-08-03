@@ -4781,6 +4781,7 @@ const expectedDesignSystemStableDimensions = [
   "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
   "operation notices cap long text while preserving the dismiss button hit target",
   "confirmation dialogs cap long user-provided names while preserving action button access",
+  "confirmation dialog action labels stay single-line and font-fit inside stable buttons",
   "full-screen zoom headers cap long pattern names while preserving close button access",
   "pattern detail bead rows cap long color labels while preserving count and edit controls",
   "pattern detail recognition notes cap lines and font-fit below compact summaries",

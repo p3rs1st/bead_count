@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T20:58:16.354Z",
+  "generatedAt": "2026-08-03T21:05:33.479Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "86c71062b00a9c0f104e9698da008b462226058d9d155f4e5a16918596dfe02d"
+      "sha256": "31ed0f0f94a73efae876cd67935b931bce2602475811820fc1383a87289bc50f"
     },
     {
       "file": "App.tsx",
-      "sha256": "8c4f6b4a8c35fc29f3d47039d83d2bc9b4ff3c6a9f17152a7100aa84839d5add"
+      "sha256": "68fddefbfd78316b8900834974a8dd3ce91b0c3c2ec9054bd3bd6c92d8958fb7"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -61,6 +61,7 @@
       "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
       "operation notices cap long text while preserving the dismiss button hit target",
       "confirmation dialogs cap long user-provided names while preserving action button access",
+      "confirmation dialog action labels stay single-line and font-fit inside stable buttons",
       "full-screen zoom headers cap long pattern names while preserving close button access",
       "pattern detail bead rows cap long color labels while preserving count and edit controls",
       "pattern detail recognition notes cap lines and font-fit below compact summaries",

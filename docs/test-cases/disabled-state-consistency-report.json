@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T20:58:15.765Z",
+  "generatedAt": "2026-08-03T21:05:32.860Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "8c4f6b4a8c35fc29f3d47039d83d2bc9b4ff3c6a9f17152a7100aa84839d5add"
+      "sha256": "68fddefbfd78316b8900834974a8dd3ce91b0c3c2ec9054bd3bd6c92d8958fb7"
     }
   ],
   "checkedControlCount": 69,
@@ -368,61 +368,61 @@
       "kind": "busy-only"
     },
     {
-      "line": 6098,
+      "line": 6105,
       "label": "填入图纸缺口到批量输入",
       "disabledCondition": "isPatternShortageFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 6114,
+      "line": 6128,
       "label": "确认扣减图纸库存",
       "disabledCondition": "isPatternDeductConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6130,
+      "line": 6151,
       "label": "强制扣减图纸库存到零",
       "disabledCondition": "isPatternForceDeductDisabled",
       "kind": "complex"
     },
     {
-      "line": 6162,
+      "line": 6190,
       "label": "取消回退图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6176,
+      "line": 6211,
       "label": "确认回退图纸库存",
       "disabledCondition": "isPatternRollbackConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6206,
+      "line": 6248,
       "label": "取消删除图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6220,
+      "line": 6269,
       "label": "确认删除图纸",
       "disabledCondition": "isPatternDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6250,
+      "line": 6306,
       "label": "取消删除账号",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6264,
+      "line": 6327,
       "label": "确认删除账号",
       "disabledCondition": "isAccountDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 6294,
+      "line": 6364,
       "label": "关闭全屏图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"

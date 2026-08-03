@@ -6092,7 +6092,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closePatternActionDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {dialogCancelActionText}
+                </Text>
               </Pressable>
               {patternActionShortageCount ? (
                 <Pressable
@@ -6108,7 +6115,14 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}
                 >
-                  <Text style={[styles.secondaryButtonText, isPatternShortageFillDisabled && styles.disabledButtonText]}>{patternShortageFillActionText}</Text>
+                  <Text
+                    style={[styles.secondaryButtonText, isPatternShortageFillDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {patternShortageFillActionText}
+                  </Text>
                 </Pressable>
               ) : null}
               <Pressable
@@ -6124,7 +6138,14 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternDeductConfirmDisabled, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
-                <Text style={[styles.primaryButtonText, isPatternDeductConfirmDisabled && styles.disabledButtonText]}>{patternDeductConfirmActionText}</Text>
+                <Text
+                  style={[styles.primaryButtonText, isPatternDeductConfirmDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {patternDeductConfirmActionText}
+                </Text>
               </Pressable>
               {patternActionShortageCount ? (
                 <Pressable
@@ -6140,7 +6161,14 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternForceDeductDisabled, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >
-                  <Text style={[styles.dangerButtonText, isPatternForceDeductDisabled && styles.disabledButtonText]}>{patternForceDeductActionText}</Text>
+                  <Text
+                    style={[styles.dangerButtonText, isPatternForceDeductDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {patternForceDeductActionText}
+                  </Text>
                 </Pressable>
               ) : null}
             </View>
@@ -6171,7 +6199,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeRollbackPatternDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {dialogCancelActionText}
+                </Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
@@ -6185,7 +6220,14 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternRollbackConfirmDisabled, busy: isBusy }}
                 onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}
               >
-                <Text style={[styles.primaryButtonText, isPatternRollbackConfirmDisabled && styles.disabledButtonText]}>{patternRollbackConfirmActionText}</Text>
+                <Text
+                  style={[styles.primaryButtonText, isPatternRollbackConfirmDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {patternRollbackConfirmActionText}
+                </Text>
               </Pressable>
             </View>
           </View>
@@ -6215,7 +6257,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeletePatternDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {dialogCancelActionText}
+                </Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
@@ -6229,7 +6278,14 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternDeleteConfirmDisabled, busy: isBusy }}
                 onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}
               >
-                <Text style={[styles.dangerButtonText, isPatternDeleteConfirmDisabled && styles.disabledButtonText]}>{patternDeleteConfirmActionText}</Text>
+                <Text
+                  style={[styles.dangerButtonText, isPatternDeleteConfirmDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {patternDeleteConfirmActionText}
+                </Text>
               </Pressable>
             </View>
           </View>
@@ -6259,7 +6315,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeleteAccountDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
+                <Text
+                  style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {dialogCancelActionText}
+                </Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
@@ -6273,7 +6336,14 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountDeleteConfirmDisabled, busy: isBusy }}
                 onPress={confirmDeleteAccount}
               >
-                <Text style={[styles.dangerButtonText, isAccountDeleteConfirmDisabled && styles.disabledButtonText]}>{accountDeleteConfirmActionText}</Text>
+                <Text
+                  style={[styles.dangerButtonText, isAccountDeleteConfirmDisabled && styles.disabledButtonText]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                >
+                  {accountDeleteConfirmActionText}
+                </Text>
               </Pressable>
             </View>
           </View>
