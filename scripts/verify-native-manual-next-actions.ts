@@ -613,6 +613,7 @@ const recommendedSession = {
     sessionCommands[2].command,
     sessionCommands[3].command,
     resultEntryChecklist.command,
+    candidateInitialization.command,
     sessionCommands[4].command,
   ],
   guardedAllInOneCommand: sessionCommands[5].command,

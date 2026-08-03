@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T07:11:11.727Z",
+  "generatedAt": "2026-08-03T07:19:53.712Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "c587288faa3195e9616bbc3872e0aa836bf6794317ebac6d379acd68fe37d49c"
+      "sha256": "e79be06cd912692d7a0bbe672f2233f8785b5e7ad7da027c94f627ab89efb8c9"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "9c40475f69a5ee184620f1c871aa90aa40390a87edae72accf9c2dd3226da386"
+      "sha256": "c0b66f637e46e18fb709b2edc110c8f6762b9701cade8ad823a70d38af2ecf52"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "6e1d42fd10b35938da9ae43b23b552b10eeea718955329feff74a47c5284bb23"
+      "sha256": "3c66419c948b56c0912b6a4f843bec2624a65f48ff24eb28a0f0eda94a430d68"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "1c51a64aced043a01c1c8346fd8dfce46f97102984f9c8559c9e84170a588c7d"
+      "sha256": "330864293cd8e5abf705dae61089f05abfdaaef808c8dac03873095d8ff25ec0"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "51dd006ae58d01fb43961a1bbf4effe8bbf147ca52ca284cfd8a4d9f64092d7f"
+      "sha256": "6ca863a9dade5847bc33cdbe4fdc27e338964c7414a9025bf7ef817d3ee721b2"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "81a028a055618b34f79f6cf3c8e650c4496cc76ca01fb0977c78d878c493e646"
+      "sha256": "86cf678b82639ec049ed1eb5aca6eb415d34f5aea0648019bbee58ec7d38889f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d7d5c8e9df154e51dc0219d56f8588932b50cf05cbc439fc55a096ded5c0c9dd"
+      "sha256": "17db0306f2ad531e28248365db62436f33aee068d64c6cbb98672e074f85c251"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "faff8891194c30e7016769a490586a23d4911b60093e9f6175a128ec48ad0c56"
+      "sha256": "e7ffca54f9b4e92bc4edc84fa9f7c658634f509f3fb8648f3e3fd71ac09fffa0"
     }
   ],
   "manualPlanReport": {
@@ -162,6 +162,7 @@
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-result-entry-checklist",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
     ],
     "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",

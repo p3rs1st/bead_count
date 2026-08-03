@@ -936,9 +936,10 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
-  "native manual handoff must consume the two-step session preflight sequence from next-actions",
+  "native manual handoff must consume the two-step session preflight and candidate initialization sequence from next-actions",
 );
 assert(
   /before prepare as a local\/session gate/.test(nextActionsReport.recommendedSession.limitation) &&

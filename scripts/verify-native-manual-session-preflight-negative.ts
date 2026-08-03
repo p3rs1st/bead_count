@@ -216,7 +216,7 @@ try {
     runNegativeCase(
       "reject-stale-next-actions-session-sequence",
       "docs/test-cases/native-manual-next-actions-report.json",
-      "session preflight requires next-actions to expose the phase-by-phase connected-device sequence",
+      "session preflight requires next-actions to expose the phase-by-phase connected-device and candidate initialization sequence",
       () => {
         const report = readJson<any>(NEXT_ACTIONS_REPORT);
         assert(
