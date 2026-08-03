@@ -255,8 +255,8 @@ assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸�
 assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
-  3,
-  "keyboard tap persistence must be pinned for code suggestions and editable content scroll containers",
+  6,
+  "keyboard tap persistence must be pinned for code suggestions, editable content, and horizontal quick-action scroll containers",
 );
 assert.equal(
   (appSource.match(/keyboardDismissMode="on-drag"/gu) ?? []).length,
@@ -272,11 +272,30 @@ assert(
   appSource.includes('accessibilityLabel="图纸明细内容"\n            keyboardDismissMode="on-drag"\n            keyboardShouldPersistTaps="handled"'),
   "pattern detail content must keep tap handling while the keyboard is open",
 );
+assert(
+  appSource.includes('horizontal\n              keyboardShouldPersistTaps="handled"\n              showsHorizontalScrollIndicator={false}\n              contentContainerStyle={styles.collectionChips}'),
+  "batch palette shortcuts must keep tap handling while the keyboard is open",
+);
+assert(
+  appSource.includes('horizontal\n                keyboardShouldPersistTaps="handled"\n                showsHorizontalScrollIndicator={false}\n                contentContainerStyle={styles.collectionChips}\n                accessibilityLabel="库存筛选"'),
+  "inventory filters must keep tap handling while the keyboard is open",
+);
+assert(
+  appSource.includes('horizontal\n                keyboardShouldPersistTaps="handled"\n                showsHorizontalScrollIndicator={false}\n                contentContainerStyle={styles.collectionChips}\n                accessibilityLabel="图纸筛选"'),
+  "pattern filters must keep tap handling while the keyboard is open",
+);
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
 
 const keyboardTapPersistence: KeyboardTapPersistence = {
-  handledCount: 3,
-  containers: ["color-code suggestions", "main editable content", "pattern detail content"],
+  handledCount: 6,
+  containers: [
+    "color-code suggestions",
+    "main editable content",
+    "batch palette shortcuts",
+    "inventory filters",
+    "pattern filters",
+    "pattern detail content",
+  ],
   dragDismissCount: 2,
   dragDismissContainers: ["main editable content", "pattern detail content"],
 };
@@ -307,7 +326,7 @@ const report = {
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
-    "editable scroll containers keep tap handling while the keyboard is open",
+    "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
     "editable scroll containers dismiss the keyboard when dragged",
   ],
   limitation:

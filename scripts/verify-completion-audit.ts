@@ -876,12 +876,19 @@ const expectedInteractiveAccessibilityAssertions = [
   "all pattern images expose image roles and pattern-specific accessibility labels",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
-  "editable scroll containers keep tap handling while the keyboard is open",
+  "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
   "editable scroll containers dismiss the keyboard when dragged",
 ] as const;
 const expectedInteractiveAccessibilityKeyboardTapPersistence = {
-  handledCount: 3,
-  containers: ["color-code suggestions", "main editable content", "pattern detail content"],
+  handledCount: 6,
+  containers: [
+    "color-code suggestions",
+    "main editable content",
+    "batch palette shortcuts",
+    "inventory filters",
+    "pattern filters",
+    "pattern detail content",
+  ],
   dragDismissCount: 2,
   dragDismissContainers: ["main editable content", "pattern detail content"],
 } as const;

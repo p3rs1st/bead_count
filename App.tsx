@@ -4173,7 +4173,12 @@ export default function App() {
             </View>
 
             <Text style={styles.sectionTitle}>批量增删</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips}>
+            <ScrollView
+              horizontal
+              keyboardShouldPersistTaps="handled"
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.collectionChips}
+            >
               {COLOR_COLLECTIONS.map((collection) => (
                 <Pressable
                   key={collection.id}
@@ -4410,7 +4415,13 @@ export default function App() {
 
             <Text style={styles.sectionTitle}>当前库存</Text>
             {activeData.inventory.length ? (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips} accessibilityLabel="库存筛选">
+              <ScrollView
+                horizontal
+                keyboardShouldPersistTaps="handled"
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.collectionChips}
+                accessibilityLabel="库存筛选"
+              >
                 {INVENTORY_FILTERS.map((filter) => {
                   const selected = inventoryFilter === filter.key;
                   return (
@@ -4651,7 +4662,13 @@ export default function App() {
 
             <Text style={styles.sectionTitle}>图纸管理</Text>
             {activeData.patterns.length ? (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips} accessibilityLabel="图纸筛选">
+              <ScrollView
+                horizontal
+                keyboardShouldPersistTaps="handled"
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.collectionChips}
+                accessibilityLabel="图纸筛选"
+              >
                 {PATTERN_FILTERS.map((filter) => {
                   const selected = patternFilter === filter.key;
                   return (
