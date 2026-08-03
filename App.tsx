@@ -3955,7 +3955,14 @@ export default function App() {
             accessibilityState={{ disabled: isBusy, busy: isBusy }}
             onPress={dismissNotice}
           >
-            <Text style={[styles.noticeCloseText, isBusy && styles.disabledButtonText]}>{noticeCloseActionText}</Text>
+            <Text
+              style={[styles.noticeCloseText, isBusy && styles.disabledButtonText]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
+              {noticeCloseActionText}
+            </Text>
           </Pressable>
         </View>
       ) : null}
@@ -4526,7 +4533,12 @@ export default function App() {
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => switchInventoryFilter(filter.key)}
                     >
-                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
+                      <Text
+                        style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {inventoryFilterActionText(filter.label, inventoryFilterCounts[filter.key])}
                       </Text>
                     </Pressable>
@@ -4562,7 +4574,14 @@ export default function App() {
                   accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}
                   onPress={clearInventorySearch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isInventorySearchClearDisabled && styles.disabledButtonText]}>{inventorySearchClearActionText}</Text>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isInventorySearchClearDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {inventorySearchClearActionText}
+                  </Text>
                 </Pressable>
               </View>
             ) : null}
@@ -4589,7 +4608,12 @@ export default function App() {
                   accessibilityState={{ disabled: isInventoryListViewResetDisabled, busy: isBusy }}
                   onPress={resetInventoryListView}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isInventoryListViewResetDisabled && styles.disabledButtonText]}>
+                  <Text
+                    style={[styles.compactSecondaryButtonText, isInventoryListViewResetDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
                     {inventoryListViewResetActionText}
                   </Text>
                 </Pressable>
@@ -4658,7 +4682,14 @@ export default function App() {
                         accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}
                         onPress={showMoreInventory}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isShowMoreInventoryDisabled && styles.disabledButtonText]}>{showMoreInventoryActionText}</Text>
+                        <Text
+                          style={[styles.compactSecondaryButtonText, isShowMoreInventoryDisabled && styles.disabledButtonText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {showMoreInventoryActionText}
+                        </Text>
                       </Pressable>
                     ) : null}
                     {canCollapseInventory ? (
@@ -4674,7 +4705,14 @@ export default function App() {
                         accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}
                         onPress={collapseInventoryList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isCollapseInventoryDisabled && styles.disabledButtonText]}>{collapseInventoryActionText}</Text>
+                        <Text
+                          style={[styles.compactSecondaryButtonText, isCollapseInventoryDisabled && styles.disabledButtonText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {collapseInventoryActionText}
+                        </Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -5947,7 +5985,14 @@ export default function App() {
                   accessibilityLabel={selectedPatternZoomLabel}
                   onPress={() => openZoomedPattern(selectedPattern)}
                 >
-                  <Text style={[styles.imageHint, isBusy && styles.disabledButtonText]}>{selectedPatternZoomActionText}</Text>
+                  <Text
+                    style={[styles.imageHint, isBusy && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {selectedPatternZoomActionText}
+                  </Text>
                 </Pressable>
               </View>
             ) : null}
