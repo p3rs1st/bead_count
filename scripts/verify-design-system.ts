@@ -157,6 +157,11 @@ const requiredStyleSnippets = [
       "detailRowActions: {\n    flexShrink: 0",
       "style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit",
       "dataSummaryValue: {\n    flexShrink: 1",
+      "style={styles.patternSearchMatchText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
+      "style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
+      "style={styles.patternDeductedSummaryText}\n                            accessibilityLabel={`${pattern.name} 已扣影响摘要`}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
+      "style={styles.patternProgressText}\n                            accessibilityLabel={`${pattern.name} 正在识别色号用量`}\n                            accessibilityLiveRegion=\"polite\"\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
+      "style={styles.patternErrorText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
     ],
   },
   {
@@ -336,6 +341,7 @@ const report = {
       "full-screen zoom headers cap long pattern names while preserving close button access",
       "pattern detail bead rows cap long color labels while preserving count and edit controls",
       "data summary values stay single-line and font-fit inside compact overview cells",
+      "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

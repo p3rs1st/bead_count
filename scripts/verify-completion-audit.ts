@@ -4782,6 +4782,7 @@ const expectedDesignSystemStableDimensions = [
   "full-screen zoom headers cap long pattern names while preserving close button access",
   "pattern detail bead rows cap long color labels while preserving count and edit controls",
   "data summary values stay single-line and font-fit inside compact overview cells",
+  "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

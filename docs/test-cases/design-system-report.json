@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T18:30:54.221Z",
+  "generatedAt": "2026-08-03T18:44:12.145Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "78468db2ee0d5983a26c6c187c3dc39165e36aec375e3c8dad370a829c583b53"
+      "sha256": "9bfbaece48da77d5b88a0bc3d01065b1d9509b7363cb069dc5a3b99d4bd204eb"
     },
     {
       "file": "App.tsx",
-      "sha256": "3609b4746bd59bb0e32f792f00e18eec9a05c6fbcc631936edce747e47310fef"
+      "sha256": "985c1e59a42ee91ce1675d08311ea4584deaf638199269b5b3a0b426d7b04662"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -61,7 +61,8 @@
       "confirmation dialogs cap long user-provided names while preserving action button access",
       "full-screen zoom headers cap long pattern names while preserving close button access",
       "pattern detail bead rows cap long color labels while preserving count and edit controls",
-      "data summary values stay single-line and font-fit inside compact overview cells"
+      "data summary values stay single-line and font-fit inside compact overview cells",
+      "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",

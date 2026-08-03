@@ -4810,18 +4810,31 @@ export default function App() {
                         <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{pattern.name}</Text>
                         <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit>{statusMetaText}</Text>
                         {patternSearchMatchText ? (
-                          <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
+                          <Text style={styles.patternSearchMatchText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                            {patternSearchMatchText}
+                          </Text>
                         ) : null}
                         {canInspect ? (
                           <Text style={styles.itemMeta}>总用量 {cardSummary.beadTotal} 个</Text>
                         ) : null}
                         {canDeduct ? (
-                          <Text style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}>
+                          <Text
+                            style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}
+                            numberOfLines={2}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
                             {stockStatusText}
                           </Text>
                         ) : null}
                         {canRollback ? (
-                          <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
+                          <Text
+                            style={styles.patternDeductedSummaryText}
+                            accessibilityLabel={`${pattern.name} 已扣影响摘要`}
+                            numberOfLines={2}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
                             {deductedSummaryText}
                           </Text>
                         ) : null}
@@ -4830,12 +4843,15 @@ export default function App() {
                             style={styles.patternProgressText}
                             accessibilityLabel={`${pattern.name} 正在识别色号用量`}
                             accessibilityLiveRegion="polite"
+                            numberOfLines={2}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
                           >
                             正在识别色号用量，完成后会提示。
                           </Text>
                         ) : null}
                         {pattern.recognitionStatus === 'failed' ? (
-                          <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
+                          <Text style={styles.patternErrorText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{pattern.recognition.note}</Text>
                         ) : null}
                         <View style={styles.patternActions}>
                           <Pressable
