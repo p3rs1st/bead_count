@@ -1794,6 +1794,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入色卡");
   await expect(operationNotice(page)).toContainText("MARD/COCO 221色 · 221 种颜色已加入批量输入，共享数量已清空。");
+  await expect(operationNotice(page)).toContainText("已替换原有批量输入。");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
@@ -2282,6 +2283,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch palette shortcut clears stale shared amount",
         "batch palette shortcut closes pending color suggestions",
         "batch palette shortcut notice summarizes inserted rows",
+        "batch palette shortcut notice explains existing batch input replacement",
         "batch reset clears palette rows and amount",
         "batch reset notice confirms cleared rows and amount",
         "batch reset closes pending color suggestions",

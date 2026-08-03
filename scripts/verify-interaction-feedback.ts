@@ -146,7 +146,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "{collectionFillActionText(collection.label)}",
       "await runBusy('填入色卡', async () =>",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
-      "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');",
+      "notify('已填入色卡', appendBatchReplacementNotice(",
     ],
     reportEvidence: [
       {
@@ -169,7 +169,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "{dataLowStockFillActionText}",
       "await runBusy('生成补库存', async () =>",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
-      "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
+      "notify('已生成补库存记录', appendBatchReplacementNotice(",
     ],
     reportEvidence: [
       {
@@ -192,7 +192,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('生成补库存', async () =>",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
-      "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
+      "notify('已生成补库存记录', appendBatchReplacementNotice(",
     ],
     reportEvidence: [
       {
@@ -222,7 +222,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('生成补库存', async () =>",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
-      "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
+      "notify('已生成补库存记录', appendBatchReplacementNotice(",
     ],
     reportEvidence: [
       {
@@ -378,7 +378,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const fillShortageToBatch = async (pattern: Pattern, precomputedShortage?: PatternShortageRows) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('生成缺口', async () =>",
       "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);",
-      "notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');",
+      "notify('已填入缺口', appendBatchReplacementNotice(",
     ],
     reportEvidence: [
       {
@@ -1007,7 +1007,9 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "await runBusy('填入色卡', async () =>" },
       { file: "App.tsx", snippet: "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');" },
-      { file: "App.tsx", snippet: "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');" },
+      { file: "App.tsx", snippet: "const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';" },
+      { file: "App.tsx", snippet: "const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;" },
+      { file: "App.tsx", snippet: "notify('已填入色卡', appendBatchReplacementNotice(" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');" },
       { file: "App.tsx", snippet: "notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');" },
       { file: "App.tsx", snippet: "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';" },

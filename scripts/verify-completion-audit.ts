@@ -3058,7 +3058,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 129,
+    sourceCheckCount: 134,
   },
   {
     id: "backup-export",
@@ -3090,7 +3090,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 217,
+    sourceCheckCount: 218,
   },
   {
     id: "account-mutating-actions",
@@ -3506,6 +3506,7 @@ const expectedFeatureEntryEvidence = [
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut closes pending color suggestions",
       "batch palette shortcut notice summarizes inserted rows",
+      "batch palette shortcut notice explains existing batch input replacement",
       "batch reset notice confirms cleared rows and amount",
       "batch reset closes pending color suggestions",
       "batch reset is disabled until batch rows or amount are entered",
@@ -3939,7 +3940,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 88,
+    sourceCheckCount: 90,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,
