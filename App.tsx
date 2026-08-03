@@ -1524,6 +1524,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
         autoCorrect={false}
         autoCapitalize="characters"
         keyboardType={colorCodeKeyboard}
+        returnKeyType="search"
       />
       {focused && !disabled ? (
         <View style={styles.dropdownPanel}>
@@ -1539,6 +1540,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
             autoCorrect={false}
             autoCapitalize="characters"
             keyboardType={colorCodeKeyboard}
+            returnKeyType="search"
           />
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
             {suggestions.length ? suggestions.map((option) => (
@@ -3990,6 +3992,7 @@ export default function App() {
                 accessibilityLabel="单色增删数量"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
+                returnKeyType="done"
               />
               <Pressable
                 style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}
@@ -4219,6 +4222,7 @@ export default function App() {
                 accessibilityLabel="批量同增删数量"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
+                returnKeyType="done"
               />
               <Pressable
                 style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}
@@ -4274,6 +4278,7 @@ export default function App() {
                     accessibilityLabel="低库存补货目标"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
+                    returnKeyType="done"
                   />
                   <Pressable
                     style={[styles.compactSecondaryButton, isLowStockTargetResetDisabled && styles.disabledButton]}
@@ -4370,6 +4375,7 @@ export default function App() {
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="characters"
                   autoCorrect={false}
+                  returnKeyType="search"
                 />
                 <Pressable
                   style={[styles.compactSecondaryButton, isInventorySearchClearDisabled && styles.disabledButton]}
@@ -4497,6 +4503,7 @@ export default function App() {
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="图纸名称"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                returnKeyType="done"
               />
               <Pressable
                 style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}
@@ -4571,6 +4578,7 @@ export default function App() {
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="characters"
                   autoCorrect={false}
+                  returnKeyType="search"
                 />
                 <Pressable
                   style={[styles.compactSecondaryButton, isPatternSearchClearDisabled && styles.disabledButton]}
@@ -4926,6 +4934,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="characters"
                 autoCorrect={false}
+                returnKeyType="search"
               />
               <Pressable
                 style={[styles.compactSecondaryButton, isAccountSearchClearDisabled && styles.disabledButton]}
@@ -5004,6 +5013,7 @@ export default function App() {
                           onFocus={closeColorSuggestionMenu}
                           accessibilityLabel="重命名账号名称"
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          returnKeyType="done"
                           autoFocus
                         />
                         <Pressable
@@ -5161,6 +5171,7 @@ export default function App() {
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="新账号名称"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                returnKeyType="done"
               />
               <Pressable
                 style={[styles.compactSecondaryButton, isAccountNameClearDisabled && styles.disabledButton]}

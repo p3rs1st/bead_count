@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T11:43:47.329Z",
+  "generatedAt": "2026-08-03T11:58:41.669Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "c6100d421fc96d32b38ab47da94825bdff1f7f6f553d8eb7bd38882da0422e75"
+      "sha256": "4623cb33c9b67b8c1950562de887b7027e24d4bb90ed1d1243580ecf4038c763"
     },
     {
       "file": "App.tsx",
-      "sha256": "f1d1089db51e8bf554e7d9fe71c74fab3399eb47cff5994c7eb56bdc5d7f529f"
+      "sha256": "607e0f9f79a03d5f6772b482d6d652fb2083c0afb43950bf01489033c4315f16"
     }
   ],
   "checkedInputCount": 12,
@@ -19,57 +19,57 @@
       "disabledCondition": "disabled"
     },
     {
-      "line": 1531,
+      "line": 1532,
       "label": "`${accessibilityLabel}搜索`",
       "disabledCondition": "disabled"
     },
     {
-      "line": 3983,
+      "line": 3985,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4153,
+      "line": 4156,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4212,
+      "line": 4215,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4268,
+      "line": 4272,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4362,
+      "line": 4367,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4491,
+      "line": 4497,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4563,
+      "line": 4570,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4918,
+      "line": 4926,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4998,
+      "line": 5007,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5155,
+      "line": 5165,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -77,22 +77,22 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 3959,
+      "line": 3961,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 3970,
+      "line": 3972,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4029,
+      "line": 4032,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4040,
+      "line": 4043,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
@@ -110,6 +110,28 @@
       "低库存补货目标"
     ]
   },
+  "returnKeyTypes": {
+    "search": {
+      "inputCount": 5,
+      "inputGroups": [
+        "ColorCodeInput main and dropdown inputs",
+        "inventory search",
+        "pattern search",
+        "account search"
+      ]
+    },
+    "done": {
+      "inputCount": 6,
+      "inputGroups": [
+        "single amount",
+        "batch shared amount",
+        "low-stock target",
+        "pattern name",
+        "account rename",
+        "new account name"
+      ]
+    }
+  },
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -117,7 +139,9 @@
     "ColorCodeInput call sites pass busy state through the disabled prop",
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
-    "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts"
+    "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+    "Color-code and search inputs expose a search return key on mobile keyboards",
+    "count and naming inputs expose a done return key on mobile keyboards"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }

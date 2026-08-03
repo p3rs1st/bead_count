@@ -26,6 +26,8 @@ const expectedColorCodeInputCount = 4;
 const expectedColorCodeKeyboardInputCount = 2;
 const expectedNumericKeyboardInputCount = 3;
 const expectedNumericKeyboardInputLabels = ["单色增删数量", "批量同增删数量", "低库存补货目标"] as const;
+const expectedSearchReturnKeyCount = 5;
+const expectedDoneReturnKeyCount = 6;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -164,6 +166,16 @@ assert.equal(
   expectedNumericKeyboardInputCount,
   "single amount, batch shared amount, and low-stock target inputs must use the numeric keyboard",
 );
+assert.equal(
+  (appSource.match(/returnKeyType="search"/gu) ?? []).length,
+  expectedSearchReturnKeyCount,
+  "Color-code and search inputs must expose a search return key on mobile keyboards",
+);
+assert.equal(
+  (appSource.match(/returnKeyType="done"/gu) ?? []).length,
+  expectedDoneReturnKeyCount,
+  "count and naming inputs must expose a done return key on mobile keyboards",
+);
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const report = {
@@ -183,6 +195,16 @@ const report = {
     inputCount: expectedNumericKeyboardInputCount,
     inputLabels: [...expectedNumericKeyboardInputLabels],
   },
+  returnKeyTypes: {
+    search: {
+      inputCount: expectedSearchReturnKeyCount,
+      inputGroups: ["ColorCodeInput main and dropdown inputs", "inventory search", "pattern search", "account search"],
+    },
+    done: {
+      inputCount: expectedDoneReturnKeyCount,
+      inputGroups: ["single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
+    },
+  },
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -191,6 +213,8 @@ const report = {
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+    "Color-code and search inputs expose a search return key on mobile keyboards",
+    "count and naming inputs expose a done return key on mobile keyboards",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

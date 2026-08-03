@@ -901,6 +901,8 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
   "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+  "Color-code and search inputs expose a search return key on mobile keyboards",
+  "count and naming inputs expose a done return key on mobile keyboards",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4640,6 +4642,16 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     type: string;
     inputCount: number;
     inputLabels: string[];
+  };
+  returnKeyTypes: {
+    search: {
+      inputCount: number;
+      inputGroups: string[];
+    };
+    done: {
+      inputCount: number;
+      inputGroups: string[];
+    };
   };
   assertions: string[];
   limitation: string;
@@ -8507,6 +8519,20 @@ assert.deepEqual(
     inputLabels: ["单色增删数量", "批量同增删数量", "低库存补货目标"],
   },
   "TextInput disabled-state consistency report must pin signed numeric input keyboard ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.returnKeyTypes,
+  {
+    search: {
+      inputCount: 5,
+      inputGroups: ["ColorCodeInput main and dropdown inputs", "inventory search", "pattern search", "account search"],
+    },
+    done: {
+      inputCount: 6,
+      inputGroups: ["single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
+    },
+  },
+  "TextInput disabled-state consistency report must pin mobile return-key ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
@@ -25120,6 +25146,7 @@ const report = {
       checkedColorCodeInputCount: textInputDisabledConsistencyReport.checkedColorCodeInputCount,
       colorCodeKeyboard: textInputDisabledConsistencyReport.colorCodeKeyboard,
       numericKeyboard: textInputDisabledConsistencyReport.numericKeyboard,
+      returnKeyTypes: textInputDisabledConsistencyReport.returnKeyTypes,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },
