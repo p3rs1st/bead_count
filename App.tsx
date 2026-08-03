@@ -5918,9 +5918,9 @@ export default function App() {
         <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框" accessibilityViewIsModal>
           <View style={styles.zoomHeader}>
             <View style={styles.zoomTitleGroup}>
-              <Text style={styles.zoomTitle}>{zoomedPatternTitleText}</Text>
+              <Text style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit>{zoomedPatternTitleText}</Text>
               {zoomedPattern ? (
-                <Text style={styles.zoomSubtitle}>
+                <Text style={styles.zoomSubtitle} numberOfLines={2}>
                   {zoomedPatternSubtitleText}
                 </Text>
               ) : null}
@@ -5928,6 +5928,7 @@ export default function App() {
             <Pressable
               style={({ pressed }) => [
                 styles.smallButton,
+                styles.zoomCloseButton,
                 pressed && !isBusy && styles.smallButtonPressed,
                 isBusy && styles.disabledButton,
               ]}
@@ -7221,14 +7222,19 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   zoomTitle: {
+    flexShrink: 1,
     color: '#FFFFFF',
     fontSize: 17,
     fontWeight: '700',
   },
   zoomSubtitle: {
+    flexShrink: 1,
     color: '#B8C4D1',
     fontSize: 12,
     lineHeight: 16,
+  },
+  zoomCloseButton: {
+    flexShrink: 0,
   },
   zoomCanvas: {
     flex: 1,

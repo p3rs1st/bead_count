@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T17:41:48.479Z",
+  "generatedAt": "2026-08-03T18:15:07.270Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "0e69609c6600a9f78d715ca5009a7b371d0bf6d13ed153aef32a22738c059476"
+      "sha256": "62febe31ad176cee05f0759cbb19cb7c9fffb626072d5c75168727e81c0ec94c"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "81dade4594ca3e9ab000147e631bef1197bb708f78f42a03eff02fac7d850af3"
+      "sha256": "e25afcb2128582aac85c7783d7f493a202c4473c7d0498bda38b64f83866ae24"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7b3429d34bb3fd95b19fe09326812cfcac5ac19fa89f79d2ebe58437398f420e"
+      "sha256": "6fb626d4ebe35b40d845f49b0c21687f4fc603f64a2c1bc47ba92d42b608fda3"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "2311b35a9d53f2c37224359abcff9aad630f156867e7f8cc98451e7cf05b70cd"
+      "sha256": "2fd83bec28a8a0714f4cf209a72c8a96f4b2d6273157b94d36f91ee5fd04e4b7"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "735f0495baba722d047d36f9dbdcb2f4d050d42013dd8e961f45724d9dc96c6d"
+      "sha256": "b148cefe78146dde86e618bc766d0c56cce5f3be572f3494748fff8103788ea1"
     }
   ],
   "passed": true,
@@ -159,7 +159,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "f7acb65a688632eedf96348f3f5c1bc0b22991d7616cab147bef66bea99a4d0f",
+      "value": "cfb0768e63ec1c87f68de20aedba5e91ae93e62df7399b466a6ce97b79de9ffd",
       "files": [
         "App.tsx",
         "app.json",
@@ -349,7 +349,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_adb_device_online_for_native_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

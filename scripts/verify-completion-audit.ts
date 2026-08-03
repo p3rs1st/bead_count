@@ -4779,6 +4779,7 @@ const expectedDesignSystemStableDimensions = [
   "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
   "operation notices cap long text while preserving the dismiss button hit target",
   "confirmation dialogs cap long user-provided names while preserving action button access",
+  "full-screen zoom headers cap long pattern names while preserving close button access",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",

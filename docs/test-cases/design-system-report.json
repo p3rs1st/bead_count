@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T17:37:42.730Z",
+  "generatedAt": "2026-08-03T17:54:57.673Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "c799beccfa3ec1902fcb2e200f79990673e7bc748fe8ec9e5ac46d4364ece068"
+      "sha256": "300af083602e4fe0988d6dc6518f0638005c6b58250d790de7f4101f66bd48f3"
     },
     {
       "file": "App.tsx",
-      "sha256": "0940efb2af5b7a68fa06a395d94dc227056e0803ea329ceb3b02b82bd07af8d6"
+      "sha256": "7ef9ee0b3d14011330e76a4bb971fa731dcf950c666401ff23bcf0eae2f62ca4"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -58,7 +58,8 @@
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
       "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
       "operation notices cap long text while preserving the dismiss button hit target",
-      "confirmation dialogs cap long user-provided names while preserving action button access"
+      "confirmation dialogs cap long user-provided names while preserving action button access",
+      "full-screen zoom headers cap long pattern names while preserving close button access"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",

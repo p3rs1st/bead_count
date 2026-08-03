@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T17:39:04.384Z",
+  "generatedAt": "2026-08-03T18:04:21.637Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,12 +23,12 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "b7b8638175281cf4743a18c57a5550e9f552b74b4f47ec2432ef416bd46a658b"
+      "sha256": "2d005501defa1dd557dda172a3156e4c67279a1ce0da45e405a8e0c16118c1e4"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "f7acb65a688632eedf96348f3f5c1bc0b22991d7616cab147bef66bea99a4d0f",
+    "value": "cfb0768e63ec1c87f68de20aedba5e91ae93e62df7399b466a6ce97b79de9ffd",
     "files": [
       "App.tsx",
       "app.json",
@@ -47,7 +47,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "f7acb65a688632eedf96348f3f5c1bc0b22991d7616cab147bef66bea99a4d0f",
+      "value": "cfb0768e63ec1c87f68de20aedba5e91ae93e62df7399b466a6ce97b79de9ffd",
       "files": [
         "App.tsx",
         "app.json",
@@ -68,8 +68,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "busy",
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -169,10 +169,10 @@
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "blocked",
+  "status": "not_requested",
   "assessment": {
     "captureReady": false,
-    "result": "no_adb_device_online_for_native_case_capture",
-    "reason": "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation."
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
   }
 }

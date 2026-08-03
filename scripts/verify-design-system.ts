@@ -145,6 +145,11 @@ const requiredStyleSnippets = [
       "style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit",
       "dialogTitle: {\n    flexShrink: 1",
       "dialogBody: {\n    flexShrink: 1",
+      "style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit>{zoomedPatternTitleText}</Text>",
+      "style={styles.zoomSubtitle} numberOfLines={2}",
+      "zoomTitle: {\n    flexShrink: 1",
+      "zoomSubtitle: {\n    flexShrink: 1",
+      "zoomCloseButton: {\n    flexShrink: 0",
     ],
   },
   {
@@ -321,6 +326,7 @@ const report = {
       "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
       "operation notices cap long text while preserving the dismiss button hit target",
       "confirmation dialogs cap long user-provided names while preserving action button access",
+      "full-screen zoom headers cap long pattern names while preserving close button access",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",
