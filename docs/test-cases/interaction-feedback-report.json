@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T15:33:03.411Z",
+  "generatedAt": "2026-08-03T15:50:19.614Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f53b2df4ab92257681d16129c8817d091e8530fa6ed78fb3074e211e8fd135e2"
+      "sha256": "0d3884a327f89e49875ee2d2f46f916cda6ac22a547f451bc07d3a1d16d6f789"
     },
     {
       "file": "App.tsx",
-      "sha256": "72336c4b6d93a54393535c85de7bb89e5470d8c8e7af47eed202913505a3dc9e"
+      "sha256": "2ddd7f09a53dc2bd912a852890f25f1e6a935986246a6036c28df8301012bf6a"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 878,
+    "sourceCheckCount": 905,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -81,7 +81,7 @@
     {
       "id": "windowed-list-busy-label-feedback",
       "requirement": "Windowed list paging controls show visible busy text while unrelated long-running actions temporarily disable them.",
-      "sourceCheckCount": 22,
+      "sourceCheckCount": 30,
       "reportEvidence": [
         {
           "reports": [
@@ -98,7 +98,7 @@
     {
       "id": "notice-dismiss-feedback",
       "requirement": "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [
@@ -194,7 +194,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 106,
+      "sourceCheckCount": 110,
       "reportEvidence": [
         {
           "reports": [
@@ -313,7 +313,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 36,
+      "sourceCheckCount": 40,
       "reportEvidence": [
         {
           "reports": [
@@ -383,7 +383,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 49,
+      "sourceCheckCount": 50,
       "reportEvidence": [
         {
           "reports": [
@@ -449,7 +449,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 190,
+      "sourceCheckCount": 199,
       "reportEvidence": [
         {
           "reports": [

@@ -261,11 +261,11 @@ assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomput
 assertIncludes(appSource, "{lowStockTargetResetActionText}", "empty low stock target action labels");
 assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{inventorySearchClearActionText}", "empty inventory search action labels");
-assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "pressed && !isShowMoreInventoryDisabled && styles.compactSecondaryButtonPressed", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isShowMoreInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "{showMoreInventoryActionText}", "inventory window show-more label");
-assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "pressed && !isCollapseInventoryDisabled && styles.compactSecondaryButtonPressed", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isCollapseInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityLabel={collapseInventoryAccessibilityLabel}", "inventory window collapse accessibility label");

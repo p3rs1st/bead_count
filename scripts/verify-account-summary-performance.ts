@@ -185,10 +185,10 @@ assertIncludes(appSource, "accessibilityLabel={showMoreAccountsAccessibilityLabe
 assertIncludes(appSource, "{showMoreAccountsActionText}", "account list show-more label");
 assertIncludes(appSource, "accessibilityLabel={collapseAccountsAccessibilityLabel}", "account list windowing");
 assertIncludes(appSource, "{collapseAccountsActionText}", "account list collapse label");
-assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreAccountsDisabled && styles.disabledButton]}", "account list windowing disabled states");
+assertIncludes(appSource, "pressed && !isShowMoreAccountsDisabled && styles.compactSecondaryButtonPressed", "account list windowing disabled states");
 assertIncludes(appSource, "disabled={isShowMoreAccountsDisabled}", "account list windowing disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreAccountsDisabled, busy: isBusy }}", "account list windowing disabled states");
-assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapseAccountsDisabled && styles.disabledButton]}", "account list windowing disabled states");
+assertIncludes(appSource, "pressed && !isCollapseAccountsDisabled && styles.compactSecondaryButtonPressed", "account list windowing disabled states");
 assertIncludes(appSource, "disabled={isCollapseAccountsDisabled}", "account list windowing disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}", "account list windowing disabled states");
 assertIncludes(appSource, "isShowMoreAccountsDisabled && styles.disabledButtonText", "account list windowing disabled states");

@@ -3945,7 +3945,11 @@ export default function App() {
           </View>
           <Pressable
             accessibilityRole="button"
-            style={[styles.noticeCloseButton, isBusy && styles.disabledButton]}
+            style={({ pressed }) => [
+              styles.noticeCloseButton,
+              pressed && !isBusy && styles.compactSecondaryButtonPressed,
+              isBusy && styles.disabledButton,
+            ]}
             accessibilityLabel="关闭操作通知"
             disabled={isBusy}
             accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -4338,7 +4342,11 @@ export default function App() {
                     selectTextOnFocus
                   />
                   <Pressable
-                    style={[styles.compactSecondaryButton, isLowStockTargetResetDisabled && styles.disabledButton]}
+                    style={({ pressed }) => [
+                      styles.compactSecondaryButton,
+                      pressed && !isLowStockTargetResetDisabled && styles.compactSecondaryButtonPressed,
+                      isLowStockTargetResetDisabled && styles.disabledButton,
+                    ]}
                     disabled={isLowStockTargetResetDisabled}
                     accessibilityRole="button"
                     accessibilityLabel="重置补货目标"
@@ -4378,7 +4386,11 @@ export default function App() {
                       </Text>
                     ) : null}
                     <Pressable
-                      style={[styles.secondaryButton, isLowStockReplenishmentDisabled && styles.disabledButton]}
+                      style={({ pressed }) => [
+                        styles.secondaryButton,
+                        pressed && !isLowStockReplenishmentDisabled && styles.compactSecondaryButtonPressed,
+                        isLowStockReplenishmentDisabled && styles.disabledButton,
+                      ]}
                       disabled={isLowStockReplenishmentDisabled}
                       accessibilityRole="button"
                       accessibilityLabel="填入低库存补货到批量输入"
@@ -4441,7 +4453,11 @@ export default function App() {
                   onSubmitEditing={Keyboard.dismiss}
                 />
                 <Pressable
-                  style={[styles.compactSecondaryButton, isInventorySearchClearDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isInventorySearchClearDisabled && styles.compactSecondaryButtonPressed,
+                    isInventorySearchClearDisabled && styles.disabledButton,
+                  ]}
                   disabled={isInventorySearchClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="清空库存搜索"
@@ -4458,7 +4474,11 @@ export default function App() {
               </Text>
               {activeData.inventory.length ? (
                 <Pressable
-                  style={[styles.compactSecondaryButton, isInventoryListViewResetDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isInventoryListViewResetDisabled && styles.compactSecondaryButtonPressed,
+                    isInventoryListViewResetDisabled && styles.disabledButton,
+                  ]}
                   disabled={isInventoryListViewResetDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="恢复全部库存筛选和搜索"
@@ -4523,7 +4543,11 @@ export default function App() {
                   <View style={styles.windowedListButtons}>
                     {canShowMoreInventory ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.compactSecondaryButton,
+                          pressed && !isShowMoreInventoryDisabled && styles.compactSecondaryButtonPressed,
+                          isShowMoreInventoryDisabled && styles.disabledButton,
+                        ]}
                         disabled={isShowMoreInventoryDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMoreInventoryAccessibilityLabel}
@@ -4535,7 +4559,11 @@ export default function App() {
                     ) : null}
                     {canCollapseInventory ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.compactSecondaryButton,
+                          pressed && !isCollapseInventoryDisabled && styles.compactSecondaryButtonPressed,
+                          isCollapseInventoryDisabled && styles.disabledButton,
+                        ]}
                         disabled={isCollapseInventoryDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={collapseInventoryAccessibilityLabel}
@@ -4577,7 +4605,11 @@ export default function App() {
                 onSubmitEditing={Keyboard.dismiss}
               />
               <Pressable
-                style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isPatternNameClearDisabled && styles.compactSecondaryButtonPressed,
+                  isPatternNameClearDisabled && styles.disabledButton,
+                ]}
                 disabled={isPatternNameClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空图纸名称"
@@ -4625,7 +4657,12 @@ export default function App() {
                   return (
                     <Pressable
                       key={filter.key}
-                      style={[styles.collectionChip, selected && styles.collectionChipActive, isBusy && styles.disabledButton]}
+                      style={({ pressed }) => [
+                        styles.collectionChip,
+                        selected && styles.collectionChipActive,
+                        pressed && !isBusy && styles.collectionChipPressed,
+                        isBusy && styles.disabledButton,
+                      ]}
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
@@ -4657,7 +4694,11 @@ export default function App() {
                   onSubmitEditing={Keyboard.dismiss}
                 />
                 <Pressable
-                  style={[styles.compactSecondaryButton, isPatternSearchClearDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isPatternSearchClearDisabled && styles.compactSecondaryButtonPressed,
+                    isPatternSearchClearDisabled && styles.disabledButton,
+                  ]}
                   disabled={isPatternSearchClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="清空图纸搜索"
@@ -4674,7 +4715,11 @@ export default function App() {
               </Text>
               {activeData.patterns.length ? (
                 <Pressable
-                  style={[styles.compactSecondaryButton, isPatternListViewResetDisabled && styles.disabledButton]}
+                  style={({ pressed }) => [
+                    styles.compactSecondaryButton,
+                    pressed && !isPatternListViewResetDisabled && styles.compactSecondaryButtonPressed,
+                    isPatternListViewResetDisabled && styles.disabledButton,
+                  ]}
                   disabled={isPatternListViewResetDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="恢复全部图纸筛选和搜索"
@@ -4689,7 +4734,11 @@ export default function App() {
             </View>
             {activeData.patterns.length ? (
               <Pressable
-                style={[styles.secondaryButton, isFilteredPatternShortageFillDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.secondaryButton,
+                  pressed && !isFilteredPatternShortageFillDisabled && styles.compactSecondaryButtonPressed,
+                  isFilteredPatternShortageFillDisabled && styles.disabledButton,
+                ]}
                 disabled={isFilteredPatternShortageFillDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="填入当前筛选图纸合并缺口到批量输入"
@@ -4888,7 +4937,11 @@ export default function App() {
                   <View style={styles.windowedListButtons}>
                     {canShowMorePatterns ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isShowMorePatternsDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.compactSecondaryButton,
+                          pressed && !isShowMorePatternsDisabled && styles.compactSecondaryButtonPressed,
+                          isShowMorePatternsDisabled && styles.disabledButton,
+                        ]}
                         disabled={isShowMorePatternsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMorePatternsAccessibilityLabel}
@@ -4900,7 +4953,11 @@ export default function App() {
                     ) : null}
                     {canCollapsePatterns ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isCollapsePatternsDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.compactSecondaryButton,
+                          pressed && !isCollapsePatternsDisabled && styles.compactSecondaryButtonPressed,
+                          isCollapsePatternsDisabled && styles.disabledButton,
+                        ]}
                         disabled={isCollapsePatternsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={collapsePatternsAccessibilityLabel}
@@ -4956,8 +5013,9 @@ export default function App() {
                     {dataSummaryLowStockText}
                   </Text>
                   <Pressable
-                    style={[
+                    style={({ pressed }) => [
                       styles.compactSecondaryButton,
+                      pressed && !isDataLowStockFillDisabled && styles.compactSecondaryButtonPressed,
                       isDataLowStockFillDisabled && styles.disabledButton,
                     ]}
                     disabled={isDataLowStockFillDisabled}
@@ -5061,7 +5119,11 @@ export default function App() {
                 onSubmitEditing={Keyboard.dismiss}
               />
               <Pressable
-                style={[styles.compactSecondaryButton, isAccountSearchClearDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isAccountSearchClearDisabled && styles.compactSecondaryButtonPressed,
+                  isAccountSearchClearDisabled && styles.disabledButton,
+                ]}
                 disabled={isAccountSearchClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空账号搜索"
@@ -5076,7 +5138,11 @@ export default function App() {
                 {accountSummaryText}
               </Text>
               <Pressable
-                style={[styles.compactSecondaryButton, isAccountSearchRestoreDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isAccountSearchRestoreDisabled && styles.compactSecondaryButtonPressed,
+                  isAccountSearchRestoreDisabled && styles.disabledButton,
+                ]}
                 disabled={isAccountSearchRestoreDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="恢复全部账号搜索"
@@ -5144,7 +5210,11 @@ export default function App() {
                           autoFocus
                         />
                         <Pressable
-                          style={[styles.compactSecondaryButton, isRenameClearDisabled && styles.disabledButton]}
+                          style={({ pressed }) => [
+                            styles.compactSecondaryButton,
+                            pressed && !isRenameClearDisabled && styles.compactSecondaryButtonPressed,
+                            isRenameClearDisabled && styles.disabledButton,
+                          ]}
                           disabled={isRenameClearDisabled}
                           accessibilityRole="button"
                           accessibilityLabel="清空重命名账号名称"
@@ -5156,7 +5226,11 @@ export default function App() {
                       </View>
                       <View style={styles.accountActions}>
                         <Pressable
-                          style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                          style={({ pressed }) => [
+                            styles.compactSecondaryButton,
+                            pressed && !isBusy && styles.compactSecondaryButtonPressed,
+                            isBusy && styles.disabledButton,
+                          ]}
                           disabled={isBusy}
                           accessibilityRole="button"
                           accessibilityLabel="取消重命名账号"
@@ -5166,7 +5240,11 @@ export default function App() {
                           <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{renameCancelActionText}</Text>
                         </Pressable>
                         <Pressable
-                          style={[styles.primaryButton, isRenameSaveDisabled && styles.disabledButton]}
+                          style={({ pressed }) => [
+                            styles.primaryButton,
+                            pressed && !isRenameSaveDisabled && styles.primaryButtonPressed,
+                            isRenameSaveDisabled && styles.disabledButton,
+                          ]}
                           disabled={isRenameSaveDisabled}
                           accessibilityRole="button"
                           accessibilityLabel="保存重命名账号"
@@ -5220,7 +5298,11 @@ export default function App() {
                       <View style={styles.accountActions}>
                         {isActiveAccount && accountLowStock.count ? (
                           <Pressable
-                            style={[styles.smallButton, isAccountLowStockFillDisabled && styles.disabledButton]}
+                            style={({ pressed }) => [
+                              styles.smallButton,
+                              pressed && !isAccountLowStockFillDisabled && styles.smallButtonPressed,
+                              isAccountLowStockFillDisabled && styles.disabledButton,
+                            ]}
                             accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}
                             disabled={isAccountLowStockFillDisabled}
                             accessibilityRole="button"
@@ -5231,7 +5313,11 @@ export default function App() {
                           </Pressable>
                         ) : null}
                         <Pressable
-                          style={[styles.smallButton, isAccountRenameDisabled && styles.disabledButton]}
+                          style={({ pressed }) => [
+                            styles.smallButton,
+                            pressed && !isAccountRenameDisabled && styles.smallButtonPressed,
+                            isAccountRenameDisabled && styles.disabledButton,
+                          ]}
                           accessibilityLabel={`${account.name} 重命名`}
                           disabled={isAccountRenameDisabled}
                           accessibilityRole="button"
@@ -5241,7 +5327,11 @@ export default function App() {
                           <Text style={[styles.smallButtonText, isAccountRenameDisabled && styles.disabledButtonText]}>{accountRenameActionText}</Text>
                         </Pressable>
                         <Pressable
-                          style={[styles.dangerSmallButton, isAccountDeleteDisabled && styles.disabledButton]}
+                          style={({ pressed }) => [
+                            styles.dangerSmallButton,
+                            pressed && !isAccountDeleteDisabled && styles.dangerSmallButtonPressed,
+                            isAccountDeleteDisabled && styles.disabledButton,
+                          ]}
                           accessibilityLabel={`${account.name} 删除`}
                           disabled={isAccountDeleteDisabled}
                           accessibilityRole="button"
@@ -5264,7 +5354,11 @@ export default function App() {
                   <View style={styles.windowedListButtons}>
                     {canShowMoreAccounts ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isShowMoreAccountsDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.compactSecondaryButton,
+                          pressed && !isShowMoreAccountsDisabled && styles.compactSecondaryButtonPressed,
+                          isShowMoreAccountsDisabled && styles.disabledButton,
+                        ]}
                         disabled={isShowMoreAccountsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMoreAccountsAccessibilityLabel}
@@ -5276,7 +5370,11 @@ export default function App() {
                     ) : null}
                     {canCollapseAccounts ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isCollapseAccountsDisabled && styles.disabledButton]}
+                        style={({ pressed }) => [
+                          styles.compactSecondaryButton,
+                          pressed && !isCollapseAccountsDisabled && styles.compactSecondaryButtonPressed,
+                          isCollapseAccountsDisabled && styles.disabledButton,
+                        ]}
                         disabled={isCollapseAccountsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={collapseAccountsAccessibilityLabel}
@@ -5308,7 +5406,11 @@ export default function App() {
                 onSubmitEditing={addAccount}
               />
               <Pressable
-                style={[styles.compactSecondaryButton, isAccountNameClearDisabled && styles.disabledButton]}
+                style={({ pressed }) => [
+                  styles.compactSecondaryButton,
+                  pressed && !isAccountNameClearDisabled && styles.compactSecondaryButtonPressed,
+                  isAccountNameClearDisabled && styles.disabledButton,
+                ]}
                 disabled={isAccountNameClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空新账号名称"
@@ -5495,7 +5597,11 @@ export default function App() {
                 <View style={styles.windowedListButtons}>
                   {canShowMorePatternDetailRows ? (
                     <Pressable
-                      style={[styles.compactSecondaryButton, isShowMorePatternDetailRowsDisabled && styles.disabledButton]}
+                      style={({ pressed }) => [
+                        styles.compactSecondaryButton,
+                        pressed && !isShowMorePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed,
+                        isShowMorePatternDetailRowsDisabled && styles.disabledButton,
+                      ]}
                       disabled={isShowMorePatternDetailRowsDisabled}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}
@@ -5513,7 +5619,11 @@ export default function App() {
                   ) : null}
                   {canCollapsePatternDetailRows ? (
                     <Pressable
-                      style={[styles.compactSecondaryButton, isCollapsePatternDetailRowsDisabled && styles.disabledButton]}
+                      style={({ pressed }) => [
+                        styles.compactSecondaryButton,
+                        pressed && !isCollapsePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed,
+                        isCollapsePatternDetailRowsDisabled && styles.disabledButton,
+                      ]}
                       disabled={isCollapsePatternDetailRowsDisabled}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}

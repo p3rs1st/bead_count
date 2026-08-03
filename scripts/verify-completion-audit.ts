@@ -3929,14 +3929,14 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "windowed-list-busy-label-feedback",
-    sourceCheckCount: 22,
+    sourceCheckCount: 30,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 1,
   },
   {
     id: "notice-dismiss-feedback",
-    sourceCheckCount: 13,
+    sourceCheckCount: 14,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 3,
@@ -3957,7 +3957,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 106,
+    sourceCheckCount: 110,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,
@@ -3971,21 +3971,21 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 36,
+    sourceCheckCount: 40,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 49,
+    sourceCheckCount: 50,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 32,
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 190,
+    sourceCheckCount: 199,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,
@@ -4764,7 +4764,7 @@ const expectedDesignSystemStableDimensions = [
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
   "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
-  "data transfer and confirmation buttons expose pressed visual feedback without changing busy-disabled state",
+  "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",
