@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { accessSync, constants, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { accessSync, constants, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type ChecklistItem = {
@@ -237,6 +237,25 @@ const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd()
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readBytes(relativePath)).digest("hex");
+const NATIVE_RERUN_GATE_OUTPUT_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".sh", ".md"]);
+const collectNativeRerunGateOutputFiles = (relativeRoot: string): string[] => {
+  const absoluteRoot = path.join(process.cwd(), relativeRoot);
+  const files: string[] = [];
+  for (const entry of readdirSync(absoluteRoot, { withFileTypes: true })) {
+    const relativePath = path.join(relativeRoot, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectNativeRerunGateOutputFiles(relativePath));
+      continue;
+    }
+    if (entry.isFile() && NATIVE_RERUN_GATE_OUTPUT_EXTENSIONS.has(path.extname(entry.name))) {
+      const source = readText(relativePath);
+      if (source.includes("Native rerun gate:")) {
+        files.push(relativePath);
+      }
+    }
+  }
+  return files.sort();
+};
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -9231,6 +9250,21 @@ assert.equal(
 assert(
   /does not launch the app/.test(nativeUnblockerReport.limitation),
   "native unblocker limitation must keep runtime validation gap explicit",
+);
+const nativeRerunGateOutputFiles = [
+  ...collectNativeRerunGateOutputFiles("scripts"),
+  ...collectNativeRerunGateOutputFiles(path.join("docs", "test-cases")),
+];
+assert.deepEqual(
+  nativeRerunGateOutputFiles.filter((relativePath) => !readText(relativePath).includes("Acceptable new native target signals:")),
+  [],
+  "every native rerun gate script or handoff document must also expose acceptable new native target signals",
+);
+assert(
+  nativeRerunGateOutputFiles.includes("scripts/verify-native-manual-evidence-gaps.ts") &&
+    nativeRerunGateOutputFiles.includes("docs/test-cases/native-manual-runbook.md") &&
+    nativeRerunGateOutputFiles.includes("scripts/capture-native-case-evidence.ts"),
+  "native rerun gate output scan must cover representative script, runbook, and case capture entry points",
 );
 assertSourceSnapshotsCurrent(
   "native device evidence report",
@@ -20231,6 +20265,7 @@ const report = {
     },
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerRerunGate: nativeUnblockerReport.rerunGate,
+    nativeRerunGateOutputFiles,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
