@@ -22312,6 +22312,13 @@ const completionEvidenceBoundaryAudit = {
   manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   nativeManualStatus: nativeManualExecutionQueueReport.status,
   blockerCount,
+  blockerGateMatrixSummary: {
+    blockerCount: nativeManualCompletionBlockerGateMatrix.blockerCount,
+    gateCount: nativeManualCompletionBlockerGateMatrix.gateNames.length,
+    closedGateCount: nativeManualCompletionBlockerGateMatrix.closedGateCount,
+    openGateCount: nativeManualCompletionBlockerGateMatrix.openGateCount,
+    allBlockersClosed: nativeManualCompletionBlockerGateMatrix.allBlockersClosed,
+  },
   evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   defaultCompletedCandidate: {
     path: nativeManualCleanStateReport.defaultCandidate.path,
@@ -22775,6 +22782,22 @@ assert.equal(
   completionEvidenceBoundaryAudit.nativeManualStatus,
   nativeManualExecutionQueueReport.status,
   "completion evidence boundary audit native/manual status must mirror execution queue",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.blockerGateMatrixSummary,
+  {
+    blockerCount: nativeManualCompletionBlockerGateMatrix.blockerCount,
+    gateCount: nativeManualCompletionBlockerGateMatrix.gateNames.length,
+    closedGateCount: nativeManualCompletionBlockerGateMatrix.closedGateCount,
+    openGateCount: nativeManualCompletionBlockerGateMatrix.openGateCount,
+    allBlockersClosed: nativeManualCompletionBlockerGateMatrix.allBlockersClosed,
+  },
+  "completion evidence boundary audit gate matrix summary must mirror blocker gate matrix",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.blockerGateMatrixSummary.openGateCount,
+  0,
+  "completion evidence boundary audit must not expose open native/manual blocker gates before completion",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,
