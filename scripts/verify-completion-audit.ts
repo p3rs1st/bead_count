@@ -20117,6 +20117,67 @@ type NativeManualArtifactCoverageAuditCase = {
   mirrorsCandidateSkeleton: boolean;
 };
 
+type NativeManualCandidateGateAudit = {
+  status: string;
+  defaultCandidate: {
+    path: string;
+    exists: boolean;
+  };
+  candidateInit: {
+    passed: boolean;
+    suggestedCandidate: string;
+    defaultCandidateExists: boolean;
+    defaultSuggestedCandidateBlocked: boolean;
+    rejectionReason: string;
+    skeletonPendingCaseCount: number;
+    skeletonTodoCount: number;
+    requiresRealNativeExecution: boolean;
+    requiresTodoReplacement: boolean;
+    requiresReadinessBeforeApply: boolean;
+    notCompletionEvidence: boolean;
+  };
+  readiness: {
+    passed: boolean;
+    status: string;
+    readyForApply: boolean;
+    candidate: string | null;
+    queueEvidenceComplete: boolean;
+    queueCaptureManifestComplete: boolean;
+    queueCurrentCaptureArtifactsComplete: boolean;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingCaptureArtifacts: number;
+    blockedCaseCount: number;
+    manualCasesStillRequired: boolean;
+  };
+  apply: {
+    passed: boolean;
+    status: string;
+    applied: boolean;
+    candidate: string | null;
+    queueEvidenceComplete: boolean;
+    queueCaptureManifestComplete: boolean;
+    queueCurrentCaptureArtifactsComplete: boolean;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingCaptureArtifacts: number;
+    blockedCaseCount: number;
+    manualCasesStillRequired: boolean;
+  };
+  cleanState: {
+    passed: boolean;
+    residualTempEntryCount: number;
+    knownTempEntriesAbsent: boolean;
+  };
+  negativeGuardrails: {
+    readinessPassed: boolean;
+    readinessCaseCount: number;
+    applyPassed: boolean;
+    applyCaseCount: number;
+  };
+  gateClosed: boolean;
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -21022,6 +21083,203 @@ for (const artifactCoverage of nativeManualArtifactCoverageAudit.cases) {
     `${artifactCoverage.caseId} artifact coverage mirror flags must be true`,
   );
 }
+const nativeManualCandidateGateAudit: NativeManualCandidateGateAudit = {
+  status: nativeManualExecutionQueueReport.status,
+  defaultCandidate: nativeManualCleanStateReport.defaultCandidate,
+  candidateInit: {
+    passed: nativeManualResultCandidateInitReport.passed,
+    suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
+    defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+    rejectionReason: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+    skeletonPendingCaseCount: nativeManualResultCandidateInitReport.candidateSafety.skeletonPendingCaseCount,
+    skeletonTodoCount: nativeManualResultCandidateInitReport.candidateSafety.skeletonTodoCount,
+    requiresRealNativeExecution: nativeManualResultCandidateInitReport.candidateSafety.requiresRealNativeExecution,
+    requiresTodoReplacement: nativeManualResultCandidateInitReport.candidateSafety.requiresTodoReplacement,
+    requiresReadinessBeforeApply: nativeManualResultCandidateInitReport.candidateSafety.requiresReadinessBeforeApply,
+    notCompletionEvidence: nativeManualResultCandidateInitReport.candidateSafety.notCompletionEvidence,
+  },
+  readiness: {
+    passed: nativeManualResultReadinessReport.passed,
+    status: nativeManualResultReadinessReport.status,
+    readyForApply: nativeManualResultReadinessReport.readyForApply,
+    candidate: nativeManualResultReadinessReport.candidate,
+    queueEvidenceComplete: nativeManualResultReadinessReport.queue.queueEvidenceComplete,
+    queueCaptureManifestComplete: nativeManualResultReadinessReport.queue.queueCaptureManifestComplete,
+    queueCurrentCaptureArtifactsComplete: nativeManualResultReadinessReport.queue.queueCurrentCaptureArtifactsComplete,
+    missingEvidence: nativeManualResultReadinessReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultReadinessReport.queue.missingRequiredEvidence,
+    missingCaptureArtifacts: nativeManualResultReadinessReport.queue.captureManifestMissingArtifactCount,
+    blockedCaseCount: nativeManualResultReadinessReport.queue.blockedCases.length,
+    manualCasesStillRequired: nativeManualResultReadinessReport.queue.manualCasesStillRequired,
+  },
+  apply: {
+    passed: nativeManualResultApplyReport.passed,
+    status: nativeManualResultApplyReport.status,
+    applied: nativeManualResultApplyReport.applied,
+    candidate: nativeManualResultApplyReport.candidate,
+    queueEvidenceComplete: nativeManualResultApplyReport.queue.queueEvidenceComplete,
+    queueCaptureManifestComplete: nativeManualResultApplyReport.queue.queueCaptureManifestComplete,
+    queueCurrentCaptureArtifactsComplete: nativeManualResultApplyReport.queue.queueCurrentCaptureArtifactsComplete,
+    missingEvidence: nativeManualResultApplyReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultApplyReport.queue.missingRequiredEvidence,
+    missingCaptureArtifacts: nativeManualResultApplyReport.queue.captureManifestMissingArtifactCount,
+    blockedCaseCount: nativeManualResultApplyReport.queue.blockedCases.length,
+    manualCasesStillRequired: nativeManualResultApplyReport.queue.manualCasesStillRequired,
+  },
+  cleanState: {
+    passed: nativeManualCleanStateReport.passed,
+    residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+    knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
+  },
+  negativeGuardrails: {
+    readinessPassed: nativeManualResultReadinessNegativeReport.passed,
+    readinessCaseCount: nativeManualResultReadinessNegativeReport.caseCount,
+    applyPassed: nativeManualResultApplyNegativeReport.passed,
+    applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
+  },
+  gateClosed:
+    !nativeManualCleanStateReport.defaultCandidate.exists &&
+    nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked &&
+    !nativeManualResultReadinessReport.readyForApply &&
+    !nativeManualResultApplyReport.applied &&
+    nativeManualResultReadinessReport.queue.queueEvidenceComplete === false &&
+    nativeManualResultApplyReport.queue.queueEvidenceComplete === false,
+};
+assert.deepEqual(
+  nativeManualCandidateGateAudit.defaultCandidate,
+  {
+    path: "docs/test-cases/manual-native-results.completed-candidate.json",
+    exists: false,
+  },
+  "native manual candidate gate audit must keep the default completed candidate absent",
+);
+assert.deepEqual(
+  nativeManualCandidateGateAudit.candidateInit,
+  {
+    passed: true,
+    suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    defaultCandidateExists: false,
+    defaultSuggestedCandidateBlocked: true,
+    rejectionReason: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+    skeletonPendingCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    skeletonTodoCount: nativeManualResultCandidateInitReport.candidateSafety.skeletonTodoCount,
+    requiresRealNativeExecution: true,
+    requiresTodoReplacement: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
+  "native manual candidate gate audit must mirror safe candidate initialization",
+);
+assert.deepEqual(
+  nativeManualCandidateGateAudit.readiness,
+  {
+    passed: true,
+    status: "not_requested",
+    readyForApply: false,
+    candidate: null,
+    queueEvidenceComplete: false,
+    queueCaptureManifestComplete: false,
+    queueCurrentCaptureArtifactsComplete: false,
+    missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+    missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    blockedCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    manualCasesStillRequired: true,
+  },
+  "native manual candidate gate audit must mirror blocked readiness state",
+);
+assert.deepEqual(
+  nativeManualCandidateGateAudit.apply,
+  {
+    passed: true,
+    status: "not_requested",
+    applied: false,
+    candidate: null,
+    queueEvidenceComplete: false,
+    queueCaptureManifestComplete: false,
+    queueCurrentCaptureArtifactsComplete: false,
+    missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+    missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    blockedCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    manualCasesStillRequired: true,
+  },
+  "native manual candidate gate audit must mirror blocked apply state",
+);
+assert.deepEqual(
+  nativeManualCandidateGateAudit.cleanState,
+  {
+    passed: true,
+    residualTempEntryCount: 0,
+    knownTempEntriesAbsent: true,
+  },
+  "native manual candidate gate audit must keep the repository clean of temp candidate state",
+);
+assert.deepEqual(
+  nativeManualCandidateGateAudit.negativeGuardrails,
+  {
+    readinessPassed: true,
+    readinessCaseCount: nativeManualResultReadinessNegativeReport.caseCount,
+    applyPassed: true,
+    applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
+  },
+  "native manual candidate gate audit negative guardrails changed unexpectedly",
+);
+assert.equal(
+  nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
+  109,
+  "native manual candidate gate audit readiness negative case count changed unexpectedly",
+);
+assert.equal(
+  nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
+  110,
+  "native manual candidate gate audit apply negative case count changed unexpectedly",
+);
+assert.equal(
+  nativeManualCandidateGateAudit.gateClosed,
+  true,
+  "native manual candidate gate must remain closed until real native/manual evidence is complete",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.guardrailReports,
+  {
+    candidateInit: {
+      passed: nativeManualCandidateGateAudit.candidateInit.passed,
+      suggestedCandidate: nativeManualCandidateGateAudit.candidateInit.suggestedCandidate,
+      defaultCandidateExists: nativeManualCandidateGateAudit.candidateInit.defaultCandidateExists,
+    },
+    readiness: {
+      passed: nativeManualCandidateGateAudit.readiness.passed,
+      status: nativeManualCandidateGateAudit.readiness.status as typeof nativeManualCleanStateReport.guardrailReports.readiness.status,
+      readyForApply: nativeManualCandidateGateAudit.readiness.readyForApply,
+      candidate: nativeManualCandidateGateAudit.readiness.candidate,
+      queueEvidenceComplete: nativeManualCandidateGateAudit.readiness.queueEvidenceComplete,
+      missingEvidence: nativeManualCandidateGateAudit.readiness.missingEvidence,
+      captureManifestMissingArtifactCount: nativeManualCandidateGateAudit.readiness.missingCaptureArtifacts,
+      manualCasesStillRequired: nativeManualCandidateGateAudit.readiness.manualCasesStillRequired,
+    },
+    readinessNegative: {
+      passed: nativeManualCandidateGateAudit.negativeGuardrails.readinessPassed,
+      caseCount: nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
+    },
+    apply: {
+      passed: nativeManualCandidateGateAudit.apply.passed,
+      status: nativeManualCandidateGateAudit.apply.status as typeof nativeManualCleanStateReport.guardrailReports.apply.status,
+      applied: nativeManualCandidateGateAudit.apply.applied,
+      candidate: nativeManualCandidateGateAudit.apply.candidate,
+      queueEvidenceComplete: nativeManualCandidateGateAudit.apply.queueEvidenceComplete,
+      missingEvidence: nativeManualCandidateGateAudit.apply.missingEvidence,
+      captureManifestMissingArtifactCount: nativeManualCandidateGateAudit.apply.missingCaptureArtifacts,
+      manualCasesStillRequired: nativeManualCandidateGateAudit.apply.manualCasesStillRequired,
+    },
+    applyNegative: {
+      passed: nativeManualCandidateGateAudit.negativeGuardrails.applyPassed,
+      caseCount: nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
+    },
+  },
+  "native manual candidate gate audit must mirror clean-state guardrail reports",
+);
 const blockerCategories: BlockerCategory[] = [
   {
     id: "app-feature-ux-runtime",
@@ -21125,6 +21383,7 @@ const objectiveCompletionSummary = {
     commandCoverageSummary: nativeManualCommandCoverageSummary,
     resultEntryCoverageSummary: nativeManualResultEntryCoverageSummary,
     artifactCoverageSummary: nativeManualArtifactCoverageSummary,
+    candidateGateAudit: nativeManualCandidateGateAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -21462,6 +21721,11 @@ assert.deepEqual(
   nativeManualArtifactCoverageSummary,
   "objective completion summary native manual artifact coverage summary must mirror artifact coverage totals",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.candidateGateAudit,
+  nativeManualCandidateGateAudit,
+  "objective completion summary native manual candidate gate audit must mirror candidate gate state",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -21743,6 +22007,7 @@ const report = {
   nativeManualResultEntryCoverageSummary,
   nativeManualArtifactCoverageAudit,
   nativeManualArtifactCoverageSummary,
+  nativeManualCandidateGateAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
