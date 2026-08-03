@@ -22388,6 +22388,110 @@ assert.equal(
   nativeManualBlockerClosureAudit.totalMissingRequiredOutcomeNoteReferences,
   "native manual closed blocker category missing required outcome-note references must add up to closure audit total",
 );
+const nativeManualBlockerCommandRows = nativeManualBlockerClosureAudit.blockers.map((blocker) => ({
+  requirement: blocker.requirement,
+  status: blocker.status,
+  gateClosed: blocker.gateClosed,
+  nativeCaseIds: blocker.nativeCaseIds,
+  nextCaptureCommands: blocker.nextCaptureCommands,
+  candidateReadinessCommands: blocker.candidateReadinessCommands,
+  candidateApplyCommands: blocker.candidateApplyCommands,
+  commandReferenceCount:
+    blocker.nextCaptureCommands.length + blocker.candidateReadinessCommands.length + blocker.candidateApplyCommands.length,
+}));
+const nativeManualBlockerCommandSummary = {
+  blockerCount: nativeManualBlockerClosureAudit.blockerCount,
+  rowCount: nativeManualBlockerCommandRows.length,
+  captureCommandReferenceCount: nativeManualBlockerCommandRows.reduce(
+    (total, row) => total + row.nextCaptureCommands.length,
+    0,
+  ),
+  candidateReadinessCommandReferenceCount: nativeManualBlockerCommandRows.reduce(
+    (total, row) => total + row.candidateReadinessCommands.length,
+    0,
+  ),
+  candidateApplyCommandReferenceCount: nativeManualBlockerCommandRows.reduce(
+    (total, row) => total + row.candidateApplyCommands.length,
+    0,
+  ),
+  uniqueCaptureCommandCount: uniqueStrings(nativeManualBlockerCommandRows.flatMap((row) => row.nextCaptureCommands)).length,
+  uniqueCandidateReadinessCommandCount: uniqueStrings(
+    nativeManualBlockerCommandRows.flatMap((row) => row.candidateReadinessCommands),
+  ).length,
+  uniqueCandidateApplyCommandCount: uniqueStrings(
+    nativeManualBlockerCommandRows.flatMap((row) => row.candidateApplyCommands),
+  ).length,
+  uniqueCaptureCommands: uniqueStrings(nativeManualBlockerCommandRows.flatMap((row) => row.nextCaptureCommands)),
+  uniqueCandidateReadinessCommands: uniqueStrings(
+    nativeManualBlockerCommandRows.flatMap((row) => row.candidateReadinessCommands),
+  ),
+  uniqueCandidateApplyCommands: uniqueStrings(nativeManualBlockerCommandRows.flatMap((row) => row.candidateApplyCommands)),
+  rows: nativeManualBlockerCommandRows,
+};
+assert.deepEqual(
+  nativeManualBlockerCommandSummary.rows.map((row) => row.requirement),
+  nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
+  "native manual blocker command summary must preserve closure blocker order",
+);
+assert.equal(
+  nativeManualBlockerCommandSummary.rowCount,
+  nativeManualBlockerCommandSummary.blockerCount,
+  "native manual blocker command summary row count must mirror blocker count",
+);
+assert.equal(
+  nativeManualBlockerCommandSummary.captureCommandReferenceCount,
+  nativeManualBlockerClosureAudit.blockers.reduce((total, blocker) => total + blocker.nextCaptureCommands.length, 0),
+  "native manual blocker command summary capture references must add up from closure audit",
+);
+assert.equal(
+  nativeManualBlockerCommandSummary.candidateReadinessCommandReferenceCount,
+  nativeManualBlockerClosureAudit.blockers.reduce(
+    (total, blocker) => total + blocker.candidateReadinessCommands.length,
+    0,
+  ),
+  "native manual blocker command summary readiness references must add up from closure audit",
+);
+assert.equal(
+  nativeManualBlockerCommandSummary.candidateApplyCommandReferenceCount,
+  nativeManualBlockerClosureAudit.blockers.reduce((total, blocker) => total + blocker.candidateApplyCommands.length, 0),
+  "native manual blocker command summary apply references must add up from closure audit",
+);
+for (const row of nativeManualBlockerCommandSummary.rows) {
+  const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);
+  assert(closureItem, `${row.requirement} command summary references unknown closure blocker`);
+  assert.equal(row.gateClosed, true, `${row.requirement} command summary must remain gated before native/manual completion`);
+  assert.deepEqual(row.nativeCaseIds, closureItem.nativeCaseIds, `${row.requirement} command summary case ids mismatch`);
+  assert.deepEqual(
+    row.nextCaptureCommands,
+    closureItem.nextCaptureCommands,
+    `${row.requirement} command summary capture commands mismatch`,
+  );
+  assert.deepEqual(
+    row.candidateReadinessCommands,
+    closureItem.candidateReadinessCommands,
+    `${row.requirement} command summary readiness commands mismatch`,
+  );
+  assert.deepEqual(
+    row.candidateApplyCommands,
+    closureItem.candidateApplyCommands,
+    `${row.requirement} command summary apply commands mismatch`,
+  );
+  assert(row.commandReferenceCount > 0, `${row.requirement} command summary must expose executable commands`);
+  for (const command of [
+    ...row.nextCaptureCommands,
+    ...row.candidateReadinessCommands,
+    ...row.candidateApplyCommands,
+  ]) {
+    assertKnownExecutionCommand(command, `${row.requirement} blocker command summary`);
+  }
+}
+for (const command of [
+  ...nativeManualBlockerCommandSummary.uniqueCaptureCommands,
+  ...nativeManualBlockerCommandSummary.uniqueCandidateReadinessCommands,
+  ...nativeManualBlockerCommandSummary.uniqueCandidateApplyCommands,
+]) {
+  assertKnownExecutionCommand(command, "native manual blocker command summary unique commands");
+}
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -22455,6 +22559,7 @@ const completionEvidenceBoundaryAudit = {
       .map((row) => row.requirement),
     closedBlockerCategoryBreakdown: nativeManualClosedBlockerCategoryBreakdown,
   },
+  blockerCommandSummary: nativeManualBlockerCommandSummary,
   evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   defaultCompletedCandidate: {
     path: nativeManualCleanStateReport.defaultCandidate.path,
@@ -22950,6 +23055,16 @@ assert.deepEqual(
   ),
   blockerCategories.map((category) => category.requirements),
   "completion evidence boundary audit must expose closed blocker requirements by category",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.blockerCommandSummary,
+  nativeManualBlockerCommandSummary,
+  "completion evidence boundary audit must expose blocker-level native/manual commands",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.blockerCommandSummary.rows.map((row) => row.requirement),
+  nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
+  "completion evidence boundary audit blocker command summary must preserve closure blocker order",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,
