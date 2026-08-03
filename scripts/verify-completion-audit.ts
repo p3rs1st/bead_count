@@ -4794,6 +4794,7 @@ const expectedDesignSystemStableDimensions = [
   "inventory, pattern, account, and detail list summaries stay single-line and font-fit beside pagination controls",
   "color-code suggestion labels and pattern pagination actions stay bounded inside dropdowns and list controls",
   "pattern import guidance, method explanations, and error messages cap lines and font-fit near import controls",
+  "inventory, pattern, account, and detail empty states cap lines and font-fit without resizing nearby controls",
   "pattern card total counts and detail status summaries cap lines and font-fit",
   "pattern detail summary values cap lines and font-fit inside compact overview cells",
   "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T22:00:13.099Z",
+  "generatedAt": "2026-08-03T22:07:37.253Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "f720e19504bc8739a1b6422b4c1e9942beba3423cdab88573bbe6a1cd4fb8331"
+      "sha256": "c5d7117161c6019eaf592a63267d5e0aff5f54e0c6643194a772f30effedbda5"
     },
     {
       "file": "App.tsx",
-      "sha256": "d97556d3b38ef8ed4f3067ae47038a5f5a26b4ec2439384674a6bced07810593"
+      "sha256": "bc73aca7957e0a3c02583c5fd47b56fede6fda147dc4e9461f4ee36306e26a61"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -74,6 +74,7 @@
       "inventory, pattern, account, and detail list summaries stay single-line and font-fit beside pagination controls",
       "color-code suggestion labels and pattern pagination actions stay bounded inside dropdowns and list controls",
       "pattern import guidance, method explanations, and error messages cap lines and font-fit near import controls",
+      "inventory, pattern, account, and detail empty states cap lines and font-fit without resizing nearby controls",
       "pattern card total counts and detail status summaries cap lines and font-fit",
       "pattern detail summary values cap lines and font-fit inside compact overview cells",
       "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",

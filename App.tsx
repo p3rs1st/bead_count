@@ -4739,7 +4739,7 @@ export default function App() {
                 </View>
               </View>
             ) : (
-              <Text style={styles.emptyText}>
+              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {activeData.inventory.length
                   ? hasInventorySearch ? '当前筛选或搜索下没有库存。' : '当前筛选下没有库存。'
                   : '还没有库存记录。'}
@@ -5281,7 +5281,7 @@ export default function App() {
                 </View>
               </View>
             ) : (
-              <Text style={styles.emptyText}>
+              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {activeData.patterns.length
                   ? hasPatternSearch ? '当前筛选或搜索下没有图纸。' : '当前筛选下没有图纸。'
                   : '还没有导入图纸。'}
@@ -5828,7 +5828,9 @@ export default function App() {
                 </View>
               </View>
             ) : (
-              <Text style={styles.emptyText}>当前搜索下没有账号。</Text>
+              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                当前搜索下没有账号。
+              </Text>
             )}
             <View style={styles.row}>
               <TextInput
@@ -6152,7 +6154,9 @@ export default function App() {
               </View>
             ) : null}
             {selectedPattern && !selectedPattern.beads.length ? (
-              <Text style={styles.emptyText}>还没有识别到图纸用量。</Text>
+              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                还没有识别到图纸用量。
+              </Text>
             ) : null}
           </ScrollView>
         </SafeAreaView>
