@@ -162,6 +162,41 @@ The default session helper invocation prints the current plan without running ad
 
 The session plan also prints the result-entry checklist command and artifact paths so the tester can review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization. The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence.
 
+## Finalization Sequence
+
+After native/manual capture is complete, use this ordered sequence to move from collected evidence to a completion audit. Do not skip ahead: each later command depends on the earlier gate being satisfied.
+
+1. Confirm a native target signal is available.
+   - Command: `npm run test:native-unblocker`
+   - Evidence: `docs/test-cases/native-unblocker-report.json`
+   - Gate: a real adb device, KVM-capable host, or stable simulator can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.
+2. Run the session preflight before capture.
+   - Command: `npm run test:native-manual-session-preflight`
+   - Evidence: `docs/test-cases/native-manual-session-preflight-report.json`
+   - Gate: the selected device, APK, fixtures, generated session helper, and clean-state checks are ready for native/manual capture.
+3. Capture every required native/manual artifact and canonical notes file.
+   - Command: `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`
+   - Evidence: `docs/test-cases/native-manual-execution-queue-report.json`, `docs/test-cases/native-device-evidence/`, and `docs/test-cases/native-manual-result-entry-checklist.md`
+   - Gate: every capture command in the execution queue has the required screenshot, video when requested, UI hierarchy, foreground/focus, gfxinfo where required, and canonical notes artifacts.
+4. Initialize the completed-candidate result file after the capture artifacts and canonical notes exist.
+   - Command: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
+   - Evidence: `docs/test-cases/manual-native-results.completed-candidate.json` and `docs/test-cases/native-manual-result-candidate-init-report.json`
+   - Gate: the candidate exists outside the live result file and every TODO has been replaced with real execution data.
+5. Verify the completed candidate is ready to apply.
+   - Command: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+   - Evidence: `docs/test-cases/manual-native-results.completed-candidate.json` and `docs/test-cases/native-manual-result-readiness-report.json`
+   - Gate: readiness reports `readyForApply=true` after validating evidence completeness, source fingerprints, reviewed evidence, capture provenance, foreground artifacts, notes, and `npm run test:manual-plan`.
+6. Apply the completed candidate to the live result file.
+   - Command: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+   - Evidence: `docs/test-cases/manual-native-results.completed-candidate.json`, `docs/test-cases/manual-native-results.json`, and `docs/test-cases/native-manual-result-apply-report.json`
+   - Gate: apply reports `applied=true` and the live `manual-native-results.json` contains the accepted completed native/manual results.
+7. Run the zero-blocker completion audit.
+   - Command: `npm run test:completion-audit`
+   - Evidence: `docs/test-cases/completion-audit-report.json`
+   - Gate: `completionAchieved=true`, `blockerCount=0`, and every completion exit criterion is satisfied.
+
+Only the final zero-blocker completion audit can be treated as completion evidence for the overall objective. Candidate initialization, readiness, apply, runbook, queue, handoff, and capture-helper reports are guardrails or handoff aids until the final audit passes.
+
 12. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
 ```bash

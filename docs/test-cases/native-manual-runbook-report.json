@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T06:48:48.113Z",
+  "generatedAt": "2026-08-03T06:56:00.861Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "ccc1dd160a44a3d67fbe78ae105ae9b99442e39355bfa5f0becddf77b8f7a1cf"
+      "sha256": "a0fb0d9578dadf678f471c9c0565babda6eff5ddd0250bc63bbab16673b3b72b"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "f6958fdbf3e112136d9411e367360090eb65c124ea377bd32c89edec0025c8e0"
+      "sha256": "3b9daf0751d25728e9b41938b1b145d4ba49c12648b475f60b010d6f06b93444"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -255,6 +255,8 @@
       "npm run test:native-result-draft",
       "npm run test:native-manual-result-entry-checklist",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
       "npm run test:native-result-readiness",

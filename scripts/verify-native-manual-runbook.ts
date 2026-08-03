@@ -597,6 +597,8 @@ const requiredCommands = [
   "npm run test:native-result-draft",
   "npm run test:native-manual-result-entry-checklist",
   "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-readiness",
@@ -679,6 +681,55 @@ assert(
   sessionPreflightIndexes.some((index) => index > sessionPrepareIndex && index < sessionCapturePreflightIndex),
   "runbook must place a session preflight after prepare and before capture preflight",
 );
+const finalizationSequenceHeaderIndex = runbook.indexOf("## Finalization Sequence");
+assert(finalizationSequenceHeaderIndex > -1, "runbook must include a native/manual finalization sequence section");
+const finalizationSequenceItems = [
+  "1. Confirm a native target signal is available.",
+  "2. Run the session preflight before capture.",
+  "3. Capture every required native/manual artifact and canonical notes file.",
+  "4. Initialize the completed-candidate result file after the capture artifacts and canonical notes exist.",
+  "5. Verify the completed candidate is ready to apply.",
+  "6. Apply the completed candidate to the live result file.",
+  "7. Run the zero-blocker completion audit.",
+] as const;
+const finalizationSequenceIndexes = finalizationSequenceItems.map((item) => {
+  const index = runbook.indexOf(item, finalizationSequenceHeaderIndex);
+  assert(index > -1, `runbook finalization sequence is missing ${item}`);
+  return index;
+});
+assert.deepEqual(
+  [...finalizationSequenceIndexes].sort((left, right) => left - right),
+  finalizationSequenceIndexes,
+  "runbook finalization sequence steps must stay in gate order",
+);
+const finalizationSequenceCommands = [
+  "npm run test:native-unblocker",
+  "npm run test:native-manual-session-preflight",
+  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "npm run test:completion-audit",
+] as const;
+for (const command of finalizationSequenceCommands) {
+  assert(runbook.includes(`Command: \`${command}\``), `runbook finalization sequence must include command: ${command}`);
+}
+const finalizationSequenceArtifacts = [
+  "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-manual-session-preflight-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-device-evidence/",
+  "docs/test-cases/native-manual-result-entry-checklist.md",
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "docs/test-cases/native-manual-result-candidate-init-report.json",
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "docs/test-cases/manual-native-results.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/completion-audit-report.json",
+] as const;
+for (const artifact of finalizationSequenceArtifacts) {
+  assert(runbook.includes(artifact), `runbook finalization sequence must include artifact: ${artifact}`);
+}
 
 const requiredLiterals = [
   "com.anonymous.bead_count",
@@ -706,6 +757,16 @@ const requiredLiterals = [
   "The session plan also prints the result-entry checklist command and artifact paths",
   "review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization",
   "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",
+  "After native/manual capture is complete, use this ordered sequence to move from collected evidence to a completion audit",
+  "Do not skip ahead: each later command depends on the earlier gate being satisfied",
+  "a real adb device, KVM-capable host, or stable simulator can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts",
+  "every capture command in the execution queue has the required screenshot, video when requested, UI hierarchy, foreground/focus, gfxinfo where required, and canonical notes artifacts",
+  "the candidate exists outside the live result file and every TODO has been replaced with real execution data",
+  "readiness reports `readyForApply=true` after validating evidence completeness, source fingerprints, reviewed evidence, capture provenance, foreground artifacts, notes, and `npm run test:manual-plan`",
+  "apply reports `applied=true` and the live `manual-native-results.json` contains the accepted completed native/manual results",
+  "`completionAchieved=true`, `blockerCount=0`, and every completion exit criterion is satisfied",
+  "Only the final zero-blocker completion audit can be treated as completion evidence for the overall objective",
+  "Candidate initialization, readiness, apply, runbook, queue, handoff, and capture-helper reports are guardrails or handoff aids until the final audit passes",
   "`RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run",
   "`NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`",
   "`NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1`",
