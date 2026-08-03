@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:56:54.602Z",
+  "generatedAt": "2026-08-03T05:59:11.461Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "98d93625ec359aace0337beb5c04962e429c1294681a53670d3b462b3bef5b96"
+      "sha256": "79faa848e42ed57f4be4d13535d2fed4018782e0e4c6dafd996dac2c30eb242d"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "091712e46cff29d24089324fa25aacacbcdb3d1f9b4660f48b98985acfb9c9dd"
+      "sha256": "432c34abcce349d9358f8257d3b3dfdfc6552ba061ed681e79d1198daa749d70"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "e61739a12f0ea700e5a29ee5a5060b214d755412f53ac47b90895b9a9c8dc66f"
+      "sha256": "45ff34ea64f20926bb3aa35228f883a3fca65d18194e58568b02fb167ffafea1"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7500,6 +7500,36 @@
           ]
         }
       ]
+    },
+    "nativeTargetSignalSummary": {
+      "status": "blocked_until_new_native_target_signal",
+      "gateClosed": true,
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
+      "hasHardwareAcceleratedEmulator": false,
+      "localUnblockerAvailable": false,
+      "acceptableNewSignals": [
+        "An adb device reports state=device and can launch the app UI.",
+        "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      ],
+      "signalCoverage": {
+        "adbDevice": true,
+        "hardwareAcceleration": true,
+        "stableSimulator": true,
+        "complete": true
+      },
+      "newTargetSignalsRequired": [
+        "An adb device reports state=device and can launch the app UI.",
+        "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      ],
+      "blockingSignal": "native_rerun_gate_blocked",
+      "outputFileCount": 16,
+      "stdoutTailGapCount": 0,
+      "acceptableSignalMismatchCount": 0,
+      "rerunGateMismatchCount": 0,
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     },
     "evidenceBoundary": {
       "isCompletionEvidence": false,
@@ -16989,7 +17019,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "98d93625ec359aace0337beb5c04962e429c1294681a53670d3b462b3bef5b96"
+          "sha256": "79faa848e42ed57f4be4d13535d2fed4018782e0e4c6dafd996dac2c30eb242d"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -17209,7 +17239,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "091712e46cff29d24089324fa25aacacbcdb3d1f9b4660f48b98985acfb9c9dd"
+          "sha256": "432c34abcce349d9358f8257d3b3dfdfc6552ba061ed681e79d1198daa749d70"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -19401,7 +19431,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "091712e46cff29d24089324fa25aacacbcdb3d1f9b4660f48b98985acfb9c9dd"
+        "handoffReport": "432c34abcce349d9358f8257d3b3dfdfc6552ba061ed681e79d1198daa749d70"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

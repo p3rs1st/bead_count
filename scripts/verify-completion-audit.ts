@@ -21720,6 +21720,58 @@ const nativeManualRerunTargetGateAudit: NativeManualRerunTargetGateAudit = {
   blockingSignal: "native_rerun_gate_blocked",
   newTargetSignalsRequired: completionRerunGate.acceptableNewSignals,
 };
+const nativeManualTargetSignalSummary = {
+  status: nativeManualRerunTargetGateAudit.status,
+  gateClosed: nativeManualRerunTargetGateAudit.gateClosed,
+  shouldRepeatBlockedNativeAttempts: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
+  hasOnlineAdbDevice: nativeManualRerunTargetGateAudit.hasOnlineAdbDevice,
+  hasHardwareAcceleratedEmulator: nativeManualRerunTargetGateAudit.hasHardwareAcceleratedEmulator,
+  localUnblockerAvailable: nativeManualRerunTargetGateAudit.localUnblockerAvailable,
+  acceptableNewSignals: nativeManualRerunTargetGateAudit.acceptableNewSignals,
+  signalCoverage: nativeManualRerunTargetGateAudit.acceptableSignalCoverage,
+  newTargetSignalsRequired: nativeManualRerunTargetGateAudit.newTargetSignalsRequired,
+  blockingSignal: nativeManualRerunTargetGateAudit.blockingSignal,
+  outputFileCount: nativeManualRerunTargetGateAudit.outputFileCount,
+  stdoutTailGapCount: nativeManualRerunTargetGateAudit.stdoutTailGapCount,
+  acceptableSignalMismatchCount: nativeManualRerunTargetGateAudit.acceptableSignalMismatchCount,
+  rerunGateMismatchCount: nativeManualRerunTargetGateAudit.rerunGateMismatchCount,
+  reason: nativeManualRerunTargetGateAudit.reason,
+};
+assert.deepEqual(
+  nativeManualTargetSignalSummary.acceptableNewSignals,
+  nativeUnblockerReport.rerunGate.acceptableNewSignals,
+  "native manual target signal summary must mirror canonical acceptable target signals",
+);
+assert.deepEqual(
+  nativeManualTargetSignalSummary.newTargetSignalsRequired,
+  nativeManualTargetSignalSummary.acceptableNewSignals,
+  "native manual target signal summary required signals must mirror acceptable signals",
+);
+assert.equal(
+  nativeManualTargetSignalSummary.signalCoverage.complete,
+  true,
+  "native manual target signal summary must cover adb, KVM, and stable simulator unblock signals",
+);
+assert.equal(
+  nativeManualTargetSignalSummary.gateClosed,
+  true,
+  "native manual target signal summary must keep native rerun gate closed",
+);
+assert.equal(
+  nativeManualTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual target signal summary must not allow repeating blocked native attempts",
+);
+assert.equal(
+  nativeManualTargetSignalSummary.acceptableSignalMismatchCount,
+  0,
+  "native manual target signal summary must expose zero acceptable signal mismatches",
+);
+assert.equal(
+  nativeManualTargetSignalSummary.rerunGateMismatchCount,
+  0,
+  "native manual target signal summary must expose zero rerun gate mismatches",
+);
 const nativeManualSessionPreflightGateAudit: NativeManualSessionPreflightGateAudit = {
   status: nativeManualSessionPreflightReport.status,
   gateClosed: nativeManualSessionPreflightReport.nextAction !== "run_capture_interactive",
@@ -22688,6 +22740,7 @@ const completionEvidenceBoundaryAudit = {
   },
   blockerCommandSummary: nativeManualBlockerCommandSummary,
   blockerClosureSequenceSummary: nativeManualBlockerClosureSequenceSummary,
+  nativeTargetSignalSummary: nativeManualTargetSignalSummary,
   evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   defaultCompletedCandidate: {
     path: nativeManualCleanStateReport.defaultCandidate.path,
@@ -23203,6 +23256,21 @@ assert.deepEqual(
   completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.phaseOrder,
   [...nativeManualBlockerClosureSequencePhaseOrder],
   "completion evidence boundary audit blocker closure sequence must preserve phase order",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.nativeTargetSignalSummary,
+  nativeManualTargetSignalSummary,
+  "completion evidence boundary audit must expose native target signal summary",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.nativeTargetSignalSummary.acceptableNewSignals,
+  nativeManualRerunTargetGateAudit.acceptableNewSignals,
+  "completion evidence boundary audit native target signals must mirror rerun gate audit",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.nativeTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
+  false,
+  "completion evidence boundary audit must keep blocked native attempts closed until a new target signal appears",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.evidenceBoundary,
