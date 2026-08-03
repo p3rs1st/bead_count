@@ -1734,6 +1734,11 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-dirty-clean-state-report",
   "reject-created-default-candidate-file",
 ] as const;
+const expectedAppSourceFreshnessNegativeCaseIds = [
+  "reject-passed-summary-missing-app-source-fingerprint",
+  "reject-passed-candidate-with-stale-app-source-fingerprint",
+  "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+] as const;
 const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
   "session preflight negative verifier rejects an ungated generated session shell",
@@ -22261,11 +22266,14 @@ const completionEvidenceBoundaryAudit = {
     applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
     sessionPreflightPassed: nativeManualSessionPreflightNegativeReport.passed,
     sessionPreflightCaseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+    sessionPreflightCaseIds: nativeManualSessionPreflightNegativeReport.cases.map((caseResult) => caseResult.id),
     sessionPreflightRestored: nativeManualSessionPreflightGateAudit.negativeGuardrails.restored,
     appSourceFreshnessReadinessPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.passed,
     appSourceFreshnessReadinessCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.caseCount,
+    appSourceFreshnessReadinessCaseIds: [...expectedAppSourceFreshnessNegativeCaseIds],
     appSourceFreshnessApplyPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.passed,
     appSourceFreshnessApplyCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.caseCount,
+    appSourceFreshnessApplyCaseIds: [...expectedAppSourceFreshnessNegativeCaseIds],
   },
   blockingSignals: [
     ...(nativeManualCleanStateReport.defaultCandidate.exists ? [] : ["default_completed_candidate_absent"]),
@@ -22739,14 +22747,44 @@ assert.deepEqual(
     applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
     sessionPreflightPassed: nativeManualSessionPreflightNegativeReport.passed,
     sessionPreflightCaseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+    sessionPreflightCaseIds: nativeManualSessionPreflightNegativeReport.cases.map((caseResult) => caseResult.id),
     sessionPreflightRestored: nativeManualSessionPreflightGateAudit.negativeGuardrails.restored,
     appSourceFreshnessReadinessPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.passed,
     appSourceFreshnessReadinessCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.caseCount,
+    appSourceFreshnessReadinessCaseIds: [...expectedAppSourceFreshnessNegativeCaseIds],
     appSourceFreshnessApplyPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.passed,
     appSourceFreshnessApplyCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.caseCount,
+    appSourceFreshnessApplyCaseIds: [...expectedAppSourceFreshnessNegativeCaseIds],
   },
   "completion evidence boundary audit negative guardrails must mirror negative reports",
 );
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightCaseIds,
+  [...expectedNativeManualSessionPreflightNegativeCaseIds],
+  "completion evidence boundary audit must expose every session preflight negative case id",
+);
+for (const [reportName, negativeReport, boundaryCaseIds] of [
+  [
+    "readiness",
+    nativeManualResultReadinessNegativeReport,
+    completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessCaseIds,
+  ],
+  [
+    "apply",
+    nativeManualResultApplyNegativeReport,
+    completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessApplyCaseIds,
+  ],
+] as const) {
+  assert.deepEqual(
+    boundaryCaseIds,
+    [...expectedAppSourceFreshnessNegativeCaseIds],
+    `completion evidence boundary audit ${reportName} app-source negative ids changed unexpectedly`,
+  );
+  assert(
+    boundaryCaseIds.every((caseId) => negativeReport.cases.some((caseResult) => caseResult.id === caseId)),
+    `completion evidence boundary audit ${reportName} app-source negative ids must exist in the negative report`,
+  );
+}
 assert(
   completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed &&
     completionEvidenceBoundaryAudit.negativeGuardrails.applyPassed &&

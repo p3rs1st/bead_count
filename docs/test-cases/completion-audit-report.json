@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T05:35:54.407Z",
+  "generatedAt": "2026-08-03T05:38:32.852Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "56dc4c7851e01c0d17c0fc39ab92f56cdf1997e4bae15f929b5e5df60ba4401b"
+      "sha256": "0ab8d0568dcf34f6ae2343c6516ba5edc3d1f914745f0bbfaead70dfe26e89fa"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "96570bae3217b1e0c8c5e6058027b1962f7b9c4031ab370bfe26617f443f2b8e"
+      "sha256": "045290c5a7632a6fd9f0f3c13eff2526f7982d97f0982ce96258b52f23c3433b"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -375,7 +375,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "fdab9f3d5a6dd85393b735c286eddecb11c6b247331fb4891ea0181b9ad396fb"
+      "sha256": "5b08868d9b1d36c50504b50ed4bf9ac34557f156c10975631548f8c54559c28d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -6105,11 +6105,34 @@
       "applyCaseCount": 110,
       "sessionPreflightPassed": true,
       "sessionPreflightCaseCount": 11,
+      "sessionPreflightCaseIds": [
+        "reject-mutated-session-execution-gate",
+        "reject-ungated-session-shell-capture",
+        "reject-ungated-session-shell-finalize",
+        "reject-stale-next-actions-session-sequence",
+        "reject-stale-session-app-source-fingerprint",
+        "reject-stale-direct-build-apk-source-fingerprint",
+        "reject-stale-device-evidence-source-fingerprint",
+        "reject-stale-manual-plan-report-source-fingerprint",
+        "reject-stale-fixture-hash",
+        "reject-dirty-clean-state-report",
+        "reject-created-default-candidate-file"
+      ],
       "sessionPreflightRestored": true,
       "appSourceFreshnessReadinessPassed": true,
       "appSourceFreshnessReadinessCaseCount": 109,
+      "appSourceFreshnessReadinessCaseIds": [
+        "reject-passed-summary-missing-app-source-fingerprint",
+        "reject-passed-candidate-with-stale-app-source-fingerprint",
+        "reject-passed-candidate-with-missing-notes-app-source-fingerprint"
+      ],
       "appSourceFreshnessApplyPassed": true,
-      "appSourceFreshnessApplyCaseCount": 110
+      "appSourceFreshnessApplyCaseCount": 110,
+      "appSourceFreshnessApplyCaseIds": [
+        "reject-passed-summary-missing-app-source-fingerprint",
+        "reject-passed-candidate-with-stale-app-source-fingerprint",
+        "reject-passed-candidate-with-missing-notes-app-source-fingerprint"
+      ]
     },
     "blockingSignals": [
       "default_completed_candidate_absent",
@@ -15518,7 +15541,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "56dc4c7851e01c0d17c0fc39ab92f56cdf1997e4bae15f929b5e5df60ba4401b"
+          "sha256": "0ab8d0568dcf34f6ae2343c6516ba5edc3d1f914745f0bbfaead70dfe26e89fa"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -15738,7 +15761,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "96570bae3217b1e0c8c5e6058027b1962f7b9c4031ab370bfe26617f443f2b8e"
+          "sha256": "045290c5a7632a6fd9f0f3c13eff2526f7982d97f0982ce96258b52f23c3433b"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -17930,7 +17953,7 @@
         "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
         "draftReport": "41025210b3a4c8d9831134f661c2549520383398676851c7494901459ffe523b",
         "evidenceGapsReport": "89e6586d96e5ad030802fca7866963e7efddda82d539e863104bad670f7d8e7f",
-        "handoffReport": "96570bae3217b1e0c8c5e6058027b1962f7b9c4031ab370bfe26617f443f2b8e"
+        "handoffReport": "045290c5a7632a6fd9f0f3c13eff2526f7982d97f0982ce96258b52f23c3433b"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
