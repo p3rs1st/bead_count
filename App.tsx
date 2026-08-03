@@ -3901,7 +3901,9 @@ export default function App() {
         accessibilityLiveRegion="polite"
       >
         <ActivityIndicator size="large" color="#0F766E" accessibilityLabel="启动加载进度指示器" />
-        <Text style={styles.loadingText}>正在加载本地库存</Text>
+        <Text style={styles.loadingText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+          正在加载本地库存
+        </Text>
       </SafeAreaView>
     );
   }
@@ -3912,7 +3914,9 @@ export default function App() {
       <NativeStatusBar backgroundColor="#FFFFFF" translucent={false} barStyle="dark-content" />
       <View style={styles.header}>
         <View style={styles.headerTitleGroup} accessibilityLabel="当前账号总览">
-          <Text style={styles.title}>拼豆库存</Text>
+          <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+            拼豆库存
+          </Text>
           <Text style={styles.subtitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{headerSummaryPrimary}</Text>
           <Text style={styles.subtitleDetail} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{headerSummaryDetail}</Text>
         </View>
@@ -3985,7 +3989,9 @@ export default function App() {
       >
         {tab === 'inventory' ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>单色增删</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              单色增删
+            </Text>
             <View style={[styles.row, styles.comboRow]}>
               <ColorCodeInput
                 label="mard"
@@ -4082,7 +4088,9 @@ export default function App() {
               </View>
             ) : null}
 
-            <Text style={styles.sectionTitle}>查询颜色数量</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              查询颜色数量
+            </Text>
             <View style={[styles.row, styles.comboRow]}>
               <ColorCodeInput
                 label="mard"
@@ -4250,7 +4258,9 @@ export default function App() {
               ) : null}
             </View>
 
-            <Text style={styles.sectionTitle}>批量增删</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              批量增删
+            </Text>
             <ScrollView
               horizontal
               keyboardShouldPersistTaps="handled"
@@ -4549,7 +4559,9 @@ export default function App() {
               </View>
             ) : null}
 
-            <Text style={styles.sectionTitle}>当前库存</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              当前库存
+            </Text>
             {activeData.inventory.length ? (
               <ScrollView
                 horizontal
@@ -4772,7 +4784,9 @@ export default function App() {
 
         {tab === 'patterns' ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>导入图纸</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              导入图纸
+            </Text>
             <View style={styles.row}>
               <TextInput
                 style={[styles.inputFull, styles.patternNameInput, isBusy && styles.disabledInput]}
@@ -4866,7 +4880,9 @@ export default function App() {
               </Text>
             </View>
 
-            <Text style={styles.sectionTitle}>图纸管理</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              图纸管理
+            </Text>
             {activeData.patterns.length ? (
               <ScrollView
                 horizontal
@@ -5314,7 +5330,9 @@ export default function App() {
 
         {tab === 'data' ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>导入导出</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              导入导出
+            </Text>
             <View style={styles.dataSummaryPanel} accessibilityLabel="导入导出账号概览">
               <View>
                 <Text style={styles.batchPreviewLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
@@ -5476,7 +5494,9 @@ export default function App() {
 
         {tab === 'accounts' ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>账号切换</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              账号切换
+            </Text>
             <View style={styles.row}>
               <TextInput
                 style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
@@ -6217,7 +6237,7 @@ export default function App() {
                 <Text style={styles.deductPreviewTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternActionPreview.summaryText}
                 </Text>
-                <Text style={styles.deductPreviewText} numberOfLines={2}>
+                <Text style={styles.deductPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   确认后会更新库存，并将图纸标记为已扣减。
                 </Text>
                 {patternActionPreview.previewRows.map((item) => (
@@ -6258,7 +6278,9 @@ export default function App() {
                 ) : null}
               </View>
             ) : (
-              <Text style={styles.note} numberOfLines={1} adjustsFontSizeToFit>当前库存满足该图纸。</Text>
+              <Text style={styles.note} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                当前库存满足该图纸。
+              </Text>
             )}
             <View style={[styles.dialogActions, styles.patternActionDialogActions]}>
               <Pressable

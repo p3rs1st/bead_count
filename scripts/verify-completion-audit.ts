@@ -4810,6 +4810,7 @@ const expectedDesignSystemStableDimensions = [
   "multi-line dynamic detail, demand, shortage, and hidden-count summaries cap lines and font-fit",
   "high-frequency inventory action labels stay single-line and font-fit inside stable buttons and chips",
   "pattern deduct dialog dynamic summaries cap lines and font-fit preview rows",
+  "startup loading text, app title, section headings, and deduct confirmation copy stay single-line or capped with explicit minimum scale",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",
