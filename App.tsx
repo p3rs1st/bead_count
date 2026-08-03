@@ -2341,8 +2341,10 @@ export default function App() {
   const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
   const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
+  const isAccountSearchRestoreDisabled = !hasAccountSearch || isBusy;
   const isAccountNameClearDisabled = !accountName.trim() || isBusy;
   const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
+  const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const accountNameClearActionText = accountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
@@ -2767,6 +2769,16 @@ export default function App() {
     }
     setAccountSearch('');
     notify('账号搜索已清空', '已恢复账号列表。', 'info');
+  };
+
+  const restoreAccountSearch = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    closeColorSuggestionMenu();
+    setAccountSearch('');
+    setVisibleAccountCount(accountListInitialVisibleCount);
+    notify('账号搜索已恢复', '已显示全部账号。', 'info');
   };
 
   const resetTransientInputs = () => {
@@ -4914,9 +4926,23 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isAccountSearchClearDisabled && styles.disabledButtonText]}>{accountSearchClearActionText}</Text>
               </Pressable>
             </View>
-            <Text style={styles.inventorySummaryText} accessibilityLabel="当前账号搜索摘要">
-              {accountSummaryText}
-            </Text>
+            <View style={styles.summaryActionRow}>
+              <Text style={styles.inventorySummaryText} accessibilityLabel="当前账号搜索摘要">
+                {accountSummaryText}
+              </Text>
+              <Pressable
+                style={[styles.compactSecondaryButton, isAccountSearchRestoreDisabled && styles.disabledButton]}
+                disabled={isAccountSearchRestoreDisabled}
+                accessibilityRole="button"
+                accessibilityLabel="恢复全部账号搜索"
+                accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}
+                onPress={restoreAccountSearch}
+              >
+                <Text style={[styles.compactSecondaryButtonText, isAccountSearchRestoreDisabled && styles.disabledButtonText]}>
+                  {accountSearchRestoreActionText}
+                </Text>
+              </Pressable>
+            </View>
             {filteredAccounts.length ? (
               <View style={styles.windowedListWrap}>
                 <View style={styles.accountList} accessibilityLabel="当前账号列表">

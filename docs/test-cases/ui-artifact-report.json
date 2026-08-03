@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-03T09:30:40.538Z",
+  "generatedAt": "2026-08-03T09:53:52.916Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2e6fa2e468d6e6a63b950129689440364808540fea8517974b76caa3e4ebd5d1"
+      "sha256": "c5bf3ae181ef546bfbba1a4da32ac5aad109811ceeff8bd4f507a4947d58cb7a"
     },
     {
       "file": "App.tsx",
-      "sha256": "94a5f3c90d805f5ebd665d7a60c029aae951b5ef511843adb5a81d8fc425d480"
+      "sha256": "adfb28416f83172c8c5bff6ecd9d611a7ffd51008f8eafbb804972e73b8c41a5"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "89ad66ab9f6e2b34ee0ede6584a94ab5757a10af5132aa9fdd8eaa0a74f890e7"
+      "sha256": "3de1aa3f68d2f26546fdef65d20a424751f5a323273ffe546ae2473144e93eb1"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34043,
+      "bytes": 33203,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 32715,
+      "bytes": 31703,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127345,
+      "bytes": 126842,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71506,
+      "bytes": 68477,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 86943,
+      "bytes": 79227,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 78581,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 67497,
+      "bytes": 69502,
       "width": 1081,
       "height": 1999
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 60,
+      "checkedCount": 61,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -332,7 +332,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 60,
+      "checkedCount": 61,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1132,7 +1132,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 124
+        "sourceCheckCount": 130
       }
     ],
     "busyInteractionReports": [
@@ -1668,6 +1668,7 @@
           "account search result cards show the matched account, inventory, or pattern source",
           "account search empty state is explicit",
           "account search can be cleared",
+          "account search can be restored from the summary",
           "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
           "duplicate account rename shows failure notice and preserves account name",

@@ -2368,10 +2368,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByText("账号", { exact: true }).click();
   const accountSearchInput = page.getByRole("textbox", { name: "搜索账号、库存或图纸" });
   const clearAccountSearchButton = page.getByLabel("清空账号搜索");
+  const restoreAccountSearchButton = page.getByLabel("恢复全部账号搜索");
   const currentAccountList = page.getByLabel("当前账号列表");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(clearAccountSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(clearAccountSearchButton).toContainText("无内容");
+  await expect(restoreAccountSearchButton).toHaveAttribute("aria-disabled", "true");
+  await expect(restoreAccountSearchButton).toContainText("已全部");
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
@@ -2405,6 +2408,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await accountSearchInput.fill("账号");
   await expect(clearAccountSearchButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(clearAccountSearchButton).toContainText("清空");
+  await expect(restoreAccountSearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(restoreAccountSearchButton).toContainText("恢复全部");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("备用账号 重命名").click();
   const saveRenameAccountButton = page.getByRole("button", { name: "保存重命名账号" });
@@ -2468,6 +2473,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await accountSearchInput.fill("不存在账号");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
   await expect(page.getByText("当前搜索下没有账号。")).toBeVisible();
+  await restoreAccountSearchButton.click();
+  await expect(operationNotice(page)).toContainText("账号搜索已恢复");
+  await expect(operationNotice(page)).toContainText("已显示全部账号。");
+  await expect(accountSearchInput).toHaveValue("");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
+  await expect(restoreAccountSearchButton).toContainText("已全部");
+  await accountSearchInput.fill("备用");
   await clearAccountSearchButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已清空");
   await expect(operationNotice(page)).toContainText("已恢复账号列表。");
@@ -2705,6 +2717,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
         "account search can be cleared",
+        "account search can be restored from the summary",
         "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",

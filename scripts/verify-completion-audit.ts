@@ -845,15 +845,15 @@ const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/invalid-pattern.txt", bytes: 12 },
 ] as const;
 const expectedInteractiveAccessibilityCounts = {
-  Pressable: 69,
+  Pressable: 70,
   TextInput: 12,
   Image: 2,
   ActivityIndicator: 2,
   progressbar: 2,
 } as const;
 const expectedInteractiveAccessibilityMatrix = {
-  checkedElementCount: 87,
-  checkedDisabledPressableCount: 68,
+  checkedElementCount: 88,
+  checkedDisabledPressableCount: 69,
   checkedEnabledPressableExceptionCount: 1,
   checkedModalCount: 6,
   checkedLiveRegionCount: 6,
@@ -878,7 +878,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "startup and busy progress containers expose progressbar roles and polite live regions",
 ] as const;
 const expectedDisabledStateConsistencyBreakdown = {
-  complex: 47,
+  complex: 48,
   busyOnly: 21,
   dynamicTextColorExceptions: 1,
 } as const;
@@ -3098,7 +3098,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 124,
+    sourceCheckCount: 130,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3587,6 +3587,7 @@ const expectedFeatureEntryEvidence = [
       "account search result cards show the matched account, inventory, or pattern source",
       "account search empty state is explicit",
       "account search can be cleared",
+      "account search can be restored from the summary",
       "blank account creation keeps create action disabled with a reason label",
       "duplicate account creation shows failure notice and preserves account list",
       "duplicate account rename shows failure notice and preserves account name",
