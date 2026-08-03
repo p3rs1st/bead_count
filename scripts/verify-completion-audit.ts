@@ -20227,6 +20227,66 @@ const objectiveCompletionSummary = {
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   },
 };
+const completionEvidenceBoundaryAudit = {
+  completionAchieved: blockerCount === 0,
+  manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
+  nativeManualStatus: nativeManualExecutionQueueReport.status,
+  blockerCount,
+  evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
+  defaultCompletedCandidate: {
+    path: nativeManualCleanStateReport.defaultCandidate.path,
+    exists: nativeManualCleanStateReport.defaultCandidate.exists,
+    suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    candidateInitDefaultExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
+    defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+    defaultSuggestedCandidateBlockedReason:
+      nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+  },
+  readiness: {
+    passed: nativeManualResultReadinessReport.passed,
+    status: nativeManualResultReadinessReport.status,
+    readyForApply: nativeManualResultReadinessReport.readyForApply,
+    candidate: nativeManualResultReadinessReport.candidate,
+    queueEvidenceComplete: nativeManualResultReadinessReport.queue.queueEvidenceComplete,
+    missingEvidence: nativeManualResultReadinessReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultReadinessReport.queue.missingRequiredEvidence,
+    captureManifestMissingArtifactCount: nativeManualResultReadinessReport.queue.captureManifestMissingArtifactCount,
+    manualCasesStillRequired: nativeManualResultReadinessReport.queue.manualCasesStillRequired,
+  },
+  apply: {
+    passed: nativeManualResultApplyReport.passed,
+    status: nativeManualResultApplyReport.status,
+    applied: nativeManualResultApplyReport.applied,
+    candidate: nativeManualResultApplyReport.candidate,
+    queueEvidenceComplete: nativeManualResultApplyReport.queue.queueEvidenceComplete,
+    missingEvidence: nativeManualResultApplyReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultApplyReport.queue.missingRequiredEvidence,
+    captureManifestMissingArtifactCount: nativeManualResultApplyReport.queue.captureManifestMissingArtifactCount,
+    manualCasesStillRequired: nativeManualResultApplyReport.queue.manualCasesStillRequired,
+  },
+  cleanState: {
+    passed: nativeManualCleanStateReport.passed,
+    residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+    knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
+  },
+  negativeGuardrails: {
+    readinessCaseCount: nativeManualResultReadinessNegativeReport.caseCount,
+    applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
+  },
+  blockingSignals: [
+    ...(nativeManualCleanStateReport.defaultCandidate.exists ? [] : ["default_completed_candidate_absent"]),
+    ...(nativeManualResultReadinessReport.readyForApply ? [] : ["readiness_not_ready_for_apply"]),
+    ...(nativeManualResultApplyReport.applied ? [] : ["manual_native_results_not_applied"]),
+    ...(nativeManualResultEntryChecklistReport.completionBoundary.isCompletionEvidence
+      ? []
+      : ["result_entry_checklist_not_completion_evidence"]),
+    ...(nativeManualExecutionQueueReport.manualCasesStillRequired ? ["manual_cases_still_required"] : []),
+    ...(nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount > 0
+      ? ["native_capture_artifacts_missing"]
+      : []),
+    ...(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false ? ["native_rerun_gate_blocked"] : []),
+  ],
+};
 const completionRerunGate = nativeUnblockerReport.rerunGate;
 assert.deepEqual(
   completionRerunGate,
@@ -20496,6 +20556,121 @@ if (!objectiveCompletionSummary.completionAchieved) {
   );
 }
 assert.equal(
+  completionEvidenceBoundaryAudit.completionAchieved,
+  checklistSummary.completionAchieved,
+  "completion evidence boundary audit completion flag must mirror checklist summary",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.manualCompletionAchieved,
+  manualPlanReport.manualCompletionAchieved,
+  "completion evidence boundary audit manual completion flag must mirror manual plan",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.nativeManualStatus,
+  nativeManualExecutionQueueReport.status,
+  "completion evidence boundary audit native/manual status must mirror execution queue",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.evidenceBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "completion evidence boundary audit must expose the result-entry completion boundary",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.defaultCompletedCandidate,
+  {
+    path: nativeManualCleanStateReport.defaultCandidate.path,
+    exists: nativeManualCleanStateReport.defaultCandidate.exists,
+    suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    candidateInitDefaultExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
+    defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
+    defaultSuggestedCandidateBlockedReason:
+      nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+  },
+  "completion evidence boundary audit default candidate state must mirror clean-state and candidate-init reports",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.readiness,
+  {
+    passed: nativeManualResultReadinessReport.passed,
+    status: nativeManualResultReadinessReport.status,
+    readyForApply: nativeManualResultReadinessReport.readyForApply,
+    candidate: nativeManualResultReadinessReport.candidate,
+    queueEvidenceComplete: nativeManualResultReadinessReport.queue.queueEvidenceComplete,
+    missingEvidence: nativeManualResultReadinessReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultReadinessReport.queue.missingRequiredEvidence,
+    captureManifestMissingArtifactCount: nativeManualResultReadinessReport.queue.captureManifestMissingArtifactCount,
+    manualCasesStillRequired: nativeManualResultReadinessReport.queue.manualCasesStillRequired,
+  },
+  "completion evidence boundary audit readiness state must mirror readiness report",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.apply,
+  {
+    passed: nativeManualResultApplyReport.passed,
+    status: nativeManualResultApplyReport.status,
+    applied: nativeManualResultApplyReport.applied,
+    candidate: nativeManualResultApplyReport.candidate,
+    queueEvidenceComplete: nativeManualResultApplyReport.queue.queueEvidenceComplete,
+    missingEvidence: nativeManualResultApplyReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultApplyReport.queue.missingRequiredEvidence,
+    captureManifestMissingArtifactCount: nativeManualResultApplyReport.queue.captureManifestMissingArtifactCount,
+    manualCasesStillRequired: nativeManualResultApplyReport.queue.manualCasesStillRequired,
+  },
+  "completion evidence boundary audit apply state must mirror apply report",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.cleanState,
+  {
+    passed: nativeManualCleanStateReport.passed,
+    residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+    knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
+  },
+  "completion evidence boundary audit clean-state section must mirror clean-state report",
+);
+assert.deepEqual(
+  completionEvidenceBoundaryAudit.negativeGuardrails,
+  {
+    readinessCaseCount: nativeManualResultReadinessNegativeReport.caseCount,
+    applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
+  },
+  "completion evidence boundary audit negative guardrails must mirror negative reports",
+);
+if (!completionEvidenceBoundaryAudit.completionAchieved) {
+  assert.deepEqual(
+    completionEvidenceBoundaryAudit.blockingSignals,
+    [
+      "default_completed_candidate_absent",
+      "readiness_not_ready_for_apply",
+      "manual_native_results_not_applied",
+      "result_entry_checklist_not_completion_evidence",
+      "manual_cases_still_required",
+      "native_capture_artifacts_missing",
+      "native_rerun_gate_blocked",
+    ],
+    "unfinished completion evidence boundary audit must expose every completion-blocking signal",
+  );
+  assert.equal(
+    completionEvidenceBoundaryAudit.defaultCompletedCandidate.exists,
+    false,
+    "unfinished completion evidence boundary audit must keep default completed candidate absent",
+  );
+  assert.equal(
+    completionEvidenceBoundaryAudit.readiness.readyForApply,
+    false,
+    "unfinished completion evidence boundary audit must keep readiness blocked",
+  );
+  assert.equal(
+    completionEvidenceBoundaryAudit.apply.applied,
+    false,
+    "unfinished completion evidence boundary audit must keep apply blocked",
+  );
+  assert.equal(
+    completionEvidenceBoundaryAudit.evidenceBoundary.isCompletionEvidence,
+    false,
+    "unfinished completion evidence boundary audit must reject result-entry checklist as completion evidence",
+  );
+}
+assert.equal(
   promptToArtifactChecklist.length,
   24,
   "completion prompt-to-artifact checklist must keep one entry for each explicit objective phrase",
@@ -20634,6 +20809,7 @@ const report = {
   promptChecklistCount: promptToArtifactChecklist.length,
   checklistSummary,
   objectiveCompletionSummary,
+  completionEvidenceBoundaryAudit,
   objective: {
     sourceText: objectiveSourceText,
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
