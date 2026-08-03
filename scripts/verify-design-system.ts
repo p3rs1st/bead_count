@@ -123,6 +123,10 @@ const requiredStyleSnippets = [
       "collectionChipText: {\n    flexShrink: 1,\n    color: '#263238',\n    fontSize: 13,\n    fontWeight: '700',\n    textAlign: 'center'",
       "tabText: {\n    flexShrink: 1",
       "tabText: {\n    flexShrink: 1,\n    color: '#42505E',\n    fontSize: 14,\n    fontWeight: '600',\n    textAlign: 'center'",
+      "tabMetaText: {\n    flexShrink: 1",
+      "tabMetaText: {\n    flexShrink: 1,\n    marginTop: 2,\n    color: '#62707D',\n    fontSize: 11,\n    fontWeight: '700',\n    lineHeight: 14,\n    textAlign: 'center'",
+      "style={[styles.tabText, item.selected && styles.tabTextActive, isBusy && styles.disabledButtonText]}\n              numberOfLines={1}\n              adjustsFontSizeToFit",
+      "style={[styles.tabMetaText, item.selected && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}\n              numberOfLines={1}\n              adjustsFontSizeToFit",
     ],
   },
   {
@@ -295,6 +299,7 @@ const report = {
       "color-code suggestion options expose pressed visual feedback while keeping stable row height",
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
       "shared button, chip, and tab labels center and shrink text inside stable touch targets",
+      "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

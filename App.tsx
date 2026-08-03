@@ -5474,10 +5474,18 @@ export default function App() {
             accessibilityState={{ selected: item.selected, disabled: isBusy, busy: isBusy }}
             onPress={() => switchTab(item.key)}
           >
-            <Text style={[styles.tabText, item.selected && styles.tabTextActive, isBusy && styles.disabledButtonText]}>
+            <Text
+              style={[styles.tabText, item.selected && styles.tabTextActive, isBusy && styles.disabledButtonText]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
               {item.label}
             </Text>
-            <Text style={[styles.tabMetaText, item.selected && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}>
+            <Text
+              style={[styles.tabMetaText, item.selected && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
               {item.metaLabel}
             </Text>
           </Pressable>
@@ -7137,11 +7145,13 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   tabMetaText: {
+    flexShrink: 1,
     marginTop: 2,
     color: '#62707D',
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 14,
+    textAlign: 'center',
   },
   tabMetaTextActive: {
     color: '#EAF2FF',

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T16:44:57.610Z",
+  "generatedAt": "2026-08-03T16:57:41.829Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "5d4d7d1ad4e1861751812025abcb75ac91da15facfc443ed2b85929adae8a527"
+      "sha256": "e55a4abfc0d8aa65e172529c2bb0555121e211eeed095ae6679b722dd7354ffb"
     },
     {
       "file": "App.tsx",
-      "sha256": "79a1980d961e0a353e4fc9ae9ac507446435a798ace8eb9df2b3da8602c2b7fa"
+      "sha256": "b5b54b7a18249379008655b598ec1949a9b3c57aef3bb04f0eeb2a6cc6f7d020"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -54,7 +54,8 @@
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
       "color-code suggestion options expose pressed visual feedback while keeping stable row height",
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
-      "shared button, chip, and tab labels center and shrink text inside stable touch targets"
+      "shared button, chip, and tab labels center and shrink text inside stable touch targets",
+      "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets"
     ],
     "readability": [
       "inventory swatch text uses luminance-based text color",

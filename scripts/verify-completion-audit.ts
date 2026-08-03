@@ -4775,6 +4775,7 @@ const expectedDesignSystemStableDimensions = [
   "color-code suggestion options expose pressed visual feedback while keeping stable row height",
   "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
   "shared button, chip, and tab labels center and shrink text inside stable touch targets",
+  "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
 ] as const;
 const expectedDesignSystemReadability = [
   "inventory swatch text uses luminance-based text color",
