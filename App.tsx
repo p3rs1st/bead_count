@@ -5328,10 +5328,22 @@ export default function App() {
                           </Text>
                         ) : null}
                         {accountSearchMatchText ? (
-                          <Text style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}>{accountSearchMatchText}</Text>
+                          <Text
+                            style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {accountSearchMatchText}
+                          </Text>
                         ) : null}
                         {accountLowStock.count ? (
-                          <Text style={[styles.accountStockAlert, isAccountMainDisabled && styles.disabledButtonText]}>
+                          <Text
+                            style={[styles.accountStockAlert, isAccountMainDisabled && styles.disabledButtonText]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
                             {accountLowStockText}
                           </Text>
                         ) : null}

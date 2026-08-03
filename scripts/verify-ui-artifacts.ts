@@ -1711,7 +1711,9 @@ const busyProtectedActionCoverage = [
       "accessibilityHint={accountSummaryHint}",
       "{accountMetaText}",
       "{accountPatternMetaText}",
+      "style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={1}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
       "{accountLowStockText}",
+      "style={[styles.accountStockAlert, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={1}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
       "{accountMainStatusText}",
       "accessibilityState={{ selected: isActiveAccount, disabled: isAccountMainDisabled, busy: isBusy }}",
       "aria-selected={isActiveAccount}",
@@ -2227,6 +2229,7 @@ const accountLowStockSummaryCoverage = {
     "const accountLowStockText = accountLowStock.count",
     "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
     "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
+    "style={[styles.accountStockAlert, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={1}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
     "{accountLowStockText}",
     "{accountLowStockFillText}",
     "isActiveAccount && accountLowStock.count",
@@ -2307,7 +2310,7 @@ const accountSearchMatchCoverage = {
     "const visibleAccountCards = useMemo(() => {",
     "searchMatchText,",
     "searchMatchText: accountSearchMatchText,",
-    "styles.accountSearchMatchText",
+    "style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={1}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
   ],
 } as const;
 
