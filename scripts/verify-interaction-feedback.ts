@@ -1046,7 +1046,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "await runBusy('生成补库存', async () =>" },
       { file: "App.tsx", snippet: "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');\n      setTab('inventory');" },
-      { file: "App.tsx", snippet: "共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。" },
+      { file: "App.tsx", snippet: "共需 ${lowStockReplenishTotal} 个。补齐后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"填入低库存补货到批量输入\")).toContainText(\"补到 12 个\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"填入低库存补货到批量输入\")).toContainText(\"处理中\");" },
       { file: "App.tsx", snippet: "const switchTab = (nextTab: Tab) => {\n    if (isActionBlockedByBusy())" },

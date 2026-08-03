@@ -2886,7 +2886,7 @@ export default function App() {
     closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
     setBatchDelta('');
-    notify('已填入查询颜色', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。补齐后库存 ${totalBeads + queryReplenishAmount} 个。`), 'info');
+    notify('已填入查询颜色', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。补齐后当前账号库存 ${totalBeads + queryReplenishAmount} 个。`), 'info');
   };
 
   const fillQueryPatternDemandToBatch = () => {
@@ -2905,7 +2905,7 @@ export default function App() {
     closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${combinedMissing}`);
     setBatchDelta('');
-    notify('已填入图纸缺口', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。补齐后库存 ${totalBeads + combinedMissing} 个。`), 'info');
+    notify('已填入图纸缺口', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。补齐后当前账号库存 ${totalBeads + combinedMissing} 个。`), 'info');
   };
 
   const clearQueryColor = () => {
@@ -2941,7 +2941,7 @@ export default function App() {
       setBatchCodes(batchCodes);
       setBatchDelta('');
       setTab('inventory');
-      notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');
+      notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');
     });
   };
 
@@ -3295,7 +3295,7 @@ export default function App() {
       setSelectedPattern(null);
       setSelectedPatternDetailData(null);
       setTab('inventory');
-      notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`), 'info');
+      notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后当前账号库存 ${totalBeads + shortageTotal} 个。`), 'info');
     });
   };
 
@@ -3318,7 +3318,7 @@ export default function App() {
       setTab('inventory');
       notify(
         '已填入筛选缺口',
-        appendBatchReplacementNotice(`${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageBatch.shortageTotal} 个。`),
+        appendBatchReplacementNotice(`${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆的批量补库存记录。补齐后当前账号库存 ${totalBeads + shortageBatch.shortageTotal} 个。`),
         'info',
       );
     });
