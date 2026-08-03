@@ -121,6 +121,10 @@ type BlockerCategory = {
   blockerCount: number;
 };
 
+type ChecklistStatusCounts = Record<ChecklistItem["status"], number>;
+
+type GateStatusCounts = Record<PromptArtifactGate["status"], number>;
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -20145,14 +20149,30 @@ const blockerCategorySummary = {
   testingCoverage: blockerCategories.find((category) => category.kind === "testing-coverage")?.blockerCount ?? 0,
   blockerCount,
 };
-const checklistStatusCounts: Record<ChecklistItem["status"], number> = {
+const emptyChecklistStatusCounts = (): ChecklistStatusCounts => ({
   covered: 0,
   partial: 0,
   blocked: 0,
+});
+const emptyGateStatusCounts = (): GateStatusCounts => ({
+  passed: 0,
+  blocked: 0,
+});
+const countChecklistStatuses = (statuses: ChecklistItem["status"][]): ChecklistStatusCounts => {
+  const counts = emptyChecklistStatusCounts();
+  for (const status of statuses) {
+    counts[status] += 1;
+  }
+  return counts;
 };
-for (const item of checklist) {
-  checklistStatusCounts[item.status] += 1;
-}
+const countGateStatuses = (gates: PromptArtifactGate[]): GateStatusCounts => {
+  const counts = emptyGateStatusCounts();
+  for (const gate of gates) {
+    counts[gate.status] += 1;
+  }
+  return counts;
+};
+const checklistStatusCounts = countChecklistStatuses(checklist.map((item) => item.status));
 const checklistSummary = {
   total: checklist.length,
   covered: checklistStatusCounts.covered,
@@ -20163,6 +20183,49 @@ const checklistSummary = {
   commandCount: checklist.reduce((total, item) => total + item.commands.length, 0),
   blockerCount,
   completionAchieved: blockerCount === 0,
+};
+const deliverableStatusCounts = countChecklistStatuses(objectiveDeliverables.map((deliverable) => deliverable.status));
+const promptChecklistStatusCounts = countChecklistStatuses(promptToArtifactChecklist.map((item) => item.status));
+const deliverableGateStatusCounts = countGateStatuses(objectiveDeliverables.flatMap((deliverable) => deliverable.gates));
+const promptChecklistGateStatusCounts = countGateStatuses(promptToArtifactChecklist.flatMap((item) => item.gates));
+const objectiveCompletionSummary = {
+  completionAchieved: blockerCount === 0,
+  deliverables: {
+    total: objectiveDeliverables.length,
+    covered: deliverableStatusCounts.covered,
+    partial: deliverableStatusCounts.partial,
+    blocked: deliverableStatusCounts.blocked,
+    gateCount: objectiveDeliverables.reduce((total, deliverable) => total + deliverable.gates.length, 0),
+    passedGateCount: deliverableGateStatusCounts.passed,
+    blockedGateCount: deliverableGateStatusCounts.blocked,
+  },
+  promptChecklist: {
+    total: promptToArtifactChecklist.length,
+    covered: promptChecklistStatusCounts.covered,
+    partial: promptChecklistStatusCounts.partial,
+    blocked: promptChecklistStatusCounts.blocked,
+    gateCount: promptToArtifactChecklist.reduce((total, item) => total + item.gates.length, 0),
+    passedGateCount: promptChecklistGateStatusCounts.passed,
+    blockedGateCount: promptChecklistGateStatusCounts.blocked,
+  },
+  checklist: checklistSummary,
+  blockers: {
+    total: blockerCount,
+    groupCount: blockerGroups.length,
+    categoryCount: blockerCategories.length,
+    appFeatureUxRuntime: blockerCategorySummary.appFeatureUxRuntime,
+    testingCoverage: blockerCategorySummary.testingCoverage,
+    nativeManualCoverageAuditCount: nativeManualBlockerCoverageAudit.length,
+  },
+  nativeManual: {
+    requiredCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+    missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+    readyCaptureCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
 };
 const completionRerunGate = nativeUnblockerReport.rerunGate;
 assert.deepEqual(
@@ -20344,6 +20407,95 @@ assert(checklistSummary.evidenceCount >= checklistSummary.total, "completion che
 assert(checklistSummary.artifactCount >= checklistSummary.total, "completion checklist summary must count checklist artifacts");
 assert(checklistSummary.commandCount >= checklistSummary.total, "completion checklist summary must count checklist commands");
 assert.equal(
+  objectiveCompletionSummary.completionAchieved,
+  checklistSummary.completionAchieved,
+  "objective completion summary completion flag must mirror checklist summary",
+);
+assert.equal(
+  objectiveCompletionSummary.deliverables.total,
+  objectiveCompletionSummary.deliverables.covered + objectiveCompletionSummary.deliverables.partial + objectiveCompletionSummary.deliverables.blocked,
+  "objective completion summary deliverable status counts must add up",
+);
+assert.equal(
+  objectiveCompletionSummary.deliverables.gateCount,
+  objectiveCompletionSummary.deliverables.passedGateCount + objectiveCompletionSummary.deliverables.blockedGateCount,
+  "objective completion summary deliverable gate counts must add up",
+);
+assert.equal(
+  objectiveCompletionSummary.deliverables.total,
+  objectiveDeliverables.length,
+  "objective completion summary deliverable total must match deliverables",
+);
+assert.equal(
+  objectiveCompletionSummary.promptChecklist.total,
+  objectiveCompletionSummary.promptChecklist.covered + objectiveCompletionSummary.promptChecklist.partial + objectiveCompletionSummary.promptChecklist.blocked,
+  "objective completion summary prompt checklist status counts must add up",
+);
+assert.equal(
+  objectiveCompletionSummary.promptChecklist.gateCount,
+  objectiveCompletionSummary.promptChecklist.passedGateCount + objectiveCompletionSummary.promptChecklist.blockedGateCount,
+  "objective completion summary prompt checklist gate counts must add up",
+);
+assert.equal(
+  objectiveCompletionSummary.promptChecklist.total,
+  promptToArtifactChecklist.length,
+  "objective completion summary prompt checklist total must match prompt checklist",
+);
+assert.deepEqual(
+  objectiveCompletionSummary.checklist,
+  checklistSummary,
+  "objective completion summary checklist section must mirror checklist summary",
+);
+assert.equal(
+  objectiveCompletionSummary.blockers.total,
+  blockerCount,
+  "objective completion summary blocker total must match blockers",
+);
+assert.equal(
+  objectiveCompletionSummary.blockers.groupCount,
+  blockerGroups.length,
+  "objective completion summary blocker group count must match blocker groups",
+);
+assert.equal(
+  objectiveCompletionSummary.blockers.nativeManualCoverageAuditCount,
+  nativeManualBlockerCoverageAudit.length,
+  "objective completion summary native manual coverage count must match blocker coverage audit",
+);
+assert.equal(
+  objectiveCompletionSummary.blockers.appFeatureUxRuntime + objectiveCompletionSummary.blockers.testingCoverage,
+  blockerCount,
+  "objective completion summary blocker categories must add up to blocker count",
+);
+assert.equal(
+  objectiveCompletionSummary.nativeManual.requiredCaseCount,
+  nativeManualBlockerSummary.caseCount,
+  "objective completion summary native manual case count must mirror blocker summary",
+);
+assert.equal(
+  objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
+  nativeManualBlockerSummary.missingRequiredEvidence,
+  "objective completion summary native manual evidence count must mirror blocker summary",
+);
+assert.equal(
+  objectiveCompletionSummary.nativeManual.missingCaptureArtifacts,
+  nativeManualBlockerSummary.captureManifestMissingArtifactCount,
+  "objective completion summary native manual missing artifact count must mirror blocker summary",
+);
+if (!objectiveCompletionSummary.completionAchieved) {
+  assert(
+    objectiveCompletionSummary.deliverables.blockedGateCount > 0,
+    "unfinished objective completion summary must expose blocked deliverable gates",
+  );
+  assert(
+    objectiveCompletionSummary.promptChecklist.blockedGateCount > 0,
+    "unfinished objective completion summary must expose blocked prompt checklist gates",
+  );
+  assert(
+    objectiveCompletionSummary.nativeManual.missingRequiredEvidence > 0,
+    "unfinished objective completion summary must expose missing native/manual required evidence",
+  );
+}
+assert.equal(
   promptToArtifactChecklist.length,
   24,
   "completion prompt-to-artifact checklist must keep one entry for each explicit objective phrase",
@@ -20481,6 +20633,7 @@ const report = {
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
   checklistSummary,
+  objectiveCompletionSummary,
   objective: {
     sourceText: objectiveSourceText,
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
