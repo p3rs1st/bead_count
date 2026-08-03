@@ -184,6 +184,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/manual-native-results.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
+- `docs/test-cases/completion-audit-summary.md`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -500,7 +501,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Exposes a deliverable-to-exit-criteria coverage matrix that maps each concrete deliverable to the blocked completion gates still preventing final completion.
    - Exposes a prompt-to-exit-criteria coverage matrix that maps each explicit objective phrase to the blocked completion gates still preventing final completion.
    - Exposes a native/manual finalization sequence audit that pins the ordered path from target signal through session preflight, capture artifacts, completed-candidate init, readiness, apply, and zero-blocker completion audit.
-   - Saves `docs/test-cases/completion-audit-report.json`.
+   - Saves `docs/test-cases/completion-audit-report.json` plus `docs/test-cases/completion-audit-summary.md`, a generated Markdown view of the same objective status, prompt-to-artifact checklist, remaining blocker groups, connected-device sequence, and completion boundary.
 
 ## Manual/UI Test Plan
 

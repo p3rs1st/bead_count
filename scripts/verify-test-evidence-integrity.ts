@@ -42,7 +42,7 @@ const expectedCountsByExtension = {
   ".jpg": 8,
   ".json": 86,
   ".log": 8,
-  ".md": 3,
+  ".md": 4,
   ".pid": 8,
   ".png": 30,
   ".sh": 2,
