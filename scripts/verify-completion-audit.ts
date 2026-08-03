@@ -19633,6 +19633,22 @@ const checklistSummary = {
   blockerCount,
   completionAchieved: blockerCount === 0,
 };
+const completionRerunGate = nativeUnblockerReport.rerunGate;
+assert.deepEqual(
+  completionRerunGate,
+  nativeManualBlockerSummary.rerunGate,
+  "completion audit top-level rerun gate must mirror native/manual blocker summary",
+);
+assert.deepEqual(
+  completionRerunGate,
+  nativeUnblockerReport.rerunGate,
+  "completion audit top-level rerun gate must mirror the native unblocker report",
+);
+assert.equal(
+  completionRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "completion audit top-level rerun gate must not permit repeating blocked native attempts without a new target signal",
+);
 const requiredUnfinishedNativeBlockers = [
   {
     requirement: "方便使用：常用流程可快捷完成且状态清晰",
@@ -19923,6 +19939,7 @@ const report = {
     sha256: sha256File(relativePath),
   })),
   completionAchieved: blockerCount === 0,
+  rerunGate: completionRerunGate,
   blockerCount,
   blockerGroups,
   blockerCategorySummary,
