@@ -4108,7 +4108,11 @@ export default function App() {
                 <View style={styles.queryResultBody}>
                   <Text style={styles.queryResultLabel} numberOfLines={1} adjustsFontSizeToFit>{queryResultLabel}</Text>
                   {queryInputSummary ? <Text style={styles.queryInputSummaryText} numberOfLines={1} adjustsFontSizeToFit>{queryInputSummary}</Text> : null}
-                  {queryResultStatus ? <Text style={styles.itemMeta} numberOfLines={2}>{queryResultStatus}</Text> : null}
+                  {queryResultStatus ? (
+                    <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      {queryResultStatus}
+                    </Text>
+                  ) : null}
                 </View>
                 <Text style={styles.queryResultCount} numberOfLines={1} adjustsFontSizeToFit>{queryResultCount}</Text>
               </View>
@@ -4215,12 +4219,18 @@ export default function App() {
                         {queryPatternDemand.demandStatusText}
                       </Text>
                       {queryPatternDemand.previewRows.map((item) => (
-                        <Text key={item.id} style={styles.queryPatternDemandMeta} numberOfLines={2}>
+                        <Text
+                          key={item.id}
+                          style={styles.queryPatternDemandMeta}
+                          numberOfLines={2}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
                           {item.demandText}
                         </Text>
                       ))}
                       {queryPatternDemand.hiddenPatternCount ? (
-                        <Text style={styles.queryPatternDemandMoreText} numberOfLines={2}>
+                        <Text style={styles.queryPatternDemandMoreText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                           {queryPatternDemand.hiddenPatternText}
                         </Text>
                       ) : null}
@@ -4292,16 +4302,16 @@ export default function App() {
                     ? '当前预览窗口没有有效记录'
                     : '没有可处理的有效颜色或数量'}
                 </Text>
-                <Text style={styles.itemMeta} numberOfLines={2}>
+                <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {batchPreview.batchParseSummaryText}
                 </Text>
                 {batchPreview.ignored ? (
-                  <Text style={styles.itemMeta} numberOfLines={2}>
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
                   </Text>
                 ) : null}
                 {batchPreview.truncatedLineCount ? (
-                  <Text style={styles.itemMeta} numberOfLines={2}>
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。
                   </Text>
                 ) : null}
@@ -4318,7 +4328,7 @@ export default function App() {
                       </Text>
                     ))}
                     {batchPreview.hiddenImpactCount ? (
-                      <Text style={styles.batchPreviewImpactMore} numberOfLines={2}>
+                      <Text style={styles.batchPreviewImpactMore} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {batchPreview.hiddenImpactSummaryText}
                       </Text>
                     ) : null}
@@ -4479,7 +4489,7 @@ export default function App() {
                       ))}
                     </View>
                     {hiddenLowStockCount ? (
-                      <Text style={styles.lowStockMoreText} numberOfLines={2}>
+                      <Text style={styles.lowStockMoreText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {hiddenLowStockText}
                       </Text>
                     ) : null}
@@ -5935,7 +5945,7 @@ export default function App() {
                       {patternDetailStockStatusText}
                     </Text>
                     {selectedPatternDetail.shortageCount ? (
-                      <Text style={styles.itemMeta} numberOfLines={2}>
+                      <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                         {patternDetailAfterRefillText}
                       </Text>
                     ) : null}
@@ -6006,7 +6016,12 @@ export default function App() {
                     <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
                     <View style={styles.detailColorTextGroup}>
                       <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{bead.label}</Text>
-                      <Text style={bead.missing ? styles.detailStockWarningText : styles.detailStockText} numberOfLines={2}>
+                      <Text
+                        style={bead.missing ? styles.detailStockWarningText : styles.detailStockText}
+                        numberOfLines={2}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {bead.stockText}
                       </Text>
                     </View>
@@ -6128,7 +6143,7 @@ export default function App() {
                   </Text>
                 ))}
                 {patternActionPreview.hiddenRowCount ? (
-                  <Text style={styles.deductPreviewText} numberOfLines={2}>
+                  <Text style={styles.deductPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {patternActionPreview.hiddenRowText}
                   </Text>
                 ) : null}
@@ -6148,7 +6163,7 @@ export default function App() {
                   </Text>
                 ))}
                 {hiddenPatternActionShortageCount ? (
-                  <Text style={styles.shortageMoreText} numberOfLines={2}>
+                  <Text style={styles.shortageMoreText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {hiddenPatternActionShortageText}
                   </Text>
                 ) : null}

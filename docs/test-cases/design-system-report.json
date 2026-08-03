@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T21:29:08.274Z",
+  "generatedAt": "2026-08-03T21:37:17.200Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "c562a7eb8776ce68a810d59b7144c16ffd6f74180abee1698da8a323b0b6249f"
+      "sha256": "f037051ee745256d7c92d07babdf95bfcb5bdc8dba3fb760644773ba7ec28c16"
     },
     {
       "file": "App.tsx",
-      "sha256": "f861dc7285de4d5d1bd6fa202e5467c5eb008588677aa4bfdda7139aa7cef656"
+      "sha256": "8550d0a092a51ed25f8266074883a09e8a7ed3a55493f7270343363a08f6409d"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -77,6 +77,7 @@
       "pattern import, filter, shortage, and card action labels stay single-line and font-fit inside stable buttons",
       "query result card dynamic counts and pattern demand summaries cap lines and font-fit",
       "single and batch inventory preview dynamic summaries cap lines and font-fit impact rows",
+      "multi-line dynamic detail, demand, shortage, and hidden-count summaries cap lines and font-fit",
       "high-frequency inventory action labels stay single-line and font-fit inside stable buttons and chips",
       "pattern deduct dialog dynamic summaries cap lines and font-fit preview rows"
     ],

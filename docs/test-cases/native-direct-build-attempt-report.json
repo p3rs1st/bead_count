@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T21:29:46.917Z",
+  "generatedAt": "2026-08-03T21:37:57.159Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f861dc7285de4d5d1bd6fa202e5467c5eb008588677aa4bfdda7139aa7cef656"
+      "sha256": "8550d0a092a51ed25f8266074883a09e8a7ed3a55493f7270343363a08f6409d"
     },
     {
       "file": "index.ts",
@@ -98,7 +98,7 @@
         "bytes": 136872173,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "04b462a6ee2efad1848c96c7053f2caaf9368511ac3388706cc4a4227e5b6e6c",
+          "value": "65d78522b8b6dc91cb8bd90d8611b171168cb9bdaf58673f23198dc95517e29e",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,29 +151,31 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 03 Aug 2026 21:29:27 GMT",
+            "Date: Mon, 03 Aug 2026 21:37:36 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2586afb2daad8a6-LAX"
+            "CF-RAY: a25876e98847f59a-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\nurl_effective=%{url_effective}\nremote_ip=%{remote_ip}\ntime_total=%{time_total}\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 0,
+          "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=206",
-            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=185.199.108.133",
-            "time_total=9.231606"
+            "http_code=307",
+            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
+            "remote_ip=104.16.72.101",
+            "time_total=10.781625"
           ],
-          "stderrTail": []
+          "stderrTail": [
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+          ]
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
@@ -207,7 +209,7 @@
         "bytes": 28516931,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "04b462a6ee2efad1848c96c7053f2caaf9368511ac3388706cc4a4227e5b6e6c",
+          "value": "65d78522b8b6dc91cb8bd90d8611b171168cb9bdaf58673f23198dc95517e29e",
           "files": [
             "App.tsx",
             "app.json",

@@ -4797,6 +4797,7 @@ const expectedDesignSystemStableDimensions = [
   "pattern import, filter, shortage, and card action labels stay single-line and font-fit inside stable buttons",
   "query result card dynamic counts and pattern demand summaries cap lines and font-fit",
   "single and batch inventory preview dynamic summaries cap lines and font-fit impact rows",
+  "multi-line dynamic detail, demand, shortage, and hidden-count summaries cap lines and font-fit",
   "high-frequency inventory action labels stay single-line and font-fit inside stable buttons and chips",
   "pattern deduct dialog dynamic summaries cap lines and font-fit preview rows",
 ] as const;
