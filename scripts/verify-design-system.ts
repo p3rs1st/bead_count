@@ -143,6 +143,7 @@ const requiredStyleSnippets = [
       "noticeCloseButton: {\n    flexShrink: 0",
       "style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit",
       "style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit",
+      "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
       "dialogTitle: {\n    flexShrink: 1",
       "dialogBody: {\n    flexShrink: 1",
       "style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit>{zoomedPatternTitleText}</Text>",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T19:30:39.073Z",
+  "generatedAt": "2026-08-03T19:39:28.897Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "9d8f9438d5634d3e716e02bdfe40d6aa50fe827e1f697570713b5313217b30d8"
+      "sha256": "f8bcd640e6578872719c10c6efe7cbf77c5ce620137c9ee5c5a0ebd4712ad3cc"
     }
   ],
   "checkedControlCount": 69,
@@ -386,43 +386,43 @@
       "kind": "complex"
     },
     {
-      "line": 5838,
+      "line": 5842,
       "label": "取消回退图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5852,
+      "line": 5856,
       "label": "确认回退图纸库存",
       "disabledCondition": "isPatternRollbackConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5878,
+      "line": 5886,
       "label": "取消删除图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5892,
+      "line": 5900,
       "label": "确认删除图纸",
       "disabledCondition": "isPatternDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5918,
+      "line": 5930,
       "label": "取消删除账号",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5932,
+      "line": 5944,
       "label": "确认删除账号",
       "disabledCondition": "isAccountDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5962,
+      "line": 5974,
       "label": "关闭全屏图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"

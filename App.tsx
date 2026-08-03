@@ -5833,7 +5833,11 @@ export default function App() {
           <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>回退图纸库存</Text>
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{rollbackPatternConfirmText}</Text>
-            {rollbackPatternImpactText ? <Text style={styles.note}>{rollbackPatternImpactText}</Text> : null}
+            {rollbackPatternImpactText ? (
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {rollbackPatternImpactText}
+              </Text>
+            ) : null}
             <View style={styles.dialogActions}>
               <Pressable
                 style={({ pressed }) => [
@@ -5873,7 +5877,11 @@ export default function App() {
           <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>删除图纸</Text>
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{deletePatternConfirmText}</Text>
-            {deletePatternImpactText ? <Text style={styles.note}>{deletePatternImpactText}</Text> : null}
+            {deletePatternImpactText ? (
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {deletePatternImpactText}
+              </Text>
+            ) : null}
             <View style={styles.dialogActions}>
               <Pressable
                 style={({ pressed }) => [
@@ -5913,7 +5921,11 @@ export default function App() {
           <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>删除账号</Text>
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{deleteAccountConfirmText}</Text>
-            {deleteAccountImpactText ? <Text style={styles.note}>{deleteAccountImpactText}</Text> : null}
+            {deleteAccountImpactText ? (
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {deleteAccountImpactText}
+              </Text>
+            ) : null}
             <View style={styles.dialogActions}>
               <Pressable
                 style={({ pressed }) => [
