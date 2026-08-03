@@ -18,6 +18,9 @@ Queue artifact evidence entries: 222
 Capture manifest ready commands: 0/31
 Capture manifest missing artifacts: 222
 Default completed candidate exists: no
+Native rerun gate: blocked_until_new_native_target_signal
+Repeat blocked native attempts: false
+Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
 Completion evidence: no
 Completion boundary: Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.
 Current app source fingerprint: 416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470

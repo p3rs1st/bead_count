@@ -1601,6 +1601,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
   "structured completion boundary marks the checklist as non-evidence and unable to create, apply, or edit completion results",
+  "native rerun gate is inherited from the execution queue and blocks repeated native attempts until a new target signal exists",
   "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 const expectedNativeManualSessionCommandSummaries = [
@@ -6353,6 +6354,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   appSourceFingerprint: {
     algorithm: "sha256";
     value: string;
@@ -16341,6 +16343,29 @@ assert.equal(
   nativeManualResultEntryChecklistReport.status,
   nativeManualExecutionQueueReport.status,
   "native manual result-entry checklist status must mirror execution queue status",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.rerunGate,
+  nativeManualExecutionQueueReport.rerunGate,
+  "native manual result-entry checklist rerun gate must mirror execution queue",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual result-entry checklist rerun gate must mirror native unblocker",
+);
+assert.equal(
+  nativeManualResultEntryChecklistReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual result-entry checklist must preserve the blocked native rerun gate",
+);
+assert(
+  nativeManualResultEntryChecklistText.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
+    nativeManualResultEntryChecklistText.includes(
+      `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ) &&
+    nativeManualResultEntryChecklistText.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`),
+  "native manual result-entry checklist markdown must surface the native rerun gate",
 );
 assert.deepEqual(
   nativeManualResultEntryChecklistReport.appSourceFingerprint,

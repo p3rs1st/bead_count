@@ -28,6 +28,15 @@ type CaptureManifestSummary = {
   allCommandsReady: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
 type QueueCase = {
   id: string;
   title: string;
@@ -69,6 +78,7 @@ type QueueReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   plan: {
     caseCount: number;
     requiredCaseCount: number;
@@ -275,6 +285,7 @@ const assertions = [
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
   "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
   "structured completion boundary marks the checklist as non-evidence and unable to create, apply, or edit completion results",
+  "native rerun gate is inherited from the execution queue and blocks repeated native attempts until a new target signal exists",
   "this checklist is a result-entry aid and not native/manual completion evidence",
 ] as const;
 
@@ -326,6 +337,7 @@ const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-ma
 const candidateSkeleton = readJson<CandidateSkeleton>("docs/test-cases/manual-native-results.completed-candidate.skeleton.json");
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const nativeRerunGate = queueReport.rerunGate;
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
@@ -361,6 +373,20 @@ assert.equal(nextActionsReport.passed, true, "result entry checklist requires pa
 assert.equal(cleanStateReport.passed, true, "result entry checklist requires passing clean-state report");
 assert.equal(queueReport.status, "missing_native_manual_evidence", "result entry checklist must preserve missing native/manual evidence status");
 assert.equal(queueReport.manualCasesStillRequired, true, "result entry checklist must keep manual cases required");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "result entry checklist must inherit the blocked native rerun gate from the execution queue",
+);
+assert.match(
+  nativeRerunGate.reason,
+  /Do not repeat prior blocked/,
+  "result entry checklist rerun gate must explain why blocked native attempts are not repeated",
+);
+assert(
+  nativeRerunGate.acceptableNewSignals.length > 0,
+  "result entry checklist rerun gate must name acceptable new native target signals",
+);
 assert.equal(candidateSkeleton.schemaVersion, 1, "candidate skeleton schema version changed");
 assert.equal(candidateSkeleton.summary.overallStatus, "pending", "candidate skeleton must remain pending");
 assert(
@@ -741,6 +767,9 @@ const markdownLines = [
   `Capture manifest ready commands: ${summary.captureManifestReadyCommandCount}/${summary.captureCommandCount}`,
   `Capture manifest missing artifacts: ${summary.captureManifestMissingArtifactCount}`,
   `Default completed candidate exists: ${summary.defaultCandidateExists ? "yes" : "no"}`,
+  `Native rerun gate: ${nativeRerunGate.status}`,
+  `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
+  `Native rerun gate reason: ${nativeRerunGate.reason}`,
   `Completion evidence: ${completionBoundary.isCompletionEvidence ? "yes" : "no"}`,
   `Completion boundary: ${completionBoundary.blockedUntil}`,
   `Current app source fingerprint: ${currentAppSourceFingerprintValue}`,
@@ -839,6 +868,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: queueReport.status,
+  rerunGate: nativeRerunGate,
   appSourceFingerprint: {
     algorithm: manualPlanReport.appSourceFingerprint.algorithm,
     value: currentAppSourceFingerprintValue,
@@ -860,3 +890,6 @@ mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(CHECKLIST_PATH, `${markdownLines.join("\n")}\n`);
 console.log(`Native manual result-entry checklist generated: ${cases.length} cases, ${summary.captureCommandCount} capture commands.`);
+console.log(`Native rerun gate: ${nativeRerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${nativeRerunGate.reason}`);

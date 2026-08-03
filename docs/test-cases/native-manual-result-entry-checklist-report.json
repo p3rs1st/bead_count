@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T00:34:15.074Z",
+  "generatedAt": "2026-08-03T00:42:40.780Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "4fae3508a942201c5d8aac9a844338fc47881b9e0e14cee7667ac1c49791c90b"
+      "sha256": "2cd2651cfa7897a118c46f2055e0a410ce4f52247e14abe67d00c655cf184ec5"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "b5498b388649b572186eb64b072b9c2e8a2621e344389fcb01df1fa8f786a6ed"
+      "sha256": "f32ee671b920d01f544f8f456585ceb1d970fff7e3e172227d14f01b4f0dd12f"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8b8cd3d9c9bd2477466ae3d25db485ca5c5400106841c3e4071a6c22a3e7b9d7"
+      "sha256": "6b1dd8321884f07eca5b7412b39920d84e90afaa4228e058ff55954f304aa823"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "8baf071925fb76f8cb229f980ddf25805edc5ff1da8c10df4135ed505efcf513"
+      "sha256": "dccf13836fe5c4fe7d6f674d6e05343bb70d6568d471d497ce55e0f3787e1a4a"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,19 +47,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "4d2804cdfc232dce5be63995c548bebcae99e0bcdd702b64b76911bd27b55bc6"
+      "sha256": "b8d596610835df950e755e9d2797dd39bf6356a8c1355ab875a77debad345c31"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "132e11a9d273369c03ff70377ad3963b151053f52ade4bea087cd41deefa4cca"
+      "sha256": "687abefa1fa61ed08a619e35786d4ca4febcbef7549bb00f801486609b3f7b94"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "04744cec6eff63e79a4f4e925297dd1fcd2dac305d6b071a487e8f6ebe407166"
+      "sha256": "87dd2e07458fac4b0ac8475c2e153bd188a6dbfc74f482e2106ce29c60f74c52"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  },
   "appSourceFingerprint": {
     "algorithm": "sha256",
     "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
@@ -1711,6 +1723,7 @@
     "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
     "default completed candidate and temp result artifacts remain absent until real native/manual capture artifacts and notes exist",
     "structured completion boundary marks the checklist as non-evidence and unable to create, apply, or edit completion results",
+    "native rerun gate is inherited from the execution queue and blocks repeated native attempts until a new target signal exists",
     "this checklist is a result-entry aid and not native/manual completion evidence"
   ],
   "limitation": "This report is a result-entry checklist only. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, create or apply a completed result candidate, edit manual-native-results.json, or provide native/manual completion evidence."
