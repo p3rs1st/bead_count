@@ -4785,6 +4785,7 @@ const expectedDesignSystemStableDimensions = [
   "pattern detail recognition notes cap lines and font-fit below compact summaries",
   "data summary values stay single-line and font-fit inside compact overview cells",
   "data transfer hint titles, descriptions, and backup notes cap lines inside import/export actions",
+  "inventory, pattern, account, and detail list summaries stay single-line and font-fit beside pagination controls",
   "pattern detail summary values cap lines and font-fit inside compact overview cells",
   "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
   "query result card dynamic counts and pattern demand summaries cap lines and font-fit",

@@ -4485,7 +4485,13 @@ export default function App() {
               </View>
             ) : null}
             <View style={styles.summaryActionRow}>
-              <Text style={styles.inventorySummaryText} accessibilityLabel="当前库存筛选摘要">
+              <Text
+                style={styles.inventorySummaryText}
+                accessibilityLabel="当前库存筛选摘要"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
                 {inventorySummaryText}
               </Text>
               {activeData.inventory.length ? (
@@ -4553,7 +4559,7 @@ export default function App() {
                   ))}
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前库存列表显示控制">
-                  <Text style={styles.windowedListSummaryText}>
+                  <Text style={styles.windowedListSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {inventoryWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
@@ -4733,7 +4739,13 @@ export default function App() {
               </View>
             ) : null}
             <View style={styles.summaryActionRow}>
-              <Text style={styles.inventorySummaryText} accessibilityLabel="当前图纸筛选摘要">
+              <Text
+                style={styles.inventorySummaryText}
+                accessibilityLabel="当前图纸筛选摘要"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
                 {patternSummaryText}
               </Text>
               {activeData.patterns.length ? (
@@ -4970,7 +4982,7 @@ export default function App() {
                   ))}
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前图纸列表显示控制">
-                  <Text style={styles.windowedListSummaryText}>
+                  <Text style={styles.windowedListSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {patternWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
@@ -5181,7 +5193,13 @@ export default function App() {
               </Pressable>
             </View>
             <View style={styles.summaryActionRow}>
-              <Text style={styles.inventorySummaryText} accessibilityLabel="当前账号搜索摘要">
+              <Text
+                style={styles.inventorySummaryText}
+                accessibilityLabel="当前账号搜索摘要"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
                 {accountSummaryText}
               </Text>
               <Pressable
@@ -5419,7 +5437,7 @@ export default function App() {
                   })}
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前账号列表显示控制">
-                  <Text style={styles.windowedListSummaryText}>
+                  <Text style={styles.windowedListSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {accountWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
@@ -5680,7 +5698,7 @@ export default function App() {
               )) : null}
             {selectedPatternDetail && (canShowMorePatternDetailRows || canCollapsePatternDetailRows) ? (
               <View style={styles.windowedListControls} accessibilityLabel="图纸明细显示控制">
-                <Text style={styles.windowedListSummaryText}>
+                <Text style={styles.windowedListSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternDetailWindowSummaryText}
                 </Text>
                 <View style={styles.windowedListButtons}>
