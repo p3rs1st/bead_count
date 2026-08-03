@@ -20032,9 +20032,16 @@ type NativeManualCaseCoverageAuditItem = {
   promptChecklistIds: string[];
   blockerRequirements: string[];
   blockerCount: number;
+  missingEvidenceCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
   nextCaptureCommand: string;
   captureCommandCount: number;
+  captureManifestReadyCommandCount: number;
   captureManifestMissingArtifactCount: number;
+  captureManifestAllCommandsReady: boolean;
   candidateReadinessCommand: string;
   candidateApplyCommand: string;
   mirrorsResultEntryChecklist: boolean;
@@ -20144,6 +20151,8 @@ assert.deepEqual(
 );
 const nativeManualCaseCoverageAudit: NativeManualCaseCoverageAuditItem[] = nativeManualResultEntryChecklistReport.cases.map(
   (manualCase) => {
+    const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === manualCase.id);
+    assert(queueCase, `${manualCase.id} case coverage is missing execution queue case`);
     const blockerRequirements = manualCase.completionBlockersCoveredWhenPassed;
     const deliverableIds = objectiveDeliverables
       .filter((deliverable) => (deliverable.nativeCaseIds ?? []).includes(manualCase.id))
@@ -20177,9 +20186,16 @@ const nativeManualCaseCoverageAudit: NativeManualCaseCoverageAuditItem[] = nativ
       promptChecklistIds,
       blockerRequirements,
       blockerCount: blockerRequirements.length,
+      missingEvidenceCount: queueCase.missingEvidenceCount,
+      missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
+      missingRequiredStepCount: queueCase.missingRequiredStepCount,
+      missingExpectedResultCount: queueCase.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
       nextCaptureCommand: manualCase.nextCaptureCommand,
       captureCommandCount: manualCase.captureCommandCount,
+      captureManifestReadyCommandCount: queueCase.captureEvidenceManifestSummary.readyCommandCount,
       captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
+      captureManifestAllCommandsReady: queueCase.captureEvidenceManifestSummary.allCommandsReady,
       candidateReadinessCommand: nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand,
       candidateApplyCommand: nativeManualResultEntryChecklistReport.candidateFlow.applyCommand,
       mirrorsResultEntryChecklist: true,
@@ -20218,14 +20234,49 @@ for (const caseCoverage of nativeManualCaseCoverageAudit) {
     `${caseCoverage.caseId} case coverage next capture command must mirror result-entry checklist`,
   );
   assert.equal(
+    caseCoverage.missingEvidenceCount,
+    manualCase.missingEvidenceCount,
+    `${caseCoverage.caseId} case coverage missing evidence count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.missingRequiredEvidenceCount,
+    manualCase.missingRequiredEvidenceCount,
+    `${caseCoverage.caseId} case coverage missing required evidence count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.missingRequiredStepCount,
+    manualCase.missingRequiredStepCount,
+    `${caseCoverage.caseId} case coverage missing required step count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.missingExpectedResultCount,
+    manualCase.missingExpectedResultCount,
+    `${caseCoverage.caseId} case coverage missing expected result count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.missingRequiredOutcomeNoteCount,
+    manualCase.missingRequiredOutcomeNoteCount,
+    `${caseCoverage.caseId} case coverage missing outcome note count must mirror result-entry checklist`,
+  );
+  assert.equal(
     caseCoverage.captureCommandCount,
     manualCase.captureCommandCount,
     `${caseCoverage.caseId} case coverage capture command count must mirror result-entry checklist`,
   );
   assert.equal(
+    caseCoverage.captureManifestReadyCommandCount,
+    manualCase.captureManifestReadyCommandCount,
+    `${caseCoverage.caseId} case coverage ready capture command count must mirror result-entry checklist`,
+  );
+  assert.equal(
     caseCoverage.captureManifestMissingArtifactCount,
     manualCase.captureManifestMissingArtifactCount,
     `${caseCoverage.caseId} case coverage missing capture artifact count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.captureManifestAllCommandsReady,
+    false,
+    `${caseCoverage.caseId} case coverage must remain not capture-ready while native artifacts are missing`,
   );
   assert.equal(
     caseCoverage.candidateReadinessCommand,
@@ -20296,6 +20347,50 @@ for (const blocker of blockers) {
     `${blocker.requirement} blocker native case coverage must be reversible from case coverage audit`,
   );
 }
+const nativeManualCaseCoverageSummary = {
+  caseCount: nativeManualCaseCoverageAudit.length,
+  missingEvidence: nativeManualCaseCoverageAudit.reduce((total, coverage) => total + coverage.missingEvidenceCount, 0),
+  missingRequiredEvidence: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.missingRequiredEvidenceCount,
+    0,
+  ),
+  missingRequiredSteps: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.missingRequiredStepCount,
+    0,
+  ),
+  missingExpectedResults: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.missingExpectedResultCount,
+    0,
+  ),
+  missingRequiredOutcomeNotes: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.missingRequiredOutcomeNoteCount,
+    0,
+  ),
+  captureCommandCount: nativeManualCaseCoverageAudit.reduce((total, coverage) => total + coverage.captureCommandCount, 0),
+  captureManifestReadyCommandCount: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.captureManifestReadyCommandCount,
+    0,
+  ),
+  captureManifestMissingArtifactCount: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.captureManifestMissingArtifactCount,
+    0,
+  ),
+};
+assert.deepEqual(
+  nativeManualCaseCoverageSummary,
+  {
+    caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+    missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+    captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  },
+  "native manual case coverage summary must add up to execution queue totals",
+);
 const blockerCategories: BlockerCategory[] = [
   {
     id: "app-feature-ux-runtime",
@@ -20395,6 +20490,7 @@ const objectiveCompletionSummary = {
   },
   nativeManual: {
     requiredCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    caseCoverageSummary: nativeManualCaseCoverageSummary,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -20712,6 +20808,11 @@ assert.equal(
   nativeManualBlockerSummary.caseCount,
   "objective completion summary native manual case count must mirror blocker summary",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.caseCoverageSummary,
+  nativeManualCaseCoverageSummary,
+  "objective completion summary native manual case coverage summary must mirror case coverage totals",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -20986,6 +21087,7 @@ const report = {
   nativeManualBlockerSummary,
   nativeManualBlockerCoverageAudit,
   nativeManualCaseCoverageAudit,
+  nativeManualCaseCoverageSummary,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
