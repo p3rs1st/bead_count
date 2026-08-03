@@ -4050,6 +4050,8 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
     reusedExistingArtifacts?: boolean;
     env?: Record<string, string>;
     stdoutTail: string[];
+    requiredArtifacts: string[];
+    missingArtifacts: string[];
   }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
@@ -7203,6 +7205,25 @@ assert.deepEqual(
   [],
   "local audit has failed steps",
 );
+const localAuditRequiredArtifactCount = localAuditReport.steps.reduce(
+  (total, step) => total + step.requiredArtifacts.length,
+  0,
+);
+const localAuditMissingArtifactCount = localAuditReport.steps.reduce(
+  (total, step) => total + step.missingArtifacts.length,
+  0,
+);
+assert(
+  localAuditRequiredArtifactCount >= 50,
+  "local audit must continue to track required artifacts for generated evidence steps",
+);
+assert.equal(localAuditMissingArtifactCount, 0, "local audit must not report missing required artifacts");
+for (const step of localAuditReport.steps) {
+  assert.deepEqual(step.missingArtifacts, [], `${step.id} local audit step must not report missing artifacts`);
+  for (const artifact of step.requiredArtifacts) {
+    assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${step.id} local audit required artifact`);
+  }
+}
 assert(
   /reuses the existing Android emulator probe report/.test(localAuditReport.limitation) &&
     /does not replace Web Playwright reruns, native\/manual execution, or the final completion audit/.test(
@@ -20414,6 +20435,8 @@ const report = {
   },
   verifiedArtifacts: {
     localAuditSteps: localAuditReport.steps.length,
+    localAuditRequiredArtifactCount,
+    localAuditMissingArtifactCount,
     localAuditLimitation: localAuditReport.limitation,
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
