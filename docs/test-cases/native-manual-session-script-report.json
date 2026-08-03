@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T00:59:39.232Z",
+  "generatedAt": "2026-08-03T01:09:03.221Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "0fcd82473a35bf9d2feeae0c564f5f9ae3ec3bc4a720c6d0a63309f5693fd384"
+      "sha256": "80f44793b7e64acdd55c35491e36c838475329bd156cd8553d60682a51bb4022"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,23 +19,35 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "125aa7b03a3e4c91dc74277b0aa6bc327bde1ba597bb78da6c8ce644734fbd56"
+      "sha256": "8013af11eddd8d742d213b4ff9be744c02d4eb98d8f5864ce9c246a007da7cc2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f0ebd23458d8c06f7db940b9feac2a78c67a25495fb3285c970984805900431f"
+      "sha256": "6daec35c1fe02c41b43cd6a6c210e01b135d063b9e8d64474099b5f7270ea61f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "daff05a5b5f6486b58870bb1c138ee3d336e91e8e10db09dd87c217fe21b551c"
+      "sha256": "6f091c9b90a5eab294467912583cf6cbbf323056056b6fa4b1297874b088397d"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "3139e63c1e0a0479f31c044de7951f505abc181a12327f5f1779a4b6e6c08fd2"
+      "sha256": "40da56b4401637228b8f1663e93738f9332bc5642c356477b46d4e243a79f236"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  },
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {

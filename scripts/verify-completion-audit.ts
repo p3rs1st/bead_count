@@ -5576,6 +5576,7 @@ const nativeManualSessionScriptReport = JSON.parse(
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   manualPlanReport: {
     path: string;
     appSourceFingerprint: AppSourceFingerprint;
@@ -5678,6 +5679,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "blocked_no_adb_device" | "device_connected_prepare_required" | "ready_for_native_manual_capture";
+  rerunGate: NativeRerunGate;
   adb: {
     command: string;
     pathPrefix: string;
@@ -12345,8 +12347,18 @@ assert.deepEqual(
   },
   "native manual session script device-readiness summary must mirror next-actions and capture-helper gates",
 );
+assert.deepEqual(
+  nativeManualSessionScriptReport.rerunGate,
+  nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate,
+  "native manual session script top-level rerun gate must mirror device-readiness summary",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual session script top-level rerun gate must mirror the canonical unblocker report",
+);
 assert.equal(
-  nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
+  nativeManualSessionScriptReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   false,
   "native manual session script must preserve the blocked native rerun gate",
 );
@@ -12982,6 +12994,11 @@ assert.deepEqual(
   "native manual session preflight next-action summary must mirror next-actions report",
 );
 assert.deepEqual(
+  nativeManualSessionPreflightReport.rerunGate,
+  nativeManualSessionPreflightReport.dependencyReports.nextActions.rerunGate,
+  "native manual session preflight top-level rerun gate must mirror next-actions summary",
+);
+assert.deepEqual(
   nativeManualSessionPreflightReport.dependencyReports.sessionScript,
   {
     file: nativeManualSessionScriptReport.script.file,
@@ -13004,6 +13021,21 @@ assert.deepEqual(
     })),
   },
   "native manual session preflight session summary must mirror session script report",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.rerunGate,
+  nativeManualSessionPreflightReport.dependencyReports.sessionScript.rerunGate,
+  "native manual session preflight top-level rerun gate must mirror session script summary",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual session preflight top-level rerun gate must mirror the canonical unblocker report",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual session preflight must preserve the blocked native rerun gate",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.dependencyReports.captureHelper,

@@ -972,6 +972,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: nextActionsReport.status,
+  rerunGate: deviceReadinessSummary.rerunGate,
   manualPlanReport: manualPlanReportGate,
   script: {
     file: path.relative(process.cwd(), SESSION_SCRIPT_PATH),

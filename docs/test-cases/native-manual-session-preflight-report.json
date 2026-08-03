@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T00:59:43.342Z",
+  "generatedAt": "2026-08-03T01:09:07.314Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "92c476c2e9965ba5ca68f16d1e383f7c61d20c7be8eaae48853396b1a6c68a3e"
+      "sha256": "3e075a8694d7565c10bc0c1039b9ece485c609c97ed9e96147fa1b7e38b214b5"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "125aa7b03a3e4c91dc74277b0aa6bc327bde1ba597bb78da6c8ce644734fbd56"
+      "sha256": "8013af11eddd8d742d213b4ff9be744c02d4eb98d8f5864ce9c246a007da7cc2"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -27,39 +27,51 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "c0e82554122ab996e9e66e58fd2731d248373cee9c632cf3271e631f92e045e8"
+      "sha256": "49e7b806c93f0339ebccd8d95f22e5ed76a957b186d91f4f63d469ef6912360e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f0ebd23458d8c06f7db940b9feac2a78c67a25495fb3285c970984805900431f"
+      "sha256": "6daec35c1fe02c41b43cd6a6c210e01b135d063b9e8d64474099b5f7270ea61f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "daff05a5b5f6486b58870bb1c138ee3d336e91e8e10db09dd87c217fe21b551c"
+      "sha256": "6f091c9b90a5eab294467912583cf6cbbf323056056b6fa4b1297874b088397d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "198de2d3eb21a4aed7ea8bff6b789450c19801b639fc9e8ac63f525557a2c28c"
+      "sha256": "c79bfd6871b3b37f86d67253805bfaf200e8b30a36b62d81ef3bc478575a685d"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "3d48c1b28769e29bf970bcbf14dd9b763646b0fdd6261a5e9008fc45777e9e07"
+      "sha256": "f3ea9a28ca32b24f02d7431a0c376b664602dc2fe33c5fb278f05f3fcab5b1a9"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "7e63baee82835e213707fb9eaa1acda3cccb5a461a6fe91f39e3988947593716"
+      "sha256": "7132f32455e063c10cae0f9be671f2d6a3f8744bbe8ea7eef12e7c8e7692bcd7"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "f18a1636c4ab784ca8326645c69529110c52c22effbf3447d22596222aef1ce1"
+      "sha256": "d471e09abb4b9b6d7886768c80936b71cb99604bb45c554e727f43cae5bee370"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "310726522d1009c6eb7fc9d8ca512f222db41687b268113fe0c1a09c875a49bc"
+      "sha256": "ee29b4f3e259378fca22f22ab28856ccb81959b4774ec68bfc381c35832b9fc1"
     }
   ],
   "passed": true,
   "status": "blocked_no_adb_device",
+  "rerunGate": {
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
+    "hasHardwareAcceleratedEmulator": false,
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  },
   "adb": {
     "command": "adb devices -l",
     "pathPrefix": "/data00/home/liucaiyu/Android/Sdk/platform-tools",

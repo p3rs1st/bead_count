@@ -826,6 +826,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status,
+  rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
   adb: {
     command: commandString("adb", ["devices", "-l"]),
     pathPrefix: PLATFORM_TOOLS,
