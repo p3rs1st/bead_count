@@ -7072,11 +7072,13 @@ assert(localNativeManualEvidenceGapsStep, "local audit must include native manua
 assert.equal(localNativeManualEvidenceGapsStep.passed, true, "local audit native manual evidence gap verification must pass");
 const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
+assert.equal(localNativeCaseEvidenceStep.passed, true, "local audit native case evidence capture must pass");
 assert.deepEqual(
   localNativeCaseEvidenceStep.env,
   { CASE_ID: "native-pattern-generated-grid", CAPTURE_LABEL: "busy" },
   "local audit native case evidence env changed unexpectedly",
 );
+assertLocalAuditNativeRerunGateOutput("native-case-evidence");
 const localNativeNotesTemplateStep = localAuditReport.steps.find((step) => step.id === "native-notes-templates");
 assert(localNativeNotesTemplateStep, "local audit must include native notes template verification");
 assert.equal(localNativeNotesTemplateStep.passed, true, "local audit native notes template verification must pass");
@@ -10106,6 +10108,11 @@ for (const result of nativeCaseEvidenceQueuePreflightReport.positiveResults) {
   assert(
     result.stdoutTail.some((line) => line.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`)),
     `${caseId}/${label} native case preflight must record the native rerun gate reason`,
+  );
+  assert(
+    result.stdoutTail.includes("Acceptable new native target signals:") &&
+      nativeUnblockerReport.rerunGate.acceptableNewSignals.every((signal) => result.stdoutTail.includes(`- ${signal}`)),
+    `${caseId}/${label} native case preflight must record acceptable new native target signals`,
   );
   assert.deepEqual(result.stderrTail, [], `${caseId}/${label} native case preflight must not record stderr`);
 }

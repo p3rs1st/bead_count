@@ -840,6 +840,10 @@ if (validateOnly) {
   console.log(`Native rerun gate: ${nativeRerunGate.status}`);
   console.log(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`);
   console.log(`Native rerun gate reason: ${nativeRerunGate.reason}`);
+  console.log("Acceptable new native target signals:");
+  for (const signal of nativeRerunGate.acceptableNewSignals) {
+    console.log(`- ${signal}`);
+  }
   console.log(`Native case evidence capture parameters valid: ${selectedCaseId || "no-case"}/${captureLabel}.`);
   process.exit(0);
 }
@@ -1268,4 +1272,8 @@ writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native rerun gate: ${report.rerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
 console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
+console.log("Acceptable new native target signals:");
+for (const signal of report.rerunGate.acceptableNewSignals) {
+  console.log(`- ${signal}`);
+}
 console.log(`Native case evidence capture: ${report.assessment.result}.`);

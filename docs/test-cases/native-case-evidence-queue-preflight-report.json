@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T02:02:07.080Z",
+  "generatedAt": "2026-08-03T02:16:08.693Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "4b8788d39db267b3505efc793847e2e93348ecf4d19c9e4ad56bdb14d32bf76d"
+      "sha256": "cd26d78df8db35d64debabce072464b59d27d7786218db167e5921b7f3455e48"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -31,11 +31,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "3b9a176a32a98ce8c54b42cd87b196beb14997c557fb17fc24bd0ed1d8ea05df"
+      "sha256": "c868f95569647e9fdabb345128123edec03d84c8ea92a315e5e865995abf1ea9"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a75c383cb7ff70424030d3e03f641fe9acc633e4640bcea6bb15de17fe888c9a"
+      "sha256": "f5afd6a6c184150ada898dea8e7c72a0f87ea3e0c6d37309da03c9d10b6f060d"
     }
   ],
   "passed": true,
@@ -149,6 +149,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
       ],
       "stderrTail": []
@@ -163,6 +167,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-pattern-generated-grid/detail."
       ],
       "stderrTail": []
@@ -177,6 +185,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-pattern-downloaded-webp/picker."
       ],
       "stderrTail": []
@@ -191,6 +203,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-pattern-downloaded-webp/result."
       ],
       "stderrTail": []
@@ -205,6 +221,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-excel-import/before."
       ],
       "stderrTail": []
@@ -219,6 +239,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-excel-import/after-main."
       ],
       "stderrTail": []
@@ -233,6 +257,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-excel-import/filtered-rows."
       ],
       "stderrTail": []
@@ -247,6 +275,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-excel-import/empty-failure."
       ],
       "stderrTail": []
@@ -261,6 +293,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/before."
       ],
       "stderrTail": []
@@ -275,6 +311,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/after."
       ],
       "stderrTail": []
@@ -289,6 +329,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/missing-image-warning."
       ],
       "stderrTail": []
@@ -303,6 +347,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/dirty-sanitized."
       ],
       "stderrTail": []
@@ -317,6 +365,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/invalid-nonzip."
       ],
       "stderrTail": []
@@ -331,6 +383,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/corrupt-manifest."
       ],
       "stderrTail": []
@@ -345,6 +401,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/missing-manifest."
       ],
       "stderrTail": []
@@ -359,6 +419,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/incompatible-version."
       ],
       "stderrTail": []
@@ -373,6 +437,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-backup-import/incomplete-failure."
       ],
       "stderrTail": []
@@ -387,6 +455,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-export-share-sheets/inventory-share-sheet."
       ],
       "stderrTail": []
@@ -401,6 +473,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-export-share-sheets/backup-share-sheet."
       ],
       "stderrTail": []
@@ -415,6 +491,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-export-share-sheets/pattern-share-sheet."
       ],
       "stderrTail": []
@@ -429,6 +509,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-export-share-sheets/completion."
       ],
       "stderrTail": []
@@ -443,6 +527,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/recognition."
       ],
       "stderrTail": []
@@ -457,6 +545,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-import."
       ],
       "stderrTail": []
@@ -471,6 +563,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-export."
       ],
       "stderrTail": []
@@ -485,6 +581,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-zoom-gesture/viewer-open."
       ],
       "stderrTail": []
@@ -499,6 +599,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-zoom-gesture/pinch-zoomed."
       ],
       "stderrTail": []
@@ -513,6 +617,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-zoom-gesture/dragged-zoomed."
       ],
       "stderrTail": []
@@ -527,6 +635,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: native-zoom-gesture/viewer-closed."
       ],
       "stderrTail": []
@@ -541,6 +653,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: human-visual-review/native-visual-review-inventory."
       ],
       "stderrTail": []
@@ -555,6 +671,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: human-visual-review/native-visual-review-pattern-detail."
       ],
       "stderrTail": []
@@ -569,6 +689,10 @@
         "Native rerun gate: blocked_until_new_native_target_signal",
         "Repeat blocked native attempts: false",
         "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
         "Native case evidence capture parameters valid: human-visual-review/native-visual-review-account-export."
       ],
       "stderrTail": []
@@ -670,7 +794,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "a75c383cb7ff70424030d3e03f641fe9acc633e4640bcea6bb15de17fe888c9a",
+    "sha256": "f5afd6a6c184150ada898dea8e7c72a0f87ea3e0c6d37309da03c9d10b6f060d",
     "appSourceFingerprint": {
       "algorithm": "sha256",
       "value": "416103fe3782681132e6fcc084abd0c9e1dcfe333f4fdeadef22ad1a2600a470",
