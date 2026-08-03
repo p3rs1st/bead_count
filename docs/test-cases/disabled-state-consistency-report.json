@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T19:21:58.692Z",
+  "generatedAt": "2026-08-03T19:30:39.073Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "5e2f2e1b4c542f6402f28800915f5a5c08d3f7e7977c938bbe580c3a4047cb92"
+      "sha256": "9d8f9438d5634d3e716e02bdfe40d6aa50fe827e1f697570713b5313217b30d8"
     }
   ],
   "checkedControlCount": 69,
@@ -362,67 +362,67 @@
       "kind": "complex"
     },
     {
-      "line": 5756,
+      "line": 5762,
       "label": "取消图纸扣减",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5772,
+      "line": 5778,
       "label": "填入图纸缺口到批量输入",
       "disabledCondition": "isPatternShortageFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 5788,
+      "line": 5794,
       "label": "确认扣减图纸库存",
       "disabledCondition": "isPatternDeductConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5804,
+      "line": 5810,
       "label": "强制扣减图纸库存到零",
       "disabledCondition": "isPatternForceDeductDisabled",
       "kind": "complex"
     },
     {
-      "line": 5832,
+      "line": 5838,
       "label": "取消回退图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5846,
+      "line": 5852,
       "label": "确认回退图纸库存",
       "disabledCondition": "isPatternRollbackConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5872,
+      "line": 5878,
       "label": "取消删除图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5886,
+      "line": 5892,
       "label": "确认删除图纸",
       "disabledCondition": "isPatternDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5912,
+      "line": 5918,
       "label": "取消删除账号",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5926,
+      "line": 5932,
       "label": "确认删除账号",
       "disabledCondition": "isAccountDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 5956,
+      "line": 5962,
       "label": "关闭全屏图纸",
       "disabledCondition": "isBusy",
       "kind": "busy-only"

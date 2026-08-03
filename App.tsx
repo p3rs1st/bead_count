@@ -5712,19 +5712,25 @@ export default function App() {
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{patternAction?.name}</Text>
             {patternActionPreview ? (
               <View style={[styles.deductPreviewPanel, styles.patternActionPreviewPanel]} accessibilityLabel="图纸扣减预览">
-                <Text style={styles.deductPreviewTitle}>
+                <Text style={styles.deductPreviewTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternActionPreview.summaryText}
                 </Text>
-                <Text style={styles.deductPreviewText}>
+                <Text style={styles.deductPreviewText} numberOfLines={2}>
                   确认后会更新库存，并将图纸标记为已扣减。
                 </Text>
                 {patternActionPreview.previewRows.map((item) => (
-                  <Text key={item.key} style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}>
+                  <Text
+                    key={item.key}
+                    style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
                     {item.previewText}
                   </Text>
                 ))}
                 {patternActionPreview.hiddenRowCount ? (
-                  <Text style={styles.deductPreviewText}>
+                  <Text style={styles.deductPreviewText} numberOfLines={2}>
                     {patternActionPreview.hiddenRowText}
                   </Text>
                 ) : null}
@@ -5732,25 +5738,25 @@ export default function App() {
             ) : null}
             {patternActionShortageCount ? (
               <View style={[styles.shortagePanel, styles.patternActionShortagePanel]}>
-                <Text style={styles.warningText}>
+                <Text style={styles.warningText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternActionShortageSummaryText}
                 </Text>
-                <Text style={styles.shortageText}>
+                <Text style={styles.shortageText} numberOfLines={1} adjustsFontSizeToFit>
                   {patternActionAfterRefillText}
                 </Text>
                 {patternActionShortagePreviewRows.map((item) => (
-                  <Text key={item.bead.key} style={styles.shortageText}>
+                  <Text key={item.bead.key} style={styles.shortageText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {item.shortageText}
                   </Text>
                 ))}
                 {hiddenPatternActionShortageCount ? (
-                  <Text style={styles.shortageMoreText}>
+                  <Text style={styles.shortageMoreText} numberOfLines={2}>
                     {hiddenPatternActionShortageText}
                   </Text>
                 ) : null}
               </View>
             ) : (
-              <Text style={styles.note}>当前库存满足该图纸。</Text>
+              <Text style={styles.note} numberOfLines={1} adjustsFontSizeToFit>当前库存满足该图纸。</Text>
             )}
             <View style={[styles.dialogActions, styles.patternActionDialogActions]}>
               <Pressable
