@@ -277,6 +277,18 @@ type NativeCompletionClaimMismatch = {
   expected: unknown[];
   actual: unknown;
 };
+type SourceSnapshotAuditArray = {
+  file: string;
+  path: string;
+  count: number;
+};
+type SourceSnapshotAuditMismatch = {
+  file: string;
+  path: string;
+  snapshot: unknown;
+  reason: string;
+  actualSha256?: string;
+};
 const collectNativeRerunGateStdoutTailGaps = (
   value: unknown,
   file: string,
@@ -407,6 +419,82 @@ const collectNativeCompletionClaimMismatches = (
     });
   }
   return [];
+};
+const isSourceSnapshotArray = (value: unknown): value is SourceSnapshot[] =>
+  Array.isArray(value) &&
+  value.every(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      "file" in item &&
+      typeof (item as { file?: unknown }).file === "string" &&
+      "sha256" in item &&
+      typeof (item as { sha256?: unknown }).sha256 === "string",
+  );
+const collectSourceSnapshotAuditArrays = (
+  value: unknown,
+  file: string,
+  valuePath = "",
+): SourceSnapshotAuditArray[] => {
+  const current =
+    valuePath.endsWith("sourceSnapshots") && isSourceSnapshotArray(value)
+      ? [{ file, path: valuePath, count: value.length }]
+      : [];
+  if (Array.isArray(value)) {
+    return [
+      ...current,
+      ...value.flatMap((item, index) => collectSourceSnapshotAuditArrays(item, file, `${valuePath}[${index}]`)),
+    ];
+  }
+  if (value && typeof value === "object") {
+    return [
+      ...current,
+      ...Object.entries(value).flatMap(([key, item]) =>
+        collectSourceSnapshotAuditArrays(item, file, valuePath ? `${valuePath}.${key}` : key),
+      ),
+    ];
+  }
+  return current;
+};
+const collectSourceSnapshotAuditMismatches = (
+  value: unknown,
+  file: string,
+  valuePath = "",
+): SourceSnapshotAuditMismatch[] => {
+  const current =
+    valuePath.endsWith("sourceSnapshots") && isSourceSnapshotArray(value)
+      ? value.flatMap((snapshot, index) => {
+          const snapshotPath = `${valuePath}[${index}]`;
+          if (!isRepoRelativePath(snapshot.file)) {
+            return [{ file, path: snapshotPath, snapshot, reason: "non_repo_relative_path" }];
+          }
+          if (!fileExists(snapshot.file)) {
+            return [{ file, path: snapshotPath, snapshot, reason: "missing_file" }];
+          }
+          if (!/^[a-f0-9]{64}$/.test(snapshot.sha256)) {
+            return [{ file, path: snapshotPath, snapshot, reason: "invalid_sha256" }];
+          }
+          const actualSha256 = sha256File(snapshot.file);
+          return snapshot.sha256 === actualSha256
+            ? []
+            : [{ file, path: snapshotPath, snapshot, reason: "stale_sha256", actualSha256 }];
+        })
+      : [];
+  if (Array.isArray(value)) {
+    return [
+      ...current,
+      ...value.flatMap((item, index) => collectSourceSnapshotAuditMismatches(item, file, `${valuePath}[${index}]`)),
+    ];
+  }
+  if (value && typeof value === "object") {
+    return [
+      ...current,
+      ...Object.entries(value).flatMap(([key, item]) =>
+        collectSourceSnapshotAuditMismatches(item, file, valuePath ? `${valuePath}.${key}` : key),
+      ),
+    ];
+  }
+  return current;
 };
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -9488,6 +9576,28 @@ assert.deepEqual(
   nativeCompletionClaimMismatches,
   [],
   "saved native/manual completion claim fields must remain incomplete until native/manual completion is achieved",
+);
+const sourceSnapshotAuditInputFiles = readdirSync(ARTIFACT_DIR)
+  .filter((entry) => entry.endsWith(".json") && entry !== path.basename(OUTPUT_PATH))
+  .map((entry) => path.join("docs", "test-cases", entry));
+const sourceSnapshotAuditArrays = sourceSnapshotAuditInputFiles.flatMap((relativePath) =>
+  collectSourceSnapshotAuditArrays(parseJsonArtifact(relativePath), relativePath),
+);
+const sourceSnapshotAuditMismatches = sourceSnapshotAuditInputFiles.flatMap((relativePath) =>
+  collectSourceSnapshotAuditMismatches(parseJsonArtifact(relativePath), relativePath),
+);
+assert(
+  sourceSnapshotAuditArrays.length >= 50,
+  "recursive source snapshot audit must cover the current generated report set",
+);
+assert(
+  sourceSnapshotAuditArrays.reduce((total, item) => total + item.count, 0) >= 400,
+  "recursive source snapshot audit must cover the current generated report source hashes",
+);
+assert.deepEqual(
+  sourceSnapshotAuditMismatches,
+  [],
+  "all saved report sourceSnapshots must point to existing files with current sha256 hashes",
 );
 assertSourceSnapshotsCurrent(
   "native device evidence report",
@@ -20508,6 +20618,9 @@ const report = {
     nativeAcceptableSignalMismatchCount: nativeAcceptableSignalMismatches.length,
     nativeRerunGateMismatchCount: nativeRerunGateMismatches.length,
     nativeCompletionClaimMismatchCount: nativeCompletionClaimMismatches.length,
+    sourceSnapshotAuditArrayCount: sourceSnapshotAuditArrays.length,
+    sourceSnapshotAuditSnapshotCount: sourceSnapshotAuditArrays.reduce((total, item) => total + item.count, 0),
+    sourceSnapshotAuditMismatchCount: sourceSnapshotAuditMismatches.length,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
