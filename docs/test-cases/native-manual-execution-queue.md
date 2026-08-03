@@ -12,6 +12,9 @@ Missing Q prompts: 44
 Capture commands: 31
 Capture manifest ready commands: 0/31
 Capture manifest missing artifacts: 222
+Native rerun gate: blocked_until_new_native_target_signal
+Repeat blocked native attempts: false
+Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
 
 ## Next Actions
 

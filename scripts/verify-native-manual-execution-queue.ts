@@ -79,6 +79,20 @@ type ResultEntrySummary = {
   applyCommand: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
@@ -100,6 +114,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const REQUIRED_CASE_IDS = [
   "native-pattern-generated-grid",
@@ -213,6 +228,7 @@ const draftResultFile = readJson<{
 const evidenceGapsReport = readJson<{
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   caseCount: number;
   totals: {
     missingEvidence: number;
@@ -242,6 +258,8 @@ const evidenceGapsReport = readJson<{
   manualCasesStillRequired: boolean;
   limitation: string;
 }>("docs/test-cases/native-manual-evidence-gaps-report.json");
+const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
 const handoffReport = readJson<{
   passed: boolean;
   plan: {
@@ -277,7 +295,18 @@ assert.equal(
 assert.equal(fixtureStagingReport.manualCasesStillRequired, true, "fixture staging must not complete native/manual cases");
 assert.equal(draftReport.passed, true, "native/manual draft report must pass before queue generation");
 assert.equal(evidenceGapsReport.passed, true, "native/manual evidence gap report must pass before queue generation");
+assert.equal(nativeUnblockerReport.passed, true, "native/manual execution queue requires a passing native unblocker report");
 assert.equal(handoffReport.passed, true, "native/manual handoff report must pass before queue generation");
+assert.deepEqual(evidenceGapsReport.rerunGate, nativeUnblockerReport.rerunGate, "execution queue evidence gap rerun gate must match native unblocker report");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native/manual execution queue must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native/manual execution queue requires a rerun gate reason that forbids repeated blocked native attempts",
+);
 assert.equal(draftReport.caseCount, requiredCases.length, "draft report case count must match required cases");
 assert.equal(evidenceGapsReport.caseCount, requiredCases.length, "evidence gap case count must match required cases");
 assert.equal(handoffReport.plan.requiredCaseCount, requiredCases.length, "handoff required case count must match required cases");
@@ -795,6 +824,9 @@ const checklistLines = [
   `Capture commands: ${allCaptureCommands.length}`,
   `Capture manifest ready commands: ${captureEvidenceManifestSummary.readyCommandCount}/${captureEvidenceManifestSummary.commandCount}`,
   `Capture manifest missing artifacts: ${captureEvidenceManifestSummary.missingArtifactCount}`,
+  `Native rerun gate: ${nativeRerunGate.status}`,
+  `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
+  `Native rerun gate reason: ${nativeRerunGate.reason}`,
   "",
   "## Next Actions",
   "",
@@ -987,6 +1019,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: evidenceGapsReport.status,
+  rerunGate: nativeRerunGate,
   plan: {
     file: "docs/test-cases/manual-native-plan.json",
     caseCount: plan.cases.length,
@@ -1045,10 +1078,29 @@ const report = {
     "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
 };
 
+assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native/manual execution queue rerun gate must match native unblocker report");
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native/manual execution queue report must preserve the blocked native rerun gate",
+);
+assert(checklistText.includes(`Native rerun gate: ${report.rerunGate.status}`), "native/manual execution queue checklist must print native rerun gate");
+assert(
+  checklistText.includes(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`),
+  "native/manual execution queue checklist must print repeat-blocked-attempts state",
+);
+assert(
+  checklistText.includes(`Native rerun gate reason: ${report.rerunGate.reason}`),
+  "native/manual execution queue checklist must print native rerun gate reason",
+);
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(CHECKLIST_OUTPUT_PATH, checklistText);
 writeFileSync(CANDIDATE_SKELETON_OUTPUT_PATH, candidateSkeletonText);
+console.log(`Native rerun gate: ${report.rerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
 console.log(
   `Native manual execution queue generated: ${caseQueue.length} cases, ${allCaptureCommands.length} capture commands, checklist ${path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH)}.`,
 );

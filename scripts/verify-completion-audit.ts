@@ -1299,6 +1299,7 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
@@ -5224,6 +5225,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  rerunGate: NativeRerunGate;
   plan: {
     file: string;
     caseCount: number;
@@ -10792,6 +10794,16 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualExecutionQueueSourceSnapshotFiles,
 );
 assert.equal(nativeManualExecutionQueueReport.passed, true, "native manual execution queue report must pass");
+assert.deepEqual(
+  nativeManualExecutionQueueReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native manual execution queue rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native manual execution queue report must preserve the blocked native rerun gate",
+);
 assert.equal(
   nativeManualExecutionQueueReport.status,
   nativeManualEvidenceGapsReport.status,
@@ -11205,9 +11217,14 @@ assert(
     nativeManualExecutionQueueChecklist.includes(
       `Capture manifest missing artifacts: ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount}`,
     ) &&
+    nativeManualExecutionQueueChecklist.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
+    nativeManualExecutionQueueChecklist.includes(
+      `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ) &&
+    nativeManualExecutionQueueChecklist.includes(`Native rerun gate reason: ${nativeUnblockerReport.rerunGate.reason}`) &&
     nativeManualExecutionQueueChecklist.includes("must not be treated as completion evidence") &&
     nativeManualExecutionQueueChecklist.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"),
-  "native manual execution queue checklist must preserve preparation, case, finalization, and boundary sections",
+  "native manual execution queue checklist must preserve preparation, case, finalization, rerun-gate, and boundary sections",
 );
 assert(
   nativeManualExecutionQueueReport.finalizationCommands.includes(

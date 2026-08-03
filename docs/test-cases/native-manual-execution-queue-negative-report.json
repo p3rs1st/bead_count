@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T00:26:42.968Z",
+  "generatedAt": "2026-08-03T00:34:20.734Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "26c78bc36815c557bed5a91125613b0e7f0120ff98102f1485e15104d93a3bde"
+      "sha256": "19a2e572ed15afc378bd2170518e4cd162fa19409e5576a9fcab9b52f50e2623"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "996d5956a728e0891e3a88e3963ca9a28ee6f1153d089f26d23ac2f0a899526e"
+      "sha256": "a0bf54cb3a55a0229657e879f8d8e4fdb993814ee212b2f24b3166d25cffd580"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "cfc9bfaa388a018674cea4835568817422d45681dd918b2a2f2f589a6ddd39ea"
+      "sha256": "ab745a6d2667fa640f56430096472dab424edc4c2970871b8802ca879fc792be"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "54a3b10812bdc98ef319b7657acbea8e513accd7ba23996ae5874d7b28aec6c8"
+      "sha256": "5650fc8b816368a9cf00f3a41e99dd8e5d2f18b61dd4be31c537d742db7ff19a"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "073b15d003ce96e2bd1cff2e0ee34f32b2bbd695eb72c2edff529481d81d125b"
+      "sha256": "8b8cd3d9c9bd2477466ae3d25db485ca5c5400106841c3e4071a6c22a3e7b9d7"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -50,6 +50,9 @@
     "stdoutTail": [
       "> bead_count@1.0.0 test:native-manual-execution-queue",
       "> tsx scripts/verify-native-manual-execution-queue.ts",
+      "Native rerun gate: blocked_until_new_native_target_signal",
+      "Repeat blocked native attempts: false",
+      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
       "Native manual execution queue generated: 8 cases, 31 capture commands, checklist docs/test-cases/native-manual-execution-queue.md."
     ],
     "stderrTail": []
@@ -66,13 +69,13 @@
       "    triggerUncaughtException(",
       "    ^",
       "AssertionError [ERR_ASSERTION]: native-pattern-generated-grid/busy capture manifest must include UI hierarchy status evidence",
-      "    at buildExpectedArtifactsForCapture (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:362:3)",
-      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:490:5)",
+      "    at buildExpectedArtifactsForCapture (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:391:3)",
+      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:519:5)",
       "    at Array.map (<anonymous>)",
-      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:489:54)",
+      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:518:54)",
       "    at Array.map (<anonymous>)",
-      "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:449:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1054:1)",
+      "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:478:33)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1106:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -86,12 +89,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "073b15d003ce96e2bd1cff2e0ee34f32b2bbd695eb72c2edff529481d81d125b",
-    "queueChecklist": "606ad29e98ec6146992403d05786222fd0f8ecb40ff5fed14691f57afacf9e9e",
+    "queueReport": "8b8cd3d9c9bd2477466ae3d25db485ca5c5400106841c3e4071a6c22a3e7b9d7",
+    "queueChecklist": "b9f6a0f05fa3c7c26e1a3a83cdc40e59b2b1c3cf8e268b3b86226a2311875d02",
     "candidateSkeleton": "ad38aa8de1bfa404c0d9707dab39ec579bfd575568ad717e4f1d55e28b7e8850",
-    "draftReport": "996d5956a728e0891e3a88e3963ca9a28ee6f1153d089f26d23ac2f0a899526e",
-    "evidenceGapsReport": "cfc9bfaa388a018674cea4835568817422d45681dd918b2a2f2f589a6ddd39ea",
-    "handoffReport": "54a3b10812bdc98ef319b7657acbea8e513accd7ba23996ae5874d7b28aec6c8"
+    "draftReport": "a0bf54cb3a55a0229657e879f8d8e4fdb993814ee212b2f24b3166d25cffd580",
+    "evidenceGapsReport": "ab745a6d2667fa640f56430096472dab424edc4c2970871b8802ca879fc792be",
+    "handoffReport": "5650fc8b816368a9cf00f3a41e99dd8e5d2f18b61dd4be31c537d742db7ff19a"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",
