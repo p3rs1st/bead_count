@@ -20210,6 +20210,52 @@ type NativeManualBlockerCoverageAuditItem = {
   mirrorsHandoff: boolean;
 };
 
+type NativeManualBlockerClosureAuditItem = {
+  requirement: string;
+  status: ChecklistItem["status"];
+  gateClosed: boolean;
+  nativeCaseIds: string[];
+  caseCount: number;
+  blockedCaseCount: number;
+  readyCaseCount: number;
+  missingCaptureArtifactCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
+  nextCaptureCommands: string[];
+  canonicalNotesFiles: string[];
+  candidateReadinessCommands: string[];
+  candidateApplyCommands: string[];
+  closureGates: {
+    resultEntryReady: boolean;
+    captureArtifactsReady: boolean;
+    completedCandidateExists: boolean;
+    candidateReadyForApply: boolean;
+    candidateApplied: boolean;
+    rerunTargetAvailable: boolean;
+  };
+  blockingSignals: string[];
+  mirrorsBlockerCoverage: boolean;
+  mirrorsNextActionReadiness: boolean;
+};
+
+type NativeManualBlockerClosureAudit = {
+  status: string;
+  blockerCount: number;
+  gateClosedCount: number;
+  readyBlockerCount: number;
+  totalCaseReferences: number;
+  totalMissingCaptureArtifactReferences: number;
+  totalMissingRequiredEvidenceReferences: number;
+  totalMissingRequiredStepReferences: number;
+  totalMissingExpectedResultReferences: number;
+  totalMissingRequiredOutcomeNoteReferences: number;
+  completionBoundary: CompletionBoundary;
+  blockingSignals: string[];
+  blockers: NativeManualBlockerClosureAuditItem[];
+};
+
 type NativeManualCaseCoverageAuditItem = {
   caseId: string;
   title: string;
@@ -21578,6 +21624,150 @@ const nativeManualRerunTargetGateAudit: NativeManualRerunTargetGateAudit = {
   blockingSignal: "native_rerun_gate_blocked",
   newTargetSignalsRequired: completionRerunGate.acceptableNewSignals,
 };
+const nativeManualNextActionReadinessByCaseId = new Map(
+  nativeManualNextActionReadinessAudit.cases.map((manualCase) => [manualCase.id, manualCase]),
+);
+const nativeManualBlockerClosureAuditItems: NativeManualBlockerClosureAuditItem[] = nativeManualBlockerCoverageAudit.map(
+  (coverage) => {
+    const readinessCases = coverage.nativeCaseIds.map((caseId) => {
+      const readinessCase = nativeManualNextActionReadinessByCaseId.get(caseId);
+      assert(readinessCase, `${coverage.requirement} closure audit references unknown readiness case: ${caseId}`);
+      return readinessCase;
+    });
+    const closureGates = {
+      resultEntryReady: coverage.readyCaseCount === coverage.caseCount,
+      captureArtifactsReady: readinessCases.every((manualCase) => manualCase.missingCaptureArtifactCount === 0),
+      completedCandidateExists: nativeManualCandidateGateAudit.defaultCandidate.exists,
+      candidateReadyForApply: nativeManualCandidateGateAudit.readiness.readyForApply,
+      candidateApplied: nativeManualCandidateGateAudit.apply.applied,
+      rerunTargetAvailable: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
+    };
+    const blockingSignals = [
+      ...(closureGates.resultEntryReady ? [] : ["result_entry_not_ready"]),
+      ...(closureGates.captureArtifactsReady ? [] : ["capture_artifacts_missing"]),
+      ...(closureGates.completedCandidateExists ? [] : ["completed_candidate_absent"]),
+      ...(closureGates.candidateReadyForApply ? [] : ["candidate_not_ready_for_apply"]),
+      ...(closureGates.candidateApplied ? [] : ["candidate_not_applied"]),
+      ...(closureGates.rerunTargetAvailable ? [] : ["native_rerun_target_unavailable"]),
+    ];
+    return {
+      requirement: coverage.requirement,
+      status: coverage.status,
+      gateClosed: blockingSignals.length > 0,
+      nativeCaseIds: coverage.nativeCaseIds,
+      caseCount: coverage.caseCount,
+      blockedCaseCount: coverage.blockedCaseCount,
+      readyCaseCount: coverage.readyCaseCount,
+      missingCaptureArtifactCount: readinessCases.reduce((total, manualCase) => total + manualCase.missingCaptureArtifactCount, 0),
+      missingRequiredEvidenceCount: readinessCases.reduce((total, manualCase) => total + manualCase.missingRequiredEvidenceCount, 0),
+      missingRequiredStepCount: readinessCases.reduce((total, manualCase) => total + manualCase.missingRequiredStepCount, 0),
+      missingExpectedResultCount: readinessCases.reduce((total, manualCase) => total + manualCase.missingExpectedResultCount, 0),
+      missingRequiredOutcomeNoteCount: readinessCases.reduce((total, manualCase) => total + manualCase.missingRequiredOutcomeNoteCount, 0),
+      nextCaptureCommands: coverage.nextCaptureCommands,
+      canonicalNotesFiles: readinessCases.map((manualCase) => manualCase.canonicalNotesFile),
+      candidateReadinessCommands: coverage.candidateReadinessCommands,
+      candidateApplyCommands: coverage.candidateApplyCommands,
+      closureGates,
+      blockingSignals,
+      mirrorsBlockerCoverage: true,
+      mirrorsNextActionReadiness: true,
+    };
+  },
+);
+const nativeManualBlockerClosureAudit: NativeManualBlockerClosureAudit = {
+  status: nativeManualExecutionQueueReport.status,
+  blockerCount: nativeManualBlockerClosureAuditItems.length,
+  gateClosedCount: nativeManualBlockerClosureAuditItems.filter((item) => item.gateClosed).length,
+  readyBlockerCount: nativeManualBlockerClosureAuditItems.filter((item) => !item.gateClosed).length,
+  totalCaseReferences: nativeManualBlockerClosureAuditItems.reduce((total, item) => total + item.caseCount, 0),
+  totalMissingCaptureArtifactReferences: nativeManualBlockerClosureAuditItems.reduce(
+    (total, item) => total + item.missingCaptureArtifactCount,
+    0,
+  ),
+  totalMissingRequiredEvidenceReferences: nativeManualBlockerClosureAuditItems.reduce(
+    (total, item) => total + item.missingRequiredEvidenceCount,
+    0,
+  ),
+  totalMissingRequiredStepReferences: nativeManualBlockerClosureAuditItems.reduce(
+    (total, item) => total + item.missingRequiredStepCount,
+    0,
+  ),
+  totalMissingExpectedResultReferences: nativeManualBlockerClosureAuditItems.reduce(
+    (total, item) => total + item.missingExpectedResultCount,
+    0,
+  ),
+  totalMissingRequiredOutcomeNoteReferences: nativeManualBlockerClosureAuditItems.reduce(
+    (total, item) => total + item.missingRequiredOutcomeNoteCount,
+    0,
+  ),
+  completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
+  blockingSignals: uniqueStrings(nativeManualBlockerClosureAuditItems.flatMap((item) => item.blockingSignals)),
+  blockers: nativeManualBlockerClosureAuditItems,
+};
+assert.deepEqual(
+  nativeManualBlockerClosureAudit.blockers.map((item) => item.requirement),
+  nativeManualBlockerCoverageAudit.map((coverage) => coverage.requirement),
+  "native manual blocker closure audit must preserve blocker coverage order",
+);
+assert.equal(
+  nativeManualBlockerClosureAudit.blockerCount,
+  nativeManualBlockerCoverageAudit.length,
+  "native manual blocker closure audit blocker count must mirror blocker coverage",
+);
+assert.equal(
+  nativeManualBlockerClosureAudit.gateClosedCount,
+  nativeManualBlockerClosureAudit.blockerCount,
+  "native manual blocker closure audit must keep every blocker gate closed while native/manual evidence is missing",
+);
+assert.equal(
+  nativeManualBlockerClosureAudit.readyBlockerCount,
+  0,
+  "native manual blocker closure audit must not claim ready blockers before native/manual completion",
+);
+assert(
+  nativeManualBlockerClosureAudit.blockingSignals.includes("capture_artifacts_missing") &&
+    nativeManualBlockerClosureAudit.blockingSignals.includes("completed_candidate_absent") &&
+    nativeManualBlockerClosureAudit.blockingSignals.includes("candidate_not_ready_for_apply") &&
+    nativeManualBlockerClosureAudit.blockingSignals.includes("candidate_not_applied") &&
+    nativeManualBlockerClosureAudit.blockingSignals.includes("native_rerun_target_unavailable"),
+  "native manual blocker closure audit must expose the closure gate blockers",
+);
+for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
+  const coverage = nativeManualBlockerCoverageAudit.find((item) => item.requirement === closureItem.requirement);
+  assert(coverage, `${closureItem.requirement} closure audit must mirror blocker coverage`);
+  assert.deepEqual(closureItem.nativeCaseIds, coverage.nativeCaseIds, `${closureItem.requirement} closure case ids mismatch`);
+  assert.deepEqual(
+    closureItem.nextCaptureCommands,
+    coverage.nextCaptureCommands,
+    `${closureItem.requirement} closure next capture commands mismatch`,
+  );
+  assert.deepEqual(
+    closureItem.candidateReadinessCommands,
+    coverage.candidateReadinessCommands,
+    `${closureItem.requirement} closure readiness commands mismatch`,
+  );
+  assert.deepEqual(
+    closureItem.candidateApplyCommands,
+    coverage.candidateApplyCommands,
+    `${closureItem.requirement} closure apply commands mismatch`,
+  );
+  assert.equal(closureItem.gateClosed, true, `${closureItem.requirement} closure gate must remain closed`);
+  assert.equal(closureItem.readyCaseCount, 0, `${closureItem.requirement} closure must not claim ready cases`);
+  assert.equal(
+    closureItem.blockedCaseCount,
+    closureItem.caseCount,
+    `${closureItem.requirement} closure must keep all referenced cases blocked`,
+  );
+  assert(
+    closureItem.canonicalNotesFiles.length === closureItem.caseCount &&
+      closureItem.canonicalNotesFiles.every((notesFile) => notesFile.endsWith("-notes.txt")),
+    `${closureItem.requirement} closure must expose one canonical notes file per case`,
+  );
+  assert(
+    closureItem.mirrorsBlockerCoverage && closureItem.mirrorsNextActionReadiness,
+    `${closureItem.requirement} closure mirror flags must be true`,
+  );
+}
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -21617,6 +21807,7 @@ const objectiveCompletionSummary = {
     candidateGateAudit: nativeManualCandidateGateAudit,
     rerunTargetGateAudit: nativeManualRerunTargetGateAudit,
     nextActionReadinessAudit: nativeManualNextActionReadinessAudit,
+    blockerClosureAudit: nativeManualBlockerClosureAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -22022,6 +22213,11 @@ assert.deepEqual(
   nativeManualNextActionReadinessAudit,
   "objective completion summary native manual next-action readiness audit must mirror execution queue state",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.blockerClosureAudit,
+  nativeManualBlockerClosureAudit,
+  "objective completion summary native manual blocker closure audit must mirror closure gate state",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -22306,6 +22502,7 @@ const report = {
   nativeManualCandidateGateAudit,
   nativeManualRerunTargetGateAudit,
   nativeManualNextActionReadinessAudit,
+  nativeManualBlockerClosureAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
