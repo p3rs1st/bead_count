@@ -5851,7 +5851,14 @@ export default function App() {
               accessibilityLabel="关闭图纸明细"
               onPress={closeSelectedPattern}
             >
-              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{selectedPatternCloseActionText}</Text>
+              <Text
+                style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {selectedPatternCloseActionText}
+              </Text>
             </Pressable>
           </View>
           <ScrollView
@@ -5905,7 +5912,12 @@ export default function App() {
                     accessibilityLabel={selectedPatternShortageFillLabel}
                     onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
-                    <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>
+                    <Text
+                      style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
                       {selectedPatternShortageFillActionText}
                     </Text>
                   </Pressable>
@@ -5964,7 +5976,14 @@ export default function App() {
                       accessibilityLabel={bead.editAccessibilityLabel}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
-                      <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{selectedPatternEditActionText}</Text>
+                      <Text
+                        style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
+                        {selectedPatternEditActionText}
+                      </Text>
                     </Pressable>
                   </View>
                 </View>
@@ -5992,7 +6011,12 @@ export default function App() {
                         )
                       }
                     >
-                      <Text style={[styles.compactSecondaryButtonText, isShowMorePatternDetailRowsDisabled && styles.disabledButtonText]}>
+                      <Text
+                        style={[styles.compactSecondaryButtonText, isShowMorePatternDetailRowsDisabled && styles.disabledButtonText]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {showMorePatternDetailActionText}
                       </Text>
                     </Pressable>
@@ -6010,7 +6034,12 @@ export default function App() {
                       accessibilityLabel={collapsePatternDetailAccessibilityLabel}
                       onPress={resetPatternDetailWindow}
                     >
-                      <Text style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}>
+                      <Text
+                        style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
+                      >
                         {collapsePatternDetailActionText}
                       </Text>
                     </Pressable>
@@ -6374,7 +6403,14 @@ export default function App() {
               accessibilityLabel="关闭全屏图纸"
               onPress={closeZoomedPattern}
             >
-              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{zoomedPatternCloseActionText}</Text>
+              <Text
+                style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {zoomedPatternCloseActionText}
+              </Text>
             </Pressable>
           </View>
           <View style={styles.zoomCanvas}>

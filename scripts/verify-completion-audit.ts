@@ -4784,6 +4784,7 @@ const expectedDesignSystemStableDimensions = [
   "confirmation dialog action labels stay single-line and font-fit inside stable buttons",
   "full-screen zoom headers cap long pattern names while preserving close button access",
   "pattern detail bead rows cap long color labels while preserving count and edit controls",
+  "pattern detail and zoom modal action labels stay single-line and font-fit inside stable buttons",
   "pattern detail recognition notes cap lines and font-fit below compact summaries",
   "data summary values stay single-line and font-fit inside compact overview cells",
   "data transfer hint titles, descriptions, and backup notes cap lines inside import/export actions",
