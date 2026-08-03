@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T12:15:38.490Z",
+  "generatedAt": "2026-08-03T12:29:54.787Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "20386225e0f6fe648d25966112a8d7e9d602e0e4f9bea980a208a537f0129457"
+      "sha256": "33bae99bff48c3353a9beb2ab1f2b95a95a68e7b71559b0ce99cccbe380890e7"
     },
     {
       "file": "index.ts",
@@ -98,7 +98,7 @@
         "bytes": 136872173,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "72a3538a540ffca97c95cd4059ac9e79fedeab6c9c65151d41ffb4dd9b922826",
+          "value": "70f14d70e30c4f91e7b29b2baf1ec756030939c905bcc4f8d6faaac0a2b3fbce",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,29 +151,31 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 03 Aug 2026 12:15:27 GMT",
+            "Date: Mon, 03 Aug 2026 12:29:42 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2553f72c9c9d254-LAX"
+            "CF-RAY: a2555456a8512f1c-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\nurl_effective=%{url_effective}\nremote_ip=%{remote_ip}\ntime_total=%{time_total}\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 0,
+          "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=206",
+            "http_code=302",
             "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=185.199.108.133",
-            "time_total=10.867305"
+            "remote_ip=20.205.243.166",
+            "time_total=11.491545"
           ],
-          "stderrTail": []
+          "stderrTail": [
+            "curl: (28) Failed to connect to release-assets.githubusercontent.com port 443 after 10000 ms: Timeout was reached"
+          ]
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
@@ -181,7 +183,7 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/2 302 ",
-            "date: Mon, 03 Aug 2026 12:15:28 GMT",
+            "date: Mon, 03 Aug 2026 12:29:44 GMT",
             "content-type: text/html; charset=utf-8",
             "location: https://release-assets.githubusercontent.com/...redacted...",
             "vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
@@ -194,7 +196,7 @@
             "content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
             "server: github.com",
             "content-length: 0",
-            "x-github-request-id: DF11:5E376:267CFCD:28B6565:6A70866A",
+            "x-github-request-id: 2C43:4CFB1:21BBB:248B6:6A7089C2",
             "x-github-edge-region: southeastasia"
           ],
           "stderrTail": []
@@ -222,7 +224,7 @@
         "bytes": 28516931,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "72a3538a540ffca97c95cd4059ac9e79fedeab6c9c65151d41ffb4dd9b922826",
+          "value": "70f14d70e30c4f91e7b29b2baf1ec756030939c905bcc4f8d6faaac0a2b3fbce",
           "files": [
             "App.tsx",
             "app.json",

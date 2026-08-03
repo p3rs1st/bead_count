@@ -4162,6 +4162,8 @@ export default function App() {
               onFocus={closeColorSuggestionMenu}
               accessibilityLabel="批量增删颜色列表"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              autoCapitalize="characters"
+              autoCorrect={false}
               multiline
               returnKeyType="done"
               scrollEnabled

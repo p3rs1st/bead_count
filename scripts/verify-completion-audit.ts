@@ -903,6 +903,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
   "Color-code and search inputs expose a search return key on mobile keyboards",
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
+  "batch color-list input auto-capitalizes bead codes and disables autocorrect",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4652,6 +4653,13 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
       inputCount: number;
       inputGroups: string[];
     };
+  };
+  batchCodeInputErgonomics: {
+    label: string;
+    autoCapitalize: string;
+    autoCorrect: boolean;
+    multiline: boolean;
+    returnKeyType: string;
   };
   assertions: string[];
   limitation: string;
@@ -8533,6 +8541,17 @@ assert.deepEqual(
     },
   },
   "TextInput disabled-state consistency report must pin mobile return-key ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.batchCodeInputErgonomics,
+  {
+    label: "批量增删颜色列表",
+    autoCapitalize: "characters",
+    autoCorrect: false,
+    multiline: true,
+    returnKeyType: "done",
+  },
+  "TextInput disabled-state consistency report must pin batch code-list keyboard ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,

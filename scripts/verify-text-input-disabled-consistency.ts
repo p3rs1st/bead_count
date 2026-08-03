@@ -15,6 +15,14 @@ type CheckedColorCodeInput = {
   disabledCondition: string;
 };
 
+type BatchCodeInputErgonomics = {
+  label: string;
+  autoCapitalize: "characters";
+  autoCorrect: false;
+  multiline: true;
+  returnKeyType: "done";
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -94,6 +102,12 @@ const colorCodeInputBlocks = Array.from(appSource.matchAll(/<ColorCodeInput[\s\S
 const checkedInputs: CheckedInput[] = [];
 const checkedColorCodeInputs: CheckedColorCodeInput[] = [];
 const issues: string[] = [];
+
+const findTextInputBlockByLabel = (label: string) => {
+  const result = textInputBlocks.find(({ block }) => block.includes(`accessibilityLabel="${label}"`));
+  assert(result, `missing TextInput with accessibilityLabel="${label}"`);
+  return result;
+};
 
 for (const { block, line } of textInputBlocks) {
   const disabledCondition = extractDisabledInputCondition(block);
@@ -176,7 +190,20 @@ assert.equal(
   expectedDoneReturnKeyCount,
   "count and naming inputs must expose a done return key on mobile keyboards",
 );
+const batchCodeInputBlock = findTextInputBlockByLabel("批量增删颜色列表").block;
+assert(batchCodeInputBlock.includes('autoCapitalize="characters"'), "batch color-list input must auto-capitalize bead codes");
+assert(batchCodeInputBlock.includes("autoCorrect={false}"), "batch color-list input must disable autocorrect for bead codes");
+assert(batchCodeInputBlock.includes("multiline"), "batch color-list input must remain multiline");
+assert(batchCodeInputBlock.includes('returnKeyType="done"'), "batch color-list input must keep a done return key");
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
+
+const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
+  label: "批量增删颜色列表",
+  autoCapitalize: "characters",
+  autoCorrect: false,
+  multiline: true,
+  returnKeyType: "done",
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -205,6 +232,7 @@ const report = {
       inputGroups: ["batch color list", "single amount", "batch shared amount", "low-stock target", "pattern name", "account rename", "new account name"],
     },
   },
+  batchCodeInputErgonomics,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -215,6 +243,7 @@ const report = {
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
+    "batch color-list input auto-capitalizes bead codes and disables autocorrect",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
