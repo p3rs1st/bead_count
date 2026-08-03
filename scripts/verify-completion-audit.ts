@@ -22255,8 +22255,17 @@ const completionEvidenceBoundaryAudit = {
     knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
   },
   negativeGuardrails: {
+    readinessPassed: nativeManualResultReadinessNegativeReport.passed,
     readinessCaseCount: nativeManualResultReadinessNegativeReport.caseCount,
+    applyPassed: nativeManualResultApplyNegativeReport.passed,
     applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
+    sessionPreflightPassed: nativeManualSessionPreflightNegativeReport.passed,
+    sessionPreflightCaseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+    sessionPreflightRestored: nativeManualSessionPreflightGateAudit.negativeGuardrails.restored,
+    appSourceFreshnessReadinessPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.passed,
+    appSourceFreshnessReadinessCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.caseCount,
+    appSourceFreshnessApplyPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.passed,
+    appSourceFreshnessApplyCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.caseCount,
   },
   blockingSignals: [
     ...(nativeManualCleanStateReport.defaultCandidate.exists ? [] : ["default_completed_candidate_absent"]),
@@ -22724,10 +22733,28 @@ assert.deepEqual(
 assert.deepEqual(
   completionEvidenceBoundaryAudit.negativeGuardrails,
   {
+    readinessPassed: nativeManualResultReadinessNegativeReport.passed,
     readinessCaseCount: nativeManualResultReadinessNegativeReport.caseCount,
+    applyPassed: nativeManualResultApplyNegativeReport.passed,
     applyCaseCount: nativeManualResultApplyNegativeReport.caseCount,
+    sessionPreflightPassed: nativeManualSessionPreflightNegativeReport.passed,
+    sessionPreflightCaseCount: nativeManualSessionPreflightNegativeReport.caseCount,
+    sessionPreflightRestored: nativeManualSessionPreflightGateAudit.negativeGuardrails.restored,
+    appSourceFreshnessReadinessPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.passed,
+    appSourceFreshnessReadinessCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.readiness.caseCount,
+    appSourceFreshnessApplyPassed: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.passed,
+    appSourceFreshnessApplyCaseCount: nativeManualAppSourceFreshnessAudit.negativeGuardrails.apply.caseCount,
   },
   "completion evidence boundary audit negative guardrails must mirror negative reports",
+);
+assert(
+  completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.applyPassed &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightPassed &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightRestored &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessPassed &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessApplyPassed,
+  "completion evidence boundary audit must expose passing negative guardrail suites",
 );
 if (!completionEvidenceBoundaryAudit.completionAchieved) {
   assert.deepEqual(
