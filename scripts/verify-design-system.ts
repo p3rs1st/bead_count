@@ -357,7 +357,7 @@ const report = {
       "pattern detail summary values cap lines and font-fit inside compact overview cells",
       "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
       "query result card dynamic counts and pattern demand summaries cap lines and font-fit",
-      "batch inventory preview dynamic summaries cap lines and font-fit impact rows",
+      "single and batch inventory preview dynamic summaries cap lines and font-fit impact rows",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

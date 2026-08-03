@@ -4040,10 +4040,10 @@ export default function App() {
             {singlePreview ? (
               <View style={styles.batchPreviewCard} accessibilityLabel="单色预览" accessibilityLiveRegion="polite">
                 <Text style={styles.batchPreviewLabel}>单色预览</Text>
-                <Text style={styles.batchPreviewText}>
+                <Text style={styles.batchPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}
                 </Text>
-                <Text style={styles.batchPreviewSummary}>
+                <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit>
                   库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}
                 </Text>
               </View>
