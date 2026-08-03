@@ -84,6 +84,7 @@ const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLab
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
+const inputPlaceholderColor = '#7A8794';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 72 + bottomSafeInset;
@@ -1515,6 +1516,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
       <TextInput
         style={[styles.input, disabled && styles.disabledInput]}
         placeholder={label}
+        placeholderTextColor={inputPlaceholderColor}
         value={value}
         onChangeText={onChangeText}
         editable={!disabled}
@@ -1536,6 +1538,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
           <TextInput
             style={[styles.dropdownInput, disabled && styles.disabledInput]}
             placeholder={`输入或搜索 ${label}`}
+            placeholderTextColor={inputPlaceholderColor}
             value={value}
             onChangeText={onChangeText}
             editable={!disabled}
@@ -4020,6 +4023,7 @@ export default function App() {
               <TextInput
                 style={[styles.input, styles.singleAmountInput, isBusy && styles.disabledInput]}
                 placeholder="数量，负数为删"
+                placeholderTextColor={inputPlaceholderColor}
                 value={singleDelta}
                 onChangeText={setSingleDelta}
                 editable={!isBusy}
@@ -4304,6 +4308,7 @@ export default function App() {
             <TextInput
               style={[styles.textarea, isBusy && styles.disabledInput]}
               placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5'}
+              placeholderTextColor={inputPlaceholderColor}
               value={batchCodes}
               onChangeText={setBatchCodes}
               editable={!isBusy}
@@ -4368,6 +4373,7 @@ export default function App() {
               <TextInput
                 style={[styles.input, isBusy && styles.disabledInput]}
                 placeholder="每种同增删数量，可留空用每行数量"
+                placeholderTextColor={inputPlaceholderColor}
                 value={batchDelta}
                 onChangeText={setBatchDelta}
                 editable={!isBusy}
@@ -4469,6 +4475,8 @@ export default function App() {
                   </Text>
                   <TextInput
                     style={[styles.lowStockTargetInput, isBusy && styles.disabledInput]}
+                    placeholder="目标"
+                    placeholderTextColor={inputPlaceholderColor}
                     value={lowStockTargetText}
                     onChangeText={setLowStockTargetText}
                     editable={!isBusy}
@@ -4605,6 +4613,7 @@ export default function App() {
                 <TextInput
                   style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
                   placeholder="搜索库存色号"
+                  placeholderTextColor={inputPlaceholderColor}
                   value={inventorySearch}
                   onChangeText={setInventorySearch}
                   editable={!isBusy}
@@ -4791,6 +4800,7 @@ export default function App() {
               <TextInput
                 style={[styles.inputFull, styles.patternNameInput, isBusy && styles.disabledInput]}
                 placeholder="图纸名称"
+                placeholderTextColor={inputPlaceholderColor}
                 value={patternName}
                 onChangeText={updatePatternNameInput}
                 editable={!isBusy}
@@ -4926,6 +4936,7 @@ export default function App() {
                 <TextInput
                   style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
                   placeholder="搜索图纸或色号"
+                  placeholderTextColor={inputPlaceholderColor}
                   value={patternSearch}
                   onChangeText={setPatternSearch}
                   editable={!isBusy}
@@ -5501,6 +5512,7 @@ export default function App() {
               <TextInput
                 style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
                 placeholder="搜索账号、库存或图纸"
+                placeholderTextColor={inputPlaceholderColor}
                 value={accountSearch}
                 onChangeText={setAccountSearch}
                 editable={!isBusy}
@@ -5609,6 +5621,7 @@ export default function App() {
                         <TextInput
                           style={[styles.inputFull, styles.accountRenameInput, isBusy && styles.disabledInput]}
                           placeholder="账号名称"
+                          placeholderTextColor={inputPlaceholderColor}
                           value={editingAccountName}
                           onChangeText={setEditingAccountName}
                           editable={!isBusy}
@@ -5895,6 +5908,7 @@ export default function App() {
               <TextInput
                 style={[styles.inputFull, styles.accountNameInput, isBusy && styles.disabledInput]}
                 placeholder="新账号名称"
+                placeholderTextColor={inputPlaceholderColor}
                 value={accountName}
                 onChangeText={setAccountName}
                 editable={!isBusy}

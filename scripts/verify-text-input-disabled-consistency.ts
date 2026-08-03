@@ -54,6 +54,12 @@ type SearchInputErgonomics = {
   autoCorrect: false;
 };
 
+type PlaceholderErgonomics = {
+  color: "#7A8794";
+  inputCount: number;
+  lowStockTargetPlaceholder: "目标";
+};
+
 type PassiveDoneDismiss = {
   inputLabels: string[];
   action: "dismissKeyboard";
@@ -83,6 +89,7 @@ const expectedCodeOnlySearchInputLabels = ["搜索库存色号"] as const;
 const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜索账号、库存或图纸"] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
+const expectedPlaceholderColor = "#7A8794";
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -217,6 +224,7 @@ assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCod
 assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown must stay closed while disabled");
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
+assert(appSource.includes(`const inputPlaceholderColor = '${expectedPlaceholderColor}';`), "TextInputs must share a readable placeholder color token");
 assert(appSource.includes("  Keyboard,\n  Modal,"), "search inputs must import Keyboard so search submit can dismiss the keyboard");
 assert.equal(
   (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
@@ -238,6 +246,15 @@ assert.equal(
   expectedDoneReturnKeyCount,
   "count and naming inputs must expose a done return key on mobile keyboards",
 );
+assert.equal(
+  (appSource.match(/placeholderTextColor=\{inputPlaceholderColor\}/gu) ?? []).length,
+  expectedBusyDisabledTextInputCount,
+  "every TextInput must use the shared placeholder color",
+);
+for (const { block } of textInputBlocks) {
+  const label = extractLabel(block);
+  assert(block.includes("placeholderTextColor={inputPlaceholderColor}"), `${label} must use the shared placeholder color`);
+}
 const batchCodeInputBlock = findTextInputBlockByLabel("批量增删颜色列表").block;
 assert(batchCodeInputBlock.includes('autoCapitalize="characters"'), "batch color-list input must auto-capitalize bead codes");
 assert(batchCodeInputBlock.includes("autoCorrect={false}"), "batch color-list input must disable autocorrect for bead codes");
@@ -252,6 +269,8 @@ for (const label of expectedNumericKeyboardInputLabels) {
   const numericInputBlock = findTextInputBlockByLabel(label).block;
   assert(numericInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus`);
 }
+const lowStockTargetBlock = findTextInputBlockByLabel("低库存补货目标").block;
+assert(lowStockTargetBlock.includes('placeholder="目标"'), "low-stock target input must expose a compact placeholder");
 for (const label of expectedListSearchInputLabels) {
   const searchInputBlock = findTextInputBlockByLabel(label).block;
   assert(
@@ -321,6 +340,11 @@ const searchInputErgonomics: SearchInputErgonomics = {
   mixedNameAndCodeAutoCapitalize: "none",
   autoCorrect: false,
 };
+const placeholderErgonomics: PlaceholderErgonomics = {
+  color: expectedPlaceholderColor,
+  inputCount: expectedBusyDisabledTextInputCount,
+  lowStockTargetPlaceholder: "目标",
+};
 const passiveDoneDismiss: PassiveDoneDismiss = {
   inputLabels: [...expectedPassiveDoneDismissInputLabels],
   action: "dismissKeyboard",
@@ -359,6 +383,7 @@ const report = {
   submitShortcuts,
   searchSubmitBehavior,
   searchInputErgonomics,
+  placeholderErgonomics,
   passiveDoneDismiss,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
@@ -376,6 +401,7 @@ const report = {
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
+    "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
   ],
   limitation:

@@ -924,6 +924,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
+  "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
 ] as const;
 const expectedVerificationDocSnippets = [
@@ -4713,6 +4714,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     codeOnlyAutoCapitalize: string;
     mixedNameAndCodeAutoCapitalize: string;
     autoCorrect: boolean;
+  };
+  placeholderErgonomics: {
+    color: string;
+    inputCount: number;
+    lowStockTargetPlaceholder: string;
   };
   passiveDoneDismiss: {
     inputLabels: string[];
@@ -8710,6 +8716,15 @@ assert.deepEqual(
     autoCorrect: false,
   },
   "TextInput disabled-state consistency report must pin mixed search keyboard capitalization ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.placeholderErgonomics,
+  {
+    color: "#7A8794",
+    inputCount: 12,
+    lowStockTargetPlaceholder: "目标",
+  },
+  "TextInput disabled-state consistency report must pin readable placeholder ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.passiveDoneDismiss,

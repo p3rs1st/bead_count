@@ -64,7 +64,8 @@ const familyCounts = hexColors.reduce<Record<string, number>>((counts, hex) => {
   counts[family] = (counts[family] ?? 0) + 1;
   return counts;
 }, {});
-const accentFamilies = Object.keys(familyCounts).filter((family) => family !== "neutral" && familyCounts[family] > 0);
+const accentFamilyOrder = ["green", "blue", "red", "amber", "mixed", "teal"] as const;
+const accentFamilies = accentFamilyOrder.filter((family) => (familyCounts[family] ?? 0) > 0);
 
 const numericValues = (property: string) =>
   Array.from(styleBlock.matchAll(new RegExp(`${property}:\\s*(-?\\d+(?:\\.\\d+)?)`, "g"))).map((match) => Number(match[1]));
