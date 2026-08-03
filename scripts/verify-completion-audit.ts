@@ -1564,7 +1564,7 @@ const expectedTestEvidenceCountsByExtension = {
   ".jpg": 8,
   ".json": 86,
   ".log": 8,
-  ".md": 4,
+  ".md": 5,
   ".pid": 8,
   ".png": 30,
   ".sh": 2,
@@ -4129,6 +4129,7 @@ const requiredFiles = [
   "docs/test-cases/native-case-evidence-queue-preflight-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
+  "docs/test-cases/native-manual-handoff.md",
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -5526,6 +5527,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     completionAuditResultReadinessArtifact: string;
     completionAuditResultReadinessNegativeArtifact: string;
     completionAuditArtifact: string;
+    completionAuditMarkdownArtifact: string;
     completionAuditGapSnapshotKey: string;
     completionAuditExecutionQueueSnapshotKey: string;
     completionAuditResultEntryChecklistSnapshotKey: string;
@@ -5551,6 +5553,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
   }>;
   limitation: string;
 };
+const nativeManualHandoffMarkdown = readText("docs/test-cases/native-manual-handoff.md");
 const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/native-manual-evidence-gaps-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -17419,6 +17422,24 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualHandoffSourceSnapshotFiles,
 );
 assert.equal(nativeManualHandoffReport.passed, true, "native manual handoff report must pass");
+assert(
+  nativeManualHandoffMarkdown.includes("# Native Manual Handoff") &&
+    nativeManualHandoffMarkdown.includes("## Connected-Device Sequence") &&
+    nativeManualHandoffMarkdown.includes("## Completion Boundary"),
+  "native manual handoff markdown must expose status, connected-device sequence, and completion boundary sections",
+);
+assert(
+  nativeManualHandoffMarkdown.includes("Native rerun gate: blocked_until_new_native_target_signal") &&
+    nativeManualHandoffMarkdown.includes("Repeat blocked native attempts: false") &&
+    nativeManualHandoffMarkdown.includes("not completion evidence"),
+  "native manual handoff markdown must keep blocked native rerun and completion boundaries explicit",
+);
+assert(
+  nativeManualHandoffReport.recommendedSession.recommendedConnectedDeviceSequence.every((command) =>
+    nativeManualHandoffMarkdown.includes(command),
+  ),
+  "native manual handoff markdown must include every recommended connected-device command",
+);
 assert.deepEqual(
   nativeManualHandoffReport.manualPlanReport,
   {
@@ -17837,6 +17858,11 @@ assert.equal(
   "native manual handoff must expose completion audit artifact",
 );
 assert.equal(
+  nativeManualHandoffReport.auditIntegration.completionAuditMarkdownArtifact,
+  "docs/test-cases/native-manual-handoff.md",
+  "native manual handoff must expose completion audit markdown artifact",
+);
+assert.equal(
   nativeManualHandoffReport.auditIntegration.completionAuditGapSnapshotKey,
   "nativeManualEvidenceGaps",
   "native manual handoff must expose completion audit evidence gap snapshot key",
@@ -17964,6 +17990,12 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   assert(
     caseHandoff.notesTemplate === `docs/test-cases/native-device-evidence/${caseHandoff.id}-notes.template.txt`,
     `${caseHandoff.id} handoff notes template mismatch`,
+  );
+  assert(
+    nativeManualHandoffMarkdown.includes(caseHandoff.id) &&
+      nativeManualHandoffMarkdown.includes(caseHandoff.captureCommand) &&
+      nativeManualHandoffMarkdown.includes(caseHandoff.notesTemplate),
+    `${caseHandoff.id} must appear in native manual handoff markdown with its first capture command and notes template`,
   );
 }
 assert(

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-03T07:41:15.620Z",
+  "generatedAt": "2026-08-03T08:00:38.309Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "a92d2af72cd6a1df0bba43e53e05fa7e2259558060c326af916be62999dbba75"
+      "sha256": "b73b77d182e42215313953864fda06bff1fc0e6445f52713189f987a7a7cb811"
     },
     {
       "file": "package.json",
@@ -11,11 +11,11 @@
     },
     {
       "file": "scripts/verify-local-audit.ts",
-      "sha256": "4add97b3772508d917020dba50a4d774129157f92928667ec7d7cefcb6c4b401"
+      "sha256": "e8f8c0b4029d27f365db43fdaa53fbd0f2e193fe4de495f98ccb68e1ff30540c"
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "128694d91fd3f249a5862e5ed3c89720b6891a556fc87ee5c0042a68e65d4b0f"
+      "sha256": "ac3a93714f69d631be3eec7772468323f2779972f25de326975413feb85fe5e1"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-test-evidence-integrity.ts",
-      "sha256": "6f610358d5b5eaf081ef36dc79ff24fa0c783c689312f6b587a30e9ea69bf0bf"
+      "sha256": "b12fd20e51248edab8ca67207cb19f25f754fc5da31185cf8197cdc200379dc6"
     },
     {
       "file": "scripts/verify-disabled-state-consistency.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "474375ddbd8b70d47c60aef15eda3332c15e7b7c03917e19ec0bd685355e36c2"
+      "sha256": "55ec23fe7c323c3e1901213e6eb7c4b2f7f2d6711be645cf1ba2c132cce24f06"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "3711c1f489a8bcb2aabc63c87f5e270bc8da66ed63a832912ab906b2b26d0b56"
+      "sha256": "f484f66b832878d51577d81971efa8be8bbee7efd55cbf318c16c3558b1be506"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "73d7e40f8123f77d84a7af2984cb795efef0d56dabf152a58fdcd67dc9fa6592"
+      "sha256": "a0092d6e9b3ada8da3d81a86035a2f488da08af732e9f76f9e55a34ba4ba089e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -906,6 +906,7 @@
     "completionAuditResultReadinessArtifact": "docs/test-cases/native-manual-result-readiness-report.json",
     "completionAuditResultReadinessNegativeArtifact": "docs/test-cases/native-manual-result-readiness-negative-report.json",
     "completionAuditArtifact": "docs/test-cases/native-manual-handoff-report.json",
+    "completionAuditMarkdownArtifact": "docs/test-cases/native-manual-handoff.md",
     "completionAuditGapSnapshotKey": "nativeManualEvidenceGaps",
     "completionAuditExecutionQueueSnapshotKey": "nativeManualExecutionQueue",
     "completionAuditResultEntryChecklistSnapshotKey": "nativeManualResultEntryChecklist",
@@ -932,7 +933,7 @@
       "requiredEvidenceChecklistCount": 4,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 4,
-      "captureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
@@ -960,7 +961,7 @@
       "requiredEvidenceChecklistCount": 5,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 3,
-      "captureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
@@ -987,7 +988,7 @@
       "requiredEvidenceChecklistCount": 6,
       "requiredStepChecklistCount": 8,
       "expectedResultChecklistCount": 6,
-      "captureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -1019,7 +1020,7 @@
       "requiredEvidenceChecklistCount": 11,
       "requiredStepChecklistCount": 12,
       "expectedResultChecklistCount": 12,
-      "captureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
@@ -1061,7 +1062,7 @@
       "requiredEvidenceChecklistCount": 6,
       "requiredStepChecklistCount": 5,
       "expectedResultChecklistCount": 3,
-      "captureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -1093,7 +1094,7 @@
       "requiredEvidenceChecklistCount": 8,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 4,
-      "captureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -1123,7 +1124,7 @@
       "requiredEvidenceChecklistCount": 6,
       "requiredStepChecklistCount": 5,
       "expectedResultChecklistCount": 3,
-      "captureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -1155,7 +1156,7 @@
       "requiredEvidenceChecklistCount": 8,
       "requiredStepChecklistCount": 4,
       "expectedResultChecklistCount": 3,
-      "captureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "captureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",

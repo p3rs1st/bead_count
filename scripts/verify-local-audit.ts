@@ -467,7 +467,10 @@ const steps: Step[] = [
     command: "npm run test:native-manual-handoff",
     purpose:
       "Validate that the native/manual plan, runbook, draft, apply helpers, next actions, session preflight, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
-    requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-handoff-report.json",
+      "docs/test-cases/native-manual-handoff.md",
+    ],
   },
   {
     id: "native-manual-execution-queue-negative",
