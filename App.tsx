@@ -5690,7 +5690,14 @@ export default function App() {
                             {account.name}
                           </Text>
                           {accountMainStatusText ? (
-                            <Text style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}>{accountMainStatusText}</Text>
+                            <Text
+                              style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}
+                              numberOfLines={1}
+                              adjustsFontSizeToFit
+                              minimumFontScale={0.75}
+                            >
+                              {accountMainStatusText}
+                            </Text>
                           ) : null}
                         </View>
                         <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
@@ -5947,6 +5954,7 @@ export default function App() {
               style={[styles.tabText, item.selected && styles.tabTextActive, isBusy && styles.disabledButtonText]}
               numberOfLines={1}
               adjustsFontSizeToFit
+              minimumFontScale={0.75}
             >
               {item.label}
             </Text>
@@ -5954,6 +5962,7 @@ export default function App() {
               style={[styles.tabMetaText, item.selected && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}
               numberOfLines={1}
               adjustsFontSizeToFit
+              minimumFontScale={0.75}
             >
               {item.metaLabel}
             </Text>

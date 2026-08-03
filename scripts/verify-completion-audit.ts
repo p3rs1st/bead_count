@@ -4776,6 +4776,7 @@ const expectedDesignSystemStableDimensions = [
   "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
   "shared button, chip, and tab labels center and shrink text inside stable touch targets",
   "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
+  "bottom tab labels and account status badges use explicit minimum scale inside fixed touch targets",
   "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
   "header summaries, user names, pattern names, dialog bodies, and detail counts font-fit with explicit minimum scale",
   "busy notices, inventory cells, account metadata, and zoom titles font-fit with explicit minimum scale",

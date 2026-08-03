@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T22:54:30.335Z",
+  "generatedAt": "2026-08-03T23:02:27.047Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "51ceccfc54ddf420f9e5fe21c3540f066f3183acadf58aca97d0ca458dc528b2"
+      "sha256": "e69acb9d07c551f3a6d2c7affbeaf1420cb1d81b154cbe8ecfcd5adb6ac0bd88"
     },
     {
       "file": "App.tsx",
-      "sha256": "21e39500fc04a7752de5cfb6d4e2d434b7eb6ed4e5ef2a257ba7dee14bf27859"
+      "sha256": "ea8d9ee28a36a87e32c904c17f6fc00847f1c770fac8bc974dff4771f75e2bc6"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -56,6 +56,7 @@
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
       "shared button, chip, and tab labels center and shrink text inside stable touch targets",
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
+      "bottom tab labels and account status badges use explicit minimum scale inside fixed touch targets",
       "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
       "header summaries, user names, pattern names, dialog bodies, and detail counts font-fit with explicit minimum scale",
       "busy notices, inventory cells, account metadata, and zoom titles font-fit with explicit minimum scale",
