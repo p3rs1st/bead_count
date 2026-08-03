@@ -4777,6 +4777,7 @@ const expectedDesignSystemStableDimensions = [
   "shared button, chip, and tab labels center and shrink text inside stable touch targets",
   "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",
   "user-provided account and pattern names fit inside headers, cards, and summaries without flex overflow",
+  "header summaries, user names, pattern names, dialog bodies, and detail counts font-fit with explicit minimum scale",
   "account guard explanations cap lines inside account cards while preserving action access",
   "account search, rename, pagination, and create action labels stay single-line and font-fit inside stable buttons",
   "operation notices cap long text while preserving the dismiss button hit target",

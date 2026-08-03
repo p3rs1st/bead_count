@@ -3913,8 +3913,8 @@ export default function App() {
       <View style={styles.header}>
         <View style={styles.headerTitleGroup} accessibilityLabel="当前账号总览">
           <Text style={styles.title}>拼豆库存</Text>
-          <Text style={styles.subtitle} numberOfLines={1} adjustsFontSizeToFit>{headerSummaryPrimary}</Text>
-          <Text style={styles.subtitleDetail} numberOfLines={1} adjustsFontSizeToFit>{headerSummaryDetail}</Text>
+          <Text style={styles.subtitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{headerSummaryPrimary}</Text>
+          <Text style={styles.subtitleDetail} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{headerSummaryDetail}</Text>
         </View>
         {busy ? (
           <View
@@ -4544,7 +4544,7 @@ export default function App() {
                     </Pressable>
                   </>
                 ) : (
-                  <Text style={styles.lowStockOkText} numberOfLines={2} adjustsFontSizeToFit>{lowStockEmptyText}</Text>
+                  <Text style={styles.lowStockOkText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{lowStockEmptyText}</Text>
                 )}
               </View>
             ) : null}
@@ -5040,8 +5040,8 @@ export default function App() {
                         />
                       ) : null}
                       <View style={styles.patternBody}>
-                        <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{pattern.name}</Text>
-                        <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit>{statusMetaText}</Text>
+                        <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{pattern.name}</Text>
+                        <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{statusMetaText}</Text>
                         {patternSearchMatchText ? (
                           <Text style={styles.patternSearchMatchText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                             {patternSearchMatchText}
@@ -5320,7 +5320,7 @@ export default function App() {
                 <Text style={styles.batchPreviewLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   当前账号
                 </Text>
-                <Text style={styles.dataSummaryTitle} numberOfLines={1} adjustsFontSizeToFit>{activeAccountName}</Text>
+                <Text style={styles.dataSummaryTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{activeAccountName}</Text>
               </View>
               <View style={styles.dataSummaryGrid}>
                 <View style={styles.dataSummaryItem}>
@@ -5964,7 +5964,7 @@ export default function App() {
       <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
         <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框" accessibilityViewIsModal>
           <View style={styles.header}>
-            <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>{selectedPatternName}</Text>
+            <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{selectedPatternName}</Text>
             <Pressable
               style={({ pressed }) => [
                 styles.smallButton,
@@ -6093,7 +6093,7 @@ export default function App() {
                   <View style={styles.colorName}>
                     <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
                     <View style={styles.detailColorTextGroup}>
-                      <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit>{bead.label}</Text>
+                      <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{bead.label}</Text>
                       <Text
                         style={bead.missing ? styles.detailStockWarningText : styles.detailStockText}
                         numberOfLines={2}
@@ -6105,7 +6105,7 @@ export default function App() {
                     </View>
                   </View>
                   <View style={styles.detailRowActions}>
-                    <Text style={styles.count} numberOfLines={1} adjustsFontSizeToFit>{bead.count}</Text>
+                    <Text style={styles.count} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{bead.count}</Text>
                     <Pressable
                       style={({ pressed }) => [
                         styles.smallButton,
@@ -6201,8 +6201,8 @@ export default function App() {
       <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={[styles.dialogPanel, styles.patternActionDialogPanel]} accessibilityLabel="图纸扣减对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>扣减图纸库存</Text>
-            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{patternAction?.name}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>扣减图纸库存</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{patternAction?.name}</Text>
             {patternActionPreview ? (
               <View style={[styles.deductPreviewPanel, styles.patternActionPreviewPanel]} accessibilityLabel="图纸扣减预览">
                 <Text style={styles.deductPreviewTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
@@ -6234,7 +6234,7 @@ export default function App() {
                 <Text style={styles.warningText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternActionShortageSummaryText}
                 </Text>
-                <Text style={styles.shortageText} numberOfLines={1} adjustsFontSizeToFit>
+                <Text style={styles.shortageText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternActionAfterRefillText}
                 </Text>
                 {patternActionShortagePreviewRows.map((item) => (
@@ -6352,8 +6352,8 @@ export default function App() {
       <Modal visible={Boolean(rollbackPatternTarget)} transparent animationType="fade" onRequestClose={closeRollbackPatternDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>回退图纸库存</Text>
-            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{rollbackPatternConfirmText}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>回退图纸库存</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{rollbackPatternConfirmText}</Text>
             {rollbackPatternImpactText ? (
               <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {rollbackPatternImpactText}
@@ -6410,8 +6410,8 @@ export default function App() {
       <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>删除图纸</Text>
-            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{deletePatternConfirmText}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>删除图纸</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{deletePatternConfirmText}</Text>
             {deletePatternImpactText ? (
               <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {deletePatternImpactText}
@@ -6468,8 +6468,8 @@ export default function App() {
       <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框" accessibilityViewIsModal>
-            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit>删除账号</Text>
-            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit>{deleteAccountConfirmText}</Text>
+            <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>删除账号</Text>
+            <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{deleteAccountConfirmText}</Text>
             {deleteAccountImpactText ? (
               <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                 {deleteAccountImpactText}
