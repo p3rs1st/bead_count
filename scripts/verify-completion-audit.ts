@@ -1650,6 +1650,7 @@ const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeFixtureStagingSourceSnapshotFiles = [
   "scripts/stage-native-fixtures.ts",
@@ -4874,6 +4875,7 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
   };
   passed: boolean;
   status: "blocked" | "evidence_collected";
+  rerunGate: NativeRerunGate;
   selectedSerial: string;
   adb: {
     adbExists: boolean;
@@ -9224,6 +9226,16 @@ assert.equal(
   "native device evidence main activity changed unexpectedly",
 );
 assert(nativeDeviceEvidenceReport.evidenceArtifacts.adbDevices, "native device evidence must save adb device output");
+assert.deepEqual(
+  nativeDeviceEvidenceReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native device evidence rerun gate must match native unblocker report",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native device evidence report must preserve the blocked native rerun gate",
+);
 assert.equal(
   Object.keys(nativeDeviceEvidenceReport.caseNoteTemplates).length,
   expectedNativeDeviceCaseIds.length,

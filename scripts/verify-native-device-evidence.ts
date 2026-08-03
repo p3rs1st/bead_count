@@ -52,6 +52,20 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeUnblockerReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 type NativeDeviceEvidenceReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
@@ -59,6 +73,7 @@ type NativeDeviceEvidenceReport = {
   manualPlanReport: ManualPlanReportGate;
   passed: boolean;
   status: "blocked" | "evidence_collected";
+  rerunGate: NativeRerunGate;
   selectedSerial: string;
   adb: {
     adbExists: boolean;
@@ -121,6 +136,7 @@ type ManualPlan = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-device-evidence-report.json");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
+const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
@@ -130,6 +146,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -336,6 +353,19 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
 
 const manualPlan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
+const nativeUnblockerReport = JSON.parse(readFileSync(NATIVE_UNBLOCKER_REPORT_PATH, "utf8")) as NativeUnblockerReport;
+const nativeRerunGate = nativeUnblockerReport.rerunGate;
+assert.equal(nativeUnblockerReport.passed, true, "native device evidence requires a passing native unblocker report");
+assert.equal(
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native device evidence must preserve the blocked native rerun gate",
+);
+assert(
+  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native device evidence requires a rerun gate reason that forbids repeated blocked native attempts",
+);
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
@@ -507,6 +537,7 @@ const blockedReport: NativeDeviceEvidenceReport = {
   manualPlanReport: manualPlanReportGate,
   passed: true,
   status: "blocked",
+  rerunGate: nativeRerunGate,
   selectedSerial: selectedSerial ?? "",
   adb: {
     adbExists,
@@ -629,6 +660,7 @@ if (selectedSerial) {
     manualPlanReport: manualPlanReportGate,
     passed: true,
     status: deviceEvidenceReady ? "evidence_collected" : "blocked",
+    rerunGate: nativeRerunGate,
     selectedSerial,
     adb: {
       adbExists,
@@ -690,6 +722,12 @@ assert.deepEqual(
 );
 assert.equal(report.adb.adbExists, true, "native device evidence collector must find adb");
 assert(report.evidenceArtifacts.adbDevices, "native device evidence collector must save adb device output");
+assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native device evidence rerun gate must match native unblocker report");
+assert.equal(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts,
+  false,
+  "native device evidence report must preserve the blocked native rerun gate",
+);
 assert.equal(
   Object.keys(report.caseNoteTemplates).length,
   Object.keys(requiredOutcomeNotesByCase).length,
@@ -750,4 +788,7 @@ assert(
 );
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native rerun gate: ${report.rerunGate.status}`);
+console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
+console.log(`Native rerun gate reason: ${report.rerunGate.reason}`);
 console.log(`Native device evidence generated: ${report.assessment.result}.`);
