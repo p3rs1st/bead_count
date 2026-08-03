@@ -634,6 +634,13 @@ assert(
   "runbook must expose the current native rerun gate reason",
 );
 assert(
+  runbook.includes("- Acceptable new native target signals:") &&
+    nextActionsReport.recommendedSequence[0].rerunGate.acceptableNewSignals.every((signal) =>
+      runbook.includes(`  - ${signal}`),
+    ),
+  "runbook must expose acceptable new native target signals as an explicit list",
+);
+assert(
   runbook.includes("Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until a new target signal is available"),
   "runbook must warn against repeating blocked native attempts without a new target signal",
 );

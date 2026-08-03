@@ -7070,6 +7070,7 @@ assert.equal(
 const localNativeManualEvidenceGapsStep = localAuditReport.steps.find((step) => step.id === "native-manual-evidence-gaps");
 assert(localNativeManualEvidenceGapsStep, "local audit must include native manual evidence gap verification");
 assert.equal(localNativeManualEvidenceGapsStep.passed, true, "local audit native manual evidence gap verification must pass");
+assertLocalAuditNativeRerunGateOutput("native-manual-evidence-gaps");
 const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
 assert.equal(localNativeCaseEvidenceStep.passed, true, "local audit native case evidence capture must pass");
@@ -10295,6 +10296,14 @@ assert.equal(
   nativeManualRunbookReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   false,
   "native manual runbook report must not permit repeating blocked native attempts without a new target signal",
+);
+const nativeManualRunbookText = readText("docs/test-cases/native-manual-runbook.md");
+assert(
+  nativeManualRunbookText.includes("- Acceptable new native target signals:") &&
+    nativeUnblockerReport.rerunGate.acceptableNewSignals.every((signal) =>
+      nativeManualRunbookText.includes(`  - ${signal}`),
+    ),
+  "native manual runbook markdown must surface acceptable new native target signals as an explicit list",
 );
 assert.deepEqual(
   nativeManualRunbookReport.manualPlanReport,
