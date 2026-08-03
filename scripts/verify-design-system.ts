@@ -166,6 +166,10 @@ const requiredStyleSnippets = [
       "style={queryPatternDemand.combinedMissing ? styles.queryPatternDemandWarningText : styles.queryPatternDemandOkText}\n                        numberOfLines={2}\n                        adjustsFontSizeToFit\n                        minimumFontScale={0.75}",
       "style={styles.queryPatternDemandMeta} numberOfLines={2}",
       "style={styles.queryPatternDemandMoreText} numberOfLines={2}",
+      "style={styles.batchPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
+      "style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit",
+      "style={styles.batchPreviewImpactText} numberOfLines={1} adjustsFontSizeToFit",
+      "style={styles.batchPreviewImpactMore} numberOfLines={2}",
       "style={styles.patternSearchMatchText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
       "style={styles.patternDeductedSummaryText}\n                            accessibilityLabel={`${pattern.name} 已扣影响摘要`}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
@@ -353,6 +357,7 @@ const report = {
       "pattern detail summary values cap lines and font-fit inside compact overview cells",
       "pattern card dynamic summaries cap lines and font-fit beside fixed thumbnails",
       "query result card dynamic counts and pattern demand summaries cap lines and font-fit",
+      "batch inventory preview dynamic summaries cap lines and font-fit impact rows",
     ],
     readability: [
       "inventory swatch text uses luminance-based text color",

@@ -4223,7 +4223,7 @@ export default function App() {
             {batchCodes.trim() || batchDelta.trim() ? (
               <View style={styles.batchPreviewCard} accessibilityLabel="批量预览" accessibilityLiveRegion="polite">
                 <Text style={styles.batchPreviewLabel}>批量预览</Text>
-                <Text style={styles.batchPreviewText}>
+                <Text style={styles.batchPreviewText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {batchPreview.invalidSharedAmount
                     ? '共享数量需填写非 0 整数'
                     : batchPreview.count
@@ -4232,33 +4232,33 @@ export default function App() {
                     ? '当前预览窗口没有有效记录'
                     : '没有可处理的有效颜色或数量'}
                 </Text>
-                <Text style={styles.itemMeta}>
+                <Text style={styles.itemMeta} numberOfLines={2}>
                   {batchPreview.batchParseSummaryText}
                 </Text>
                 {batchPreview.ignored ? (
-                  <Text style={styles.itemMeta}>
+                  <Text style={styles.itemMeta} numberOfLines={2}>
                     已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
                   </Text>
                 ) : null}
                 {batchPreview.truncatedLineCount ? (
-                  <Text style={styles.itemMeta}>
+                  <Text style={styles.itemMeta} numberOfLines={2}>
                     预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。
                   </Text>
                 ) : null}
                 {batchPreview.count ? (
-                  <Text style={styles.batchPreviewSummary}>
+                  <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit>
                     库存总数 {batchPreview.previousTotal} → {batchPreview.nextTotal}
                   </Text>
                 ) : null}
                 {batchPreview.impactPreviewRows.length ? (
                   <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
                     {batchPreview.impactPreviewDisplayRows.map((item) => (
-                      <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText}>
+                      <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText} numberOfLines={1} adjustsFontSizeToFit>
                         {item.label} 当前 {item.current} · {item.impactText}
                       </Text>
                     ))}
                     {batchPreview.hiddenImpactCount ? (
-                      <Text style={styles.batchPreviewImpactMore}>
+                      <Text style={styles.batchPreviewImpactMore} numberOfLines={2}>
                         {batchPreview.hiddenImpactSummaryText}
                       </Text>
                     ) : null}
