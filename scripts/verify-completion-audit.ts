@@ -19328,6 +19328,17 @@ const npmRunScriptName = (command: string) => {
   const match = /^npm run ([^\s]+)$/.exec(command);
   return match?.[1];
 };
+const npmRunScriptNameAnywhere = (command: string) => {
+  const match = /(?:^|\s)npm run ([^\s]+)/.exec(command);
+  return match?.[1];
+};
+const assertKnownExecutionCommand = (command: string, context: string) => {
+  if (command === "git diff --check") {
+    return;
+  }
+  const scriptName = npmRunScriptNameAnywhere(command);
+  assert(scriptName && packageJson.scripts[scriptName], `${context} command must be a package script or git diff check: ${command}`);
+};
 const checklistByRequirement = new Map(checklist.map((item) => [item.requirement, item]));
 const uniqueStrings = (values: string[]) => [...new Set(values)];
 const combinedChecklistStatus = (items: ChecklistItem[]): ChecklistItem["status"] => {
@@ -20050,6 +20061,22 @@ type NativeManualCaseCoverageAuditItem = {
   mirrorsPromptChecklist: boolean;
 };
 
+type NativeManualCommandCoverageAuditCase = {
+  caseId: string;
+  status: string;
+  readyForResultEntry: string;
+  nextCaptureCommand: string;
+  captureCommands: string[];
+  captureCommandCount: number;
+  readyCaptureCommandCount: number;
+  missingCaptureArtifactCount: number;
+  initializationCommand: string;
+  readinessCommand: string;
+  applyCommand: string;
+  mirrorsExecutionQueue: boolean;
+  mirrorsResultEntryChecklist: boolean;
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -20391,6 +20418,160 @@ assert.deepEqual(
   },
   "native manual case coverage summary must add up to execution queue totals",
 );
+const nativeManualCommandCoverageAuditCases: NativeManualCommandCoverageAuditCase[] =
+  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => {
+    const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === queueCase.id);
+    assert(manualCase, `${queueCase.id} command coverage is missing result-entry checklist case`);
+    return {
+      caseId: queueCase.id,
+      status: manualCase.candidateStatus,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      nextCaptureCommand: queueCase.nextCaptureCommand,
+      captureCommands: queueCase.allCaptureCommands,
+      captureCommandCount: queueCase.allCaptureCommands.length,
+      readyCaptureCommandCount: queueCase.captureEvidenceManifestSummary.readyCommandCount,
+      missingCaptureArtifactCount: queueCase.captureEvidenceManifestSummary.missingArtifactCount,
+      initializationCommand: queueCase.resultEntry.initializationCommand,
+      readinessCommand: queueCase.resultEntry.readinessCommand,
+      applyCommand: queueCase.resultEntry.applyCommand,
+      mirrorsExecutionQueue: true,
+      mirrorsResultEntryChecklist: true,
+    };
+  });
+const nativeManualCommandCoverageSummary = {
+  caseCount: nativeManualCommandCoverageAuditCases.length,
+  preparationCommandCount: nativeManualExecutionQueueReport.preparationCommands.length,
+  captureCommandCount: nativeManualExecutionQueueReport.allCaptureCommands.length,
+  readyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  notReadyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+  missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  initializationCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.initializationCommand)).length,
+  readinessCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.readinessCommand)).length,
+  applyCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.applyCommand)).length,
+  finalizationCommandCount: nativeManualExecutionQueueReport.finalizationCommands.length,
+  totalCommandReferenceCount:
+    nativeManualExecutionQueueReport.preparationCommands.length +
+    nativeManualExecutionQueueReport.allCaptureCommands.length +
+    nativeManualCommandCoverageAuditCases.reduce((total, item) => total + 3, 0) +
+    nativeManualExecutionQueueReport.finalizationCommands.length,
+  commandMatrixComplete: nativeManualCommandCoverageAuditCases.every(
+    (item) =>
+      item.captureCommandCount > 0 &&
+      item.initializationCommand.length > 0 &&
+      item.readinessCommand.length > 0 &&
+      item.applyCommand.length > 0,
+  ),
+};
+const nativeManualCommandCoverageAudit = {
+  status: nativeManualExecutionQueueReport.status,
+  manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
+  summary: nativeManualCommandCoverageSummary,
+  preparationCommands: nativeManualExecutionQueueReport.preparationCommands,
+  captureCommands: nativeManualExecutionQueueReport.allCaptureCommands,
+  candidateInitializationCommands: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.initializationCommand)),
+  candidateReadinessCommands: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.readinessCommand)),
+  candidateApplyCommands: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.applyCommand)),
+  finalizationCommands: nativeManualExecutionQueueReport.finalizationCommands,
+  cases: nativeManualCommandCoverageAuditCases,
+  completionBoundary: nativeManualExecutionQueueReport.resultEntryCompletionBoundary,
+};
+assert.deepEqual(
+  nativeManualCommandCoverageAudit.cases.map((item) => item.caseId),
+  nativeManualExecutionQueueReport.plan.caseIds,
+  "native manual command coverage audit must preserve execution queue case order",
+);
+assert.deepEqual(
+  nativeManualCommandCoverageAudit.captureCommands,
+  nativeManualCommandCoverageAudit.cases.flatMap((item) => item.captureCommands),
+  "native manual command coverage audit capture commands must flatten from cases",
+);
+assert.deepEqual(
+  nativeManualCommandCoverageAudit.captureCommands,
+  nativeManualResultEntryChecklistReport.cases.flatMap((manualCase) => manualCase.captureCommands),
+  "native manual command coverage audit capture commands must mirror result-entry checklist cases",
+);
+assert.deepEqual(
+  nativeManualCommandCoverageAudit.candidateInitializationCommands,
+  [nativeManualResultEntryChecklistReport.candidateFlow.initializationCommand],
+  "native manual command coverage audit initialization command must mirror result-entry candidate flow",
+);
+assert.deepEqual(
+  nativeManualCommandCoverageAudit.candidateReadinessCommands,
+  [nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand],
+  "native manual command coverage audit readiness command must mirror result-entry candidate flow",
+);
+assert.deepEqual(
+  nativeManualCommandCoverageAudit.candidateApplyCommands,
+  [nativeManualResultEntryChecklistReport.candidateFlow.applyCommand],
+  "native manual command coverage audit apply command must mirror result-entry candidate flow",
+);
+assert.deepEqual(
+  nativeManualCommandCoverageSummary,
+  {
+    caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    preparationCommandCount: nativeManualExecutionQueueReport.preparationCommands.length,
+    captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+    readyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    notReadyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    initializationCommandCount: 1,
+    readinessCommandCount: 1,
+    applyCommandCount: 1,
+    finalizationCommandCount: nativeManualExecutionQueueReport.finalizationCommands.length,
+    totalCommandReferenceCount:
+      nativeManualExecutionQueueReport.preparationCommands.length +
+      nativeManualExecutionQueueReport.totals.captureCommandCount +
+      nativeManualExecutionQueueReport.totals.caseCount * 3 +
+      nativeManualExecutionQueueReport.finalizationCommands.length,
+    commandMatrixComplete: true,
+  },
+  "native manual command coverage summary must add up to execution queue and result-entry commands",
+);
+for (const command of [
+  ...nativeManualCommandCoverageAudit.preparationCommands,
+  ...nativeManualCommandCoverageAudit.captureCommands,
+  ...nativeManualCommandCoverageAudit.candidateInitializationCommands,
+  ...nativeManualCommandCoverageAudit.candidateReadinessCommands,
+  ...nativeManualCommandCoverageAudit.candidateApplyCommands,
+  ...nativeManualCommandCoverageAudit.finalizationCommands,
+]) {
+  assertKnownExecutionCommand(command, "native manual command coverage audit");
+}
+for (const commandCoverage of nativeManualCommandCoverageAudit.cases) {
+  const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === commandCoverage.caseId);
+  const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === commandCoverage.caseId);
+  assert(queueCase, `${commandCoverage.caseId} command coverage references unknown queue case`);
+  assert(manualCase, `${commandCoverage.caseId} command coverage references unknown result-entry case`);
+  assert.deepEqual(commandCoverage.captureCommands, queueCase.allCaptureCommands, `${commandCoverage.caseId} capture command coverage mismatch`);
+  assert.deepEqual(commandCoverage.captureCommands, manualCase.captureCommands, `${commandCoverage.caseId} result-entry capture command coverage mismatch`);
+  assert.equal(
+    commandCoverage.nextCaptureCommand,
+    manualCase.nextCaptureCommand,
+    `${commandCoverage.caseId} next capture command coverage mismatch`,
+  );
+  assert.equal(
+    commandCoverage.captureCommandCount,
+    manualCase.captureCommandCount,
+    `${commandCoverage.caseId} capture command count coverage mismatch`,
+  );
+  assert.equal(
+    commandCoverage.readyCaptureCommandCount,
+    manualCase.captureManifestReadyCommandCount,
+    `${commandCoverage.caseId} ready capture command count coverage mismatch`,
+  );
+  assert.equal(
+    commandCoverage.missingCaptureArtifactCount,
+    manualCase.captureManifestMissingArtifactCount,
+    `${commandCoverage.caseId} missing capture artifact count coverage mismatch`,
+  );
+  assert.equal(commandCoverage.initializationCommand, manualCase.initializationCommand, `${commandCoverage.caseId} init command coverage mismatch`);
+  assert.equal(commandCoverage.readinessCommand, manualCase.readinessCommand, `${commandCoverage.caseId} readiness command coverage mismatch`);
+  assert.equal(commandCoverage.applyCommand, manualCase.applyCommand, `${commandCoverage.caseId} apply command coverage mismatch`);
+  assert(
+    commandCoverage.mirrorsExecutionQueue && commandCoverage.mirrorsResultEntryChecklist,
+    `${commandCoverage.caseId} command coverage mirror flags must be true`,
+  );
+}
 const blockerCategories: BlockerCategory[] = [
   {
     id: "app-feature-ux-runtime",
@@ -20491,6 +20672,7 @@ const objectiveCompletionSummary = {
   nativeManual: {
     requiredCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
     caseCoverageSummary: nativeManualCaseCoverageSummary,
+    commandCoverageSummary: nativeManualCommandCoverageSummary,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
     missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
@@ -20813,6 +20995,11 @@ assert.deepEqual(
   nativeManualCaseCoverageSummary,
   "objective completion summary native manual case coverage summary must mirror case coverage totals",
 );
+assert.deepEqual(
+  objectiveCompletionSummary.nativeManual.commandCoverageSummary,
+  nativeManualCommandCoverageSummary,
+  "objective completion summary native manual command coverage summary must mirror command coverage totals",
+);
 assert.equal(
   objectiveCompletionSummary.nativeManual.missingRequiredEvidence,
   nativeManualBlockerSummary.missingRequiredEvidence,
@@ -21088,6 +21275,8 @@ const report = {
   nativeManualBlockerCoverageAudit,
   nativeManualCaseCoverageAudit,
   nativeManualCaseCoverageSummary,
+  nativeManualCommandCoverageAudit,
+  nativeManualCommandCoverageSummary,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
