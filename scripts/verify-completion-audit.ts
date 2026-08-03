@@ -20022,6 +20022,27 @@ type NativeManualBlockerCoverageAuditItem = {
   mirrorsHandoff: boolean;
 };
 
+type NativeManualCaseCoverageAuditItem = {
+  caseId: string;
+  title: string;
+  category: string;
+  status: string;
+  readyForResultEntry: string;
+  deliverableIds: string[];
+  promptChecklistIds: string[];
+  blockerRequirements: string[];
+  blockerCount: number;
+  nextCaptureCommand: string;
+  captureCommandCount: number;
+  captureManifestMissingArtifactCount: number;
+  candidateReadinessCommand: string;
+  candidateApplyCommand: string;
+  mirrorsResultEntryChecklist: boolean;
+  mirrorsBlockerCoverage: boolean;
+  mirrorsDeliverables: boolean;
+  mirrorsPromptChecklist: boolean;
+};
+
 const blockers: CompletionBlocker[] = checklist
   .filter((item) => item.status !== "covered")
   .map((item) => {
@@ -20121,6 +20142,160 @@ assert.deepEqual(
   nativeManualBlockerCoverageAudit.map((coverage) => coverage.nativeCaseIds),
   "native manual blocker coverage audit handoff case ids must mirror blockers",
 );
+const nativeManualCaseCoverageAudit: NativeManualCaseCoverageAuditItem[] = nativeManualResultEntryChecklistReport.cases.map(
+  (manualCase) => {
+    const blockerRequirements = manualCase.completionBlockersCoveredWhenPassed;
+    const deliverableIds = objectiveDeliverables
+      .filter((deliverable) => (deliverable.nativeCaseIds ?? []).includes(manualCase.id))
+      .map((deliverable) => deliverable.id);
+    const promptChecklistIds = promptToArtifactChecklist
+      .filter((promptItem) => (promptItem.nativeCaseIds ?? []).includes(manualCase.id))
+      .map((promptItem) => promptItem.id);
+    const coverageItems = nativeManualBlockerCoverageAudit.filter((coverage) => coverage.nativeCaseIds.includes(manualCase.id));
+    assert.deepEqual(
+      coverageItems.map((coverage) => coverage.requirement),
+      blockerRequirements,
+      `${manualCase.id} case coverage blocker requirements must mirror result-entry checklist`,
+    );
+    assert(deliverableIds.length > 0, `${manualCase.id} case coverage must map to at least one deliverable`);
+    assert(promptChecklistIds.length > 0, `${manualCase.id} case coverage must map to at least one prompt checklist item`);
+    assert(
+      coverageItems.every((coverage) => coverage.resultEntryCaseIds.includes(manualCase.id)),
+      `${manualCase.id} case coverage must mirror result-entry blocker coverage case ids`,
+    );
+    assert(
+      coverageItems.every((coverage) => coverage.handoffCaseIds.includes(manualCase.id)),
+      `${manualCase.id} case coverage must mirror handoff blocker coverage case ids`,
+    );
+    return {
+      caseId: manualCase.id,
+      title: manualCase.title,
+      category: manualCase.category,
+      status: manualCase.candidateStatus,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      deliverableIds,
+      promptChecklistIds,
+      blockerRequirements,
+      blockerCount: blockerRequirements.length,
+      nextCaptureCommand: manualCase.nextCaptureCommand,
+      captureCommandCount: manualCase.captureCommandCount,
+      captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
+      candidateReadinessCommand: nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand,
+      candidateApplyCommand: nativeManualResultEntryChecklistReport.candidateFlow.applyCommand,
+      mirrorsResultEntryChecklist: true,
+      mirrorsBlockerCoverage: true,
+      mirrorsDeliverables: true,
+      mirrorsPromptChecklist: true,
+    };
+  },
+);
+assert.deepEqual(
+  nativeManualCaseCoverageAudit.map((coverage) => coverage.caseId),
+  nativeManualResultEntryChecklistReport.cases.map((manualCase) => manualCase.id),
+  "native manual case coverage audit must preserve result-entry checklist case order",
+);
+assert.deepEqual(
+  nativeManualCaseCoverageAudit.map((coverage) => coverage.caseId),
+  nativeManualExecutionQueueReport.plan.caseIds,
+  "native manual case coverage audit case ids must mirror execution queue",
+);
+assert.deepEqual(
+  nativeManualCaseCoverageAudit.map((coverage) => coverage.caseId),
+  nativeManualBlockerSummary.caseIds,
+  "native manual case coverage audit case ids must mirror blocker summary",
+);
+for (const caseCoverage of nativeManualCaseCoverageAudit) {
+  const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === caseCoverage.caseId);
+  assert(manualCase, `${caseCoverage.caseId} case coverage references unknown result-entry case`);
+  assert.equal(
+    caseCoverage.blockerCount,
+    caseCoverage.blockerRequirements.length,
+    `${caseCoverage.caseId} case coverage blocker count must match blocker requirements`,
+  );
+  assert.equal(
+    caseCoverage.nextCaptureCommand,
+    manualCase.nextCaptureCommand,
+    `${caseCoverage.caseId} case coverage next capture command must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.captureCommandCount,
+    manualCase.captureCommandCount,
+    `${caseCoverage.caseId} case coverage capture command count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.captureManifestMissingArtifactCount,
+    manualCase.captureManifestMissingArtifactCount,
+    `${caseCoverage.caseId} case coverage missing capture artifact count must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.candidateReadinessCommand,
+    nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand,
+    `${caseCoverage.caseId} case coverage readiness command must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.candidateApplyCommand,
+    nativeManualResultEntryChecklistReport.candidateFlow.applyCommand,
+    `${caseCoverage.caseId} case coverage apply command must mirror result-entry checklist`,
+  );
+  assert(
+    caseCoverage.deliverableIds.every((deliverableId) =>
+      objectiveDeliverables.some(
+        (deliverable) => deliverable.id === deliverableId && (deliverable.nativeCaseIds ?? []).includes(caseCoverage.caseId),
+      ),
+    ),
+    `${caseCoverage.caseId} case coverage deliverables must include the case id`,
+  );
+  assert(
+    caseCoverage.promptChecklistIds.every((promptChecklistId) =>
+      promptToArtifactChecklist.some(
+        (promptItem) => promptItem.id === promptChecklistId && (promptItem.nativeCaseIds ?? []).includes(caseCoverage.caseId),
+      ),
+    ),
+    `${caseCoverage.caseId} case coverage prompt checklist items must include the case id`,
+  );
+  assert(
+    caseCoverage.blockerRequirements.every((requirement) =>
+      nativeManualBlockerCoverageAudit.some(
+        (coverage) => coverage.requirement === requirement && coverage.nativeCaseIds.includes(caseCoverage.caseId),
+      ),
+    ),
+    `${caseCoverage.caseId} case coverage blockers must include the case id`,
+  );
+  assert(
+    caseCoverage.mirrorsResultEntryChecklist &&
+      caseCoverage.mirrorsBlockerCoverage &&
+      caseCoverage.mirrorsDeliverables &&
+      caseCoverage.mirrorsPromptChecklist,
+    `${caseCoverage.caseId} case coverage mirror flags must all be true`,
+  );
+}
+for (const deliverable of objectiveDeliverables) {
+  assert.deepEqual(
+    nativeManualCaseCoverageAudit
+      .filter((coverage) => coverage.deliverableIds.includes(deliverable.id))
+      .map((coverage) => coverage.caseId),
+    deliverable.nativeCaseIds ?? [],
+    `${deliverable.id} deliverable native case coverage must be reversible from case coverage audit`,
+  );
+}
+for (const promptItem of promptToArtifactChecklist) {
+  assert.deepEqual(
+    nativeManualCaseCoverageAudit
+      .filter((coverage) => coverage.promptChecklistIds.includes(promptItem.id))
+      .map((coverage) => coverage.caseId),
+    promptItem.nativeCaseIds ?? [],
+    `${promptItem.id} prompt checklist native case coverage must be reversible from case coverage audit`,
+  );
+}
+for (const blocker of blockers) {
+  assert.deepEqual(
+    nativeManualCaseCoverageAudit
+      .filter((coverage) => coverage.blockerRequirements.includes(blocker.requirement))
+      .map((coverage) => coverage.caseId),
+    blocker.nativeCaseIds ?? [],
+    `${blocker.requirement} blocker native case coverage must be reversible from case coverage audit`,
+  );
+}
 const blockerCategories: BlockerCategory[] = [
   {
     id: "app-feature-ux-runtime",
@@ -20216,6 +20391,7 @@ const objectiveCompletionSummary = {
     appFeatureUxRuntime: blockerCategorySummary.appFeatureUxRuntime,
     testingCoverage: blockerCategorySummary.testingCoverage,
     nativeManualCoverageAuditCount: nativeManualBlockerCoverageAudit.length,
+    nativeManualCaseCoverageAuditCount: nativeManualCaseCoverageAudit.length,
   },
   nativeManual: {
     requiredCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
@@ -20522,6 +20698,11 @@ assert.equal(
   "objective completion summary native manual coverage count must match blocker coverage audit",
 );
 assert.equal(
+  objectiveCompletionSummary.blockers.nativeManualCaseCoverageAuditCount,
+  nativeManualCaseCoverageAudit.length,
+  "objective completion summary native manual case coverage count must match case coverage audit",
+);
+assert.equal(
   objectiveCompletionSummary.blockers.appFeatureUxRuntime + objectiveCompletionSummary.blockers.testingCoverage,
   blockerCount,
   "objective completion summary blocker categories must add up to blocker count",
@@ -20804,6 +20985,7 @@ const report = {
   blockerCategories,
   nativeManualBlockerSummary,
   nativeManualBlockerCoverageAudit,
+  nativeManualCaseCoverageAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
