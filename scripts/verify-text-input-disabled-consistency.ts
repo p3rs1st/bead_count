@@ -34,6 +34,11 @@ type NameInputErgonomics = {
   autoCorrect: false;
 };
 
+type SubmitShortcut = {
+  label: string;
+  onSubmitEditing: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -46,6 +51,12 @@ const expectedColorCodeKeyboardInputCount = 2;
 const expectedNumericKeyboardInputCount = 3;
 const expectedNumericKeyboardInputLabels = ["单色增删数量", "批量同增删数量", "低库存补货目标"] as const;
 const expectedNameInputLabels = ["图纸名称", "重命名账号名称", "新账号名称"] as const;
+const expectedSubmitShortcuts = [
+  { label: "单色增删数量", onSubmitEditing: "onSingleApply" },
+  { label: "批量同增删数量", onSubmitEditing: "onBatchApply" },
+  { label: "重命名账号名称", onSubmitEditing: "saveRenameAccount" },
+  { label: "新账号名称", onSubmitEditing: "addAccount" },
+] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
 
@@ -216,6 +227,13 @@ for (const label of expectedNameInputLabels) {
   assert(nameInputBlock.includes('autoCapitalize="none"'), `${label} must not auto-capitalize user-provided names`);
   assert(nameInputBlock.includes("autoCorrect={false}"), `${label} must disable autocorrect for user-provided names`);
 }
+for (const { label, onSubmitEditing } of expectedSubmitShortcuts) {
+  const shortcutInputBlock = findTextInputBlockByLabel(label).block;
+  assert(
+    shortcutInputBlock.includes(`onSubmitEditing={${onSubmitEditing}}`),
+    `${label} must submit to ${onSubmitEditing} from the mobile keyboard`,
+  );
+}
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
@@ -234,6 +252,7 @@ const nameInputErgonomics: NameInputErgonomics = {
   autoCapitalize: "none",
   autoCorrect: false,
 };
+const submitShortcuts: SubmitShortcut[] = expectedSubmitShortcuts.map((shortcut) => ({ ...shortcut }));
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -265,6 +284,7 @@ const report = {
   batchCodeInputErgonomics,
   numericInputErgonomics,
   nameInputErgonomics,
+  submitShortcuts,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -278,6 +298,7 @@ const report = {
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
     "numeric count inputs select existing text on focus for quick replacement",
     "user-provided names keep typed capitalization and disable autocorrect",
+    "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

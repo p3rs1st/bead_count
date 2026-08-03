@@ -3998,6 +3998,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
+                onSubmitEditing={onSingleApply}
                 selectTextOnFocus
               />
               <Pressable
@@ -4232,6 +4233,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
+                onSubmitEditing={onBatchApply}
                 selectTextOnFocus
               />
               <Pressable
@@ -5029,6 +5031,7 @@ export default function App() {
                           autoCapitalize="none"
                           autoCorrect={false}
                           returnKeyType="done"
+                          onSubmitEditing={saveRenameAccount}
                           autoFocus
                         />
                         <Pressable
@@ -5189,6 +5192,7 @@ export default function App() {
                 autoCapitalize="none"
                 autoCorrect={false}
                 returnKeyType="done"
+                onSubmitEditing={addAccount}
               />
               <Pressable
                 style={[styles.compactSecondaryButton, isAccountNameClearDisabled && styles.disabledButton]}

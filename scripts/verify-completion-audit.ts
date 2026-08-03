@@ -914,6 +914,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "batch color-list input auto-capitalizes bead codes and disables autocorrect",
   "numeric count inputs select existing text on focus for quick replacement",
   "user-provided names keep typed capitalization and disable autocorrect",
+  "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -4686,6 +4687,10 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     autoCapitalize: string;
     autoCorrect: boolean;
   };
+  submitShortcuts: Array<{
+    label: string;
+    onSubmitEditing: string;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -8599,6 +8604,16 @@ assert.deepEqual(
     autoCorrect: false,
   },
   "TextInput disabled-state consistency report must pin user-provided name keyboard ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.submitShortcuts,
+  [
+    { label: "单色增删数量", onSubmitEditing: "onSingleApply" },
+    { label: "批量同增删数量", onSubmitEditing: "onBatchApply" },
+    { label: "重命名账号名称", onSubmitEditing: "saveRenameAccount" },
+    { label: "新账号名称", onSubmitEditing: "addAccount" },
+  ],
+  "TextInput disabled-state consistency report must pin mobile keyboard submit shortcuts",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
