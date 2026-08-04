@@ -4263,6 +4263,7 @@ const packageJson = JSON.parse(readText("package.json")) as PackageJson;
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
+  durationMs: number;
   steps: Array<{
     id: string;
     command: string;
@@ -4272,6 +4273,7 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
     stdoutTail: string[];
     requiredArtifacts: string[];
     missingArtifacts: string[];
+    durationMs: number;
   }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
@@ -7579,6 +7581,17 @@ assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
   [],
   "local audit has failed steps",
+);
+assert(localAuditReport.durationMs > 0, "local audit report must include a positive total duration");
+assert(
+  localAuditReport.steps.every((step) => Number.isInteger(step.durationMs) && step.durationMs >= 0),
+  "local audit report must include per-step durations",
+);
+assert(
+  readText("scripts/verify-local-audit.ts").includes("[local-audit] start") &&
+    readText("scripts/verify-local-audit.ts").includes("[local-audit] ${status}") &&
+    readText("scripts/verify-local-audit.ts").includes("durationMs"),
+  "local audit runner must keep progress output and duration evidence for long audit runs",
 );
 const localAuditRequiredArtifactCount = localAuditReport.steps.reduce(
   (total, step) => total + step.requiredArtifacts.length,

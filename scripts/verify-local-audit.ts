@@ -531,9 +531,11 @@ assertRunnableStepCommands(steps);
 assertStepCommandScriptsAreSnapshotted(steps);
 
 const runStep = (step: Step) => {
+  const startedAtMs = Date.now();
   const startedAt = new Date().toISOString();
   const scriptName = npmRunScriptName(step.command);
   assert(scriptName, `${step.id} command must be an npm run script: ${step.command}`);
+  console.log(`[local-audit] start ${step.id}: ${step.command}`);
   const result = step.reuseExistingArtifacts
     ? {
         status: 0,
@@ -550,7 +552,9 @@ const runStep = (step: Step) => {
         },
         timeout: step.timeoutMs ?? 120000,
       });
+  const finishedAtMs = Date.now();
   const finishedAt = new Date().toISOString();
+  const durationMs = finishedAtMs - startedAtMs;
   const missingArtifacts = step.requiredArtifacts.filter((relativePath) => {
     try {
       readFileSync(path.join(process.cwd(), relativePath));
@@ -567,6 +571,7 @@ const runStep = (step: Step) => {
     purpose: step.purpose,
     startedAt,
     finishedAt,
+    durationMs,
     exitCode: result.status,
     signal: result.signal,
     stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-8),
@@ -575,10 +580,14 @@ const runStep = (step: Step) => {
     missingArtifacts,
     passed: result.status === 0 && missingArtifacts.length === 0,
   };
+  const status = stepResult.passed ? "passed" : "failed";
+  console.log(`[local-audit] ${status} ${step.id}: ${durationMs}ms`);
   return step.reuseExistingArtifacts ? { ...stepResult, reusedExistingArtifacts: true } : stepResult;
 };
 
+const auditStartedAtMs = Date.now();
 const stepResults = steps.map(runStep);
+const auditDurationMs = Date.now() - auditStartedAtMs;
 const failedSteps = stepResults.filter((step) => !step.passed);
 assert.deepEqual(
   failedSteps.map((step) => ({ id: step.id, exitCode: step.exitCode, missingArtifacts: step.missingArtifacts })),
@@ -590,6 +599,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: failedSteps.length === 0,
+  durationMs: auditDurationMs,
   steps: stepResults,
   intentionallyExcluded: [
     {
@@ -610,6 +620,6 @@ const report = {
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  `Local audit passed: ${stepResults.length} prerequisite steps. Run npm run test:completion-audit to refresh final objective status.`,
+  `Local audit passed: ${stepResults.length} prerequisite steps in ${auditDurationMs}ms. Run npm run test:completion-audit to refresh final objective status.`,
 );
 process.exit(0);
