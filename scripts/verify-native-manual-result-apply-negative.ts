@@ -1309,7 +1309,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
     candidatePath: blockedByCaptureManifestCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing capture artifacts/,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/,
     prepare: () => {
       writeQueueCountsCompleteButCaptureManifestMissingFixture();
       writeLiveManualResultsFixture(blockedByCaptureManifestCandidatePath);

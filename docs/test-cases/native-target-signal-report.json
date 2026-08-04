@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T16:14:53.323Z",
+  "generatedAt": "2026-08-04T16:47:16.771Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
@@ -7,39 +7,32 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a02d8eb54790abb24eecc23cf670ce5b6bf77535ffe0d16f11589e03448cdaf5"
+      "sha256": "b2b440ba17c125086869c6ac82624b2e67fc755bf67ecd706c5366d816962251"
     }
   ],
   "passed": true,
-  "status": "native_target_signal_available",
+  "status": "blocked_until_new_native_target_signal",
   "mirrorsNativeUnblocker": true,
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "observedSignals": {
     "adbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
     "adbExitCode": 0,
     "adbSignal": null,
-    "onlineAdbDeviceCount": 1,
-    "adbDevices": [
-      {
-        "serial": "10.90.213.83:38477",
-        "state": "device",
-        "raw": "10.90.213.83:38477     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:11"
-      }
-    ],
+    "onlineAdbDeviceCount": 0,
+    "adbDevices": [],
     "adbStdoutTail": [
-      "List of devices attached",
-      "10.90.213.83:38477     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:11"
+      "List of devices attached"
     ],
     "adbStderrTail": [],
     "devKvmExists": false,
@@ -53,17 +46,12 @@
       "accel"
     ],
     "emulatorAccelStderrTail": [],
-    "localTargetSignalAvailable": true
+    "localTargetSignalAvailable": false
   },
   "nextCommands": [
-    "npm run test:native-unblocker",
-    "npm run test:native-manual-session-preflight",
-    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "npm run test:native-manual-session-preflight",
-    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "npm run test:native-manual-result-entry-checklist",
-    "npm run test:completion-audit"
+    "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+    "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
+    "Then rerun npm run test:native-target-signal followed by npm run test:native-unblocker."
   ],
   "completionBoundary": {
     "isCompletionEvidence": false,

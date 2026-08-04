@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T15:38:30.408Z",
+  "generatedAt": "2026-08-04T16:49:43.082Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "bcae62595a594d5295eae87b2fcbe2ab4966abf9cb59d986f1ad2b8c7e0b1a0d"
+      "sha256": "8dac15a20220e030e584e0c72a0fa907f746cd5da261c7be11194fc5307b3e63"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "19a1bde1dfd18de6626fe51eb495853746af169e29c5a171df0a472631d785a1"
+      "sha256": "b2b440ba17c125086869c6ac82624b2e67fc755bf67ecd706c5366d816962251"
     }
   ],
   "passed": true,
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 270,
+    "missingEvidence": 230,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -914,7 +914,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
-      "missingEvidenceCount": 20,
+      "missingEvidenceCount": 15,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -1106,7 +1106,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
         }
       ],
-      "missingEvidenceCount": 20,
+      "missingEvidenceCount": 15,
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -1330,7 +1330,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx"
         }
       ],
-      "missingEvidenceCount": 34,
+      "missingEvidenceCount": 29,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
@@ -1722,7 +1722,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip"
         }
       ],
-      "missingEvidenceCount": 69,
+      "missingEvidenceCount": 64,
       "missingRequiredEvidenceCount": 11,
       "missingRequiredStepCount": 12,
       "missingExpectedResultCount": 12,
@@ -2202,7 +2202,7 @@
       "category": "native-export",
       "fixtureDetails": [],
       "fixtureStagingDetails": [],
-      "missingEvidenceCount": 34,
+      "missingEvidenceCount": 29,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
@@ -2491,7 +2491,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
         }
       ],
-      "missingEvidenceCount": 30,
+      "missingEvidenceCount": 25,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -2737,7 +2737,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
-      "missingEvidenceCount": 34,
+      "missingEvidenceCount": 29,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
@@ -2998,7 +2998,7 @@
         }
       ],
       "fixtureStagingDetails": [],
-      "missingEvidenceCount": 29,
+      "missingEvidenceCount": 24,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -3231,7 +3231,7 @@
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
     "lineCount": 2182,
     "caseCount": 8,
-    "missingEvidence": 270,
+    "missingEvidence": 230,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -3350,8 +3350,8 @@
         "Record responsiveness notes during recognition."
       ],
       "draftEvidenceCount": 21,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 20,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 15,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -3567,8 +3567,8 @@
         "Record responsiveness notes during image normalization or recognition."
       ],
       "draftEvidenceCount": 21,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 20,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 15,
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -3836,8 +3836,8 @@
         "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
       ],
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 34,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 29,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
@@ -4299,8 +4299,8 @@
         "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],
       "draftEvidenceCount": 70,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 69,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 64,
       "missingRequiredEvidenceCount": 11,
       "missingRequiredStepCount": 12,
       "missingExpectedResultCount": 12,
@@ -4773,8 +4773,8 @@
         "Record the app completion notice after returning from export."
       ],
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 34,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 29,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
@@ -5088,8 +5088,8 @@
         "Record completion or failure feedback and observed delay or duration."
       ],
       "draftEvidenceCount": 31,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 30,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 25,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -5357,8 +5357,8 @@
         "Record any native viewer clipping or overlap."
       ],
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 1,
-      "missingEvidenceCount": 34,
+      "presentEvidenceCount": 6,
+      "missingEvidenceCount": 29,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
@@ -5642,8 +5642,8 @@
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
       "draftEvidenceCount": 32,
-      "presentEvidenceCount": 3,
-      "missingEvidenceCount": 29,
+      "presentEvidenceCount": 8,
+      "missingEvidenceCount": 24,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,

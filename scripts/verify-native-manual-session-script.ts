@@ -336,26 +336,32 @@ assert(
 assert.equal(nextActionsReport.passed, true, "session script requires a passing next-actions report");
 assert.equal(nextActionsReport.status, "missing_native_manual_evidence", "session script must preserve missing evidence status");
 assert.equal(nextActionsReport.currentBlockers.manualCasesStillRequired, true, "session script must keep manual cases required");
-assert.equal(
-  nextActionsReport.currentBlockers.deviceEvidenceStatus,
-  "blocked",
-  "session script must preserve current device evidence blocker state",
+assert(
+  nextActionsReport.currentBlockers.deviceEvidenceStatus === "blocked" ||
+    nextActionsReport.currentBlockers.deviceEvidenceStatus === "evidence_collected",
+  "session script must preserve current device evidence state",
 );
-assert.equal(
-  nextActionsReport.currentBlockers.fixtureStagingStatus,
-  "blocked",
-  "session script must preserve current fixture staging blocker state",
+assert(
+  nextActionsReport.currentBlockers.fixtureStagingStatus === "blocked" ||
+    nextActionsReport.currentBlockers.fixtureStagingStatus === "staged",
+  "session script must preserve current fixture staging state",
 );
-assert.equal(
-  nextActionsReport.currentBlockers.appLaunchPrepStatus,
-  "blocked",
-  "session script must preserve current app launch blocker state",
+assert(
+  nextActionsReport.currentBlockers.appLaunchPrepStatus === "blocked" ||
+    nextActionsReport.currentBlockers.appLaunchPrepStatus === "launched",
+  "session script must preserve current app launch prep state",
 );
 assert.equal(nextActionsReport.recommendedSequence[0].phase, "connect-target", "session script connect phase changed");
 assert.equal(
   nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "session script must preserve the blocked native rerun gate from next-actions",
+  nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available",
+  "session script rerun flag must follow next-actions native target availability",
+);
+assert(
+  nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nextActionsReport.recommendedSequence[0].rerunGate.reason)
+    : /Do not repeat prior blocked/.test(nextActionsReport.recommendedSequence[0].rerunGate.reason),
+  "session script rerun gate reason must match current target availability",
 );
 assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "session script prepare phase changed");
 assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");

@@ -8,6 +8,8 @@ type CommandProbe = {
   command: string;
   exitCode: number | null;
   signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
   stdoutTail: string[];
   stderrTail: string[];
 };
@@ -51,17 +53,21 @@ const run = (command: string, args: string[]): CommandProbe => {
     command: commandString(command, args),
     exitCode: result.status,
     signal: result.signal,
+    stdout: result.stdout,
+    stderr: result.stderr,
     stdoutTail: tail(result.stdout),
     stderrTail: tail(result.stderr),
   };
 };
 
-const commandText = (probe: CommandProbe) => [...probe.stdoutTail, ...probe.stderrTail].join("\n");
+const commandText = (probe: CommandProbe) => `${probe.stdout}\n${probe.stderr}`;
 const bytedcliPathFromPath = commandPath("bytedcli");
 const bytedcliPathProbe = {
   command: "command -v bytedcli",
   exitCode: bytedcliPathFromPath ? 0 : 1,
   signal: null,
+  stdout: bytedcliPathFromPath ? `${bytedcliPathFromPath}\n` : "",
+  stderr: bytedcliPathFromPath ? "" : "bytedcli is not available in PATH.\n",
   stdoutTail: bytedcliPathFromPath ? [bytedcliPathFromPath] : [],
   stderrTail: bytedcliPathFromPath ? [] : ["bytedcli is not available in PATH."],
 } satisfies CommandProbe;
@@ -75,6 +81,8 @@ const bytedcliHelpProbe = bytedcliAvailable
       command: "bytedcli aitest --help",
       exitCode: null,
       signal: null,
+      stdout: "",
+      stderr: "bytedcli is not available in PATH or known candidate paths.\n",
       stdoutTail: [],
       stderrTail: ["bytedcli is not available in PATH or known candidate paths."],
     };
@@ -84,6 +92,8 @@ const aitestSkillListProbe = bytedcliAvailable
       command: "bytedcli aitest skill list",
       exitCode: null,
       signal: null,
+      stdout: "",
+      stderr: "bytedcli is not available in PATH or known candidate paths.\n",
       stdoutTail: [],
       stderrTail: ["bytedcli is not available in PATH or known candidate paths."],
     };
@@ -130,8 +140,20 @@ const report = {
     skillListRejectedAitest,
     expectedWorkflow: ["bytedcli aitest --help", "bytedcli aitest skill list"],
     probes: {
-      help: bytedcliHelpProbe,
-      skillList: aitestSkillListProbe,
+      help: {
+        command: bytedcliHelpProbe.command,
+        exitCode: bytedcliHelpProbe.exitCode,
+        signal: bytedcliHelpProbe.signal,
+        stdoutTail: bytedcliHelpProbe.stdoutTail,
+        stderrTail: bytedcliHelpProbe.stderrTail,
+      },
+      skillList: {
+        command: aitestSkillListProbe.command,
+        exitCode: aitestSkillListProbe.exitCode,
+        signal: aitestSkillListProbe.signal,
+        stdoutTail: aitestSkillListProbe.stdoutTail,
+        stderrTail: aitestSkillListProbe.stderrTail,
+      },
     },
   },
   completionBoundary: {

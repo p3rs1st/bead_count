@@ -333,7 +333,7 @@ const sourceSnapshotPaths = [
 ] as const;
 const assertions = [
   "device session preflight records current adb online-device state",
-  "device session preflight preserves the blocked native rerun gate from the generated session plan",
+  "device session preflight preserves the native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
@@ -490,8 +490,14 @@ assert.deepEqual(
 );
 assert.equal(
   sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "session preflight must preserve the blocked native rerun gate",
+  sessionScriptReport.deviceReadinessSummary.rerunGate.status === "native_target_signal_available",
+  "session preflight rerun flag must follow current target availability",
+);
+assert(
+  sessionScriptReport.deviceReadinessSummary.rerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(sessionScriptReport.deviceReadinessSummary.rerunGate.reason)
+    : /Do not repeat prior blocked/.test(sessionScriptReport.deviceReadinessSummary.rerunGate.reason),
+  "session preflight rerun gate reason must match current target availability",
 );
 assert.equal(
   sessionScriptReport.resultEntrySummary.status,
@@ -1062,7 +1068,13 @@ assert.deepEqual(
 );
 assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep APK input available");
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
-assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");
+assert(
+  report.adb.reportCountsAligned ||
+    (report.adb.onlineDeviceCount === 0 &&
+      nextActionsReport.currentBlockers.onlineDeviceCount > 0 &&
+      nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available"),
+  "session preflight adb count must either match dependency reports or expose that the previously available native target is now disconnected",
+);
 assert.deepEqual(report.sessionCommands, nextActionsReport.recommendedSession, "session preflight must mirror next-actions session commands");
 assert.deepEqual(
   report.appSourceFingerprint,

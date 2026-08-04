@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T15:37:39.231Z",
+  "generatedAt": "2026-08-04T16:48:51.870Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -279,7 +279,7 @@
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
-    "apkPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "apkPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
     "status": "blocked",
     "launchReady": false,
     "result": "no_adb_device_online_for_native_app_launch"
@@ -757,7 +757,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 270,
+    "missingEvidence": 230,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",

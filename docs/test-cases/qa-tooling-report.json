@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T16:14:12.018Z",
+  "generatedAt": "2026-08-04T16:46:27.390Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-qa-tooling.ts",
-      "sha256": "7291c53da2e69fcda5c6925c15e70ff7b47f1fe8c7e3120c2183f543c19bfd44"
+      "sha256": "213d2da4b63c3592637586ca10a90b1a8a679770973772d96116e8ed746de974"
     },
     {
       "file": "package.json",
@@ -24,6 +24,8 @@
       "command": "command -v bytedcli",
       "exitCode": 0,
       "signal": null,
+      "stdout": "/home/liucaiyu/.npm-global/bin/bytedcli\n",
+      "stderr": "",
       "stdoutTail": [
         "/home/liucaiyu/.npm-global/bin/bytedcli"
       ],
@@ -33,9 +35,10 @@
   "aitest": {
     "available": false,
     "unavailableReasons": [
+      "help_returned_generic_bytedcli",
       "skill_list_rejected_aitest"
     ],
-    "helpReturnedGenericBytedcli": false,
+    "helpReturnedGenericBytedcli": true,
     "skillListRejectedAitest": true,
     "expectedWorkflow": [
       "bytedcli aitest --help",

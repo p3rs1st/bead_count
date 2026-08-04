@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T15:39:30.396Z",
+  "generatedAt": "2026-08-04T16:50:43.202Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "69ad50c703810246469e7a7b833aa4f69e58bea2b169140a5c5e5bce145038f4"
+      "sha256": "8b554f5d2d638264d56dea79e628c4fadfb338c292914f4b0a77bb5227393ac3"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ef5c9a2a8e0c3bb31b75e8e9797b0034c3d427cc768e4f6aa7015691e577ba92"
+      "sha256": "c501469ed8d80b30320ad2cce1b31c44611153492199066bda78055d0c50e5e1"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "dba5e35b6369292e7670da63b3b8b02ded14919b6d76ad6b88ea7c4b10b57c98"
+      "sha256": "74b28858c4e6d4f2611c28cce7bee338732873b8d6d4bb7ef2fbd98b5243df40"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0d1e9782877b48af1202521f899b7baa8851203eecb8d21fce0521b42af0fab5"
+      "sha256": "ed1e0f5a8968ed3dcd505233cf997e3d863d9e8866604ba0a03357abc2b25d5d"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "60974151a52642d5e6b0a459307f9e05eb2509df907bac22c804072c1ef1c406"
+      "sha256": "e2a314bb87e19ea8d6ccb4842e8a36f4a9a1a3134de784a32a4a2b04c7fb20a3"
     }
   ],
   "passed": true,
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "8268d17925db00c484b7bbb08d8de0b5f7609f2842910dd5685365cca56b00f5",
+    "sha256": "c2338657591bdca6edb54106196d2b68fcf27d250cedcd30de5454b19a9d67ab",
     "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -382,7 +382,7 @@
   "planSummaryLines": [
     "Native/manual status: missing_native_manual_evidence",
     "Current online adb devices: 0",
-    "Missing evidence files: 270",
+    "Missing evidence files: 230",
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",

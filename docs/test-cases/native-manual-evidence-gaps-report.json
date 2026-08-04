@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T16:22:15.606Z",
+  "generatedAt": "2026-08-04T16:48:01.000Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -27,34 +27,34 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "f7ac952d84e1c0eaa4e3aa1e177ea490fbf46298ae855ed582cd74be7d5874b6"
+      "sha256": "a890a1d78ee0e158f01b33740f0a099ab6ef89396942809cf70c26349f2aa6c1"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "3349b9e610a636ad6106460c2fd980c12124bd36bc0027a20296be1ca806dcb8"
+      "sha256": "ef12c602d9c5e6e11b6707d6dc207c86b76ee67d8f8482030ac7f35126fc0ff0"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "0db77960aa6920ead85964f97a9441a1385f8b44b92da46b61b59fd964b6b607"
+      "sha256": "b14fc3174b5e49371978f839567664a828bfc3d513565b667256afa3de9e4cb4"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a02d8eb54790abb24eecc23cf670ce5b6bf77535ffe0d16f11589e03448cdaf5"
+      "sha256": "b2b440ba17c125086869c6ac82624b2e67fc755bf67ecd706c5366d816962251"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "plan": "docs/test-cases/manual-native-plan.json",
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
@@ -79,11 +79,11 @@
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
-    "status": "launched",
-    "result": "native_app_installed_and_foregrounded_manual_cases_still_required",
+    "status": "blocked",
+    "result": "no_adb_device_online_for_native_app_launch",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "launchReady": true
+    "launchReady": false
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
@@ -171,7 +171,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -350,7 +350,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -529,7 +529,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -808,7 +808,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1315,7 +1315,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1562,7 +1562,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1793,7 +1793,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2036,7 +2036,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 223
+          "bytes": 133
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",

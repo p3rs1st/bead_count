@@ -376,13 +376,14 @@ assert.equal(queueReport.status, "missing_native_manual_evidence", "result entry
 assert.equal(queueReport.manualCasesStillRequired, true, "result entry checklist must keep manual cases required");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "result entry checklist must inherit the blocked native rerun gate from the execution queue",
+  nativeRerunGate.status === "native_target_signal_available",
+  "result entry checklist rerun flag must follow the execution queue native target availability",
 );
-assert.match(
-  nativeRerunGate.reason,
-  /Do not repeat prior blocked/,
-  "result entry checklist rerun gate must explain why blocked native attempts are not repeated",
+assert(
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "result entry checklist rerun gate reason must match current target availability",
 );
 assert(
   nativeRerunGate.acceptableNewSignals.length > 0,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T16:19:20.330Z",
+  "generatedAt": "2026-08-04T16:49:42.497Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "5b7f0cc25d778850293dd9db8e1e53742396c260f771bf979e1a8549636ea213"
+      "sha256": "a1303aeffcd555ea1c6a806152c4a3843a788229b343b07e5e7b00f8fb5a9978"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -1570,7 +1570,7 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/blocked-by-capture-manifest-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing capture artifacts",
+      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing (evidence files|capture artifacts)",
       "matchedError": "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
