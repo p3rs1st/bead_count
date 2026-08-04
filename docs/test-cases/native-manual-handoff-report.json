@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T09:18:12.650Z",
+  "generatedAt": "2026-08-04T09:31:52.473Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "b73b77d182e42215313953864fda06bff1fc0e6445f52713189f987a7a7cb811"
+      "sha256": "6626bdef23ad49618f0d260b9b61c8365d6ca494e5dc65a539d3fe2370e1c460"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "48162e24067b82baf8b535eac23af81c01c7c904046f54a1e306976f76af5961"
+      "sha256": "782c2f03b7e2c03e814f92a23936af0ef9447cc099a8e5b70cd0e3899a7e4883"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a7fa0b70c8c321f03797deb82af1e0d0ed1be9932ff5cd15bba7d7b22a32c5e3"
+      "sha256": "b94758555e509a85b4ea0f4711b22881b00be01f36b320c8b9b113a4ba079405"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f9de19343c69695a9e38aa694e3ef72b08971cf98a8df63fa17c0fe20d9bf4d8"
+      "sha256": "552702055650e9059765806c893322715049b511f3ba34e0d75a85110d31b4c3"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "b5fba5af1970bc6b27fe19bbae5cb5aebb61021532e5e2967ad51bde4d0ed6bd"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "7c415b93d4a5088057f36124bdb440de7e8b18bffdcc607dd7e1de403069a190"
+      "sha256": "87fa96250abcd7ceae974406cdd9764f6d6efcbec519c3ab0ff8b451b7a8e7f3"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -343,6 +347,23 @@
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+  },
+  "firstBlockedCaseFilteredCaptureRecipe": {
+    "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+    "caseId": "native-pattern-generated-grid",
+    "label": "busy",
+    "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+    "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+    "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+    "filters": [
+      "CAPTURE_CASE_ID",
+      "CAPTURE_LABEL_FILTER"
+    ],
+    "dryRunCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy bash docs/test-cases/native-manual-capture-commands.sh",
+    "executionPreflightCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "continuousExecutionCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
   },
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",

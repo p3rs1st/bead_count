@@ -648,6 +648,8 @@ const captureLabelFromCommand = (command: string) => {
   assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
   return match[1];
 };
+const fillCaptureFilterCommand = (template: string, caseId: string, label: string) =>
+  template.split("<case-id>").join(caseId).split("<label>").join(label);
 const lineAfterHeader = (templateText: string, header: string) => {
   const lines = templateText.split(/\r?\n/);
   const headerIndex = lines.findIndex((line) => line === header);
@@ -1709,6 +1711,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-next-actions-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
@@ -5643,6 +5646,20 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     rerunGate: NativeRerunGate;
   };
   recommendedSession: NativeManualRecommendedSession;
+  firstBlockedCaseFilteredCaptureRecipe: {
+    sourceReport: string;
+    caseId: string;
+    label: string;
+    firstCaptureCommand: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    filters: string[];
+    dryRunCommand: string;
+    executionPreflightCommand: string;
+    interactiveExecutionCommand: string;
+    continuousExecutionCommand: string;
+    rule: string;
+  };
   fixtureStaging: {
     result: string;
     manualCasesStillRequired: boolean;
@@ -17904,6 +17921,10 @@ assert(
   ),
   "native manual handoff markdown must include every recommended connected-device command",
 );
+assert(
+  nativeManualHandoffMarkdown.includes("## First Blocked Case Filtered Capture"),
+  "native manual handoff markdown must expose the first blocked case filtered capture section",
+);
 assert.deepEqual(
   nativeManualHandoffReport.manualPlanReport,
   {
@@ -18020,6 +18041,68 @@ assert(
   /before prepare as a local\/session gate/.test(nativeManualHandoffReport.recommendedSession.limitation) &&
     /after prepare as the device-readiness gate before capture/.test(nativeManualHandoffReport.recommendedSession.limitation),
   "native manual handoff recommended session must explain the two preflight roles",
+);
+const firstBlockedQueueAction = nativeManualExecutionQueueReport.nextActions[0];
+assert(firstBlockedQueueAction, "native manual execution queue must expose a first blocked action");
+const firstBlockedQueueActionLabel = captureLabelFromCommand(firstBlockedQueueAction.nextCaptureCommand);
+const expectedFirstBlockedRecipe = {
+  sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
+  caseId: firstBlockedQueueAction.id,
+  label: firstBlockedQueueActionLabel,
+  firstCaptureCommand: firstBlockedQueueAction.nextCaptureCommand,
+  notesTemplate: firstBlockedQueueAction.notesTemplate,
+  canonicalNotesFile: firstBlockedQueueAction.resultEntry.canonicalNotesFile,
+  filters: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.filters,
+  dryRunCommand: fillCaptureFilterCommand(
+    nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.dryRunCommand,
+    firstBlockedQueueAction.id,
+    firstBlockedQueueActionLabel,
+  ),
+  executionPreflightCommand: fillCaptureFilterCommand(
+    nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.executionPreflightCommand,
+    firstBlockedQueueAction.id,
+    firstBlockedQueueActionLabel,
+  ),
+  interactiveExecutionCommand: fillCaptureFilterCommand(
+    nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.interactiveExecutionCommand,
+    firstBlockedQueueAction.id,
+    firstBlockedQueueActionLabel,
+  ),
+  continuousExecutionCommand: fillCaptureFilterCommand(
+    nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.continuousExecutionCommand,
+    firstBlockedQueueAction.id,
+    firstBlockedQueueActionLabel,
+  ),
+  rule: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.rule,
+};
+assert.deepEqual(
+  nativeManualHandoffReport.firstBlockedCaseFilteredCaptureRecipe,
+  expectedFirstBlockedRecipe,
+  "native manual handoff first blocked filtered capture recipe must derive from execution queue and next-actions filters",
+);
+assert(
+  [
+    expectedFirstBlockedRecipe.caseId,
+    expectedFirstBlockedRecipe.label,
+    expectedFirstBlockedRecipe.firstCaptureCommand,
+    expectedFirstBlockedRecipe.notesTemplate,
+    expectedFirstBlockedRecipe.canonicalNotesFile,
+    expectedFirstBlockedRecipe.rule,
+    expectedFirstBlockedRecipe.dryRunCommand,
+    expectedFirstBlockedRecipe.executionPreflightCommand,
+    expectedFirstBlockedRecipe.interactiveExecutionCommand,
+    expectedFirstBlockedRecipe.continuousExecutionCommand,
+  ].every((value) => nativeManualHandoffMarkdown.includes(value)),
+  "native manual handoff markdown must include first blocked case filter details and commands",
+);
+assert(
+  [
+    expectedFirstBlockedRecipe.dryRunCommand,
+    expectedFirstBlockedRecipe.executionPreflightCommand,
+    expectedFirstBlockedRecipe.interactiveExecutionCommand,
+    expectedFirstBlockedRecipe.continuousExecutionCommand,
+  ].every((command) => !command.includes("<case-id>") && !command.includes("<label>")),
+  "native manual handoff first blocked filtered capture commands must replace placeholders",
 );
 assert.equal(
   nativeManualHandoffReport.fixtureStaging.result,
