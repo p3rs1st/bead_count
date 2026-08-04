@@ -4373,6 +4373,10 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       patternCount: number;
       patternImagePath: string;
       patternImagePresent: boolean;
+      dataUriImageExport: {
+        patternImagePath: string;
+        patternImageBytesMatch: boolean;
+      };
     };
     backupErrors: {
       invalidZip: string;
@@ -7992,6 +7996,7 @@ assert.deepEqual(
     "normal pattern deduct records full pattern usage when stock is sufficient",
     "backup zip manifest",
     "backup zip pattern image",
+    "backup zip stores data URI pattern image bytes",
     "invalid backup zip error",
     "corrupt backup manifest error",
     "missing backup manifest error",
@@ -8156,6 +8161,10 @@ assert.deepEqual(
     patternCount: 1,
     patternImagePath: "patterns/pattern_test.jpg",
     patternImagePresent: true,
+    dataUriImageExport: {
+      patternImagePath: "patterns/pattern_data_uri.jpg",
+      patternImageBytesMatch: true,
+    },
     missingImageExport: {
       patternCount: 2,
       missingImagePath: null,

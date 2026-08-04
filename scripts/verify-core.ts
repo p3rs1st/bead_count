@@ -967,6 +967,24 @@ const runFileChecks = async () => {
   assert.equal(manifest.data.inventory.length, 2, "backup keeps inventory");
   assert.equal(manifest.data.patterns.length, 1, "backup keeps pattern records");
   assert.equal(Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")), true, "backup keeps pattern image");
+  const dataUriPatternImageBase64 = buildGridPattern();
+  const dataUriBackupBase64 = await createBackupZipBase64(account, {
+    ...data,
+    patterns: [{ ...pattern, id: "pattern_data_uri", imageUri: `data:image/jpeg;base64,${dataUriPatternImageBase64}` }],
+  });
+  const { manifest: dataUriBackupManifest, zip: dataUriBackupZip } = await parseBackupZipBase64(dataUriBackupBase64);
+  const dataUriPatternImagePath = dataUriBackupManifest.patternImages?.pattern_data_uri ?? "";
+  const dataUriStoredPatternImageBase64 = await dataUriBackupZip.file(dataUriPatternImagePath)?.async("base64");
+  assert.equal(
+    dataUriPatternImagePath,
+    "patterns/pattern_data_uri.jpg",
+    "backup export maps data URI pattern images to restorable pattern file names",
+  );
+  assert.equal(
+    dataUriStoredPatternImageBase64,
+    dataUriPatternImageBase64,
+    "backup export stores data URI pattern image bytes in the ZIP",
+  );
   const backupWithMissingImageBase64 = await createBackupZipBase64(
     account,
     {
@@ -1246,6 +1264,10 @@ const runFileChecks = async () => {
       patternCount: manifest.data.patterns.length,
       patternImagePath: manifest.patternImages?.pattern_test,
       patternImagePresent: Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")),
+      dataUriImageExport: {
+        patternImagePath: dataUriPatternImagePath,
+        patternImageBytesMatch: dataUriStoredPatternImageBase64 === dataUriPatternImageBase64,
+      },
       missingImageExport: {
         patternCount: backupWithMissingImageManifest.data.patterns.length,
         missingImagePath: backupWithMissingImageManifest.patternImages?.pattern_missing_export_image ?? null,
@@ -1579,6 +1601,7 @@ const saveArtifacts = (
           "normal pattern deduct records full pattern usage when stock is sufficient",
           "backup zip manifest",
           "backup zip pattern image",
+          "backup zip stores data URI pattern image bytes",
           "invalid backup zip error",
           "corrupt backup manifest error",
           "missing backup manifest error",

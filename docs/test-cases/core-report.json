@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T13:47:30.148Z",
+  "generatedAt": "2026-08-04T14:01:22.179Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "8d63dabbae84e257ad960a7224907bc0dc2447237131bbf384d736a7544c9b1a"
+      "sha256": "9e09fe1ed8581725cfb82db48eea7a9533c490f04951ea846309dde584fbdd07"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -52,6 +52,7 @@
       "normal pattern deduct records full pattern usage when stock is sufficient",
       "backup zip manifest",
       "backup zip pattern image",
+      "backup zip stores data URI pattern image bytes",
       "invalid backup zip error",
       "corrupt backup manifest error",
       "missing backup manifest error",
@@ -213,6 +214,10 @@
       "patternCount": 1,
       "patternImagePath": "patterns/pattern_test.jpg",
       "patternImagePresent": true,
+      "dataUriImageExport": {
+        "patternImagePath": "patterns/pattern_data_uri.jpg",
+        "patternImageBytesMatch": true
+      },
       "missingImageExport": {
         "patternCount": 2,
         "missingImagePath": null,
