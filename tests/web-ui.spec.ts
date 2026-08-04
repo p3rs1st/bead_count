@@ -3711,8 +3711,10 @@ test("busy states disable long-action controls before file selection completes",
   await expect(getLowStockTargetResetButton(page)).toHaveAttribute("aria-disabled", "true");
   await expect(getLowStockTargetResetButton(page)).toHaveAttribute("aria-label", "重置补货目标，处理中");
   await expect(getLowStockTargetResetButton(page)).toContainText("处理中");
-  await expect(page.getByLabel("填入低库存补货到批量输入")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("填入低库存补货到批量输入")).toContainText("处理中");
+  const busyLowStockReplenishmentButton = page.getByLabel(/^填入低库存补货到批量输入/);
+  await expect(busyLowStockReplenishmentButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyLowStockReplenishmentButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，处理中");
+  await expect(busyLowStockReplenishmentButton).toContainText("处理中");
   const busyPaletteFillButton = page.getByLabel(/^填入MARD\/COCO 221色到批量输入/);
   await expect(busyPaletteFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPaletteFillButton).toHaveAttribute("aria-label", "填入MARD/COCO 221色到批量输入，处理中");
@@ -3832,8 +3834,10 @@ test("busy states disable long-action controls before file selection completes",
   await expect(busyNoticeCloseButton).toContainText("处理中");
   await busyNoticeCloseButton.click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
-  await expect(page.getByLabel("填入当前筛选图纸合并缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("填入当前筛选图纸合并缺口到批量输入")).toContainText("处理中");
+  const busyFilteredPatternShortageFillButton = page.getByLabel(/^填入当前筛选图纸合并缺口到批量输入/);
+  await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，处理中");
+  await expect(busyFilteredPatternShortageFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("处理中");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });
@@ -4549,8 +4553,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(busyForceDeductButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyForceDeductButton).toHaveAttribute("aria-label", "强制扣减图纸库存到零，保存中");
   await expect(busyForceDeductButton).toContainText("保存中");
-  await expect(page.getByRole("button", { name: "填入图纸缺口到批量输入" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "填入图纸缺口到批量输入" })).toContainText("生成中");
+  const busyPatternDialogShortageFillButton = page.getByLabel(/^填入图纸缺口到批量输入/);
+  await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-label", "填入图纸缺口到批量输入，生成中");
+  await expect(busyPatternDialogShortageFillButton).toContainText("生成中");
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");

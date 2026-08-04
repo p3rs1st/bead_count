@@ -1743,6 +1743,7 @@ export default function App() {
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
   const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';
+  const lowStockReplenishmentAccessibilityLabel = isBusy ? '填入低库存补货到批量输入，处理中' : '填入低库存补货到批量输入';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2338,6 +2339,7 @@ export default function App() {
   const isPatternDeductConfirmDisabled = patternActionShortageCount > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';
+  const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，生成中' : '填入图纸缺口到批量输入';
   const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';
   const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
   const patternDeductConfirmAccessibilityLabel = isBusy ? '确认扣减图纸库存，保存中' : '确认扣减图纸库存';
@@ -2362,6 +2364,9 @@ export default function App() {
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
     ? isBusy ? '处理中' : '补齐当前筛选缺口'
     : '当前筛选无需补货';
+  const filteredPatternShortageFillAccessibilityLabel = isBusy
+    ? '填入当前筛选图纸合并缺口到批量输入，处理中'
+    : '填入当前筛选图纸合并缺口到批量输入';
   const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
@@ -4619,7 +4624,7 @@ export default function App() {
                       ]}
                       disabled={isLowStockReplenishmentDisabled}
                       accessibilityRole="button"
-                      accessibilityLabel="填入低库存补货到批量输入"
+                      accessibilityLabel={lowStockReplenishmentAccessibilityLabel}
                       accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}
                       onPress={fillLowStockToBatch}
                     >
@@ -5086,7 +5091,7 @@ export default function App() {
                 ]}
                 disabled={isFilteredPatternShortageFillDisabled}
                 accessibilityRole="button"
-                accessibilityLabel="填入当前筛选图纸合并缺口到批量输入"
+                accessibilityLabel={filteredPatternShortageFillAccessibilityLabel}
                 accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}
                 onPress={fillFilteredPatternShortageToBatch}
               >
@@ -6414,7 +6419,7 @@ export default function App() {
                   ]}
                   disabled={isPatternShortageFillDisabled}
                   accessibilityRole="button"
-                  accessibilityLabel="填入图纸缺口到批量输入"
+                  accessibilityLabel={patternShortageFillAccessibilityLabel}
                   accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}
                 >
