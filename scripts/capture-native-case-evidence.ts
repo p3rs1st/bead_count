@@ -298,6 +298,28 @@ const captureCommandNeedsVideo = (caseId: string, label: string) =>
   (caseId === "native-runtime-responsiveness" && label === "backup-export") ||
   (caseId === "human-visual-review" && label === "native-visual-review-account-export");
 
+const externalForegroundMatchersByCapture: Array<{
+  caseId: string;
+  labels: readonly string[];
+  pattern: RegExp;
+}> = [
+  {
+    caseId: "native-pattern-downloaded-webp",
+    labels: ["picker"],
+    pattern: /com\.android\.providers\.media\.module|PhotoPickerActivity|photopicker/i,
+  },
+  {
+    caseId: "native-export-share-sheets",
+    labels: ["inventory-share-sheet", "backup-share-sheet", "pattern-share-sheet"],
+    pattern: /com\.android\.intentresolver|ChooserActivity|ResolverActivity|ShareSheet|sharesheet/i,
+  },
+];
+
+const captureAllowsExternalForeground = (caseId: string, label: string, focusText: string, activityText: string) => {
+  const matcher = externalForegroundMatchersByCapture.find((item) => item.caseId === caseId && item.labels.includes(label));
+  return Boolean(matcher?.pattern.test(`${focusText}\n${activityText}`));
+};
+
 const buildCaptureCommand = (caseId: string, label: string) =>
   `CASE_ID=${caseId} CAPTURE_LABEL=${label}${
     captureCommandNeedsVideo(caseId, label) ? " CAPTURE_VIDEO=1" : ""
@@ -598,6 +620,7 @@ const runToFile = (command: string, args: string[], outputPath: string, timeout 
         ANDROID_HOME: SDK_ROOT,
         ANDROID_SDK_ROOT: SDK_ROOT,
       },
+      maxBuffer: 50 * 1024 * 1024,
       stdio: ["ignore", "pipe", "pipe"],
     });
     writeFileSync(outputPath, stdout);
@@ -617,6 +640,9 @@ const runToFile = (command: string, args: string[], outputPath: string, timeout 
       stdout?: Buffer | string;
       stderr?: Buffer | string;
     };
+    if (Buffer.isBuffer(result.stdout) && result.stdout.length > 0) {
+      writeFileSync(outputPath, result.stdout);
+    }
     const stdout = Buffer.isBuffer(result.stdout) ? result.stdout.toString("utf8") : (result.stdout ?? "");
     const stderr = Buffer.isBuffer(result.stderr) ? result.stderr.toString("utf8") : (result.stderr ?? "");
     return {
@@ -1040,11 +1066,13 @@ if (!selectedCaseId) {
   }
   const packageInstalled = /^package:/m.test(packagePath.stdout);
   const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
+  const foregroundAccepted =
+    mainActivityForeground || captureAllowsExternalForeground(selectedCaseId, captureLabel, currentFocus.stdout, topActivity.stdout);
   const performanceArtifact = writeCommand(`${artifactStem}-gfxinfo.txt`, gfxinfoResult);
   const performance = textArtifact(performanceArtifact);
   const captureReady =
     packageInstalled &&
-    mainActivityForeground &&
+    foregroundAccepted &&
     pngIsSubstantive(screenshot) &&
     uiHierarchyIsSubstantive(uiHierarchy) &&
     (selectedCaseId !== "native-runtime-responsiveness" || performanceIsSubstantive(performance)) &&
@@ -1118,15 +1146,15 @@ if (!selectedCaseId) {
         ? "native_case_evidence_captured_manual_result_still_required"
         : !packageInstalled
           ? "adb_device_online_but_app_package_not_installed_for_case_capture"
-          : !mainActivityForeground
+          : !foregroundAccepted
             ? "adb_device_online_but_app_not_foreground_for_case_capture"
           : "adb_device_online_but_case_screenshot_invalid",
       reason: captureReady
         ? `Captured current-device evidence for ${selectedCaseId}. The tester must still execute the manual steps, write observations, and update manual-native-results.json.`
         : !packageInstalled
           ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed.`
-          : !mainActivityForeground
-            ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed, but the app is not foregrounded for ${selectedCaseId} capture.`
+          : !foregroundAccepted
+            ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed, but the expected app or system UI is not foregrounded for ${selectedCaseId}/${captureLabel} capture.`
           : captureVideo && !videoIsSubstantive(video)
             ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenrecord is not a valid substantive MP4.`
             : !uiHierarchyIsSubstantive(uiHierarchy)
@@ -1250,8 +1278,17 @@ assert(
 if (report.status === "captured") {
   assert(report.selectedCaseId, "captured native case evidence must record a case id");
   assert.equal(report.app.packageInstalled, true, "captured native case evidence must have app package installed");
-  assert.equal(report.app.mainActivityForeground, true, "captured native case evidence must have app foregrounded");
   assert.equal(report.app.focusArtifacts.length, 2, "captured native case evidence must include focus and activity artifacts");
+  assert(
+    report.app.mainActivityForeground ||
+      captureAllowsExternalForeground(
+        report.selectedCaseId,
+        report.captureLabel,
+        readFileSync(path.join(process.cwd(), report.app.focusArtifacts[0]), "utf8"),
+        readFileSync(path.join(process.cwd(), report.app.focusArtifacts[1]), "utf8"),
+      ),
+    "captured native case evidence must have app foregrounded or an allowed system UI foregrounded",
+  );
   for (const focusArtifact of report.app.focusArtifacts) {
     assert(existsSync(path.join(process.cwd(), focusArtifact)), `captured native case focus artifact is missing: ${focusArtifact}`);
   }

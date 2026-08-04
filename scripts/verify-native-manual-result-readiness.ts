@@ -810,7 +810,38 @@ const findPassedResultsWithInvalidGfxinfoEvidence = (candidateResults: ManualRes
       return reason ? [{ caseId: result.caseId, evidencePath, reason }] : [];
     });
   });
-const passedForegroundEvidenceError = (focusText: string, activityText: string) => {
+const externalForegroundMatchersByCapture: Array<{
+  caseId: string;
+  labels: readonly string[];
+  pattern: RegExp;
+}> = [
+  {
+    caseId: "native-pattern-downloaded-webp",
+    labels: ["picker"],
+    pattern: /com\.android\.providers\.media\.module|PhotoPickerActivity|photopicker/i,
+  },
+  {
+    caseId: "native-export-share-sheets",
+    labels: ["inventory-share-sheet", "backup-share-sheet", "pattern-share-sheet"],
+    pattern: /com\.android\.intentresolver|ChooserActivity|ResolverActivity|ShareSheet|sharesheet/i,
+  },
+];
+const foregroundMatchesExpectedUi = (caseId: string, label: string, focusText: string, activityText: string) => {
+  if (focusText.includes("com.anonymous.bead_count") || activityText.includes("com.anonymous.bead_count")) {
+    return true;
+  }
+  const matcher = externalForegroundMatchersByCapture.find((item) => item.caseId === caseId && item.labels.includes(label));
+  return Boolean(matcher?.pattern.test(`${focusText}\n${activityText}`));
+};
+const focusPathLabel = (caseId: string, focusPath: string) => {
+  const stem = path.basename(focusPath, "-focus.txt");
+  if (caseId === "human-visual-review" && stem.startsWith("native-visual-review-")) {
+    return stem;
+  }
+  const prefix = `${caseId}-`;
+  return stem.startsWith(prefix) ? stem.slice(prefix.length) : "";
+};
+const passedForegroundEvidenceError = (caseId: string, label: string, focusText: string, activityText: string) => {
   if (!/dumpsys\s+window/.test(focusText)) {
     return "focus evidence must include dumpsys window command";
   }
@@ -823,8 +854,8 @@ const passedForegroundEvidenceError = (focusText: string, activityText: string) 
   if (!/exitCode=0/.test(activityText)) {
     return "activity evidence must include successful exitCode";
   }
-  if (!focusText.includes("com.anonymous.bead_count") && !activityText.includes("com.anonymous.bead_count")) {
-    return "must show com.anonymous.bead_count in focus or top activity";
+  if (!foregroundMatchesExpectedUi(caseId, label, focusText, activityText)) {
+    return "must show com.anonymous.bead_count or the allowed system UI in focus or top activity";
   }
   return null;
 };
@@ -859,6 +890,8 @@ const findPassedResultsWithInvalidForegroundEvidence = (candidateResults: Manual
         return [];
       }
       const reason = passedForegroundEvidenceError(
+        result.caseId,
+        focusPathLabel(result.caseId, focusPath),
         readFileSync(absoluteFocusPath, "utf8"),
         readFileSync(absoluteActivityPath, "utf8"),
       );

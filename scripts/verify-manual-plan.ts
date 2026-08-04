@@ -722,6 +722,37 @@ const captureCommandLabel = (command: string) => command.match(/\bCAPTURE_LABEL=
 const captureCommandNeedsVideo = (command: string) => /\bCAPTURE_VIDEO=1\b/.test(command);
 const captureArtifactStem = (caseId: string, label: string) =>
   caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
+const externalForegroundMatchersByCapture: Array<{
+  caseId: string;
+  labels: readonly string[];
+  pattern: RegExp;
+}> = [
+  {
+    caseId: "native-pattern-downloaded-webp",
+    labels: ["picker"],
+    pattern: /com\.android\.providers\.media\.module|PhotoPickerActivity|photopicker/i,
+  },
+  {
+    caseId: "native-export-share-sheets",
+    labels: ["inventory-share-sheet", "backup-share-sheet", "pattern-share-sheet"],
+    pattern: /com\.android\.intentresolver|ChooserActivity|ResolverActivity|ShareSheet|sharesheet/i,
+  },
+];
+const artifactStemLabel = (caseId: string, artifactStemPath: string) => {
+  const stem = path.basename(artifactStemPath);
+  if (caseId === "human-visual-review" && stem.startsWith("native-visual-review-")) {
+    return stem;
+  }
+  const prefix = `${caseId}-`;
+  return stem.startsWith(prefix) ? stem.slice(prefix.length) : "";
+};
+const foregroundMatchesExpectedUi = (caseId: string, label: string, focusText: string, activityText: string) => {
+  if (focusText.includes("com.anonymous.bead_count") || activityText.includes("com.anonymous.bead_count")) {
+    return true;
+  }
+  const matcher = externalForegroundMatchersByCapture.find((item) => item.caseId === caseId && item.labels.includes(label));
+  return Boolean(matcher?.pattern.test(`${focusText}\n${activityText}`));
+};
 const captureCommandExpectedArtifacts = (command: string) => {
   const caseId = captureCommandCaseId(command);
   const label = captureCommandLabel(command);
@@ -797,9 +828,10 @@ const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, 
   assert(/dumpsys\s+activity\s+top/.test(activityText), `${caseId} foreground activity evidence must include dumpsys activity top command`);
   assert(/exitCode=0/.test(focusText), `${caseId} foreground focus evidence must include successful exitCode`);
   assert(/exitCode=0/.test(activityText), `${caseId} foreground activity evidence must include successful exitCode`);
+  const label = artifactStemLabel(caseId, artifactStemPath);
   assert(
-    focusText.includes("com.anonymous.bead_count") || activityText.includes("com.anonymous.bead_count"),
-    `${caseId} foreground evidence must show com.anonymous.bead_count in focus or top activity for ${artifactStemPath}`,
+    foregroundMatchesExpectedUi(caseId, label, focusText, activityText),
+    `${caseId} foreground evidence must show com.anonymous.bead_count or the allowed system UI in focus or top activity for ${artifactStemPath}`,
   );
   const focusSerial = focusText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+window\b/)?.[1];
   const activitySerial = activityText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+activity\s+top\b/)?.[1];

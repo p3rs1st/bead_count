@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:43:49.966Z",
+  "generatedAt": "2026-08-04T19:54:53.218Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -28,7 +28,7 @@
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de",
+    "value": "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694",
     "files": [
       "App.tsx",
       "app.json",
@@ -47,7 +47,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de",
+      "value": "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694",
       "files": [
         "App.tsx",
         "app.json",
@@ -68,8 +68,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "busy",
+  "selectedCaseId": "native-pattern-downloaded-webp",
+  "captureLabel": "picker",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -98,10 +98,10 @@
   "app": {
     "packageName": "com.anonymous.bead_count",
     "packageInstalled": true,
-    "mainActivityForeground": true,
+    "mainActivityForeground": false,
     "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt"
+      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
+      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt"
     ]
   },
   "commandExamples": {
@@ -175,46 +175,44 @@
   },
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+    "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "captured",
+  "status": "blocked",
   "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-    "present": true,
-    "bytes": 377609,
-    "validPng": true,
-    "width": 1240,
-    "height": 2772
+    "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
+    "present": false,
+    "bytes": 0,
+    "validPng": false
   },
   "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+    "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
     "present": true,
-    "bytes": 27033,
+    "bytes": 47534,
     "validXml": true,
-    "nodeCount": 76,
-    "textLikeAttributeCount": 67
+    "nodeCount": 127,
+    "textLikeAttributeCount": 73
   },
   "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
+    "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-gfxinfo.txt",
     "present": true,
-    "bytes": 3319,
+    "bytes": 3298,
     "nonblank": true
   },
   "assessment": {
-    "captureReady": true,
-    "result": "native_case_evidence_captured_manual_result_still_required",
-    "reason": "Captured current-device evidence for native-pattern-generated-grid. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
+    "captureReady": false,
+    "result": "adb_device_online_but_app_not_foreground_for_case_capture",
+    "reason": "A native target is online (10.90.213.83:33689) and com.anonymous.bead_count is installed, but the app is not foregrounded for native-pattern-downloaded-webp capture."
   }
 }
