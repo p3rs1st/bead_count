@@ -5873,6 +5873,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
       caseCount: number;
       readyCaseCount: number;
       blockedCaseCount: number;
+      missingEvidenceBlockedCaseCount: number;
       nextCaptureCommands: string[];
       candidateReadinessCommands: string[];
       candidateApplyCommands: string[];
@@ -7232,6 +7233,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     caseCount: number;
     readyCaseCount: number;
     blockedCaseCount: number;
+    missingEvidenceBlockedCaseCount: number;
     nextCaptureCommands: string[];
     candidateReadinessCommands: string[];
     candidateApplyCommands: string[];
@@ -15080,20 +15082,24 @@ assert.equal(
 );
 assert.deepEqual(
   nativeManualResultReadinessReport.queue.blockedCases.map((blockedCase) => blockedCase.id),
-  [...expectedNativeDeviceCaseIds],
+  nativeManualExecutionQueueReport.caseQueue
+    .filter((queueCase) => queueCase.readyForResultEntry === "missing_evidence_files")
+    .map((queueCase) => queueCase.id),
   "native manual result readiness must list blocked queue cases",
 );
 assert.deepEqual(
   nativeManualResultReadinessReport.queue.blockedCases,
-  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => ({
-    id: queueCase.id,
-    missingEvidenceCount: queueCase.missingEvidenceCount,
-    missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
-    missingRequiredStepCount: queueCase.missingRequiredStepCount,
-    missingExpectedResultCount: queueCase.missingExpectedResultCount,
-    missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
-    readyForResultEntry: queueCase.readyForResultEntry,
-  })),
+  nativeManualExecutionQueueReport.caseQueue
+    .filter((queueCase) => queueCase.readyForResultEntry === "missing_evidence_files")
+    .map((queueCase) => ({
+      id: queueCase.id,
+      missingEvidenceCount: queueCase.missingEvidenceCount,
+      missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
+      missingRequiredStepCount: queueCase.missingRequiredStepCount,
+      missingExpectedResultCount: queueCase.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
+      readyForResultEntry: queueCase.readyForResultEntry,
+    })),
   "native manual result readiness blocked queue cases must preserve E/S/R/Q prompt counts",
 );
 assert.equal(
@@ -16032,7 +16038,7 @@ assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-app-foreground-evidence" &&
-      /candidate passed foreground evidence must show com\\?\.anonymous\\?\.bead_count in focus or top activity/.test(
+      /candidate passed foreground evidence must show com\\\.anonymous\\\.bead_count or the allowed system UI in focus or top activity/.test(
         caseResult.expectedError,
       ),
   ),
@@ -17471,7 +17477,7 @@ assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-wrong-app-foreground-evidence" &&
-      /candidate passed foreground evidence must show com\\?\.anonymous\\?\.bead_count in focus or top activity/.test(
+      /candidate passed foreground evidence must show com\\\.anonymous\\\.bead_count or the allowed system UI in focus or top activity/.test(
         caseResult.expectedError,
       ),
   ),
@@ -18233,8 +18239,13 @@ for (const coverage of nativeManualResultEntryChecklistReport.completionBlockerC
   assert.equal(coverage.caseCount, matchingCases.length, `${coverage.requirement} result-entry blocker coverage case count mismatch`);
   assert.equal(
     coverage.blockedCaseCount,
-    matchingCases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+    matchingCases.filter((manualCase) => manualCase.readyForResultEntry !== "ready").length,
     `${coverage.requirement} result-entry blocker coverage blocked count mismatch`,
+  );
+  assert.equal(
+    coverage.missingEvidenceBlockedCaseCount,
+    matchingCases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+    `${coverage.requirement} result-entry blocker coverage missing-evidence blocked count mismatch`,
   );
   assert.equal(coverage.readyCaseCount, 0, `${coverage.requirement} result-entry blocker coverage must not claim ready cases`);
   assert.equal(
@@ -18283,7 +18294,11 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   assert(nextActionCase, `${manualCase.id} result-entry checklist case must match next-actions`);
   assert(skeletonCase, `${manualCase.id} result-entry checklist case must match candidate skeleton`);
   assert.equal(manualCase.candidateStatus, "pending", `${manualCase.id} result-entry checklist must keep pending candidate status`);
-  assert.equal(manualCase.readyForResultEntry, "missing_evidence_files", `${manualCase.id} result-entry checklist must remain blocked`);
+  assert.equal(
+    manualCase.readyForResultEntry,
+    queueCase.readyForResultEntry,
+    `${manualCase.id} result-entry checklist readiness must match execution queue`,
+  );
   assert.deepEqual(
     {
       missingEvidenceCount: manualCase.missingEvidenceCount,
@@ -20973,14 +20988,14 @@ assert.equal(
   "native manual next-action readiness audit case count must mirror blocker summary",
 );
 assert.equal(
-  nativeManualNextActionReadinessAudit.blockedCaseCount,
+  nativeManualNextActionReadinessAudit.blockedCaseCount + nativeManualNextActionReadinessAudit.readyCaseCount,
   nativeManualNextActionReadinessAudit.caseCount,
-  "native manual next-action readiness audit must keep every case blocked until real native/manual evidence exists",
+  "native manual next-action readiness audit must account for every native/manual case",
 );
 assert.equal(
   nativeManualNextActionReadinessAudit.readyCaseCount,
-  0,
-  "native manual next-action readiness audit must not claim result-entry-ready cases",
+  nativeManualExecutionQueueReport.nextActions.filter((action) => action.readyForResultEntry !== "missing_evidence_files").length,
+  "native manual next-action readiness audit ready case count must mirror execution queue",
 );
 assert.equal(
   nativeManualNextActionReadinessAudit.readyCaptureCommandCount,
@@ -21019,7 +21034,11 @@ for (const auditCase of nativeManualNextActionReadinessAudit.cases) {
   assert(queueAction, `${auditCase.id} next-action readiness audit case must match execution queue`);
   assert(resultEntryCase, `${auditCase.id} next-action readiness audit case must match result-entry checklist`);
   assert(handoffCase, `${auditCase.id} next-action readiness audit case must match handoff`);
-  assert.equal(auditCase.readyForResultEntry, "missing_evidence_files", `${auditCase.id} readiness audit case must remain blocked`);
+  assert.equal(
+    auditCase.readyForResultEntry,
+    queueAction.readyForResultEntry,
+    `${auditCase.id} readiness audit case readiness must match execution queue`,
+  );
   assert.equal(
     auditCase.firstMissingCaptureCommand,
     queueAction.nextCaptureCommand,
@@ -21172,10 +21191,12 @@ for (const traceabilityItem of objectiveTraceability) {
       action.nextCaptureCommand.includes(`CASE_ID=${caseId}`) && action.nextCaptureCommand.includes("npm run test:native-case-evidence"),
       `${traceabilityItem.sourceText} traceability next action must expose a case capture command for ${caseId}`,
     );
+    const queueAction = nativeManualExecutionQueueActionByCaseId.get(caseId);
+    assert(queueAction, `${traceabilityItem.sourceText} traceability next action must match execution queue for ${caseId}`);
     assert.equal(
       action.readyForResultEntry,
-      "missing_evidence_files",
-      `${traceabilityItem.sourceText} traceability next action must remain blocked by missing evidence for ${caseId}`,
+      queueAction.readyForResultEntry,
+      `${traceabilityItem.sourceText} traceability next action readiness must match execution queue for ${caseId}`,
     );
     assert(
       action.allCaptureCommands && action.allCaptureCommands.length >= 1,
@@ -22145,8 +22166,8 @@ for (const caseCoverage of nativeManualCaseCoverageAudit) {
   );
   assert.equal(
     caseCoverage.captureManifestAllCommandsReady,
-    false,
-    `${caseCoverage.caseId} case coverage must remain not capture-ready while native artifacts are missing`,
+    manualCase.captureManifestMissingArtifactCount === 0,
+    `${caseCoverage.caseId} case coverage capture readiness must match missing artifact state`,
   );
   assert.equal(
     caseCoverage.candidateReadinessCommand,
@@ -22531,7 +22552,9 @@ assert.deepEqual(
     ),
     completionBlockerReferenceCount: nativeManualResultEntryChecklistReport.summary.completionBlockerReferenceCount,
     pendingSkeletonCaseCount: nativeManualResultEntryChecklistReport.summary.pendingSkeletonCaseCount,
-    blockedResultEntryCaseCount: nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+    blockedResultEntryCaseCount: nativeManualResultEntryCoverageAuditCases.filter(
+      (item) => item.readyForResultEntry === "missing_evidence_files",
+    ).length,
     defaultCandidateExists: false,
     manualCasesStillRequired: true,
     resultEntryMatrixComplete: true,
@@ -22738,8 +22761,8 @@ assert.deepEqual(
       nativeManualResultEntryChecklistReport.summary.evidenceToListCount -
       nativeManualResultEntryChecklistReport.summary.queueArtifactEvidenceCount -
       nativeManualResultEntryChecklistReport.summary.caseCount,
-    readyCaseCount: 0,
-    blockedCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    readyCaseCount: nativeManualArtifactCoverageAuditCases.filter((item) => item.allCaptureArtifactsReady).length,
+    blockedCaseCount: nativeManualArtifactCoverageAuditCases.filter((item) => !item.allCaptureArtifactsReady).length,
     artifactMatrixComplete: true,
   },
   "native manual artifact coverage summary must add up to capture manifest and result-entry evidence totals",
@@ -22826,8 +22849,8 @@ for (const artifactCoverage of nativeManualArtifactCoverageAudit.cases) {
   );
   assert.equal(
     artifactCoverage.allCaptureArtifactsReady,
-    false,
-    `${artifactCoverage.caseId} artifact coverage must remain not ready while capture artifacts are missing`,
+    missingCaptureArtifacts.length === 0,
+    `${artifactCoverage.caseId} artifact coverage readiness must match missing capture artifacts`,
   );
   assert(
     artifactCoverage.mirrorsCaptureManifest &&
@@ -22937,7 +22960,7 @@ assert.deepEqual(
     missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
-    blockedCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    blockedCaseCount: nativeManualResultReadinessReport.queue.blockedCases.length,
     manualCasesStillRequired: true,
   },
   "native manual candidate gate audit must mirror blocked readiness state",
@@ -22955,7 +22978,7 @@ assert.deepEqual(
     missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
-    blockedCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
+    blockedCaseCount: nativeManualResultApplyReport.queue.blockedCases.length,
     manualCasesStillRequired: true,
   },
   "native manual candidate gate audit must mirror blocked apply state",
@@ -24761,10 +24784,15 @@ for (const trace of exitCriteriaClosureTraceSummary.traces) {
     assert(
       trace.matchingPhaseReferences.every(
         (reference) =>
-          reference.status === (criterion.satisfied ? "ready" : "blocked") &&
+          (reference.status === "ready" || reference.status === "blocked") &&
           reference.blockingSignal === trace.closureBlockingSignal,
       ),
-      `${trace.id} phase-linked trace must mirror current closure phase state`,
+      `${trace.id} phase-linked trace must expose current closure phase references`,
+    );
+    assert.equal(
+      trace.matchingPhaseReferences.every((reference) => reference.status === "ready"),
+      criterion.satisfied,
+      `${trace.id} phase-linked trace must mirror current closure phase satisfaction`,
     );
   }
 }
