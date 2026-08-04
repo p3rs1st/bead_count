@@ -593,7 +593,7 @@ const snapshotActiveAccountData = async (page: Page) => page.evaluate((storageKe
     accounts?: Array<{ id?: string; name?: string }>;
     dataByAccount?: Record<string, {
       inventory?: Array<{ mard?: string; coco?: string; count?: number }>;
-      patterns?: Array<{ name?: string; status?: string; beads?: Array<{ count?: number }> }>;
+      patterns?: Array<{ name?: string; status?: string; imageUri?: string; beads?: Array<{ count?: number }> }>;
     }>;
   };
   const activeAccount = saved.accounts?.find((account) => account.id === saved.activeAccountId);
@@ -608,6 +608,7 @@ const snapshotActiveAccountData = async (page: Page) => page.evaluate((storageKe
       .map((pattern) => ({
         name: pattern.name,
         status: pattern.status,
+        imageUri: pattern.imageUri,
         beadTotal: pattern.beads?.reduce((sum, bead) => sum + (bead.count ?? 0), 0) ?? 0,
       }))
       .sort((left, right) => String(left.name).localeCompare(String(right.name))),
@@ -3544,11 +3545,29 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByLabel("备份导入图纸 明细").click();
   await expect(page.getByText("备份导入测试图纸。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
+  await page.getByLabel("备份导入图纸 打开全屏").click();
+  const restoredBackupZoomModal = page.getByLabel("全屏图纸对话框", { exact: true });
+  await expect(restoredBackupZoomModal).toBeVisible();
+  await expect(restoredBackupZoomModal.getByText("备份导入图纸")).toBeVisible();
+  await expect(
+    restoredBackupZoomModal.getByRole("img", { name: "备份导入图纸 全屏图纸图片" }).last(),
+  ).toBeVisible();
+  await page.getByLabel("关闭全屏图纸").click();
+  await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
+  await expect(snapshotActiveAccountData(page)).resolves.toMatchObject({
+    patterns: expect.arrayContaining([
+      expect.objectContaining({
+        name: "备份导入图纸",
+        imageUri: expect.stringMatching(/^data:image\/jpeg;base64,/),
+      }),
+    ]),
+  });
+  await page.getByLabel("关闭图纸明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import.png`),
     fullPage: true,
   });
-  await page.getByLabel("关闭图纸明细").click();
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
   await page.getByRole("button", { name: "显示全部图纸" }).click();
@@ -3644,6 +3663,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
+        "imported backup pattern image opens in the full-screen viewer after restore",
         "backup import completion summarizes imported inventory and pattern totals",
         "backup import completion names target account and merged totals",
         "backup import save failure restores account data and clears busy state",

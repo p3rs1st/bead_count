@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-04T14:01:25.433Z",
+  "generatedAt": "2026-08-04T14:27:53.104Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "139f1e874efa8f3380f158fc84c81125465d83efc4de0074ab803668a36a5226"
+      "sha256": "24f47a218bd4c2b06501362dfefc85f9c15a4ac64da727f1ee0b07c5706c012f"
     },
     {
       "file": "App.tsx",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7041b024ab1a1ed5a6d713232665d61b683213a4f6927ba58cf761e160294c29"
+      "sha256": "ce0c0f8865621d68d3fc0435d88ff140fd4322af5a49f0068cece4c55cda42e1"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1059,
+    "sourceCheckCount": 1060,
     "reportReferenceCount": 104,
-    "checkedItemCount": 422
+    "checkedItemCount": 423
   },
   "contracts": [
     {
@@ -386,7 +386,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 50,
+      "sourceCheckCount": 51,
       "reportEvidence": [
         {
           "reports": [
@@ -398,6 +398,7 @@
             "backup zip fixture imports into the active account",
             "imported inventory merges with existing active-account inventory",
             "imported pattern and image record appear in pattern management",
+            "imported backup pattern image opens in the full-screen viewer after restore",
             "backup import completion names target account and merged totals",
             "backup import save failure restores account data and clears busy state",
             "backup import save failure preserves active account data snapshot",

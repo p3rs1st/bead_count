@@ -3985,6 +3985,7 @@ const expectedFeatureEntryEvidence = [
       "backup zip fixture imports into the active account",
       "imported inventory merges with existing active-account inventory",
       "imported pattern and image record appear in pattern management",
+      "imported backup pattern image opens in the full-screen viewer after restore",
       "backup import completion summarizes imported inventory and pattern totals",
       "backup import completion names target account and merged totals",
       "backup import save failure restores account data and clears busy state",
@@ -4079,10 +4080,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 50,
+    sourceCheckCount: 51,
     reportEvidenceCount: 3,
     reportCount: 6,
-    checkedItemCount: 32,
+    checkedItemCount: 33,
   },
   {
     id: "export-and-pattern-action-feedback",
