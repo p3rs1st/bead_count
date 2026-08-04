@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T16:49:42.482Z",
+  "generatedAt": "2026-08-04T17:10:03.596Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "c501469ed8d80b30320ad2cce1b31c44611153492199066bda78055d0c50e5e1"
+      "sha256": "be8c8ac4fe89206581445e0eca771f43f71a7246055ff965b20925960afd89e1"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -46,10 +46,10 @@
       "sha256": "774e8ddb894e340fbe8eb35ac947f72347dab6d0bc1eaa630f96d487f8bf9ef4"
     }
   ],
-  "passed": true,
-  "status": "not_requested",
+  "passed": false,
+  "status": "rejected",
   "applied": false,
-  "candidate": null,
+  "candidate": "docs/test-cases/.tmp-native-result-apply-negative/blocked-by-capture-manifest-candidate.json",
   "target": "docs/test-cases/manual-native-results.json",
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
@@ -87,12 +87,12 @@
     "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "queue": {
-    "status": "missing_native_manual_evidence",
+    "status": "ready_for_result_entry",
     "caseCount": 8,
-    "missingEvidence": 230,
-    "missingRequiredEvidence": 54,
-    "missingRequiredSteps": 46,
-    "missingExpectedResults": 38,
+    "missingEvidence": 0,
+    "missingRequiredEvidence": 0,
+    "missingRequiredSteps": 0,
+    "missingExpectedResults": 0,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "nextActionCount": 8,
@@ -103,15 +103,8 @@
     "captureManifestMissingArtifactCount": 222,
     "queueCaptureManifestComplete": false,
     "currentCaptureArtifactCount": 222,
-    "currentMissingCaptureArtifactCount": 222,
+    "currentMissingCaptureArtifactCount": 215,
     "currentMissingCaptureArtifacts": [
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
       "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
       "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
       "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
@@ -330,80 +323,7 @@
     ],
     "queueCurrentCaptureArtifactsComplete": false,
     "queueEvidenceComplete": false,
-    "blockedCases": [
-      {
-        "id": "native-pattern-generated-grid",
-        "missingEvidenceCount": 15,
-        "missingRequiredEvidenceCount": 4,
-        "missingRequiredStepCount": 4,
-        "missingExpectedResultCount": 4,
-        "missingRequiredOutcomeNoteCount": 4,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-pattern-downloaded-webp",
-        "missingEvidenceCount": 15,
-        "missingRequiredEvidenceCount": 5,
-        "missingRequiredStepCount": 4,
-        "missingExpectedResultCount": 3,
-        "missingRequiredOutcomeNoteCount": 4,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-excel-import",
-        "missingEvidenceCount": 29,
-        "missingRequiredEvidenceCount": 6,
-        "missingRequiredStepCount": 8,
-        "missingExpectedResultCount": 6,
-        "missingRequiredOutcomeNoteCount": 7,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-backup-import",
-        "missingEvidenceCount": 64,
-        "missingRequiredEvidenceCount": 11,
-        "missingRequiredStepCount": 12,
-        "missingExpectedResultCount": 12,
-        "missingRequiredOutcomeNoteCount": 14,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-export-share-sheets",
-        "missingEvidenceCount": 29,
-        "missingRequiredEvidenceCount": 6,
-        "missingRequiredStepCount": 5,
-        "missingExpectedResultCount": 3,
-        "missingRequiredOutcomeNoteCount": 5,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-runtime-responsiveness",
-        "missingEvidenceCount": 25,
-        "missingRequiredEvidenceCount": 8,
-        "missingRequiredStepCount": 4,
-        "missingExpectedResultCount": 4,
-        "missingRequiredOutcomeNoteCount": 3,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-zoom-gesture",
-        "missingEvidenceCount": 29,
-        "missingRequiredEvidenceCount": 6,
-        "missingRequiredStepCount": 5,
-        "missingExpectedResultCount": 3,
-        "missingRequiredOutcomeNoteCount": 4,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "human-visual-review",
-        "missingEvidenceCount": 24,
-        "missingRequiredEvidenceCount": 8,
-        "missingRequiredStepCount": 4,
-        "missingExpectedResultCount": 3,
-        "missingRequiredOutcomeNoteCount": 3,
-        "readyForResultEntry": "missing_evidence_files"
-      }
-    ],
+    "blockedCases": [],
     "manualCasesStillRequired": true
   },
   "resultEntryCompletionBoundary": {
@@ -418,6 +338,7 @@
   },
   "validationCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+  "rejectionReason": "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts",
   "rolledBack": false,
   "validationStdoutTail": [],
   "validationStderrTail": [],

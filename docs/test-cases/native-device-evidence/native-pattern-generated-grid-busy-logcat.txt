@@ -1,0 +1,22 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+exitCode=0
+signal=null
+
+stdout:
+08-05 01:07:25.812 20319 31399 I ReactNativeJS: Running "main"
+08-05 01:07:25.863 20319 31399 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
+08-05 01:07:25.937 20319 20319 I Quality : Skipped: false 1 cost 9.731539 refreshRate 8313000 bit true processName com.anonymous.bead_count
+08-05 01:07:25.939 20319 20319 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x5c7d93e,currentBufferRatio=1.0,desiredRatio=1.0
+08-05 01:07:25.962 20319 20319 I Quality : Skipped: false 2 cost 18.291424 refreshRate 8313000 bit true processName com.anonymous.bead_count
+08-05 01:07:25.989 10453 10754 I Qsb-DBManager: call update:com.anonymous.bead_count
+08-05 01:07:26.615 10453 10754 I Qsb-FtsSearchAppManager: callWhenPackageAdd:com.anonymous.bead_count
+08-05 01:07:30.222  6533 31321 W yAF.TPLog.FrameworkUpdateListener: [com.anonymous.bead_count] removed. Stop sending intent
+08-05 01:07:30.950 20319 20319 I Quality : Skipped: true 1 cost 10.214012 refreshRate 8312837 bit true processName com.anonymous.bead_count
+08-05 01:07:31.917 31507 31507 I AndroidRuntime: Using default boot image
+08-05 01:07:31.917 31507 31507 I AndroidRuntime: Leaving lock profiling enabled
+08-05 01:07:33.038 20319 20319 I Quality : Skipped: true 2 cost 19.001127 refreshRate 8316628 bit true processName com.anonymous.bead_count
+08-05 01:07:33.113 31507 31507 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@145da; boundsInParent: Rect(0, 0 - 1128, 76); boundsInScreen: Rect(56, 2784 - 1184, 2503); boundsInWindow: Rect(56, 2784 - 1184, 2503); packageName: com.anonymous.bead_count; className: android.widget.TextView; text: 当前库存; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+08-05 01:07:33.118 31507 31507 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1499b; boundsInParent: Rect(0, 0 - 1128, 66); boundsInScreen: Rect(56, 2902 - 1184, 2503); boundsInWindow: Rect(56, 2902 - 1184, 2503); packageName: com.anonymous.bead_count; className: android.widget.TextView; text: 还没有库存记录。; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+
+stderr:
+

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T16:50:47.319Z",
+  "generatedAt": "2026-08-04T17:08:57.595Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -19,58 +19,58 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "c501469ed8d80b30320ad2cce1b31c44611153492199066bda78055d0c50e5e1"
+      "sha256": "be8c8ac4fe89206581445e0eca771f43f71a7246055ff965b20925960afd89e1"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "c2338657591bdca6edb54106196d2b68fcf27d250cedcd30de5454b19a9d67ab"
+      "sha256": "6ed69a68a2f6fb656745513990ec976ea9a01fd89bb15390696afc12bc521380"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "1f86d4455513cf09304bd9c1c3e28f47959728b0094690d8c98acb91b354ce58"
+      "sha256": "994669d3f61733fe2cd7315d0ec56c996961498b287a578c495e82d060da8f9e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "74b28858c4e6d4f2611c28cce7bee338732873b8d6d4bb7ef2fbd98b5243df40"
+      "sha256": "45ca46bdf30075bcba42176e899c349266a16779d6c3a295a8ebdc3be7317af5"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "ed1e0f5a8968ed3dcd505233cf997e3d863d9e8866604ba0a03357abc2b25d5d"
+      "sha256": "974fe83ceadc50a1b12fc7ff67d54dd90807af5f3e2bc10a2f088845ba9b85b6"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "ef12c602d9c5e6e11b6707d6dc207c86b76ee67d8f8482030ac7f35126fc0ff0"
+      "sha256": "bed3a015f381938fbc8193b91d86b7a8f82a49ec117ebe813ded32dbb69dd2b9"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b14fc3174b5e49371978f839567664a828bfc3d513565b667256afa3de9e4cb4"
+      "sha256": "a03799230f1b6119d7b575a48b366ae42c526f18492cec7a3ab16b5eee63b621"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "28800e5921ba8ae25f526daf18cd4603f95030e90759f9f0d01fde242b882721"
+      "sha256": "d4c290360e69e430c96310533e3c6ce85097298c8aaf812a8a68d7f98625f29a"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "1cad08cc30a4fa47d1f11dbb53986cc08a22fcc881bbdf889863f6448c575cf9"
+      "sha256": "6d15803d6bb9b44425dee79db6d2f8041fd9d76bf71c0cc9fad8b034b0f5785d"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "da2bb18fa9551eaaa39776a3e7368f92376a1d4769cd574dce9987fda816451d"
+      "sha256": "56281158cded2945446496f4a75366bc5481356e97405c3ccf15a411be528ece"
     }
   ],
   "passed": true,
-  "status": "blocked_no_adb_device",
+  "status": "ready_for_native_manual_capture",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "adb": {
     "command": "adb devices -l",
@@ -79,11 +79,18 @@
     "exitCode": 0,
     "signal": null,
     "stdoutTail": [
-      "List of devices attached"
+      "List of devices attached",
+      "10.90.213.83:33689     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:12"
     ],
     "stderrTail": [],
-    "devices": [],
-    "onlineDeviceCount": 0,
+    "devices": [
+      {
+        "serial": "10.90.213.83:33689",
+        "state": "device",
+        "raw": "10.90.213.83:33689     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:12"
+      }
+    ],
+    "onlineDeviceCount": 1,
     "reportCountsAligned": true
   },
   "gates": {
@@ -537,21 +544,21 @@
       "captureCommandCount": 31,
       "missingEvidence": 230,
       "rerunGate": {
-        "status": "blocked_until_new_native_target_signal",
-        "shouldRepeatBlockedNativeAttempts": false,
-        "hasOnlineAdbDevice": false,
+        "status": "native_target_signal_available",
+        "shouldRepeatBlockedNativeAttempts": true,
+        "hasOnlineAdbDevice": true,
         "hasHardwareAcceleratedEmulator": false,
         "acceptableNewSignals": [
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
-        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
       }
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "c2338657591bdca6edb54106196d2b68fcf27d250cedcd30de5454b19a9d67ab",
+      "sha256": "6ed69a68a2f6fb656745513990ec976ea9a01fd89bb15390696afc12bc521380",
       "lineCount": 413,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
@@ -582,16 +589,16 @@
       "captureCommandCount": 31,
       "finalizationCommandCount": 9,
       "rerunGate": {
-        "status": "blocked_until_new_native_target_signal",
-        "shouldRepeatBlockedNativeAttempts": false,
-        "hasOnlineAdbDevice": false,
+        "status": "native_target_signal_available",
+        "shouldRepeatBlockedNativeAttempts": true,
+        "hasOnlineAdbDevice": true,
         "hasHardwareAcceleratedEmulator": false,
         "acceptableNewSignals": [
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
-        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
       },
       "resultEntrySummary": {
         "status": "missing_native_manual_evidence",
@@ -651,21 +658,21 @@
       }
     },
     "fixtureStaging": {
-      "status": "blocked",
-      "fixturesReadyOnDevice": false,
-      "result": "no_adb_device_online_for_native_fixture_staging"
+      "status": "staged",
+      "fixturesReadyOnDevice": true,
+      "result": "native_fixtures_staged_to_device"
     },
     "appLaunchPrep": {
-      "status": "blocked",
-      "launchReady": false,
-      "packageInstalled": false,
-      "mainActivityForeground": false,
-      "result": "no_adb_device_online_for_native_app_launch"
+      "status": "launched",
+      "launchReady": true,
+      "packageInstalled": true,
+      "mainActivityForeground": true,
+      "result": "native_app_installed_and_foregrounded_manual_cases_still_required"
     },
     "deviceEvidence": {
-      "status": "blocked",
-      "deviceEvidenceReady": false,
-      "result": "no_adb_device_online_for_native_device_evidence",
+      "status": "evidence_collected",
+      "deviceEvidenceReady": true,
+      "result": "native_device_evidence_collected_manual_cases_still_required",
       "appSourceFingerprint": {
         "algorithm": "sha256",
         "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
@@ -693,7 +700,7 @@
       "topLevelTempEntries": []
     }
   },
-  "nextAction": "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture.",
+  "nextAction": "Use the generated session shell with matching NATIVE_SESSION_PHASE and RUN_NATIVE_SESSION gates, then fill and validate a completed manual result candidate.",
   "assertions": [
     "device session preflight records current adb online-device state",
     "device session preflight preserves the native rerun gate from the generated session plan",

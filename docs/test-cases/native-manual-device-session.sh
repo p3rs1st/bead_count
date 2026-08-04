@@ -153,17 +153,17 @@ require_all_phase_finalization_confirmation() {
 
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
-  echo "Current online adb devices: 0"
+  echo "Current online adb devices: 1"
   echo "Missing evidence files: 230"
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
   echo "Current app source fingerprint (sha256): cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143"
   echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
-  echo "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked"
-  echo "Native rerun gate: blocked_until_new_native_target_signal"
-  echo "Repeat blocked native attempts: false"
-  echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  echo "Device-readiness blockers: device_evidence=evidence_collected, fixture_staging=staged, app_launch=launched"
+  echo "Native rerun gate: native_target_signal_available"
+  echo "Repeat blocked native attempts: true"
+  echo "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted."
   echo "Acceptable new native target signals:"
   echo '- An adb device reports state=device and can launch the app UI.'
   echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.'
