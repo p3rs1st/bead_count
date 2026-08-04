@@ -442,7 +442,8 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     ]),
     "",
     "Reviewed evidence files:",
-    "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "- TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.",
+    ...resultEntry.evidenceToList.map((artifact) => `- TODO: review ${artifact}`),
     "",
     "Completion blockers covered when passed:",
     ...completionBlockersCoveredWhenPassed.map((requirement) => `- ${requirement}`),
@@ -1178,6 +1179,10 @@ for (const caseId of manualCaseIds) {
   assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} notes template must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${caseId} notes template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${caseId} notes template must include reviewed evidence section`);
+  assert(
+    templateText.includes("readiness only accepts non-TODO reviewed evidence paths"),
+    `${caseId} notes template must explain that reviewed evidence TODO paths are prompts only`,
+  );
   assert(templateText.includes("ISO timestamp"), `${caseId} notes template must request an ISO-like execution timestamp`);
   assert(templateText.includes("Android OS version"), `${caseId} notes template must request native OS version`);
   assert(templateText.includes("SDK level"), `${caseId} notes template must request native SDK level`);

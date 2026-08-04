@@ -208,6 +208,24 @@ const extractListAfterLine = (templateText: string, marker: string) => {
 
   return values;
 };
+const extractReviewedEvidenceTodoPaths = (templateText: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line === "Reviewed evidence files:");
+  assert.notEqual(markerIndex, -1, "template must include reviewed evidence files marker");
+
+  const values: string[] = [];
+  for (const line of lines.slice(markerIndex + 1)) {
+    if (line === "" || (!line.startsWith("- ") && !line.startsWith("  - "))) {
+      break;
+    }
+    const match = line.match(/^- TODO: review (docs\/test-cases\/\S+)$/);
+    if (match?.[1]) {
+      values.push(match[1]);
+    }
+  }
+
+  return values;
+};
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -298,6 +316,10 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes(`${manualCase.id}-notes.txt`), `${manualCase.id} notes template must point to the canonical passed notes file`);
   assert(templateText.includes("Evidence reviewed:"), `${manualCase.id} notes template must include evidence reviewed guidance`);
   assert(templateText.includes("Reviewed evidence files:"), `${manualCase.id} notes template must include reviewed evidence guidance`);
+  assert(
+    templateText.includes("readiness only accepts non-TODO reviewed evidence paths"),
+    `${manualCase.id} notes template must keep reviewed evidence TODO prompts out of readiness evidence parsing`,
+  );
   assert(
     templateText.includes("Completion blockers covered when passed:"),
     `${manualCase.id} notes template must include completion blocker coverage guidance`,
@@ -441,6 +463,11 @@ const caseResults = requiredCases.map((manualCase) => {
     `${manualCase.id} result guidance candidate evidence must match the execution queue`,
   );
   assert.deepEqual(
+    extractReviewedEvidenceTodoPaths(templateText),
+    queueCase.resultEntry.evidenceToList,
+    `${manualCase.id} reviewed evidence TODO prompts must match candidate evidence files`,
+  );
+  assert.deepEqual(
     extractIndentedListAfterLine(templateText, "- Queue artifact evidence files:"),
     queueCase.resultEntry.queueArtifactEvidence,
     `${manualCase.id} result guidance queue artifacts must match the execution queue`,
@@ -522,6 +549,7 @@ const caseResults = requiredCases.map((manualCase) => {
     candidateReadinessCommand: queueCase.resultEntry.readinessCommand,
     candidateApplyCommand: queueCase.resultEntry.applyCommand,
     resultEntryEvidenceCount: queueCase.resultEntry.evidenceToList.length,
+    reviewedEvidenceTodoPromptCount: extractReviewedEvidenceTodoPaths(templateText).length,
     resultEntryQueueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
   };
 });
@@ -540,6 +568,7 @@ const totals = {
   expectedResultCount: caseResults.reduce((total, result) => total + result.expectedResultCount, 0),
   requiredOutcomeNoteCount: caseResults.reduce((total, result) => total + result.requiredOutcomeNoteCount, 0),
   resultEntryEvidenceCount: caseResults.reduce((total, result) => total + result.resultEntryEvidenceCount, 0),
+  reviewedEvidenceTodoPromptCount: caseResults.reduce((total, result) => total + result.reviewedEvidenceTodoPromptCount, 0),
   resultEntryQueueArtifactEvidenceCount: caseResults.reduce(
     (total, result) => total + result.resultEntryQueueArtifactEvidenceCount,
     0,

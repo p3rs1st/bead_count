@@ -686,6 +686,24 @@ const extractListAfterLine = (templateText: string, marker: string) => {
 
   return values;
 };
+const extractReviewedEvidenceTodoPaths = (templateText: string) => {
+  const lines = templateText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line === "Reviewed evidence files:");
+  assert.notEqual(markerIndex, -1, "template must include reviewed evidence files marker");
+
+  const values: string[] = [];
+  for (const line of lines.slice(markerIndex + 1)) {
+    if (line === "" || (!line.startsWith("- ") && !line.startsWith("  - "))) {
+      break;
+    }
+    const match = line.match(/^- TODO: review (docs\/test-cases\/\S+)$/);
+    if (match?.[1]) {
+      values.push(match[1]);
+    }
+  }
+
+  return values;
+};
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -7370,6 +7388,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     expectedResultCount: number;
     requiredOutcomeNoteCount: number;
     resultEntryEvidenceCount: number;
+    reviewedEvidenceTodoPromptCount: number;
     resultEntryQueueArtifactEvidenceCount: number;
   };
   cases: Array<{
@@ -7390,6 +7409,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     candidateReadinessCommand: string;
     candidateApplyCommand: string;
     resultEntryEvidenceCount: number;
+    reviewedEvidenceTodoPromptCount: number;
     resultEntryQueueArtifactEvidenceCount: number;
   }>;
   resultEntryCompletionBoundary: CompletionBoundary;
@@ -10736,6 +10756,11 @@ assert.equal(
   "native notes template report result-entry evidence total must match execution queue",
 );
 assert.equal(
+  nativeNotesTemplateReport.totals.reviewedEvidenceTodoPromptCount,
+  nativeNotesTemplateReport.totals.resultEntryEvidenceCount,
+  "native notes template report reviewed evidence TODO prompt total must match result-entry evidence total",
+);
+assert.equal(
   nativeNotesTemplateReport.totals.resultEntryQueueArtifactEvidenceCount,
   nativeManualExecutionQueueReport.caseQueue.reduce(
     (total, queueCase) => total + queueCase.resultEntry.queueArtifactEvidence.length,
@@ -10771,6 +10796,7 @@ assert.deepEqual(
     candidateReadinessCommand: templateCase.candidateReadinessCommand,
     candidateApplyCommand: templateCase.candidateApplyCommand,
     resultEntryEvidenceCount: templateCase.resultEntryEvidenceCount,
+    reviewedEvidenceTodoPromptCount: templateCase.reviewedEvidenceTodoPromptCount,
     resultEntryQueueArtifactEvidenceCount: templateCase.resultEntryQueueArtifactEvidenceCount,
   })),
   manualNativePlan.cases.map((manualCase) => ({
@@ -10805,6 +10831,9 @@ assert.deepEqual(
     candidateApplyCommand:
       nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry.applyCommand ?? "",
     resultEntryEvidenceCount:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry.evidenceToList
+        .length ?? 0,
+    reviewedEvidenceTodoPromptCount:
       nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry.evidenceToList
         .length ?? 0,
     resultEntryQueueArtifactEvidenceCount:
@@ -10906,6 +10935,20 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
     extractIndentedListAfterLine(templateText, "- Candidate evidence files:"),
     queueCase.resultEntry.evidenceToList,
     `${templateCase.id} native notes template candidate evidence files must match execution queue`,
+  );
+  assert(
+    templateText.includes("readiness only accepts non-TODO reviewed evidence paths"),
+    `${templateCase.id} native notes template must explain reviewed evidence TODO prompts are not accepted evidence`,
+  );
+  assert.deepEqual(
+    extractReviewedEvidenceTodoPaths(templateText),
+    queueCase.resultEntry.evidenceToList,
+    `${templateCase.id} native notes template reviewed evidence TODO prompts must match execution queue candidate evidence`,
+  );
+  assert.equal(
+    templateCase.reviewedEvidenceTodoPromptCount,
+    queueCase.resultEntry.evidenceToList.length,
+    `${templateCase.id} native notes template reviewed evidence TODO prompt count must match candidate evidence`,
   );
   assert.deepEqual(
     extractIndentedListAfterLine(templateText, "- Queue artifact evidence files:"),

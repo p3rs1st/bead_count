@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T10:09:11.041Z",
+  "generatedAt": "2026-08-04T10:18:49.072Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
-      "sha256": "817bc75ffea8be122d01d0b0bf8aa5f9f1159220f786b979ab0c3ffd055e6fd0"
+      "sha256": "ea1c11f972ff2dd62d50ca66ae4f207d7d50a066ae9dbbad3265cd98670a18f0"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "cd26d78df8db35d64debabce072464b59d27d7786218db167e5921b7f3455e48"
+      "sha256": "26b7a7fd412c05224bc50d5cf10b480e01225491cbef6891445f95bcc509f274"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -31,19 +31,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "7e2d76cfde9709f045ad76b095ca2a072d1316f8c236bb0255dc3a288d35aa34"
+      "sha256": "4d1b230269d469d45f577be8cbdc0e1e93a862852581f255bc7e411741804a28"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "bd9081328f27d68bca3f461184d1dcf5ad31e151c2e59f26a45f6f2cc504e3b2"
+      "sha256": "aa4ea515f01a557824291d7499529509852cdf95dc86c3b4b4376908a29d0164"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "f83fe058fecd2ca8f4bd74915d26442bd8e1e4a16cda7d9af5fe863d102516a1"
+      "sha256": "7c5a148cad53e313c3b9b1b7598d4b3d2412d5361dbcf477602afa5bd27387fe"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "4e9f941ce80b715a121398bf3e7f13a00c5754a471ade54292880dcb7f1c95a3"
+      "sha256": "c4ffec52cf3ee45ca9656ba5f91267f08a9c5ba3fa03bf35aac029481af46ce7"
     }
   ],
   "passed": true,
@@ -85,6 +85,7 @@
     "expectedResultCount": 38,
     "requiredOutcomeNoteCount": 44,
     "resultEntryEvidenceCount": 280,
+    "reviewedEvidenceTodoPromptCount": 280,
     "resultEntryQueueArtifactEvidenceCount": 222
   },
   "cases": [
@@ -106,6 +107,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 21,
+      "reviewedEvidenceTodoPromptCount": 21,
       "resultEntryQueueArtifactEvidenceCount": 14
     },
     {
@@ -126,6 +128,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 21,
+      "reviewedEvidenceTodoPromptCount": 21,
       "resultEntryQueueArtifactEvidenceCount": 14
     },
     {
@@ -146,6 +149,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 35,
+      "reviewedEvidenceTodoPromptCount": 35,
       "resultEntryQueueArtifactEvidenceCount": 28
     },
     {
@@ -166,6 +170,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 70,
+      "reviewedEvidenceTodoPromptCount": 70,
       "resultEntryQueueArtifactEvidenceCount": 63
     },
     {
@@ -186,6 +191,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 35,
+      "reviewedEvidenceTodoPromptCount": 35,
       "resultEntryQueueArtifactEvidenceCount": 28
     },
     {
@@ -206,6 +212,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 31,
+      "reviewedEvidenceTodoPromptCount": 31,
       "resultEntryQueueArtifactEvidenceCount": 24
     },
     {
@@ -226,6 +233,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 35,
+      "reviewedEvidenceTodoPromptCount": 35,
       "resultEntryQueueArtifactEvidenceCount": 28
     },
     {
@@ -246,6 +254,7 @@
       "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "resultEntryEvidenceCount": 32,
+      "reviewedEvidenceTodoPromptCount": 32,
       "resultEntryQueueArtifactEvidenceCount": 23
     }
   ],
