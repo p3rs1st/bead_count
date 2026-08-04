@@ -1675,6 +1675,9 @@ export default function App() {
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
   };
+  const clearErrorNoticeOnInputChange = () => {
+    setNotice((current) => current?.kind === 'error' ? null : current);
+  };
   const notifyActionBusy = () => {
     const label = busyRef.current || busy || '当前操作';
     notify('正在处理', `${label}进行中，请稍后再试。`, 'info');
@@ -2097,6 +2100,42 @@ export default function App() {
     setFocusedColorField((current) => current === field ? null : current);
   };
   const closeColorSuggestionMenu = () => setFocusedColorField(null);
+  const updateSingleDeltaInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setSingleDelta(value);
+  };
+  const updateBatchCodesInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setBatchCodes(value);
+  };
+  const updateBatchDeltaInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setBatchDelta(value);
+  };
+  const updateInventorySearchInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setInventorySearch(value);
+  };
+  const updateLowStockTargetInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setLowStockTargetText(value);
+  };
+  const updatePatternSearchInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setPatternSearch(value);
+  };
+  const updateAccountNameInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setAccountName(value);
+  };
+  const updateAccountSearchInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setAccountSearch(value);
+  };
+  const updateRenameAccountInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
+    setEditingAccountName(value);
+  };
   const switchTab = (nextTab: Tab) => {
     if (isActionBlockedByBusy()) {
       return;
@@ -2176,6 +2215,7 @@ export default function App() {
   };
 
   const onSingleMardChange = (value: string) => {
+    clearErrorNoticeOnInputChange();
     if (!value.trim()) {
       setSingleMard('');
       setSingleCoco('');
@@ -2190,6 +2230,7 @@ export default function App() {
   };
 
   const onSingleCocoChange = (value: string) => {
+    clearErrorNoticeOnInputChange();
     if (!value.trim()) {
       setSingleCoco('');
       setSingleMard('');
@@ -2204,6 +2245,7 @@ export default function App() {
   };
 
   const onQueryMardChange = (value: string) => {
+    clearErrorNoticeOnInputChange();
     if (!value.trim()) {
       setQueryMard('');
       setQueryCoco('');
@@ -2218,6 +2260,7 @@ export default function App() {
   };
 
   const onQueryCocoChange = (value: string) => {
+    clearErrorNoticeOnInputChange();
     if (!value.trim()) {
       setQueryCoco('');
       setQueryMard('');
@@ -3305,6 +3348,7 @@ export default function App() {
     }
   };
   const updatePatternNameInput = (value: string) => {
+    clearErrorNoticeOnInputChange();
     setPatternName(value);
     if (patternError) {
       setPatternError('');
@@ -4173,7 +4217,7 @@ export default function App() {
                 placeholder="数量，负数为删"
                 placeholderTextColor={inputPlaceholderColor}
                 value={singleDelta}
-                onChangeText={setSingleDelta}
+                onChangeText={updateSingleDeltaInput}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="单色增删数量"
@@ -4469,7 +4513,7 @@ export default function App() {
               placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5'}
               placeholderTextColor={inputPlaceholderColor}
               value={batchCodes}
-              onChangeText={setBatchCodes}
+              onChangeText={updateBatchCodesInput}
               editable={!isBusy}
               onFocus={closeColorSuggestionMenu}
               accessibilityLabel="批量增删颜色列表"
@@ -4534,7 +4578,7 @@ export default function App() {
                 placeholder="每种同增删数量，可留空用每行数量"
                 placeholderTextColor={inputPlaceholderColor}
                 value={batchDelta}
-                onChangeText={setBatchDelta}
+                onChangeText={updateBatchDeltaInput}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="批量同增删数量"
@@ -4637,7 +4681,7 @@ export default function App() {
                     placeholder="目标"
                     placeholderTextColor={inputPlaceholderColor}
                     value={lowStockTargetText}
-                    onChangeText={setLowStockTargetText}
+                    onChangeText={updateLowStockTargetInput}
                     editable={!isBusy}
                     onFocus={closeColorSuggestionMenu}
                     accessibilityLabel="低库存补货目标"
@@ -4774,7 +4818,7 @@ export default function App() {
                   placeholder="搜索库存色号"
                   placeholderTextColor={inputPlaceholderColor}
                   value={inventorySearch}
-                  onChangeText={setInventorySearch}
+                  onChangeText={updateInventorySearchInput}
                   editable={!isBusy}
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索库存色号"
@@ -5100,7 +5144,7 @@ export default function App() {
                   placeholder="搜索图纸或色号"
                   placeholderTextColor={inputPlaceholderColor}
                   value={patternSearch}
-                  onChangeText={setPatternSearch}
+                  onChangeText={updatePatternSearchInput}
                   editable={!isBusy}
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索图纸或色号"
@@ -5716,7 +5760,7 @@ export default function App() {
                 placeholder="搜索账号、库存或图纸"
                 placeholderTextColor={inputPlaceholderColor}
                 value={accountSearch}
-                onChangeText={setAccountSearch}
+                onChangeText={updateAccountSearchInput}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="搜索账号、库存或图纸"
@@ -5835,7 +5879,7 @@ export default function App() {
                           placeholder="账号名称"
                           placeholderTextColor={inputPlaceholderColor}
                           value={editingAccountName}
-                          onChangeText={setEditingAccountName}
+                          onChangeText={updateRenameAccountInput}
                           editable={!isBusy}
                           onFocus={closeColorSuggestionMenu}
                           accessibilityLabel="重命名账号名称"
@@ -6127,7 +6171,7 @@ export default function App() {
                 placeholder="新账号名称"
                 placeholderTextColor={inputPlaceholderColor}
                 value={accountName}
-                onChangeText={setAccountName}
+                onChangeText={updateAccountNameInput}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="新账号名称"

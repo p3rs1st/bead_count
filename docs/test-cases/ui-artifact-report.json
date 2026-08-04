@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T08:06:04.132Z",
+  "generatedAt": "2026-08-04T08:37:12.051Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "eecea9e08fff89996c9d36117823fcdc7e334344a0d3e12d82dc45f801923418"
+      "sha256": "f04910c652e46023332328b25a822157d15ac3e6b7a8e303717c29bd2ee387a0"
     },
     {
       "file": "App.tsx",
-      "sha256": "bf154babd0b6b7ecf381bb7577892868ec83b06d914681002e711aea8e772487"
+      "sha256": "7bf3bbccddb8e54bb2a8088109edf607c984e48ef2ca3396545859dadf68aa51"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1ee2cb62e023aecbb599c15200b74ce34caa6e5dae208ec2e1c3279986e889bc"
+      "sha256": "7041b024ab1a1ed5a6d713232665d61b683213a4f6927ba58cf761e160294c29"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34506,
+      "bytes": 34511,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85954,
+      "bytes": 86444,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 146,
+      "checkedCount": 148,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 65,
+      "checkedCount": 67,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -332,7 +332,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 146,
+      "checkedCount": 148,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 65,
+      "checkedCount": 67,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -556,7 +556,10 @@
           "mobile-direct-actions-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "invalid single inventory edit preserves editable input without entering save busy state"
+        "checkedItems": [
+          "correcting single inventory input clears the stale validation notice",
+          "invalid single inventory edit preserves editable input without entering save busy state"
+        ]
       },
       {
         "id": "fractional-single-inventory-edit",
@@ -596,7 +599,10 @@
           "mobile-direct-actions-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "invalid batch inventory edit preserves editable input without entering save busy state"
+        "checkedItems": [
+          "correcting batch inventory input clears the stale validation notice",
+          "invalid batch inventory edit preserves editable input without entering save busy state"
+        ]
       },
       {
         "id": "account-management",
@@ -662,6 +668,8 @@
         ],
         "reportCount": 2,
         "checkedItems": [
+          "correcting new account name clears the stale duplicate-name notice",
+          "correcting account rename input clears the stale duplicate-name notice",
           "account rename name input can be cleared after save failure",
           "blank account rename keeps save action disabled with a reason label"
         ]
@@ -1617,7 +1625,9 @@
           "inventory swatch selection notice explains reused single-edit amount",
           "inventory swatch labels include current counts",
           "missing single inventory amount shows failure notice and preserves inventory",
+          "correcting single inventory input clears the stale validation notice",
           "invalid single inventory edit preserves editable input without entering save busy state",
+          "correcting batch inventory input clears the stale validation notice",
           "invalid batch inventory edit preserves editable input without entering save busy state",
           "reselecting the active account preserves transient inventory inputs",
           "account creation save failure keeps typed name and active account",
@@ -1696,7 +1706,9 @@
           "account search can be restored from the summary",
           "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
+          "correcting new account name clears the stale duplicate-name notice",
           "duplicate account rename shows failure notice and preserves account name",
+          "correcting account rename input clears the stale duplicate-name notice",
           "unchanged account rename exits edit mode without saving",
           "renamed account appears in account list and old name is removed",
           "account rename save failure keeps editable name and restores account list",

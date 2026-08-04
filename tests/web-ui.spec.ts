@@ -1956,6 +1956,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await replaceInputValue(singleDeltaInput, "1");
+  await expect(operationNotice(page)).toHaveCount(0);
+  await replaceInputValue(singleDeltaInput, "");
 
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleCocoInput, "");
@@ -1990,6 +1993,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("bad line");
   await expect(batchDeltaInput(page)).toHaveValue("abc");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await batchDeltaInput(page).fill("2");
+  await expect(operationNotice(page)).toHaveCount(0);
 
   await batchCodesInput(page).fill("F2\nC02");
   await batchDeltaInput(page).fill("0.5");
@@ -2420,9 +2425,11 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory swatch selection notice explains reused single-edit amount",
         "inventory swatch labels include current counts",
         "missing single inventory amount shows failure notice and preserves inventory",
+        "correcting single inventory input clears the stale validation notice",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid single inventory edit preserves editable input without entering save busy state",
         "invalid batch inventory edit shows actionable failure notice and preserves inventory",
+        "correcting batch inventory input clears the stale validation notice",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "new account name input can be cleared after save failure",
         "new account name clear notice confirms cleared pending name",
@@ -2638,6 +2645,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("备用账号 切换账号")).toHaveCount(1);
+  await page.getByPlaceholder("新账号名称").fill("备用账号新");
+  await expect(operationNotice(page)).toHaveCount(0);
+  await page.getByPlaceholder("新账号名称").fill("");
 
   await page.getByLabel("临时账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("主账号");
@@ -2645,6 +2655,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("无法重命名");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("主账号");
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("临时备用");
+  await expect(operationNotice(page)).toHaveCount(0);
   await page.getByRole("button", { name: "取消重命名账号" }).click();
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
   await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
@@ -2872,7 +2884,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search can be restored from the summary",
         "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",
+        "correcting new account name clears the stale duplicate-name notice",
         "duplicate account rename shows failure notice and preserves account name",
+        "correcting account rename input clears the stale duplicate-name notice",
         "unchanged account rename exits edit mode without saving",
         "renamed account appears in account list and old name is removed",
         "account rename save failure keeps editable name and restores account list",

@@ -2703,7 +2703,10 @@ const expectedCompletionNoticeEvidence = [
     id: "invalid-single-inventory-edit-input-preservation",
     action: "invalid single inventory edit input preservation",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "invalid single inventory edit preserves editable input without entering save busy state",
+    checkedItems: [
+      "correcting single inventory input clears the stale validation notice",
+      "invalid single inventory edit preserves editable input without entering save busy state",
+    ],
     reportCount: 2,
   },
   {
@@ -2731,7 +2734,10 @@ const expectedCompletionNoticeEvidence = [
     id: "invalid-batch-inventory-edit-input-preservation",
     action: "invalid batch inventory edit input preservation",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "invalid batch inventory edit preserves editable input without entering save busy state",
+    checkedItems: [
+      "correcting batch inventory input clears the stale validation notice",
+      "invalid batch inventory edit preserves editable input without entering save busy state",
+    ],
     reportCount: 2,
   },
   {
@@ -2782,6 +2788,8 @@ const expectedCompletionNoticeEvidence = [
     action: "account rename input clear after failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItems: [
+      "correcting new account name clears the stale duplicate-name notice",
+      "correcting account rename input clears the stale duplicate-name notice",
       "account rename name input can be cleared after save failure",
       "blank account rename keeps save action disabled with a reason label",
     ],
@@ -3577,7 +3585,9 @@ const expectedFeatureEntryEvidence = [
       "inventory swatch selection notice explains reused single-edit amount",
       "inventory swatch labels include current counts",
       "missing single inventory amount shows failure notice and preserves inventory",
+      "correcting single inventory input clears the stale validation notice",
       "invalid single inventory edit preserves editable input without entering save busy state",
+      "correcting batch inventory input clears the stale validation notice",
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
       "account creation save failure keeps typed name and active account",
@@ -3646,7 +3656,9 @@ const expectedFeatureEntryEvidence = [
       "account search can be restored from the summary",
       "blank account creation keeps create action disabled with a reason label",
       "duplicate account creation shows failure notice and preserves account list",
+      "correcting new account name clears the stale duplicate-name notice",
       "duplicate account rename shows failure notice and preserves account name",
+      "correcting account rename input clears the stale duplicate-name notice",
       "unchanged account rename exits edit mode without saving",
       "renamed account appears in account list and old name is removed",
       "account rename save failure keeps editable name and restores account list",
@@ -4002,10 +4014,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 120,
+    sourceCheckCount: 125,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 59,
+    checkedItemCount: 61,
   },
   {
     id: "excel-import-feedback",
@@ -4030,10 +4042,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 257,
+    sourceCheckCount: 261,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 123,
+    checkedItemCount: 125,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
