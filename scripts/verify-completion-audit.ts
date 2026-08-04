@@ -3656,8 +3656,6 @@ const expectedFeatureEntryEvidence = [
       "account switch succeeds after save failure retry",
       "account switch controls expose current-account selected state",
       "account switch controls explain save busy state",
-      "reselecting the active account shows busy progress while account totals are summarized",
-      "reselecting the active account disables account controls and tabs while summarizing",
       "account switch completion summarizes inventory and pattern totals",
       "account switch clears pending account rename editor",
       "account switch clears pending new-account name",

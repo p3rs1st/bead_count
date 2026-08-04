@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T15:18:57.772Z",
+  "generatedAt": "2026-08-04T15:35:35.015Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -58,12 +58,12 @@
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-dM2mCN",
-      "startedAt": "2026-08-04T15:18:40.762Z",
-      "finishedAt": "2026-08-04T15:18:49.234Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-KFb5FO",
+      "startedAt": "2026-08-04T15:35:20.572Z",
+      "finishedAt": "2026-08-04T15:35:27.912Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-dM2mCN",
+      "outputDir": "/tmp/bead-count-native-android-bundle-KFb5FO",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
@@ -77,25 +77,23 @@
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "| (node:1757146) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-        "| (Use `node --trace-warnings ...` to show where the warning was created)",
-        "Android Bundled 7341ms index.ts (620 modules)",
+        "Android Bundled 6222ms index.ts (620 modules)",
         "› android bundles (1):",
         "_expo/static/js/android/index-37f9efe5c2165f5643403ebbd536452d.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-dM2mCN"
+        "Exported: /tmp/bead-count-native-android-bundle-KFb5FO"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-q2qHKv",
-      "startedAt": "2026-08-04T15:18:49.235Z",
-      "finishedAt": "2026-08-04T15:18:57.770Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-SOxMVh",
+      "startedAt": "2026-08-04T15:35:27.914Z",
+      "finishedAt": "2026-08-04T15:35:35.014Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-q2qHKv",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-SOxMVh",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
@@ -109,14 +107,12 @@
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "| (node:1757291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-        "| (Use `node --trace-warnings ...` to show where the warning was created)",
-        "iOS Bundled 7421ms index.ts (622 modules)",
+        "iOS Bundled 5987ms index.ts (622 modules)",
         "› ios bundles (1):",
         "_expo/static/js/ios/index-4a2047e34eb339ecba7889b6d5681cec.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-q2qHKv"
+        "Exported: /tmp/bead-count-native-ios-bundle-SOxMVh"
       ],
       "stderrTail": []
     }
