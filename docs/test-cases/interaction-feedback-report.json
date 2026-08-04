@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T03:05:23.013Z",
+  "generatedAt": "2026-08-04T03:29:59.218Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "1a2e2c5ab9c30f852757c748c2d1e455cb4dadee887ff36b9d35de850322662c"
+      "sha256": "771056d28b5a45ea4ecf305c4b9c840d49162572a3223d6d4c0493a58a5a8303"
     },
     {
       "file": "App.tsx",
-      "sha256": "0bb56632372ba891fcb416e85ab746cd85d133f08f0cfbb8e76b8c69844b76f9"
+      "sha256": "c9df3be31a1545e1aeefb8284ac109f5fee8fdcbf18affae14737ded5d80bfe2"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f1dff1d7f4b37469985e4dbac337e5c71c748b553cf19df783e8a5a521b9d6ca"
+      "sha256": "f48d681133430908d482836a7f66a088eb6a974f826700c4d7009df0733eca07"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1005,
+    "sourceCheckCount": 1015,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 185,
+      "sourceCheckCount": 187,
       "reportEvidence": [
         {
           "reports": [
@@ -449,7 +449,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 236,
+      "sourceCheckCount": 242,
       "reportEvidence": [
         {
           "reports": [
@@ -698,7 +698,7 @@
     {
       "id": "data-overview-low-stock-fill",
       "label": "从数据概览填入低库存补货到批量输入",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [
@@ -727,7 +727,7 @@
     {
       "id": "account-card-low-stock-fill",
       "label": "从账号卡片填入低库存补货到批量输入",
-      "sourceCheckCount": 12,
+      "sourceCheckCount": 13,
       "reportEvidence": [
         {
           "reports": [

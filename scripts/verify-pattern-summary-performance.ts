@@ -264,14 +264,16 @@ assertIncludes(appSource, "const selectedPatternStatusText = selectedPattern", "
 assertIncludes(appSource, "const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "{patternDetailUsageText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailStockStatusText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailAfterRefillText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{selectedPatternName}", "selected pattern detail header UI");
 assertIncludes(appSource, "{selectedPatternStatusText}", "selected pattern detail header UI");
 assertIncludes(appSource, "{selectedPatternNoteText}", "selected pattern detail header UI");
-assertIncludes(appSource, "accessibilityLabel={selectedPatternShortageFillLabel}", "selected pattern detail action UI");
-assertIncludes(appSource, "accessibilityLabel={selectedPatternZoomLabel}", "selected pattern detail action UI");
+assertIncludes(appSource, "accessibilityLabel={selectedPatternShortageFillAccessibilityLabel}", "selected pattern detail action UI");
+assertIncludes(appSource, "accessibilityLabel={selectedPatternZoomAccessibilityLabel}", "selected pattern detail action UI");
 assertIncludes(appSource, "const patternDetailInitialVisibleCount = 24;", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const visibleSelectedPatternRows = useMemo(", "windowed selected pattern detail rows");
@@ -292,7 +294,7 @@ assertIncludes(appSource, "const detailData = await buildPatternDetailDataRespon
 assertIncludes(appSource, "await runBusy('准备明细', async () =>", "responsive selected pattern detail preparation");
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}", "selected pattern shortage reuse");
 assertIncludes(appSource, "{bead.stockText}", "selected pattern detail row UI");
-assertIncludes(appSource, "accessibilityLabel={bead.editAccessibilityLabel}", "selected pattern detail row UI");
+assertIncludes(appSource, "accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}", "selected pattern detail row UI");
 assertIncludes(appSource, "pressed && !isShowMorePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");

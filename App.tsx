@@ -2313,6 +2313,8 @@ export default function App() {
   const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
+  const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;
+  const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
@@ -2375,6 +2377,7 @@ export default function App() {
   const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
   const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
   const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';
+  const dataLowStockFillAccessibilityLabel = isBusy ? '从数据概览填入低库存补货到批量输入，处理中' : '从数据概览填入低库存补货到批量输入';
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
@@ -2470,6 +2473,9 @@ export default function App() {
       const isAccountMainDisabled = isBusy;
       const accountMainStatusText = isBusy ? '处理中' : isActiveAccount ? '当前' : '';
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
+      const accountLowStockFillAccessibilityLabel = isBusy
+        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`
+        : `${account.name} 从账号卡片填入低库存补货到批量输入`;
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
@@ -2486,6 +2492,7 @@ export default function App() {
         accountPatternMetaText,
         accountLowStockText,
         accountLowStockFillText,
+        accountLowStockFillAccessibilityLabel,
         accountMainStatusText,
         searchMatchText,
         isActiveAccount,
@@ -5452,7 +5459,7 @@ export default function App() {
                     ]}
                     disabled={isDataLowStockFillDisabled}
                     accessibilityRole="button"
-                    accessibilityLabel="从数据概览填入低库存补货到批量输入"
+                    accessibilityLabel={dataLowStockFillAccessibilityLabel}
                     accessibilityState={{ disabled: isDataLowStockFillDisabled, busy: isBusy }}
                     onPress={fillLowStockToBatch}
                   >
@@ -5654,6 +5661,7 @@ export default function App() {
               accountPatternMetaText,
               accountLowStockText,
               accountLowStockFillText,
+              accountLowStockFillAccessibilityLabel,
               accountMainStatusText,
               searchMatchText: accountSearchMatchText,
               isActiveAccount,
@@ -5844,7 +5852,7 @@ export default function App() {
                               pressed && !isAccountLowStockFillDisabled && styles.smallButtonPressed,
                               isAccountLowStockFillDisabled && styles.disabledButton,
                             ]}
-                            accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}
+                            accessibilityLabel={accountLowStockFillAccessibilityLabel}
                             disabled={isAccountLowStockFillDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}
@@ -6146,7 +6154,7 @@ export default function App() {
                     disabled={isBusy}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                    accessibilityLabel={selectedPatternShortageFillLabel}
+                    accessibilityLabel={selectedPatternShortageFillAccessibilityLabel}
                     onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
                     <Text
@@ -6181,7 +6189,7 @@ export default function App() {
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                  accessibilityLabel={selectedPatternZoomLabel}
+                  accessibilityLabel={selectedPatternZoomAccessibilityLabel}
                   onPress={() => openZoomedPattern(selectedPattern)}
                 >
                   <Text
@@ -6222,7 +6230,7 @@ export default function App() {
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                      accessibilityLabel={bead.editAccessibilityLabel}
+                      accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
                       <Text

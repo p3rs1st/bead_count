@@ -186,13 +186,14 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "data-overview-low-stock-fill",
     label: "从数据概览填入低库存补货到批量输入",
-    anchorSnippet: 'accessibilityLabel="从数据概览填入低库存补货到批量输入"',
+    anchorSnippet: "accessibilityLabel={dataLowStockFillAccessibilityLabel}",
     onPressSnippet: "onPress={fillLowStockToBatch}",
     handlerSnippets: [
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('生成补库存', async () =>",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
       "notify('已生成补库存记录', appendBatchReplacementNotice(",
+      "const dataLowStockFillAccessibilityLabel = isBusy ? '从数据概览填入低库存补货到批量输入，处理中' : '从数据概览填入低库存补货到批量输入';",
     ],
     reportEvidence: [
       {
@@ -212,11 +213,12 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "account-card-low-stock-fill",
     label: "从账号卡片填入低库存补货到批量输入",
-    anchorSnippet: "accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}",
+    anchorSnippet: "accessibilityLabel={accountLowStockFillAccessibilityLabel}",
     onPressSnippet: "onPress={fillLowStockToBatch}",
     handlerSnippets: [
       "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
+      "const accountLowStockFillAccessibilityLabel = isBusy\n        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`\n        : `${account.name} 从账号卡片填入低库存补货到批量输入`;",
       "isActiveAccount && accountLowStock.count",
       "{accountLowStockFillText}",
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
@@ -1510,6 +1512,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : '待识别';" },
       { file: "App.tsx", snippet: "const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';" },
       { file: "App.tsx", snippet: "const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';" },
+      { file: "App.tsx", snippet: "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;" },
+      { file: "App.tsx", snippet: "const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;" },
       { file: "App.tsx", snippet: "const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';" },
       { file: "App.tsx", snippet: "const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';" },
       { file: "App.tsx", snippet: "const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';" },
@@ -1566,6 +1570,9 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{selectedPatternEditActionText}" },
       { file: "App.tsx", snippet: "{zoomedPatternCloseActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel={selectedPatternCloseAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={selectedPatternShortageFillAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={selectedPatternZoomAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}" },
       { file: "App.tsx", snippet: "accessibilityLabel={zoomedPatternCloseAccessibilityLabel}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternActionCancelAccessibilityLabel}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternRollbackCancelAccessibilityLabel}" },
@@ -1718,7 +1725,8 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "pattern delete controls recover after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern delete cancel works after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern delete succeeds after save failure retry" },
-      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"库存不足图纸 从明细填入缺口到批量输入\")).toContainText(\"生成中\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "const busyPatternShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);" },
+      { file: "tests/web-ui.spec.ts", snippet: 'await expect(busyPatternShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，生成中");' },
     ],
     reportEvidence: [
       {

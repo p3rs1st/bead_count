@@ -3137,7 +3137,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 272,
+    sourceCheckCount: 275,
   },
   {
     id: "account-mutating-actions",
@@ -3145,7 +3145,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 146,
+    sourceCheckCount: 148,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3412,7 +3412,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 19,
+    sourceCheckCount: 20,
     reportCount: 2,
   },
   {
@@ -3420,7 +3420,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
-    sourceCheckCount: 26,
+    sourceCheckCount: 28,
     reportCount: 2,
   },
   {
@@ -3428,7 +3428,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account cards show target-reached low-stock summaries without zero-replenishment copy",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account list shows target-reached low-stock accounts without zero replenishment copy",
-    sourceCheckCount: 9,
+    sourceCheckCount: 11,
     reportCount: 2,
   },
   {
@@ -3442,7 +3442,7 @@ const expectedLowStockTargetValidationEvidence = [
     ],
     checkedItem:
       "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-    sourceCheckCount: 20,
+    sourceCheckCount: 22,
     absentSourceCheckCount: 5,
     reportCount: 4,
   },
@@ -3953,7 +3953,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 185,
+    sourceCheckCount: 187,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4016,7 +4016,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 236,
+    sourceCheckCount: 242,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,
@@ -4056,7 +4056,7 @@ const expectedLongActionEntryPointEvidence = [
   {
     id: "data-overview-low-stock-fill",
     label: "从数据概览填入低库存补货到批量输入",
-    sourceCheckCount: 8,
+    sourceCheckCount: 9,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 4,
@@ -4064,7 +4064,7 @@ const expectedLongActionEntryPointEvidence = [
   {
     id: "account-card-low-stock-fill",
     label: "从账号卡片填入低库存补货到批量输入",
-    sourceCheckCount: 12,
+    sourceCheckCount: 13,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 3,
