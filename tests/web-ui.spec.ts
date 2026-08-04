@@ -1673,6 +1673,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await inventorySearchInput.fill("ZZ");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：ZZ · 0 色 · 0 个");
   await expect(page.getByText("当前筛选或搜索下没有库存。")).toBeVisible();
+  await expect(page.getByLabel("库存空结果提示")).toContainText("可清空搜索或恢复全部库存筛选。");
   await resetInventoryListViewButton.click();
   await expect(operationNotice(page)).toContainText("库存筛选已恢复");
   await expect(operationNotice(page)).toContainText("已显示全部库存并清空搜索。");
@@ -1688,6 +1689,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：缺货 · 0 色 · 0 个");
   await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
+  await expect(page.getByLabel("库存空结果提示")).toContainText("可切回全部库存，或先新增/导入对应色号。");
   await page.getByRole("button", { name: "显示库存充足颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：充足 · 1 色 · 25 个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
@@ -2390,6 +2392,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory list search combines with stock filters",
         "inventory search result swatches show the matched MARD or COCO source",
         "inventory list search empty state distinguishes search from filter-only empty states",
+        "inventory empty states suggest clear or restore next actions",
         "inventory list search can be cleared",
         "inventory filter and search can be restored together",
         "batch palette shortcut fills all MARD/COCO rows",
@@ -2602,6 +2605,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await accountSearchInput.fill("不存在账号");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
   await expect(page.getByText("当前搜索下没有账号。")).toBeVisible();
+  await expect(page.getByLabel("账号空结果提示")).toContainText("可清空搜索或换一个账号、库存、图纸关键词。");
   await restoreAccountSearchButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已恢复");
   await expect(operationNotice(page)).toContainText("已显示全部账号。");
@@ -2863,6 +2867,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search narrows list by pattern name",
         "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
+        "account search empty state suggests clearing or changing keywords",
         "account search can be cleared",
         "account search can be restored from the summary",
         "blank account creation keeps create action disabled with a reason label",
@@ -4320,6 +4325,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
   await expect(page.getByText("当前筛选或搜索下没有图纸。")).toBeVisible();
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可清空搜索或恢复全部图纸筛选。");
   await resetPatternListViewButton.click();
   await expect(operationNotice(page)).toContainText("图纸筛选已恢复");
   await expect(operationNotice(page)).toContainText("已显示全部图纸并清空搜索。");
@@ -4358,6 +4364,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(fillFilteredPatternShortageButton).toContainText("当前筛选无需补货");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先导入新的图纸。");
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
@@ -4859,6 +4866,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list search combines with readiness filters",
         "pattern search result cards show the matched pattern name or color source",
         "pattern list search empty state is explicit",
+        "pattern empty states suggest clear or restore next actions",
         "pattern list search can be cleared",
         "pattern filter and search can be restored together",
         "pattern detail rows show current stock and shortage",

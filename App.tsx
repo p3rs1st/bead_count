@@ -1885,6 +1885,16 @@ export default function App() {
   const inventorySummaryText = activeData.inventory.length
     ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
     : '还没有库存记录';
+  const inventoryEmptyTitleText = activeData.inventory.length
+    ? hasInventorySearch
+      ? '当前筛选或搜索下没有库存。'
+      : '当前筛选下没有库存。'
+    : '还没有库存记录。';
+  const inventoryEmptyActionText = activeData.inventory.length
+    ? hasInventorySearch
+      ? '可清空搜索或恢复全部库存筛选。'
+      : '可切回全部库存，或先新增/导入对应色号。'
+    : '可用单色/批量增删或 Excel 导入建立库存。';
   const patternFilterCounts = useMemo(
     () => summarizePatternFilterCountsFromMap(activeData.patterns, activeInventoryCountMap),
     [activeData.patterns, activeInventoryCountMap],
@@ -2064,6 +2074,16 @@ export default function App() {
         : '当前筛选无可制作图纸',
     ].join(' · ')
     : '还没有图纸记录';
+  const patternEmptyTitleText = activeData.patterns.length
+    ? hasPatternSearch
+      ? '当前筛选或搜索下没有图纸。'
+      : '当前筛选下没有图纸。'
+    : '还没有导入图纸。';
+  const patternEmptyActionText = activeData.patterns.length
+    ? hasPatternSearch
+      ? '可清空搜索或恢复全部图纸筛选。'
+      : '可切回全部图纸，或先导入新的图纸。'
+    : '可选择图片导入，识别完成后会显示用量和缺口。';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode),
     [],
@@ -2562,6 +2582,8 @@ export default function App() {
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
       : `共 ${state.accounts.length} 个账号`
     : '';
+  const accountEmptyTitleText = '当前搜索下没有账号。';
+  const accountEmptyActionText = '可清空搜索或换一个账号、库存、图纸关键词。';
   const accountWindowSummaryText = formatWindowedListSummaryText(
     visibleAccounts.length,
     filteredAccounts.length,
@@ -4919,11 +4941,14 @@ export default function App() {
                 </View>
               </View>
             ) : (
-              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                {activeData.inventory.length
-                  ? hasInventorySearch ? '当前筛选或搜索下没有库存。' : '当前筛选下没有库存。'
-                  : '还没有库存记录。'}
-              </Text>
+              <View style={styles.emptyStatePanel} accessibilityLabel="库存空结果提示">
+                <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {inventoryEmptyTitleText}
+                </Text>
+                <Text style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {inventoryEmptyActionText}
+                </Text>
+              </View>
             )}
           </View>
         ) : null}
@@ -5504,11 +5529,14 @@ export default function App() {
                 </View>
               </View>
             ) : (
-              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                {activeData.patterns.length
-                  ? hasPatternSearch ? '当前筛选或搜索下没有图纸。' : '当前筛选下没有图纸。'
-                  : '还没有导入图纸。'}
-              </Text>
+              <View style={styles.emptyStatePanel} accessibilityLabel="图纸空结果提示">
+                <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {patternEmptyTitleText}
+                </Text>
+                <Text style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {patternEmptyActionText}
+                </Text>
+              </View>
             )}
           </View>
         ) : null}
@@ -6084,9 +6112,14 @@ export default function App() {
                 </View>
               </View>
             ) : (
-              <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                当前搜索下没有账号。
-              </Text>
+              <View style={styles.emptyStatePanel} accessibilityLabel="账号空结果提示">
+                <Text style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {accountEmptyTitleText}
+                </Text>
+                <Text style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {accountEmptyActionText}
+                </Text>
+              </View>
             )}
             <View style={styles.row}>
               <TextInput
@@ -7644,9 +7677,24 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 6,
   },
+  emptyStatePanel: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D9E0E8',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
   emptyText: {
     color: '#687684',
     fontSize: 14,
+  },
+  emptyActionText: {
+    color: '#285B3D',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   patternCard: {
     flexDirection: 'row',

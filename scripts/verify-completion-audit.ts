@@ -3551,6 +3551,7 @@ const expectedFeatureEntryEvidence = [
       "inventory list search combines with stock filters",
       "inventory search result swatches show the matched MARD or COCO source",
       "inventory list search empty state distinguishes search from filter-only empty states",
+      "inventory empty states suggest clear or restore next actions",
       "inventory list search can be cleared",
       "inventory filter and search can be restored together",
       "batch palette shortcut clears stale shared amount",
@@ -3640,6 +3641,7 @@ const expectedFeatureEntryEvidence = [
       "account search narrows list by pattern name",
       "account search result cards show the matched account, inventory, or pattern source",
       "account search empty state is explicit",
+      "account search empty state suggests clearing or changing keywords",
       "account search can be cleared",
       "account search can be restored from the summary",
       "blank account creation keeps create action disabled with a reason label",
@@ -3762,6 +3764,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list search combines with readiness filters",
       "pattern search result cards show the matched pattern name or color source",
       "pattern list search empty state is explicit",
+      "pattern empty states suggest clear or restore next actions",
       "pattern list search can be cleared",
       "pattern filter and search can be restored together",
       "pattern detail rows show current stock and shortage",
@@ -4796,11 +4799,11 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
   limitation: string;
 };
 const expectedDesignSystemRadius = {
-  count: 39,
+  count: 40,
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 90,
+  count: 91,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

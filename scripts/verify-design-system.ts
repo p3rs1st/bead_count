@@ -72,11 +72,11 @@ const numericValues = (property: string) =>
 const borderRadii = numericValues("borderRadius");
 const fontSizes = numericValues("fontSize");
 const expectedRadius = {
-  count: 39,
+  count: 40,
   max: 8,
 } as const;
 const expectedTypography = {
-  count: 90,
+  count: 91,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,
@@ -281,9 +281,13 @@ const requiredStyleSnippets = [
       "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                a. 优先读取图纸中的色号用量栏",
       "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                b. 未读取到可信色号栏时",
       "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                c. 仍无法按格统计时",
-      "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                {activeData.inventory.length",
-      "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                {activeData.patterns.length",
-      "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                当前搜索下没有账号。",
+      "emptyStatePanel: {\n    gap: 4",
+      "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {inventoryEmptyTitleText}",
+      "style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {inventoryEmptyActionText}",
+      "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {patternEmptyTitleText}",
+      "style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {patternEmptyActionText}",
+      "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {accountEmptyTitleText}",
+      "style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {accountEmptyActionText}",
       "style={styles.emptyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                还没有识别到图纸用量。",
       "style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}\n                        numberOfLines={1}\n                        adjustsFontSizeToFit\n                        minimumFontScale={0.75}",
       "style={[styles.compactSecondaryButtonText, isPatternSearchClearDisabled && styles.disabledButtonText]}\n                    numberOfLines={1}\n                    adjustsFontSizeToFit\n                    minimumFontScale={0.75}",
