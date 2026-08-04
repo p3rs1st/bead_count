@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T08:41:14.451Z",
+  "generatedAt": "2026-08-04T09:08:44.489Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f5ef8feb36d1c8a0752c87ffae0548b101f769c58a6b478fd80998d29f643987"
+      "sha256": "eddcec6c10d75e997593161b2cd9145a54e9cf8f16be472b0faab66346431566"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "62cf48b5c291c37bf128bda87a41135fd3bcf12e8f20f6390e81b37c3b73a1dd"
+      "sha256": "19e115def56fa6d7bdc19c908bb6a1ed67a729d11735ad653e8297a3019c3d71"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,11 +99,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "e53e022e8603d3ed4dea618186d967afe58d2508a14d8cdde4d923ac3eadd651"
+      "sha256": "cfdce3f8b7c9ed9381a5225c3844b57b6d4d709e59b86c60c4148073ab49643a"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "f33c436be0022f65a1d34c5c91531b2cfea05a4ced36d36081f3cd877e2b718c"
+      "sha256": "1158110811934c110bc62068d5a3fc48a807e4d5c82b1153212b556c5bbfb4ae"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -301,6 +301,17 @@
       "bash docs/test-cases/native-manual-device-session.sh"
     ],
     "preflightCommand": "npm run test:native-manual-session-preflight",
+    "captureFilterConsistency": {
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
     "captureProvenanceChecklist": [
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -331,7 +342,7 @@
       "requiresRealNativeManualEvidence": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
-    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
