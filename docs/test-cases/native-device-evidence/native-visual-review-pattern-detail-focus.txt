@@ -1,0 +1,10 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 shell dumpsys window # filtered by verifier: /mCurrentFocus|mFocusedApp/
+exitCode=0
+signal=null
+
+stdout:
+mCurrentFocus=Window{1c866be u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
+  mFocusedApp=ActivityRecord{a1d2613 u0 com.anonymous.bead_count/.MainActivity t86531}
+
+stderr:
+

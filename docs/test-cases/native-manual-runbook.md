@@ -360,7 +360,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
 - Review the native inventory, pattern detail, and account/export screens exercised above on the tested device or simulator.
-- Suggested capture commands: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`, `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`, and `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
+- Suggested capture commands: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`, `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`, and `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence`.
 - Keep the screenshot or video, matching capture status, UI hierarchy XML, and matching UI hierarchy status for native inventory, pattern detail, and account/export screens. Videos must keep matching screenrecord status.
 - Record reviewer, date, reviewed Web screenshot groups, reviewed native inventory, pattern detail, and account/export screen groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
 

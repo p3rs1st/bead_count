@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T20:17:20.235Z",
+  "generatedAt": "2026-08-04T20:36:24.135Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "689e3ee8e897eaa0fb0271fd554d198990c0266c5dd08426806896cd0ea27f5b"
+      "sha256": "d1ea810cf329062a883de7ee3731c5a8c2b90b4343c2beb007a8d6fb65b0620d"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
-      "sha256": "370a5fc74b010a788116ce5ace3c3074e6bbee8b5ae96ecfdeaec524657a7f47"
+      "sha256": "034e4c6e673fe855964548d983bdb17fc6ba878ad30487c97d70bc7adaf233c7"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "bd113e9e7362aec6f553eafaff6252871a3d9a7011be09d34ef68f3ce9a46599"
+      "sha256": "77ada3b80523d8e60c097b41303c5687fee66568fa0dce9da9bad9622c27d87a"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -96,14 +96,14 @@
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "nextActionCount": 8,
-    "captureManifestReadyCommandCount": 4,
-    "captureManifestNotReadyCommandCount": 27,
+    "captureManifestReadyCommandCount": 6,
+    "captureManifestNotReadyCommandCount": 25,
     "captureManifestExpectedArtifactCount": 222,
-    "captureManifestPresentArtifactCount": 28,
-    "captureManifestMissingArtifactCount": 194,
+    "captureManifestPresentArtifactCount": 50,
+    "captureManifestMissingArtifactCount": 172,
     "queueCaptureManifestComplete": false,
     "currentCaptureArtifactCount": 222,
-    "currentMissingCaptureArtifactCount": 194,
+    "currentMissingCaptureArtifactCount": 172,
     "currentMissingCaptureArtifacts": [
       "docs/test-cases/native-device-evidence/native-excel-import-before.png",
       "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
@@ -276,29 +276,7 @@
       "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
       "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
       "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
-      "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
-      "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
+      "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4"
     ],
     "queueCurrentCaptureArtifactsComplete": false,
     "queueEvidenceComplete": false,

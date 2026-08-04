@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T20:08:29.974Z",
+  "generatedAt": "2026-08-04T20:23:17.239Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "c759199459a5997457d04bdae602c64d947dad3c23498adef901086ad1f6a457"
+      "sha256": "8e194356f17775b5977d2d684c492bc1d1818a55a4ab52775c5c8bcc15901e32"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -68,8 +68,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-downloaded-webp",
-  "captureLabel": "result",
+  "selectedCaseId": "human-visual-review",
+  "captureLabel": "native-visual-review-account-export",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -100,8 +100,8 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt"
+      "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+      "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt"
     ]
   },
   "commandExamples": {
@@ -112,7 +112,7 @@
     "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
     "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
     "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
-    "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+    "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
   },
   "captureCommands": {
     "native-pattern-generated-grid": [
@@ -160,7 +160,7 @@
     "human-visual-review": [
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
     ]
   },
   "notesTemplates": {
@@ -175,46 +175,46 @@
   },
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
+    "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-visual-review-account-export-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-visual-review-account-export-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
   "status": "captured",
   "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
+    "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
     "present": true,
-    "bytes": 421713,
+    "bytes": 319360,
     "validPng": true,
     "width": 1240,
     "height": 2772
   },
   "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
+    "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
     "present": true,
-    "bytes": 28518,
+    "bytes": 20765,
     "validXml": true,
-    "nodeCount": 80,
-    "textLikeAttributeCount": 70
+    "nodeCount": 58,
+    "textLikeAttributeCount": 46
   },
   "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-gfxinfo.txt",
+    "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
     "present": true,
-    "bytes": 3311,
+    "bytes": 3298,
     "nonblank": true
   },
   "assessment": {
     "captureReady": true,
     "result": "native_case_evidence_captured_manual_result_still_required",
-    "reason": "Captured current-device evidence for native-pattern-downloaded-webp. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
+    "reason": "Captured current-device evidence for human-visual-review. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
   }
 }

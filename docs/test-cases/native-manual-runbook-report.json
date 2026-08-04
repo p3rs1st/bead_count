@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-04T19:17:16.977Z",
+  "generatedAt": "2026-08-04T20:27:40.646Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "79d5496b853ee608c747d3852d963e368b22e988dd0e75a65617cb6d9f95867a"
+      "sha256": "405bd23585db2ecb3c4155a005c1651c946c9bef4c3584b6c144a6f62c54591f"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7c8c65011c8acb07bf6a8cae7ea0c6757acf34ea6ebcca7a32c40a14ed6271c7"
+      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "f36b7d8b218b0f662fa94e319fba656114892f805dfcdf693c86588260703c8c"
+      "sha256": "d148890a26dbbe53d464d6f89fddc729cfb748d67ba53a4019396be91b793fa7"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "bd113e9e7362aec6f553eafaff6252871a3d9a7011be09d34ef68f3ce9a46599"
+      "sha256": "77ada3b80523d8e60c097b41303c5687fee66568fa0dce9da9bad9622c27d87a"
     }
   ],
   "passed": true,
@@ -37,7 +37,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -296,7 +296,7 @@
       "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
       "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
       "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
-      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
     },
     "captureCommands": {
       "native-pattern-generated-grid": [
@@ -344,7 +344,7 @@
       "human-visual-review": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
       ]
     },
     "notesTemplates": {
@@ -359,17 +359,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-visual-review-account-export-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-visual-review-account-export-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
     }
   },
   "draft": {
@@ -384,7 +384,7 @@
       "native-export-share-sheets": 35,
       "native-runtime-responsiveness": 31,
       "native-zoom-gesture": 35,
-      "human-visual-review": 32
+      "human-visual-review": 30
     },
     "captureCommands": {
       "native-pattern-generated-grid": [
@@ -432,7 +432,7 @@
       "human-visual-review": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
       ]
     },
     "requiredEvidenceChecklist": {
@@ -744,7 +744,7 @@
       },
       {
         "id": "human-visual-review",
-        "evidenceCount": 32,
+        "evidenceCount": 30,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 1
       }
@@ -768,7 +768,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 223,
+    "missingEvidence": 177,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",

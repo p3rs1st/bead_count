@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:14:46.732Z",
+  "generatedAt": "2026-08-04T20:32:14.907Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "4fb2c14e82c53a8a3b2fb6c16b8f2b5e496d09d74509e5361ecfbc405ad4d574"
+      "sha256": "c4f2f93c64f37abadc9ded384372332758c2b1e9c3fb71ca329d08ba8b45ab5c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -31,10 +31,10 @@
     "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
     "source": "native-direct-build-attempt-report",
     "present": true,
-    "bytes": 28088213,
+    "bytes": 70826238,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -70,15 +70,18 @@
     "mainActivityForeground": true,
     "runtimeLoadErrorVisible": false,
     "currentFocus": [
-      "mCurrentFocus=Window{8538dde u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{7ff4250 u0 com.anonymous.bead_count/.MainActivity t86526}"
+      "mCurrentFocus=Window{efd4e99 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{370ee8f u0 com.anonymous.bead_count/.MainActivity t86533}"
     ],
-    "pidof": "29740"
+    "pidof": "14707"
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
     "uninstallExisting": "docs/test-cases/native-device-evidence/native-app-launch-prep-uninstall-existing.txt",
     "install": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
+    "installConfirmUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-ui.txt",
+    "installConfirmTap": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-tap.txt",
+    "installConfirmAfterUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-after-ui.txt",
     "launch": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
     "packagePath": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
     "currentFocus": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
@@ -95,7 +98,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
     "present": true,
-    "bytes": 205644,
+    "bytes": 269775,
     "validPng": true,
     "width": 1240,
     "height": 2772

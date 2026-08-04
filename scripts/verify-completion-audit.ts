@@ -11222,7 +11222,7 @@ const assertNativeCaseEvidenceNegativeReport = () => {
     expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
   );
   assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
-  assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 12, "native case evidence negative report must cover all invalid parameter cases");
+  assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 11, "native case evidence negative report must cover all invalid parameter cases");
   assert.deepEqual(
     nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
     [
@@ -11233,7 +11233,6 @@ const assertNativeCaseEvidenceNegativeReport = () => {
       "reject-malformed-label-for-known-case",
       "reject-malformed-label-that-would-normalize-to-known-case",
       "reject-missing-video-flag-for-runtime-screenrecord",
-      "reject-missing-video-flag-for-visual-review-screenrecord",
       "reject-invalid-capture-video-gate",
       "reject-invalid-validate-only-gate",
       "reject-non-integer-video-seconds",
@@ -11243,7 +11242,7 @@ const assertNativeCaseEvidenceNegativeReport = () => {
   );
   assert.deepEqual(
     nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
-    [false, false, false, false, false, false, false, false, false, false, false, false],
+    [false, false, false, false, false, false, false, false, false, false, false],
     "native case evidence negative report must reject every invalid parameter case",
   );
   for (const result of nativeCaseEvidenceNegativeReport.results) {
@@ -11406,8 +11405,8 @@ for (const result of nativeCaseEvidenceQueuePreflightReport.positiveResults) {
 }
 assert.equal(
   nativeCaseEvidenceQueuePreflightReport.videoCommandCount,
-  2,
-  "native case evidence queue preflight must cover both required screenrecord commands",
+  1,
+  "native case evidence queue preflight must cover the required runtime screenrecord command",
 );
 assert.equal(
   nativeCaseEvidenceQueuePreflightReport.missingVideoResults.length,

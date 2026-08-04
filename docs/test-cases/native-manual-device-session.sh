@@ -154,11 +154,11 @@ require_all_phase_finalization_confirmation() {
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 1"
-  echo "Missing evidence files: 223"
+  echo "Missing evidence files: 200"
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
-  echo "Current app source fingerprint (sha256): cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143"
+  echo "Current app source fingerprint (sha256): 7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
   echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
   echo "Device-readiness blockers: device_evidence=evidence_collected, fixture_staging=staged, app_launch=launched"
   echo "Native rerun gate: native_target_signal_available"
@@ -195,8 +195,8 @@ print_plan() {
   echo "Result-entry required outcome notes: 44"
   echo "Result-entry evidence paths to list: 280"
   echo "Result-entry queue artifact paths to list: 222"
-  echo "Result-entry ready capture commands: 1"
-  echo "Result-entry missing capture artifacts: 215"
+  echo "Result-entry ready capture commands: 6"
+  echo "Result-entry missing capture artifacts: 172"
   echo "Use the checklist while filling the completed candidate; it is not completion evidence."
   echo
   echo "Result-entry case handoff:"
@@ -206,12 +206,12 @@ print_plan() {
   echo '    Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt'
   echo '    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt'
   echo '    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json'
-  echo '    Result-entry status: missing_evidence_files'
+  echo '    Result-entry status: needs_manual_observations_and_candidate_apply'
   echo '    Candidate checks: blocked_missing_evidence_files'
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.'
   echo '    Evidence paths to list: 21'
   echo '    Queue artifact paths expected: 14'
-  echo '    Missing capture artifacts: 7'
+  echo '    Missing capture artifacts: 0'
   echo '    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init'
   echo '    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness'
   echo '    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'
@@ -221,12 +221,12 @@ print_plan() {
   echo '    Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt'
   echo '    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt'
   echo '    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json'
-  echo '    Result-entry status: missing_evidence_files'
+  echo '    Result-entry status: needs_manual_observations_and_candidate_apply'
   echo '    Candidate checks: blocked_missing_evidence_files'
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.'
   echo '    Evidence paths to list: 21'
   echo '    Queue artifact paths expected: 14'
-  echo '    Missing capture artifacts: 14'
+  echo '    Missing capture artifacts: 0'
   echo '    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init'
   echo '    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness'
   echo '    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'
@@ -316,7 +316,7 @@ print_plan() {
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.'
   echo '    Evidence paths to list: 32'
   echo '    Queue artifact paths expected: 23'
-  echo '    Missing capture artifacts: 23'
+  echo '    Missing capture artifacts: 1'
   echo '    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init'
   echo '    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness'
   echo '    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'

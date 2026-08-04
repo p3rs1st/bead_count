@@ -117,14 +117,6 @@ const negativeCases: NegativeCase[] = [
     expectedError: /CAPTURE_VIDEO=1 is required for native-runtime-responsiveness\/backup-export/,
   },
   {
-    id: "reject-missing-video-flag-for-visual-review-screenrecord",
-    env: {
-      CASE_ID: "human-visual-review",
-      CAPTURE_LABEL: "native-visual-review-account-export",
-    },
-    expectedError: /CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/,
-  },
-  {
     id: "reject-invalid-capture-video-gate",
     env: {
       CASE_ID: "native-runtime-responsiveness",

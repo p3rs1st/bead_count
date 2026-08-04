@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T20:12:07.986Z",
+  "generatedAt": "2026-08-04T20:28:22.099Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6fe4150c93f0c28c2263e8b5122ecfd0da9b6cc805d64dce4831122373aac431"
+      "sha256": "808413808f6e7855d3bf8ae0b3578b332be20fd64677e1f9989dec1cee0ac740"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -47,7 +47,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "6a5460bd1ed75f209717a771677cf3849615b704f2bcf5a09b1797cd7a8f33d7"
+      "sha256": "02abc6ec78ed4ce4f4b1bfce3629bd1caca16448a5a4a6c9e3006b1f2ec2f669"
     }
   ],
   "manualPlanReport": {
@@ -97,14 +97,14 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 223,
+    "missingEvidence": 200,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 2,
-    "captureManifestMissingArtifactCount": 208
+    "captureManifestReadyCommandCount": 6,
+    "captureManifestMissingArtifactCount": 172
   },
   "recommendedSession": {
     "helper": {
@@ -289,8 +289,8 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 8,
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+          "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 4,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 4,
@@ -316,14 +316,14 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 15,
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+          "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 5,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 4,
           "captureCommandCount": 2,
-          "captureManifestMissingArtifactCount": 14,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
           "nextCaptureLabel": "picker",
           "allCaptureCommands": [
@@ -498,7 +498,7 @@
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 3,
           "captureCommandCount": 3,
-          "captureManifestMissingArtifactCount": 23,
+          "captureManifestMissingArtifactCount": 1,
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
           "nextCaptureLabel": "native-visual-review-inventory",
           "allCaptureCommands": [

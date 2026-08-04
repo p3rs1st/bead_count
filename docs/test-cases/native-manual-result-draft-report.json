@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T19:16:25.482Z",
+  "generatedAt": "2026-08-04T20:27:15.888Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "e2fd9d06d1dcfda136e6a29b721c4fe79c425dc6647935f6a7b411ada034c26d"
+      "sha256": "f62ac00baac0cff51710d4aa266d13aa8c99303402f433c9462c5727617c80ff"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -24,7 +24,7 @@
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+    "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
     "files": [
       "App.tsx",
       "app.json",
@@ -43,7 +43,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -82,7 +82,7 @@
     "native-export-share-sheets": 35,
     "native-runtime-responsiveness": 31,
     "native-zoom-gesture": 35,
-    "human-visual-review": 32
+    "human-visual-review": 30
   },
   "evidence": {
     "native-pattern-generated-grid": [
@@ -376,8 +376,6 @@
       "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
       "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
       "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
       "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
       "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
     ]
@@ -428,7 +426,7 @@
     "human-visual-review": [
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
     ]
   },
   "completionBlockersCoveredWhenPassed": {

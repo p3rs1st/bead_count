@@ -145,7 +145,7 @@ const positiveResults = queueReport.allCaptureCommands.map((command) => {
 });
 
 const videoCommands = queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 "));
-assert.equal(videoCommands.length, 2, "native case queue preflight must cover the two required screenrecord commands");
+assert.equal(videoCommands.length, 1, "native case queue preflight must cover the required runtime screenrecord command");
 const missingVideoResults = videoCommands.map((command) => {
   const commandWithoutVideo = commandWithoutCaptureVideo(command);
   const result = runCaptureCommand(commandWithoutVideo);

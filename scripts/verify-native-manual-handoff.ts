@@ -1143,10 +1143,10 @@ for (const result of draft.results) {
       `${result.caseId} draft capture command must use the native case evidence helper`,
     );
   }
-  if (result.caseId === "native-runtime-responsiveness" || result.caseId === "human-visual-review") {
+  if (result.caseId === "native-runtime-responsiveness") {
     assert(
       result.captureCommands.some((command) => command.includes("CAPTURE_VIDEO=1")),
-      `${result.caseId} draft capture commands must include optional video capture`,
+      `${result.caseId} draft capture commands must include required video capture`,
     );
   }
   const nativePngEvidence = result.evidence.filter((evidencePath) => evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png"));

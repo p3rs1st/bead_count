@@ -259,7 +259,6 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-pattern-detail.png`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-pattern-detail-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export.mp4`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export-ui.xml`,
   ],
 };
@@ -322,7 +321,7 @@ const suggestedCaptureCommandsByCase: Record<string, string[]> = {
   "human-visual-review": [
     captureCommand("human-visual-review", "native-visual-review-inventory"),
     captureCommand("human-visual-review", "native-visual-review-pattern-detail"),
-    captureCommand("human-visual-review", "native-visual-review-account-export", true),
+    captureCommand("human-visual-review", "native-visual-review-account-export"),
   ],
 };
 

@@ -1,0 +1,20 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 shell screenrecord --time-limit 8 /sdcard/Download/bead-count-test-fixtures/native-visual-review-account-export.mp4
+exitCode=0
+signal=null
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 pull /sdcard/Download/bead-count-test-fixtures/native-visual-review-account-export.mp4 docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
+pullExitCode=1
+pullSignal=null
+outputBytes=0
+outputSha256=missing
+
+pull stdout:
+
+
+pull stderr:
+adb: error: remote object '/sdcard/Download/bead-count-test-fixtures/native-visual-review-account-export.mp4' does not exist
+
+stdout:
+
+
+stderr:
+

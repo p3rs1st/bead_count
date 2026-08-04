@@ -15,8 +15,8 @@ Required Q prompts: 44
 Completion blocker references: 47
 Evidence entries to keep: 280
 Queue artifact evidence entries: 222
-Capture manifest ready commands: 2/31
-Capture manifest missing artifacts: 208
+Capture manifest ready commands: 6/31
+Capture manifest missing artifacts: 172
 Default completed candidate exists: no
 Native rerun gate: native_target_signal_available
 Repeat blocked native attempts: true
@@ -179,7 +179,7 @@ Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native
 Title: Native import of generated grid JPEG
 Category: native-pattern-import
 Candidate status now: `pending`
-Ready for result entry now: `missing_evidence_files`
+Ready for result entry now: `needs_manual_observations_and_candidate_apply`
 Next capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
@@ -293,7 +293,7 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 Title: Native import of downloaded Pixelbeads WebP
 Category: native-pattern-import
 Candidate status now: `pending`
-Ready for result entry now: `missing_evidence_files`
+Ready for result entry now: `needs_manual_observations_and_candidate_apply`
 Next capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
@@ -302,7 +302,7 @@ Candidate checks blocked reason: Candidate init, readiness, and apply are blocke
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 21
 Queue artifact evidence entries: 14
-Capture manifest missing artifacts: 14
+Capture manifest missing artifacts: 0
 
 Required fields to replace in candidate:
 - status
@@ -365,24 +365,22 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 
 Capture manifest rows:
-- picker: ready=false, missing=7/7, command=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
-  - present: none
-- result: ready=false, missing=7/7, command=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
-  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
-  - present: none
+- picker: ready=true, missing=0/7, command=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+- result: ready=true, missing=0/7, command=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
+  - present: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt only after real-device execution, then replace every TODO.
@@ -1294,7 +1292,7 @@ Candidate checks blocked reason: Candidate init, readiness, and apply are blocke
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 32
 Queue artifact evidence entries: 23
-Capture manifest missing artifacts: 23
+Capture manifest missing artifacts: 1
 
 Required fields to replace in candidate:
 - status
@@ -1369,35 +1367,32 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
 
 Capture manifest rows:
-- native-visual-review-inventory: ready=false, missing=7/7, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory.png
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
-  - present: none
-- native-visual-review-pattern-detail: ready=false, missing=7/7, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
-  - present: none
-- native-visual-review-account-export: ready=false, missing=9/9, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export.png
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
+- native-visual-review-inventory: ready=true, missing=0/7, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+  - present: docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+- native-visual-review-pattern-detail: ready=true, missing=0/7, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+  - present: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+- native-visual-review-account-export: ready=false, missing=1/9, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
   - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
-  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
-  - present: none
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+  - present: docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
 
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt only after real-device execution, then replace every TODO.

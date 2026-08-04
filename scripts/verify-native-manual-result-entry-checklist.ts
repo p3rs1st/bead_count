@@ -487,7 +487,11 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     unique(manualCase.captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts)),
     `${manualCase.id} queue artifact evidence must match capture manifest artifacts`,
   );
-  assert.equal(manualCase.readyForResultEntry, "missing_evidence_files", `${manualCase.id} result entry must remain blocked by missing files`);
+  assert.equal(
+    manualCase.readyForResultEntry,
+    manualCase.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
+    `${manualCase.id} result entry readiness must match missing evidence state`,
+  );
   assert.equal(queueAction.readyForResultEntry, manualCase.readyForResultEntry, `${manualCase.id} queue next action readiness mismatch`);
   assert.deepEqual(queueAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} queue next action commands mismatch`);
   assert.deepEqual(nextAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} next-actions commands mismatch`);
@@ -530,8 +534,8 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${manualCase.resultEntry.canonicalNotesFile} is completed.`;
   assert.equal(
     manualCase.readyForResultEntry,
-    "missing_evidence_files",
-    `${manualCase.id} candidate checks must stay blocked while evidence files are missing`,
+    manualCase.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
+    `${manualCase.id} candidate checks must stay blocked until evidence and manual observations are complete`,
   );
   assert(
     candidateCheckBlockedReason.includes(manualCase.resultEntry.canonicalNotesFile),
@@ -612,7 +616,7 @@ const summary = {
   caseCount: cases.length,
   captureCommandCount: queueReport.allCaptureCommands.length,
   pendingSkeletonCaseCount: candidateSkeleton.results.filter((result) => result.status === "pending").length,
-  blockedResultEntryCaseCount: cases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+  blockedResultEntryCaseCount: cases.filter((manualCase) => manualCase.readyForResultEntry !== "ready").length,
   requiredFieldCount: expectedRequiredFieldsToUpdate.length,
   requiredEvidencePromptCount: cases.reduce((total, manualCase) => total + manualCase.requiredEvidenceChecklist.length, 0),
   requiredStepPromptCount: cases.reduce((total, manualCase) => total + manualCase.requiredStepChecklist.length, 0),
@@ -633,7 +637,7 @@ const summary = {
 assert.equal(summary.caseCount, queueReport.plan.requiredCaseCount, "result entry checklist case count must match required cases");
 assert.equal(summary.captureCommandCount, queueReport.totals.captureCommandCount, "result entry checklist command count mismatch");
 assert.equal(summary.pendingSkeletonCaseCount, summary.caseCount, "result entry checklist must keep every skeleton case pending");
-assert.equal(summary.blockedResultEntryCaseCount, summary.caseCount, "result entry checklist must keep every case blocked by missing evidence files");
+assert.equal(summary.blockedResultEntryCaseCount, summary.caseCount, "result entry checklist must keep every case blocked until evidence and manual observations are complete");
 assert.equal(summary.requiredEvidencePromptCount, queueReport.totals.missingRequiredEvidence, "required evidence prompt count mismatch");
 assert.equal(summary.requiredStepPromptCount, queueReport.totals.missingRequiredSteps, "required step prompt count mismatch");
 assert.equal(summary.expectedResultPromptCount, queueReport.totals.missingExpectedResults, "expected result prompt count mismatch");
@@ -734,8 +738,9 @@ const completionBlockerCoverage = unique(cases.flatMap((manualCase) => manualCas
       requirement,
       caseIds: coveredCases.map((manualCase) => manualCase.id),
       caseCount: coveredCases.length,
-      readyCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry !== "missing_evidence_files").length,
-      blockedCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
+      readyCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry === "ready").length,
+      blockedCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry !== "ready").length,
+      missingEvidenceBlockedCaseCount: coveredCases.filter((manualCase) => manualCase.readyForResultEntry === "missing_evidence_files").length,
       nextCaptureCommands: coveredCases.map((manualCase) => manualCase.nextCaptureCommand),
       candidateReadinessCommands: unique(coveredCases.map((manualCase) => manualCase.readinessCommand)),
       candidateApplyCommands: unique(coveredCases.map((manualCase) => manualCase.applyCommand)),

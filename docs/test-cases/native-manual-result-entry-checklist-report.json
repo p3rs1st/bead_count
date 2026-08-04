@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T20:12:08.010Z",
+  "generatedAt": "2026-08-04T20:30:20.297Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "5289145e3a68c727d816d8f56878637d01e4466f2e73b73c8fddb5bf71a2d7ae"
+      "sha256": "b6ca4a36d88f8531279bcf921e5316781377c783c356339c62dac9155d66358d"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "98b3c98bdf134c6a0eed85c73fe52407c988283fca67ca2a287719480f3ebf52"
+      "sha256": "d1ea810cf329062a883de7ee3731c5a8c2b90b4343c2beb007a8d6fb65b0620d"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "b68053fc706aa09a7ddf7330f4aba0392cae19027155091128b6231c9af2e6b9"
+      "sha256": "808413808f6e7855d3bf8ae0b3578b332be20fd64677e1f9989dec1cee0ac740"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5c323edd2602242575c2beb37af0de17b6d3193312c55b3b29e663b25bf130de"
+      "sha256": "6d43fd8c0bdad586e9529b75429cc88085a0de22359ba8dee27aeb29b778fe44"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,15 +47,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "f23e3c5a24bab74a6f6f8fe6b88c7aace47014c13ad4dab48985a70c972e15fd"
+      "sha256": "d1be2c119a4d0b2bf6d4df77f760ffdd5f96bb122de7f9dafc8d683c4b59783a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "69b49c85d2bbb0b9dd738ad7b45bc535dee70e2c42ebfe845b97dcf5b9458b45"
+      "sha256": "7b8741ca34157110caf6777e595fecbcfa42e46105ddf5e6abc8d89f59be7318"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "6a5460bd1ed75f209717a771677cf3849615b704f2bcf5a09b1797cd7a8f33d7"
+      "sha256": "02abc6ec78ed4ce4f4b1bfce3629bd1caca16448a5a4a6c9e3006b1f2ec2f669"
     }
   ],
   "passed": true,
@@ -137,8 +137,8 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 280,
     "queueArtifactEvidenceCount": 222,
-    "captureManifestReadyCommandCount": 2,
-    "captureManifestMissingArtifactCount": 208,
+    "captureManifestReadyCommandCount": 6,
+    "captureManifestMissingArtifactCount": 172,
     "defaultCandidateExists": false,
     "manualCasesStillRequired": true
   },
@@ -192,6 +192,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
+      "missingEvidenceBlockedCaseCount": 6,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -218,6 +219,7 @@
       "caseCount": 2,
       "readyCaseCount": 0,
       "blockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 0,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
@@ -244,6 +246,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
+      "missingEvidenceBlockedCaseCount": 6,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -276,6 +279,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
+      "missingEvidenceBlockedCaseCount": 6,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -308,6 +312,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
+      "missingEvidenceBlockedCaseCount": 6,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -340,6 +345,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
+      "missingEvidenceBlockedCaseCount": 6,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -366,6 +372,7 @@
       "caseCount": 2,
       "readyCaseCount": 0,
       "blockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 2,
       "nextCaptureCommands": [
         "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
@@ -385,6 +392,7 @@
       "caseCount": 1,
       "readyCaseCount": 0,
       "blockedCaseCount": 1,
+      "missingEvidenceBlockedCaseCount": 1,
       "nextCaptureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
       ],
@@ -404,6 +412,7 @@
       "caseCount": 2,
       "readyCaseCount": 0,
       "blockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 2,
       "nextCaptureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
@@ -430,8 +439,8 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files",
-      "missingEvidenceCount": 8,
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -611,15 +620,15 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files",
-      "missingEvidenceCount": 15,
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 4,
       "captureCommandCount": 2,
-      "captureManifestReadyCommandCount": 0,
-      "captureManifestMissingArtifactCount": 14,
+      "captureManifestReadyCommandCount": 2,
+      "captureManifestMissingArtifactCount": 0,
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
@@ -715,7 +724,7 @@
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
           "label": "picker",
-          "ready": false,
+          "ready": true,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
@@ -725,8 +734,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
@@ -735,14 +743,15 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0
         },
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
           "label": "result",
-          "ready": false,
+          "ready": true,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
@@ -752,8 +761,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
@@ -762,9 +770,10 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0
         }
       ],
       "notesReviewGuardrails": [
@@ -2355,8 +2364,8 @@
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 3,
       "captureCommandCount": 3,
-      "captureManifestReadyCommandCount": 0,
-      "captureManifestMissingArtifactCount": 23,
+      "captureManifestReadyCommandCount": 2,
+      "captureManifestMissingArtifactCount": 1,
       "evidenceToListCount": 32,
       "queueArtifactEvidenceCount": 23,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
@@ -2475,7 +2484,7 @@
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
           "label": "native-visual-review-inventory",
-          "ready": false,
+          "ready": true,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
@@ -2485,8 +2494,7 @@
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
@@ -2495,14 +2503,15 @@
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
           "label": "native-visual-review-pattern-detail",
-          "ready": false,
+          "ready": true,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
@@ -2512,8 +2521,7 @@
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
@@ -2522,9 +2530,10 @@
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -2541,21 +2550,22 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4"
+          ],
           "expectedArtifactCount": 9,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 9
+          "presentArtifactCount": 8,
+          "missingArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [

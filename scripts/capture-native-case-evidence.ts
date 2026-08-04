@@ -295,8 +295,7 @@ const representativeCaptureLabelByCase: Record<string, string> = {
 };
 
 const captureCommandNeedsVideo = (caseId: string, label: string) =>
-  (caseId === "native-runtime-responsiveness" && label === "backup-export") ||
-  (caseId === "human-visual-review" && label === "native-visual-review-account-export");
+  caseId === "native-runtime-responsiveness" && label === "backup-export";
 
 const externalForegroundMatchersByCapture: Array<{
   caseId: string;

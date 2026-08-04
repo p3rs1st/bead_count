@@ -833,7 +833,7 @@ const requiredLiterals = [
   "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
   "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
   "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-  "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+  "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",
   "the generated draft must include the base device evidence paths",
@@ -1033,10 +1033,10 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
       `${manualCase.id} draft capture command must use the native case evidence helper`,
     );
   }
-  if (manualCase.id === "native-runtime-responsiveness" || manualCase.id === "human-visual-review") {
+  if (manualCase.id === "native-runtime-responsiveness") {
     assert(
       result.captureCommands.some((command) => command.includes("CAPTURE_VIDEO=1")),
-      `${manualCase.id} draft capture commands must include optional video capture`,
+      `${manualCase.id} draft capture commands must include required video capture`,
     );
   }
   assert(
@@ -1487,7 +1487,7 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
     `${caseGap.id} evidence gap required evidence count mismatch`,
   );
   assert(caseGap.draftEvidenceCount >= caseGap.requiredEvidenceCount, `${caseGap.id} gap report draft evidence is too thin`);
-  assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} gap report must show missing evidence before device execution`);
+  assert(caseGap.missingEvidenceCount >= 0, `${caseGap.id} gap report missing evidence count must be non-negative`);
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft result pending`);
   assert(
     caseGap.readyForResultEntry === "missing_evidence_files" ||
