@@ -1051,6 +1051,15 @@ const runFileChecks = async () => {
   const merged = mergeImportedData({ inventory: [], patterns: [] }, data);
   assert.equal(merged.inventory.length, 2, "import merge adds inventory");
   assert.equal(merged.patterns.length, 1, "import merge adds patterns");
+  const negativeInventoryImportMerge = mergeImportedData(
+    { inventory: [{ id: "F2", mard: "F2", coco: "C02", count: 9, updatedAt: "2026-07-27T00:00:00.000Z" }], patterns: [] },
+    { inventory: [{ id: "F2", mard: "F2", coco: "C02", count: -4, updatedAt: "2026-07-27T00:00:00.000Z" }], patterns: [] },
+  );
+  assert.deepEqual(
+    negativeInventoryImportMerge.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
+    [{ mard: "F2", coco: "C02", count: 9 }],
+    "backup import merge must ignore negative imported inventory rows instead of decrementing current stock",
+  );
 
   const dirtyImportedData: AccountData = {
     inventory: [
@@ -1207,6 +1216,11 @@ const runFileChecks = async () => {
     merge: {
       inventoryCount: merged.inventory.length,
       patternCount: merged.patterns.length,
+      negativeInventoryImportIgnored: negativeInventoryImportMerge.inventory.map((item) => ({
+        mard: item.mard,
+        coco: item.coco,
+        count: item.count,
+      })),
       sanitizedInventory: sanitizedImport.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
       sanitizedPatternCount: sanitizedImport.patterns.length,
       sanitizedPatternBeads: sanitizedImport.patterns.map((item) => ({
@@ -1521,6 +1535,7 @@ const saveArtifacts = (
           "incompatible backup manifest error",
           "incomplete backup manifest error",
           "import merge",
+          "backup import merge ignores negative inventory rows instead of decrementing current stock",
           "responsive backup import sanitizer matches the sync sanitizer",
         ],
         storage: [

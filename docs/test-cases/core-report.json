@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T13:13:17.207Z",
+  "generatedAt": "2026-08-04T13:21:42.094Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "5f4b23a680e965417a4b79239ee4678ae7b806d586fec8235a299d3bc5e6a502"
+      "sha256": "3154aa5abf3b57e5e71994fac96583cf65c73ad7fcafa048a038eb113260f191"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -57,6 +57,7 @@
       "incompatible backup manifest error",
       "incomplete backup manifest error",
       "import merge",
+      "backup import merge ignores negative inventory rows instead of decrementing current stock",
       "responsive backup import sanitizer matches the sync sanitizer"
     ],
     "storage": [
@@ -204,6 +205,13 @@
     "merge": {
       "inventoryCount": 2,
       "patternCount": 1,
+      "negativeInventoryImportIgnored": [
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "count": 9
+        }
+      ],
       "sanitizedInventory": [
         {
           "mard": "F2",

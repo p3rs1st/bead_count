@@ -7990,6 +7990,7 @@ assert.deepEqual(
     "incompatible backup manifest error",
     "incomplete backup manifest error",
     "import merge",
+    "backup import merge ignores negative inventory rows instead of decrementing current stock",
     "responsive backup import sanitizer matches the sync sanitizer",
   ],
   "core file case list changed unexpectedly",
@@ -8168,6 +8169,7 @@ assert.deepEqual(
   {
     inventoryCount: 2,
     patternCount: 1,
+    negativeInventoryImportIgnored: [{ mard: "F2", coco: "C02", count: 9 }],
     sanitizedInventory: [{ mard: "F2", coco: "C02", count: 5 }],
     sanitizedPatternCount: 2,
     sanitizedPatternBeads: [
