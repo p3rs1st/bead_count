@@ -315,6 +315,23 @@ assert(
   ].every((snippet) => appSource.includes(snippet)),
   "busy file import and export buttons must expose their current phase in accessibility labels",
 );
+assert(
+  [
+    "const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;",
+    "const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;",
+    "const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;",
+    "const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;",
+    "const showMoreAccountsBusyAccessibilityLabel = isBusy ? `${showMoreAccountsAccessibilityLabel}，处理中` : showMoreAccountsAccessibilityLabel;",
+    "const collapseAccountsBusyAccessibilityLabel = isBusy ? `${collapseAccountsAccessibilityLabel}，处理中` : collapseAccountsAccessibilityLabel;",
+    "accessibilityLabel={showMoreInventoryBusyAccessibilityLabel}",
+    "accessibilityLabel={collapseInventoryBusyAccessibilityLabel}",
+    "accessibilityLabel={showMorePatternsBusyAccessibilityLabel}",
+    "accessibilityLabel={collapsePatternsBusyAccessibilityLabel}",
+    "accessibilityLabel={showMoreAccountsBusyAccessibilityLabel}",
+    "accessibilityLabel={collapseAccountsBusyAccessibilityLabel}",
+  ].every((snippet) => appSource.includes(snippet)),
+  "busy windowed list controls must expose their processing state in accessibility labels",
+);
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
   6,
@@ -391,6 +408,7 @@ const report = {
     "busy modal close and cancel buttons expose processing state in their accessibility labels",
     "busy save and confirm buttons expose save state in their accessibility labels",
     "busy file import and export buttons expose current phase in their accessibility labels",
+    "busy windowed list controls expose processing state in their accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

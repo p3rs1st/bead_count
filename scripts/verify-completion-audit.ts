@@ -879,6 +879,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "busy modal close and cancel buttons expose processing state in their accessibility labels",
   "busy save and confirm buttons expose save state in their accessibility labels",
   "busy file import and export buttons expose current phase in their accessibility labels",
+  "busy windowed list controls expose processing state in their accessibility labels",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3304,7 +3305,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "windowed-list-busy-action-labels",
     requirement: "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running",
-    sourceCheckCount: 17,
+    sourceCheckCount: 29,
   },
   {
     id: "notice-live-region",
@@ -3959,7 +3960,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "windowed-list-busy-label-feedback",
-    sourceCheckCount: 30,
+    sourceCheckCount: 48,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 1,

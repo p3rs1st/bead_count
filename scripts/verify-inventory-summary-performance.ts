@@ -264,11 +264,14 @@ assertIncludes(appSource, "{inventorySearchClearActionText}", "empty inventory s
 assertIncludes(appSource, "pressed && !isShowMoreInventoryDisabled && styles.compactSecondaryButtonPressed", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isShowMoreInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;", "inventory window busy accessibility label");
 assertIncludes(appSource, "{showMoreInventoryActionText}", "inventory window show-more label");
 assertIncludes(appSource, "pressed && !isCollapseInventoryDisabled && styles.compactSecondaryButtonPressed", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isCollapseInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
-assertIncludes(appSource, "accessibilityLabel={collapseInventoryAccessibilityLabel}", "inventory window collapse accessibility label");
+assertIncludes(appSource, "const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;", "inventory window busy accessibility label");
+assertIncludes(appSource, "accessibilityLabel={showMoreInventoryBusyAccessibilityLabel}", "inventory window show-more accessibility label");
+assertIncludes(appSource, "accessibilityLabel={collapseInventoryBusyAccessibilityLabel}", "inventory window collapse accessibility label");
 assertIncludes(appSource, "{collapseInventoryActionText}", "inventory window collapse label");
 assertIncludes(appSource, "isShowMoreInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");
 assertIncludes(appSource, "isCollapseInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");

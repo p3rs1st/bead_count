@@ -235,13 +235,16 @@ assertIncludes(appSource, "const showMorePatternsText = `显示更多 ${Math.min
 assertIncludes(appSource, "const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;", "pattern window collapse label");
 assertIncludes(appSource, "const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;", "pattern window busy action labels");
 assertIncludes(appSource, "const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;", "pattern window busy action labels");
+assertIncludes(appSource, "const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;", "pattern window busy accessibility label");
+assertIncludes(appSource, "const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;", "pattern window busy accessibility label");
 assertIncludes(appSource, "{showMorePatternsActionText}", "pattern window show-more label");
 assertIncludes(appSource, "const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;", "pattern window collapse accessibility label");
 assertIncludes(appSource, "{collapsePatternsActionText}", "pattern window collapse label");
 assertIncludes(appSource, "pressed && !isCollapsePatternsDisabled && styles.compactSecondaryButtonPressed", "precomputed pattern window disabled states");
 assertIncludes(appSource, "disabled={isCollapsePatternsDisabled}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}", "precomputed pattern window disabled states");
-assertIncludes(appSource, "accessibilityLabel={collapsePatternsAccessibilityLabel}", "pattern window collapse accessibility label");
+assertIncludes(appSource, "accessibilityLabel={showMorePatternsBusyAccessibilityLabel}", "pattern window show-more accessibility label");
+assertIncludes(appSource, "accessibilityLabel={collapsePatternsBusyAccessibilityLabel}", "pattern window collapse accessibility label");
 assertIncludes(appSource, "isShowMorePatternsDisabled && styles.disabledButtonText", "precomputed pattern window disabled states");
 assertIncludes(appSource, "isCollapsePatternsDisabled && styles.disabledButtonText", "precomputed pattern window disabled states");
 assertIncludes(webTestSource, "pattern name input can be cleared before import", "web behavior coverage");
