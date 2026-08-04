@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T15:03:04.035Z",
+  "generatedAt": "2026-08-04T15:18:38.110Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ad009c0a95b2374396fe3c9a14ede33aa90ea0b34a6ec1828dae75a210865744"
+      "sha256": "6dc2a2ee93a012c8df66c4548a7e624c75a3c5ae2eab84861a0d9da9e6c6137f"
     },
     {
       "file": "App.tsx",
-      "sha256": "359315e72a47158242d87a7a83c6b589e3508a11aa54a5ffc9e56975653aa3a7"
+      "sha256": "c95b412759df8fcedc2e500b24816da958c2972ddbf4e9b80338616c87978cac"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9c2c097898fa6046c7107e45e5e5555e5be8bfea45d0ba208ab83f10cfa39cc1"
+      "sha256": "6880f9d0fea1e2d12f7704770b1978acc0e9e498ac4ee9e43a1979778a8c5c65"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1066,
+    "sourceCheckCount": 1074,
     "reportReferenceCount": 104,
-    "checkedItemCount": 427
+    "checkedItemCount": 431
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 197,
+      "sourceCheckCount": 201,
       "reportEvidence": [
         {
           "reports": [
@@ -568,6 +568,8 @@
             "account switch button recovers after save failure",
             "account switch succeeds after save failure retry",
             "account switch controls explain save busy state",
+            "reselecting the active account shows busy progress while account totals are summarized",
+            "reselecting the active account disables account controls and tabs while summarizing",
             "account switch completion summarizes inventory and pattern totals",
             "account switch clears pending account rename editor",
             "account switch clears pending new-account name",
@@ -1110,7 +1112,7 @@
     {
       "id": "account-switch",
       "label": "切换账号",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
@@ -1122,7 +1124,9 @@
             "account switch clears pending account rename editor",
             "account switch clears pending new-account name",
             "account switch closes pending color suggestions",
-            "transient inventory inputs reset after account switch"
+            "transient inventory inputs reset after account switch",
+            "reselecting the active account shows busy progress while account totals are summarized",
+            "reselecting the active account disables account controls and tabs while summarizing"
           ],
           "reportCount": 2
         }

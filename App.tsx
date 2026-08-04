@@ -1394,6 +1394,16 @@ const waitForFileStageDelayForTesting = async () => {
     await new Promise((resolve) => setTimeout(resolve, clampedDelay));
   }
 };
+const waitForBusyStageDelayForTesting = async () => {
+  if (!isWeb || typeof window === 'undefined') {
+    return;
+  }
+  const delayMs = Number(window.localStorage.getItem('bead-count/test-busy-stage-delay-ms') ?? '0');
+  const clampedDelay = Number.isFinite(delayMs) && delayMs > 0 ? Math.min(Math.trunc(delayMs), 3000) : 0;
+  if (clampedDelay) {
+    await new Promise((resolve) => setTimeout(resolve, clampedDelay));
+  }
+};
 
 const extensionFromFileName = (fileName: string, fallback = 'jpg') =>
   fileName.split('.').pop()?.split('?')[0]?.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || fallback;
@@ -2735,6 +2745,7 @@ export default function App() {
       busyRef.current = label;
       setBusy(label);
       await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       await action();
       if (success) {
         notify(success.title, success.message, success.kind);

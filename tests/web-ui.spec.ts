@@ -2138,9 +2138,23 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(queryResult).toContainText("C5 / H07");
   await page.getByText("账号", { exact: true }).click();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("默认账号 当前账号，重新选择").click();
+  await expect(page.getByLabel("正在处理：整理账号")).toBeVisible();
+  await expect(page.getByLabel("正在处理：整理账号")).toHaveAttribute("role", "progressbar");
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-label", /默认账号 当前账号，重新选择，处理中/);
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("处理中");
+  await expect(page.getByRole("textbox", { name: "新账号名称" })).toHaveAttribute("readonly", "");
+  await expect(page.getByRole("button", { name: /创建账号并切换/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: /创建账号并切换，保存中/ })).toContainText("保存中");
+  await expect(page.getByRole("button", { name: /切换到库存页/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: /切换到库存页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
+  await expect(page.getByRole("button", { name: /切换到库存页/ })).toContainText("处理中");
   await expect(operationNotice(page)).toContainText("已在当前账号");
   await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
+  await expect(page.getByLabel("正在处理：整理账号")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(singleMardInput).toHaveValue("F2");
@@ -2483,6 +2497,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "unknown color query echoes the unmatched user input",
         "unknown color query shows no stock status",
         "reselecting the active account preserves transient inventory inputs",
+        "reselecting the active account shows busy progress while account totals are summarized",
+        "reselecting the active account disables account controls and tabs while summarizing",
         "account creation save failure keeps typed name and active account",
         "account creation save failure preserves active account data snapshot",
         "account creation button recovers after save failure",

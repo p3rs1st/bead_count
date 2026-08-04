@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T15:03:02.206Z",
+  "generatedAt": "2026-08-04T15:18:36.399Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c454574d4acb5aa221fb670dc7b82f2106700a160e19d5a85bb4177dfb8ef211"
+      "sha256": "6ca6a2631a027fc37322803dcf9777fc09168e1586a92df4df6b49f57aa7a097"
     },
     {
       "file": "App.tsx",
-      "sha256": "359315e72a47158242d87a7a83c6b589e3508a11aa54a5ffc9e56975653aa3a7"
+      "sha256": "c95b412759df8fcedc2e500b24816da958c2972ddbf4e9b80338616c87978cac"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9c2c097898fa6046c7107e45e5e5555e5be8bfea45d0ba208ab83f10cfa39cc1"
+      "sha256": "6880f9d0fea1e2d12f7704770b1978acc0e9e498ac4ee9e43a1979778a8c5c65"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 32263,
+      "bytes": 31756,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129923,
+      "bytes": 130758,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464503,
+      "bytes": 468742,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 149,
+      "checkedCount": 151,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -332,7 +332,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 149,
+      "checkedCount": 151,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1299,6 +1299,8 @@
         ],
         "checkedItems": [
           "reselecting the active account preserves transient inventory inputs",
+          "reselecting the active account shows busy progress while account totals are summarized",
+          "reselecting the active account disables account controls and tabs while summarizing",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
           "account switch controls explain save busy state",
@@ -1630,6 +1632,8 @@
           "correcting batch inventory input clears the stale validation notice",
           "invalid batch inventory edit preserves editable input without entering save busy state",
           "reselecting the active account preserves transient inventory inputs",
+          "reselecting the active account shows busy progress while account totals are summarized",
+          "reselecting the active account disables account controls and tabs while summarizing",
           "account creation save failure keeps typed name and active account",
           "account creation button recovers after save failure",
           "account creation succeeds after save failure retry",

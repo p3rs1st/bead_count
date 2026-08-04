@@ -3331,6 +3331,8 @@ const expectedTransientResetReportEvidence = [
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "reselecting the active account preserves transient inventory inputs",
+      "reselecting the active account shows busy progress while account totals are summarized",
+      "reselecting the active account disables account controls and tabs while summarizing",
       "account switch save failure keeps active account and transient inputs",
       "account switch controls expose current-account selected state",
       "account switch controls explain save busy state",
@@ -3634,6 +3636,8 @@ const expectedFeatureEntryEvidence = [
       "correcting batch inventory input clears the stale validation notice",
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
+      "reselecting the active account shows busy progress while account totals are summarized",
+      "reselecting the active account disables account controls and tabs while summarizing",
       "account creation save failure keeps typed name and active account",
       "account creation button recovers after save failure",
       "account creation succeeds after save failure retry",
@@ -3652,6 +3656,8 @@ const expectedFeatureEntryEvidence = [
       "account switch succeeds after save failure retry",
       "account switch controls expose current-account selected state",
       "account switch controls explain save busy state",
+      "reselecting the active account shows busy progress while account totals are summarized",
+      "reselecting the active account disables account controls and tabs while summarizing",
       "account switch completion summarizes inventory and pattern totals",
       "account switch clears pending account rename editor",
       "account switch clears pending new-account name",
@@ -4029,7 +4035,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 197,
+    sourceCheckCount: 201,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4095,7 +4101,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 261,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 125,
+    checkedItemCount: 127,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4167,7 +4173,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
-  { id: "account-switch", label: "切换账号", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
 ] as const;

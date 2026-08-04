@@ -233,6 +233,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "unknown color query echoes the unmatched user input",
     "unknown color query shows no stock status",
     "reselecting the active account preserves transient inventory inputs",
+    "reselecting the active account shows busy progress while account totals are summarized",
+    "reselecting the active account disables account controls and tabs while summarizing",
     "account creation save failure keeps typed name and active account",
     "account creation save failure preserves active account data snapshot",
     "account creation button recovers after save failure",
@@ -2616,6 +2618,8 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "correcting batch inventory input clears the stale validation notice",
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
+      "reselecting the active account shows busy progress while account totals are summarized",
+      "reselecting the active account disables account controls and tabs while summarizing",
       "account creation save failure keeps typed name and active account",
       "account creation button recovers after save failure",
       "account creation succeeds after save failure retry",
@@ -3343,6 +3347,8 @@ summary.interactionEvidence.persistenceReports.push({
 const transientResetReportNames = ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"];
 const transientResetCheckedItems = [
   "reselecting the active account preserves transient inventory inputs",
+  "reselecting the active account shows busy progress while account totals are summarized",
+  "reselecting the active account disables account controls and tabs while summarizing",
   "account switch save failure keeps active account and transient inputs",
   "account switch controls expose current-account selected state",
   "account switch controls explain save busy state",

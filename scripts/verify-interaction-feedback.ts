@@ -672,7 +672,11 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={() => switchAccount(account.id)}",
     handlerSnippets: [
       "const switchAccount = async (accountId: string) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('整理账号', async () =>",
       "await runBusy('保存账号', async () =>",
+      "const waitForBusyStageDelayForTesting = async () =>",
+      "window.localStorage.getItem('bead-count/test-busy-stage-delay-ms')",
+      "await waitForBusyStageDelayForTesting();",
     ],
     reportEvidence: [
       {
@@ -683,6 +687,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "account switch clears pending new-account name",
           "account switch closes pending color suggestions",
           "transient inventory inputs reset after account switch",
+          "reselecting the active account shows busy progress while account totals are summarized",
+          "reselecting the active account disables account controls and tabs while summarizing",
         ],
       },
     ],
@@ -1882,6 +1888,8 @@ const contracts: FeedbackContract[] = [
           "account switch button recovers after save failure",
           "account switch succeeds after save failure retry",
           "account switch controls explain save busy state",
+          "reselecting the active account shows busy progress while account totals are summarized",
+          "reselecting the active account disables account controls and tabs while summarizing",
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",
