@@ -1475,19 +1475,22 @@ export const recognizePatternImageBase64 = async (
 
 export const recognizePatternImage = async (uri: string): Promise<PatternRecognitionResult> => {
   const { manipulateAsync, SaveFormat, readFileAsBase64 } = await loadExpoImageTools();
-  const legendNormalized = await manipulateAsync(
-    uri,
-    [{ resize: { width: 1440 } }],
-    { compress: 1, format: SaveFormat.JPEG, base64: false },
-  );
-  const normalized = await manipulateAsync(
-    uri,
-    [{ resize: { width: 720 } }],
-    { compress: 1, format: SaveFormat.JPEG, base64: false },
-  );
+  const sourceBase64 = await readFileAsBase64(uri);
+  const sourceImage = decodeJpegPixels(sourceBase64);
+  const normalizeForWidth = async (targetWidth: number) => {
+    if (sourceImage.width <= targetWidth) {
+      return sourceBase64;
+    }
+    const normalized = await manipulateAsync(
+      uri,
+      [{ resize: { width: targetWidth } }],
+      { compress: 1, format: SaveFormat.JPEG, base64: false },
+    );
+    return readFileAsBase64(normalized.uri);
+  };
   const [legendBase64, bodyBase64] = await Promise.all([
-    readFileAsBase64(legendNormalized.uri),
-    readFileAsBase64(normalized.uri),
+    normalizeForWidth(1440),
+    normalizeForWidth(720),
   ]);
   return recognizePatternImageBase64(legendBase64, bodyBase64);
 };

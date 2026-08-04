@@ -76,6 +76,16 @@ const checks: ResponsivenessCheck[] = [
     ],
   },
   {
+    id: "native-uri-normalization-does-not-upscale",
+    requirement: "Native URI recognition keeps small fixture images at their original size and only downsizes images wider than the recognition target.",
+    snippets: [
+      "const sourceBase64 = await readFileAsBase64(uri);",
+      "const sourceImage = decodeJpegPixels(sourceBase64);",
+      "if (sourceImage.width <= targetWidth) {\n      return sourceBase64;\n    }",
+      "[{ resize: { width: targetWidth } }]",
+    ],
+  },
+  {
     id: "app-recognition-phase-feedback",
     requirement: "The app exposes a visible recognition phase while async image recognition is running.",
     snippets: [

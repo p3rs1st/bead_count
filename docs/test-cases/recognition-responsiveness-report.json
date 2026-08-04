@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T19:13:05.340Z",
+  "generatedAt": "2026-08-04T19:29:04.621Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-recognition-responsiveness.ts",
-      "sha256": "07e3b8d8da0f98886f2c22731da03d3e8ae7c32a912fe5e003887087bac9c1d0"
+      "sha256": "1d7e401fc5ff237c46c8882bdb94907103d2eb6f8e736f3e8e6318d0d7d96be6"
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "ab4bcd90bd4be497e3d15291613d4629d3bbd147f4f6b39c2edc6c6c35d8c8b1"
+      "sha256": "127b34a46cadd7024bb20c56aa35c78ce004c220d0a82f6758e5eeb688d0871d"
     },
     {
       "file": "App.tsx",
@@ -44,6 +44,11 @@
       "id": "body-scan-yields",
       "requirement": "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
       "snippetCount": 2
+    },
+    {
+      "id": "native-uri-normalization-does-not-upscale",
+      "requirement": "Native URI recognition keeps small fixture images at their original size and only downsizes images wider than the recognition target.",
+      "snippetCount": 4
     },
     {
       "id": "app-recognition-phase-feedback",
