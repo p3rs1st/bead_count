@@ -277,6 +277,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-duplicate-capture-command",
+  "reject-passed-candidate-with-mismatched-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-invalid-capture-provenance",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
@@ -391,6 +392,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
   "reject-passed-candidate-with-duplicate-capture-command",
+  "reject-passed-candidate-with-mismatched-capture-commands",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-invalid-capture-provenance",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
@@ -1826,6 +1828,7 @@ assert(
     /passed evidence with blocked runtime language/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing capture commands/.test(applyNegativeReport.limitation) &&
     /passed evidence with duplicate capture commands/.test(applyNegativeReport.limitation) &&
+    /passed evidence with mismatched capture commands/.test(applyNegativeReport.limitation) &&
     /passed evidence with environment missing app package/.test(applyNegativeReport.limitation) &&
     /passed invalid capture provenance evidence/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(applyNegativeReport.limitation) &&
@@ -1894,6 +1897,7 @@ assert(
     /passed evidence with blocked runtime language/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing capture commands/.test(readinessNegativeReport.limitation) &&
     /passed evidence with duplicate capture commands/.test(readinessNegativeReport.limitation) &&
+    /passed evidence with mismatched capture commands/.test(readinessNegativeReport.limitation) &&
     /passed evidence with environment missing app package/.test(readinessNegativeReport.limitation) &&
     /passed invalid capture provenance evidence/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(readinessNegativeReport.limitation) &&

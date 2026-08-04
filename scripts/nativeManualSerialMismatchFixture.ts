@@ -74,6 +74,7 @@ type NegativeFixtureOptions = {
   omitNotesAppSourceFingerprint?: boolean;
   omitCaptureCommands?: boolean;
   duplicateCaptureCommand?: boolean;
+  mismatchedCaptureCommand?: boolean;
   passedEnvironmentOverride?: string;
   flatPngEvidencePath?: string;
   omittedResultEvidencePath?: string;
@@ -953,6 +954,9 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
       ...(draftResult.captureCommands ?? []),
       ...(options.duplicateCaptureCommand && draftResult.captureCommands?.[0] ? [draftResult.captureCommands[0]] : []),
     ];
+  if (options.mismatchedCaptureCommand && captureCommands[0]) {
+    captureCommands[0] = captureCommands[0].replace("CAPTURE_LABEL=busy", "CAPTURE_LABEL=unexpected");
+  }
   Object.assign(targetResult, {
     ...draftResult,
     status: "passed",
@@ -1127,6 +1131,20 @@ export const writeNativeManualDuplicateCaptureCommandFixture = (candidatePath: s
     sourceRevision: "duplicate-capture-command-negative-fixture",
     build: "debug duplicate-capture-command-negative-fixture",
     duplicateCaptureCommand: true,
+  });
+};
+
+export const writeNativeManualMismatchedCaptureCommandsFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its capture command list does not match the execution queue.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual evidence artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because a capture command was changed from the execution queue command.",
+    sourceRevision: "mismatched-capture-command-negative-fixture",
+    build: "debug mismatched-capture-command-negative-fixture",
+    mismatchedCaptureCommand: true,
   });
 };
 

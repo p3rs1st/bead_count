@@ -63,6 +63,7 @@ type ExecutionQueueReport = {
   captureEvidenceManifest: Record<
     string,
     Array<{
+      command: string;
       expectedArtifacts: string[];
       presentArtifacts: string[];
       missingArtifacts: string[];
@@ -214,6 +215,12 @@ const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const templateResults = readJson<ManualResultsTemplate>(TEMPLATE_PATH);
 const completionBlockersByCase = new Map(
   templateResults.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed ?? []]),
+);
+const expectedCaptureCommandsByCase = new Map(
+  Object.entries(queueReport.captureEvidenceManifest).map(([caseId, entries]) => [
+    caseId,
+    entries.map((entry) => entry.command),
+  ]),
 );
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before applying manual results");
 const blockedQueueCases = queueReport.caseQueue
@@ -552,6 +559,10 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
       );
       if (duplicateCaptureCommand) {
         return `candidate result ${resultRecord.caseId} passed result must not duplicate capture command ${duplicateCaptureCommand}`;
+      }
+      const expectedCaptureCommands = expectedCaptureCommandsByCase.get(resultRecord.caseId);
+      if (expectedCaptureCommands && JSON.stringify(captureCommands) !== JSON.stringify(expectedCaptureCommands)) {
+        return `candidate result ${resultRecord.caseId} passed captureCommands must match native/manual execution queue commands`;
       }
     }
     if (
