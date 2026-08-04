@@ -403,6 +403,11 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     ) {
       return `candidate result ${resultRecord.caseId} must include evidence paths`;
     }
+    const evidencePaths = resultRecord.evidence as string[];
+    const duplicateEvidencePath = evidencePaths.find((evidencePath, evidenceIndex) => evidencePaths.indexOf(evidencePath) !== evidenceIndex);
+    if (duplicateEvidencePath) {
+      return `candidate result ${resultRecord.caseId} must not duplicate evidence path ${duplicateEvidencePath}`;
+    }
     if (typeof resultRecord.observations !== "string" || !resultRecord.observations.trim()) {
       return `candidate result ${resultRecord.caseId} must include non-empty observations`;
     }

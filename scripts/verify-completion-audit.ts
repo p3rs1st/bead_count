@@ -14942,6 +14942,7 @@ const requiredReadinessNegativeCases = [
   "reject-non-array-result-evidence",
   "reject-empty-result-evidence",
   "reject-non-string-result-evidence",
+  "reject-duplicate-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
@@ -15344,6 +15345,14 @@ assert(
       /candidate result native-pattern-generated-grid must include evidence paths/.test(caseResult.expectedError),
   ),
   "native manual result readiness negative report must cover result entries with non-string evidence",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-duplicate-result-evidence" &&
+      /candidate result native-pattern-generated-grid must not duplicate evidence path/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover result entries with duplicate evidence paths",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -15751,6 +15760,7 @@ assert(
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed notes evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /duplicate result evidence paths/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence file paths/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(nativeManualResultReadinessNegativeReport.limitation) &&
@@ -16346,6 +16356,7 @@ const requiredApplyNegativeCases = [
   "reject-non-array-result-evidence",
   "reject-empty-result-evidence",
   "reject-non-string-result-evidence",
+  "reject-duplicate-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
@@ -16753,6 +16764,14 @@ assert(
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-duplicate-result-evidence" &&
+      /candidate result native-pattern-generated-grid must not duplicate evidence path/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover result entries with duplicate evidence paths",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-candidate-duplicate-case-with-complete-queue" &&
       /candidate result native-pattern-generated-grid is duplicated/.test(caseResult.expectedError),
   ),
@@ -17129,6 +17148,7 @@ assert(
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing reviewed notes evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /duplicate result evidence paths/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence file paths/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(nativeManualResultApplyNegativeReport.limitation) &&
@@ -22586,12 +22606,12 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
-  110,
+  111,
   "native manual candidate gate audit readiness negative case count changed unexpectedly",
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
-  111,
+  112,
   "native manual candidate gate audit apply negative case count changed unexpectedly",
 );
 assert.equal(

@@ -258,6 +258,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-non-array-result-evidence",
   "reject-empty-result-evidence",
   "reject-non-string-result-evidence",
+  "reject-duplicate-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
@@ -371,6 +372,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-non-array-result-evidence",
   "reject-empty-result-evidence",
   "reject-non-string-result-evidence",
+  "reject-duplicate-result-evidence",
   "reject-wrong-completion-blocker-coverage",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
@@ -1828,6 +1830,7 @@ assert(
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing reviewed notes evidence files/.test(applyNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(applyNegativeReport.limitation) &&
+    /duplicate result evidence paths/.test(applyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence file paths/.test(applyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(applyNegativeReport.limitation) &&
@@ -1894,6 +1897,7 @@ assert(
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed notes evidence files/.test(readinessNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(readinessNegativeReport.limitation) &&
+    /duplicate result evidence paths/.test(readinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence file paths/.test(readinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(readinessNegativeReport.limitation) &&
