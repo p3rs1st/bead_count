@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:58:45.955Z",
+  "generatedAt": "2026-08-04T20:17:19.866Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -23,12 +23,12 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "016b24a3ca5d0cddce08ece403e1d7dddc79ae69ddd820c75546744dd67270ed"
+      "sha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694",
+    "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
     "files": [
       "App.tsx",
       "app.json",
@@ -359,69 +359,14 @@
       ]
     },
     "completionBlockersCoveredWhenPassed": {
-      "native-pattern-generated-grid": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "导入拼豆图纸并自动识别数量",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "native-pattern-downloaded-webp": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "导入拼豆图纸并自动识别数量",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "native-excel-import": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "native-backup-import": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "支持导入导出账号内容",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "native-export-share-sheets": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "支持导入导出账号内容",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "native-runtime-responsiveness": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "使用功能按钮时不能无提示卡住，长操作完成时提示",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "native-zoom-gesture": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "UI 符合现代审美且可读",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ],
-      "human-visual-review": [
-        "方便使用：常用流程可快捷完成且状态清晰",
-        "UI 符合现代审美且可读",
-        "多次测试并保证功能正确性",
-        "测试所有功能",
-        "测试所有 UI",
-        "测试用例尽可能覆盖"
-      ]
+      "native-pattern-generated-grid": [],
+      "native-pattern-downloaded-webp": [],
+      "native-excel-import": [],
+      "native-backup-import": [],
+      "native-export-share-sheets": [],
+      "native-runtime-responsiveness": [],
+      "native-zoom-gesture": [],
+      "human-visual-review": []
     },
     "expectedCompletionBlockersCoveredWhenPassed": {
       "native-pattern-generated-grid": [

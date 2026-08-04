@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T19:19:27.222Z",
+  "generatedAt": "2026-08-04T20:16:23.781Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "cf8b9376d3102f1b862196cdb4ec3d43362f1781f40e57476cf1e1a644a8fb24"
+      "sha256": "ce4dbb8698d9c8260f1beaa525390bdd7c1ee39e6adf2f9b695a07020caba370"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "54294140ab843d664f95fcc401b360379752b4bb8d4a24af2ad1a70e781af287"
+      "sha256": "8216a4b4fdea805f4ef5ba7966b6f6c9b7b2b9db8ab8d23bbdb070735b98f285"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7c8c65011c8acb07bf6a8cae7ea0c6757acf34ea6ebcca7a32c40a14ed6271c7"
+      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -55,7 +55,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -89,43 +89,22 @@
   "queue": {
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
-    "missingEvidence": 223,
+    "missingEvidence": 200,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "nextActionCount": 8,
-    "captureManifestReadyCommandCount": 1,
-    "captureManifestNotReadyCommandCount": 30,
+    "captureManifestReadyCommandCount": 4,
+    "captureManifestNotReadyCommandCount": 27,
     "captureManifestExpectedArtifactCount": 222,
-    "captureManifestPresentArtifactCount": 7,
-    "captureManifestMissingArtifactCount": 215,
+    "captureManifestPresentArtifactCount": 28,
+    "captureManifestMissingArtifactCount": 194,
     "queueCaptureManifestComplete": false,
     "currentCaptureArtifactCount": 222,
-    "currentMissingCaptureArtifactCount": 215,
+    "currentMissingCaptureArtifactCount": 194,
     "currentMissingCaptureArtifacts": [
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
-      "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
       "docs/test-cases/native-device-evidence/native-excel-import-before.png",
       "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
       "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
@@ -324,24 +303,6 @@
     "queueCurrentCaptureArtifactsComplete": false,
     "queueEvidenceComplete": false,
     "blockedCases": [
-      {
-        "id": "native-pattern-generated-grid",
-        "missingEvidenceCount": 8,
-        "missingRequiredEvidenceCount": 4,
-        "missingRequiredStepCount": 4,
-        "missingExpectedResultCount": 4,
-        "missingRequiredOutcomeNoteCount": 4,
-        "readyForResultEntry": "missing_evidence_files"
-      },
-      {
-        "id": "native-pattern-downloaded-webp",
-        "missingEvidenceCount": 15,
-        "missingRequiredEvidenceCount": 5,
-        "missingRequiredStepCount": 4,
-        "missingExpectedResultCount": 3,
-        "missingRequiredOutcomeNoteCount": 4,
-        "readyForResultEntry": "missing_evidence_files"
-      },
       {
         "id": "native-excel-import",
         "missingEvidenceCount": 29,

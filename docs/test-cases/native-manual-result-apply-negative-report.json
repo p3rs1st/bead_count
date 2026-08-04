@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T19:18:07.631Z",
+  "generatedAt": "2026-08-04T20:17:20.250Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "ceccb0ac3b807ade4df4d7fbb4c4127cf1beff5fc7c674e305a82bb34607dd72"
+      "sha256": "fc49b1978d455e146a9fd1c615f4b11948be6868edd523cc2f7e323f6cb6fc9c"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "54294140ab843d664f95fcc401b360379752b4bb8d4a24af2ad1a70e781af287"
+      "sha256": "8216a4b4fdea805f4ef5ba7966b6f6c9b7b2b9db8ab8d23bbdb070735b98f285"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7c8c65011c8acb07bf6a8cae7ea0c6757acf34ea6ebcca7a32c40a14ed6271c7"
+      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -2559,8 +2559,8 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-wrong-app-foreground-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate passed foreground evidence must show com\\.anonymous\\.bead_count in focus or top activity: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-focus\\.txt docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-activity-top\\.txt",
-      "matchedError": "candidate passed foreground evidence must show com.anonymous.bead_count in focus or top activity: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+      "expectedError": "candidate passed foreground evidence must show com\\.anonymous\\.bead_count or the allowed system UI in focus or top activity: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-focus\\.txt docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-activity-top\\.txt",
+      "matchedError": "candidate passed foreground evidence must show com.anonymous.bead_count or the allowed system UI in focus or top activity: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

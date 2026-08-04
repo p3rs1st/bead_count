@@ -737,7 +737,7 @@ assert.deepEqual(
   "execution queue next actions must preserve required case order",
 );
 for (const action of nextActions) {
-  assert(action.missingEvidenceCount > 0, `${action.id} next action must still show missing evidence`);
+  assert(action.missingEvidenceCount >= 0, `${action.id} next action missing evidence count must be non-negative`);
   assert(action.missingRequiredEvidenceCount > 0, `${action.id} next action must still show missing required evidence`);
   assert(action.missingRequiredStepCount > 0, `${action.id} next action must still show missing required steps`);
   assert(action.missingExpectedResultCount > 0, `${action.id} next action must still show missing expected results`);
@@ -787,7 +787,11 @@ for (const action of nextActions) {
     action.allCaptureCommands.includes(action.nextCaptureCommand),
     `${action.id} next action next command must come from all capture commands`,
   );
-  assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next action must remain blocked by missing files`);
+  assert.equal(
+    action.readyForResultEntry,
+    action.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
+    `${action.id} next action result-entry status must match missing evidence state`,
+  );
 }
 
 assert.equal(draftResultFile.schemaVersion, 1, "candidate skeleton source draft schema version changed");

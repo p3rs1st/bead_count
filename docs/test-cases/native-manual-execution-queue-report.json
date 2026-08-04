@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T19:45:16.284Z",
+  "generatedAt": "2026-08-04T20:15:38.716Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "8dac15a20220e030e584e0c72a0fa907f746cd5da261c7be11194fc5307b3e63"
+      "sha256": "7ebab67192737f08f8a366cdcb8007d957a396884f2535b419eaf06f7590c4f2"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 223,
+    "missingEvidence": 200,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -173,8 +173,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
@@ -183,7 +182,8 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -197,8 +197,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
@@ -207,7 +206,8 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       }
     ],
     "native-excel-import": [
@@ -883,11 +883,11 @@
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 2,
-    "notReadyCommandCount": 29,
+    "readyCommandCount": 4,
+    "notReadyCommandCount": 27,
     "expectedArtifactCount": 222,
-    "presentArtifactCount": 14,
-    "missingArtifactCount": 208,
+    "presentArtifactCount": 28,
+    "missingArtifactCount": 194,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -914,7 +914,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
-      "missingEvidenceCount": 8,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -1081,7 +1081,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -1106,7 +1106,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
         }
       ],
-      "missingEvidenceCount": 15,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -1160,8 +1160,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
@@ -1170,7 +1169,8 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -1184,8 +1184,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
@@ -1194,17 +1193,18 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 14,
-        "allCommandsReady": false
+        "presentArtifactCount": 14,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
@@ -1273,7 +1273,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-excel-import",
@@ -3229,16 +3229,16 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2168,
+    "lineCount": 2154,
     "caseCount": 8,
-    "missingEvidence": 223,
+    "missingEvidence": 200,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 2,
-    "captureManifestMissingArtifactCount": 208
+    "captureManifestReadyCommandCount": 4,
+    "captureManifestMissingArtifactCount": 194
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -3350,8 +3350,8 @@
         "Record responsiveness notes during recognition."
       ],
       "draftEvidenceCount": 21,
-      "presentEvidenceCount": 13,
-      "missingEvidenceCount": 8,
+      "presentEvidenceCount": 21,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -3495,7 +3495,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -3567,8 +3567,8 @@
         "Record responsiveness notes during image normalization or recognition."
       ],
       "draftEvidenceCount": 21,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 15,
+      "presentEvidenceCount": 21,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -3598,8 +3598,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
@@ -3608,7 +3607,8 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -3622,8 +3622,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
@@ -3632,17 +3631,18 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 14,
-        "allCommandsReady": false
+        "presentArtifactCount": 14,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
@@ -3712,7 +3712,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-excel-import",

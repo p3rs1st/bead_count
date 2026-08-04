@@ -4,14 +4,14 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 223
+Missing evidence files: 200
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
-Capture manifest ready commands: 2/31
-Capture manifest missing artifacts: 208
+Capture manifest ready commands: 4/31
+Capture manifest missing artifacts: 194
 Native rerun gate: native_target_signal_available
 Repeat blocked native attempts: true
 Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
@@ -28,7 +28,7 @@ Acceptable new native target signals:
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-   - Missing evidence: 8
+   - Missing evidence: 0
    - Missing E prompts: 4
    - Missing S prompts: 4
    - Missing R prompts: 4
@@ -42,7 +42,7 @@ Acceptable new native target signals:
      - busy: ready (0 missing artifacts)
      - detail: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
-   - Result entry: missing_evidence_files
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
    - Evidence to list in candidate: 21 files including 14 queue artifacts
@@ -73,21 +73,21 @@ Acceptable new native target signals:
      - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
    - Device fixture targets:
      - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
-   - Missing evidence: 15
+   - Missing evidence: 0
    - Missing E prompts: 5
    - Missing S prompts: 4
    - Missing R prompts: 3
    - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
-   - Capture manifest: 0/2 ready, 14 missing artifacts
+   - Capture manifest: 2/2 ready, 0 missing artifacts
    - Capture commands:
      - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
      - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
    - Capture artifact status:
-     - picker: missing (7 missing artifacts)
-     - result: missing (7 missing artifacts)
+     - picker: ready (0 missing artifacts)
+     - result: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
-   - Result entry: missing_evidence_files
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
    - Evidence to list in candidate: 21 files including 14 queue artifacts
@@ -1052,7 +1052,7 @@ Each capture command below lists the evidence files the helper should create. Us
 
 - Command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
   - Label: picker
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
@@ -1061,17 +1061,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
   - Label: result
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
@@ -1080,14 +1073,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+  - Missing artifacts: none
 
 ### native-excel-import
 
@@ -1642,7 +1628,7 @@ Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-Missing evidence: 8
+Missing evidence: 0
 Capture manifest ready: 2/2
 Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
@@ -1696,9 +1682,9 @@ Fixture files:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
 Fixture staging targets:
 - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
-Missing evidence: 15
-Capture manifest ready: 0/2
-Capture manifest missing artifacts: 14
+Missing evidence: 0
+Capture manifest ready: 2/2
+Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`

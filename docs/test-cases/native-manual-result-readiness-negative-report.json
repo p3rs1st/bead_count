@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T19:18:53.220Z",
+  "generatedAt": "2026-08-04T20:16:23.796Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "d7f41e0f7c33c263fa97952c624cfd9bd16d0c8b6617951221bf0aaae69d2004"
+      "sha256": "9e3085dce559346a43d5c6f12fb20be5c37d2935fed9037d7fc36659822bb733"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "cf8b9376d3102f1b862196cdb4ec3d43362f1781f40e57476cf1e1a644a8fb24"
+      "sha256": "ce4dbb8698d9c8260f1beaa525390bdd7c1ee39e6adf2f9b695a07020caba370"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7c8c65011c8acb07bf6a8cae7ea0c6757acf34ea6ebcca7a32c40a14ed6271c7"
+      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -1636,7 +1636,7 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/blocked-by-capture-manifest-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing capture artifacts",
+      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing (evidence files|capture artifacts)",
       "matchedError": "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts",
       "readinessStatus": "blocked_missing_queue_evidence",
       "stdoutTail": [
@@ -2668,8 +2668,8 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-wrong-app-foreground-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate passed foreground evidence must show com\\.anonymous\\.bead_count in focus or top activity: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-focus\\.txt docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-activity-top\\.txt",
-      "matchedError": "candidate passed foreground evidence must show com.anonymous.bead_count in focus or top activity: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+      "expectedError": "candidate passed foreground evidence must show com\\.anonymous\\.bead_count or the allowed system UI in focus or top activity: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-focus\\.txt docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-activity-top\\.txt",
+      "matchedError": "candidate passed foreground evidence must show com.anonymous.bead_count or the allowed system UI in focus or top activity: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
       "readinessStatus": "candidate_rejected",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",
@@ -2716,7 +2716,7 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/blocked-by-missing-artifact-files-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate cannot be applied while the native\\/manual execution queue references missing capture artifact files",
+      "expectedError": "candidate cannot be applied while the native\\/manual execution queue (references missing capture artifact files|still has missing capture artifacts)",
       "matchedError": "candidate cannot be applied while the native/manual execution queue references missing capture artifact files",
       "readinessStatus": "blocked_missing_queue_evidence",
       "stdoutTail": [

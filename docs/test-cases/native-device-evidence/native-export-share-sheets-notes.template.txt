@@ -1,6 +1,6 @@
 Case: native-export-share-sheets
 Title: Native inventory, backup, and pattern export share sheets
-Capture label: backup-share-sheet
+Capture label: snapshot
 
 This is a template for real-device execution notes. Do not list this template as passed evidence.
 After executing the case, copy the completed observations into native-export-share-sheets-notes.txt and replace every TODO.
@@ -9,176 +9,15 @@ Tester: TODO
 Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00
 Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count
 App build/source revision: TODO APK variant or source commit used for this native/manual run
-App source fingerprint: ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694 (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
+App source fingerprint: 7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5 (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
 
-Representative capture command:
-- CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence
-
-All capture commands for this case:
-- CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence
-- CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence
-- CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence
-- CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence
-
-Expected capture artifacts by label:
-- inventory-share-sheet:
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
-- backup-share-sheet:
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
-- pattern-share-sheet:
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
-- completion:
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
-
 Reviewed evidence files:
-- TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.
-- TODO: review docs/test-cases/native-device-evidence/adb-devices.txt
-- TODO: review docs/test-cases/native-device-evidence/device-props.txt
-- TODO: review docs/test-cases/native-device-evidence/screenshot-status.txt
-- TODO: review docs/test-cases/native-device-evidence/current-screen.png
-- TODO: review docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
-- TODO: review docs/test-cases/native-device-evidence/current-ui.xml
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
-- TODO: review docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt
-
-Completion blockers covered when passed:
-- 方便使用：常用流程可快捷完成且状态清晰
-- 支持导入导出账号内容
-- 多次测试并保证功能正确性
-- 测试所有功能
-- 测试所有 UI
-- 测试用例尽可能覆盖
+- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
 Result entry guidance:
-- Notes template: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt
-- Canonical notes file: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt
-- Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json
-- Live results target: docs/test-cases/manual-native-results.json
-- Ready for result entry: missing_evidence_files
-- Candidate checks: blocked_missing_evidence_files
-- Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.
-- Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
-- Candidate readiness command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
-- Candidate apply command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply
-- Evidence entries to list in candidate: 35
-- Queue artifact evidence entries: 28
-- Candidate evidence files:
-  - docs/test-cases/native-device-evidence/adb-devices.txt
-  - docs/test-cases/native-device-evidence/device-props.txt
-  - docs/test-cases/native-device-evidence/screenshot-status.txt
-  - docs/test-cases/native-device-evidence/current-screen.png
-  - docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/current-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt
-- Queue artifact evidence files:
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
-  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
+- Candidate checks remain blocked until real-device case artifacts and completed notes are present.
+- Do not mark this case passed from the base device evidence report alone.
 
 Required fixtures from plan:
 - None required by this manual case.

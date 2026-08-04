@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:54:46.013Z",
+  "generatedAt": "2026-08-04T20:09:47.098Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -20,7 +20,7 @@
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694",
+    "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
     "files": [
       "App.tsx",
       "app.json",
@@ -39,7 +39,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -58,7 +58,7 @@
     "manualCompletionAchieved": false
   },
   "passed": true,
-  "status": "blocked",
+  "status": "evidence_collected",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -88,12 +88,12 @@
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
     "packageInstalled": true,
-    "mainActivityForeground": false,
+    "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{9fe3fd3 u0 com.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerActivity}",
-      "  mFocusedApp=ActivityRecord{664f674 u0 com.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerActivity t86529}"
+      "mCurrentFocus=Window{f46d047 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{4e76320 u0 com.anonymous.bead_count/.MainActivity t86530}"
     ],
-    "pidof": "10257"
+    "pidof": "10639"
   },
   "device": {
     "props": [
@@ -139,7 +139,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 269252,
+    "bytes": 421515,
     "validPng": true,
     "width": 1240,
     "height": 2772
@@ -147,15 +147,15 @@
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 47534,
+    "bytes": 28518,
     "validXml": true,
-    "nodeCount": 127,
-    "textLikeAttributeCount": 73
+    "nodeCount": 80,
+    "textLikeAttributeCount": 70
   },
   "assessment": {
-    "deviceEvidenceReady": false,
-    "result": "adb_device_online_but_app_not_foreground",
-    "reason": "A native target is online (10.90.213.83:33689) and com.anonymous.bead_count is installed, but the app is not foregrounded, so app-specific manual evidence cannot start yet."
+    "deviceEvidenceReady": true,
+    "result": "native_device_evidence_collected_manual_cases_still_required",
+    "reason": "A native target is online, the app package is installed, the app is foregrounded, and a valid screenshot was collected. Manual picker, share-sheet, gesture, responsiveness, and visual results still need to be executed and recorded."
   },
   "manualCasesStillRequired": true,
   "limitation": "This collector captures environment, package, foreground, screenshot, and log artifacts only. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."

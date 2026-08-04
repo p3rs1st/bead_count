@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:45:16.308Z",
+  "generatedAt": "2026-08-04T20:09:41.936Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "611300119dad4a4d4e0e099130568fdcff6911f3d83846d57b6c186eb94c6c24"
+      "sha256": "5ad9912ae578c35106382a9b79b9372ec26c41c2e5f4ac3fcdeaf563314b526f"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -61,8 +61,8 @@
   "caseCount": 8,
   "totals": {
     "draftEvidence": 280,
-    "presentEvidence": 65,
-    "missingEvidence": 215,
+    "presentEvidence": 80,
+    "missingEvidence": 200,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -181,7 +181,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -196,7 +196,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
@@ -221,7 +221,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
           "kind": "supporting",
-          "bytes": 16658
+          "bytes": 16636
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
@@ -358,8 +358,8 @@
       "title": "Native import of downloaded Pixelbeads WebP",
       "requiredEvidenceCount": 5,
       "draftEvidenceCount": 21,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 15,
+      "presentEvidenceCount": 21,
+      "missingEvidenceCount": 0,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -374,7 +374,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -389,71 +389,85 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
-        }
-      ],
-      "missingEvidence": [
+          "bytes": 47534
+        },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 2457848
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 356
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2613
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 463
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 17131
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 47534
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 896
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 421713
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 355
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2614
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 17130
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 28518
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 896
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
-          "kind": "notes"
+          "kind": "notes",
+          "bytes": 9440
         }
       ],
+      "missingEvidence": [],
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -529,7 +543,7 @@
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-excel-import",
@@ -553,7 +567,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -568,7 +582,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         }
       ],
       "missingEvidence": [
@@ -832,7 +846,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -847,7 +861,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         }
       ],
       "missingEvidence": [
@@ -1339,7 +1353,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -1354,7 +1368,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         }
       ],
       "missingEvidence": [
@@ -1586,7 +1600,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -1601,7 +1615,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         }
       ],
       "missingEvidence": [
@@ -1817,7 +1831,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -1832,7 +1846,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         }
       ],
       "missingEvidence": [
@@ -2060,7 +2074,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 1977536
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
@@ -2075,7 +2089,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15279
+          "bytes": 47534
         },
         {
           "path": "docs/test-cases/visual-review-report.json",

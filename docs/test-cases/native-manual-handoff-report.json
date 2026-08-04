@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T19:21:05.435Z",
+  "generatedAt": "2026-08-04T20:11:11.105Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "ea483360ec05925cc8e0e71541257f1f77e002f72b2aaef54d6adab2dd9635fa"
+      "sha256": "f6dec34dd932d3eda66d1fad531c52fd28ab4657aec56e682df688a4e0ee9370"
     },
     {
       "file": "package.json",
@@ -35,7 +35,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7c8c65011c8acb07bf6a8cae7ea0c6757acf34ea6ebcca7a32c40a14ed6271c7"
+      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
     },
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
@@ -59,7 +59,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "cf8b9376d3102f1b862196cdb4ec3d43362f1781f40e57476cf1e1a644a8fb24"
+      "sha256": "ce4dbb8698d9c8260f1beaa525390bdd7c1ee39e6adf2f9b695a07020caba370"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "54294140ab843d664f95fcc401b360379752b4bb8d4a24af2ad1a70e781af287"
+      "sha256": "8216a4b4fdea805f4ef5ba7966b6f6c9b7b2b9db8ab8d23bbdb070735b98f285"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "221c3fb7d34b43532508cbde09b93066ee331d2498db1bf1da00cf54533504cd"
+      "sha256": "98b3c98bdf134c6a0eed85c73fe52407c988283fca67ca2a287719480f3ebf52"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c40ff864dca7c60ad072f189bff3ea701b7e0e5871a420e17fb091d5abd2895c"
+      "sha256": "6fe4150c93f0c28c2263e8b5122ecfd0da9b6cc805d64dce4831122373aac431"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
@@ -163,7 +163,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -566,8 +566,7 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
@@ -576,7 +575,8 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -1677,17 +1677,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-pattern-generated-grid",
       "label": "detail",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
-        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=detail bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=detail RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -2308,17 +2300,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
     }
   },
   "draft": {
@@ -2333,7 +2325,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 223,
+    "missingEvidence": 200,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",

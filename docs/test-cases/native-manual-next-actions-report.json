@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:19:28.163Z",
+  "generatedAt": "2026-08-04T20:12:07.986Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c40ff864dca7c60ad072f189bff3ea701b7e0e5871a420e17fb091d5abd2895c"
+      "sha256": "6fe4150c93f0c28c2263e8b5122ecfd0da9b6cc805d64dce4831122373aac431"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -35,7 +35,7 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "04965e37b4182e8acd8e3cf12609bff6d0e37326e36d35f73c0f5f492e46e57b"
+      "sha256": "1c780b2f9af67c68bc31954e1c6042cf6d7fa458070ac691fe1e67c772c8be84"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -47,14 +47,14 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9b73f67424a7c849b6537e6ded986ea3c62672aac616496a21255b7bd03d2a44"
+      "sha256": "6a5460bd1ed75f209717a771677cf3849615b704f2bcf5a09b1797cd7a8f33d7"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
       "files": [
         "App.tsx",
         "app.json",
@@ -103,8 +103,8 @@
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 1,
-    "captureManifestMissingArtifactCount": 215
+    "captureManifestReadyCommandCount": 2,
+    "captureManifestMissingArtifactCount": 208
   },
   "recommendedSession": {
     "helper": {
@@ -296,7 +296,7 @@
           "missingExpectedResultCount": 4,
           "missingRequiredOutcomeNoteCount": 4,
           "captureCommandCount": 2,
-          "captureManifestMissingArtifactCount": 7,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "nextCaptureLabel": "busy",
           "allCaptureCommands": [

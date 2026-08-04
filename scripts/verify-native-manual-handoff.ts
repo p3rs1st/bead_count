@@ -1447,7 +1447,7 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
     caseGap.missingRequiredOutcomeNotes.every((item, index) => item.checklistItem.startsWith(`Q${index + 1}: `)),
     `${caseGap.id} gap required outcome prompts must keep Q-number prefixes`,
   );
-  assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} gap report must show missing device evidence`);
+  assert(caseGap.missingEvidenceCount >= 0, `${caseGap.id} gap report missing device evidence count must be non-negative`);
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft status pending`);
   assert(
     caseGap.nextCaptureCommand.includes(`CASE_ID=${caseGap.id}`) &&

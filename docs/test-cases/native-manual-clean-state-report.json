@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:46:14.624Z",
+  "generatedAt": "2026-08-04T20:17:30.674Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
@@ -11,19 +11,19 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "cf8b9376d3102f1b862196cdb4ec3d43362f1781f40e57476cf1e1a644a8fb24"
+      "sha256": "ce4dbb8698d9c8260f1beaa525390bdd7c1ee39e6adf2f9b695a07020caba370"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "d7f41e0f7c33c263fa97952c624cfd9bd16d0c8b6617951221bf0aaae69d2004"
+      "sha256": "9e3085dce559346a43d5c6f12fb20be5c37d2935fed9037d7fc36659822bb733"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "54294140ab843d664f95fcc401b360379752b4bb8d4a24af2ad1a70e781af287"
+      "sha256": "8216a4b4fdea805f4ef5ba7966b6f6c9b7b2b9db8ab8d23bbdb070735b98f285"
     },
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "ceccb0ac3b807ade4df4d7fbb4c4127cf1beff5fc7c674e305a82bb34607dd72"
+      "sha256": "fc49b1978d455e146a9fd1c615f4b11948be6868edd523cc2f7e323f6cb6fc9c"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -39,19 +39,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "f23e3c5a24bab74a6f6f8fe6b88c7aace47014c13ad4dab48985a70c972e15fd"
+      "sha256": "d1be2c119a4d0b2bf6d4df77f760ffdd5f96bb122de7f9dafc8d683c4b59783a"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "a650043a97ddf768c35375ea817c58d37a1801bc0a9d88e95c9d9f0d064cf1af"
+      "sha256": "0fdc1a1bf149240da148d8c847961c0992c9af57c6801c4500c22ec625f6ea37"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ea5c09ad8b14406b9167afade1686f7aaad9e7afbd71e36698f374b3e9d90616"
+      "sha256": "7b8741ca34157110caf6777e595fecbcfa42e46105ddf5e6abc8d89f59be7318"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "2f1f0530324d291cbb54d2972bfec5cd16e73996f2f831b2fbf714b8e59e6ed0"
+      "sha256": "4bdc32f090b8d454f96b55c3f545e15d83616289cea200d5241fdbcff362a21f"
     }
   ],
   "passed": true,
@@ -90,8 +90,8 @@
       "readyForApply": false,
       "candidate": null,
       "queueEvidenceComplete": false,
-      "missingEvidence": 223,
-      "captureManifestMissingArtifactCount": 215,
+      "missingEvidence": 200,
+      "captureManifestMissingArtifactCount": 194,
       "manualCasesStillRequired": true
     },
     "readinessNegative": {
@@ -104,8 +104,8 @@
       "applied": false,
       "candidate": null,
       "queueEvidenceComplete": false,
-      "missingEvidence": 223,
-      "captureManifestMissingArtifactCount": 215,
+      "missingEvidence": 200,
+      "captureManifestMissingArtifactCount": 194,
       "manualCasesStillRequired": true
     },
     "applyNegative": {

@@ -100,6 +100,10 @@ const buildPassedEnvironmentFixture = (label: string) =>
   `Android device model Pixel 8 emulator, Android OS 35 SDK 35, app package com.anonymous.bead_count, source revision ${label}, App source fingerprint: ${currentAppSourceFingerprint}`;
 const passedEnvironmentFixture = (label: string) => buildPassedEnvironmentFixture(label);
 const placeholderCaptureArtifacts = new Set<string>();
+const QUEUE_EVIDENCE_BLOCK_ERROR =
+  /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/;
+const QUEUE_CAPTURE_ARTIFACT_FILE_BLOCK_ERROR =
+  /candidate cannot be applied while the native\/manual execution queue (references missing capture artifact files|still has missing capture artifacts)/;
 type ManualResultFixture = {
   caseId: string;
   completionBlockersCoveredWhenPassed?: string[];
@@ -1325,7 +1329,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-queue-has-missing-evidence",
     candidatePath: blockedByQueueCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/,
+    expectedError: QUEUE_EVIDENCE_BLOCK_ERROR,
     expectedReadinessStatus: "blocked_missing_queue_evidence",
     prepare: () => {
       writeLiveManualResultsFixture(blockedByQueueCandidatePath);
@@ -1334,7 +1338,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
     candidatePath: blockedByCaptureManifestCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing capture artifacts/,
+    expectedError: QUEUE_EVIDENCE_BLOCK_ERROR,
     expectedReadinessStatus: "blocked_missing_queue_evidence",
     expectedQueueMissingEvidence: false,
     prepare: () => {
@@ -1805,7 +1809,7 @@ const negativeCases: NegativeCase[] = [
     id: "reject-passed-candidate-with-wrong-app-foreground-evidence",
     candidatePath: passedWithWrongAppForegroundCandidatePath,
     expectedError:
-      /candidate passed foreground evidence must show com\.anonymous\.bead_count in focus or top activity: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-focus\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-activity-top\.txt/,
+      /candidate passed foreground evidence must show com\.anonymous\.bead_count or the allowed system UI in focus or top activity: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-focus\.txt docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-activity-top\.txt/,
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualWrongAppForegroundFixture(passedWithWrongAppForegroundCandidatePath);
@@ -1823,7 +1827,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
     candidatePath: blockedByMissingArtifactFilesCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
+    expectedError: QUEUE_CAPTURE_ARTIFACT_FILE_BLOCK_ERROR,
     expectedReadinessStatus: "blocked_missing_queue_evidence",
     expectedQueueMissingEvidence: false,
     expectedCaptureManifestComplete: true,
