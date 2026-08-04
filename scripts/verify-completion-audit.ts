@@ -3139,7 +3139,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 278,
+    sourceCheckCount: 279,
   },
   {
     id: "account-mutating-actions",
@@ -3927,6 +3927,7 @@ const expectedFeatureEntryEvidence = [
       "backup import button recovers after save failure",
       "backup import succeeds after save failure retry",
       "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
+      "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
       "source account remains isolated after importing into the backup account",

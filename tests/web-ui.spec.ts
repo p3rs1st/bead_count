@@ -3536,6 +3536,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(operationNotice(page)).toContainText("1 张图纸图片未恢复，可重新导入图片。");
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("缺图备份图纸")).toBeVisible();
+  await expect(page.getByText("图纸图片未恢复，仍可查看用量和扣减库存。", { exact: true })).toBeVisible();
   await expect(patternActionButton(page, "缺图备份图纸", "放大")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "缺图备份图纸", "放大")).toHaveAttribute("aria-label", "缺图备份图纸 放大，无图片");
   await expect(patternActionButton(page, "缺图备份图纸", "放大")).toContainText("无图片");
@@ -3623,6 +3624,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup import button recovers after save failure",
         "backup import succeeds after save failure retry",
         "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
+        "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",
         "source account remains isolated after importing into the backup account",

@@ -342,6 +342,7 @@ assertIncludes(appSource, "const canDeduct = canDeductPattern(pattern);", "memoi
 assertIncludes(appSource, "const canRollback = canRollbackPattern(pattern);", "memoized pattern card rows");
 assertIncludes(appSource, "const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';", "memoized pattern card rows");
 assertIncludes(appSource, "const patternUnavailableReasonText = !canInspect && pattern.recognitionStatus === 'success' ? patternUnavailableReason(pattern) : '';", "memoized pattern card unavailable labels");
+assertIncludes(appSource, "const patternMissingImageReasonText = canInspect && !pattern.imageUri ? '图纸图片未恢复，仍可查看用量和扣减库存。' : '';", "memoized pattern card unavailable labels");
 assertIncludes(appSource, "const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';", "memoized pattern card action labels");
@@ -375,6 +376,7 @@ assertIncludes(appSource, "patternRollbackAccessibilityLabel,", "memoized patter
 assertIncludes(appSource, "patternExportAccessibilityLabel,", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "patternDeleteAccessibilityLabel,", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "patternUnavailableReasonText,", "memoized pattern card unavailable labels");
+assertIncludes(appSource, "patternMissingImageReasonText,", "memoized pattern card unavailable labels");
 assertIncludes(appSource, "isInspectDisabled: !canInspect || isBusy,", "memoized pattern card rows");
 assertIncludes(appSource, "isZoomDisabled: !pattern.imageUri || isBusy,", "memoized pattern card rows");
 assertIncludes(appSource, "isRerunRecognitionDisabled: !canRerunRecognition || isBusy,", "memoized pattern card rows");
