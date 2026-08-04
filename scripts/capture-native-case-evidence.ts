@@ -28,6 +28,14 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type ManualResultDraft = {
+  results: Array<{
+    caseId: string;
+    evidence: string[];
+    completionBlockersCoveredWhenPassed: string[];
+  }>;
+};
+
 type AppSourceFingerprint = {
   algorithm: "sha256";
   value: string;
@@ -169,23 +177,12 @@ type QueueResultEntry = {
   applyCommand: string;
 };
 
-type NativeManualExecutionQueueReport = {
-  passed: boolean;
-  caseQueue: Array<{
-    id: string;
-    notesTemplate: string;
-    completionBlockersCoveredWhenPassed: string[];
-    readyForResultEntry: string;
-    resultEntry: QueueResultEntry;
-  }>;
-};
-
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+const DRAFT_RESULT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
-const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
@@ -197,6 +194,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const APP_SOURCE_FINGERPRINT_FILES = [
@@ -282,6 +280,17 @@ const captureLabelsByCase: Record<string, readonly string[]> = {
     "native-visual-review-pattern-detail",
     "native-visual-review-account-export",
   ],
+};
+const completionBlockerCaseIdsByRequirement: Record<string, readonly string[]> = {
+  "方便使用：常用流程可快捷完成且状态清晰": Object.keys(captureLabelsByCase),
+  "导入拼豆图纸并自动识别数量": ["native-pattern-generated-grid", "native-pattern-downloaded-webp"],
+  "支持导入导出账号内容": ["native-backup-import", "native-export-share-sheets"],
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": ["native-runtime-responsiveness"],
+  "UI 符合现代审美且可读": ["native-zoom-gesture", "human-visual-review"],
+  "多次测试并保证功能正确性": Object.keys(captureLabelsByCase),
+  "测试所有功能": Object.keys(captureLabelsByCase),
+  "测试所有 UI": Object.keys(captureLabelsByCase),
+  "测试用例尽可能覆盖": Object.keys(captureLabelsByCase),
 };
 const representativeCaptureLabelByCase: Record<string, string> = {
   "native-pattern-generated-grid": "detail",
@@ -375,28 +384,10 @@ const candidateInitCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFil
 const candidateReadinessCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-readiness`;
 const candidateApplyCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-apply`;
 
-const readQueueResultEntryByCase = () => {
-  if (!existsSync(QUEUE_REPORT_PATH)) {
-    return new Map<string, { completionBlockersCoveredWhenPassed: string[]; readyForResultEntry: string; resultEntry: QueueResultEntry }>();
-  }
-  const queueReport = readJson<NativeManualExecutionQueueReport>(QUEUE_REPORT_PATH);
-  if (!queueReport.passed) {
-    return new Map<string, { completionBlockersCoveredWhenPassed: string[]; readyForResultEntry: string; resultEntry: QueueResultEntry }>();
-  }
-
-  return new Map(
-    queueReport.caseQueue.map((manualCase) => [
-      manualCase.id,
-      {
-        completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
-        readyForResultEntry: manualCase.readyForResultEntry,
-        resultEntry: manualCase.resultEntry,
-      },
-    ]),
-  );
+const artifactReadyInRepo = (relativePath: string) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  return existsSync(absolutePath) && statSync(absolutePath).isFile() && statSync(absolutePath).size > 0;
 };
-
-const queueResultEntryByCase = readQueueResultEntryByCase();
 
 const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: Map<string, ManualFixture>) => {
   const captureCommands = (captureLabelsByCase[manualCase.id] ?? []).map((captureLabel) =>
@@ -409,30 +400,24 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
   }));
   const queueArtifactEvidence = unique(expectedArtifactsByLabel.flatMap((entry) => entry.artifacts));
   const canonicalNotesFile = canonicalNotesFileForCase(manualCase.id);
+  const draftResult = draftResultByCase.get(manualCase.id);
+  assert(draftResult, `${manualCase.id} is missing from manual native result draft`);
   const fallbackResultEntry: QueueResultEntry = {
     liveResultFile: liveManualResultFile,
     suggestedCandidateFile,
     canonicalNotesFile,
     notesTemplate: notesTemplateFileForCase(manualCase.id),
-    evidenceToList: unique([
-      "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "docs/test-cases/native-device-evidence/device-props.txt",
-      "docs/test-cases/native-device-evidence/screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/current-screen.png",
-      "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/current-ui.xml",
-      ...queueArtifactEvidence,
-      canonicalNotesFile,
-    ]),
+    evidenceToList: draftResult.evidence,
     queueArtifactEvidence,
     initializationCommand: candidateInitCommand,
     readinessCommand: candidateReadinessCommand,
     applyCommand: candidateApplyCommand,
   };
-  const queueGuidance = queueResultEntryByCase.get(manualCase.id);
-  const resultEntry = queueGuidance?.resultEntry ?? fallbackResultEntry;
-  const completionBlockersCoveredWhenPassed = queueGuidance?.completionBlockersCoveredWhenPassed ?? [];
-  const readyForResultEntry = queueGuidance?.readyForResultEntry ?? "missing_evidence_files";
+  const resultEntry = fallbackResultEntry;
+  const completionBlockersCoveredWhenPassed = completionBlockersCoveredWhenPassedByCase.get(manualCase.id) ?? [];
+  const readyForResultEntry = resultEntry.evidenceToList.every(artifactReadyInRepo)
+    ? "needs_manual_observations_and_candidate_apply"
+    : "missing_evidence_files";
   const candidateBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${canonicalNotesFile} is completed.`;
 
   return [
@@ -831,6 +816,7 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
+const draftResultFile = readJson<ManualResultDraft>(DRAFT_RESULT_PATH);
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
 const nativeRerunGate = nativeUnblockerReport.rerunGate;
@@ -868,6 +854,15 @@ assert(
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
 const manualCaseById = new Map(plan.cases.map((manualCase) => [manualCase.id, manualCase]));
 const fixtureById = new Map(plan.fixtures.map((fixture) => [fixture.id, fixture]));
+const draftResultByCase = new Map(draftResultFile.results.map((result) => [result.caseId, result]));
+const completionBlockersCoveredWhenPassedByCase = new Map(
+  plan.cases.map((manualCase) => [
+    manualCase.id,
+    Object.entries(completionBlockerCaseIdsByRequirement)
+      .filter(([, caseIds]) => caseIds.includes(manualCase.id))
+      .map(([requirement]) => requirement),
+  ]),
+);
 const selectedCaseId = parseCaseId();
 if (selectedCaseId) {
   assert(manualCaseIds.includes(selectedCaseId), `unknown CASE_ID: ${selectedCaseId}`);

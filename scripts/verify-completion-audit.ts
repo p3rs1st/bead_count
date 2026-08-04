@@ -2188,6 +2188,7 @@ const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
@@ -2554,8 +2555,8 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     category: "manual-visual-review",
     requiredEvidenceCount: 8,
     draftEvidenceCount: 30,
-    presentEvidenceCount: 29,
-    missingEvidenceCount: 1,
+    presentEvidenceCount: 30,
+    missingEvidenceCount: 0,
     missingRequiredEvidenceCount: 8,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 3,

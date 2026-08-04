@@ -12,6 +12,7 @@ type Step = {
   env?: Record<string, string>;
   timeoutMs?: number;
   reuseExistingArtifacts?: boolean;
+  restoreDeletedNativeEvidenceBeforeRun?: boolean;
 };
 
 type PackageJson = {
@@ -311,6 +312,7 @@ const steps: Step[] = [
       CAPTURE_LABEL: "busy",
     },
     requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
+    restoreDeletedNativeEvidenceBeforeRun: true,
   },
   {
     id: "native-case-evidence-negative",
@@ -334,17 +336,17 @@ const steps: Step[] = [
     purpose:
       "Compare the native/manual result draft with currently saved device evidence and list missing evidence before result entry.",
     requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
+    restoreDeletedNativeEvidenceBeforeRun: true,
   },
   {
     id: "native-manual-handoff-bootstrap",
     command: "npm run test:native-manual-handoff",
     purpose:
-      "Reuse the current handoff report until the result-entry, session, and candidate-init reports are refreshed later in the audit.",
+      "Refresh the handoff report before the first queue pass so its source snapshots match the latest evidence-gap report.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-manual-handoff.md",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-result-apply-noop",
@@ -366,13 +368,12 @@ const steps: Step[] = [
     id: "native-manual-execution-queue-bootstrap",
     command: "npm run test:native-manual-execution-queue",
     purpose:
-      "Reuse the current native/manual execution queue while later positive gates validate capture commands and session state.",
+      "Refresh the native/manual execution queue from the current draft, evidence-gap, and handoff reports.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-execution-queue-report.json",
       "docs/test-cases/native-manual-execution-queue.md",
       "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-manual-runbook",
@@ -384,9 +385,8 @@ const steps: Step[] = [
     id: "native-manual-execution-queue",
     command: "npm run test:native-manual-execution-queue",
     purpose:
-      "Reuse the current real-device native/manual execution queue to avoid the handoff/queue refresh cycle inside local audit.",
+      "Refresh the real-device native/manual execution queue after runbook validation.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-report.json"],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-result-apply-final-noop",
@@ -484,34 +484,31 @@ const steps: Step[] = [
     id: "native-manual-session-preflight-negative",
     command: "npm run test:native-manual-session-preflight-negative",
     purpose:
-      "Reuse the saved session-preflight negative report while the positive local-audit chain refreshes clean-state inputs.",
+      "Refresh session-preflight negative coverage after the positive preflight report is current.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-session-preflight-negative-report.json",
       "docs/test-cases/native-manual-session-preflight-report.json",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-manual-handoff",
     command: "npm run test:native-manual-handoff",
     purpose:
-      "Reuse the current handoff report while local audit runs downstream queue, capture, and session validation gates.",
+      "Refresh the handoff report after result-entry and session reports are current.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-manual-handoff.md",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-manual-execution-queue-final",
     command: "npm run test:native-manual-execution-queue",
     purpose:
-      "Reuse the current execution queue after handoff because the queue/handoff cycle is validated by saved reports and command preflight.",
+      "Refresh the execution queue after handoff so downstream reports snapshot the current queue hash.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-execution-queue-report.json",
       "docs/test-cases/native-manual-execution-queue.md",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-manual-capture-commands-final",
@@ -596,31 +593,28 @@ const steps: Step[] = [
     id: "native-manual-session-preflight-negative-final",
     command: "npm run test:native-manual-session-preflight-negative",
     purpose:
-      "Reuse the saved native/manual session preflight negative report after the final positive preflight is current.",
+      "Refresh native/manual session preflight negative coverage after the final positive preflight is current.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-session-preflight-negative-report.json",
       "docs/test-cases/native-manual-session-preflight-report.json",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-manual-handoff-final",
     command: "npm run test:native-manual-handoff",
     purpose:
-      "Reuse the current handoff report after final queue, next-actions, result-entry, and session reports are current.",
+      "Refresh the handoff report after final queue, next-actions, result-entry, and session reports are current.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-manual-handoff.md",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-manual-execution-queue-negative",
     command: "npm run test:native-manual-execution-queue-negative",
     purpose:
-      "Reuse the saved execution-queue negative report while local audit preserves the current native evidence directory.",
+      "Refresh execution-queue negative coverage after the final evidence-gap, handoff, queue, and skeleton reports are current.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-case-evidence-queue-preflight",
@@ -635,6 +629,7 @@ const steps: Step[] = [
     purpose:
       "Verify every native/manual notes template covers its plan evidence, execution steps, expected results, and outcome prompts.",
     requiredArtifacts: ["docs/test-cases/native-notes-template-report.json"],
+    restoreDeletedNativeEvidenceBeforeRun: true,
   },
   {
     id: "android-emulator-probe",
@@ -662,7 +657,31 @@ for (const step of steps) {
 assertRunnableStepCommands(steps);
 assertStepCommandScriptsAreSnapshotted(steps);
 
+const restoreDeletedNativeEvidenceFiles = () => {
+  const diffResult = spawnSync("git", ["diff", "--name-only", "--diff-filter=D", "docs/test-cases/native-device-evidence"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.equal(diffResult.status, 0, `failed to list deleted native evidence files: ${diffResult.stderr}`);
+  const deletedFiles = diffResult.stdout.split(/\r?\n/).filter(Boolean);
+  if (deletedFiles.length === 0) {
+    return { restoredDeletedNativeEvidenceFiles: [] as string[] };
+  }
+
+  const restoreResult = spawnSync("git", ["restore", "--", ...deletedFiles], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.equal(restoreResult.status, 0, `failed to restore deleted native evidence files: ${restoreResult.stderr}`);
+  return { restoredDeletedNativeEvidenceFiles: deletedFiles };
+};
+
 const runStep = (step: Step) => {
+  const preRunRestoration = step.restoreDeletedNativeEvidenceBeforeRun
+    ? restoreDeletedNativeEvidenceFiles()
+    : { restoredDeletedNativeEvidenceFiles: [] as string[] };
   const startedAtMs = Date.now();
   const startedAt = new Date().toISOString();
   const scriptName = npmRunScriptName(step.command);
@@ -710,6 +729,7 @@ const runStep = (step: Step) => {
     stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-8),
     requiredArtifacts: step.requiredArtifacts,
     missingArtifacts,
+    ...preRunRestoration,
     passed: result.status === 0 && missingArtifacts.length === 0,
   };
   const status = stepResult.passed ? "passed" : "failed";

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T22:51:46.080Z",
+  "generatedAt": "2026-08-04T23:21:04.313Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "8e194356f17775b5977d2d684c492bc1d1818a55a4ab52775c5c8bcc15901e32"
+      "sha256": "bbfcf4754f63bfa95e71a9e9dc8c29cdc91ac40ca991322205e0cf31884ed160"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -22,8 +22,12 @@
       "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     },
     {
+      "file": "docs/test-cases/manual-native-results.device-draft.json",
+      "sha256": "56665349aef18a23995cd88da09b292621995f51b985012e8608cc14c5140236"
+    },
+    {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "7978e22884cca4c28fc3c68d46a4c12bde1729cc3f10463080c5d37f306ff661"
+      "sha256": "0cd0cc7928afc27121788c2d2de40d2acde1c62553a5bbf86a17be7cfae278d3"
     }
   ],
   "appSourceFingerprint": {
@@ -68,8 +72,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -169,10 +173,10 @@
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "no_adb_device_online_for_native_case_capture",
+    "reason": "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation."
   }
 }
