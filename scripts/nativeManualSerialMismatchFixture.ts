@@ -73,6 +73,7 @@ type NegativeFixtureOptions = {
   thinEvidenceReviewedSummary?: boolean;
   omitNotesAppSourceFingerprint?: boolean;
   omitCaptureCommands?: boolean;
+  duplicateCaptureCommand?: boolean;
   passedEnvironmentOverride?: string;
   flatPngEvidencePath?: string;
   omittedResultEvidencePath?: string;
@@ -946,6 +947,12 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   liveResults.summary.environments = [
     `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${options.fingerprint}`,
   ];
+  const captureCommands = options.omitCaptureCommands
+    ? []
+    : [
+      ...(draftResult.captureCommands ?? []),
+      ...(options.duplicateCaptureCommand && draftResult.captureCommands?.[0] ? [draftResult.captureCommands[0]] : []),
+    ];
   Object.assign(targetResult, {
     ...draftResult,
     status: "passed",
@@ -953,7 +960,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     executedAt: "2026-07-30T00:00:00Z",
     environment: passedEnvironment,
     evidence: passedEvidence,
-    captureCommands: options.omitCaptureCommands ? [] : draftResult.captureCommands,
+    captureCommands,
     observations: options.observations,
   } satisfies ManualResult);
 
@@ -1106,6 +1113,20 @@ export const writeNativeManualMissingCaptureCommandsFixture = (candidatePath: st
     sourceRevision: "missing-capture-commands-negative-fixture",
     build: "debug missing-capture-commands-negative-fixture",
     omitCaptureCommands: true,
+  });
+};
+
+export const writeNativeManualDuplicateCaptureCommandFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its capture command list repeats the same command.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual evidence artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because a capture command was duplicated.",
+    sourceRevision: "duplicate-capture-command-negative-fixture",
+    build: "debug duplicate-capture-command-negative-fixture",
+    duplicateCaptureCommand: true,
   });
 };
 

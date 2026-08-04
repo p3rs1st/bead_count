@@ -14959,6 +14959,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-blocked-runtime-language",
   "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
+  "reject-passed-candidate-with-duplicate-capture-command",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-invalid-capture-provenance",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
@@ -15451,6 +15452,16 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-duplicate-capture-command" &&
+      /candidate result native-pattern-generated-grid passed result must not duplicate capture command/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover passed evidence with duplicate capture commands",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-environment-missing-package" &&
       /candidate result native-pattern-generated-grid passed environment must include app package com\\?\.anonymous\\?\.bead_count/.test(
         caseResult.expectedError,
@@ -15753,6 +15764,7 @@ assert(
     /passed evidence with stale app source fingerprints/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing capture commands/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed evidence with duplicate capture commands/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with environment missing app package/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid capture provenance evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
@@ -16374,6 +16386,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-blocked-runtime-language",
   "reject-passed-candidate-with-blocked-runtime-environment",
   "reject-passed-candidate-with-missing-capture-commands",
+  "reject-passed-candidate-with-duplicate-capture-command",
   "reject-passed-candidate-with-environment-missing-package",
   "reject-passed-candidate-with-invalid-capture-provenance",
   "reject-passed-candidate-with-missing-reviewed-evidence-path",
@@ -16866,6 +16879,16 @@ assert(
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-duplicate-capture-command" &&
+      /candidate result native-pattern-generated-grid passed result must not duplicate capture command/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover passed evidence with duplicate capture commands",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-environment-missing-package" &&
       /candidate result native-pattern-generated-grid passed environment must include app package com\\?\.anonymous\\?\.bead_count/.test(
         caseResult.expectedError,
@@ -17141,6 +17164,7 @@ assert(
     /passed evidence with stale app source fingerprints/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with blocked runtime language/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing capture commands/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /passed evidence with duplicate capture commands/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with environment missing app package/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed invalid capture provenance evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing reviewed evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
@@ -22606,12 +22630,12 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
-  111,
+  112,
   "native manual candidate gate audit readiness negative case count changed unexpectedly",
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
-  112,
+  113,
   "native manual candidate gate audit apply negative case count changed unexpectedly",
 );
 assert.equal(

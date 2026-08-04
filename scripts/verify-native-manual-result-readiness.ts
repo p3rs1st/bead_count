@@ -419,6 +419,15 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
     ) {
       return `candidate result ${resultRecord.caseId} passed result must keep capture commands used for evidence collection`;
     }
+    if (resultRecord.status === "passed" && Array.isArray(resultRecord.captureCommands)) {
+      const captureCommands = resultRecord.captureCommands as string[];
+      const duplicateCaptureCommand = captureCommands.find(
+        (command, commandIndex) => captureCommands.indexOf(command) !== commandIndex,
+      );
+      if (duplicateCaptureCommand) {
+        return `candidate result ${resultRecord.caseId} passed result must not duplicate capture command ${duplicateCaptureCommand}`;
+      }
+    }
     if (
       resultRecord.status === "passed" &&
       PASSED_RESULT_OBSERVATIONS_BLOCKED_LANGUAGE.test(resultRecord.observations)
