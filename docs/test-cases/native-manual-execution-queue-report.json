@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T23:59:31.604Z",
+  "generatedAt": "2026-08-04T00:38:17.672Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "2669229ebdcd87882151e9c0a8a9fada3f890060a6d819097e36c48f101e960c"
+      "sha256": "5e19a617cb6762bf9b11211edcb860575fcadb15dc82e844eef06b5d0815e0d3"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "0e6a34c8bc646e5b3ad12cd269de808530f23d5a7c2d7d91f9a71a129db2e508"
+      "sha256": "3d814b70b84539024c0bb72b05e34dcc335be37d632417cf8701074236387336"
     }
   ],
   "passed": true,
@@ -1641,7 +1641,7 @@
           "purpose": "Native DocumentPicker backup ZIP fixture.",
           "present": true,
           "bytes": 112594,
-          "sha256": "c9f2a49e3c603a858ab0303158ab2fb4a5e98df8f89718c8c58b5bf2988fad05",
+          "sha256": "169d31a0248ce90c3fc32f2192a6ecd14b6afe1e2f14ec00e41117030442c289",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
         },
         {
@@ -1651,7 +1651,7 @@
           "purpose": "Native DocumentPicker incomplete backup ZIP error fixture.",
           "present": true,
           "bytes": 239,
-          "sha256": "f0149f23c1bbd938b1b037e9908ae835ad0ae5d929e1da485fca9d741ddb5d34",
+          "sha256": "5e891f5a1bc846e95999d88f65cfff5fdf19c23dff0565c304899dee76d30b2a",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip"
         },
         {
@@ -1661,7 +1661,7 @@
           "purpose": "Native DocumentPicker partial pattern-image restore warning fixture.",
           "present": true,
           "bytes": 1298,
-          "sha256": "5a841dac2f40b3fd39d96139bca416803bd650d4a4d21bb8d2374dd6df0b0064",
+          "sha256": "bcc74b059b654c3b80ade75e7395ef9e9155206e06b773484fd1037b9f7323d3",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
         },
         {
@@ -1671,7 +1671,7 @@
           "purpose": "Native DocumentPicker backup sanitization fixture.",
           "present": true,
           "bytes": 225035,
-          "sha256": "16f08ec0f99863efbb80c0cb39422d5a33994a99f2fe62a88388b9efc2a4df85",
+          "sha256": "25eb27465fdb5fd7af3fa6f1d12e4f2e0c479dfc783d98b09046823194557079",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
         },
         {
@@ -1691,7 +1691,7 @@
           "purpose": "Native DocumentPicker corrupt manifest error fixture.",
           "present": true,
           "bytes": 157,
-          "sha256": "f94440ac6a9e8b619f560665cfdf00193aae4ca7e74ed13f200fc665b0d183a8",
+          "sha256": "37fb15a7807e7923528e1b6ab2b06f7da6b9255b025014cce15e0feb51debd3f",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip"
         },
         {
@@ -1701,7 +1701,7 @@
           "purpose": "Native DocumentPicker missing manifest error fixture.",
           "present": true,
           "bytes": 141,
-          "sha256": "40de82435cb66a9d56c7bf3905a00b4a36cc5ab60799be6d0a4eec0f9998e8dd",
+          "sha256": "ec6a39302520a301b3e0f664d3810654bce4c6fae4c40ec6048c7e95343376ff",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip"
         },
         {
@@ -1711,7 +1711,7 @@
           "purpose": "Native DocumentPicker incompatible backup error fixture.",
           "present": true,
           "bytes": 236,
-          "sha256": "678d9f2d37cecceecda5dd85132c66d823a8fc14e6f471a8ebfcdaf93affa264",
+          "sha256": "20d12ee3328a9db204a8da04a17659c024a7adceda54e43918106336b89df5e6",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip"
         }
       ],
@@ -2480,7 +2480,7 @@
           "purpose": "Native DocumentPicker backup ZIP fixture.",
           "present": true,
           "bytes": 112594,
-          "sha256": "c9f2a49e3c603a858ab0303158ab2fb4a5e98df8f89718c8c58b5bf2988fad05",
+          "sha256": "169d31a0248ce90c3fc32f2192a6ecd14b6afe1e2f14ec00e41117030442c289",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
         }
       ],
@@ -3269,7 +3269,7 @@
       "native-zoom-gesture": 6,
       "human-visual-review": 6
     },
-    "sha256": "1a07e79d331ddd700e37285c66947780a1aa66069ca9575e3f667c0790cbbf30",
+    "sha256": "2540ffe3c733b027c0db0b621ec0f00e3c1c37024233e5ed3ed794d50a530228",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
@@ -4125,7 +4125,7 @@
           "purpose": "Native DocumentPicker backup ZIP fixture.",
           "present": true,
           "bytes": 112594,
-          "sha256": "c9f2a49e3c603a858ab0303158ab2fb4a5e98df8f89718c8c58b5bf2988fad05",
+          "sha256": "169d31a0248ce90c3fc32f2192a6ecd14b6afe1e2f14ec00e41117030442c289",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
         },
         {
@@ -4135,7 +4135,7 @@
           "purpose": "Native DocumentPicker incomplete backup ZIP error fixture.",
           "present": true,
           "bytes": 239,
-          "sha256": "f0149f23c1bbd938b1b037e9908ae835ad0ae5d929e1da485fca9d741ddb5d34",
+          "sha256": "5e891f5a1bc846e95999d88f65cfff5fdf19c23dff0565c304899dee76d30b2a",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip"
         },
         {
@@ -4145,7 +4145,7 @@
           "purpose": "Native DocumentPicker partial pattern-image restore warning fixture.",
           "present": true,
           "bytes": 1298,
-          "sha256": "5a841dac2f40b3fd39d96139bca416803bd650d4a4d21bb8d2374dd6df0b0064",
+          "sha256": "bcc74b059b654c3b80ade75e7395ef9e9155206e06b773484fd1037b9f7323d3",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
         },
         {
@@ -4155,7 +4155,7 @@
           "purpose": "Native DocumentPicker backup sanitization fixture.",
           "present": true,
           "bytes": 225035,
-          "sha256": "16f08ec0f99863efbb80c0cb39422d5a33994a99f2fe62a88388b9efc2a4df85",
+          "sha256": "25eb27465fdb5fd7af3fa6f1d12e4f2e0c479dfc783d98b09046823194557079",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
         },
         {
@@ -4175,7 +4175,7 @@
           "purpose": "Native DocumentPicker corrupt manifest error fixture.",
           "present": true,
           "bytes": 157,
-          "sha256": "f94440ac6a9e8b619f560665cfdf00193aae4ca7e74ed13f200fc665b0d183a8",
+          "sha256": "37fb15a7807e7923528e1b6ab2b06f7da6b9255b025014cce15e0feb51debd3f",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip"
         },
         {
@@ -4185,7 +4185,7 @@
           "purpose": "Native DocumentPicker missing manifest error fixture.",
           "present": true,
           "bytes": 141,
-          "sha256": "40de82435cb66a9d56c7bf3905a00b4a36cc5ab60799be6d0a4eec0f9998e8dd",
+          "sha256": "ec6a39302520a301b3e0f664d3810654bce4c6fae4c40ec6048c7e95343376ff",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip"
         },
         {
@@ -4195,7 +4195,7 @@
           "purpose": "Native DocumentPicker incompatible backup error fixture.",
           "present": true,
           "bytes": 236,
-          "sha256": "678d9f2d37cecceecda5dd85132c66d823a8fc14e6f471a8ebfcdaf93affa264",
+          "sha256": "20d12ee3328a9db204a8da04a17659c024a7adceda54e43918106336b89df5e6",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip"
         }
       ],
@@ -5031,7 +5031,7 @@
           "purpose": "Native DocumentPicker backup ZIP fixture.",
           "present": true,
           "bytes": 112594,
-          "sha256": "c9f2a49e3c603a858ab0303158ab2fb4a5e98df8f89718c8c58b5bf2988fad05",
+          "sha256": "169d31a0248ce90c3fc32f2192a6ecd14b6afe1e2f14ec00e41117030442c289",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
         }
       ],
