@@ -582,8 +582,29 @@ const nextActionsReport = readJson<{
 const executionQueueReport = readJson<{
   passed: boolean;
   status: string;
+  allCaptureCommands: string[];
+  captureEvidenceManifest: Record<
+    string,
+    Array<{
+      command: string;
+      label: string;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      ready: boolean;
+    }>
+  >;
   nextActions: Array<{
     id: string;
+    allCaptureCommands: string[];
+    captureEvidenceManifest: Array<{
+      command: string;
+      label: string;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      ready: boolean;
+    }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultEntry: {
@@ -2025,13 +2046,16 @@ assert.equal(
   firstBlockedCaseHandoff.notesTemplate,
   "native manual handoff first blocked case notes template must match the case handoff",
 );
-const buildFilteredCaptureRecipe = (action: (typeof executionQueueReport.nextActions)[number]) => {
-  const label = captureLabelFromCommand(action.nextCaptureCommand);
+const buildFilteredCaptureRecipe = (
+  action: (typeof executionQueueReport.nextActions)[number],
+  command = action.nextCaptureCommand,
+) => {
+  const label = captureLabelFromCommand(command);
   return {
     sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
     caseId: action.id,
     label,
-    firstCaptureCommand: action.nextCaptureCommand,
+    firstCaptureCommand: command,
     notesTemplate: action.notesTemplate,
     canonicalNotesFile: action.resultEntry.canonicalNotesFile,
     filters: [...nextActionsReport.recommendedSession.captureFilterConsistency.filters],
@@ -2058,7 +2082,7 @@ const buildFilteredCaptureRecipe = (action: (typeof executionQueueReport.nextAct
     rule: nextActionsReport.recommendedSession.captureFilterConsistency.rule,
   };
 };
-const caseFilteredCaptureRecipes = executionQueueReport.nextActions.map(buildFilteredCaptureRecipe);
+const caseFilteredCaptureRecipes = executionQueueReport.nextActions.map((action) => buildFilteredCaptureRecipe(action));
 assertSameOrderedIds(
   "native manual handoff filtered capture recipe case ids",
   caseFilteredCaptureRecipes.map((recipe) => recipe.caseId),
@@ -2077,6 +2101,33 @@ assert(
 assert(
   caseFilteredCaptureRecipes.every((recipe) => recipe.firstCaptureCommand.includes(`CASE_ID=${recipe.caseId}`)),
   "native manual handoff filtered capture recipes must preserve their case id in the first capture command",
+);
+const labelFilteredCaptureRecipes = executionQueueReport.nextActions.flatMap((action) =>
+  action.captureEvidenceManifest.map((entry) => ({
+    ...buildFilteredCaptureRecipe(action, entry.command),
+    expectedArtifacts: entry.expectedArtifacts,
+    presentArtifacts: entry.presentArtifacts,
+    missingArtifacts: entry.missingArtifacts,
+    ready: entry.ready,
+  })),
+);
+assert.equal(
+  labelFilteredCaptureRecipes.length,
+  executionQueueReport.allCaptureCommands.length,
+  "native manual handoff label filtered capture recipe count must match every capture command",
+);
+assert.deepEqual(
+  labelFilteredCaptureRecipes.map((recipe) => recipe.firstCaptureCommand),
+  executionQueueReport.allCaptureCommands,
+  "native manual handoff label filtered capture recipes must preserve capture command order",
+);
+assert(
+  labelFilteredCaptureRecipes.every((recipe) =>
+    Object.values(recipe)
+      .filter((value): value is string => typeof value === "string")
+      .every((value) => !value.includes("<case-id>") && !value.includes("<label>")),
+  ),
+  "native manual handoff label filtered capture recipes must replace filter placeholders",
 );
 const firstBlockedCaseFilteredCaptureRecipeLegacy = {
   sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
@@ -2151,6 +2202,7 @@ const report = {
   recommendedSession: nextActionsReport.recommendedSession,
   firstBlockedCaseFilteredCaptureRecipe,
   caseFilteredCaptureRecipes,
+  labelFilteredCaptureRecipes,
   fixtureStaging: {
     file: "docs/test-cases/native-fixture-staging-report.json",
     deviceDirectory: fixtureStagingReport.deviceDirectory,
@@ -2317,6 +2369,21 @@ const handoffMarkdown = [
     ]),
     "",
   ]),
+  "## Label Filtered Capture Recipes",
+  "",
+  formatMarkdownTableRow(["Case", "Label", "Ready", "Missing Artifacts", "Dry Run", "Interactive"]),
+  formatMarkdownTableRow(["---", "---", "---", "---", "---", "---"]),
+  ...report.labelFilteredCaptureRecipes.map((recipe) =>
+    formatMarkdownTableRow([
+      recipe.caseId,
+      recipe.label,
+      String(recipe.ready),
+      String(recipe.missingArtifacts.length),
+      `\`${recipe.dryRunCommand}\``,
+      `\`${recipe.interactiveExecutionCommand}\``,
+    ]),
+  ),
+  "",
   "## Result Candidate Flow",
   "",
   `- Result-entry checklist: \`${report.resultEntryChecklist.command}\` -> \`${report.resultEntryChecklist.file}\``,
@@ -2362,6 +2429,7 @@ assert(
     handoffMarkdown.includes("## Connected-Device Sequence") &&
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
     handoffMarkdown.includes("## All Case Filtered Capture Recipes") &&
+    handoffMarkdown.includes("## Label Filtered Capture Recipes") &&
     handoffMarkdown.includes("## Completion Boundary"),
   "native manual handoff markdown must expose status, connected-device sequence, filtered capture recipes, and completion boundary sections",
 );
@@ -2397,6 +2465,18 @@ assert(
     ].every((value) => handoffMarkdown.includes(value)),
   ),
   "native manual handoff markdown must include every case filtered capture recipe",
+);
+assert(
+  report.labelFilteredCaptureRecipes.every((recipe) =>
+    [
+      recipe.caseId,
+      recipe.label,
+      recipe.dryRunCommand,
+      recipe.interactiveExecutionCommand,
+      String(recipe.missingArtifacts.length),
+    ].every((value) => handoffMarkdown.includes(value)),
+  ),
+  "native manual handoff markdown must include every label filtered capture recipe",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

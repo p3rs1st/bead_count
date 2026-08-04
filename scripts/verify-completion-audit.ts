@@ -5674,6 +5674,24 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     continuousExecutionCommand: string;
     rule: string;
   }>;
+  labelFilteredCaptureRecipes: Array<{
+    sourceReport: string;
+    caseId: string;
+    label: string;
+    firstCaptureCommand: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    filters: string[];
+    dryRunCommand: string;
+    executionPreflightCommand: string;
+    interactiveExecutionCommand: string;
+    continuousExecutionCommand: string;
+    rule: string;
+    expectedArtifacts: string[];
+    presentArtifacts: string[];
+    missingArtifacts: string[];
+    ready: boolean;
+  }>;
   fixtureStaging: {
     result: string;
     manualCasesStillRequired: boolean;
@@ -17943,6 +17961,10 @@ assert(
   nativeManualHandoffMarkdown.includes("## All Case Filtered Capture Recipes"),
   "native manual handoff markdown must expose all case filtered capture recipes",
 );
+assert(
+  nativeManualHandoffMarkdown.includes("## Label Filtered Capture Recipes"),
+  "native manual handoff markdown must expose label filtered capture recipes",
+);
 assert.deepEqual(
   nativeManualHandoffReport.manualPlanReport,
   {
@@ -18062,13 +18084,16 @@ assert(
 );
 const firstBlockedQueueAction = nativeManualExecutionQueueReport.nextActions[0];
 assert(firstBlockedQueueAction, "native manual execution queue must expose a first blocked action");
-const expectedFilteredCaptureRecipeForAction = (action: (typeof nativeManualExecutionQueueReport.nextActions)[number]) => {
-  const label = captureLabelFromCommand(action.nextCaptureCommand);
+const expectedFilteredCaptureRecipeForAction = (
+  action: (typeof nativeManualExecutionQueueReport.nextActions)[number],
+  command = action.nextCaptureCommand,
+) => {
+  const label = captureLabelFromCommand(command);
   return {
     sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
     caseId: action.id,
     label,
-    firstCaptureCommand: action.nextCaptureCommand,
+    firstCaptureCommand: command,
     notesTemplate: action.notesTemplate,
     canonicalNotesFile: action.resultEntry.canonicalNotesFile,
     filters: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.filters,
@@ -18095,13 +18120,29 @@ const expectedFilteredCaptureRecipeForAction = (action: (typeof nativeManualExec
     rule: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.rule,
   };
 };
-const expectedCaseFilteredCaptureRecipes = nativeManualExecutionQueueReport.nextActions.map(expectedFilteredCaptureRecipeForAction);
+const expectedCaseFilteredCaptureRecipes = nativeManualExecutionQueueReport.nextActions.map((action) =>
+  expectedFilteredCaptureRecipeForAction(action),
+);
+const expectedLabelFilteredCaptureRecipes = nativeManualExecutionQueueReport.nextActions.flatMap((action) =>
+  action.captureEvidenceManifest.map((entry) => ({
+    ...expectedFilteredCaptureRecipeForAction(action, entry.command),
+    expectedArtifacts: entry.expectedArtifacts,
+    presentArtifacts: entry.presentArtifacts,
+    missingArtifacts: entry.missingArtifacts,
+    ready: entry.ready,
+  })),
+);
 const expectedFirstBlockedRecipe = expectedCaseFilteredCaptureRecipes[0];
 assert(expectedFirstBlockedRecipe, "native manual handoff audit requires a first blocked recipe");
 assert.deepEqual(
   nativeManualHandoffReport.caseFilteredCaptureRecipes,
   expectedCaseFilteredCaptureRecipes,
   "native manual handoff all-case filtered capture recipes must derive from execution queue and next-actions filters",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.labelFilteredCaptureRecipes,
+  expectedLabelFilteredCaptureRecipes,
+  "native manual handoff label filtered capture recipes must derive from execution queue capture manifest and next-actions filters",
 );
 assert.deepEqual(
   nativeManualHandoffReport.firstBlockedCaseFilteredCaptureRecipe,
@@ -18117,6 +18158,16 @@ assert.deepEqual(
   nativeManualHandoffReport.caseFilteredCaptureRecipes.map((recipe) => recipe.caseId),
   [...expectedNativeDeviceCaseIds],
   "native manual handoff all-case filtered capture recipe order must match required native cases",
+);
+assert.equal(
+  nativeManualHandoffReport.labelFilteredCaptureRecipes.length,
+  nativeManualExecutionQueueReport.allCaptureCommands.length,
+  "native manual handoff label filtered capture recipe count must match every capture command",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.labelFilteredCaptureRecipes.map((recipe) => recipe.firstCaptureCommand),
+  nativeManualExecutionQueueReport.allCaptureCommands,
+  "native manual handoff label filtered capture recipe order must match execution queue commands",
 );
 assert(
   expectedCaseFilteredCaptureRecipes.every((recipe) =>
@@ -18136,7 +18187,19 @@ assert(
   "native manual handoff markdown must include every case filter detail and command",
 );
 assert(
-  expectedCaseFilteredCaptureRecipes.every((recipe) =>
+  expectedLabelFilteredCaptureRecipes.every((recipe) =>
+    [
+      recipe.caseId,
+      recipe.label,
+      recipe.dryRunCommand,
+      recipe.interactiveExecutionCommand,
+      String(recipe.missingArtifacts.length),
+    ].every((value) => nativeManualHandoffMarkdown.includes(value)),
+  ),
+  "native manual handoff markdown must include every label filter detail and command",
+);
+assert(
+  [...expectedCaseFilteredCaptureRecipes, ...expectedLabelFilteredCaptureRecipes].every((recipe) =>
     [
       recipe.dryRunCommand,
       recipe.executionPreflightCommand,
