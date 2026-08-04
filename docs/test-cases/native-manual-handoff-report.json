@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T10:18:37.946Z",
+  "generatedAt": "2026-08-04T10:52:49.550Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "7fa3a84d5067d775d916ab0632a9516f00cdfc54042f5095f7408b6da0289417"
+      "sha256": "66a5a2b386465cefec2e148143ae6a0f4286f6066ea807d1d15bf50a53659855"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e3b1733021ffe6f01b0ae3f32baa2db789046387a451bd384ff0baa1577f39d6"
+      "sha256": "6ee5a0b2d929662c56ad8d36f59bb898aa0b74496f6b455e9422b9f769f47de1"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "3c1db90131ca10911d5f9c14a413f66cf6527ddd02a4383ce623c0ed02ad0a66"
+      "sha256": "773166450f43d0a4df1ed600d6dfba574f9d4b2b34acd76cb647548fb8bae056"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "f11c62d5d5e19b5f3fbd0055df7770384f9aa25c29f89a66a5fae348b7bd59c8"
+      "sha256": "da17df543fc31f3a01302d8e616e0b98d91ae7a616be03772a0daed074864857"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "6f415503887f6e432a2bb7fe0b1f15de01b224a6d01e4fdab9368c9e7077729c"
+      "sha256": "aaad77012d1f4f5f2ca5e1700a08228b5c36017791e6beade2c30e9e0d4a32cb"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -91,23 +91,23 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4d1b230269d469d45f577be8cbdc0e1e93a862852581f255bc7e411741804a28"
+      "sha256": "457a5fa5193184d2148ccbd36b090ce5bb8678130644f853ada58c408de04c0f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "3b9daf0751d25728e9b41938b1b145d4ba49c12648b475f60b010d6f06b93444"
+      "sha256": "206190bf710dd2b888e9a81c71d474015c65ff5ff3ea568e1f065fc2872f448c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "425949cd118738a16407aab3a15b72b60d1d7660e746109b064ddcf5efe9965b"
+      "sha256": "52f861a05b505729449c9acfb502f58bd226b320584dfecc8052e387a7a79910"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c4ffec52cf3ee45ca9656ba5f91267f08a9c5ba3fa03bf35aac029481af46ce7"
+      "sha256": "c93fa687ca1f34d23bbab69f0cba5ae1a7bbca42de46ea22dfdd298d3ed92f21"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "416c8525ed9336265838442d7f2c2f833bd53d3acea4bed7f1e9797b0ef5bec5"
+      "sha256": "4b4e3c40eb1166a8a671fba0b52c0e21c88018fb0d566596f8b5a490d88150da"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2751,6 +2751,7 @@
       "reject-passed-candidate-with-reviewed-evidence-narrative-only",
       "reject-passed-candidate-with-missing-reviewed-notes-evidence-path",
       "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
+      "reject-passed-candidate-with-duplicate-reviewed-evidence-path",
       "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
       "reject-passed-candidate-with-missing-evidence-review-summary",
       "reject-passed-candidate-with-thin-evidence-review-summary",

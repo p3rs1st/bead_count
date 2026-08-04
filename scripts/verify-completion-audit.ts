@@ -14965,6 +14965,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-reviewed-evidence-narrative-only",
   "reject-passed-candidate-with-missing-reviewed-notes-evidence-path",
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
+  "reject-passed-candidate-with-duplicate-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
   "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-passed-candidate-with-thin-evidence-review-summary",
@@ -15499,6 +15500,14 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-duplicate-reviewed-evidence-path" &&
+      /candidate passed result notes must not list duplicate reviewed evidence file/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover passed evidence with duplicate reviewed evidence file paths",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-duplicate-reviewed-evidence-section" &&
       /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
@@ -15742,6 +15751,7 @@ assert(
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing reviewed notes evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed evidence with duplicate reviewed evidence file paths/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence with thin evidence review summary/.test(nativeManualResultReadinessNegativeReport.limitation) &&
@@ -16360,6 +16370,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-reviewed-evidence-narrative-only",
   "reject-passed-candidate-with-missing-reviewed-notes-evidence-path",
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
+  "reject-passed-candidate-with-duplicate-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
   "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-passed-candidate-with-thin-evidence-review-summary",
@@ -16894,6 +16905,14 @@ assert(
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-duplicate-reviewed-evidence-path" &&
+      /candidate passed result notes must not list duplicate reviewed evidence file/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover passed evidence with duplicate reviewed evidence file paths",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-duplicate-reviewed-evidence-section" &&
       /candidate passed result notes must list every declared evidence file/.test(caseResult.expectedError),
   ),
@@ -17110,6 +17129,7 @@ assert(
     /passed evidence with reviewed evidence mentioned only in notes prose/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing reviewed notes evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with undeclared reviewed evidence files/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /passed evidence with duplicate reviewed evidence file paths/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed evidence with thin evidence review summary/.test(nativeManualResultApplyNegativeReport.limitation) &&
@@ -22566,12 +22586,12 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
-  109,
+  110,
   "native manual candidate gate audit readiness negative case count changed unexpectedly",
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
-  110,
+  111,
   "native manual candidate gate audit apply negative case count changed unexpectedly",
 );
 assert.equal(

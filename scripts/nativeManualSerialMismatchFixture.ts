@@ -67,6 +67,7 @@ type NegativeFixtureOptions = {
   omittedReviewedEvidencePath?: string;
   narrativeOnlyReviewedEvidencePath?: string;
   extraReviewedEvidencePath?: string;
+  duplicateReviewedEvidencePath?: string;
   duplicateReviewedEvidenceSection?: boolean;
   omitEvidenceReviewedSummary?: boolean;
   thinEvidenceReviewedSummary?: boolean;
@@ -726,6 +727,7 @@ const writeCaseNotes = (
   omittedReviewedEvidencePath?: string,
   narrativeOnlyReviewedEvidencePath?: string,
   extraReviewedEvidencePath?: string,
+  duplicateReviewedEvidencePath?: string,
   duplicateReviewedEvidenceSection?: boolean,
   omitEvidenceReviewedSummary?: boolean,
   thinEvidenceReviewedSummary?: boolean,
@@ -761,6 +763,7 @@ const writeCaseNotes = (
       (evidencePath) => evidencePath !== omittedReviewedEvidencePath && evidencePath !== narrativeOnlyReviewedEvidencePath,
     ),
     ...(extraReviewedEvidencePath ? [extraReviewedEvidencePath] : []),
+    ...(duplicateReviewedEvidencePath ? [duplicateReviewedEvidencePath] : []),
     ...(narrativeOnlyReviewedEvidencePath ? [`Reviewed but not as a list item: ${narrativeOnlyReviewedEvidencePath}`] : []),
     ...(duplicateReviewedEvidenceSection ? ["Reviewed evidence files:", `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail.png`] : []),
     "E1: Device or simulator platform and OS version",
@@ -914,6 +917,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     options.omittedReviewedEvidencePath,
     options.narrativeOnlyReviewedEvidencePath,
     options.extraReviewedEvidencePath,
+    options.duplicateReviewedEvidencePath,
     options.duplicateReviewedEvidenceSection,
     options.omitEvidenceReviewedSummary,
     options.thinEvidenceReviewedSummary,
@@ -1215,6 +1219,20 @@ export const writeNativeManualDuplicateReviewedEvidenceSectionFixture = (candida
     sourceRevision: "duplicate-reviewed-evidence-section-negative-fixture",
     build: "debug duplicate-reviewed-evidence-section-negative-fixture",
     duplicateReviewedEvidenceSection: true,
+  });
+};
+
+export const writeNativeManualDuplicateReviewedEvidencePathFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes list the same reviewed evidence file twice.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes duplicated a reviewed evidence file.",
+    sourceRevision: "duplicate-reviewed-evidence-path-negative-fixture",
+    build: "debug duplicate-reviewed-evidence-path-negative-fixture",
+    duplicateReviewedEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`,
   });
 };
 

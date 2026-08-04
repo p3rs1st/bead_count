@@ -548,16 +548,21 @@ const reviewedEvidenceFileEntries = (notesText: string) => {
     return null;
   }
   const entries = new Set<string>();
+  const duplicates: string[] = [];
   for (const line of lines.slice(sectionIndexes[0] + 1)) {
     if (/^\s*[A-Z][A-Za-z /-]*\s*:\s*/.test(line) && !/^\s*docs\/test-cases\//.test(line)) {
       break;
     }
     const match = line.trim().match(/^(?:[-*]\s*)?(docs\/test-cases\/\S+)$/);
     if (match?.[1]) {
-      entries.add(match[1]);
+      if (entries.has(match[1])) {
+        duplicates.push(match[1]);
+      } else {
+        entries.add(match[1]);
+      }
     }
   }
-  return entries;
+  return { entries, duplicates };
 };
 const findPassedResultsMissingReviewedEvidence = (candidateResults: ManualResultCandidate) =>
   candidateResults.results.flatMap((result) => {
@@ -578,7 +583,7 @@ const findPassedResultsMissingReviewedEvidence = (candidateResults: ManualResult
     }
     return result.evidence
       .filter((evidencePath) => evidencePath.startsWith("docs/test-cases/"))
-      .filter((evidencePath) => !reviewedFiles.has(evidencePath))
+      .filter((evidencePath) => !reviewedFiles.entries.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
 const findPassedResultsWithUndeclaredReviewedEvidence = (candidateResults: ManualResultCandidate) =>
@@ -599,9 +604,28 @@ const findPassedResultsWithUndeclaredReviewedEvidence = (candidateResults: Manua
       return [];
     }
     const declaredEvidence = new Set(result.evidence);
-    return [...reviewedFiles]
+    return [...reviewedFiles.entries]
       .filter((evidencePath) => !declaredEvidence.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+  });
+const findPassedResultsWithDuplicateReviewedEvidence = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [];
+    }
+    const reviewedFiles = reviewedEvidenceFileEntries(readFileSync(absoluteNotesPath, "utf8"));
+    if (!reviewedFiles) {
+      return [];
+    }
+    return reviewedFiles.duplicates.map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
 const findPassedResultsMissingNotesAppSourceFingerprint = (candidateResults: ManualResultCandidate) =>
   candidateResults.results.flatMap((result) => {
@@ -1347,6 +1371,7 @@ const candidateChecks: Record<string, boolean | null> = {
   passedEvidenceMatchesExecutionQueue: false,
   passedEvidenceCoversExecutionQueue: false,
   passedNotesReviewedEvidenceComplete: false,
+  passedNotesReviewedEvidenceUnique: false,
   passedNotesReviewedEvidenceDeclared: false,
   passedNotesAppSourceFingerprintCurrent: false,
   passedNotesEvidenceReviewedSummaryComplete: false,
@@ -1471,6 +1496,20 @@ if (passedEvidenceMissingReviewedEvidence.length > 0) {
   );
 }
 candidateChecks.passedNotesReviewedEvidenceComplete = true;
+
+const passedResultsWithDuplicateReviewedEvidence = findPassedResultsWithDuplicateReviewedEvidence(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsWithDuplicateReviewedEvidence.length > 0) {
+  const firstDuplicate = passedResultsWithDuplicateReviewedEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes must not list duplicate reviewed evidence file: ${firstDuplicate.caseId} ${firstDuplicate.evidencePath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedNotesReviewedEvidenceUnique = true;
 
 const passedResultsWithUndeclaredReviewedEvidence = findPassedResultsWithUndeclaredReviewedEvidence(
   candidateRecord as ManualResultCandidate,
