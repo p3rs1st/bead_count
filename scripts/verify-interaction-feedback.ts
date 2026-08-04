@@ -238,13 +238,14 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "excel-import",
     label: "导入 Excel 库存增删记录",
-    anchorSnippet: 'accessibilityLabel="导入 Excel 库存增删记录"',
+    anchorSnippet: "accessibilityLabel={excelImportAccessibilityLabel}",
     onPressSnippet: "onPress={onImportExcel}",
     handlerSnippets: [
       "const onImportExcel = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('选择 Excel', async () =>",
       "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');",
       "busyRef.current = '保存库存';\n      setBusy('保存库存');",
+      "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
     ],
     reportEvidence: [
       {
@@ -263,13 +264,14 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-import",
     label: "选择图纸图片并识别",
-    anchorSnippet: 'accessibilityLabel="选择图纸图片并识别"',
+    anchorSnippet: "accessibilityLabel={patternImportAccessibilityLabel}",
     onPressSnippet: "onPress={onImportPattern}",
     handlerSnippets: [
       "const onImportPattern = async () => {\n    if (isActionBlockedByBusy())",
       "busyRef.current = '选择图纸';\n      setBusy('选择图纸');",
       "busyRef.current = '准备图纸';\n        setBusy('准备图纸');",
       "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
+      "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
     ],
     reportEvidence: [
       {
@@ -551,7 +553,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "inventory-export",
     label: "导出当前账号库存 Excel",
-    anchorSnippet: 'accessibilityLabel="导出当前账号库存 Excel"',
+    anchorSnippet: "accessibilityLabel={inventoryExportAccessibilityLabel}",
     onPressSnippet: "onPress={onExportInventory}",
     handlerSnippets: [
       "const onExportInventory = async () => {\n    if (isActionBlockedByBusy())",
@@ -560,6 +562,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const isInventoryExportDisabled = isBusy;",
       "disabled={isInventoryExportDisabled}",
       "accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}",
+      "const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';",
     ],
     reportEvidence: [
       {
@@ -574,7 +577,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "backup-export",
     label: "导出当前账号完整数据备份",
-    anchorSnippet: 'accessibilityLabel="导出当前账号完整数据备份"',
+    anchorSnippet: "accessibilityLabel={backupExportAccessibilityLabel}",
     onPressSnippet: "onPress={onExportBackup}",
     handlerSnippets: [
       "const onExportBackup = async () => {\n    if (isActionBlockedByBusy())",
@@ -583,6 +586,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const isBackupExportDisabled = isBusy;",
       "disabled={isBackupExportDisabled}",
       "accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}",
+      "const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';",
     ],
     reportEvidence: [
       {
@@ -597,7 +601,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "backup-import",
     label: "导入完整数据备份到当前账号",
-    anchorSnippet: 'accessibilityLabel="导入完整数据备份到当前账号"',
+    anchorSnippet: "accessibilityLabel={backupImportAccessibilityLabel}",
     onPressSnippet: "onPress={onImportBackup}",
     handlerSnippets: [
       "const onImportBackup = async () => {\n    if (isActionBlockedByBusy())",
@@ -607,6 +611,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const isBackupImportDisabled = isBusy;",
       "disabled={isBackupImportDisabled}",
       "accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}",
+      "const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';",
     ],
     reportEvidence: [
       {

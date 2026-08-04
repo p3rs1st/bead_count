@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T01:57:42.927Z",
+  "generatedAt": "2026-08-04T02:11:40.983Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "09c0895967cd3bdb7d557c7f5e97c2cbb994e02102db09560224d0ce44548581"
+      "sha256": "133eaae9a51ecdf7b439f017c7ee9ea2143f010d62e208dd47cd6d673eb206e6"
     },
     {
       "file": "App.tsx",
-      "sha256": "daa8a7b03d121d918f4a4626c9421c3ca1fd9c35b976247370836d7d49545ec8"
+      "sha256": "bf4f1f04a9da8d544a906a65ce43957ba95a5cf438ac8fd68190c7be966c90e1"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cfca82470aa1516c5045120369ab23ff126c9d6f105b5d90c7dbb23f96eca33c"
+      "sha256": "fb62b30bc7ce87f18f8b88fc4cd913fdbc46522576b689360e89d497797b2856"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 969,
+    "sourceCheckCount": 979,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 180,
+      "sourceCheckCount": 185,
       "reportEvidence": [
         {
           "reports": [
@@ -746,7 +746,7 @@
     {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [
@@ -774,7 +774,7 @@
     {
       "id": "pattern-import",
       "label": "选择图纸图片并识别",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [
@@ -1012,7 +1012,7 @@
     {
       "id": "inventory-export",
       "label": "导出当前账号库存 Excel",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -1030,7 +1030,7 @@
     {
       "id": "backup-export",
       "label": "导出当前账号完整数据备份",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -1048,7 +1048,7 @@
     {
       "id": "backup-import",
       "label": "导入完整数据备份到当前账号",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [

@@ -300,6 +300,21 @@ assert(
   ].every((snippet) => appSource.includes(snippet)),
   "busy save and confirm buttons must expose the save reason in their accessibility labels",
 );
+assert(
+  [
+    "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
+    "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
+    "const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';",
+    "const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';",
+    "const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';",
+    "accessibilityLabel={excelImportAccessibilityLabel}",
+    "accessibilityLabel={patternImportAccessibilityLabel}",
+    "accessibilityLabel={inventoryExportAccessibilityLabel}",
+    "accessibilityLabel={backupExportAccessibilityLabel}",
+    "accessibilityLabel={backupImportAccessibilityLabel}",
+  ].every((snippet) => appSource.includes(snippet)),
+  "busy file import and export buttons must expose their current phase in accessibility labels",
+);
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
   6,
@@ -375,6 +390,7 @@ const report = {
     "busy notice close button exposes processing state in its accessibility label",
     "busy modal close and cancel buttons expose processing state in their accessibility labels",
     "busy save and confirm buttons expose save state in their accessibility labels",
+    "busy file import and export buttons expose current phase in their accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

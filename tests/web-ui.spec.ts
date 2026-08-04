@@ -3616,6 +3616,7 @@ test("busy states disable long-action controls before file selection completes",
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录，选择中");
   await expect(excelImportButton).toContainText("选择中");
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "单色 COCO 色号" })).not.toBeEditable();
@@ -3663,6 +3664,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(page.getByLabel("正在处理：解析 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录，导入中");
   await expect(excelImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Excel 已导入");
@@ -3676,6 +3678,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("Excel 导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await expect(excelImportButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录");
   await expect(page.getByText("主账号 · 4 色 · 212 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelCancel);
 
@@ -3692,10 +3695,13 @@ test("busy states disable long-action controls before file selection completes",
   await backupImportButton.click();
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，选择中");
   await expect(backupImportButton).toContainText("选择中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，处理中");
   await expect(inventoryExportButton).toContainText("处理中");
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，处理中");
   await expect(backupExportButton).toContainText("处理中");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(dataLowStockFillButton).toContainText("处理中");
@@ -3711,6 +3717,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(page.getByLabel("正在处理：解析备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，导入中");
   await expect(backupImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：整理备份")).toBeVisible();
   await expect(page.getByLabel("正在处理：还原图纸")).toBeVisible();
@@ -3726,6 +3733,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("完整备份导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
   await expect(backupImportButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号");
   await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupCancel);
 
@@ -3746,6 +3754,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(getPatternSearchClearButton(page)).toHaveAttribute("aria-disabled", "true");
   await expect(getPatternSearchClearButton(page)).toContainText("处理中");
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，选择中");
   await expect(patternImportButton).toContainText("选择中");
   const busyNoticeCloseButton = page.getByLabel(/^关闭操作通知/);
   await expect(busyNoticeCloseButton).toHaveAttribute("aria-disabled", "true");
@@ -3762,8 +3771,10 @@ test("busy states disable long-action controls before file selection completes",
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，准备中");
   await expect(patternImportButton).toContainText("准备中");
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，识别中");
   await expect(patternImportButton).toContainText("识别中");
   await expect(page.getByLabel("Busy 图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
@@ -3778,6 +3789,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(patternImportButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别");
   await expect(page.getByText("取消图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternCancel);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));

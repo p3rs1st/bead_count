@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T01:57:41.219Z",
+  "generatedAt": "2026-08-04T02:11:39.263Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d7e1335fe468395f914081badd7cddcca4ac8cb403fd6828b2d5515a91914a98"
+      "sha256": "bfdcce59c2610a703199e7b45e021c3efcc43283b7f1eadd31608e8847184612"
     },
     {
       "file": "App.tsx",
-      "sha256": "daa8a7b03d121d918f4a4626c9421c3ca1fd9c35b976247370836d7d49545ec8"
+      "sha256": "bf4f1f04a9da8d544a906a65ce43957ba95a5cf438ac8fd68190c7be966c90e1"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cfca82470aa1516c5045120369ab23ff126c9d6f105b5d90c7dbb23f96eca33c"
+      "sha256": "fb62b30bc7ce87f18f8b88fc4cd913fdbc46522576b689360e89d497797b2856"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35194,
+      "bytes": 35189,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 32258,
+      "bytes": 31756,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129923,
+      "bytes": 126890,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27657,
+      "bytes": 27915,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464707,
+      "bytes": 457225,
       "width": 1081,
       "height": 1999
     },
@@ -187,7 +187,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 60877,
+      "bytes": 58633,
       "width": 1081,
       "height": 1999
     }
@@ -1020,7 +1020,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 40
+        "sourceCheckCount": 41
       },
       {
         "id": "pattern-import",
@@ -1032,7 +1032,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 31
+        "sourceCheckCount": 32
       },
       {
         "id": "inventory-export",
@@ -1046,7 +1046,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 18
+        "sourceCheckCount": 19
       },
       {
         "id": "inventory-mutating-actions",
@@ -1074,7 +1074,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 22
+        "sourceCheckCount": 23
       },
       {
         "id": "backup-import",
@@ -1087,7 +1087,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 27
+        "sourceCheckCount": 28
       },
       {
         "id": "pattern-export",

@@ -2363,6 +2363,11 @@ export default function App() {
   const inventoryExportActionText = ['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出库存 Excel';
   const backupExportActionText = ['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
   const backupImportActionText = busy === '选择备份' ? '选择中' : ['解析备份', '整理备份', '还原图纸', '保存数据'].includes(busy) ? '导入中' : isBusy ? '处理中' : '导入完整数据到当前账号';
+  const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';
+  const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';
+  const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
+  const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
+  const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
   const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
@@ -4477,7 +4482,7 @@ export default function App() {
               ]}
               disabled={isBusy}
               accessibilityRole="button"
-              accessibilityLabel="导入 Excel 库存增删记录"
+              accessibilityLabel={excelImportAccessibilityLabel}
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportExcel}
             >
@@ -4896,7 +4901,7 @@ export default function App() {
               ]}
               disabled={isBusy}
               accessibilityRole="button"
-              accessibilityLabel="选择图纸图片并识别"
+              accessibilityLabel={patternImportAccessibilityLabel}
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportPattern}
             >
@@ -5490,7 +5495,7 @@ export default function App() {
               ]}
               disabled={isInventoryExportDisabled}
               accessibilityRole="button"
-              accessibilityLabel="导出当前账号库存 Excel"
+              accessibilityLabel={inventoryExportAccessibilityLabel}
               accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}
               onPress={onExportInventory}
             >
@@ -5511,7 +5516,7 @@ export default function App() {
               ]}
               disabled={isBackupExportDisabled}
               accessibilityRole="button"
-              accessibilityLabel="导出当前账号完整数据备份"
+              accessibilityLabel={backupExportAccessibilityLabel}
               accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}
               onPress={onExportBackup}
             >
@@ -5532,7 +5537,7 @@ export default function App() {
               ]}
               disabled={isBackupImportDisabled}
               accessibilityRole="button"
-              accessibilityLabel="导入完整数据备份到当前账号"
+              accessibilityLabel={backupImportAccessibilityLabel}
               accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}
               onPress={onImportBackup}
             >
