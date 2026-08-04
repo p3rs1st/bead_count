@@ -4358,8 +4358,10 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       rowOrder: string[];
       firstRow: { mard: string; coco: string; count: number; color: string };
       patternDeltaSortOrder: string[];
+      normalDeductDeltas: Array<{ mard: string; coco: string; delta: number }>;
       forcedDeductDeltas: Array<{ mard: string; coco: string; delta: number }>;
       forcedRollbackDeltas: Array<{ mard: string; coco: string; delta: number }>;
+      responsiveNormalDeductMatches: boolean;
       responsiveForcedDeductMatches: boolean;
       responsiveForcedRollbackMatches: boolean;
     };
@@ -7985,6 +7987,7 @@ assert.deepEqual(
     "inventory workbook rows",
     "pattern workbook rows use natural MARD sorting",
     "pattern deduct deltas use natural MARD sorting",
+    "normal pattern deduct records full pattern usage when stock is sufficient",
     "backup zip manifest",
     "backup zip pattern image",
     "invalid backup zip error",
@@ -8128,8 +8131,13 @@ assert.deepEqual(
     rowOrder: ["B2", "F2"],
     firstRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" },
     patternDeltaSortOrder: ["B2", "F2"],
+    normalDeductDeltas: [
+      { mard: "B2", coco: "F08", delta: -8 },
+      { mard: "F2", coco: "C02", delta: -12 },
+    ],
     forcedDeductDeltas: [{ mard: "C5", coco: "H07", delta: -6 }],
     forcedRollbackDeltas: [{ mard: "C5", coco: "H07", delta: 6 }],
+    responsiveNormalDeductMatches: true,
     responsiveForcedDeductMatches: true,
     responsiveForcedRollbackMatches: true,
   },

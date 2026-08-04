@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T13:30:06.539Z",
+  "generatedAt": "2026-08-04T13:39:08.622Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "0a9b8f7cc53dbbb60db447c985724bf4a6a0026ab12cd0b9a66cecf0854994eb"
+      "sha256": "3129b93ec6861ffe1776d6103295fc8ca54b5e35b22425e215f677825fcb5f19"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -49,6 +49,7 @@
       "inventory workbook rows",
       "pattern workbook rows use natural MARD sorting",
       "pattern deduct deltas use natural MARD sorting",
+      "normal pattern deduct records full pattern usage when stock is sufficient",
       "backup zip manifest",
       "backup zip pattern image",
       "invalid backup zip error",
@@ -166,6 +167,18 @@
         "B2",
         "F2"
       ],
+      "normalDeductDeltas": [
+        {
+          "mard": "B2",
+          "coco": "F08",
+          "delta": -8
+        },
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "delta": -12
+        }
+      ],
       "forcedDeductDeltas": [
         {
           "mard": "C5",
@@ -180,6 +193,7 @@
           "delta": 6
         }
       ],
+      "responsiveNormalDeductMatches": true,
       "responsiveForcedDeductMatches": true,
       "responsiveForcedRollbackMatches": true
     },

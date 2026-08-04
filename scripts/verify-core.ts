@@ -892,6 +892,21 @@ const runFileChecks = async () => {
     ["B2", "F2"],
     "pattern deduct deltas use natural MARD sorting",
   );
+  const normalDeductDeltas = buildPatternDeductDeltas(pattern, data.inventory, false);
+  const responsiveNormalDeductDeltas = await buildPatternDeductDeltasResponsive(pattern, data.inventory, false);
+  assert.deepEqual(
+    normalDeductDeltas,
+    [
+      { mard: "B2", coco: "F08", delta: -8 },
+      { mard: "F2", coco: "C02", delta: -12 },
+    ],
+    "normal pattern deduct records full pattern usage when stock is sufficient",
+  );
+  assert.deepEqual(
+    responsiveNormalDeductDeltas,
+    normalDeductDeltas,
+    "responsive normal pattern deduct delta builder preserves the synchronous result",
+  );
   const shortagePattern: Pattern = {
     ...pattern,
     id: "pattern_shortage",
@@ -1197,8 +1212,10 @@ const runFileChecks = async () => {
         color: patternRows[0].color,
       },
       patternDeltaSortOrder,
+      normalDeductDeltas,
       forcedDeductDeltas,
       forcedRollbackDeltas,
+      responsiveNormalDeductMatches: JSON.stringify(responsiveNormalDeductDeltas) === JSON.stringify(normalDeductDeltas),
       responsiveForcedDeductMatches: JSON.stringify(responsiveForcedDeductDeltas) === JSON.stringify(forcedDeductDeltas),
       responsiveForcedRollbackMatches: JSON.stringify(responsiveForcedRollbackDeltas) === JSON.stringify(forcedRollbackDeltas),
     },
@@ -1536,6 +1553,7 @@ const saveArtifacts = (
           "inventory workbook rows",
           "pattern workbook rows use natural MARD sorting",
           "pattern deduct deltas use natural MARD sorting",
+          "normal pattern deduct records full pattern usage when stock is sufficient",
           "backup zip manifest",
           "backup zip pattern image",
           "invalid backup zip error",
