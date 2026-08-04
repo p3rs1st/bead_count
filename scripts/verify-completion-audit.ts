@@ -3607,6 +3607,7 @@ const expectedFeatureEntryEvidence = [
       "query result shows related pattern demand",
       "query result caps long pattern demand lists and summarizes hidden related patterns",
       "query result shows when no active pattern needs the color",
+      "query result explains disabled edit, replenishment, and pattern-shortage actions",
     ],
     screenshotCount: 2,
     reportCount: 4,
@@ -3698,6 +3699,7 @@ const expectedFeatureEntryEvidence = [
       "query result shows related pattern demand",
       "query result shows selected color pattern demand and sufficiency",
       "query result shows when no active pattern needs the color",
+      "query result explains disabled edit, replenishment, and pattern-shortage actions",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
       "query replenishment notice shows inventory total after replenishment",
@@ -3997,10 +3999,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 118,
+    sourceCheckCount: 120,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 58,
+    checkedItemCount: 59,
   },
   {
     id: "excel-import-feedback",
@@ -4798,7 +4800,7 @@ const expectedDesignSystemRadius = {
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 89,
+  count: 90,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

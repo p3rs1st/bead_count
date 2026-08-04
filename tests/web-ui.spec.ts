@@ -1616,6 +1616,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   const queryResult = page.getByLabel("查询颜色结果");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
   await expect(queryResult).toContainText("10");
@@ -2024,6 +2025,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("输入：MARD Z999");
   await expect(queryResult).toContainText("无法判断库存状态");
   await expect(queryResult).toContainText("-");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("未匹配到色号，编辑和补货需先选择有效 MARD/COCO。");
   await expect(page.getByLabel("编辑查询颜色")).toContainText("待查询");
   await expect(page.getByLabel("补齐查询颜色")).toContainText("待查询");
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("待查询");
@@ -2036,6 +2038,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("10");
   await expect(queryResult).toContainText("已达到补货目标 · 当前 10 个");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("库存已达到补货目标，无需补货。 当前未扣减图纸无需补该颜色。");
   const queryReplenishButton = page.getByLabel("补齐查询颜色");
   const queryPatternDemandFillButton = page.getByLabel("填入查询颜色图纸缺口到批量输入");
   await expect(page.getByLabel("编辑查询颜色")).toContainText("编辑");
@@ -2054,6 +2057,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("C5 / H07");
   await expect(queryResult).toContainText("低库存 · 建议补到 10 个 · 需补 3");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("当前未扣减图纸无需补该颜色。");
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 3 个。");
@@ -2077,6 +2081,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
   await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO。");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(page.getByLabel("编辑查询颜色")).toContainText("待查询");
@@ -2423,6 +2428,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result shows low-stock status",
         "query result updates in a named live region",
         "query result shows when no active pattern needs the color",
+        "query result explains disabled edit, replenishment, and pattern-shortage actions",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
         "query replenishment notice shows inventory total after replenishment",

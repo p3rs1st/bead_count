@@ -2826,6 +2826,14 @@ export default function App() {
   const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';
   const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? '补齐查询颜色，处理中' : '补齐查询颜色';
   const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? '填入查询颜色图纸缺口到批量输入，处理中' : '填入查询颜色图纸缺口到批量输入';
+  const queryActionHintText = !queryColor
+    ? hasQueryInput
+      ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO。'
+      : '输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。'
+    : [
+      queryReplenishAmount <= 0 ? '库存已达到补货目标，无需补货。' : '',
+      queryPatternDemand?.combinedMissing ? '' : '当前未扣减图纸无需补该颜色。',
+    ].filter(Boolean).join(' ');
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
@@ -4249,6 +4257,17 @@ export default function App() {
                   {queryResultStatus ? (
                     <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                       {queryResultStatus}
+                    </Text>
+                  ) : null}
+                  {queryActionHintText ? (
+                    <Text
+                      style={styles.queryActionHintText}
+                      accessibilityLabel="查询颜色操作提示"
+                      numberOfLines={2}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
+                      {queryActionHintText}
                     </Text>
                   ) : null}
                 </View>
@@ -7601,6 +7620,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   patternSearchMatchText: {
+    marginTop: 5,
+    color: '#285B3D',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  queryActionHintText: {
     marginTop: 5,
     color: '#285B3D',
     fontSize: 12,

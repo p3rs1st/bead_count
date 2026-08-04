@@ -76,7 +76,7 @@ const expectedRadius = {
   max: 8,
 } as const;
 const expectedTypography = {
-  count: 89,
+  count: 90,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

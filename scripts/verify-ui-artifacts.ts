@@ -213,6 +213,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "query result shows low-stock status",
     "query result updates in a named live region",
     "query result shows when no active pattern needs the color",
+    "query result explains disabled edit, replenishment, and pattern-shortage actions",
     "query result shows exact replenishment amount",
     "query result can fill replenishment batch row",
     "query replenishment notice shows inventory total after replenishment",
@@ -2619,6 +2620,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "query result shows related pattern demand",
       "query result caps long pattern demand lists and summarizes hidden related patterns",
       "query result shows when no active pattern needs the color",
+      "query result explains disabled edit, replenishment, and pattern-shortage actions",
     ],
   },
   {
@@ -2706,6 +2708,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "query result shows related pattern demand",
       "query result shows selected color pattern demand and sufficiency",
       "query result shows when no active pattern needs the color",
+      "query result explains disabled edit, replenishment, and pattern-shortage actions",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
       "query replenishment notice shows inventory total after replenishment",

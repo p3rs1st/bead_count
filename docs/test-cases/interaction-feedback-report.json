@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T07:23:51.922Z",
+  "generatedAt": "2026-08-04T07:47:52.997Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c285bb0200f2d9e9f1cd8331717a3f86d694a5f31b0452fa5c2afa8ef0cab4ed"
+      "sha256": "83dbb274bcabb414cb136cd3d2ef9a3000af9faaa7fccc22a401b87686d33ff1"
     },
     {
       "file": "App.tsx",
-      "sha256": "2ac3794e820c54a021c8d4e50d8928a42fb39fdf8d472aa7f6e5baaf573e6f75"
+      "sha256": "28c98eff52c59149d4c79769ba5488dfff6592e2a38b16c9665adb212225e71c"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e4b8413290f2dca483632a4dae9d9c43ef7a74e8951097bf7d1876168ce3137a"
+      "sha256": "d83954687c80e60edccb10c488f1876156b8c6e1ba26d009f5e1a14b343aaa45"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1048,
+    "sourceCheckCount": 1050,
     "reportReferenceCount": 104,
-    "checkedItemCount": 417
+    "checkedItemCount": 418
   },
   "contracts": [
     {
@@ -194,7 +194,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 118,
+      "sourceCheckCount": 120,
       "reportEvidence": [
         {
           "reports": [
@@ -226,6 +226,7 @@
             "low stock replenishment action closes pending color suggestions",
             "data overview low-stock fill returns to inventory batch input",
             "query replenishment action closes pending color suggestions",
+            "query result explains disabled edit, replenishment, and pattern-shortage actions",
             "bottom tab switch closes pending color suggestions",
             "inventory filter switch closes pending color suggestions",
             "batch apply notice reports ignored invalid rows",
