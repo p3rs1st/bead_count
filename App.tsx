@@ -2498,7 +2498,9 @@ export default function App() {
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const accountLowStockFillAccessibilityLabel = isBusy
         ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`
-        : `${account.name} 从账号卡片填入低库存补货到批量输入`;
+        : accountLowStock.replenish > 0
+          ? `${account.name} 从账号卡片填入低库存补货到批量输入`
+          : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
       const accountRenameActionText = isBusy ? '保存中' : '重命名';

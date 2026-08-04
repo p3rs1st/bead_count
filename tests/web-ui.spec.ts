@@ -2484,6 +2484,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const targetAccountLowStockFillButton = page.getByLabel("达标账号 从账号卡片填入低库存补货到批量输入");
   await expect(targetAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(targetAccountLowStockFillButton).toContainText("无需补货");
+  await expect(targetAccountLowStockFillButton).toHaveAttribute("aria-label", "达标账号 从账号卡片填入低库存补货到批量输入，无需补货");
   await page.getByLabel("临时账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();

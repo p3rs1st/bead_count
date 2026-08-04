@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T04:43:12.024Z",
+  "generatedAt": "2026-08-04T05:05:37.453Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "27e18bea16502320f489ece7080aed1007d69169b3c3b339ed988e5e121bdb2a"
+      "sha256": "d0a85f7ad16a41494a5412fbcfc694a4df5c5a605ab0913e2cda22ad19343dc3"
     },
     {
       "file": "index.ts",
@@ -98,7 +98,7 @@
         "bytes": 136872173,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "66a54a69c9b4a6b43945b90222a508d0224779d96346e655f1832c0183265d70",
+          "value": "ecbabde4579ccb2414b7ecea83ec65d24c0caceef504b622acf283226e9ad2d9",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,14 +151,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 04 Aug 2026 04:42:50 GMT",
+            "Date: Tue, 04 Aug 2026 05:05:16 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a25ae5d0e8413969-LAX"
+            "CF-RAY: a25b06abfd11e57c-LAX"
           ],
           "stderrTail": []
         },
@@ -170,11 +170,11 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=2606:4700::6810:4865",
-            "time_total=11.484732"
+            "remote_ip=104.16.72.101",
+            "time_total=11.144910"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Connection timeout after 10000 ms"
           ]
         },
         "githubReleaseProbe": {
@@ -209,7 +209,7 @@
         "bytes": 28516931,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "66a54a69c9b4a6b43945b90222a508d0224779d96346e655f1832c0183265d70",
+          "value": "ecbabde4579ccb2414b7ecea83ec65d24c0caceef504b622acf283226e9ad2d9",
           "files": [
             "App.tsx",
             "app.json",

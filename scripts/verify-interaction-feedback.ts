@@ -222,7 +222,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
-      "const accountLowStockFillAccessibilityLabel = isBusy\n        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`\n        : `${account.name} 从账号卡片填入低库存补货到批量输入`;",
+      "const accountLowStockFillAccessibilityLabel = isBusy\n        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`\n        : accountLowStock.replenish > 0\n          ? `${account.name} 从账号卡片填入低库存补货到批量输入`\n          : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;",
       "isActiveAccount && accountLowStock.count",
       "{accountLowStockFillText}",
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
@@ -1714,6 +1714,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"默认账号 当前账号，重新选择\")).toContainText(\"处理中\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"新账号 切换账号\")).toContainText(\"处理中\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(activeAccountCard).toHaveAttribute(\"aria-label\", /临时账号 当前账号，重新选择，处理中/);" },
+      { file: "tests/web-ui.spec.ts", snippet: 'await expect(targetAccountLowStockFillButton).toHaveAttribute("aria-label", "达标账号 从账号卡片填入低库存补货到批量输入，无需补货");' },
       { file: "tests/web-ui.spec.ts", snippet: "account rename save failure keeps editable name and restores account list" },
       { file: "tests/web-ui.spec.ts", snippet: "account rename save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "account rename save button recovers after save failure" },
