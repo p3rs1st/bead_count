@@ -5692,6 +5692,16 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     missingArtifacts: string[];
     ready: boolean;
   }>;
+  missingCaptureArtifactChecklist: Array<{
+    sourceReport: string;
+    caseId: string;
+    label: string;
+    ready: boolean;
+    missingArtifactCount: number;
+    missingArtifacts: string[];
+    dryRunCommand: string;
+    interactiveExecutionCommand: string;
+  }>;
   fixtureStaging: {
     result: string;
     manualCasesStillRequired: boolean;
@@ -17965,6 +17975,10 @@ assert(
   nativeManualHandoffMarkdown.includes("## Label Filtered Capture Recipes"),
   "native manual handoff markdown must expose label filtered capture recipes",
 );
+assert(
+  nativeManualHandoffMarkdown.includes("## Missing Capture Artifact Checklist"),
+  "native manual handoff markdown must expose missing capture artifact checklist",
+);
 assert.deepEqual(
   nativeManualHandoffReport.manualPlanReport,
   {
@@ -18132,6 +18146,16 @@ const expectedLabelFilteredCaptureRecipes = nativeManualExecutionQueueReport.nex
     ready: entry.ready,
   })),
 );
+const expectedMissingCaptureArtifactChecklist = expectedLabelFilteredCaptureRecipes.map((recipe) => ({
+  sourceReport: recipe.sourceReport,
+  caseId: recipe.caseId,
+  label: recipe.label,
+  ready: recipe.ready,
+  missingArtifactCount: recipe.missingArtifacts.length,
+  missingArtifacts: recipe.missingArtifacts,
+  dryRunCommand: recipe.dryRunCommand,
+  interactiveExecutionCommand: recipe.interactiveExecutionCommand,
+}));
 const expectedFirstBlockedRecipe = expectedCaseFilteredCaptureRecipes[0];
 assert(expectedFirstBlockedRecipe, "native manual handoff audit requires a first blocked recipe");
 assert.deepEqual(
@@ -18169,6 +18193,19 @@ assert.deepEqual(
   nativeManualExecutionQueueReport.allCaptureCommands,
   "native manual handoff label filtered capture recipe order must match execution queue commands",
 );
+assert.deepEqual(
+  nativeManualHandoffReport.missingCaptureArtifactChecklist,
+  expectedMissingCaptureArtifactChecklist,
+  "native manual handoff missing capture artifact checklist must derive from label recipes and execution queue artifacts",
+);
+assert.equal(
+  nativeManualHandoffReport.missingCaptureArtifactChecklist.reduce(
+    (total, item) => total + item.missingArtifactCount,
+    0,
+  ),
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  "native manual handoff missing capture artifact checklist total must match execution queue missing artifact count",
+);
 assert(
   expectedCaseFilteredCaptureRecipes.every((recipe) =>
     [
@@ -18197,6 +18234,19 @@ assert(
     ].every((value) => nativeManualHandoffMarkdown.includes(value)),
   ),
   "native manual handoff markdown must include every label filter detail and command",
+);
+assert(
+  expectedMissingCaptureArtifactChecklist.every((item) =>
+    [
+      item.caseId,
+      item.label,
+      String(item.missingArtifactCount),
+      item.dryRunCommand,
+      item.interactiveExecutionCommand,
+      ...item.missingArtifacts,
+    ].every((value) => nativeManualHandoffMarkdown.includes(value)),
+  ),
+  "native manual handoff markdown must include every missing capture artifact checklist item and path",
 );
 assert(
   [...expectedCaseFilteredCaptureRecipes, ...expectedLabelFilteredCaptureRecipes].every((recipe) =>

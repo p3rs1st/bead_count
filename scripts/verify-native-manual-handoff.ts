@@ -2129,6 +2129,31 @@ assert(
   ),
   "native manual handoff label filtered capture recipes must replace filter placeholders",
 );
+const missingCaptureArtifactChecklist = labelFilteredCaptureRecipes.map((recipe) => ({
+  sourceReport: recipe.sourceReport,
+  caseId: recipe.caseId,
+  label: recipe.label,
+  ready: recipe.ready,
+  missingArtifactCount: recipe.missingArtifacts.length,
+  missingArtifacts: recipe.missingArtifacts,
+  dryRunCommand: recipe.dryRunCommand,
+  interactiveExecutionCommand: recipe.interactiveExecutionCommand,
+}));
+assert.equal(
+  missingCaptureArtifactChecklist.length,
+  labelFilteredCaptureRecipes.length,
+  "native manual handoff missing artifact checklist must cover every label recipe",
+);
+assert.deepEqual(
+  missingCaptureArtifactChecklist.map((item) => item.missingArtifacts),
+  labelFilteredCaptureRecipes.map((recipe) => recipe.missingArtifacts),
+  "native manual handoff missing artifact checklist must preserve label missing artifact paths",
+);
+assert.equal(
+  missingCaptureArtifactChecklist.reduce((total, item) => total + item.missingArtifactCount, 0),
+  labelFilteredCaptureRecipes.reduce((total, recipe) => total + recipe.missingArtifacts.length, 0),
+  "native manual handoff missing artifact checklist count must match label recipes",
+);
 const firstBlockedCaseFilteredCaptureRecipeLegacy = {
   sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
   caseId: firstBlockedAction.id,
@@ -2203,6 +2228,7 @@ const report = {
   firstBlockedCaseFilteredCaptureRecipe,
   caseFilteredCaptureRecipes,
   labelFilteredCaptureRecipes,
+  missingCaptureArtifactChecklist,
   fixtureStaging: {
     file: "docs/test-cases/native-fixture-staging-report.json",
     deviceDirectory: fixtureStagingReport.deviceDirectory,
@@ -2384,6 +2410,19 @@ const handoffMarkdown = [
     ]),
   ),
   "",
+  "## Missing Capture Artifact Checklist",
+  "",
+  ...report.missingCaptureArtifactChecklist.flatMap((item) => [
+    `### ${item.caseId} / ${item.label}`,
+    "",
+    `- Ready: ${item.ready}`,
+    `- Missing artifact count: ${item.missingArtifactCount}`,
+    `- Dry run: \`${item.dryRunCommand}\``,
+    `- Interactive: \`${item.interactiveExecutionCommand}\``,
+    "- Missing artifacts:",
+    formatMarkdownCommands(item.missingArtifacts, "No missing artifacts"),
+    "",
+  ]),
   "## Result Candidate Flow",
   "",
   `- Result-entry checklist: \`${report.resultEntryChecklist.command}\` -> \`${report.resultEntryChecklist.file}\``,
@@ -2430,8 +2469,9 @@ assert(
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
     handoffMarkdown.includes("## All Case Filtered Capture Recipes") &&
     handoffMarkdown.includes("## Label Filtered Capture Recipes") &&
+    handoffMarkdown.includes("## Missing Capture Artifact Checklist") &&
     handoffMarkdown.includes("## Completion Boundary"),
-  "native manual handoff markdown must expose status, connected-device sequence, filtered capture recipes, and completion boundary sections",
+  "native manual handoff markdown must expose status, connected-device sequence, filtered capture recipes, missing artifact checklist, and completion boundary sections",
 );
 assert(
   handoffMarkdown.includes("Native rerun gate: blocked_until_new_native_target_signal") &&
@@ -2477,6 +2517,19 @@ assert(
     ].every((value) => handoffMarkdown.includes(value)),
   ),
   "native manual handoff markdown must include every label filtered capture recipe",
+);
+assert(
+  report.missingCaptureArtifactChecklist.every((item) =>
+    [
+      item.caseId,
+      item.label,
+      String(item.missingArtifactCount),
+      item.dryRunCommand,
+      item.interactiveExecutionCommand,
+      ...item.missingArtifacts,
+    ].every((value) => handoffMarkdown.includes(value)),
+  ),
+  "native manual handoff markdown must include every missing artifact checklist item and path",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
