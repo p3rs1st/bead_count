@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T16:54:24.135Z",
+  "generatedAt": "2026-08-04T18:09:46.721Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "91d8a1671e4428a44bf0e0abc6784f4d69d6d48b90ddc1fa4e4e1c284c80cd10"
+      "sha256": "b2ddd9c589939efa20e75b12f1f0c838c2473701b7f05239020ff05b5a0725da"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "20cb71ab906454a62db50c5f39b0c5260304763309c40d21fe609629846f020a"
+      "sha256": "9974fc4469a830eac49a1012e22d9e023a531d4c5515f60c2fb77a19e0179d7f"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "c521ea0d84c0dc3dc8c4b42e4f0f03de66a75ec3a88bacb31821b5c92e4533ba"
+      "sha256": "7c45bbdcb66feeacad1fbf4e521f340e36bf92bb0adec2f5486b439d7d3b9c2f"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "1699318d43bf005b9a8796a0784c5e8c31f6bfbd0fdc2c8e9e30cedadd9ee054"
+      "sha256": "c8f7fdf503905a46e3987b2c90a9fa0a32253a79e7bfea54dfb4e0bf3c0f352b"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -50,9 +50,9 @@
     "stdoutTail": [
       "> bead_count@1.0.0 test:native-manual-execution-queue",
       "> tsx scripts/verify-native-manual-execution-queue.ts",
-      "Native rerun gate: blocked_until_new_native_target_signal",
-      "Repeat blocked native attempts: false",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Native rerun gate: native_target_signal_available",
+      "Repeat blocked native attempts: true",
+      "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -160,12 +160,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "1699318d43bf005b9a8796a0784c5e8c31f6bfbd0fdc2c8e9e30cedadd9ee054",
-    "queueChecklist": "b3aad1fc5ca23835a4d6c211023799663491975d1e48716484db550f41daaaf5",
+    "queueReport": "c8f7fdf503905a46e3987b2c90a9fa0a32253a79e7bfea54dfb4e0bf3c0f352b",
+    "queueChecklist": "254a6be34c9a22324751a45b53dbfdc1e3eda02729d658d0374377ed907d9f1e",
     "candidateSkeleton": "774e8ddb894e340fbe8eb35ac947f72347dab6d0bc1eaa630f96d487f8bf9ef4",
-    "draftReport": "91d8a1671e4428a44bf0e0abc6784f4d69d6d48b90ddc1fa4e4e1c284c80cd10",
-    "evidenceGapsReport": "20cb71ab906454a62db50c5f39b0c5260304763309c40d21fe609629846f020a",
-    "handoffReport": "c521ea0d84c0dc3dc8c4b42e4f0f03de66a75ec3a88bacb31821b5c92e4533ba"
+    "draftReport": "b2ddd9c589939efa20e75b12f1f0c838c2473701b7f05239020ff05b5a0725da",
+    "evidenceGapsReport": "9974fc4469a830eac49a1012e22d9e023a531d4c5515f60c2fb77a19e0179d7f",
+    "handoffReport": "7c45bbdcb66feeacad1fbf4e521f340e36bf92bb0adec2f5486b439d7d3b9c2f"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

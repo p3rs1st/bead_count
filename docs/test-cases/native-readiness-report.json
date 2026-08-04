@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T17:09:09.672Z",
+  "generatedAt": "2026-08-04T17:46:06.240Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "be8c8ac4fe89206581445e0eca771f43f71a7246055ff965b20925960afd89e1"
+      "sha256": "ffebfdc6647f8d50ab821ed7f44cdb8ef8496e0a26b32648afbf301ad3a31044"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "77bbc169e305fccf35d01a29c6377ede26c327ce19257ba33923046d7a0ed538"
+      "sha256": "58a0fc3337945d3757e49836861bdab249b80a38b70bdf16b31a36a1d8392011"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "1699318d43bf005b9a8796a0784c5e8c31f6bfbd0fdc2c8e9e30cedadd9ee054"
+      "sha256": "c8f7fdf503905a46e3987b2c90a9fa0a32253a79e7bfea54dfb4e0bf3c0f352b"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "45ca46bdf30075bcba42176e899c349266a16779d6c3a295a8ebdc3be7317af5"
+      "sha256": "8f31e4eb91a47d3475a9bc7d82f82b13483a238f7a1c0242704f15e11b6d87a0"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "0e58e2ad64e6eda5926b21beef36e0b45919dcf2040d9cb7fdb6d49a31dc099d"
+      "sha256": "967bf3dc333deea749e88e772b02ab63c9539ecda6bd1e6e3f5e975de7637871"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "d16ce8e537c6f980857f94a2b9d69eb8f4a1e911f3dec0c85aef75d012cc44c0"
+      "sha256": "b953674f8e78d107fd51a588dfc733da87956b6040c3efe76f034dbf0854ab5b"
     }
   ],
   "automatedNativeReady": true,
@@ -598,14 +598,14 @@
     "caseCount": 8,
     "manualCasesStillRequired": true,
     "manualCompletionAchieved": false,
-    "missingEvidence": 230,
+    "missingEvidence": 223,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 222,
+    "captureManifestReadyCommandCount": 1,
+    "captureManifestMissingArtifactCount": 215,
     "captureManifestAllCommandsReady": false,
     "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
     "defaultCandidateExists": false,
@@ -666,7 +666,7 @@
     },
     {
       "area": "native-manual-evidence",
-      "reason": "8 native/manual case(s) still require real device or stable simulator execution; 222 capture artifact(s) are still missing."
+      "reason": "8 native/manual case(s) still require real device or stable simulator execution; 215 capture artifact(s) are still missing."
     }
   ],
   "nextActions": [

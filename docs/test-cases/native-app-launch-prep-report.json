@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T17:06:25.710Z",
+  "generatedAt": "2026-08-04T17:39:34.347Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,11 +7,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "56281158cded2945446496f4a75366bc5481356e97405c3ccf15a411be528ece"
+      "sha256": "c8795a4194f3d9a4e723b1224756e84a63c02c28caaf97bb5c89e2f566a37087"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "7abf72b40fbbdeead8353c8ce4cb38152e63c6ad26d5101126afae9de55be481"
+      "sha256": "934836cd257bf34135db3f905864d56b4d29640ce235e5bfac4d69f3fe7cfbb6"
     }
   ],
   "passed": true,
@@ -70,15 +70,18 @@
     "mainActivityForeground": true,
     "runtimeLoadErrorVisible": false,
     "currentFocus": [
-      "mCurrentFocus=Window{1719448 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{8b0e10b u0 com.anonymous.bead_count/.MainActivity t86510}"
+      "mCurrentFocus=Window{584dc96 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{9236514 u0 com.anonymous.bead_count/.MainActivity t86514}"
     ],
-    "pidof": "20319"
+    "pidof": "31476"
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
     "uninstallExisting": "docs/test-cases/native-device-evidence/native-app-launch-prep-uninstall-existing.txt",
     "install": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
+    "installConfirmUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-ui.txt",
+    "installConfirmTap": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-tap.txt",
+    "installConfirmAfterUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-after-ui.txt",
     "launch": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
     "packagePath": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
     "currentFocus": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
@@ -95,7 +98,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
     "present": true,
-    "bytes": 204474,
+    "bytes": 205043,
     "validPng": true,
     "width": 1240,
     "height": 2772

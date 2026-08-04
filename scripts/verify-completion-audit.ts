@@ -363,6 +363,10 @@ const assertArtifactReadyOrGeneratedByCompletionAudit = (relativePath: string, c
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath));
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
+const listExternalJsonArtifacts = () =>
+  readdirSync(ARTIFACT_DIR)
+    .filter((entry) => entry.endsWith(".json") && entry !== path.basename(OUTPUT_PATH))
+    .map((entry) => path.join("docs", "test-cases", entry));
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readBytes(relativePath)).digest("hex");
 const NATIVE_RERUN_GATE_OUTPUT_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".sh", ".md"]);
@@ -1655,12 +1659,12 @@ const expectedTestEvidenceCountsByExtension = {
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 34,
+  ".png": 35,
   ".sh": 2,
-  ".txt": 204,
+  ".txt": 212,
   ".webp": 1,
   ".xlsx": 4,
-  ".xml": 1,
+  ".xml": 2,
   ".zip": 9,
 } as const;
 const expectedTestEvidenceIntegrityAssertions = [
@@ -2406,19 +2410,19 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     category: "native-pattern-import",
     requiredEvidenceCount: 4,
     draftEvidenceCount: 21,
-    presentEvidenceCount: 6,
-    missingEvidenceCount: 15,
+    presentEvidenceCount: 13,
+    missingEvidenceCount: 8,
     missingRequiredEvidenceCount: 4,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 4,
     missingRequiredOutcomeNoteCount: 4,
     captureCommandCount: 2,
     captureManifestCommandCount: 2,
-    captureManifestReadyCommandCount: 0,
-    captureManifestNotReadyCommandCount: 2,
+    captureManifestReadyCommandCount: 1,
+    captureManifestNotReadyCommandCount: 1,
     captureManifestExpectedArtifactCount: 14,
-    captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 14,
+    captureManifestPresentArtifactCount: 7,
+    captureManifestMissingArtifactCount: 7,
   },
   "native-pattern-downloaded-webp": {
     category: "native-pattern-import",
@@ -10218,8 +10222,10 @@ assert.equal(
 );
 assert.equal(
   nativeUnblockerReport.rerunGate.status,
-  "blocked_until_new_native_target_signal",
-  "native unblocker rerun gate must block repeated attempts until a new native target signal exists",
+  nativeUnblockerReport.assessment.localUnblockerAvailable
+    ? "native_target_signal_available"
+    : "blocked_until_new_native_target_signal",
+  "native unblocker rerun gate status must mirror current local native target availability",
 );
 assert(
   nativeTargetGateMarkdown.includes("# Native Target Gate") &&
@@ -10251,8 +10257,8 @@ assert(
 );
 assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native unblocker rerun gate must not permit repeating blocked attempts on this host",
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "native unblocker rerun gate repeat flag must mirror current local native target availability",
 );
 assert(
   nativeUnblockerReport.rerunGate.acceptableNewSignals.some((signal) => /adb device/.test(signal)) &&
@@ -10261,18 +10267,22 @@ assert(
   "native unblocker rerun gate must list the acceptable new target signals",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeUnblockerReport.rerunGate.reason),
-  "native unblocker rerun gate must make the no-rerun boundary explicit",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts
+    ? /native\/manual capture sequence can be attempted/.test(nativeUnblockerReport.rerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeUnblockerReport.rerunGate.reason),
+  "native unblocker rerun gate reason must match current target availability",
 );
 assert.equal(
   nativeUnblockerReport.assessment.localUnblockerAvailable,
-  false,
-  "native unblocker report must not claim a current local native unblocker",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native unblocker assessment must mirror rerun-gate target availability",
 );
 assert.equal(
   nativeUnblockerReport.assessment.result,
-  "no_current_local_native_unblocker_available",
-  "native unblocker assessment result changed unexpectedly",
+  nativeUnblockerReport.assessment.localUnblockerAvailable
+    ? "native_target_available_manual_validation_can_start"
+    : "no_current_local_native_unblocker_available",
+  "native unblocker assessment result must match current target availability",
 );
 assert(
   /does not launch the app/.test(nativeUnblockerReport.limitation),
@@ -10319,9 +10329,14 @@ assert.equal(
 );
 assert(
   nativeTargetSignalReport.nextCommands.some((command) => command.includes("npm run test:native-unblocker")) &&
-    nativeTargetSignalReport.nextCommands.some(
-      (command) => command.includes("native/manual") || command.includes("Do not repeat prior blocked"),
-    ),
+    (nativeTargetSignalReport.rerunGate.shouldRepeatBlockedNativeAttempts
+      ? nativeTargetSignalReport.nextCommands.some((command) =>
+          command.includes("npm run test:native-manual-session-preflight"),
+        ) &&
+        nativeTargetSignalReport.nextCommands.some((command) =>
+          command.includes("NATIVE_SESSION_PHASE=capture-interactive"),
+        )
+      : nativeTargetSignalReport.nextCommands.some((command) => command.includes("Do not repeat prior blocked"))),
   "native target signal report must expose the next native/manual gate commands or blocked boundary",
 );
 assert.deepEqual(
@@ -10355,10 +10370,8 @@ assert(
     nativeRerunGateOutputFiles.includes("scripts/capture-native-case-evidence.ts"),
   "native rerun gate output scan must cover representative script, runbook, and case capture entry points",
 );
-const nativeRerunGateStdoutTailGaps = readdirSync(ARTIFACT_DIR)
-  .filter((entry) => entry.endsWith(".json"))
-  .flatMap((entry) => {
-    const relativePath = path.join("docs", "test-cases", entry);
+const nativeRerunGateStdoutTailGaps = listExternalJsonArtifacts()
+  .flatMap((relativePath) => {
     return collectNativeRerunGateStdoutTailGaps(parseJsonArtifact(relativePath), relativePath, [
       "Acceptable new native target signals:",
       ...nativeUnblockerReport.rerunGate.acceptableNewSignals.map((signal) => `- ${signal}`),
@@ -10369,10 +10382,8 @@ assert.deepEqual(
   [],
   "saved stdoutTail evidence with native rerun gates must include acceptable new native target signals",
 );
-const nativeAcceptableSignalMismatches = readdirSync(ARTIFACT_DIR)
-  .filter((entry) => entry.endsWith(".json"))
-  .flatMap((entry) => {
-    const relativePath = path.join("docs", "test-cases", entry);
+const nativeAcceptableSignalMismatches = listExternalJsonArtifacts()
+  .flatMap((relativePath) => {
     return collectNativeAcceptableSignalMismatches(
       parseJsonArtifact(relativePath),
       relativePath,
@@ -10384,10 +10395,8 @@ assert.deepEqual(
   [],
   "saved acceptableNewSignals arrays must match the canonical native unblocker signal list",
 );
-const nativeRerunGateMismatches = readdirSync(ARTIFACT_DIR)
-  .filter((entry) => entry.endsWith(".json"))
-  .flatMap((entry) => {
-    const relativePath = path.join("docs", "test-cases", entry);
+const nativeRerunGateMismatches = listExternalJsonArtifacts()
+  .flatMap((relativePath) => {
     return collectNativeRerunGateMismatches(
       parseJsonArtifact(relativePath),
       relativePath,
@@ -10426,9 +10435,7 @@ assert.deepEqual(
   [],
   "saved native/manual completion claim fields must remain incomplete until native/manual completion is achieved",
 );
-const sourceSnapshotAuditInputFiles = readdirSync(ARTIFACT_DIR)
-  .filter((entry) => entry.endsWith(".json") && entry !== path.basename(OUTPUT_PATH))
-  .map((entry) => path.join("docs", "test-cases", entry));
+const sourceSnapshotAuditInputFiles = listExternalJsonArtifacts();
 const sourceSnapshotAuditArrays = sourceSnapshotAuditInputFiles.flatMap((relativePath) =>
   collectSourceSnapshotAuditArrays(parseJsonArtifact(relativePath), relativePath),
 );
@@ -10488,8 +10495,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeDeviceEvidenceReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native device evidence report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native device evidence report must mirror the current native rerun gate",
 );
 assert.equal(
   Object.keys(nativeDeviceEvidenceReport.caseNoteTemplates).length,
@@ -10568,8 +10575,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeFixtureStagingReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native fixture staging must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native fixture staging must mirror the current native rerun gate",
 );
 assert.equal(
   nativeFixtureStagingReport.deviceDirectory,
@@ -10659,8 +10666,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeAppLaunchPrepReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native app launch prep report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native app launch prep report must mirror the current native rerun gate",
 );
 assert(nativeAppLaunchPrepReport.evidenceArtifacts.adbDevices, "native app launch prep must save adb devices output");
 assert.equal(
@@ -10737,8 +10744,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeCaseEvidenceCaptureReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native case evidence capture must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native case evidence capture must mirror the current native rerun gate",
 );
 assert.equal(nativeCaseEvidenceCaptureReport.adb.adbExists, true, "native case evidence capture must find adb");
 assert.equal(
@@ -11560,8 +11567,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualRunbookReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual runbook report must not permit repeating blocked native attempts without a new target signal",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual runbook report must mirror the current native rerun gate",
 );
 const nativeManualRunbookText = readText("docs/test-cases/native-manual-runbook.md");
 assert(
@@ -11852,8 +11859,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualEvidenceGapsReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual evidence gap report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual evidence gap report must mirror the current native rerun gate",
 );
 assert.equal(
   nativeManualEvidenceGapsReport.plan,
@@ -12115,8 +12122,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualExecutionQueueReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual execution queue report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual execution queue report must mirror the current native rerun gate",
 );
 assert.equal(
   nativeManualExecutionQueueReport.status,
@@ -12988,10 +12995,6 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       `${queueCase.id} execution queue capture manifest missing artifacts must include absent, non-file, or empty current artifacts`,
     );
     assert(
-      entry.missingArtifacts.length > 0,
-      `${queueCase.id} execution queue capture manifest must keep missing artifacts explicit until native/manual execution completes`,
-    );
-    assert(
       entry.expectedArtifacts.some((artifact) => artifact.endsWith(".png") || artifact.endsWith(".mp4")),
       `${queueCase.id} execution queue capture manifest must include media evidence`,
     );
@@ -13018,6 +13021,10 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       assert(nativeManualExecutionQueueChecklist.includes(artifact), `${queueCase.id} checklist is missing manifest artifact: ${artifact}`);
     }
   }
+  assert(
+    queueCase.captureEvidenceManifestSummary.missingArtifactCount > 0,
+    `${queueCase.id} execution queue capture manifest summary must keep missing artifacts explicit until native/manual execution completes`,
+  );
   for (const stepPrompt of queueCase.requiredStepChecklist) {
     assert(nativeManualExecutionQueueChecklist.includes(stepPrompt), `${queueCase.id} execution queue checklist is missing step prompt`);
   }
@@ -13135,8 +13142,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualCaptureCommandsReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual capture script must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual capture script must mirror the current native rerun gate",
 );
 assert.deepEqual(
   nativeManualCaptureCommandsReport.script.filters,
@@ -13698,8 +13705,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualSessionScriptReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual session script must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual session script must mirror the current native rerun gate",
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.resultEntrySummary,
@@ -13795,7 +13802,12 @@ assert(
     nativeManualSessionScript.includes("Result-entry required step prompts: 46") &&
     nativeManualSessionScript.includes("Result-entry expected result prompts: 38") &&
     nativeManualSessionScript.includes("Result-entry required outcome notes: 44") &&
-    nativeManualSessionScript.includes("Result-entry missing capture artifacts: 222") &&
+    nativeManualSessionScript.includes(
+      `Result-entry ready capture commands: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestReadyCommandCount}`,
+    ) &&
+    nativeManualSessionScript.includes(
+      `Result-entry missing capture artifacts: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount}`,
+    ) &&
     nativeManualSessionScript.includes("Result-entry case handoff:") &&
     nativeManualSessionScriptReport.resultEntryCaseSummaries.every(
       (manualCase) =>
@@ -13815,7 +13827,9 @@ assert(
       line.includes("Result-entry required evidence prompts: 54"),
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.some((line) =>
-      line.includes("Result-entry missing capture artifacts: 222"),
+      line.includes(
+        `Result-entry missing capture artifacts: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount}`,
+      ),
     ) &&
     nativeManualSessionScriptReport.resultEntryCaseSummaries
       .slice(-3)
@@ -13866,7 +13880,12 @@ assert(
     nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required step prompts: 46") &&
     nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry expected result prompts: 38") &&
     nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required outcome notes: 44") &&
-    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry missing capture artifacts: 222") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Result-entry ready capture commands: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestReadyCommandCount}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Result-entry missing capture artifacts: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount}`,
+    ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry case handoff:") &&
     nativeManualSessionScriptReport.resultEntryCaseSummaries.every(
       (manualCase) =>
@@ -14091,8 +14110,10 @@ assertSourceSnapshotsCurrent(
 assert.equal(nativeManualSessionPreflightReport.passed, true, "native manual session preflight report must pass");
 assert.equal(
   nativeManualSessionPreflightReport.status,
-  "blocked_no_adb_device",
-  "native manual session preflight must preserve current no-device blocker",
+  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+    ? "ready_for_native_manual_capture"
+    : "blocked_no_adb_device",
+  "native manual session preflight status must mirror current target availability",
 );
 assert(
   nativeDeviceEvidenceReport.status === "blocked" || nativeDeviceEvidenceReport.status === "evidence_collected",
@@ -14105,7 +14126,11 @@ if (nativeDeviceEvidenceReport.status === "evidence_collected") {
     "native device evidence_collected status must mean device evidence is ready for session preflight",
   );
 }
-assert.equal(nativeManualSessionPreflightReport.adb.onlineDeviceCount, 0, "native manual session preflight must record no online adb devices");
+assert.equal(
+  nativeManualSessionPreflightReport.adb.onlineDeviceCount,
+  nativeUnblockerReport.adb.onlineDeviceCount,
+  "native manual session preflight adb online count must mirror native unblocker",
+);
 assert.equal(nativeManualSessionPreflightReport.adb.reportCountsAligned, true, "native manual session preflight adb count must match dependency reports");
 assert.deepEqual(
   {
@@ -14384,8 +14409,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual session preflight must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual session preflight must mirror the current native rerun gate",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.dependencyReports.captureHelper,
@@ -14697,8 +14722,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualResultCandidateInitReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual result candidate init report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual result candidate init report must mirror the current native rerun gate",
 );
 assert.equal(
   nativeManualResultCandidateInitReport.skeleton,
@@ -14879,8 +14904,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualResultReadinessReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual result readiness report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual result readiness report must mirror the current native rerun gate",
 );
 assert.equal(
   nativeManualResultReadinessReport.queue.status,
@@ -16392,8 +16417,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualResultApplyReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual result apply report must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual result apply report must mirror the current native rerun gate",
 );
 assert.equal(
   nativeManualResultApplyReport.queue.status,
@@ -17809,8 +17834,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualNextActionsReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual next-actions connect phase must not permit blocked native reruns on this host",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual next-actions connect phase must mirror the current native rerun gate",
 );
 const nextActionPreparePhase = nativeManualNextActionsReport.recommendedSequence[1];
 assert.deepEqual(
@@ -18006,8 +18031,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualResultEntryChecklistReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual result-entry checklist must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual result-entry checklist must mirror the current native rerun gate",
 );
 assert(
   nativeManualResultEntryChecklistText.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
@@ -18397,10 +18422,12 @@ assert(
   "native manual handoff markdown must expose status, connected-device sequence, and completion boundary sections",
 );
 assert(
-  nativeManualHandoffMarkdown.includes("Native rerun gate: blocked_until_new_native_target_signal") &&
-    nativeManualHandoffMarkdown.includes("Repeat blocked native attempts: false") &&
+  nativeManualHandoffMarkdown.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
+    nativeManualHandoffMarkdown.includes(
+      `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ) &&
     nativeManualHandoffMarkdown.includes("not completion evidence"),
-  "native manual handoff markdown must keep blocked native rerun and completion boundaries explicit",
+  "native manual handoff markdown must mirror current native rerun and completion boundaries",
 );
 assert(
   nativeManualHandoffReport.recommendedSession.recommendedConnectedDeviceSequence.every((command) =>
@@ -18447,8 +18474,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualHandoffReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual handoff top-level rerun gate must block repeated native attempts",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual handoff top-level rerun gate must mirror the current native rerun gate",
 );
 assert.equal(
   nativeManualHandoffReport.plan.caseCount,
@@ -19325,8 +19352,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeReadinessReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native readiness top-level rerun gate must block repeated native attempts",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native readiness top-level rerun gate must mirror the current native rerun gate",
 );
 assert.deepEqual(
   nativeReadinessReport.nativeManualStatus,
@@ -19358,8 +19385,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeReadinessReport.nativeManualStatus.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native readiness native/manual status must not permit repeating blocked native attempts without a new target signal",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native readiness native/manual status must mirror the current native rerun gate",
 );
 assert.deepEqual(
   nativeReadinessReport.recommendedNativeManualSession,
@@ -19868,8 +19895,8 @@ assert.equal(
 );
 assert.equal(
   nativeTooling.adb.onlineDeviceCount,
-  0,
-  "native tooling summary must keep the current no-online-device blocker visible",
+  nativeUnblockerReport.adb.onlineDeviceCount,
+  "native tooling summary must mirror current native unblocker adb availability",
 );
 const manualNativeCovered = manualPlanReport.manualCompletionAchieved;
 
@@ -20857,8 +20884,8 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual blocker summary must not permit repeating blocked native attempts without a new target signal",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual blocker summary must mirror the current native rerun gate",
 );
 const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit = {
   status: nativeManualExecutionQueueReport.status,
@@ -20927,8 +20954,8 @@ assert.equal(
 );
 assert.equal(
   nativeManualNextActionReadinessAudit.readyCaptureCommandCount,
-  0,
-  "native manual next-action readiness audit must not claim capture-ready commands without artifacts",
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  "native manual next-action readiness audit ready capture command count must mirror execution queue",
 );
 assert.equal(
   nativeManualNextActionReadinessAudit.missingCaptureArtifactCount,
@@ -22689,13 +22716,14 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualArtifactCoverageSummary.presentCaptureArtifactCount,
-  0,
-  "native manual artifact coverage must not claim present capture artifacts before native/manual execution",
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+  "native manual artifact coverage present capture artifacts must mirror execution queue",
 );
 assert.equal(
-  nativeManualArtifactCoverageSummary.missingCaptureArtifactCount,
+  nativeManualArtifactCoverageSummary.presentCaptureArtifactCount +
+    nativeManualArtifactCoverageSummary.missingCaptureArtifactCount,
   nativeManualArtifactCoverageSummary.expectedCaptureArtifactCount,
-  "native manual artifact coverage must keep all capture artifacts missing while native/manual execution is blocked",
+  "native manual artifact coverage present and missing artifacts must partition expected capture artifacts",
 );
 for (const artifactCoverage of nativeManualArtifactCoverageAudit.cases) {
   const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === artifactCoverage.caseId);
@@ -23106,13 +23134,13 @@ assert.equal(
 );
 assert.equal(
   nativeManualTargetSignalSummary.gateClosed,
-  true,
-  "native manual target signal summary must keep native rerun gate closed",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false,
+  "native manual target signal summary gate closed flag must mirror current native rerun gate",
 );
 assert.equal(
   nativeManualTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual target signal summary must not allow repeating blocked native attempts",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual target signal summary repeat flag must mirror current native rerun gate",
 );
 assert.equal(
   nativeManualTargetSignalSummary.acceptableSignalMismatchCount,
@@ -23124,9 +23152,13 @@ assert.equal(
   0,
   "native manual target signal summary must expose zero rerun gate mismatches",
 );
+const nativeManualSessionPreflightReady =
+  nativeManualSessionPreflightReport.status === "ready_for_native_manual_capture" &&
+  nativeManualSessionPreflightReport.adb.onlineDeviceCount > 0 &&
+  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts;
 const nativeManualSessionPreflightGateAudit: NativeManualSessionPreflightGateAudit = {
   status: nativeManualSessionPreflightReport.status,
-  gateClosed: nativeManualSessionPreflightReport.nextAction !== "run_capture_interactive",
+  gateClosed: !nativeManualSessionPreflightReady,
   passed: nativeManualSessionPreflightReport.passed,
   onlineDeviceCount: nativeManualSessionPreflightReport.adb.onlineDeviceCount,
   adbReportCountsAligned: nativeManualSessionPreflightReport.adb.reportCountsAligned,
@@ -23186,18 +23218,20 @@ assert.equal(
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.status,
-  "blocked_no_adb_device",
-  "native manual session preflight gate audit must expose the current blocked no-device state",
+  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+    ? "ready_for_native_manual_capture"
+    : "blocked_no_adb_device",
+  "native manual session preflight gate audit status must mirror current target availability",
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.gateClosed,
-  true,
-  "native manual session preflight gate audit must remain closed before real native/manual execution",
+  !nativeManualSessionPreflightReady,
+  "native manual session preflight gate audit closed flag must mirror current preflight readiness",
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.onlineDeviceCount,
-  0,
-  "native manual session preflight gate audit must not claim connected devices",
+  nativeManualSessionPreflightReport.adb.onlineDeviceCount,
+  "native manual session preflight gate audit online device count must mirror preflight report",
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.adbReportCountsAligned,
@@ -23252,13 +23286,15 @@ assert.deepEqual(
     passed: true,
     caseCount: nativeManualSessionPreflightNegativeReport.caseCount,
     restored: true,
-    finalPreflightStatus: "blocked_no_adb_device",
+    finalPreflightStatus: nativeManualSessionPreflightReport.status,
   },
   "native manual session preflight gate audit must expose restored negative guardrails",
 );
 assert(
-  nativeManualSessionPreflightGateAudit.blockingSignals.includes("no_online_adb_device") &&
-    nativeManualSessionPreflightGateAudit.blockingSignals.includes("native_rerun_gate_blocked") &&
+  (nativeManualSessionPreflightReport.adb.onlineDeviceCount > 0 ||
+    nativeManualSessionPreflightGateAudit.blockingSignals.includes("no_online_adb_device")) &&
+    (nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts ||
+      nativeManualSessionPreflightGateAudit.blockingSignals.includes("native_rerun_gate_blocked")) &&
     nativeManualSessionPreflightGateAudit.blockingSignals.includes("manual_cases_still_required") &&
     nativeManualSessionPreflightGateAudit.blockingSignals.includes("result_entry_checklist_not_completion_evidence"),
   "native manual session preflight gate audit must expose session-blocking signals",
@@ -23534,13 +23570,16 @@ assert.equal(
   0,
   "native manual blocker closure audit must not claim ready blockers before native/manual completion",
 );
+const requiredNativeManualBlockerClosureSignals = [
+  "capture_artifacts_missing",
+  "completed_candidate_absent",
+  "candidate_not_ready_for_apply",
+  "candidate_not_applied",
+  ...(nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts ? [] : ["native_rerun_target_unavailable"]),
+  ...(nativeManualSessionPreflightGateAudit.gateClosed ? ["session_preflight_gate_closed"] : []),
+] as const;
 assert(
-  nativeManualBlockerClosureAudit.blockingSignals.includes("capture_artifacts_missing") &&
-    nativeManualBlockerClosureAudit.blockingSignals.includes("completed_candidate_absent") &&
-    nativeManualBlockerClosureAudit.blockingSignals.includes("candidate_not_ready_for_apply") &&
-    nativeManualBlockerClosureAudit.blockingSignals.includes("candidate_not_applied") &&
-    nativeManualBlockerClosureAudit.blockingSignals.includes("native_rerun_target_unavailable") &&
-    nativeManualBlockerClosureAudit.blockingSignals.includes("session_preflight_gate_closed"),
+  requiredNativeManualBlockerClosureSignals.every((signal) => nativeManualBlockerClosureAudit.blockingSignals.includes(signal)),
   "native manual blocker closure audit must expose the closure gate blockers",
 );
 for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
@@ -23565,13 +23604,13 @@ for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
   assert.equal(closureItem.gateClosed, true, `${closureItem.requirement} closure gate must remain closed`);
   assert.equal(
     closureItem.closureGates.sessionPreflightReady,
-    false,
-    `${closureItem.requirement} closure must remain blocked by session preflight gate`,
+    !nativeManualSessionPreflightGateAudit.gateClosed,
+    `${closureItem.requirement} closure session preflight gate must mirror current preflight readiness`,
   );
   assert.deepEqual(
     closureItem.blockingSignals.filter((signal) => signal === "session_preflight_gate_closed"),
-    ["session_preflight_gate_closed"],
-    `${closureItem.requirement} closure must expose exactly one session preflight blocker`,
+    nativeManualSessionPreflightGateAudit.gateClosed ? ["session_preflight_gate_closed"] : [],
+    `${closureItem.requirement} closure session preflight blocker must mirror current preflight gate`,
   );
   assert.equal(closureItem.readyCaseCount, 0, `${closureItem.requirement} closure must not claim ready cases`);
   assert.equal(
@@ -23635,13 +23674,21 @@ assert.equal(
 );
 assert.equal(
   nativeManualCompletionBlockerGateMatrix.closedGateCount,
-  nativeManualBlockerClosureAudit.blockerCount * nativeManualClosureGateNames.length,
-  "native manual completion blocker gate matrix must keep every gate closed while native/manual evidence is missing",
+  nativeManualBlockerClosureAudit.blockers.reduce(
+    (total, blocker) =>
+      total + nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === false).length,
+    0,
+  ),
+  "native manual completion blocker gate matrix closed count must mirror current closure gate states",
 );
 assert.equal(
   nativeManualCompletionBlockerGateMatrix.openGateCount,
-  0,
-  "native manual completion blocker gate matrix must not expose open gates before native/manual completion",
+  nativeManualBlockerClosureAudit.blockers.reduce(
+    (total, blocker) =>
+      total + nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === true).length,
+    0,
+  ),
+  "native manual completion blocker gate matrix open count must mirror current closure gate states",
 );
 assert.equal(
   nativeManualCompletionBlockerGateMatrix.allBlockersClosed,
@@ -23655,10 +23702,14 @@ for (const row of nativeManualCompletionBlockerGateMatrix.rows) {
   assert.deepEqual(row.nativeCaseIds, closureItem.nativeCaseIds, `${row.requirement} gate matrix case ids mismatch`);
   assert.deepEqual(
     row.closedGates,
-    [...nativeManualClosureGateNames],
-    `${row.requirement} gate matrix must list every closure gate as closed`,
+    nativeManualClosureGateNames.filter((gateName) => closureItem.closureGates[gateName] === false),
+    `${row.requirement} gate matrix closed gates must mirror current closure gate states`,
   );
-  assert.deepEqual(row.openGates, [], `${row.requirement} gate matrix must not list open gates`);
+  assert.deepEqual(
+    row.openGates,
+    nativeManualClosureGateNames.filter((gateName) => closureItem.closureGates[gateName] === true),
+    `${row.requirement} gate matrix open gates must mirror current closure gate states`,
+  );
 }
 const nativeManualClosedBlockerCategoryBreakdown = blockerCategories.map((category) => {
   const closedBlockerRequirements = category.requirements.filter((requirement) =>
@@ -23742,9 +23793,8 @@ for (const category of nativeManualClosedBlockerCategoryBreakdown) {
     `${category.id} closed blocker category must expose missing native/manual evidence counters`,
   );
   assert(
-    category.blockingSignals.includes("session_preflight_gate_closed") &&
-      category.blockingSignals.includes("native_rerun_target_unavailable"),
-    `${category.id} closed blocker category must expose native target and preflight blocking signals`,
+    requiredNativeManualBlockerClosureSignals.every((signal) => category.blockingSignals.includes(signal)),
+    `${category.id} closed blocker category must expose currently active native/manual blocking signals`,
   );
 }
 assert.equal(
@@ -23968,8 +24018,11 @@ assert.equal(
 );
 assert.equal(
   nativeManualBlockerClosureSequenceSummary.blockedPhaseReferenceCount,
-  nativeManualBlockerClosureSequenceSummary.rowCount * nativeManualBlockerClosureSequenceSummary.phaseCount,
-  "native manual blocker closure sequence summary must keep every phase blocked before native/manual completion",
+  nativeManualBlockerClosureSequenceSummary.rows.reduce(
+    (total, row) => total + row.phases.filter((phase) => phase.status === "blocked").length,
+    0,
+  ),
+  "native manual blocker closure sequence summary blocked phase count must mirror current closure phase states",
 );
 for (const row of nativeManualBlockerClosureSequenceSummary.rows) {
   const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);
@@ -23983,8 +24036,14 @@ for (const row of nativeManualBlockerClosureSequenceSummary.rows) {
   );
   assert.deepEqual(
     row.phases.map((phase) => phase.status),
-    row.phases.map(() => "blocked"),
-    `${row.requirement} closure sequence must not claim ready phases before native/manual completion`,
+    [
+      closureItem.closureGates.sessionPreflightReady ? "ready" : "blocked",
+      closureItem.closureGates.captureArtifactsReady ? "ready" : "blocked",
+      closureItem.closureGates.candidateReadyForApply ? "ready" : "blocked",
+      closureItem.closureGates.candidateApplied ? "ready" : "blocked",
+      blockerCount === 0 ? "ready" : "blocked",
+    ],
+    `${row.requirement} closure sequence phase states must mirror current closure gates`,
   );
   const capturePhase = row.phases.find((phase) => phase.phase === "capture-evidence");
   assert(capturePhase && "commands" in capturePhase, `${row.requirement} closure sequence must include capture commands`);
@@ -24410,7 +24469,9 @@ const exitCriteriaUnblockPlanSummary = {
   total: exitCriteriaUnblockPlans.length,
   blockedCount: exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked").length,
   satisfiedCount: exitCriteriaUnblockPlans.filter((plan) => plan.status === "satisfied").length,
-  nativeManualDependentCount: exitCriteriaUnblockPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+  nativeManualDependentCount: exitCriteriaUnblockPlans.filter(
+    (plan) => plan.status === "blocked" && plan.dependsOnNativeManualEvidence,
+  ).length,
   globalTargetGateCount: exitCriteriaUnblockPlans.filter((plan) => plan.unblockScope === "global-native-target").length,
   maxPrerequisiteDepth: Math.max(...exitCriteriaUnblockPlans.map((plan) => plan.prerequisiteCriteria.length)),
   requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
@@ -24618,19 +24679,19 @@ assert.equal(
 );
 assert.equal(
   completionExitCriteriaSummary.blockedCount,
-  completionExitCriteriaSummary.total,
-  "completion exit criteria must keep every criterion blocked before native/manual completion",
+  completionExitCriteria.filter((criterion) => !criterion.satisfied).length,
+  "completion exit criteria blocked count must mirror current native/manual gate states",
 );
 assert.deepEqual(
   completionExitCriteriaSummary.blockedIds,
-  completionExitCriteria.map((criterion) => criterion.id),
-  "completion exit criteria blocked ids must preserve criterion order",
+  completionExitCriteria.filter((criterion) => !criterion.satisfied).map((criterion) => criterion.id),
+  "completion exit criteria blocked ids must preserve current blocked criterion order",
 );
 for (const criterion of completionExitCriteriaSummary.criteria) {
-  assert.equal(criterion.satisfied, false, `${criterion.id} exit criterion must remain blocked`);
-  assert(
+  assert.equal(
     completionEvidenceBoundaryAuditBase.blockingSignals.includes(criterion.blockingSignal),
-    `${criterion.id} exit criterion blocking signal must be present in completion boundary`,
+    !criterion.satisfied,
+    `${criterion.id} exit criterion blocking signal presence must mirror current satisfaction state`,
   );
   assertArtifactReadyOrGeneratedByCompletionAudit(criterion.evidence, `${criterion.id} exit criterion`);
   assertKnownExecutionCommand(criterion.command, `${criterion.id} exit criterion`);
@@ -24669,9 +24730,11 @@ for (const trace of exitCriteriaClosureTraceSummary.traces) {
     );
     assert(
       trace.matchingPhaseReferences.every(
-        (reference) => reference.status === "blocked" && reference.blockingSignal === trace.closureBlockingSignal,
+        (reference) =>
+          reference.status === (criterion.satisfied ? "ready" : "blocked") &&
+          reference.blockingSignal === trace.closureBlockingSignal,
       ),
-      `${trace.id} phase-linked trace must point only to blocked matching closure phases`,
+      `${trace.id} phase-linked trace must mirror current closure phase state`,
     );
   }
 }
@@ -24692,8 +24755,8 @@ assert.equal(
 );
 assert.equal(
   exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
-  completionExitCriteriaSummary.total - 1,
-  "exit criteria unblock plan must keep only the target-signal gate independent from native/manual evidence",
+  exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked" && plan.dependsOnNativeManualEvidence).length,
+  "exit criteria unblock plan must count currently blocked native/manual-dependent gates",
 );
 assert.equal(
   exitCriteriaUnblockPlanSummary.globalTargetGateCount,
@@ -24829,8 +24892,8 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualFinalizationSequenceAudit.firstBlockedStep,
-  nativeManualFinalizationSequenceAudit.steps[0],
-  "native manual finalization sequence first blocker must be the target-discovery gate",
+  nativeManualFinalizationSequenceAudit.steps.find((step) => step.status === "blocked"),
+  "native manual finalization sequence first blocker must mirror the current first blocked exit criterion",
 );
 assert.equal(
   nativeManualFinalizationSequenceAudit.candidatePath,
@@ -24889,7 +24952,11 @@ for (const [index, step] of nativeManualFinalizationSequenceAudit.steps.entries(
     );
     assert(step.requiresAppliedResults, `${step.id} completion evidence step must require applied live results`);
   } else {
-    assert.equal(step.status, "blocked", `${step.id} non-finalization-evidence step must remain blocked`);
+    assert.equal(
+      step.status,
+      completionExitCriteriaSummary.criteria[index].satisfied ? "satisfied" : "blocked",
+      `${step.id} non-finalization-evidence step status must mirror current exit criterion state`,
+    );
   }
 }
 assert.equal(
@@ -25127,18 +25194,18 @@ assert.deepEqual(
 );
 assert.equal(
   completionRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "completion audit top-level rerun gate must not permit repeating blocked native attempts without a new target signal",
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "completion audit top-level rerun gate repeat flag must mirror current native target availability",
 );
 assert.equal(
   nativeManualRerunTargetGateAudit.status,
-  "blocked_until_new_native_target_signal",
-  "native manual rerun target gate audit must expose the blocked rerun status",
+  nativeUnblockerReport.rerunGate.status,
+  "native manual rerun target gate audit must mirror current rerun status",
 );
 assert.equal(
   nativeManualRerunTargetGateAudit.gateClosed,
-  true,
-  "native manual rerun target gate audit must keep blocked native attempts closed",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false,
+  "native manual rerun target gate audit closed flag must mirror current rerun status",
 );
 assert.equal(
   nativeManualRerunTargetGateAudit.localUnblockerAvailable,
@@ -25528,8 +25595,8 @@ assert.deepEqual(
 );
 assert.equal(
   completionEvidenceBoundaryAudit.blockerGateMatrixSummary.openGateCount,
-  0,
-  "completion evidence boundary audit must not expose open native/manual blocker gates before completion",
+  nativeManualCompletionBlockerGateMatrix.openGateCount,
+  "completion evidence boundary audit open gate count must mirror current native/manual blocker gates",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.blockerGateMatrixSummary.closedBlockerRequirements,
@@ -25575,8 +25642,8 @@ assert.deepEqual(
 );
 assert.equal(
   completionEvidenceBoundaryAudit.nativeTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
-  false,
-  "completion evidence boundary audit must keep blocked native attempts closed until a new target signal appears",
+  nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
+  "completion evidence boundary audit native target signal must mirror current rerun gate availability",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.completionExitCriteriaSummary,
@@ -25585,8 +25652,8 @@ assert.deepEqual(
 );
 assert.equal(
   completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
-  completionExitCriteria.length,
-  "completion evidence boundary audit exit criteria must remain blocked before native/manual completion",
+  completionExitCriteria.filter((criterion) => !criterion.satisfied).length,
+  "completion evidence boundary audit exit criteria blocked count must mirror current gate states",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary,
@@ -25728,18 +25795,23 @@ assert(
   "completion evidence boundary audit must expose passing negative guardrail suites",
 );
 if (!completionEvidenceBoundaryAudit.completionAchieved) {
+  const expectedUnfinishedCompletionBoundarySignals = [
+    ...(nativeManualCleanStateReport.defaultCandidate.exists ? [] : ["default_completed_candidate_absent"]),
+    ...(nativeManualResultReadinessReport.readyForApply ? [] : ["readiness_not_ready_for_apply"]),
+    ...(nativeManualResultApplyReport.applied ? [] : ["manual_native_results_not_applied"]),
+    ...(nativeManualResultEntryChecklistReport.completionBoundary.isCompletionEvidence
+      ? []
+      : ["result_entry_checklist_not_completion_evidence"]),
+    ...(nativeManualExecutionQueueReport.manualCasesStillRequired ? ["manual_cases_still_required"] : []),
+    ...(nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount > 0
+      ? ["native_capture_artifacts_missing"]
+      : []),
+    ...(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false ? ["native_rerun_gate_blocked"] : []),
+    ...(nativeManualSessionPreflightGateAudit.gateClosed ? ["session_preflight_gate_closed"] : []),
+  ];
   assert.deepEqual(
     completionEvidenceBoundaryAudit.blockingSignals,
-    [
-      "default_completed_candidate_absent",
-      "readiness_not_ready_for_apply",
-      "manual_native_results_not_applied",
-      "result_entry_checklist_not_completion_evidence",
-      "manual_cases_still_required",
-      "native_capture_artifacts_missing",
-      "native_rerun_gate_blocked",
-      "session_preflight_gate_closed",
-    ],
+    expectedUnfinishedCompletionBoundarySignals,
     "unfinished completion evidence boundary audit must expose every completion-blocking signal",
   );
   assert.equal(
@@ -25748,8 +25820,9 @@ if (!completionEvidenceBoundaryAudit.completionAchieved) {
     "completion evidence boundary audit must mirror the session preflight gate blocker",
   );
   assert(
-    nativeManualBlockerClosureAudit.blockingSignals.includes("session_preflight_gate_closed"),
-    "completion evidence boundary audit session preflight blocker must also be present in blocker closure",
+    nativeManualBlockerClosureAudit.blockingSignals.includes("session_preflight_gate_closed") ===
+      nativeManualSessionPreflightGateAudit.gateClosed,
+    "completion evidence boundary audit session preflight blocker presence must mirror blocker closure",
   );
   assert.equal(
     completionEvidenceBoundaryAudit.defaultCompletedCandidate.exists,
@@ -26535,8 +26608,11 @@ assert(
 );
 assert(
   completionAuditMarkdown.includes("Completion achieved: false") &&
-    completionAuditMarkdown.includes("Native rerun gate: blocked_until_new_native_target_signal"),
-  "unfinished completion audit markdown summary must expose the blocked native target state",
+    completionAuditMarkdown.includes(`Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`) &&
+    completionAuditMarkdown.includes(
+      `Repeat blocked native attempts: ${String(nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
+    ),
+  "unfinished completion audit markdown summary must expose the current native target state",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),
