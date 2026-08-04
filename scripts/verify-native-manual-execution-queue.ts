@@ -63,6 +63,14 @@ type CaptureEvidenceManifestSummary = {
   allCommandsReady: boolean;
 };
 
+type CaptureLabelValidationSummary = {
+  labelCount: number;
+  uniqueLabelCount: number;
+  caseLabelPairCount: number;
+  allLabelsSimple: boolean;
+  allowedPattern: string;
+};
+
 type ResultEntrySummary = {
   liveResultFile: string;
   draftSourceFile: string;
@@ -165,6 +173,13 @@ const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
+};
+const SIMPLE_CAPTURE_VALUE_PATTERN = /^[a-z0-9_-]+$/;
+const assertSimpleCaptureValue = (field: string, value: string, command: string) => {
+  assert(
+    SIMPLE_CAPTURE_VALUE_PATTERN.test(value),
+    `capture command ${field} must be a simple queue value: ${field}=${value} in ${command}`,
+  );
 };
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
@@ -361,6 +376,13 @@ const finalizationCommands = [
 const captureLabelFromCommand = (command: string) => {
   const match = /\bCAPTURE_LABEL=([^\s]+)/.exec(command);
   assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
+  assertSimpleCaptureValue("CAPTURE_LABEL", match[1], command);
+  return match[1];
+};
+const caseIdFromCommand = (command: string) => {
+  const match = /\bCASE_ID=([^\s]+)/.exec(command);
+  assert(match, `capture command must include CASE_ID: ${command}`);
+  assertSimpleCaptureValue("CASE_ID", match[1], command);
   return match[1];
 };
 const artifactStemFor = (caseId: string, label: string) =>
@@ -617,6 +639,24 @@ const caseQueue = requiredCases.map((manualCase) => {
 });
 
 const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands);
+const captureLabels = allCaptureCommands.map(captureLabelFromCommand);
+const captureLabelValidation: CaptureLabelValidationSummary = {
+  labelCount: captureLabels.length,
+  uniqueLabelCount: unique(captureLabels).length,
+  caseLabelPairCount: unique(allCaptureCommands.map((command) => `${caseIdFromCommand(command)}/${captureLabelFromCommand(command)}`)).length,
+  allLabelsSimple: captureLabels.every((label) => SIMPLE_CAPTURE_VALUE_PATTERN.test(label)),
+  allowedPattern: String(SIMPLE_CAPTURE_VALUE_PATTERN),
+};
+assert.equal(
+  captureLabelValidation.labelCount,
+  allCaptureCommands.length,
+  "capture label validation must cover every native/manual capture command",
+);
+assert.equal(
+  captureLabelValidation.allLabelsSimple,
+  true,
+  "capture label validation requires every native/manual capture label to be a simple queue value",
+);
 const captureEvidenceManifest = Object.fromEntries(caseQueue.map((manualCase) => [manualCase.id, manualCase.captureEvidenceManifest]));
 const captureEvidenceManifestEntries = caseQueue.flatMap((manualCase) => manualCase.captureEvidenceManifest);
 const captureEvidenceManifestSummary = summarizeCaptureEvidenceManifest(captureEvidenceManifestEntries);
@@ -1039,6 +1079,7 @@ const report = {
     nextActionCount: nextActions.length,
   },
   allCaptureCommands,
+  captureLabelValidation,
   captureEvidenceManifest,
   captureEvidenceManifestSummary,
   nextActions,

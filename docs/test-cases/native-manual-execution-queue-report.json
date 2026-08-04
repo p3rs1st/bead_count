@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T12:13:52.308Z",
+  "generatedAt": "2026-08-04T12:27:46.380Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "c83e39fd17041e58e040fa2b55c903f610c63900c5b4186c822702f742a22067"
+      "sha256": "bcae62595a594d5295eae87b2fcbe2ab4966abf9cb59d986f1ad2b8c7e0b1a0d"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "07d8bcbd535786b583395c9b218457e6808b925cc9d4d5b66937c970dd1677ba"
+      "sha256": "178531a2de24a3504f39c01f4b214440de3f0e2409f94fdeccacb1159679ba3c"
     }
   ],
   "passed": true,
@@ -102,6 +102,13 @@
     "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
     "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
   ],
+  "captureLabelValidation": {
+    "labelCount": 31,
+    "uniqueLabelCount": 30,
+    "caseLabelPairCount": 31,
+    "allLabelsSimple": true,
+    "allowedPattern": "/^[a-z0-9_-]+$/"
+  },
   "captureEvidenceManifest": {
     "native-pattern-generated-grid": [
       {

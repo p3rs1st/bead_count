@@ -1924,6 +1924,7 @@ const expectedNativeManualExecutionQueueNegativeAssertions = [
   "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
   "a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness",
   "duplicated upstream capture commands fail queue generation on command uniqueness",
+  "malformed upstream capture labels fail queue generation before result entry",
   "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written",
 ] as const;
 const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
@@ -5943,6 +5944,13 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     nextActionCount: number;
   };
   allCaptureCommands: string[];
+  captureLabelValidation: {
+    labelCount: number;
+    uniqueLabelCount: number;
+    caseLabelPairCount: number;
+    allLabelsSimple: boolean;
+    allowedPattern: string;
+  };
   captureEvidenceManifest: Record<
     string,
     Array<{
@@ -6713,6 +6721,14 @@ const nativeManualExecutionQueueNegativeReport = JSON.parse(
     stderrTail: string[];
   };
   duplicateCommandRun: {
+    exitCode: number | null;
+    signal: string | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  malformedLabelRun: {
+    command: string;
+    label: string;
     exitCode: number | null;
     signal: string | null;
     stdoutTail: string[];
@@ -12067,6 +12083,21 @@ assertUnique(
     (command) => `${caseIdFromCommand(command)}/${captureLabelFromCommand(command)}`,
   ),
 );
+assert.deepEqual(
+  nativeManualExecutionQueueReport.captureLabelValidation,
+  {
+    labelCount: nativeManualExecutionQueueReport.allCaptureCommands.length,
+    uniqueLabelCount: new Set(nativeManualExecutionQueueReport.allCaptureCommands.map(captureLabelFromCommand)).size,
+    caseLabelPairCount: new Set(
+      nativeManualExecutionQueueReport.allCaptureCommands.map(
+        (command) => `${caseIdFromCommand(command)}/${captureLabelFromCommand(command)}`,
+      ),
+    ).size,
+    allLabelsSimple: true,
+    allowedPattern: String(/^[a-z0-9_-]+$/),
+  },
+  "native manual execution queue must explicitly validate every capture label as a simple queue value",
+);
 for (const [caseId, entries] of Object.entries(nativeManualExecutionQueueReport.captureEvidenceManifest)) {
   assert(
     expectedNativeDeviceCaseIds.includes(caseId as (typeof expectedNativeDeviceCaseIds)[number]),
@@ -14444,6 +14475,46 @@ assert(
   nativeManualExecutionQueueNegativeReport.duplicateCommandRun.stderrTail.some((line) => line.includes("Node.js")),
   "native manual execution queue negative duplicate-command run must record rejecting process stderr",
 );
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.exitCode,
+  1,
+  "native manual execution queue negative malformed-label run must exit with code 1",
+);
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.signal,
+  null,
+  "native manual execution queue negative malformed-label run must exit without a signal",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.command.includes(
+    `CASE_ID=${nativeManualExecutionQueueNegativeReport.caseId}`,
+  ) &&
+    nativeManualExecutionQueueNegativeReport.malformedLabelRun.command.includes(
+      `CAPTURE_LABEL=${nativeManualExecutionQueueNegativeReport.malformedLabelRun.label}`,
+    ),
+  "native manual execution queue negative malformed-label command must target the selected case and malformed label",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.label ===
+    `${nativeManualExecutionQueueNegativeReport.captureLabel}!`,
+  "native manual execution queue negative malformed-label run must mutate the selected label without normalizing it",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.stdoutTail.some((line) =>
+    line.includes("test:native-manual-execution-queue"),
+  ),
+  "native manual execution queue negative malformed-label run must record the queue verifier command stdout",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.stderrTail.some((line) =>
+    /capture command CAPTURE_LABEL must be a simple queue value/.test(line),
+  ),
+  "native manual execution queue negative report must record the malformed capture label assertion",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.malformedLabelRun.stderrTail.some((line) => line.includes("Node.js")),
+  "native manual execution queue negative malformed-label run must record rejecting process stderr",
+);
 assert.deepEqual(
   nativeManualExecutionQueueNegativeReport.preservedReports,
   {
@@ -14465,6 +14536,7 @@ assert(
   /zero-byte capture artifacts are not accepted as present evidence/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /incomplete capture manifests fail queue generation/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /duplicated upstream capture commands are rejected/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
+    /malformed upstream capture labels are rejected/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /does not execute native picker/.test(nativeManualExecutionQueueNegativeReport.limitation),
   "native manual execution queue negative limitation must keep artifact and native-execution boundaries explicit",
 );

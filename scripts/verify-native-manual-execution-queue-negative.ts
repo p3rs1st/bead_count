@@ -76,6 +76,7 @@ type EvidenceGapsReport = {
       path: string;
       kind: string;
     }>;
+    nextCaptureCommand: string;
   }>;
 };
 
@@ -183,6 +184,7 @@ handoffReport.evidenceGaps.missingEvidence += 1;
 let queueResult: QueueRunResult | undefined;
 let missingManifestResult: QueueRunResult | undefined;
 let duplicateCommandResult: QueueRunResult | undefined;
+let malformedLabelResult: QueueRunResult | undefined;
 try {
   writeJson(DRAFT_REPORT_PATH, draftReport);
   writeJson(EVIDENCE_GAPS_REPORT_PATH, evidenceGapsReport);
@@ -363,6 +365,70 @@ try {
   writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
 }
 
+const malformedLabelDraftReport = JSON.parse(originalDraftReportText) as DraftReport;
+const malformedLabelEvidenceGapsReport = JSON.parse(originalEvidenceGapsReportText) as EvidenceGapsReport;
+const malformedLabelHandoffReport = JSON.parse(originalHandoffReportText) as HandoffReport;
+const malformedLabel = `${selectedEntry.label}!`;
+const malformedCommand = selectedEntry.command.replace(`CAPTURE_LABEL=${selectedEntry.label}`, `CAPTURE_LABEL=${malformedLabel}`);
+assert.notEqual(malformedCommand, selectedEntry.command, "malformed-label negative case must mutate the selected capture command");
+const malformedLabelDraftCommands = malformedLabelDraftReport.captureCommands[selectedCase.id];
+assert(malformedLabelDraftCommands, `${selectedCase.id} draft capture commands are missing for malformed-label negative case`);
+assert(
+  malformedLabelDraftCommands.includes(selectedEntry.command),
+  `${selectedCase.id} draft capture commands must include selected command for malformed-label negative case`,
+);
+malformedLabelDraftReport.captureCommands[selectedCase.id] = malformedLabelDraftCommands.map((command) =>
+  command === selectedEntry.command ? malformedCommand : command,
+);
+const malformedLabelCaseGap = malformedLabelEvidenceGapsReport.caseGaps.find((gap) => gap.id === selectedCase.id);
+assert(malformedLabelCaseGap, `${selectedCase.id} evidence gap is missing for malformed-label negative case`);
+if (malformedLabelCaseGap.nextCaptureCommand === selectedEntry.command) {
+  malformedLabelCaseGap.nextCaptureCommand = malformedCommand;
+}
+const malformedLabelHandoffCase = malformedLabelHandoffReport.caseHandoff.find((handoff) => handoff.id === selectedCase.id);
+assert(malformedLabelHandoffCase, `${selectedCase.id} handoff entry is missing for malformed-label negative case`);
+assert(
+  malformedLabelHandoffCase.draftCaptureCommands.includes(selectedEntry.command),
+  `${selectedCase.id} handoff capture commands must include selected command for malformed-label negative case`,
+);
+malformedLabelHandoffCase.draftCaptureCommands = malformedLabelHandoffCase.draftCaptureCommands.map((command) =>
+  command === selectedEntry.command ? malformedCommand : command,
+);
+
+try {
+  writeJson(DRAFT_REPORT_PATH, malformedLabelDraftReport);
+  writeJson(EVIDENCE_GAPS_REPORT_PATH, malformedLabelEvidenceGapsReport);
+  writeJson(HANDOFF_REPORT_PATH, malformedLabelHandoffReport);
+
+  malformedLabelResult = spawnSync("npm", ["run", "test:native-manual-execution-queue"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.notEqual(
+    malformedLabelResult.status,
+    0,
+    "native manual execution queue must fail when upstream draft and handoff reports contain a malformed capture label",
+  );
+  assert.equal(
+    malformedLabelResult.status,
+    1,
+    `malformed-label negative case must fail with exit code 1:\n${malformedLabelResult.stderr}`,
+  );
+  assert(
+    /capture command CAPTURE_LABEL must be a simple queue value/.test(malformedLabelResult.stderr) &&
+      malformedLabelResult.stderr.includes(`CAPTURE_LABEL=${malformedLabel}`),
+    `malformed-label negative case must fail on capture label validation:\n${malformedLabelResult.stderr}`,
+  );
+} finally {
+  writeFileSync(QUEUE_REPORT_PATH, originalQueueReportText);
+  writeFileSync(QUEUE_CHECKLIST_PATH, originalQueueChecklistText);
+  writeFileSync(CANDIDATE_SKELETON_PATH, originalCandidateSkeletonText);
+  writeFileSync(DRAFT_REPORT_PATH, originalDraftReportText);
+  writeFileSync(EVIDENCE_GAPS_REPORT_PATH, originalEvidenceGapsReportText);
+  writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
+}
+
 const restoredHashes = {
   queueReport: sha256Path(QUEUE_REPORT_PATH),
   queueChecklist: sha256Path(QUEUE_CHECKLIST_PATH),
@@ -401,6 +467,14 @@ const report = {
     stdoutTail: commandTail(duplicateCommandResult?.stdout ?? ""),
     stderrTail: commandTail(duplicateCommandResult?.stderr ?? ""),
   },
+  malformedLabelRun: {
+    command: malformedCommand,
+    label: malformedLabel,
+    exitCode: malformedLabelResult?.status ?? null,
+    signal: malformedLabelResult?.signal ?? null,
+    stdoutTail: commandTail(malformedLabelResult?.stdout ?? ""),
+    stderrTail: commandTail(malformedLabelResult?.stderr ?? ""),
+  },
   preservedReports: restoredHashes,
   assertions: [
     "a zero-byte expected capture artifact remains in missingArtifacts",
@@ -408,10 +482,11 @@ const report = {
     "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
     "a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness",
     "duplicated upstream capture commands fail queue generation on command uniqueness",
+    "malformed upstream capture labels fail queue generation before result entry",
     "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written",
   ],
   limitation:
-    "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, and duplicated upstream capture commands are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
+    "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
