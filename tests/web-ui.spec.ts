@@ -4512,6 +4512,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
     };
   }, STORAGE_KEY)).resolves.toEqual({ f2: 28, patternStatus: "deducted" });
   await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toContainText("已扣 20 个 · M B2 / C F08 扣 8、M F2 / C C02 扣 12");
+  await expect(page.getByLabel("库存充足图纸 已扣操作提示")).toContainText("该图纸已扣减库存，可回退；再次扣减或重新识别需先回退。");
   await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-label", "库存充足图纸 扣减，已扣减");
   await expect(patternActionButton(page, "库存充足图纸", "扣减")).toContainText("已扣减");
@@ -4605,6 +4606,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
   await expect(enoughPatternRollbackButton).toContainText("无需回退");
   await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toHaveCount(0);
+  await expect(page.getByLabel("库存充足图纸 已扣操作提示")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆。");
   await page.getByText("库存", { exact: true }).click();
@@ -4649,6 +4651,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");
+  await expect(page.getByLabel("库存不足图纸 已扣操作提示")).toContainText("该图纸已扣减库存，可回退；再次扣减或重新识别需先回退。");
   await expect(operationNotice(page)).toContainText("已强制扣减");
   await expect(operationNotice(page)).toContainText("已扣减 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -4672,6 +4675,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toHaveCount(0);
+  await expect(page.getByLabel("库存不足图纸 已扣操作提示")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -4815,6 +4819,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("长扣减图纸 已扣影响摘要")).toContainText(
     "已扣 48 个 · M A1 / C E02 扣 6、M A2 / C E01 扣 6，另有 6 色已扣",
   );
+  await expect(page.getByLabel("长扣减图纸 已扣操作提示")).toContainText("该图纸已扣减库存，可回退；再次扣减或重新识别需先回退。");
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions.png`),
@@ -4873,6 +4878,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "normal pattern deduct through UI",
         "pattern deduct completion summarizes affected colors and bead totals",
         "pattern list shows deducted impact summary after normal deduct",
+        "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
         "account list shows deducted pattern totals after pattern deduct",
         "pattern action cancel closes dialog without deducting inventory",
         "pattern deduct save failure keeps action dialog and restores inventory",

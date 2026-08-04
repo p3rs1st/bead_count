@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T07:09:36.019Z",
+  "generatedAt": "2026-08-04T07:23:50.184Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "276edbeeed23ab7ea5ce437711daedd7d0021cea351fdb047dbb1a4075ba1c01"
+      "sha256": "60b712b687291b5d311ff91b9ee3c2afc6591dffae70296b20408df72a095466"
     },
     {
       "file": "App.tsx",
-      "sha256": "53c9c1435b84f224d830f038606b1a0164d150a9b0da04ec6325cd1890a74605"
+      "sha256": "2ac3794e820c54a021c8d4e50d8928a42fb39fdf8d472aa7f6e5baaf573e6f75"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f8f34bbede665426abf2cddda638b1f2d24669d827202a2bd7f41197a4b862f6"
+      "sha256": "e4b8413290f2dca483632a4dae9d9c43ef7a74e8951097bf7d1876168ce3137a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34374,
+      "bytes": 33762,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31756,
+      "bytes": 32263,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 35923,
+      "bytes": 36107,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 80559,
+      "bytes": 81127,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 69481,
+      "bytes": 71869,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 75434,
+      "bytes": 73482,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 136,
+      "checkedCount": 137,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -359,7 +359,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 136,
+      "checkedCount": 137,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1860,6 +1860,7 @@
           "available pattern enables deduct and disables rollback",
           "pattern deduct completion summarizes affected colors and bead totals",
           "pattern list shows deducted impact summary after normal deduct",
+          "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
           "account list shows deducted pattern totals after pattern deduct",
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
           "pattern deduct controls recover after save failure",

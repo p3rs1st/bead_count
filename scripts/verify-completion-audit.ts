@@ -3800,6 +3800,7 @@ const expectedFeatureEntryEvidence = [
       "available pattern enables deduct and disables rollback",
       "pattern deduct completion summarizes affected colors and bead totals",
       "pattern list shows deducted impact summary after normal deduct",
+      "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
       "account list shows deducted pattern totals after pattern deduct",
       "deducted pattern disables repeat deduct and rerun while enabling rollback",
       "pattern deduct controls recover after save failure",
@@ -4024,10 +4025,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 256,
+    sourceCheckCount: 257,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 122,
+    checkedItemCount: 123,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

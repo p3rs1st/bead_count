@@ -1961,6 +1961,7 @@ export default function App() {
       const patternUnavailableReasonText = !canInspect && pattern.recognitionStatus === 'success' ? patternUnavailableReason(pattern) : '';
       const patternMissingImageReasonText = canInspect && !pattern.imageUri ? '图纸图片未恢复，仍可查看用量和扣减库存。' : '';
       const patternFailedRecoveryText = pattern.recognitionStatus === 'failed' ? '识别失败，可重新识别或删除；明细、扣减和导出需识别成功后使用。' : '';
+      const patternDeductedReasonText = canRollback ? '该图纸已扣减库存，可回退；再次扣减或重新识别需先回退。' : '';
       const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';
       const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';
       const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';
@@ -1999,6 +2000,7 @@ export default function App() {
         patternUnavailableReasonText,
         patternMissingImageReasonText,
         patternFailedRecoveryText,
+        patternDeductedReasonText,
         isInspectDisabled: !canInspect || isBusy,
         isZoomDisabled: !pattern.imageUri || isBusy,
         isRerunRecognitionDisabled: !canRerunRecognition || isBusy,
@@ -5178,6 +5180,7 @@ export default function App() {
                     patternUnavailableReasonText,
                     patternMissingImageReasonText,
                     patternFailedRecoveryText,
+                    patternDeductedReasonText,
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
@@ -5224,6 +5227,17 @@ export default function App() {
                             minimumFontScale={0.75}
                           >
                             {deductedSummaryText}
+                          </Text>
+                        ) : null}
+                        {patternDeductedReasonText ? (
+                          <Text
+                            style={styles.patternUnavailableText}
+                            accessibilityLabel={`${pattern.name} 已扣操作提示`}
+                            numberOfLines={2}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.75}
+                          >
+                            {patternDeductedReasonText}
                           </Text>
                         ) : null}
                         {patternUnavailableReasonText ? (
