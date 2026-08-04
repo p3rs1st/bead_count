@@ -2294,6 +2294,8 @@ export default function App() {
   const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;
+  const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;
+  const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;
   const patternDetailUsageText = selectedPatternDetail
     ? `${selectedPatternDetail.colorCount} 色 / ${selectedPatternDetail.total} 个`
     : '';
@@ -6251,7 +6253,7 @@ export default function App() {
                       disabled={isShowMorePatternDetailRowsDisabled}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}
-                      accessibilityLabel={showMorePatternDetailAccessibilityLabel}
+                      accessibilityLabel={showMorePatternDetailBusyAccessibilityLabel}
                       onPress={() =>
                         setVisiblePatternDetailCount((count) =>
                           Math.min(selectedPatternDetail.rows.length, count + patternDetailVisibleBatchSize),
@@ -6278,7 +6280,7 @@ export default function App() {
                       disabled={isCollapsePatternDetailRowsDisabled}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}
-                      accessibilityLabel={collapsePatternDetailAccessibilityLabel}
+                      accessibilityLabel={collapsePatternDetailBusyAccessibilityLabel}
                       onPress={resetPatternDetailWindow}
                     >
                       <Text

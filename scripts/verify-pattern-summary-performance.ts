@@ -284,6 +284,8 @@ assertIncludes(appSource, "const collapsePatternDetailText = `收起到 ${patter
 assertIncludes(appSource, "const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;", "windowed selected pattern detail busy action labels");
 assertIncludes(appSource, "const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;", "windowed selected pattern detail accessibility label");
+assertIncludes(appSource, "const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
+assertIncludes(appSource, "const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
 assertIncludes(appSource, "setVisiblePatternDetailCount((count) =>", "windowed selected pattern detail rows");
 assertIncludes(appSource, "onPress={resetPatternDetailWindow}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
@@ -294,13 +296,13 @@ assertIncludes(appSource, "accessibilityLabel={bead.editAccessibilityLabel}", "s
 assertIncludes(appSource, "pressed && !isShowMorePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
-assertIncludes(appSource, "accessibilityLabel={showMorePatternDetailAccessibilityLabel}", "windowed selected pattern detail accessibility label");
+assertIncludes(appSource, "accessibilityLabel={showMorePatternDetailBusyAccessibilityLabel}", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "{showMorePatternDetailActionText}", "windowed selected pattern detail show-more label");
 assertIncludes(appSource, "isShowMorePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "pressed && !isCollapsePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isCollapsePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
-assertIncludes(appSource, "accessibilityLabel={collapsePatternDetailAccessibilityLabel}", "windowed selected pattern detail accessibility label");
+assertIncludes(appSource, "accessibilityLabel={collapsePatternDetailBusyAccessibilityLabel}", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "{collapsePatternDetailActionText}", "windowed selected pattern detail collapse label");
 assertIncludes(appSource, "isCollapsePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");
@@ -525,11 +527,13 @@ assertIncludes(webTestSource, 'await expect(page.getByText("可开工 0 张 · �
 assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("已显示 24 / 30 色");', "web pattern detail windowing coverage");
 assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("还有 6 色未挂载");', "web pattern detail windowing coverage");
 assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "显示更多图纸，剩余 3 张" })).toContainText("显示更多 3 张");', "web pattern windowing coverage");
-assertIncludes(webTestSource, 'await page.getByRole("button", { name: "显示更多图纸明细，剩余 6 色" }).click();', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await showMorePatternDetailButton.click();', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await expect(showMorePatternDetailButton).toHaveAttribute("aria-label", "显示更多图纸明细，剩余 6 色，处理中");', "web pattern detail busy accessibility coverage");
 assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("已显示 30 / 30 色");', "web pattern detail windowing coverage");
-assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "收起图纸明细，当前显示 30 色，收起到 24 色" })).toContainText("收起到 24 色");', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await expect(collapsePatternDetailButton).toContainText("收起到 24 色");', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await expect(collapsePatternDetailButton).toHaveAttribute("aria-label", "收起图纸明细，当前显示 30 色，收起到 24 色，处理中");', "web pattern detail busy accessibility coverage");
 assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" })).toContainText("收起到 10 张");', "web pattern windowing coverage");
-assertIncludes(webTestSource, 'await page.getByRole("button", { name: "收起图纸明细，当前显示 30 色，收起到 24 色" }).click();', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await page.getByLabel("长明细图纸 扣减").dispatchEvent("click");', "web pattern detail busy accessibility coverage");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {
