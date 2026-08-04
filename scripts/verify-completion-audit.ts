@@ -11048,7 +11048,7 @@ assertSourceSnapshotsCurrent(
   expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
-assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 5, "native case evidence negative report must cover all invalid parameter cases");
+assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 9, "native case evidence negative report must cover all invalid parameter cases");
 assert.deepEqual(
   nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
   [
@@ -11057,12 +11057,16 @@ assert.deepEqual(
     "reject-sanitized-unknown-label-for-known-case",
     "reject-missing-video-flag-for-runtime-screenrecord",
     "reject-missing-video-flag-for-visual-review-screenrecord",
+    "reject-invalid-capture-video-gate",
+    "reject-invalid-validate-only-gate",
+    "reject-non-integer-video-seconds",
+    "reject-out-of-range-video-seconds",
   ],
   "native case evidence negative report case ids changed unexpectedly",
 );
 assert.deepEqual(
   nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
-  [false, false, false, false, false],
+  [false, false, false, false, false, false, false, false, false],
   "native case evidence negative report must reject every invalid parameter case",
 );
 for (const result of nativeCaseEvidenceNegativeReport.results) {
@@ -11112,6 +11116,30 @@ assert(
     result.stderrTail.some((line) => /CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/.test(line)),
   ),
   "native case evidence negative report must prove visual-review screenrecord labels require CAPTURE_VIDEO=1",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_VIDEO must be unset, 0, or 1: CAPTURE_VIDEO=true/.test(line)),
+  ),
+  "native case evidence negative report must prove invalid CAPTURE_VIDEO gates are rejected",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_VALIDATE_ONLY must be unset, 0, or 1: CAPTURE_VALIDATE_ONLY=yes/.test(line)),
+  ),
+  "native case evidence negative report must prove invalid CAPTURE_VALIDATE_ONLY gates are rejected",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=fast/.test(line)),
+  ),
+  "native case evidence negative report must prove non-integer CAPTURE_VIDEO_SECONDS is rejected",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=31/.test(line)),
+  ),
+  "native case evidence negative report must prove out-of-range CAPTURE_VIDEO_SECONDS is rejected",
 );
 assert.equal(
   nativeCaseEvidenceNegativeReport.preservedReport.file,

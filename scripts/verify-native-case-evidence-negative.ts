@@ -100,6 +100,44 @@ const negativeCases: NegativeCase[] = [
     },
     expectedError: /CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/,
   },
+  {
+    id: "reject-invalid-capture-video-gate",
+    env: {
+      CASE_ID: "native-runtime-responsiveness",
+      CAPTURE_LABEL: "backup-export",
+      CAPTURE_VIDEO: "true",
+    },
+    expectedError: /CAPTURE_VIDEO must be unset, 0, or 1: CAPTURE_VIDEO=true/,
+  },
+  {
+    id: "reject-invalid-validate-only-gate",
+    env: {
+      CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL: "busy",
+      CAPTURE_VALIDATE_ONLY: "yes",
+    },
+    expectedError: /CAPTURE_VALIDATE_ONLY must be unset, 0, or 1: CAPTURE_VALIDATE_ONLY=yes/,
+  },
+  {
+    id: "reject-non-integer-video-seconds",
+    env: {
+      CASE_ID: "native-runtime-responsiveness",
+      CAPTURE_LABEL: "backup-export",
+      CAPTURE_VIDEO: "1",
+      CAPTURE_VIDEO_SECONDS: "fast",
+    },
+    expectedError: /CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=fast/,
+  },
+  {
+    id: "reject-out-of-range-video-seconds",
+    env: {
+      CASE_ID: "native-runtime-responsiveness",
+      CAPTURE_LABEL: "backup-export",
+      CAPTURE_VIDEO: "1",
+      CAPTURE_VIDEO_SECONDS: "31",
+    },
+    expectedError: /CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=31/,
+  },
 ];
 
 const results = negativeCases.map((testCase) => {

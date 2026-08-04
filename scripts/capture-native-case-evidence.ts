@@ -491,14 +491,31 @@ const parseCaseId = () => {
   const cliArg = process.argv.slice(2).find((arg) => arg.startsWith("--case-id="));
   return (process.env.CASE_ID || cliArg?.slice("--case-id=".length) || "").trim();
 };
-const parseCaptureVideo = () => /^(1|true|yes)$/i.test(process.env.CAPTURE_VIDEO ?? "");
-const parseValidateOnly = () => /^(1|true|yes)$/i.test(process.env.CAPTURE_VALIDATE_ONLY ?? "");
+const parseOptionalBooleanEnv = (name: "CAPTURE_VIDEO" | "CAPTURE_VALIDATE_ONLY") => {
+  const value = process.env[name] ?? "";
+  assert(
+    value === "" || value === "0" || value === "1",
+    `${name} must be unset, 0, or 1: ${name}=${value}`,
+  );
+  return value === "1";
+};
+const parseCaptureVideo = () => parseOptionalBooleanEnv("CAPTURE_VIDEO");
+const parseValidateOnly = () => parseOptionalBooleanEnv("CAPTURE_VALIDATE_ONLY");
 const parseCaptureVideoSeconds = () => {
-  const seconds = Number(process.env.CAPTURE_VIDEO_SECONDS ?? "8");
-  if (!Number.isFinite(seconds)) {
+  const value = process.env.CAPTURE_VIDEO_SECONDS ?? "";
+  if (!value) {
     return 8;
   }
-  return Math.min(Math.max(Math.trunc(seconds), 1), 30);
+  assert(
+    /^\d+$/.test(value),
+    `CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=${value}`,
+  );
+  const seconds = Number(value);
+  assert(
+    seconds >= 1 && seconds <= 30,
+    `CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=${value}`,
+  );
+  return seconds;
 };
 
 const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
