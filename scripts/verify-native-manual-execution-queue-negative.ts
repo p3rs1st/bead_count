@@ -60,6 +60,7 @@ type QueueReport = {
 type DraftReport = {
   evidenceCounts: Record<string, number>;
   evidence: Record<string, string[]>;
+  captureCommands: Record<string, string[]>;
 };
 
 type EvidenceGapsReport = {
@@ -85,6 +86,7 @@ type HandoffReport = {
   caseHandoff: Array<{
     id: string;
     draftEvidenceCount: number;
+    draftCaptureCommands: string[];
   }>;
 };
 
@@ -119,7 +121,10 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const writeJson = (filePath: string, value: unknown) => writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
-const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-24);
+const commandTail = (value: string) => {
+  const lines = value.trim().split(/\r?\n/).filter(Boolean);
+  return lines.length <= 24 ? lines : [...lines.slice(0, 8), "...", ...lines.slice(-15)];
+};
 const buildSourceSnapshots = (): SourceSnapshot[] =>
   sourceSnapshotPaths.map((relativePath) => ({
     file: relativePath,
@@ -177,6 +182,7 @@ handoffReport.evidenceGaps.missingEvidence += 1;
 
 let queueResult: QueueRunResult | undefined;
 let missingManifestResult: QueueRunResult | undefined;
+let duplicateCommandResult: QueueRunResult | undefined;
 try {
   writeJson(DRAFT_REPORT_PATH, draftReport);
   writeJson(EVIDENCE_GAPS_REPORT_PATH, evidenceGapsReport);
@@ -308,6 +314,55 @@ try {
   writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
 }
 
+const duplicateCommandDraftReport = JSON.parse(originalDraftReportText) as DraftReport;
+const duplicateCommandHandoffReport = JSON.parse(originalHandoffReportText) as HandoffReport;
+const duplicateDraftCommands = duplicateCommandDraftReport.captureCommands[selectedCase.id];
+assert(duplicateDraftCommands, `${selectedCase.id} draft capture commands are missing for duplicate-command negative case`);
+assert(
+  duplicateDraftCommands.includes(selectedEntry.command),
+  `${selectedCase.id} draft capture commands must include selected command for duplicate-command negative case`,
+);
+duplicateDraftCommands.push(selectedEntry.command);
+const duplicateCommandHandoffCase = duplicateCommandHandoffReport.caseHandoff.find((handoff) => handoff.id === selectedCase.id);
+assert(duplicateCommandHandoffCase, `${selectedCase.id} handoff entry is missing for duplicate-command negative case`);
+assert(
+  duplicateCommandHandoffCase.draftCaptureCommands.includes(selectedEntry.command),
+  `${selectedCase.id} handoff capture commands must include selected command for duplicate-command negative case`,
+);
+duplicateCommandHandoffCase.draftCaptureCommands.push(selectedEntry.command);
+
+try {
+  writeJson(DRAFT_REPORT_PATH, duplicateCommandDraftReport);
+  writeJson(HANDOFF_REPORT_PATH, duplicateCommandHandoffReport);
+
+  duplicateCommandResult = spawnSync("npm", ["run", "test:native-manual-execution-queue"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.notEqual(
+    duplicateCommandResult.status,
+    0,
+    "native manual execution queue must fail when upstream draft and handoff reports contain a duplicate capture command",
+  );
+  assert.equal(
+    duplicateCommandResult.status,
+    1,
+    `duplicate-command negative case must fail with exit code 1:\n${duplicateCommandResult.stderr}`,
+  );
+  assert(
+    /native\/manual capture commands must not contain duplicates/.test(duplicateCommandResult.stderr),
+    `duplicate-command negative case must fail on capture command uniqueness:\n${duplicateCommandResult.stderr}`,
+  );
+} finally {
+  writeFileSync(QUEUE_REPORT_PATH, originalQueueReportText);
+  writeFileSync(QUEUE_CHECKLIST_PATH, originalQueueChecklistText);
+  writeFileSync(CANDIDATE_SKELETON_PATH, originalCandidateSkeletonText);
+  writeFileSync(DRAFT_REPORT_PATH, originalDraftReportText);
+  writeFileSync(EVIDENCE_GAPS_REPORT_PATH, originalEvidenceGapsReportText);
+  writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
+}
+
 const restoredHashes = {
   queueReport: sha256Path(QUEUE_REPORT_PATH),
   queueChecklist: sha256Path(QUEUE_CHECKLIST_PATH),
@@ -340,16 +395,23 @@ const report = {
     stdoutTail: commandTail(missingManifestResult?.stdout ?? ""),
     stderrTail: commandTail(missingManifestResult?.stderr ?? ""),
   },
+  duplicateCommandRun: {
+    exitCode: duplicateCommandResult?.status ?? null,
+    signal: duplicateCommandResult?.signal ?? null,
+    stdoutTail: commandTail(duplicateCommandResult?.stdout ?? ""),
+    stderrTail: commandTail(duplicateCommandResult?.stderr ?? ""),
+  },
   preservedReports: restoredHashes,
   assertions: [
     "a zero-byte expected capture artifact remains in missingArtifacts",
     "a zero-byte expected capture artifact is not counted in presentArtifacts",
     "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
     "a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness",
+    "duplicated upstream capture commands fail queue generation on command uniqueness",
     "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written",
   ],
   limitation:
-    "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
+    "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, and duplicated upstream capture commands are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

@@ -487,7 +487,7 @@ const steps: Step[] = [
     id: "native-manual-execution-queue-negative",
     command: "npm run test:native-manual-execution-queue-negative",
     purpose:
-      "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests fail queue generation, and durable queue inputs are restored after the handoff report is current.",
+      "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests and duplicated capture commands fail queue generation, and durable queue inputs are restored after the handoff report is current.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
   },
   {

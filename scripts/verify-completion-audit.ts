@@ -1923,6 +1923,7 @@ const expectedNativeManualExecutionQueueNegativeAssertions = [
   "a zero-byte expected capture artifact is not counted in presentArtifacts",
   "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
   "a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness",
+  "duplicated upstream capture commands fail queue generation on command uniqueness",
   "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written",
 ] as const;
 const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
@@ -6706,6 +6707,12 @@ const nativeManualExecutionQueueNegativeReport = JSON.parse(
     stderrTail: string[];
   };
   missingManifestRun: {
+    exitCode: number | null;
+    signal: string | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  duplicateCommandRun: {
     exitCode: number | null;
     signal: string | null;
     stdoutTail: string[];
@@ -14376,6 +14383,32 @@ assert(
   nativeManualExecutionQueueNegativeReport.missingManifestRun.stderrTail.some((line) => line.includes("Node.js")),
   "native manual execution queue negative missing-manifest run must record rejecting process stderr",
 );
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.duplicateCommandRun.exitCode,
+  1,
+  "native manual execution queue negative duplicate-command run must exit with code 1",
+);
+assert.equal(
+  nativeManualExecutionQueueNegativeReport.duplicateCommandRun.signal,
+  null,
+  "native manual execution queue negative duplicate-command run must exit without a signal",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.duplicateCommandRun.stdoutTail.some((line) =>
+    line.includes("test:native-manual-execution-queue"),
+  ),
+  "native manual execution queue negative duplicate-command run must record the queue verifier command stdout",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.duplicateCommandRun.stderrTail.some((line) =>
+    /native\/manual capture commands must not contain duplicates/.test(line),
+  ),
+  "native manual execution queue negative report must record the duplicate capture command assertion",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.duplicateCommandRun.stderrTail.some((line) => line.includes("Node.js")),
+  "native manual execution queue negative duplicate-command run must record rejecting process stderr",
+);
 assert.deepEqual(
   nativeManualExecutionQueueNegativeReport.preservedReports,
   {
@@ -14396,6 +14429,7 @@ assert.deepEqual(
 assert(
   /zero-byte capture artifacts are not accepted as present evidence/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /incomplete capture manifests fail queue generation/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
+    /duplicated upstream capture commands are rejected/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /does not execute native picker/.test(nativeManualExecutionQueueNegativeReport.limitation),
   "native manual execution queue negative limitation must keep artifact and native-execution boundaries explicit",
 );
