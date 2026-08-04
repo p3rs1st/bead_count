@@ -1076,10 +1076,28 @@ const runFileChecks = async () => {
     { inventory: [{ id: "F2", mard: "F2", coco: "C02", count: 9, updatedAt: "2026-07-27T00:00:00.000Z" }], patterns: [] },
     { inventory: [{ id: "F2", mard: "F2", coco: "C02", count: -4, updatedAt: "2026-07-27T00:00:00.000Z" }], patterns: [] },
   );
+  const positiveInventoryImportMerge = mergeImportedData(
+    { inventory: [{ id: "F2", mard: "F2", coco: "C02", count: 9, updatedAt: "2026-07-27T00:00:00.000Z" }], patterns: [] },
+    {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 4, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "B2", mard: "B2", coco: "F08", count: 3, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [],
+    },
+  );
   assert.deepEqual(
     negativeInventoryImportMerge.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
     [{ mard: "F2", coco: "C02", count: 9 }],
     "backup import merge must ignore negative imported inventory rows instead of decrementing current stock",
+  );
+  assert.deepEqual(
+    positiveInventoryImportMerge.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
+    [
+      { mard: "B2", coco: "F08", count: 3 },
+      { mard: "F2", coco: "C02", count: 13 },
+    ],
+    "backup import merge adds positive imported inventory to the current account",
   );
 
   const dirtyImportedData: AccountData = {
@@ -1243,6 +1261,11 @@ const runFileChecks = async () => {
       inventoryCount: merged.inventory.length,
       patternCount: merged.patterns.length,
       negativeInventoryImportIgnored: negativeInventoryImportMerge.inventory.map((item) => ({
+        mard: item.mard,
+        coco: item.coco,
+        count: item.count,
+      })),
+      positiveInventoryImportAdded: positiveInventoryImportMerge.inventory.map((item) => ({
         mard: item.mard,
         coco: item.coco,
         count: item.count,
@@ -1563,6 +1586,7 @@ const saveArtifacts = (
           "incomplete backup manifest error",
           "import merge",
           "backup import merge ignores negative inventory rows instead of decrementing current stock",
+          "backup import merge adds positive imported inventory to current account stock",
           "responsive backup import sanitizer matches the sync sanitizer",
         ],
         storage: [

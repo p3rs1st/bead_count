@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T13:39:08.622Z",
+  "generatedAt": "2026-08-04T13:47:30.148Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "3129b93ec6861ffe1776d6103295fc8ca54b5e35b22425e215f677825fcb5f19"
+      "sha256": "8d63dabbae84e257ad960a7224907bc0dc2447237131bbf384d736a7544c9b1a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,6 +59,7 @@
       "incomplete backup manifest error",
       "import merge",
       "backup import merge ignores negative inventory rows instead of decrementing current stock",
+      "backup import merge adds positive imported inventory to current account stock",
       "responsive backup import sanitizer matches the sync sanitizer"
     ],
     "storage": [
@@ -239,6 +240,18 @@
           "mard": "F2",
           "coco": "C02",
           "count": 9
+        }
+      ],
+      "positiveInventoryImportAdded": [
+        {
+          "mard": "B2",
+          "coco": "F08",
+          "count": 3
+        },
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "count": 13
         }
       ],
       "sanitizedInventory": [

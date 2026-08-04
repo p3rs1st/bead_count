@@ -4384,6 +4384,8 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     merge: {
       inventoryCount: number;
       patternCount: number;
+      negativeInventoryImportIgnored: Array<{ mard: string; coco: string; count: number }>;
+      positiveInventoryImportAdded: Array<{ mard: string; coco: string; count: number }>;
       sanitizedInventory: Array<{ mard: string; coco: string; count: number }>;
       sanitizedPatternCount: number;
       sanitizedPatternBeads: Array<{
@@ -7997,6 +7999,7 @@ assert.deepEqual(
     "incomplete backup manifest error",
     "import merge",
     "backup import merge ignores negative inventory rows instead of decrementing current stock",
+    "backup import merge adds positive imported inventory to current account stock",
     "responsive backup import sanitizer matches the sync sanitizer",
   ],
   "core file case list changed unexpectedly",
@@ -8184,6 +8187,10 @@ assert.deepEqual(
     inventoryCount: 2,
     patternCount: 1,
     negativeInventoryImportIgnored: [{ mard: "F2", coco: "C02", count: 9 }],
+    positiveInventoryImportAdded: [
+      { mard: "B2", coco: "F08", count: 3 },
+      { mard: "F2", coco: "C02", count: 13 },
+    ],
     sanitizedInventory: [{ mard: "F2", coco: "C02", count: 5 }],
     sanitizedPatternCount: 2,
     sanitizedPatternBeads: [
