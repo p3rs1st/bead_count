@@ -283,8 +283,8 @@ assert(
 );
 assert(
   [
-    "const patternDeductConfirmAccessibilityLabel = isBusy ? '确认扣减图纸库存，保存中' : '确认扣减图纸库存';",
-    "const patternForceDeductAccessibilityLabel = isBusy ? '强制扣减图纸库存到零，保存中' : '强制扣减图纸库存到零';",
+    "const patternDeductConfirmAccessibilityLabel = isBusy\n    ? '确认扣减图纸库存，保存中'\n    : patternActionShortageCount\n      ? '确认扣减图纸库存，先补缺口'\n      : '确认扣减图纸库存';",
+    "const patternForceDeductAccessibilityLabel = isBusy\n    ? '强制扣减图纸库存到零，保存中'\n    : '强制扣减图纸库存到零，数量强制扣减';",
     "const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';",
     "const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';",
     "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",

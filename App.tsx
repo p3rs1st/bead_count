@@ -2353,8 +2353,14 @@ export default function App() {
   const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，生成中' : '填入图纸缺口到批量输入';
   const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';
   const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
-  const patternDeductConfirmAccessibilityLabel = isBusy ? '确认扣减图纸库存，保存中' : '确认扣减图纸库存';
-  const patternForceDeductAccessibilityLabel = isBusy ? '强制扣减图纸库存到零，保存中' : '强制扣减图纸库存到零';
+  const patternDeductConfirmAccessibilityLabel = isBusy
+    ? '确认扣减图纸库存，保存中'
+    : patternActionShortageCount
+      ? '确认扣减图纸库存，先补缺口'
+      : '确认扣减图纸库存';
+  const patternForceDeductAccessibilityLabel = isBusy
+    ? '强制扣减图纸库存到零，保存中'
+    : '强制扣减图纸库存到零，数量强制扣减';
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const dialogCancelActionText = isBusy ? '处理中' : '取消';

@@ -4538,6 +4538,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("补齐后当前账号库存 80 个。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-label", "确认扣减图纸库存，先补缺口");
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toContainText("先补缺口");
   await expect(page.getByRole("button", { name: "填入图纸缺口到批量输入" })).toContainText("补齐缺口");
   await page.getByRole("button", { name: "填入图纸缺口到批量输入" }).click();
@@ -4553,6 +4554,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 扣减").click();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toContainText("先补缺口");
+  await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toHaveAttribute("aria-label", "强制扣减图纸库存到零，数量强制扣减");
   await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toContainText("数量强制扣减");
   await page.getByRole("button", { name: "强制扣减图纸库存到零" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();

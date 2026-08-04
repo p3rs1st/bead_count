@@ -612,3 +612,4 @@ writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Local audit passed: ${stepResults.length} prerequisite steps. Run npm run test:completion-audit to refresh final objective status.`,
 );
+process.exit(0);
