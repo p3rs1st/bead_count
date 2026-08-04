@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T17:08:53.089Z",
+  "generatedAt": "2026-08-04T17:17:10.271Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "37ae8a8dbdb8fee90baf5dcba940a63e329386661932b7cc7741cd0d0ef58640"
+      "sha256": "5289145e3a68c727d816d8f56878637d01e4466f2e73b73c8fddb5bf71a2d7ae"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "1699318d43bf005b9a8796a0784c5e8c31f6bfbd0fdc2c8e9e30cedadd9ee054"
+      "sha256": "83ce9d07e281d4a6231a46d8e9a8f12a81dff7f183158a3513b665047d0875c3"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "45ca46bdf30075bcba42176e899c349266a16779d6c3a295a8ebdc3be7317af5"
+      "sha256": "34f644c7b96be93747f91e45c50e43f483d410c909a4c3232f7a27c0661f0c13"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,30 +47,30 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "c8a5f0223e890f373e1223133505e648e113f03c52cc09237d8d97f223cb3525"
+      "sha256": "1b9545dc159c26951802b1b5eb32df283792e860a82ed680df264baf6330fd93"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "576249631e3dc4ae6be8b671e4eed94a07f2d3298731d4dfbfbda7469e7c529f"
+      "sha256": "d2a38a5adcf935271a3f99d51bc64174344fa7965f185d9f7abc4124802a1581"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "6d15803d6bb9b44425dee79db6d2f8041fd9d76bf71c0cc9fad8b034b0f5785d"
+      "sha256": "6bfcdfb2c7cb608976e31e835e33195194ef955da5b8c8cf4d9711cf603e4e3e"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
@@ -137,8 +137,8 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 280,
     "queueArtifactEvidenceCount": 222,
-    "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 222,
+    "captureManifestReadyCommandCount": 1,
+    "captureManifestMissingArtifactCount": 215,
     "defaultCandidateExists": false,
     "manualCasesStillRequired": true
   },
@@ -431,14 +431,14 @@
       ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
-      "missingEvidenceCount": 15,
+      "missingEvidenceCount": 8,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
       "missingRequiredOutcomeNoteCount": 4,
       "captureCommandCount": 2,
-      "captureManifestReadyCommandCount": 0,
-      "captureManifestMissingArtifactCount": 14,
+      "captureManifestReadyCommandCount": 1,
+      "captureManifestMissingArtifactCount": 7,
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
@@ -534,7 +534,7 @@
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "label": "busy",
-          "ready": false,
+          "ready": true,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
@@ -544,8 +544,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
@@ -554,9 +553,10 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0
         },
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

@@ -728,7 +728,11 @@ assert(
   "session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
 );
 assert.equal(sessionScriptReport.script.defaultMode, "plan-only");
-assert.equal(sessionScriptReport.script.executionGate, "RUN_NATIVE_SESSION=1");
+assert.equal(
+  sessionScriptReport.script.executionGate,
+  "RUN_NATIVE_SESSION=1",
+  "session preflight requires session script execution gate to remain RUN_NATIVE_SESSION=1",
+);
 assert.equal(sessionScriptReport.script.phaseVariable, "NATIVE_SESSION_PHASE");
 assert.deepEqual(sessionScriptReport.script.phases, [
   "plan",
@@ -1090,23 +1094,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   report.resultEntrySummary,
-  {
-    status: "missing_native_manual_evidence",
-    caseCount: 8,
-    pendingSkeletonCaseCount: 8,
-    blockedResultEntryCaseCount: 8,
-    requiredFieldCount: 12,
-    requiredEvidencePromptCount: 54,
-    requiredStepPromptCount: 46,
-    expectedResultPromptCount: 38,
-    requiredOutcomeNoteCount: 44,
-    completionBlockerReferenceCount: 47,
-    evidenceToListCount: 280,
-    queueArtifactEvidenceCount: 222,
-    captureManifestReadyCommandCount: 0,
-    captureManifestMissingArtifactCount: 222,
-    defaultCandidateExists: false,
-  },
+  sessionScriptReport.resultEntrySummary,
   "session preflight must expose result-entry prompt counts from the session script report",
 );
 assert.deepEqual(

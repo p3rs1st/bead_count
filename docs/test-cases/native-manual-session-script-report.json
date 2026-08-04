@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T17:08:53.455Z",
+  "generatedAt": "2026-08-04T17:24:12.305Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "8b554f5d2d638264d56dea79e628c4fadfb338c292914f4b0a77bb5227393ac3"
+      "sha256": "f7a6789575b029b916bd6f7e502ab91c13a0ab71352283cccc86858d4ee1ba68"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "be8c8ac4fe89206581445e0eca771f43f71a7246055ff965b20925960afd89e1"
+      "sha256": "7c9a9056a39ada9d6a3152a721f2c67a270d511b9dead60cb8ddde4c4f52f5cc"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "45ca46bdf30075bcba42176e899c349266a16779d6c3a295a8ebdc3be7317af5"
+      "sha256": "34f644c7b96be93747f91e45c50e43f483d410c909a4c3232f7a27c0661f0c13"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "974fe83ceadc50a1b12fc7ff67d54dd90807af5f3e2bc10a2f088845ba9b85b6"
+      "sha256": "5812141d2eb5b4623e732aafbe33aa6d3d3618c29adbe765c2ca41d7f433942c"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "d16ce8e537c6f980857f94a2b9d69eb8f4a1e911f3dec0c85aef75d012cc44c0"
+      "sha256": "928fae8f67467ab99a6140f6f439fa5f4394038baad88dc000ed95417481f70b"
     }
   ],
   "passed": true,
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "6ed69a68a2f6fb656745513990ec976ea9a01fd89bb15390696afc12bc521380",
+    "sha256": "c16824447c01cf3796808ae3cfb6968e65f3090bd68313edde436a238b926f38",
     "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -172,8 +172,8 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 280,
     "queueArtifactEvidenceCount": 222,
-    "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 222,
+    "captureManifestReadyCommandCount": 1,
+    "captureManifestMissingArtifactCount": 215,
     "defaultCandidateExists": false
   },
   "resultEntryCompletionBoundary": {
@@ -206,7 +206,7 @@
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
-      "captureManifestMissingArtifactCount": 14,
+      "captureManifestMissingArtifactCount": 7,
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
@@ -382,7 +382,7 @@
   "planSummaryLines": [
     "Native/manual status: missing_native_manual_evidence",
     "Current online adb devices: 1",
-    "Missing evidence files: 230",
+    "Missing evidence files: 223",
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
@@ -421,8 +421,8 @@
     "Result-entry required outcome notes: 44",
     "Result-entry evidence paths to list: 280",
     "Result-entry queue artifact paths to list: 222",
-    "Result-entry ready capture commands: 0",
-    "Result-entry missing capture artifacts: 222",
+    "Result-entry ready capture commands: 1",
+    "Result-entry missing capture artifacts: 215",
     "Use the checklist while filling the completed candidate; it is not completion evidence.",
     "Result-entry case handoff:",
     "  Case: native-pattern-generated-grid",
@@ -436,7 +436,7 @@
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
     "    Evidence paths to list: 21",
     "    Queue artifact paths expected: 14",
-    "    Missing capture artifacts: 14",
+    "    Missing capture artifacts: 7",
     "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",

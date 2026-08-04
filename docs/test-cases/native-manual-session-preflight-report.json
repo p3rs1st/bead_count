@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T17:08:57.595Z",
+  "generatedAt": "2026-08-04T17:27:01.729Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "0b481b225783d193f0cf41c3e1d4dd7bf373b7d256e62f98330b41f46629a8ff"
+      "sha256": "241713635d3a9ce28d3983abbbf5af3412559ba6ee770e377b1f6940662498e8"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,23 +19,23 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "be8c8ac4fe89206581445e0eca771f43f71a7246055ff965b20925960afd89e1"
+      "sha256": "7c9a9056a39ada9d6a3152a721f2c67a270d511b9dead60cb8ddde4c4f52f5cc"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "6ed69a68a2f6fb656745513990ec976ea9a01fd89bb15390696afc12bc521380"
+      "sha256": "c16824447c01cf3796808ae3cfb6968e65f3090bd68313edde436a238b926f38"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "994669d3f61733fe2cd7315d0ec56c996961498b287a578c495e82d060da8f9e"
+      "sha256": "9948429cd507bcbc3f939a91e322e55a3893720fbe62e5caf4ec11fee0e6649f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "45ca46bdf30075bcba42176e899c349266a16779d6c3a295a8ebdc3be7317af5"
+      "sha256": "34f644c7b96be93747f91e45c50e43f483d410c909a4c3232f7a27c0661f0c13"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "974fe83ceadc50a1b12fc7ff67d54dd90807af5f3e2bc10a2f088845ba9b85b6"
+      "sha256": "5812141d2eb5b4623e732aafbe33aa6d3d3618c29adbe765c2ca41d7f433942c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -51,7 +51,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "6d15803d6bb9b44425dee79db6d2f8041fd9d76bf71c0cc9fad8b034b0f5785d"
+      "sha256": "2759542347ae025208e5dae0760581fbb6effd5421821f3b4e756d5812f30da5"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -306,8 +306,8 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 280,
     "queueArtifactEvidenceCount": 222,
-    "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 222,
+    "captureManifestReadyCommandCount": 1,
+    "captureManifestMissingArtifactCount": 215,
     "defaultCandidateExists": false
   },
   "resultEntryCompletionBoundary": {
@@ -542,7 +542,7 @@
       "status": "missing_native_manual_evidence",
       "caseCount": 8,
       "captureCommandCount": 31,
-      "missingEvidence": 230,
+      "missingEvidence": 223,
       "rerunGate": {
         "status": "native_target_signal_available",
         "shouldRepeatBlockedNativeAttempts": true,
@@ -558,7 +558,7 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "6ed69a68a2f6fb656745513990ec976ea9a01fd89bb15390696afc12bc521380",
+      "sha256": "c16824447c01cf3796808ae3cfb6968e65f3090bd68313edde436a238b926f38",
       "lineCount": 413,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
@@ -613,8 +613,8 @@
         "completionBlockerReferenceCount": 47,
         "evidenceToListCount": 280,
         "queueArtifactEvidenceCount": 222,
-        "captureManifestReadyCommandCount": 0,
-        "captureManifestMissingArtifactCount": 222,
+        "captureManifestReadyCommandCount": 1,
+        "captureManifestMissingArtifactCount": 215,
         "defaultCandidateExists": false
       },
       "parserNegativeChecks": [

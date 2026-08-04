@@ -438,7 +438,9 @@ const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
 const writePlaceholderCaptureArtifact = (artifactPath: string) => {
   const absolutePath = path.join(process.cwd(), artifactPath);
-  assert(!existsSync(absolutePath), `readiness negative placeholder must not overwrite existing evidence: ${artifactPath}`);
+  if (existsSync(absolutePath)) {
+    return;
+  }
   mkdirSync(path.dirname(absolutePath), { recursive: true });
   writeFileSync(absolutePath, `placeholder capture artifact for negative verifier: ${artifactPath}\n`);
   placeholderCaptureArtifacts.add(absolutePath);

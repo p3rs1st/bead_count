@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T17:08:52.795Z",
+  "generatedAt": "2026-08-04T17:17:10.241Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "b306cf97ebacc27025773bb487beeaa246052b656b295b5bf3c6b7250546861c"
+      "sha256": "b84641dd37c0788042d3b06cb32d4718c6124a63b0504fe6df8c19a5590d0342"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "1699318d43bf005b9a8796a0784c5e8c31f6bfbd0fdc2c8e9e30cedadd9ee054"
+      "sha256": "83ce9d07e281d4a6231a46d8e9a8f12a81dff7f183158a3513b665047d0875c3"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "974fe83ceadc50a1b12fc7ff67d54dd90807af5f3e2bc10a2f088845ba9b85b6"
+      "sha256": "5812141d2eb5b4623e732aafbe33aa6d3d3618c29adbe765c2ca41d7f433942c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -47,7 +47,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "6d15803d6bb9b44425dee79db6d2f8041fd9d76bf71c0cc9fad8b034b0f5785d"
+      "sha256": "6bfcdfb2c7cb608976e31e835e33195194ef955da5b8c8cf4d9711cf603e4e3e"
     }
   ],
   "manualPlanReport": {
@@ -97,14 +97,14 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 230,
+    "missingEvidence": 223,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 222
+    "captureManifestReadyCommandCount": 1,
+    "captureManifestMissingArtifactCount": 215
   },
   "recommendedSession": {
     "helper": {
@@ -290,13 +290,13 @@
             "测试用例尽可能覆盖"
           ],
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 15,
+          "missingEvidenceCount": 8,
           "missingRequiredEvidenceCount": 4,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 4,
           "missingRequiredOutcomeNoteCount": 4,
           "captureCommandCount": 2,
-          "captureManifestMissingArtifactCount": 14,
+          "captureManifestMissingArtifactCount": 7,
           "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "nextCaptureLabel": "busy",
           "allCaptureCommands": [

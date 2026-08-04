@@ -15,12 +15,12 @@ Required Q prompts: 44
 Completion blocker references: 47
 Evidence entries to keep: 280
 Queue artifact evidence entries: 222
-Capture manifest ready commands: 0/31
-Capture manifest missing artifacts: 222
+Capture manifest ready commands: 1/31
+Capture manifest missing artifacts: 215
 Default completed candidate exists: no
-Native rerun gate: blocked_until_new_native_target_signal
-Repeat blocked native attempts: false
-Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
+Native rerun gate: native_target_signal_available
+Repeat blocked native attempts: true
+Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
 Acceptable new native target signals:
 - An adb device reports state=device and can launch the app UI.
 - The host exposes /dev/kvm and emulator -accel-check succeeds.
@@ -188,7 +188,7 @@ Candidate checks blocked reason: Candidate init, readiness, and apply are blocke
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 21
 Queue artifact evidence entries: 14
-Capture manifest missing artifacts: 14
+Capture manifest missing artifacts: 7
 
 Required fields to replace in candidate:
 - status
@@ -251,15 +251,14 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
 
 Capture manifest rows:
-- busy: ready=false, missing=7/7, command=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
-  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
-  - present: none
+- busy: ready=true, missing=0/7, command=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
+  - present: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
 - detail: ready=false, missing=7/7, command=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
   - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
   - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt

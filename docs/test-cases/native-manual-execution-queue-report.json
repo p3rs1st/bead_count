@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T16:49:43.082Z",
+  "generatedAt": "2026-08-04T17:20:14.717Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -27,22 +27,22 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "b2b440ba17c125086869c6ac82624b2e67fc755bf67ecd706c5366d816962251"
+      "sha256": "7abf72b40fbbdeead8353c8ce4cb38152e63c6ad26d5101126afae9de55be481"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 230,
+    "missingEvidence": 223,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -123,8 +123,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
@@ -133,7 +132,8 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -883,11 +883,11 @@
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 0,
-    "notReadyCommandCount": 31,
+    "readyCommandCount": 1,
+    "notReadyCommandCount": 30,
     "expectedArtifactCount": 222,
-    "presentArtifactCount": 0,
-    "missingArtifactCount": 222,
+    "presentArtifactCount": 7,
+    "missingArtifactCount": 215,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -914,7 +914,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
-      "missingEvidenceCount": 15,
+      "missingEvidenceCount": 8,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -968,8 +968,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
@@ -978,7 +977,8 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -1007,11 +1007,11 @@
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 1,
+        "notReadyCommandCount": 1,
         "expectedArtifactCount": 14,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 14,
+        "presentArtifactCount": 7,
+        "missingArtifactCount": 7,
         "allCommandsReady": false
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -3229,16 +3229,16 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2182,
+    "lineCount": 2175,
     "caseCount": 8,
-    "missingEvidence": 230,
+    "missingEvidence": 223,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 222
+    "captureManifestReadyCommandCount": 1,
+    "captureManifestMissingArtifactCount": 215
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -3350,8 +3350,8 @@
         "Record responsiveness notes during recognition."
       ],
       "draftEvidenceCount": 21,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 15,
+      "presentEvidenceCount": 13,
+      "missingEvidenceCount": 8,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -3381,8 +3381,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
@@ -3391,7 +3390,8 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -3420,11 +3420,11 @@
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 1,
+        "notReadyCommandCount": 1,
         "expectedArtifactCount": 14,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 14,
+        "presentArtifactCount": 7,
+        "missingArtifactCount": 7,
         "allCommandsReady": false
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",

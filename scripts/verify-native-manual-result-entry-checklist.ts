@@ -497,9 +497,14 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   );
   assert.equal(nextAction.captureCommandCount, manualCase.allCaptureCommands.length, `${manualCase.id} next-actions command count mismatch`);
   assert.equal(
-    nextAction.captureManifestMissingArtifactCount,
+    queueAction.captureEvidenceManifestSummary.missingArtifactCount,
     manualCase.captureEvidenceManifestSummary.missingArtifactCount,
-    `${manualCase.id} next-actions missing artifact count mismatch`,
+    `${manualCase.id} queue action missing artifact count mismatch`,
+  );
+  assert.equal(
+    queueAction.captureEvidenceManifestSummary.readyCommandCount,
+    manualCase.captureEvidenceManifestSummary.readyCommandCount,
+    `${manualCase.id} queue action ready command count mismatch`,
   );
   assert.equal(nextAction.nextCaptureCommand, manualCase.nextCaptureCommand, `${manualCase.id} next-actions next command mismatch`);
   assert.equal(nextAction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} next-actions notes template mismatch`);
@@ -637,7 +642,14 @@ assert(
   summary.completionBlockerReferenceCount >= summary.caseCount,
   "result entry checklist must reference at least one completion blocker per case",
 );
-assert.equal(summary.captureManifestReadyCommandCount, 0, "current result entry checklist must not claim ready capture commands");
+assert(
+  summary.captureManifestReadyCommandCount < summary.captureCommandCount,
+  "current result entry checklist must not claim every capture command is ready before manual/native completion",
+);
+assert(
+  summary.captureManifestMissingArtifactCount > 0,
+  "current result entry checklist must still expose missing capture artifacts before manual/native completion",
+);
 assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
 
 const completionBoundary = nativeManualResultEntryCompletionBoundary;

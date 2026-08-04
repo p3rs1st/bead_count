@@ -154,7 +154,7 @@ require_all_phase_finalization_confirmation() {
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 1"
-  echo "Missing evidence files: 230"
+  echo "Missing evidence files: 223"
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
@@ -195,8 +195,8 @@ print_plan() {
   echo "Result-entry required outcome notes: 44"
   echo "Result-entry evidence paths to list: 280"
   echo "Result-entry queue artifact paths to list: 222"
-  echo "Result-entry ready capture commands: 0"
-  echo "Result-entry missing capture artifacts: 222"
+  echo "Result-entry ready capture commands: 1"
+  echo "Result-entry missing capture artifacts: 215"
   echo "Use the checklist while filling the completed candidate; it is not completion evidence."
   echo
   echo "Result-entry case handoff:"
@@ -211,7 +211,7 @@ print_plan() {
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.'
   echo '    Evidence paths to list: 21'
   echo '    Queue artifact paths expected: 14'
-  echo '    Missing capture artifacts: 14'
+  echo '    Missing capture artifacts: 7'
   echo '    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init'
   echo '    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness'
   echo '    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'

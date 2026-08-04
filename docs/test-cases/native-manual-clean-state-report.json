@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T17:04:34.924Z",
+  "generatedAt": "2026-08-04T17:26:55.080Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "e7c3d569dae527c9fb8de771c7c5c2694caa95850cfca26b8f15b71567c8a6a5"
+      "sha256": "d7f41e0f7c33c263fa97952c624cfd9bd16d0c8b6617951221bf0aaae69d2004"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "a1303aeffcd555ea1c6a806152c4a3843a788229b343b07e5e7b00f8fb5a9978"
+      "sha256": "ceccb0ac3b807ade4df4d7fbb4c4127cf1beff5fc7c674e305a82bb34607dd72"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -35,23 +35,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "a8561fe63656c3b2a9d1c44d7fe7d89384f4a2fb2e140997f80d6ead3d757fe4"
+      "sha256": "0e58e2ad64e6eda5926b21beef36e0b45919dcf2040d9cb7fdb6d49a31dc099d"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "abf5c3e565b53829b9b3954032c43c8e9a46c19371eaee2da2ff065d1864f6e0"
+      "sha256": "c4b5a799280c864b946b8200a4554f827c0549e3e911918e271b2680be4e60bf"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "590319c51ece9cf9aeab2163575d4358d0c878dae19385a016735e79fe46aedd"
+      "sha256": "b53a3a24ba32b06ad5c88c673395d6532344ffcf1ef4d1a8da03d1b8e284b640"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "2e1fe8525722c2d9d785cea78b793122cd467bae5a457bc835885031cce2da18"
+      "sha256": "a95e7088537d865ee21f34ded572fd8d9cd4f36280ae93b0759ee7c2c3c09035"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "28325c3b1c550f59c354c341ee25719004a27e93658493f24f59f3c9a2696cc0"
+      "sha256": "429c3b5f72fcd1a6dc59a680a1b5e770a3e010e4764f43c32e72a1cf8d240532"
     }
   ],
   "passed": true,
@@ -90,8 +90,8 @@
       "readyForApply": false,
       "candidate": null,
       "queueEvidenceComplete": false,
-      "missingEvidence": 230,
-      "captureManifestMissingArtifactCount": 222,
+      "missingEvidence": 223,
+      "captureManifestMissingArtifactCount": 215,
       "manualCasesStillRequired": true
     },
     "readinessNegative": {
@@ -104,8 +104,8 @@
       "applied": false,
       "candidate": null,
       "queueEvidenceComplete": false,
-      "missingEvidence": 230,
-      "captureManifestMissingArtifactCount": 222,
+      "missingEvidence": 223,
+      "captureManifestMissingArtifactCount": 215,
       "manualCasesStillRequired": true
     },
     "applyNegative": {

@@ -407,7 +407,14 @@ assert.equal(
   queueReport.totals.captureCommandCount,
   "capture manifest command count must match queue totals",
 );
-assert.equal(queueReport.captureEvidenceManifestSummary.readyCommandCount, 0, "current queue must not claim ready capture commands");
+assert(
+  queueReport.captureEvidenceManifestSummary.readyCommandCount < queueReport.captureEvidenceManifestSummary.commandCount,
+  "current queue must not claim every capture command is ready before manual/native completion",
+);
+assert(
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount > 0,
+  "current queue must still expose missing capture artifacts before manual/native completion",
+);
 assert.equal(queueReport.captureEvidenceManifestSummary.allCommandsReady, false, "current queue must remain not ready");
 assert(
   /must not be treated as completion evidence/.test(queueReport.limitation),

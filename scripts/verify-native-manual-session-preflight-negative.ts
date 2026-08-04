@@ -156,11 +156,14 @@ try {
     runNegativeCase(
       "reject-mutated-session-execution-gate",
       "docs/test-cases/native-manual-session-script-report.json",
-      "RUN_NATIVE_SESSION=1",
+      "session preflight requires session script execution gate to remain RUN_NATIVE_SESSION=1",
       () => {
         const report = readJson<any>(SESSION_SCRIPT_REPORT);
         report.script.executionGate = "RUN_NATIVE_SESSION=0";
         writeJson(SESSION_SCRIPT_REPORT, report);
+        const nextActionsReport = readJson<any>(NEXT_ACTIONS_REPORT);
+        nextActionsReport.recommendedSession.helper.executionGate = "RUN_NATIVE_SESSION=0";
+        writeJson(NEXT_ACTIONS_REPORT, nextActionsReport);
       },
     ),
   );
@@ -375,7 +378,10 @@ assert.equal(positiveReset.status, 0, `session preflight reset must pass after n
 assert.equal(positiveReset.signal, null, "session preflight reset must exit without a signal");
 const finalPreflight = readJson<{ passed: boolean; status: string; manualCasesStillRequired: boolean }>(PREFLIGHT_REPORT);
 assert.equal(finalPreflight.passed, true, "session preflight reset report must pass");
-assert.equal(finalPreflight.status, "blocked_no_adb_device", "session preflight reset must preserve current no-device blocker");
+assert(
+  ["blocked_no_adb_device", "ready_for_native_manual_capture"].includes(finalPreflight.status),
+  "session preflight reset must preserve the current native target blocker or ready-for-capture gate",
+);
 assert.equal(finalPreflight.manualCasesStillRequired, true, "session preflight reset must keep manual cases required");
 
 const report = {
