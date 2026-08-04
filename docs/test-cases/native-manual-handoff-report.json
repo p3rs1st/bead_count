@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T09:31:52.473Z",
+  "generatedAt": "2026-08-04T09:41:07.606Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "6626bdef23ad49618f0d260b9b61c8365d6ca494e5dc65a539d3fe2370e1c460"
+      "sha256": "94d450d9fbaa4fc7fc752bada2506ced25c29596f3fe12b3e233630d1df1d7ba"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "782c2f03b7e2c03e814f92a23936af0ef9447cc099a8e5b70cd0e3899a7e4883"
+      "sha256": "d8b663a7eb5b2e8be7b8bf91b3aa72e1d8c346ec2cf6eb05a875fdde16e01b7f"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "b94758555e509a85b4ea0f4711b22881b00be01f36b320c8b9b113a4ba079405"
+      "sha256": "cdd88a50b4849e7f2a029b374e24feab75677cc50ffbe2bf54907ceb85e2e13c"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "552702055650e9059765806c893322715049b511f3ba34e0d75a85110d31b4c3"
+      "sha256": "570c76e995d32da9069a6b0e27d2fba311fd2af887ab1b52597e0bf159a6d6d7"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "b5fba5af1970bc6b27fe19bbae5cb5aebb61021532e5e2967ad51bde4d0ed6bd"
+      "sha256": "f4a93f17bde5bb79e83f76bf727736d850ae195ea6442ea2f5602bbf8e4915df"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "87fa96250abcd7ceae974406cdd9764f6d6efcbec519c3ab0ff8b451b7a8e7f3"
+      "sha256": "7359eac866611331e2459c30225510f0119aef8812b544b134f28199d7d7199d"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -365,6 +365,144 @@
     "continuousExecutionCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
     "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
   },
+  "caseFilteredCaptureRecipes": [
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-pattern-generated-grid",
+      "label": "busy",
+      "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-pattern-downloaded-webp",
+      "label": "picker",
+      "firstCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL_FILTER=picker bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL_FILTER=picker RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL_FILTER=picker RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL_FILTER=picker RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-excel-import",
+      "label": "before",
+      "firstCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=before bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-backup-import",
+      "label": "before",
+      "firstCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=before bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-export-share-sheets",
+      "label": "inventory-share-sheet",
+      "firstCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-export-share-sheets CAPTURE_LABEL_FILTER=inventory-share-sheet bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-export-share-sheets CAPTURE_LABEL_FILTER=inventory-share-sheet RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-export-share-sheets CAPTURE_LABEL_FILTER=inventory-share-sheet RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-export-share-sheets CAPTURE_LABEL_FILTER=inventory-share-sheet RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-runtime-responsiveness",
+      "label": "recognition",
+      "firstCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-runtime-responsiveness CAPTURE_LABEL_FILTER=recognition bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-runtime-responsiveness CAPTURE_LABEL_FILTER=recognition RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-runtime-responsiveness CAPTURE_LABEL_FILTER=recognition RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-runtime-responsiveness CAPTURE_LABEL_FILTER=recognition RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "native-zoom-gesture",
+      "label": "viewer-open",
+      "firstCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    {
+      "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
+      "caseId": "human-visual-review",
+      "label": "native-visual-review-inventory",
+      "firstCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=human-visual-review CAPTURE_LABEL_FILTER=native-visual-review-inventory bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=human-visual-review CAPTURE_LABEL_FILTER=native-visual-review-inventory RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=human-visual-review CAPTURE_LABEL_FILTER=native-visual-review-inventory RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=human-visual-review CAPTURE_LABEL_FILTER=native-visual-review-inventory RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    }
+  ],
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
