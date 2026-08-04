@@ -1657,6 +1657,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all JSON evidence files parse successfully",
   "all text evidence files are valid UTF-8",
   "all image and archive evidence files have expected signatures except named negative fixtures",
+  "default completed native/manual result candidate and top-level temp entries are absent from saved evidence",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports",
 ] as const;
 const expectedAllowedEmptyEvidenceFiles = [
@@ -4695,6 +4696,16 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
   totalBytes: number;
   allowedEmptyFiles: string[];
   allowedInvalidSignatureFiles: string[];
+  nativeManualResultCleanState: {
+    defaultCompletedCandidate: {
+      file: string;
+      exists: boolean;
+    };
+    residualTempEntries: Array<{
+      path: string;
+      type: string;
+    }>;
+  };
   files: Array<{
     file: string;
     extension: string;
@@ -8740,6 +8751,19 @@ assert.deepEqual(
   testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
   ["docs/test-cases/ui/web-invalid-backup.zip"],
   "test evidence integrity report must only allow the intentional invalid backup negative fixture to skip ZIP signature validation",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.nativeManualResultCleanState.defaultCompletedCandidate,
+  {
+    file: "docs/test-cases/manual-native-results.completed-candidate.json",
+    exists: false,
+  },
+  "test evidence integrity report must keep the default completed native/manual result candidate absent",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.nativeManualResultCleanState.residualTempEntries,
+  [],
+  "test evidence integrity report must keep native/manual temp entries absent",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.assertions,

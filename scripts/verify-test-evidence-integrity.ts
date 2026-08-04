@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { TextDecoder } from "node:util";
 
@@ -15,6 +15,7 @@ type EvidenceFile = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json");
+const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
 ] as const;
@@ -60,6 +61,9 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const repoRelative = (absolutePath: string) => path.relative(process.cwd(), absolutePath);
+const entryIsResidualTemp = (entryName: string) =>
+  entryName.startsWith(".tmp-") || /^manual-native-results\.json\.tmp-\d+$/.test(entryName);
 
 const walkFiles = (directory: string): string[] =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -101,6 +105,24 @@ const assertSignature = (relativePath: string, buffer: Buffer) => {
 const absoluteFiles = walkFiles(ARTIFACT_DIR).filter((filePath) => path.resolve(filePath) !== path.resolve(OUTPUT_PATH));
 const relativeFiles = absoluteFiles.map((filePath) => path.relative(process.cwd(), filePath)).sort();
 assert.equal(new Set(relativeFiles).size, relativeFiles.length, "test evidence file list must not contain duplicates");
+
+const defaultCompletedCandidateExists = existsSync(DEFAULT_COMPLETED_CANDIDATE_PATH);
+const residualTempEntries = readdirSync(ARTIFACT_DIR, { withFileTypes: true })
+  .filter((entry) => entryIsResidualTemp(entry.name))
+  .map((entry) => {
+    const absolutePath = path.join(ARTIFACT_DIR, entry.name);
+    return {
+      path: repoRelative(absolutePath),
+      type: entry.isDirectory() ? "directory" : entry.isFile() ? "file" : "other",
+    };
+  })
+  .sort((left, right) => left.path.localeCompare(right.path));
+assert.equal(
+  defaultCompletedCandidateExists,
+  false,
+  "default completed native/manual result candidate must remain absent until real native/manual evidence is ready",
+);
+assert.deepEqual(residualTempEntries, [], "saved test evidence must not include residual top-level native/manual temp entries");
 
 const evidenceFiles: EvidenceFile[] = [];
 for (const relativePath of relativeFiles) {
@@ -164,12 +186,20 @@ const report = {
   totalBytes: evidenceFiles.reduce((sum, file) => sum + file.bytes, 0),
   allowedEmptyFiles: emptyFiles,
   allowedInvalidSignatureFiles: invalidSignatureFiles,
+  nativeManualResultCleanState: {
+    defaultCompletedCandidate: {
+      file: repoRelative(DEFAULT_COMPLETED_CANDIDATE_PATH),
+      exists: defaultCompletedCandidateExists,
+    },
+    residualTempEntries,
+  },
   files: evidenceFiles,
   assertions: [
     "all saved test evidence files are non-empty except known zero-output native command captures",
     "all JSON evidence files parse successfully",
     "all text evidence files are valid UTF-8",
     "all image and archive evidence files have expected signatures except named negative fixtures",
+    "default completed native/manual result candidate and top-level temp entries are absent from saved evidence",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports",
   ],
   limitation:
