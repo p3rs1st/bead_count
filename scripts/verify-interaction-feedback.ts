@@ -348,7 +348,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={patternDeductAccessibilityLabel}",
     onPressSnippet: "onPress={() => onPatternUsePress(pattern)}",
     handlerSnippets: [
-      "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : '待识别';",
+      "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';",
       "const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';",
       "const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，生成中' : '填入图纸缺口到批量输入';",
       "const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';",
@@ -1521,7 +1521,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';" },
       { file: "App.tsx", snippet: "const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';" },
       { file: "App.tsx", snippet: "const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';" },
-      { file: "App.tsx", snippet: "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : '待识别';" },
+      { file: "App.tsx", snippet: "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';" },
       { file: "App.tsx", snippet: "const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';" },
       { file: "App.tsx", snippet: "const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';" },
       { file: "App.tsx", snippet: "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;" },

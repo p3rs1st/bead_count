@@ -58,6 +58,7 @@ const expectedTitles = [
   "busy states disable long-action controls before file selection completes",
   "UI changes persist across reloads and stay account-isolated",
   "key screens pass automated layout quality checks",
+  "empty successful pattern labels unavailable actions as no usage",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;
 

@@ -784,6 +784,7 @@ const expectedUiReportKinds = [
   "pattern-import-report",
   "pattern-rerun-report",
   "failed-pattern-rerun-report",
+  "empty-success-pattern-report",
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",
@@ -1123,6 +1124,7 @@ const expectedWebUiRunTitles = [
   "busy states disable long-action controls before file selection completes",
   "UI changes persist across reloads and stay account-isolated",
   "key screens pass automated layout quality checks",
+  "empty successful pattern labels unavailable actions as no usage",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;
 const expectedCoreSourceSnapshotFiles = [
@@ -1611,7 +1613,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 87,
+  ".json": 89,
   ".log": 8,
   ".md": 6,
   ".pid": 8,

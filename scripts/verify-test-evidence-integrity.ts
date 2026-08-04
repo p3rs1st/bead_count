@@ -40,7 +40,7 @@ const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSig
 const expectedCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 87,
+  ".json": 89,
   ".log": 8,
   ".md": 6,
   ".pid": 8,

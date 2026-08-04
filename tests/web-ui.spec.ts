@@ -226,6 +226,36 @@ const patternActionState = {
   },
 };
 
+const emptyUsagePatternState = {
+  activeAccountId: "acct_empty_usage_pattern",
+  accounts: [
+    { id: "acct_empty_usage_pattern", name: "空用量图纸账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_empty_usage_pattern: {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 12, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [
+        {
+          id: "pattern_empty_usage_success",
+          name: "空用量成功图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "low",
+            note: "识别完成但没有可操作图纸用量。",
+          },
+        },
+      ],
+    },
+  },
+};
+
 const longPatternShortageState = {
   activeAccountId: "acct_long_pattern",
   accounts: [
@@ -4159,6 +4189,45 @@ test("key screens pass automated layout quality checks", async ({ page }, testIn
   );
   expect(consoleErrors).toEqual([]);
   expect(issues).toEqual([]);
+});
+
+test("empty successful pattern labels unavailable actions as no usage", async ({ page }, testInfo) => {
+  await seedPageState(page, emptyUsagePatternState);
+
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("空用量成功图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 0 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：全部 · 1 张 · 总用量 0 个");
+  await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选无可制作图纸");
+  await expect(patternActionButton(page, "空用量成功图纸", "明细")).toHaveAttribute("aria-disabled", "true");
+  await expect(patternActionButton(page, "空用量成功图纸", "明细")).toHaveAttribute("aria-label", "空用量成功图纸 明细，无明细");
+  await expect(patternActionButton(page, "空用量成功图纸", "明细")).toContainText("无明细");
+  await expect(patternActionButton(page, "空用量成功图纸", "扣减")).toHaveAttribute("aria-disabled", "true");
+  await expect(patternActionButton(page, "空用量成功图纸", "扣减")).toHaveAttribute("aria-label", "空用量成功图纸 扣减，无用量");
+  await expect(patternActionButton(page, "空用量成功图纸", "扣减")).toContainText("无用量");
+  await expect(patternActionButton(page, "空用量成功图纸", "导出")).toHaveAttribute("aria-disabled", "true");
+  await expect(patternActionButton(page, "空用量成功图纸", "导出")).toHaveAttribute("aria-label", "空用量成功图纸 导出，无用量");
+  await expect(patternActionButton(page, "空用量成功图纸", "导出")).toContainText("无用量");
+  await patternActionButton(page, "空用量成功图纸", "扣减").click({ force: true });
+  await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
+  await patternActionButton(page, "空用量成功图纸", "明细").click({ force: true });
+  await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-empty-success-pattern-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "successful pattern with zero usage is shown as recognized but unavailable",
+        "empty successful pattern detail action labels the missing detail reason",
+        "empty successful pattern deduct action labels no usable pattern usage",
+        "empty successful pattern export action labels no usable pattern usage",
+        "empty successful pattern deduct action stays disabled and does not open the deduct dialog",
+        "empty successful pattern detail action stays disabled and does not open the detail dialog",
+      ],
+    }, null, 2)}\n`,
+  );
 });
 
 test("pattern deduct, rollback, force deduct, and delete work from UI controls", async ({ page }, testInfo) => {
