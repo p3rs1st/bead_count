@@ -295,7 +295,6 @@ const sessionCommands = [
     purpose: "Run prepare, interactive capture, and guarded finalization in one connected-device session.",
   },
 ] as const;
-
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildAppSourceFingerprint = () => {
@@ -360,6 +359,19 @@ const manualPlanReportGate: ManualPlanReportGate = {
   manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
+const captureFilterConsistency = {
+  filters: captureCommandsReport.script.filters,
+  dryRunCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash ${captureCommandsReport.script.file}`,
+  executionPreflightCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
+  interactiveExecutionCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
+  continuousExecutionCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+  rule:
+    "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
+} as const;
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
 const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
 const nativeFixtureStagingReport = readJson<BlockedNativeReport>("docs/test-cases/native-fixture-staging-report.json");
@@ -552,6 +564,7 @@ const recommendedSequence = [
     deviceEvidenceGate: captureCommandsReport.script.deviceEvidenceGate,
     deviceEvidenceReadyCheck: captureCommandsReport.script.deviceEvidenceReadyCheck,
     filters: captureCommandsReport.script.filters,
+    filterConsistency: captureFilterConsistency,
     captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
     commandCount: captureCommandsReport.commandCount,
     cases,
@@ -619,12 +632,13 @@ const recommendedSession = {
   guardedAllInOneCommand: sessionCommands[5].command,
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",
+  captureFilterConsistency,
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,
   candidateInitialization,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
-    "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
+    "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
 } as const;
 
 const report = {

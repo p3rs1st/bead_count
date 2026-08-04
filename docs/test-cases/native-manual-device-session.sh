@@ -322,6 +322,10 @@ print_plan() {
   echo '    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'
   echo
   echo "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER."
+  echo 'Capture filter consistency rule: Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.'
+  echo 'Filtered dry run example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh'
+  echo 'Filtered preflight example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
+  echo 'Filtered interactive capture example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh'
   echo "Capture provenance checklist:"
   echo '1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.'
   echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'

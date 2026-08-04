@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T08:41:14.126Z",
+  "generatedAt": "2026-08-04T08:59:01.650Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "5db62267644e90a05c2f7e7b57b3a618d776eb86b21e4d058dbd98c44f276c54"
+      "sha256": "90be9144a25ddc4ec9f28d2dcda6edb9a615b5d4446c8e848e3d067fc6f727fd"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,15 +23,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "5e1ab6b3112db2cda3fcb52ec656cfa42af6ad89e392f1d327a9dc15e1597cc8"
+      "sha256": "d31da7c91369a0c5359c83df88fb3ec05dcb9d35238acdaa4a4da59fd933a2c4"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "059a2ecc70a7025e8d7d15273110c7a44e5280c580f6a9fb7d1775480c605e78"
+      "sha256": "0d17335151bf98442e6f0aa59f86c3e4484aee78a7b146bcd765cae423984ab4"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "e53e022e8603d3ed4dea618186d967afe58d2508a14d8cdde4d923ac3eadd651"
+      "sha256": "cd5343fc192fdec315cfb311a06586adb091a85d070d2918b35cc4ddbcb12716"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -243,6 +243,17 @@
       "bash docs/test-cases/native-manual-device-session.sh"
     ],
     "preflightCommand": "npm run test:native-manual-session-preflight",
+    "captureFilterConsistency": {
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
     "captureProvenanceChecklist": [
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -273,7 +284,7 @@
       "requiresRealNativeManualEvidence": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
-    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "resultEntrySummary": {
     "status": "missing_native_manual_evidence",
@@ -540,8 +551,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "5e1ab6b3112db2cda3fcb52ec656cfa42af6ad89e392f1d327a9dc15e1597cc8",
-      "lineCount": 409,
+      "sha256": "d31da7c91369a0c5359c83df88fb3ec05dcb9d35238acdaa4a4da59fd933a2c4",
+      "lineCount": 413,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",

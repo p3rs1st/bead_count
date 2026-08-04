@@ -45,6 +45,14 @@ type NextActionsReport = {
     guardedAllInOneCommand: string;
     dryRunCommands: string[];
     preflightCommand: string;
+    captureFilterConsistency: {
+      filters: string[];
+      dryRunCommand: string;
+      executionPreflightCommand: string;
+      interactiveExecutionCommand: string;
+      continuousExecutionCommand: string;
+      rule: string;
+    };
     captureProvenanceChecklist: string[];
     resultEntryChecklist: {
       command: string;
@@ -612,6 +620,22 @@ assert.deepEqual(
     "6. Run native result readiness before apply; capture output alone is not completion evidence.",
   ],
   "session preflight requires next-actions to expose capture provenance checklist",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.captureFilterConsistency,
+  {
+    filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
+    dryRunCommand: `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash ${captureCommandsReport.script.file}`,
+    executionPreflightCommand:
+      `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
+    interactiveExecutionCommand:
+      `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
+    continuousExecutionCommand:
+      `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+    rule:
+      "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
+  },
+  "session preflight requires next-actions to expose filtered capture command consistency guidance",
 );
 assert(
   /before prepare as a local\/session gate/.test(nextActionsReport.recommendedSession.limitation) &&

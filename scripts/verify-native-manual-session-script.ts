@@ -57,6 +57,14 @@ type NextActionsReport = {
       deviceEvidenceGate: string;
       deviceEvidenceReadyCheck: string;
       filters: string[];
+      filterConsistency: {
+        filters: string[];
+        dryRunCommand: string;
+        executionPreflightCommand: string;
+        interactiveExecutionCommand: string;
+        continuousExecutionCommand: string;
+        rule: string;
+      };
       captureProvenanceChecklist: string[];
       commandCount: number;
       cases: Array<{
@@ -407,6 +415,7 @@ const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
 const candidateInitialization = nextActionsReport.recommendedSequence[3].candidateInitialization;
+const captureFilterConsistency = capturePhase.filterConsistency;
 const deviceReadinessSummary = {
   localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
   onlineDeviceCount: nextActionsReport.currentBlockers.onlineDeviceCount,
@@ -468,6 +477,22 @@ assert.deepEqual(
     "6. Run native result readiness before apply; capture output alone is not completion evidence.",
   ],
   "session script requires next-actions to expose capture provenance checklist",
+);
+assert.deepEqual(
+  captureFilterConsistency,
+  {
+    filters: captureCommandsReport.script.filters,
+    dryRunCommand: `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash ${captureCommandsReport.script.file}`,
+    executionPreflightCommand:
+      `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
+    interactiveExecutionCommand:
+      `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
+    continuousExecutionCommand:
+      `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+    rule:
+      "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
+  },
+  "session script requires next-actions to expose consistent capture-filter command variants",
 );
 const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
 const sessionLines = [
@@ -690,6 +715,10 @@ const sessionLines = [
   ]),
   "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
+  `  echo ${shellQuote(`Capture filter consistency rule: ${captureFilterConsistency.rule}`)}`,
+  `  echo ${shellQuote(`Filtered dry run example: ${captureFilterConsistency.dryRunCommand}`)}`,
+  `  echo ${shellQuote(`Filtered preflight example: ${captureFilterConsistency.executionPreflightCommand}`)}`,
+  `  echo ${shellQuote(`Filtered interactive capture example: ${captureFilterConsistency.interactiveExecutionCommand}`)}`,
   "  echo \"Capture provenance checklist:\"",
   ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
   "}",
@@ -832,6 +861,10 @@ assert(
         dryRun.stdout.includes(`    Candidate apply: ${manualCase.applyCommand}`),
     ) &&
     dryRun.stdout.includes("CAPTURE_CASE_ID") &&
+    dryRun.stdout.includes(`Capture filter consistency rule: ${captureFilterConsistency.rule}`) &&
+    dryRun.stdout.includes(`Filtered dry run example: ${captureFilterConsistency.dryRunCommand}`) &&
+    dryRun.stdout.includes(`Filtered preflight example: ${captureFilterConsistency.executionPreflightCommand}`) &&
+    dryRun.stdout.includes(`Filtered interactive capture example: ${captureFilterConsistency.interactiveExecutionCommand}`) &&
     dryRun.stdout.includes("Capture provenance checklist:") &&
     dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
     dryRun.stdout.includes("Run native result readiness before apply; capture output alone is not completion evidence."),
@@ -1022,6 +1055,7 @@ const report = {
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     resultEntryChecklist,
     candidateInitialization,
+    captureFilterConsistency,
   },
   deviceReadinessSummary,
   resultEntrySummary,

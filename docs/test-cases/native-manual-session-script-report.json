@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T08:41:09.991Z",
+  "generatedAt": "2026-08-04T08:58:52.910Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "da95755b61d3a02470e22aae288756b626f8ab1cc03d1f8f83c67a8b9e0ada3d"
+      "sha256": "69ad50c703810246469e7a7b833aa4f69e58bea2b169140a5c5e5bce145038f4"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "e53e022e8603d3ed4dea618186d967afe58d2508a14d8cdde4d923ac3eadd651"
+      "sha256": "cd5343fc192fdec315cfb311a06586adb091a85d070d2918b35cc4ddbcb12716"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "5e1ab6b3112db2cda3fcb52ec656cfa42af6ad89e392f1d327a9dc15e1597cc8",
-    "lineCount": 409,
+    "sha256": "d31da7c91369a0c5359c83df88fb3ec05dcb9d35238acdaa4a4da59fd933a2c4",
+    "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -124,6 +124,17 @@
       "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
       "report": "docs/test-cases/native-manual-result-candidate-init-report.json",
       "purpose": "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply."
+    },
+    "captureFilterConsistency": {
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
     }
   },
   "deviceReadinessSummary": {
@@ -535,6 +546,10 @@
     "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.",
+    "Capture filter consistency rule: Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
+    "Filtered dry run example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+    "Filtered preflight example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "Filtered interactive capture example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
     "Capture provenance checklist:",
     "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
     "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -554,10 +569,6 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-        "    Result-entry status: missing_evidence_files",
-        "    Candidate checks: blocked_missing_evidence_files",
-        "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "    Evidence paths to list: 31",
         "    Queue artifact paths expected: 24",
         "    Missing capture artifacts: 24",
@@ -595,6 +606,10 @@
         "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
         "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.",
+        "Capture filter consistency rule: Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
+        "Filtered dry run example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+        "Filtered preflight example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "Filtered interactive capture example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "Capture provenance checklist:",
         "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
         "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",

@@ -99,6 +99,14 @@ type NativeManualRecommendedSession = {
   guardedAllInOneCommand: string;
   dryRunCommands: string[];
   preflightCommand: string;
+  captureFilterConsistency: {
+    filters: string[];
+    dryRunCommand: string;
+    executionPreflightCommand: string;
+    interactiveExecutionCommand: string;
+    continuousExecutionCommand: string;
+    rule: string;
+  };
   captureProvenanceChecklist: string[];
   resultEntryChecklist: {
     command: string;
@@ -6930,6 +6938,14 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       deviceEvidenceGate: string;
       deviceEvidenceReadyCheck: string;
       filters: string[];
+      filterConsistency: {
+        filters: string[];
+        dryRunCommand: string;
+        executionPreflightCommand: string;
+        interactiveExecutionCommand: string;
+        continuousExecutionCommand: string;
+        rule: string;
+      };
       captureProvenanceChecklist: string[];
       commandCount: number;
       cases: Array<{
@@ -17230,6 +17246,23 @@ assert.equal(
   "npm run test:native-manual-session-preflight",
   "native manual next-actions session preflight command must remain explicit",
 );
+const expectedNativeManualCaptureFilterConsistency = {
+  filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
+  dryRunCommand: `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash ${nativeManualCaptureCommandsReport.script.file}`,
+  executionPreflightCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${nativeManualCaptureCommandsReport.script.executionPreflightOnlyGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
+  interactiveExecutionCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${nativeManualCaptureCommandsReport.script.perCaptureConfirmationGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
+  continuousExecutionCommand:
+    `CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> ${nativeManualCaptureCommandsReport.script.executionGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
+  rule:
+    "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
+};
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.captureFilterConsistency,
+  expectedNativeManualCaptureFilterConsistency,
+  "native manual next-actions recommended session must expose filtered capture command consistency guidance",
+);
 assert.deepEqual(
   nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
   nativeManualCaptureCommandsReport.script.captureProvenanceChecklist,
@@ -17242,6 +17275,7 @@ assert(
       nativeManualNextActionsReport.recommendedSession.limitation,
     ) &&
     /result-entry checklist is a recording aid only/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
+    /CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
     /does not replace the required native\/manual evidence files/.test(
       nativeManualNextActionsReport.recommendedSession.limitation,
     ) &&
@@ -17335,6 +17369,11 @@ assert.deepEqual(
   nextActionCapturePhase.filters,
   nativeManualCaptureCommandsReport.script.filters,
   "native manual next-actions capture filters must mirror capture helper filters",
+);
+assert.deepEqual(
+  nextActionCapturePhase.filterConsistency,
+  expectedNativeManualCaptureFilterConsistency,
+  "native manual next-actions capture phase must expose filtered capture command consistency guidance",
 );
 assert.deepEqual(
   nextActionCapturePhase.captureProvenanceChecklist,
