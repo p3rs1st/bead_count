@@ -253,6 +253,10 @@ assert(
 assert(appSource.includes('accessibilityLabel={`${pattern.name} 图纸预览图片`}'), "pattern thumbnail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}'), "pattern detail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
+assert(
+  appSource.includes("? `切换到${item.label}页，${summary.accessibilityLabel}，处理中`"),
+  "busy tabs must expose the processing reason in their accessibility labels",
+);
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
   6,
@@ -324,6 +328,7 @@ const report = {
     "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
+    "busy tabs expose processing state in their accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

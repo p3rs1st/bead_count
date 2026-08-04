@@ -874,6 +874,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
   "all TextInput controls expose accessibility labels and state",
   "all pattern images expose image roles and pattern-specific accessibility labels",
+  "busy tabs expose processing state in their accessibility labels",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3075,7 +3076,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 39,
+    sourceCheckCount: 40,
   },
   {
     id: "pattern-import",
@@ -3947,7 +3948,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 168,
+    sourceCheckCount: 171,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
