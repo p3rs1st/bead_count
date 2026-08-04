@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T14:27:51.338Z",
+  "generatedAt": "2026-08-04T14:38:05.998Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9ba824ea88a07944a5601ac4553603d52aa71e2ef16f8ddd863b3f3b148fb9a7"
+      "sha256": "6803d929f3379c662019f3c0244f2e0a0406e9b4192da7f955ea17ae4dfb6769"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ce0c0f8865621d68d3fc0435d88ff140fd4322af5a49f0068cece4c55cda42e1"
+      "sha256": "d78c630f12771413463dba1a00149252d033dfe8dc39828040da7aa1a8ced602"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 148,
+      "checkedCount": 149,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -332,7 +332,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 148,
+      "checkedCount": 149,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1767,6 +1767,7 @@
           "query by MARD",
           "query by MARD shows the exact stock count for the selected color",
           "COCO query through UI",
+          "COCO query fills the paired MARD code for edit and replenishment actions",
           "query result shows low-stock status",
           "query result shows target-reached status without zero replenishment copy",
           "query result updates in a named live region",

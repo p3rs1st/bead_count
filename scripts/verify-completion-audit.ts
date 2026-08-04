@@ -3751,6 +3751,7 @@ const expectedFeatureEntryEvidence = [
       "query by MARD",
       "query by MARD shows the exact stock count for the selected color",
       "COCO query through UI",
+      "COCO query fills the paired MARD code for edit and replenishment actions",
       "query result shows low-stock status",
       "query result shows target-reached status without zero replenishment copy",
       "query result updates in a named live region",
@@ -19891,7 +19892,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "查询指定颜色库存数量",
     evidence: [
-      "tests/web-ui.spec.ts verifies MARD query in the smoke flow, COCO query in the direct-actions flow, query-to-edit handoff, query clear from the result card, and explicit empty-state feedback for an unknown color code",
+      "tests/web-ui.spec.ts verifies MARD query in the smoke flow, COCO query with paired MARD fill in the direct-actions flow, query-to-edit handoff, query clear from the result card, and explicit empty-state feedback for an unknown color code",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-direct-actions-report.json"],

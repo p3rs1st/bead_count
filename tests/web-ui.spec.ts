@@ -2043,6 +2043,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
+  await expect(page.getByRole("textbox", { name: "查询 MARD 色号", exact: true })).toHaveValue("B2");
   await expect(queryResult).toContainText("10");
   await expect(queryResult).toContainText("已达到补货目标 · 当前 10 个");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
@@ -2435,6 +2436,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "new account name input can be cleared after save failure",
         "new account name clear notice confirms cleared pending name",
         "COCO query through UI",
+        "COCO query fills the paired MARD code for edit and replenishment actions",
         "query result shows target-reached status without zero replenishment copy",
         "query result shows low-stock status",
         "query result updates in a named live region",
