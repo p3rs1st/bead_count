@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:14:41.469Z",
+  "generatedAt": "2026-08-04T19:39:27.226Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -20,7 +20,7 @@
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+    "value": "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de",
     "files": [
       "App.tsx",
       "app.json",
@@ -39,7 +39,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "cc8efce9ce9e1758f565c8649123bc6924f9e389441b7d387b4331f5bb32c143",
+      "value": "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de",
       "files": [
         "App.tsx",
         "app.json",
@@ -90,10 +90,10 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{ed96791 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{86a2d0e u0 com.anonymous.bead_count/.MainActivity t86524}"
+      "mCurrentFocus=Window{b20e75c u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{6f055e u0 com.anonymous.bead_count/.MainActivity t86528}"
     ],
-    "pidof": "27441"
+    "pidof": "2667"
   },
   "device": {
     "props": [
@@ -139,7 +139,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 205190,
+    "bytes": 269252,
     "validPng": true,
     "width": 1240,
     "height": 2772
@@ -147,10 +147,10 @@
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 15821,
+    "bytes": 15279,
     "validXml": true,
-    "nodeCount": 46,
-    "textLikeAttributeCount": 34
+    "nodeCount": 44,
+    "textLikeAttributeCount": 28
   },
   "assessment": {
     "deviceEvidenceReady": true,

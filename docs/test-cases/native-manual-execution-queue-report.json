@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:19:13.064Z",
+  "generatedAt": "2026-08-04T19:45:16.284Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -147,8 +147,7 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
@@ -157,7 +156,8 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       }
     ],
     "native-pattern-downloaded-webp": [
@@ -883,11 +883,11 @@
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 1,
-    "notReadyCommandCount": 30,
+    "readyCommandCount": 2,
+    "notReadyCommandCount": 29,
     "expectedArtifactCount": 222,
-    "presentArtifactCount": 7,
-    "missingArtifactCount": 215,
+    "presentArtifactCount": 14,
+    "missingArtifactCount": 208,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -992,8 +992,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
@@ -1002,17 +1001,18 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 1,
-        "notReadyCommandCount": 1,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
-        "presentArtifactCount": 7,
-        "missingArtifactCount": 7,
-        "allCommandsReady": false
+        "presentArtifactCount": 14,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -3229,7 +3229,7 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2175,
+    "lineCount": 2168,
     "caseCount": 8,
     "missingEvidence": 223,
     "missingRequiredEvidence": 54,
@@ -3237,8 +3237,8 @@
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 1,
-    "captureManifestMissingArtifactCount": 215
+    "captureManifestReadyCommandCount": 2,
+    "captureManifestMissingArtifactCount": 208
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -3405,8 +3405,7 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
@@ -3415,17 +3414,18 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 1,
-        "notReadyCommandCount": 1,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
-        "presentArtifactCount": 7,
-        "missingArtifactCount": 7,
-        "allCommandsReady": false
+        "presentArtifactCount": 14,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",

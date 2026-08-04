@@ -10,8 +10,8 @@ Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
-Capture manifest ready commands: 1/31
-Capture manifest missing artifacts: 215
+Capture manifest ready commands: 2/31
+Capture manifest missing artifacts: 208
 Native rerun gate: native_target_signal_available
 Repeat blocked native attempts: true
 Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
@@ -34,13 +34,13 @@ Acceptable new native target signals:
    - Missing R prompts: 4
    - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
-   - Capture manifest: 1/2 ready, 7 missing artifacts
+   - Capture manifest: 2/2 ready, 0 missing artifacts
    - Capture commands:
      - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
      - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
    - Capture artifact status:
      - busy: ready (0 missing artifacts)
-     - detail: missing (7 missing artifacts)
+     - detail: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -1037,7 +1037,7 @@ Each capture command below lists the evidence files the helper should create. Us
   - Missing artifacts: none
 - Command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
   - Label: detail
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
@@ -1046,14 +1046,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
+  - Missing artifacts: none
 
 ### native-pattern-downloaded-webp
 
@@ -1650,8 +1643,8 @@ Fixture files:
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 Missing evidence: 8
-Capture manifest ready: 1/2
-Capture manifest missing artifacts: 7
+Capture manifest ready: 2/2
+Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
