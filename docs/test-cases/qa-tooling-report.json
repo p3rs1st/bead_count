@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T12:52:37.501Z",
+  "generatedAt": "2026-08-04T13:02:39.966Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-qa-tooling.ts",
-      "sha256": "93036313cc7f84550505472252ec24ecddc269b109532143a0698233adb74708"
+      "sha256": "7291c53da2e69fcda5c6925c15e70ff7b47f1fe8c7e3120c2183f543c19bfd44"
     },
     {
       "file": "package.json",
@@ -32,6 +32,10 @@
   },
   "aitest": {
     "available": false,
+    "unavailableReasons": [
+      "help_returned_generic_bytedcli",
+      "skill_list_rejected_aitest"
+    ],
     "helpReturnedGenericBytedcli": true,
     "skillListRejectedAitest": true,
     "expectedWorkflow": [
@@ -91,6 +95,14 @@
         ]
       }
     }
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "executesProductTestCases": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "substitutesForManualNativeEvidence": false,
+    "reason": "QA tooling discovery only records whether bytedcli aitest can be used; it cannot satisfy Web, native/manual, visual, gesture, or responsiveness completion evidence."
   },
   "limitation": "This report only records local QA tooling availability. It does not execute product test cases, native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence."
 }

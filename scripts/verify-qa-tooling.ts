@@ -12,6 +12,8 @@ type CommandProbe = {
   stderrTail: string[];
 };
 
+type AitestUnavailableReason = "bytedcli_missing" | "help_returned_generic_bytedcli" | "skill_list_rejected_aitest";
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "qa-tooling-report.json");
 const sourceSnapshotPaths = ["scripts/verify-qa-tooling.ts", "package.json", "docs/verification.md"] as const;
@@ -95,10 +97,19 @@ const skillListRejectedAitest = aitestSkillListProbe.exitCode !== 0 && /Unknown 
 const aitestCommandAvailable =
   bytedcliAvailable && bytedcliHelpProbe.exitCode === 0 && !helpReturnedGenericBytedcli && aitestSkillListProbe.exitCode === 0;
 const status = aitestCommandAvailable ? "aitest_available" : "aitest_unavailable";
+const unavailableReasons: AitestUnavailableReason[] = [
+  ...(bytedcliAvailable ? [] : (["bytedcli_missing"] satisfies AitestUnavailableReason[])),
+  ...(helpReturnedGenericBytedcli ? (["help_returned_generic_bytedcli"] satisfies AitestUnavailableReason[]) : []),
+  ...(skillListRejectedAitest ? (["skill_list_rejected_aitest"] satisfies AitestUnavailableReason[]) : []),
+];
 
 assert(
   !bytedcliAvailable || aitestCommandAvailable || helpReturnedGenericBytedcli || skillListRejectedAitest,
   "QA tooling probe must classify aitest availability from command output",
+);
+assert(
+  (aitestCommandAvailable && unavailableReasons.length === 0) || (!aitestCommandAvailable && unavailableReasons.length > 0),
+  "QA tooling report must expose structured aitest unavailable reasons whenever aitest cannot be used",
 );
 
 const report = {
@@ -114,6 +125,7 @@ const report = {
   },
   aitest: {
     available: aitestCommandAvailable,
+    unavailableReasons,
     helpReturnedGenericBytedcli,
     skillListRejectedAitest,
     expectedWorkflow: ["bytedcli aitest --help", "bytedcli aitest skill list"],
@@ -121,6 +133,15 @@ const report = {
       help: bytedcliHelpProbe,
       skillList: aitestSkillListProbe,
     },
+  },
+  completionBoundary: {
+    isCompletionEvidence: false,
+    executesProductTestCases: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    substitutesForManualNativeEvidence: false,
+    reason:
+      "QA tooling discovery only records whether bytedcli aitest can be used; it cannot satisfy Web, native/manual, visual, gesture, or responsiveness completion evidence.",
   },
   limitation:
     "This report only records local QA tooling availability. It does not execute product test cases, native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",

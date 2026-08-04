@@ -278,6 +278,7 @@ type QaToolingReport = {
   };
   aitest: {
     available: boolean;
+    unavailableReasons: Array<"bytedcli_missing" | "help_returned_generic_bytedcli" | "skill_list_rejected_aitest">;
     helpReturnedGenericBytedcli: boolean;
     skillListRejectedAitest: boolean;
     expectedWorkflow: string[];
@@ -295,6 +296,14 @@ type QaToolingReport = {
         stderrTail: string[];
       };
     };
+  };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    executesProductTestCases: boolean;
+    connectsToDevice: boolean;
+    collectsNativeEvidence: boolean;
+    substitutesForManualNativeEvidence: boolean;
+    reason: string;
   };
   limitation: string;
 };
@@ -7783,6 +7792,11 @@ assert.deepEqual(
 );
 assert.equal(qaToolingReport.aitest.available, false, "QA tooling report must preserve current aitest unavailability");
 assert.equal(qaToolingReport.status, "aitest_unavailable", "QA tooling report status changed unexpectedly");
+assert.deepEqual(
+  qaToolingReport.aitest.unavailableReasons,
+  ["help_returned_generic_bytedcli", "skill_list_rejected_aitest"],
+  "QA tooling report must expose structured reasons for current aitest unavailability",
+);
 assert.equal(
   qaToolingReport.aitest.helpReturnedGenericBytedcli,
   true,
@@ -7797,6 +7811,19 @@ assert(
   /does not execute product test cases/.test(qaToolingReport.limitation) &&
     /must not be treated as completion evidence/.test(qaToolingReport.limitation),
   "QA tooling limitation must keep its evidence boundary explicit",
+);
+assert.deepEqual(
+  qaToolingReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    executesProductTestCases: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    substitutesForManualNativeEvidence: false,
+    reason:
+      "QA tooling discovery only records whether bytedcli aitest can be used; it cannot satisfy Web, native/manual, visual, gesture, or responsiveness completion evidence.",
+  },
+  "QA tooling completion boundary must prevent availability discovery from being treated as product evidence",
 );
 const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
 assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");
@@ -25966,8 +25993,10 @@ const report = {
       bytedcliAvailable: qaToolingReport.bytedcli.available,
       bytedcliPathSource: qaToolingReport.bytedcli.pathSource,
       aitestAvailable: qaToolingReport.aitest.available,
+      aitestUnavailableReasons: qaToolingReport.aitest.unavailableReasons,
       helpReturnedGenericBytedcli: qaToolingReport.aitest.helpReturnedGenericBytedcli,
       skillListRejectedAitest: qaToolingReport.aitest.skillListRejectedAitest,
+      completionBoundary: qaToolingReport.completionBoundary,
       limitation: qaToolingReport.limitation,
     },
     recognitionResponsiveness: {
