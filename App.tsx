@@ -1958,6 +1958,7 @@ export default function App() {
       const canDeduct = canDeductPattern(pattern);
       const canRollback = canRollbackPattern(pattern);
       const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
+      const patternUnavailableReasonText = !canInspect && pattern.recognitionStatus === 'success' ? patternUnavailableReason(pattern) : '';
       const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';
       const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';
       const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';
@@ -1993,6 +1994,7 @@ export default function App() {
         patternRollbackAccessibilityLabel,
         patternExportAccessibilityLabel,
         patternDeleteAccessibilityLabel,
+        patternUnavailableReasonText,
         isInspectDisabled: !canInspect || isBusy,
         isZoomDisabled: !pattern.imageUri || isBusy,
         isRerunRecognitionDisabled: !canRerunRecognition || isBusy,
@@ -5169,6 +5171,7 @@ export default function App() {
                     patternRollbackAccessibilityLabel,
                     patternExportAccessibilityLabel,
                     patternDeleteAccessibilityLabel,
+                    patternUnavailableReasonText,
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
@@ -5215,6 +5218,11 @@ export default function App() {
                             minimumFontScale={0.75}
                           >
                             {deductedSummaryText}
+                          </Text>
+                        ) : null}
+                        {patternUnavailableReasonText ? (
+                          <Text style={styles.patternUnavailableText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                            {patternUnavailableReasonText}
                           </Text>
                         ) : null}
                         {pattern.recognitionStatus === 'recognizing' ? (
@@ -7657,6 +7665,13 @@ const styles = StyleSheet.create({
   patternProgressText: {
     marginTop: 6,
     color: '#1565C0',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
+  },
+  patternUnavailableText: {
+    marginTop: 6,
+    color: '#687684',
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 17,

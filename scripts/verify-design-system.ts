@@ -76,7 +76,7 @@ const expectedRadius = {
   max: 8,
 } as const;
 const expectedTypography = {
-  count: 88,
+  count: 89,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,
@@ -269,6 +269,7 @@ const requiredStyleSnippets = [
       "style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                {selectedPatternStatusText}",
       "style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
       "style={styles.patternDeductedSummaryText}\n                            accessibilityLabel={`${pattern.name} 已扣影响摘要`}\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
+      "style={styles.patternUnavailableText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.patternProgressText}\n                            accessibilityLabel={`${pattern.name} 正在识别色号用量`}\n                            accessibilityLiveRegion=\"polite\"\n                            numberOfLines={2}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
       "style={styles.patternErrorText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={[styles.compactSecondaryButtonText, isPatternNameClearDisabled && styles.disabledButtonText]}\n                  numberOfLines={1}\n                  adjustsFontSizeToFit\n                  minimumFontScale={0.75}",

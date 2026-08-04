@@ -535,6 +535,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "empty-success-pattern-report": [
     "successful pattern with zero usage is shown as recognized but unavailable",
+    "empty successful pattern card explains that no actionable usage was recognized",
     "empty successful pattern detail action labels the missing detail reason",
     "empty successful pattern deduct action labels no usable pattern usage",
     "empty successful pattern export action labels no usable pattern usage",

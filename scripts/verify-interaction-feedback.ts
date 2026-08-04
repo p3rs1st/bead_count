@@ -1518,6 +1518,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternTotal = await totalPatternsBeadsResponsive([pattern]);" },
       { file: "App.tsx", snippet: "notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`);" },
       { file: "App.tsx", snippet: "await runBusy('保存图纸', async () =>" },
+      { file: "App.tsx", snippet: "const patternUnavailableReasonText = !canInspect && pattern.recognitionStatus === 'success' ? patternUnavailableReason(pattern) : '';" },
       { file: "App.tsx", snippet: "const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';" },
       { file: "App.tsx", snippet: "const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';" },
       { file: "App.tsx", snippet: "const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';" },

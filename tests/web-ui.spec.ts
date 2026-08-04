@@ -4198,6 +4198,7 @@ test("empty successful pattern labels unavailable actions as no usage", async ({
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("空用量成功图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 0 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("该图纸还没有识别到可操作的用量。", { exact: true })).toBeVisible();
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：全部 · 1 张 · 总用量 0 个");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选无可制作图纸");
   await expect(patternActionButton(page, "空用量成功图纸", "明细")).toHaveAttribute("aria-disabled", "true");
@@ -4220,6 +4221,7 @@ test("empty successful pattern labels unavailable actions as no usage", async ({
       project: testInfo.project.name,
       checked: [
         "successful pattern with zero usage is shown as recognized but unavailable",
+        "empty successful pattern card explains that no actionable usage was recognized",
         "empty successful pattern detail action labels the missing detail reason",
         "empty successful pattern deduct action labels no usable pattern usage",
         "empty successful pattern export action labels no usable pattern usage",

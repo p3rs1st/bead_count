@@ -4021,7 +4021,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 255,
+    sourceCheckCount: 256,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 122,
@@ -4794,7 +4794,7 @@ const expectedDesignSystemRadius = {
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 88,
+  count: 89,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,
