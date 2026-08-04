@@ -2040,6 +2040,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
+  "every result entry includes label-level capture manifest rows with exact expected, present, and missing artifact paths",
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry names the completion blockers covered when the native/manual case passes",
   "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
@@ -7147,6 +7148,17 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     requiredOutcomeNotes: string[];
     evidenceToList: string[];
     queueArtifactEvidence: string[];
+    captureManifestRows: Array<{
+      command: string;
+      label: string;
+      ready: boolean;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      expectedArtifactCount: number;
+      presentArtifactCount: number;
+      missingArtifactCount: number;
+    }>;
     notesReviewGuardrails: string[];
   }>;
   assertions: string[];
@@ -17864,6 +17876,32 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
   assert.equal(manualCase.nextCaptureCommand, queueCase.nextCaptureCommand, `${manualCase.id} next capture command mismatch`);
   assert.deepEqual(manualCase.captureCommands, queueCase.allCaptureCommands, `${manualCase.id} capture command list mismatch`);
   assert.deepEqual(manualCase.captureCommands, nextActionCase.allCaptureCommands, `${manualCase.id} next-actions command list mismatch`);
+  const expectedCaptureManifestRows = queueCase.captureEvidenceManifest.map((entry) => ({
+    command: entry.command,
+    label: entry.label,
+    ready: entry.ready,
+    expectedArtifacts: entry.expectedArtifacts,
+    presentArtifacts: entry.presentArtifacts,
+    missingArtifacts: entry.missingArtifacts,
+    expectedArtifactCount: entry.expectedArtifacts.length,
+    presentArtifactCount: entry.presentArtifacts.length,
+    missingArtifactCount: entry.missingArtifacts.length,
+  }));
+  assert.deepEqual(
+    manualCase.captureManifestRows,
+    expectedCaptureManifestRows,
+    `${manualCase.id} result-entry label capture manifest rows must mirror execution queue manifest`,
+  );
+  assert.deepEqual(
+    manualCase.captureManifestRows.map((entry) => entry.command),
+    manualCase.captureCommands,
+    `${manualCase.id} result-entry label capture manifest rows must preserve capture command order`,
+  );
+  assert.deepEqual(
+    manualCase.captureManifestRows.flatMap((entry) => entry.expectedArtifacts),
+    manualCase.queueArtifactEvidence,
+    `${manualCase.id} result-entry label capture manifest rows must cover every queue artifact evidence path`,
+  );
   assert.equal(
     manualCase.candidateCheckStatus,
     "blocked_missing_evidence_files",
@@ -17917,8 +17955,15 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
       manualCase.completionBlockersCoveredWhenPassed.every((requirement) =>
         nativeManualResultEntryChecklistText.includes(`\`${requirement}\``),
       ) &&
+      nativeManualResultEntryChecklistText.includes("Capture manifest rows:") &&
+      manualCase.captureManifestRows.every((entry) =>
+        [
+          `- ${entry.label}: ready=${String(entry.ready)}, missing=${entry.missingArtifactCount}/${entry.expectedArtifactCount}, command=\`${entry.command}\``,
+          ...entry.missingArtifacts.map((artifact) => `  - missing: ${artifact}`),
+        ].every((value) => nativeManualResultEntryChecklistText.includes(value)),
+      ) &&
       manualCase.notesReviewGuardrails.every((guardrail) => nativeManualResultEntryChecklistText.includes(guardrail)),
-    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, candidate blocked reason, completion blockers, and notes review guardrails`,
+    `${manualCase.id} result-entry markdown must include case heading, next command, canonical notes, candidate blocked reason, completion blockers, capture manifest rows, and notes review guardrails`,
   );
 }
 assert(
@@ -22271,6 +22316,16 @@ for (const artifactCoverage of nativeManualArtifactCoverageAudit.cases) {
     manualCase.queueArtifactEvidence,
     expectedCaptureArtifacts,
     `${artifactCoverage.caseId} artifact coverage result-entry queue artifacts must match capture manifest`,
+  );
+  assert.deepEqual(
+    manualCase.captureManifestRows.flatMap((entry) => entry.expectedArtifacts),
+    expectedCaptureArtifacts,
+    `${artifactCoverage.caseId} artifact coverage result-entry capture manifest rows must match expected capture artifacts`,
+  );
+  assert.deepEqual(
+    manualCase.captureManifestRows.flatMap((entry) => entry.missingArtifacts),
+    missingCaptureArtifacts,
+    `${artifactCoverage.caseId} artifact coverage result-entry capture manifest rows must match missing capture artifacts`,
   );
   assert.deepEqual(
     skeletonCase.evidence,

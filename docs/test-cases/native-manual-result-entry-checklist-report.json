@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T10:00:05.332Z",
+  "generatedAt": "2026-08-04T10:08:54.792Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "c4eca6b8e63c20379b55530f0104a9254c804453ed398e88d3fda33bced6acdf"
+      "sha256": "e1be79d72bdf7a18861fb9da2a38c2dd07a966cfc19103263e6c9e4da1b4b955"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "b9980e6d298dd14dde3abf26f62ca10dd7fc45e24884eed6a0e335b95bae41ed"
+      "sha256": "7e2d76cfde9709f045ad76b095ca2a072d1316f8c236bb0255dc3a288d35aa34"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "85ccc4047e2de071cdcb0f958a40c0c605189a36741fa567ff46b2e98820660f"
+      "sha256": "4e9f941ce80b715a121398bf3e7f13a00c5754a471ade54292880dcb7f1c95a3"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "754c70ba342acde74404e575c8334eb93d95bca4ded394d96220820a9cea3fbd"
+      "sha256": "753f6d61e02df9f9e74de6b0d37850ae8c1ea391ed3a8e53155619c9c30a5455"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,15 +47,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "894f6e011c9050ae9664978ac82e4e5372e84ee7fb1692b16e318e7896b07929"
+      "sha256": "fe9897717b2033cb3797cccb06d6d2bee7d6a11eb9172e6adc1e9bf3eaa1aa74"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "2365050d97cc2f48bb22b3a0de5cf58dd8b4060ff4b7b641f68d1f15f252f00f"
+      "sha256": "e2c41f410052dc430819ed605883df4b5a17b52f8b1fdd5af1e123f05f388dfd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "a8d1919bce95a14058813aedfc3b84977d92e0553686ecec72fef3119488976e"
+      "sha256": "865e780a9e462e87c8857ecec87c42801c5372a9ebeb19990c79dfaa65509739"
     }
   ],
   "passed": true,
@@ -530,6 +530,62 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
       ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "label": "busy",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+          "label": "detail",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        }
+      ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt only after real-device execution, then replace every TODO.",
         "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
@@ -654,6 +710,62 @@
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
+      ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "label": "picker",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
+          "label": "result",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        }
       ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt only after real-device execution, then replace every TODO.",
@@ -819,6 +931,116 @@
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
+      ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "label": "before",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-before.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-before.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+          "label": "after-main",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+          "label": "filtered-rows",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
+          "label": "empty-failure",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        }
       ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt only after real-device execution, then replace every TODO.",
@@ -1083,6 +1305,251 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
       ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "label": "before",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-before.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-before.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+          "label": "after",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-after.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-after.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+          "label": "missing-image-warning",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+          "label": "dirty-sanitized",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+          "label": "invalid-nonzip",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+          "label": "corrupt-manifest",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+          "label": "missing-manifest",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+          "label": "incompatible-version",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+          "label": "incomplete-failure",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        }
+      ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt only after real-device execution, then replace every TODO.",
         "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
@@ -1241,6 +1708,116 @@
         "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
         "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
       ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "label": "inventory-share-sheet",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+          "label": "backup-share-sheet",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+          "label": "pattern-share-sheet",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
+          "label": "completion",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        }
+      ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt only after real-device execution, then replace every TODO.",
         "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
@@ -1389,6 +1966,95 @@
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
+      ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "label": "recognition",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
+          ],
+          "expectedArtifactCount": 8,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 8
+        },
+        {
+          "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+          "label": "backup-import",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
+          ],
+          "expectedArtifactCount": 8,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 8
+        },
+        {
+          "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+          "label": "backup-export",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
+          ],
+          "expectedArtifactCount": 8,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 8
+        }
       ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt only after real-device execution, then replace every TODO.",
@@ -1547,6 +2213,116 @@
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
       ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "label": "viewer-open",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+          "label": "pinch-zoomed",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+          "label": "dragged-zoomed",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
+          "label": "viewer-closed",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        }
+      ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt only after real-device execution, then replace every TODO.",
         "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
@@ -1695,6 +2471,93 @@
         "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
         "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
       ],
+      "captureManifestRows": [
+        {
+          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+          "label": "native-visual-review-inventory",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+          "label": "native-visual-review-pattern-detail",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 7,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 7
+        },
+        {
+          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+          "label": "native-visual-review-account-export",
+          "ready": false,
+          "expectedArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
+          ],
+          "presentArtifacts": [],
+          "missingArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
+          ],
+          "expectedArtifactCount": 9,
+          "presentArtifactCount": 0,
+          "missingArtifactCount": 9
+        }
+      ],
       "notesReviewGuardrails": [
         "Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt only after real-device execution, then replace every TODO.",
         "The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.",
@@ -1715,6 +2578,7 @@
     "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
     "every candidate skeleton result still contains TODO placeholders and pending status",
     "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
+    "every result entry includes label-level capture manifest rows with exact expected, present, and missing artifact paths",
     "every capture command remains represented in both next-actions and result-entry guidance",
     "every result entry names the completion blockers covered when the native/manual case passes",
     "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",

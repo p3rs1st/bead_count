@@ -250,6 +250,26 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
 
+Capture manifest rows:
+- busy: ready=false, missing=7/7, command=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
+  - present: none
+- detail: ready=false, missing=7/7, command=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
+  - present: none
+
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt only after real-device execution, then replace every TODO.
 - The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
@@ -345,6 +365,26 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+
+Capture manifest rows:
+- picker: ready=false, missing=7/7, command=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+  - present: none
+- result: ready=false, missing=7/7, command=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+  - present: none
 
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt only after real-device execution, then replace every TODO.
@@ -468,6 +508,44 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
 - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+
+Capture manifest rows:
+- before: ready=false, missing=7/7, command=`CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before.png
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+  - present: none
+- after-main: ready=false, missing=7/7, command=`CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+  - present: none
+- filtered-rows: ready=false, missing=7/7, command=`CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+  - present: none
+- empty-failure: ready=false, missing=7/7, command=`CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+  - present: none
 
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt only after real-device execution, then replace every TODO.
@@ -654,6 +732,89 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
 - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 
+Capture manifest rows:
+- before: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
+  - present: none
+- after: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
+  - present: none
+- missing-image-warning: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
+  - present: none
+- dirty-sanitized: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
+  - present: none
+- invalid-nonzip: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
+  - present: none
+- corrupt-manifest: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
+  - present: none
+- missing-manifest: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
+  - present: none
+- incompatible-version: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
+  - present: none
+- incomplete-failure: ready=false, missing=7/7, command=`CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
+  - present: none
+
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt only after real-device execution, then replace every TODO.
 - The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
@@ -769,6 +930,44 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
 - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
 
+Capture manifest rows:
+- inventory-share-sheet: ready=false, missing=7/7, command=`CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
+  - present: none
+- backup-share-sheet: ready=false, missing=7/7, command=`CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
+  - present: none
+- pattern-share-sheet: ready=false, missing=7/7, command=`CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
+  - present: none
+- completion: ready=false, missing=7/7, command=`CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
+  - present: none
+
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt only after real-device execution, then replace every TODO.
 - The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
@@ -878,6 +1077,38 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+
+Capture manifest rows:
+- recognition: ready=false, missing=8/8, command=`CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+  - present: none
+- backup-import: ready=false, missing=8/8, command=`CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+  - present: none
+- backup-export: ready=false, missing=8/8, command=`CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+  - present: none
 
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt only after real-device execution, then replace every TODO.
@@ -993,6 +1224,44 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
 - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 
+Capture manifest rows:
+- viewer-open: ready=false, missing=7/7, command=`CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
+  - present: none
+- pinch-zoomed: ready=false, missing=7/7, command=`CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
+  - present: none
+- dragged-zoomed: ready=false, missing=7/7, command=`CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
+  - present: none
+- viewer-closed: ready=false, missing=7/7, command=`CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
+  - present: none
+
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt only after real-device execution, then replace every TODO.
 - The canonical notes file must include exactly one Evidence reviewed summary with concrete observations, not placeholder text.
@@ -1100,6 +1369,37 @@ Queue artifact evidence:
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
 - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+
+Capture manifest rows:
+- native-visual-review-inventory: ready=false, missing=7/7, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+  - present: none
+- native-visual-review-pattern-detail: ready=false, missing=7/7, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+  - present: none
+- native-visual-review-account-export: ready=false, missing=9/9, command=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+  - missing: docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+  - present: none
 
 Notes review guardrails:
 - Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt only after real-device execution, then replace every TODO.

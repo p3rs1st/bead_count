@@ -277,6 +277,7 @@ const assertions = [
   "every result entry requires tester, execution time, environment, evidence, commands, checklists, outcome notes, and observations updates",
   "every candidate skeleton result still contains TODO placeholders and pending status",
   "every candidate evidence list includes the canonical notes file and every queue artifact evidence file",
+  "every result entry includes label-level capture manifest rows with exact expected, present, and missing artifact paths",
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry names the completion blockers covered when the native/manual case passes",
   "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
@@ -541,6 +542,27 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     "Candidate captureCommands must match the queue commands exactly before running readiness.",
     `Run ${manualCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.`,
   ];
+  const captureManifestRows = manualCase.captureEvidenceManifest.map((entry) => ({
+    command: entry.command,
+    label: entry.label,
+    ready: entry.ready,
+    expectedArtifacts: entry.expectedArtifacts,
+    presentArtifacts: entry.presentArtifacts,
+    missingArtifacts: entry.missingArtifacts,
+    expectedArtifactCount: entry.expectedArtifacts.length,
+    presentArtifactCount: entry.presentArtifacts.length,
+    missingArtifactCount: entry.missingArtifacts.length,
+  }));
+  assert.deepEqual(
+    captureManifestRows.map((entry) => entry.command),
+    manualCase.allCaptureCommands,
+    `${manualCase.id} result-entry capture manifest rows must preserve capture command order`,
+  );
+  assert.deepEqual(
+    captureManifestRows.flatMap((entry) => entry.expectedArtifacts),
+    manualCase.resultEntry.queueArtifactEvidence,
+    `${manualCase.id} result-entry capture manifest rows must cover every queue artifact evidence path`,
+  );
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -574,6 +596,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     requiredOutcomeNotes: manualCase.requiredOutcomeNotes,
     evidenceToList: manualCase.resultEntry.evidenceToList,
     queueArtifactEvidence: manualCase.resultEntry.queueArtifactEvidence,
+    captureManifestRows,
     notesReviewGuardrails,
   };
 });
@@ -847,6 +870,15 @@ const markdownLines = [
     "",
     "Queue artifact evidence:",
     ...manualCase.queueArtifactEvidence.map((artifact) => `- ${artifact}`),
+    "",
+    "Capture manifest rows:",
+    ...manualCase.captureManifestRows.flatMap((entry) => [
+      `- ${entry.label}: ready=${String(entry.ready)}, missing=${entry.missingArtifactCount}/${entry.expectedArtifactCount}, command=\`${entry.command}\``,
+      ...entry.missingArtifacts.map((artifact) => `  - missing: ${artifact}`),
+      ...(entry.presentArtifacts.length > 0
+        ? entry.presentArtifacts.map((artifact) => `  - present: ${artifact}`)
+        : ["  - present: none"]),
+    ]),
     "",
     "Notes review guardrails:",
     ...manualCase.notesReviewGuardrails.map((guardrail) => `- ${guardrail}`),
