@@ -902,6 +902,12 @@ const runFileChecks = async () => {
   ];
   const forcedDeductDeltas = buildPatternDeductDeltas(shortagePattern, shortageInventory, true);
   const responsiveForcedDeductDeltas = await buildPatternDeductDeltasResponsive(shortagePattern, shortageInventory, true);
+  const forcedRollbackDeltas = patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas });
+  const responsiveForcedRollbackDeltas = await patternRollbackDeltasResponsive({
+    ...shortagePattern,
+    status: "deducted",
+    deductedDeltas: forcedDeductDeltas,
+  });
   assert.deepEqual(
     forcedDeductDeltas,
     [{ mard: "C5", coco: "H07", delta: -6 }],
@@ -913,13 +919,13 @@ const runFileChecks = async () => {
     "responsive forced pattern deduct delta builder preserves the synchronous result",
   );
   assert.deepEqual(
-    patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
+    forcedRollbackDeltas,
     [{ mard: "C5", coco: "H07", delta: 6 }],
     "forced pattern rollback restores only the actual deducted inventory",
   );
   assert.deepEqual(
-    await patternRollbackDeltasResponsive({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
-    patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
+    responsiveForcedRollbackDeltas,
+    forcedRollbackDeltas,
     "responsive forced pattern rollback preserves the synchronous result",
   );
 
@@ -1191,7 +1197,10 @@ const runFileChecks = async () => {
         color: patternRows[0].color,
       },
       patternDeltaSortOrder,
+      forcedDeductDeltas,
+      forcedRollbackDeltas,
       responsiveForcedDeductMatches: JSON.stringify(responsiveForcedDeductDeltas) === JSON.stringify(forcedDeductDeltas),
+      responsiveForcedRollbackMatches: JSON.stringify(responsiveForcedRollbackDeltas) === JSON.stringify(forcedRollbackDeltas),
     },
     parsedExcelDeltas: parsedDeltas,
     backup: {

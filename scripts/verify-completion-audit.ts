@@ -4358,7 +4358,10 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       rowOrder: string[];
       firstRow: { mard: string; coco: string; count: number; color: string };
       patternDeltaSortOrder: string[];
+      forcedDeductDeltas: Array<{ mard: string; coco: string; delta: number }>;
+      forcedRollbackDeltas: Array<{ mard: string; coco: string; delta: number }>;
       responsiveForcedDeductMatches: boolean;
+      responsiveForcedRollbackMatches: boolean;
     };
     backup: {
       schema: string;
@@ -8125,7 +8128,10 @@ assert.deepEqual(
     rowOrder: ["B2", "F2"],
     firstRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" },
     patternDeltaSortOrder: ["B2", "F2"],
+    forcedDeductDeltas: [{ mard: "C5", coco: "H07", delta: -6 }],
+    forcedRollbackDeltas: [{ mard: "C5", coco: "H07", delta: 6 }],
     responsiveForcedDeductMatches: true,
+    responsiveForcedRollbackMatches: true,
   },
   "core pattern workbook result changed unexpectedly",
 );
