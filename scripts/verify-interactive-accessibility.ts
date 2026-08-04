@@ -257,6 +257,11 @@ assert(
   appSource.includes("? `切换到${item.label}页，${summary.accessibilityLabel}，处理中`"),
   "busy tabs must expose the processing reason in their accessibility labels",
 );
+assert(
+  appSource.includes("const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';") &&
+    appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}"),
+  "busy notice close button must expose the processing reason in its accessibility label",
+);
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
   6,
@@ -329,6 +334,7 @@ const report = {
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "busy tabs expose processing state in their accessibility labels",
+    "busy notice close button exposes processing state in its accessibility label",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

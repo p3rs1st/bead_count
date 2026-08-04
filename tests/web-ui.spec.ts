@@ -3737,9 +3737,11 @@ test("busy states disable long-action controls before file selection completes",
   await expect(getPatternSearchClearButton(page)).toContainText("处理中");
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternImportButton).toContainText("选择中");
-  await expect(page.getByLabel("关闭操作通知")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("关闭操作通知")).toContainText("处理中");
-  await page.getByLabel("关闭操作通知").click({ force: true });
+  const busyNoticeCloseButton = page.getByLabel(/^关闭操作通知/);
+  await expect(busyNoticeCloseButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyNoticeCloseButton).toHaveAttribute("aria-label", "关闭操作通知，处理中");
+  await expect(busyNoticeCloseButton).toContainText("处理中");
+  await busyNoticeCloseButton.click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
   await expect(page.getByLabel("填入当前筛选图纸合并缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("填入当前筛选图纸合并缺口到批量输入")).toContainText("处理中");

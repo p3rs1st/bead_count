@@ -1659,6 +1659,7 @@ export default function App() {
   const busyCompletionHintText = busy ? '完成后会提示结果' : '';
   const busyProgressAccessibilityLabel = busyStatusText;
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
+  const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {
     setVisiblePatternDetailCount(patternDetailInitialVisibleCount);
@@ -3995,7 +3996,7 @@ export default function App() {
               pressed && !isBusy && styles.compactSecondaryButtonPressed,
               isBusy && styles.disabledButton,
             ]}
-            accessibilityLabel="关闭操作通知"
+            accessibilityLabel={noticeCloseAccessibilityLabel}
             disabled={isBusy}
             accessibilityState={{ disabled: isBusy, busy: isBusy }}
             onPress={dismissNotice}

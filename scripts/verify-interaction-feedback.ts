@@ -867,8 +867,9 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "App.tsx", snippet: 'accessibilityLabel="操作通知"' },
       { file: "App.tsx", snippet: 'accessibilityRole="alert"' },
-      { file: "App.tsx", snippet: 'accessibilityLabel="关闭操作通知"' },
       { file: "App.tsx", snippet: "const noticeCloseActionText = isBusy ? '处理中' : '关闭';" },
+      { file: "App.tsx", snippet: "const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';" },
+      { file: "App.tsx", snippet: "accessibilityLabel={noticeCloseAccessibilityLabel}" },
       { file: "App.tsx", snippet: "const dismissNotice = () => {\n    if (isActionBusy())" },
       { file: "App.tsx", snippet: "disabled={isBusy}" },
       { file: "App.tsx", snippet: "accessibilityState={{ disabled: isBusy, busy: isBusy }}" },
@@ -876,6 +877,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{noticeCloseActionText}" },
       { file: "App.tsx", snippet: "onPress={dismissNotice}" },
       { file: "tests/web-ui.spec.ts", snippet: 'await page.getByLabel("关闭操作通知").click();' },
+      { file: "tests/web-ui.spec.ts", snippet: 'await expect(busyNoticeCloseButton).toHaveAttribute("aria-label", "关闭操作通知，处理中");' },
       { file: "tests/web-ui.spec.ts", snippet: "operation notice can be dismissed after feedback is read" },
       { file: "tests/web-ui.spec.ts", snippet: "notice dismissal is disabled while a long action is pending" },
       { file: "tests/web-ui.spec.ts", snippet: "busy notice dismissal does not hide the existing operation notice" },

@@ -875,6 +875,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "all TextInput controls expose accessibility labels and state",
   "all pattern images expose image roles and pattern-specific accessibility labels",
   "busy tabs expose processing state in their accessibility labels",
+  "busy notice close button exposes processing state in its accessibility label",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3305,7 +3306,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceCheckCount: 8,
+    sourceCheckCount: 9,
   },
   {
     id: "color-suggestion-menu",
@@ -3962,7 +3963,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "notice-dismiss-feedback",
-    sourceCheckCount: 14,
+    sourceCheckCount: 16,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 3,

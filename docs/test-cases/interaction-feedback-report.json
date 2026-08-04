@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T00:57:32.044Z",
+  "generatedAt": "2026-08-04T01:14:08.589Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d5298fd867a71e0b533a7a1d4feef339502238fa6a8fe512f44723f505378e0d"
+      "sha256": "b19d9b4d26bbc6258fc49bd422fc13a03083d63092540770b51690330bac1d11"
     },
     {
       "file": "App.tsx",
-      "sha256": "1fbec9e174a83d35ca9c716be37b6975c88e7d759c5fc85d6b0b526262bfd064"
+      "sha256": "731addea13e3beaf5a46d6bca905938c6299071d8cf2976749fe7ed8c02d617f"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6f8d5469b1c7ed1e4f6d99d33409e23444967de5b584d54bfb6925f2562dac4e"
+      "sha256": "9641e0e09946ee18d217f37e84721ff9429010c43ac0488a6fd209b969faca8a"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 927,
+    "sourceCheckCount": 929,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -98,7 +98,7 @@
     {
       "id": "notice-dismiss-feedback",
       "requirement": "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
