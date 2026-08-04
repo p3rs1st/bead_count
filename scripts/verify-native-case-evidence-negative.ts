@@ -77,12 +77,20 @@ const negativeCases: NegativeCase[] = [
     expectedError: /unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot\. Valid labels: busy, detail/,
   },
   {
-    id: "reject-sanitized-unknown-label-for-known-case",
+    id: "reject-malformed-label-for-known-case",
     env: {
       CASE_ID: "native-pattern-generated-grid",
       CAPTURE_LABEL: "not a real label",
     },
-    expectedError: /unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label\. Valid labels: busy, detail/,
+    expectedError: /CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=not a real label/,
+  },
+  {
+    id: "reject-malformed-label-that-would-normalize-to-known-case",
+    env: {
+      CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL: "busy!",
+    },
+    expectedError: /CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=busy!/,
   },
   {
     id: "reject-missing-video-flag-for-runtime-screenrecord",

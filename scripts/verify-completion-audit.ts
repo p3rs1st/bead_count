@@ -11048,13 +11048,14 @@ assertSourceSnapshotsCurrent(
   expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
-assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 9, "native case evidence negative report must cover all invalid parameter cases");
+assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 10, "native case evidence negative report must cover all invalid parameter cases");
 assert.deepEqual(
   nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
   [
     "reject-unknown-case-id",
     "reject-unknown-label-for-known-case",
-    "reject-sanitized-unknown-label-for-known-case",
+    "reject-malformed-label-for-known-case",
+    "reject-malformed-label-that-would-normalize-to-known-case",
     "reject-missing-video-flag-for-runtime-screenrecord",
     "reject-missing-video-flag-for-visual-review-screenrecord",
     "reject-invalid-capture-video-gate",
@@ -11066,7 +11067,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
-  [false, false, false, false, false, false, false, false, false],
+  [false, false, false, false, false, false, false, false, false, false],
   "native case evidence negative report must reject every invalid parameter case",
 );
 for (const result of nativeCaseEvidenceNegativeReport.results) {
@@ -11101,9 +11102,15 @@ assert(
 );
 assert(
   nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label/.test(line)),
+    result.stderrTail.some((line) => /CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=not a real label/.test(line)),
   ),
-  "native case evidence negative report must prove sanitized unknown CAPTURE_LABEL is rejected",
+  "native case evidence negative report must prove malformed CAPTURE_LABEL is rejected before sanitization",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=busy!/.test(line)),
+  ),
+  "native case evidence negative report must prove malformed CAPTURE_LABEL cannot normalize to a known label",
 );
 assert(
   nativeCaseEvidenceNegativeReport.results.some((result) =>

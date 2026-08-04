@@ -250,13 +250,13 @@ const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
 const LOGCAT_FILTER = /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i;
 const FOCUS_FILTER = /mCurrentFocus|mFocusedApp/;
-const sanitizeLabel = (value: string) => {
-  const sanitized = value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return sanitized || "snapshot";
+const parseCaptureLabel = () => {
+  const value = (process.env.CAPTURE_LABEL || "snapshot").trim();
+  assert(
+    /^[a-z0-9_-]+$/.test(value),
+    `CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=${value}`,
+  );
+  return value;
 };
 
 const captureLabelsByCase: Record<string, readonly string[]> = {
@@ -840,7 +840,7 @@ if (selectedCaseId) {
 
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
-const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
+const captureLabel = parseCaptureLabel();
 const captureVideo = parseCaptureVideo();
 const validateOnly = parseValidateOnly();
 if (selectedCaseId) {

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-04T12:04:50.485Z",
+  "generatedAt": "2026-08-04T12:12:09.393Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-negative.ts",
-      "sha256": "0284ac1b3594fcb2afd21187f97b3b93d77cefd28a2ff520d7f26fc846965afc"
+      "sha256": "0b92370681938df3157fcd619df9c72f2c13019524614c7b0fba55e05e29d0db"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "fcb01005c40624ec66e0a904d33bd4b4aa5b7187ece63c3728964b2bfc2bba88"
+      "sha256": "c84a839e934acef81780410408eca76c1df4ea4211449ddd4b9b1e1cd3638810"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "f2b1d1266daf71cc69a0f0537552141f27e78976a4b0b39d2025e4467e2bb77d"
+      "sha256": "5a4d223569801d274529a0bd3aa50852dfc03e047cf3acca6dc94c5c21313c77"
     }
   ],
   "passed": true,
-  "caseCount": 9,
+  "caseCount": 10,
   "results": [
     {
       "id": "reject-unknown-case-id",
@@ -108,14 +108,14 @@
       ]
     },
     {
-      "id": "reject-sanitized-unknown-label-for-known-case",
+      "id": "reject-malformed-label-for-known-case",
       "env": {
         "CASE_ID": "native-pattern-generated-grid",
         "CAPTURE_LABEL": "not a real label"
       },
       "exitCode": 1,
       "signal": null,
-      "expectedError": "/unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label\\. Valid labels: busy, detail/",
+      "expectedError": "/CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=not a real label/",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts"
@@ -124,8 +124,9 @@
         "node:internal/modules/run_main:123",
         "    triggerUncaughtException(",
         "    ^",
-        "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label. Valid labels: busy, detail",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:848:3)",
+        "AssertionError [ERR_ASSERTION]: CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=not a real label",
+        "    at parseCaptureLabel (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:255:3)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:843:22)",
         "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1301:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
@@ -133,8 +134,44 @@
         "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
         "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
-        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
-        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "id": "reject-malformed-label-that-would-normalize-to-known-case",
+      "env": {
+        "CASE_ID": "native-pattern-generated-grid",
+        "CAPTURE_LABEL": "busy!"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "/CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=busy!/",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts"
+      ],
+      "stderrTail": [
+        "node:internal/modules/run_main:123",
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=busy!",
+        "    at parseCaptureLabel (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:255:3)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:843:22)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:1301:73)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -375,7 +412,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "f2b1d1266daf71cc69a0f0537552141f27e78976a4b0b39d2025e4467e2bb77d",
+    "sha256": "5a4d223569801d274529a0bd3aa50852dfc03e047cf3acca6dc94c5c21313c77",
     "appSourceFingerprint": {
       "algorithm": "sha256",
       "value": "d7030aa3671d65342d179757a039dffb5c044be4dc2878cac4f801caceaa0da2",
