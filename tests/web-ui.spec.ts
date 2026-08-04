@@ -2581,14 +2581,17 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(clearAccountSearchButton).toContainText("无内容");
   const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换，待名称");
   await expect(createAndSwitchAccountButton).toContainText("待名称");
   await page.getByPlaceholder("新账号名称").fill("   ");
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换，待名称");
   await expect(createAndSwitchAccountButton).toContainText("待名称");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveCount(0);
   await page.getByPlaceholder("新账号名称").fill("备用账号");
   await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换");
   await expect(createAndSwitchAccountButton).toContainText("创建并切换");
   await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
@@ -2675,11 +2678,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("无内容");
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，待名称");
   await expect(saveRenameAccountButton).toContainText("待名称");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("清空");
   await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号");
   await expect(saveRenameAccountButton).toContainText("保存");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
@@ -2790,8 +2795,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveCount(0);
 
-  await expect(page.getByLabel("临时账号 删除")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("临时账号 删除")).toContainText("需保留");
+  await expect(page.getByLabel("临时账号 删除，需保留")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("临时账号 删除，需保留")).toContainText("需保留");
   await expect(page.getByText("至少保留一个账号，当前账号不能删除。")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("C5", { exact: true })).toBeVisible();

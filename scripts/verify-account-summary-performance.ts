@@ -124,7 +124,7 @@ assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.leng
 assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "memoized account card rows");
 assertIncludes(appSource, "const accountLowStockText = accountLowStock.count", "memoized account card rows");
 assertIncludes(appSource, "const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;", "memoized account card rows");
-assertIncludes(appSource, "const accountDeleteAccessibilityLabel = isBusy ? `${account.name} 删除，保存中` : `${account.name} 删除`;", "memoized account card rows");
+assertIncludes(appSource, "const accountDeleteAccessibilityLabel = isBusy\n        ? `${account.name} 删除，保存中`\n        : isOnlyAccount\n          ? `${account.name} 删除，需保留`\n          : `${account.name} 删除`;", "memoized account card rows");
 assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
 assertIncludes(appSource, "accountMainAccessibilityLabel,", "memoized account card rows");
 assertIncludes(appSource, "accountMetaText,", "memoized account card rows");

@@ -2439,7 +2439,11 @@ export default function App() {
   const accountNameClearAccessibilityLabel = accountName.trim() ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
-  const accountCreateAccessibilityLabel = isBusy ? '创建账号并切换，保存中' : '创建账号并切换';
+  const accountCreateAccessibilityLabel = isBusy
+    ? '创建账号并切换，保存中'
+    : accountName.trim()
+      ? '创建账号并切换'
+      : '创建账号并切换，待名称';
   const filteredAccounts = useMemo(
     () => buildFilteredAccountRows(
       state,
@@ -2512,7 +2516,11 @@ export default function App() {
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
       const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
       const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
-      const accountDeleteAccessibilityLabel = isBusy ? `${account.name} 删除，保存中` : `${account.name} 删除`;
+      const accountDeleteAccessibilityLabel = isBusy
+        ? `${account.name} 删除，保存中`
+        : isOnlyAccount
+          ? `${account.name} 删除，需保留`
+          : `${account.name} 删除`;
       return {
         account,
         accountData,
@@ -5724,7 +5732,11 @@ export default function App() {
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
-              const renameSaveAccessibilityLabel = isBusy ? '保存重命名账号，保存中' : '保存重命名账号';
+              const renameSaveAccessibilityLabel = isBusy
+                ? '保存重命名账号，保存中'
+                : editingAccountName.trim()
+                  ? '保存重命名账号'
+                  : '保存重命名账号，待名称';
               return (
                 <View
                   key={account.id}

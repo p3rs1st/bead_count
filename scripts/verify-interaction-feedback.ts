@@ -644,7 +644,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const addAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))",
-      "const accountCreateAccessibilityLabel = isBusy ? '创建账号并切换，保存中' : '创建账号并切换';",
+      "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : accountName.trim()\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
     ],
     reportEvidence: [
       {
@@ -688,7 +688,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
-      "const renameSaveAccessibilityLabel = isBusy ? '保存重命名账号，保存中' : '保存重命名账号';",
+      "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : editingAccountName.trim()\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
     ],
     reportEvidence: [
       {
@@ -1680,7 +1680,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';" },
       { file: "App.tsx", snippet: "const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;" },
       { file: "App.tsx", snippet: "const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;" },
-      { file: "App.tsx", snippet: "const accountDeleteAccessibilityLabel = isBusy ? `${account.name} 删除，保存中` : `${account.name} 删除`;" },
+      { file: "App.tsx", snippet: "const accountDeleteAccessibilityLabel = isBusy\n        ? `${account.name} 删除，保存中`\n        : isOnlyAccount\n          ? `${account.name} 删除，需保留`\n          : `${account.name} 删除`;" },
       { file: "App.tsx", snippet: "const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';" },
       { file: "App.tsx", snippet: "const dialogCancelActionText = isBusy ? '处理中' : '取消';" },
       { file: "App.tsx", snippet: "const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';" },
