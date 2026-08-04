@@ -118,10 +118,13 @@ assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "memoiz
 assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "memoized account card rows");
 assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "memoized account card rows");
 assertIncludes(appSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "memoized account card rows");
-assertIncludes(appSource, "const accountMainAccessibilityLabel = `${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`;", "memoized account card rows");
+assertIncludes(appSource, "const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;", "memoized account card rows");
+assertIncludes(appSource, "const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;", "memoized account card rows");
 assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸", "memoized account card rows");
 assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "memoized account card rows");
 assertIncludes(appSource, "const accountLowStockText = accountLowStock.count", "memoized account card rows");
+assertIncludes(appSource, "const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;", "memoized account card rows");
+assertIncludes(appSource, "const accountDeleteAccessibilityLabel = isBusy ? `${account.name} 删除，保存中` : `${account.name} 删除`;", "memoized account card rows");
 assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
 assertIncludes(appSource, "accountMainAccessibilityLabel,", "memoized account card rows");
 assertIncludes(appSource, "accountMetaText,", "memoized account card rows");
@@ -133,6 +136,8 @@ assertIncludes(appSource, "isAccountMainDisabled,", "memoized account card rows"
 assertIncludes(appSource, "isAccountLowStockFillDisabled,", "memoized account card rows");
 assertIncludes(appSource, "isAccountRenameDisabled,", "memoized account card rows");
 assertIncludes(appSource, "isAccountDeleteDisabled,", "memoized account card rows");
+assertIncludes(appSource, "accountRenameAccessibilityLabel,", "memoized account card rows");
+assertIncludes(appSource, "accountDeleteAccessibilityLabel,", "memoized account card rows");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "memoized account card rows");
 assertIncludes(appSource, "const accountById = useMemo(", "memoized account id map");
 assertIncludes(appSource, "() => new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "memoized account id map");
@@ -252,7 +257,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 113,
+  checkedSnippetCount: 118,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

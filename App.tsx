@@ -2461,7 +2461,8 @@ export default function App() {
       const accountLowStock = accountCardSummary.lowStock;
       const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
       const isActiveAccount = account.id === state.activeAccountId;
-      const accountMainAccessibilityLabel = `${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`;
+      const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;
+      const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;
       const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸${accountData.patterns.length ? ` · 图纸用量 ${accountPatternSummary.beadTotal} 个` : ''}`;
       const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;
       const accountLowStockText = accountLowStock.count
@@ -2480,6 +2481,8 @@ export default function App() {
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
       const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
+      const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
+      const accountDeleteAccessibilityLabel = isBusy ? `${account.name} 删除，保存中` : `${account.name} 删除`;
       return {
         account,
         accountData,
@@ -2503,6 +2506,8 @@ export default function App() {
         isAccountDeleteDisabled,
         accountRenameActionText,
         accountDeleteActionText,
+        accountRenameAccessibilityLabel,
+        accountDeleteAccessibilityLabel,
       };
     });
   }, [state, visibleAccounts, lowStockTarget, isBusy]);
@@ -5678,6 +5683,8 @@ export default function App() {
               isAccountDeleteDisabled,
               accountRenameActionText,
               accountDeleteActionText,
+              accountRenameAccessibilityLabel,
+              accountDeleteAccessibilityLabel,
             }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
@@ -5880,7 +5887,7 @@ export default function App() {
                             pressed && !isAccountRenameDisabled && styles.smallButtonPressed,
                             isAccountRenameDisabled && styles.disabledButton,
                           ]}
-                          accessibilityLabel={`${account.name} 重命名`}
+                          accessibilityLabel={accountRenameAccessibilityLabel}
                           disabled={isAccountRenameDisabled}
                           accessibilityRole="button"
                           accessibilityState={{ disabled: isAccountRenameDisabled, busy: isBusy }}
@@ -5901,7 +5908,7 @@ export default function App() {
                             pressed && !isAccountDeleteDisabled && styles.dangerSmallButtonPressed,
                             isAccountDeleteDisabled && styles.disabledButton,
                           ]}
-                          accessibilityLabel={`${account.name} 删除`}
+                          accessibilityLabel={accountDeleteAccessibilityLabel}
                           disabled={isAccountDeleteDisabled}
                           accessibilityRole="button"
                           accessibilityState={{ disabled: isAccountDeleteDisabled, busy: isBusy }}

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T03:45:32.978Z",
+  "generatedAt": "2026-08-04T04:05:59.386Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "442e5f893762ff508195a7c7af48fccd08d87d96b7d973e8dde27d3b390a4a36"
+      "sha256": "fca88a1df8ad54a32ddef8fb96edf0d0314a5500338899fe75db276e734efcc8"
     },
     {
       "file": "App.tsx",
-      "sha256": "a738e767f9bddcf5951b277fe80c159faa6be7429bbc1a36c68c43df49f950ae"
+      "sha256": "900429573c80c259eedfca3176156151408829c5873be5a3cc5d69c5122cd183"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6bbff543a08a7263d3138ca0e2a146f12673bd9ef232157380c2bd61976c9ac6"
+      "sha256": "5ddcecd57e43974dcc29e6c44024b5d5eacbfd9366d0c0211e0ff56f00d360e4"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 32263,
+      "bytes": 32258,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 457225,
+      "bytes": 464707,
       "width": 1081,
       "height": 1999
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 61,
+      "checkedCount": 64,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -332,7 +332,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 61,
+      "checkedCount": 64,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1132,7 +1132,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 148
+        "sourceCheckCount": 155
       }
     ],
     "busyInteractionReports": [
@@ -1688,12 +1688,14 @@
           "account rename cancel closes inline editor without renaming the account",
           "account rename shows busy state while local persistence is pending",
           "account rename save button is disabled while local persistence is pending",
+          "account rename card action label explains save busy state",
           "account rename cancel button is disabled while local persistence is pending",
           "account rename name input is disabled during account rename save",
           "account rename clear button is disabled while local persistence is pending",
           "account rename clear button explains save busy state",
           "account search input is disabled during account save",
           "account search controls explain global busy state during account save",
+          "account main card label explains global busy state during account save",
           "non-active account delete uses in-app confirmation",
           "account delete confirmation summarizes inventory and pattern impact",
           "account delete save failure keeps confirmation open and restores account list",
@@ -1705,6 +1707,7 @@
           "last remaining account delete explains why it is disabled and labels the retained account",
           "account delete shows busy state while local persistence is pending",
           "account delete confirm button is disabled while local persistence is pending",
+          "account delete card action label explains save busy state",
           "account delete cancel button is disabled while local persistence is pending",
           "visible completion notices after account rename and delete"
         ],

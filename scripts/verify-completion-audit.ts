@@ -1254,7 +1254,7 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedAccountSummaryPerformanceMatrix = {
-  checkedSnippetCount: 113,
+  checkedSnippetCount: 118,
   checks: {
     "single-account-card-summary-helper": {
       requirement: "Account card inventory totals, low-stock totals, and pattern readiness are computed by one shared summary helper.",
@@ -3145,7 +3145,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 148,
+    sourceCheckCount: 155,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3654,12 +3654,14 @@ const expectedFeatureEntryEvidence = [
       "account rename cancel closes inline editor without renaming the account",
       "account rename shows busy state while local persistence is pending",
       "account rename save button is disabled while local persistence is pending",
+      "account rename card action label explains save busy state",
       "account rename cancel button is disabled while local persistence is pending",
       "account rename name input is disabled during account rename save",
       "account rename clear button is disabled while local persistence is pending",
       "account rename clear button explains save busy state",
       "account search input is disabled during account save",
       "account search controls explain global busy state during account save",
+      "account main card label explains global busy state during account save",
       "non-active account delete uses in-app confirmation",
       "account delete confirmation summarizes inventory and pattern impact",
       "account delete save failure keeps confirmation open and restores account list",
@@ -3671,6 +3673,7 @@ const expectedFeatureEntryEvidence = [
       "last remaining account delete explains why it is disabled and labels the retained account",
       "account delete shows busy state while local persistence is pending",
       "account delete confirm button is disabled while local persistence is pending",
+      "account delete card action label explains save busy state",
       "account delete cancel button is disabled while local persistence is pending",
       "visible completion notices after account rename and delete",
     ],
@@ -4016,10 +4019,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 242,
+    sourceCheckCount: 250,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 119,
+    checkedItemCount: 122,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

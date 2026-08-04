@@ -2507,6 +2507,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(restoreAccountSearchButton).toHaveAttribute("aria-label", "恢复全部账号搜索，处理中");
   await expect(restoreAccountSearchButton).toContainText("处理中");
   await expect(activeAccountCard).toHaveAttribute("aria-disabled", "true");
+  await expect(activeAccountCard).toHaveAttribute("aria-label", /临时账号 当前账号，重新选择，处理中/);
   await expect(activeAccountCard).toContainText("处理中");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-label", "临时账号 从账号卡片填入低库存补货到批量输入，处理中");
@@ -2682,6 +2683,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(busySaveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(busySaveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，保存中");
   await expect(busySaveRenameAccountButton).toContainText("保存中");
+  await expect(page.getByLabel("临时账号 重命名，保存中")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("临时账号 重命名，保存中")).toContainText("保存中");
+  await expect(page.getByLabel("临时账号 删除，保存中")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("临时账号 删除，保存中")).toContainText("保存中");
   const busyRenameCancelButton = page.getByLabel(/^取消重命名账号/);
   await expect(busyRenameCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRenameCancelButton).toHaveAttribute("aria-label", "取消重命名账号，处理中");
@@ -2831,12 +2836,14 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename cancel closes inline editor without renaming the account",
         "account rename shows busy state while local persistence is pending",
         "account rename save button is disabled while local persistence is pending",
+        "account rename card action label explains save busy state",
         "account rename cancel button is disabled while local persistence is pending",
         "account rename name input is disabled during account rename save",
         "account rename clear button is disabled while local persistence is pending",
         "account rename clear button explains save busy state",
         "account search input is disabled during account save",
         "account search controls explain global busy state during account save",
+        "account main card label explains global busy state during account save",
         "non-active account delete uses in-app confirmation",
         "account delete confirmation summarizes inventory and pattern impact",
         "account delete cancel closes confirmation without deleting the account",
@@ -2848,6 +2855,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
         "account delete confirm button is disabled while local persistence is pending",
+        "account delete card action label explains save busy state",
         "account delete confirm button explains save busy state",
         "account delete cancel button is disabled while local persistence is pending",
         "account delete cancel explains save busy state",

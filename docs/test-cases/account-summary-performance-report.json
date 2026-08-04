@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-04T03:45:32.676Z",
+  "generatedAt": "2026-08-04T04:05:59.088Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "4355e02e0c6a59f3756aeee18f59e18fd5350d4ea671eb25748e3a1b6011c5f3"
+      "sha256": "19da2f9a31588c8d6cd81a4dfc66e22016615baf6e66fc25c80289ec380ef084"
     },
     {
       "file": "App.tsx",
-      "sha256": "a738e767f9bddcf5951b277fe80c159faa6be7429bbc1a36c68c43df49f950ae"
+      "sha256": "900429573c80c259eedfca3176156151408829c5873be5a3cc5d69c5122cd183"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6bbff543a08a7263d3138ca0e2a146f12673bd9ef232157380c2bd61976c9ac6"
+      "sha256": "5ddcecd57e43974dcc29e6c44024b5d5eacbfd9366d0c0211e0ff56f00d360e4"
     }
   ],
   "passed": true,
@@ -82,6 +82,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 113,
+  "checkedSnippetCount": 118,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }
