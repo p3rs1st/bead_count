@@ -268,12 +268,14 @@ assert.equal(
 );
 assert.equal(
   report.rerunGate.status,
-  "blocked_until_new_native_target_signal",
-  "native unblocker rerun gate must keep blocked attempts stopped on this host",
+  report.assessment.localUnblockerAvailable ? "native_target_signal_available" : "blocked_until_new_native_target_signal",
+  "native unblocker rerun gate status must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(report.rerunGate.reason),
-  "native unblocker rerun gate must make the no-rerun boundary explicit",
+  report.assessment.localUnblockerAvailable
+    ? /native\/manual capture sequence can be attempted/.test(report.rerunGate.reason)
+    : /Do not repeat prior blocked/.test(report.rerunGate.reason),
+  "native unblocker rerun gate must explain the current rerun boundary",
 );
 const nativeTargetGateMarkdown = [
   "# Native Target Gate",
@@ -348,10 +350,10 @@ assert(
   "native target gate markdown must expose current gate and completion boundary sections",
 );
 assert(
-  nativeTargetGateMarkdown.includes("Native rerun gate: blocked_until_new_native_target_signal") &&
-    nativeTargetGateMarkdown.includes("Repeat blocked native attempts: false") &&
+  nativeTargetGateMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
+    nativeTargetGateMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`) &&
     nativeTargetGateMarkdown.includes("not completion evidence"),
-  "native target gate markdown must preserve blocked rerun and completion boundaries",
+  "native target gate markdown must preserve rerun and completion boundaries",
 );
 assert(
   report.rerunGate.acceptableNewSignals.every((signal) => nativeTargetGateMarkdown.includes(signal)),

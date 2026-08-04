@@ -830,12 +830,14 @@ assert(
 assert.equal(nativeUnblockerReport.passed, true, "native case capture requires a passing native unblocker report");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native case capture must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native case capture rerun flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native case capture requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native case capture requires a rerun gate reason that matches current target availability",
 );
 
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
@@ -1142,8 +1144,8 @@ assert.equal(report.caseCount, plan.cases.length, "native case capture case coun
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native case capture report rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native case capture report must preserve the blocked native rerun gate",
+  report.rerunGate.status === "native_target_signal_available",
+  "native case capture report rerun flag must follow current target availability",
 );
 assert.deepEqual(
   report.appSourceFingerprint,

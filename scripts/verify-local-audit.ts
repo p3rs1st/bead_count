@@ -299,6 +299,7 @@ const steps: Step[] = [
     command: "npm run test:native-app-launch-prep",
     purpose: "Install and foreground the current Android APK on a connected target, or record the current no-device blocker.",
     requiredArtifacts: ["docs/test-cases/native-app-launch-prep-report.json"],
+    timeoutMs: 260000,
   },
   {
     id: "native-case-evidence",

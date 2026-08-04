@@ -35,18 +35,23 @@ type AppSourceFingerprint = {
   files: string[];
 };
 
+type DirectBuildApk = {
+  path: string;
+  presentAtGeneration: boolean;
+  bytes: number;
+  appSourceFingerprint: AppSourceFingerprint;
+  applicationId: string;
+  variantName: string;
+};
+
 type DirectBuildReport = {
   passed: boolean;
   observedAttempt?: {
     gradleBuild?: {
-      apk?: {
-        path: string;
-        presentAtGeneration: boolean;
-        bytes: number;
-        appSourceFingerprint: AppSourceFingerprint;
-        applicationId: string;
-        variantName: string;
-      };
+      apk?: DirectBuildApk;
+    };
+    releaseGradleBuild?: {
+      apk?: DirectBuildApk;
     };
   };
 };
@@ -90,6 +95,7 @@ type NativeAppLaunchPrepReport = {
     mainActivity: string;
     packageInstalled: boolean;
     mainActivityForeground: boolean;
+    runtimeLoadErrorVisible?: boolean;
     currentFocus?: string[];
     pidof?: string;
   };
@@ -102,6 +108,7 @@ type NativeAppLaunchPrepReport = {
       | "no_adb_device_online_for_native_app_launch"
       | "adb_device_online_but_install_failed"
       | "adb_device_online_but_app_not_foreground_after_launch"
+      | "adb_device_online_but_runtime_load_error"
       | "adb_device_online_but_launch_screenshot_invalid"
       | "native_app_installed_and_foregrounded_manual_cases_still_required";
     reason: string;
@@ -140,6 +147,8 @@ const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
 const LOGCAT_FILTER = /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i;
 const FOCUS_FILTER = /mCurrentFocus|mFocusedApp/;
+const INSTALL_CONFIRM_FILTER = /bead_count|安装|Install|电脑端未知来源|packageinstaller/i;
+const RUNTIME_LOAD_ERROR_FILTER = /Unable to load script|index\.android\.bundle|Metro|loadJSBundleFromAssets/i;
 
 const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
   const result = spawnSync(command, args, {
@@ -205,6 +214,16 @@ const allowNonzeroResult = (result: RunResult, reason: string): RunResult => ({
   ...result,
   command: `${result.command} # nonzero exit accepted by verifier: ${reason}`,
   exitCode: 0,
+});
+
+const mergeRunResult = (first: RunResult, second: RunResult, label: string): RunResult => ({
+  command: `${first.command} && ${second.command} # ${label}`,
+  exitCode: second.exitCode,
+  signal: second.signal,
+  stdout: [first.stdout, second.stdout].filter(Boolean).join("\n"),
+  stderr: [first.stderr, second.stderr].filter(Boolean).join("\n"),
+  stdoutTail: tail([first.stdout, second.stdout].filter(Boolean).join("\n")),
+  stderrTail: tail([first.stderr, second.stderr].filter(Boolean).join("\n")),
 });
 
 const runToFile = (command: string, args: string[], outputPath: string, timeout = 15000): RunResult => {
@@ -314,6 +333,24 @@ const pngArtifact = (relativePath: string): PngArtifact => {
 
 const pngIsSubstantive = (artifact?: PngArtifact) =>
   Boolean(artifact?.present && artifact.validPng && artifact.bytes > 1024 && (artifact.width ?? 0) > 0 && (artifact.height ?? 0) > 0);
+const installSucceeded = (result: RunResult) => result.exitCode === 0 && !/\bFailure\s*\[/.test(result.stdout);
+const installFailureText = (result: RunResult) => result.stdout.match(/Failure \[[^\]]+\]/)?.[0] ?? "";
+
+const dumpUiXml = (serial: string, name: string) => {
+  const remotePath = `/sdcard/${name}.xml`;
+  const dump = runCommand(ADB, ["-s", serial, "shell", "uiautomator", "dump", remotePath], 20000);
+  const cat = runCommand(ADB, ["-s", serial, "shell", "cat", remotePath], 10000);
+  return mergeRunResult(dump, cat, `uiautomator dump ${name}`);
+};
+
+const installerConfirmVisible = (ui: RunResult) =>
+  ui.stdout.includes("com.android.packageinstaller") &&
+  ui.stdout.includes("bead_count") &&
+  (ui.stdout.includes("安装") || ui.stdout.includes("Install"));
+
+const runtimeLoadErrorVisible = (ui: RunResult, screenshot?: PngArtifact) =>
+  RUNTIME_LOAD_ERROR_FILTER.test(ui.stdout) ||
+  Boolean(screenshot?.present && screenshot.bytes > 1024 && ui.stdout.includes(PACKAGE_NAME) && ui.stdout.includes("Reload"));
 
 assert(existsSync(DIRECT_BUILD_REPORT_PATH), "native-direct-build-attempt-report.json is missing");
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
@@ -324,16 +361,24 @@ assert.equal(directBuildReport.passed, true, "native direct build report must pa
 assert.equal(nativeUnblockerReport.passed, true, "native app launch prep requires a passing native unblocker report");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native app launch prep must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native app launch prep rerun gate repeat flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native app launch prep requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native app launch prep requires a rerun gate reason that matches current target availability",
 );
-const reportedApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
-assert(reportedApk?.path, "native direct build report must expose a debug APK path");
+const reportedDebugApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
+const reportedReleaseApk = directBuildReport.observedAttempt?.releaseGradleBuild?.apk;
+const reportedApk = reportedReleaseApk ?? reportedDebugApk;
+assert(reportedApk?.path, "native direct build report must expose a debug or release APK path");
 assert.equal(reportedApk.applicationId, PACKAGE_NAME, "native direct build report application id changed unexpectedly");
+assert(
+  reportedApk.variantName === "release" || reportedApk.variantName === "debug",
+  "native app launch prep requires a known APK variant",
+);
 assert.match(
   reportedApk.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
@@ -343,7 +388,7 @@ assert.match(
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
-const apkPath = process.env.APK_PATH || reportedApk.path;
+const apkPath = process.env.APK_PATH || reportedReleaseApk?.path || reportedApk.path;
 const apkSource = process.env.APK_PATH ? "APK_PATH" : "native-direct-build-attempt-report";
 const apkPresent = existsSync(apkPath);
 const apkBytes = apkPresent ? statSync(apkPath).size : 0;
@@ -410,9 +455,23 @@ if (!apkPresent) {
     },
   };
 } else {
+  const uninstallExisting = allowNonzeroResult(
+    runCommand(ADB, ["-s", selectedSerial, "uninstall", PACKAGE_NAME], 60000),
+    "uninstall returns nonzero when the app package is not present before launch prep",
+  );
   const install = runCommand(ADB, ["-s", selectedSerial, "install", "-r", "-d", apkPath], 180000);
-  const launch = runCommand(ADB, ["-s", selectedSerial, "shell", "am", "start", "-W", "-n", MAIN_ACTIVITY], 30000);
+  const installConfirmUi = installSucceeded(install) ? undefined : dumpUiXml(selectedSerial, "native-app-launch-prep-install-confirm");
+  const installConfirmVisible = Boolean(installConfirmUi && installerConfirmVisible(installConfirmUi));
+  const installConfirmTap = installConfirmVisible
+    ? runCommand(ADB, ["-s", selectedSerial, "shell", "input", "tap", "620", "2628"], 10000)
+    : undefined;
+  if (installConfirmTap) {
+    runCommand("sleep", ["10"], 15000);
+  }
+  const installConfirmAfterUi = installConfirmTap ? dumpUiXml(selectedSerial, "native-app-launch-prep-install-confirm-after-tap") : undefined;
   const packagePath = runCommand(ADB, ["-s", selectedSerial, "shell", "pm", "path", PACKAGE_NAME], 15000);
+  const launch = runCommand(ADB, ["-s", selectedSerial, "shell", "am", "start", "-W", "-n", MAIN_ACTIVITY], 30000);
+  runCommand("sleep", ["5"], 10000);
   const currentFocus = filteredOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "window"], 15000), FOCUS_FILTER);
   const topActivity = headOutputResult(runCommand(ADB, ["-s", selectedSerial, "shell", "dumpsys", "activity", "top"], 15000), 120);
   const pidofApp = allowNonzeroResult(
@@ -424,18 +483,32 @@ if (!apkPresent) {
   const screenshotResult = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], screenshotPath, 20000);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshot = pngArtifact(screenshotRelativePath);
+  const launchUi = dumpUiXml(selectedSerial, "native-app-launch-prep-launch-ui");
   const packageInstalled = /^package:/m.test(packagePath.stdout);
   const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
-  const launchReady = install.exitCode === 0 && packageInstalled && mainActivityForeground && pngIsSubstantive(screenshot);
+  const installCompleted = installSucceeded(install) || (installConfirmVisible && packageInstalled);
+  const runtimeLoadError = runtimeLoadErrorVisible(launchUi, screenshot);
+  const launchReady = installCompleted && packageInstalled && mainActivityForeground && pngIsSubstantive(screenshot) && !runtimeLoadError;
   const richArtifacts = {
     ...commandArtifacts,
+    uninstallExisting: writeCommand("native-app-launch-prep-uninstall-existing.txt", uninstallExisting),
     install: writeCommand("native-app-launch-prep-install.txt", install),
+    ...(installConfirmUi
+      ? { installConfirmUi: writeCommand("native-app-launch-prep-install-confirm-ui.txt", installConfirmUi) }
+      : {}),
+    ...(installConfirmTap
+      ? { installConfirmTap: writeCommand("native-app-launch-prep-install-confirm-tap.txt", installConfirmTap) }
+      : {}),
+    ...(installConfirmAfterUi
+      ? { installConfirmAfterUi: writeCommand("native-app-launch-prep-install-confirm-after-ui.txt", installConfirmAfterUi) }
+      : {}),
     launch: writeCommand("native-app-launch-prep-am-start.txt", launch),
     packagePath: writeCommand("native-app-launch-prep-pm-path.txt", packagePath),
     currentFocus: writeCommand("native-app-launch-prep-focus.txt", currentFocus),
     topActivity: writeCommand("native-app-launch-prep-activity-top.txt", topActivity),
     pidofApp: writeCommand("native-app-launch-prep-pidof.txt", pidofApp),
     logcat: writeCommand("native-app-launch-prep-logcat.txt", logcat),
+    launchUi: writeCommand("native-app-launch-prep-launch-ui.txt", launchUi),
     screenshotStatus: writeCommand("native-app-launch-prep-screenshot-status.txt", screenshotResult),
     screenshot: screenshotRelativePath,
   };
@@ -448,6 +521,7 @@ if (!apkPresent) {
       mainActivity: MAIN_ACTIVITY,
       packageInstalled,
       mainActivityForeground,
+      runtimeLoadErrorVisible: runtimeLoadError,
       currentFocus: currentFocus.stdoutTail,
       pidof: pidofApp.stdout.trim(),
     },
@@ -457,15 +531,19 @@ if (!apkPresent) {
       launchReady,
       result: launchReady
         ? "native_app_installed_and_foregrounded_manual_cases_still_required"
-        : install.exitCode !== 0
+        : !installCompleted
           ? "adb_device_online_but_install_failed"
+          : runtimeLoadError
+            ? "adb_device_online_but_runtime_load_error"
           : !mainActivityForeground
             ? "adb_device_online_but_app_not_foreground_after_launch"
             : "adb_device_online_but_launch_screenshot_invalid",
       reason: launchReady
-        ? "The APK installed, MainActivity reached foreground, and a valid screenshot was captured. Manual picker, share-sheet, gesture, responsiveness, and visual cases still need execution."
-        : install.exitCode !== 0
-          ? `A native target is online (${selectedSerial}), but adb install did not succeed.`
+        ? "The APK installed, MainActivity reached foreground, and a valid screenshot was captured without a React Native bundle load error. Manual picker, share-sheet, gesture, responsiveness, and visual cases still need execution."
+        : !installCompleted
+          ? `A native target is online (${selectedSerial}), but adb install did not succeed.${installFailureText(install) ? ` ${installFailureText(install)}.` : ""}`
+          : runtimeLoadError
+            ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} reached foreground, but the runtime showed a React Native bundle load error.`
           : !mainActivityForeground
             ? `A native target is online (${selectedSerial}) and the package is installed, but ${PACKAGE_NAME} is not foregrounded after launch.`
             : `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} launched, but the screenshot was not a valid substantive PNG.`,
@@ -481,8 +559,8 @@ assert(report.evidenceArtifacts.adbDevices, "native app launch prep must save ad
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native app launch prep rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native app launch prep report must preserve the blocked native rerun gate",
+  report.rerunGate.status === "native_target_signal_available",
+  "native app launch prep report rerun flag must follow current target availability",
 );
 assert.equal(report.manualCasesStillRequired, true, "native app launch prep must not replace manual native cases");
 assert(

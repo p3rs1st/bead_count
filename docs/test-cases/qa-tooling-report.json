@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T15:35:13.051Z",
+  "generatedAt": "2026-08-04T16:14:12.018Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-qa-tooling.ts",
@@ -33,10 +33,9 @@
   "aitest": {
     "available": false,
     "unavailableReasons": [
-      "help_returned_generic_bytedcli",
       "skill_list_rejected_aitest"
     ],
-    "helpReturnedGenericBytedcli": true,
+    "helpReturnedGenericBytedcli": false,
     "skillListRejectedAitest": true,
     "expectedWorkflow": [
       "bytedcli aitest --help",
@@ -48,22 +47,22 @@
         "exitCode": 0,
         "signal": null,
         "stdoutTail": [
-          "                             and text search via official OpenAPI",
-          "  spd                        manage and interact with ByteDance SPD (Security",
-          "                             Privacy Data)",
-          "  faas                       Manage ByteCloud FaaS services, clusters, and",
-          "                             triggers",
-          "  tea                        TEA (DataOpen / tea-next) — 查询看板/报表 DSL，并基于 DSL",
-          "                             查询数据",
-          "  bytebox                    Bytebox host query commands",
+          "                             commands",
+          "  vela                       Vela one-machine VM metric query commands backed",
+          "                             by ByteCloud JWT",
+          "  vimo                       Vimo Web template and creator-business utilities",
+          "  vnet                       VNet (私有网络) commands — search VPC, Subnet, ENI,",
+          "                             PLB and other network resources",
+          "  voc                        VOC (cem.bytedance.net) feedback queries",
+          "  volcano                    Manage Volcano Engine resources via official",
+          "                             OpenAPI",
+          "  vpaas                      Query VPAAS billing push batch summary and detail",
+          "                             records (read-only)",
           "  vsop                       VSOP commands",
-          "  arcosite                   Arcosite commands",
-          "  devflow                    Devflow task management",
-          "  bfc                        BFC (ByteDance Flow Control) platform commands",
-          "  bfo                        BFO (Byte FinOps) platform commands",
-          "  help [command]             display help for command",
+          "  warlock                    Read Warlock shared network records",
+          "  xpa [options]              XPA agent platform commands",
           "Advanced global options are hidden by default. Re-run with --help --debug to show version, proxy, HTTP trace, and color flags.",
-          "Version: 0.29.0 | latest 0.116.0 | agent: run `bytedcli self update` now"
+          "Version: 0.117.0 | latest 0.116.0 | agent: run `bytedcli self update` now"
         ],
         "stderrTail": []
       },
@@ -72,21 +71,21 @@
         "exitCode": 1,
         "signal": null,
         "stdoutTail": [
-          "  starling                   Manage Starling i18n projects, spaces, task texts,",
-          "                             and text search via official OpenAPI",
-          "  spd                        manage and interact with ByteDance SPD (Security",
-          "                             Privacy Data)",
-          "  faas                       Manage ByteCloud FaaS services, clusters, and",
-          "                             triggers",
-          "  tea                        TEA (DataOpen / tea-next) — 查询看板/报表 DSL，并基于 DSL",
-          "                             查询数据",
-          "  bytebox                    Bytebox host query commands",
+          "  ttlive-compliance-ace      TikTok LIVE DECC compliance task and agent chat",
+          "                             commands",
+          "  vela                       Vela one-machine VM metric query commands backed",
+          "                             by ByteCloud JWT",
+          "  vimo                       Vimo Web template and creator-business utilities",
+          "  vnet                       VNet (私有网络) commands — search VPC, Subnet, ENI,",
+          "                             PLB and other network resources",
+          "  voc                        VOC (cem.bytedance.net) feedback queries",
+          "  volcano                    Manage Volcano Engine resources via official",
+          "                             OpenAPI",
+          "  vpaas                      Query VPAAS billing push batch summary and detail",
+          "                             records (read-only)",
           "  vsop                       VSOP commands",
-          "  arcosite                   Arcosite commands",
-          "  devflow                    Devflow task management",
-          "  bfc                        BFC (ByteDance Flow Control) platform commands",
-          "  bfo                        BFO (Byte FinOps) platform commands",
-          "  help [command]             display help for command",
+          "  warlock                    Read Warlock shared network records",
+          "  xpa [options]              XPA agent platform commands",
           "Advanced global options are hidden by default. Re-run with --help --debug to show version, proxy, HTTP trace, and color flags."
         ],
         "stderrTail": [

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-04T15:36:03.728Z",
+  "generatedAt": "2026-08-04T16:14:53.014Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "2f86b81100e8d31e46ef4dff648e76cc12021b0f07832c9f1fb4d404c093e9e2"
+      "sha256": "674ec0f81ba0e0197dad93fa3a8718e4d85fc7e4a7b495d8287a593b1b46f7e4"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "69077a084baf65c9f3a5a99499a769d92c93e5cc4e380f4d577bde715f59a267"
+      "sha256": "7903da7b60775482fb9d2ded00ad9e60b6e1627896871caa65a5e2bff6962e13"
     }
   ],
   "passed": true,
@@ -23,11 +23,18 @@
   "adb": {
     "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
     "exitCode": 0,
-    "devices": [],
-    "onlineDeviceCount": 0,
-    "realOrStableDeviceAvailable": false,
+    "devices": [
+      {
+        "serial": "10.90.213.83:38477",
+        "state": "device",
+        "raw": "10.90.213.83:38477     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:11"
+      }
+    ],
+    "onlineDeviceCount": 1,
+    "realOrStableDeviceAvailable": true,
     "stdoutTail": [
-      "List of devices attached"
+      "List of devices attached",
+      "10.90.213.83:38477     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:11"
     ],
     "stderrTail": []
   },
@@ -84,27 +91,26 @@
     "quickCaptureResult": "start_ok_screenshot_captured_but_not_usable_app_ui"
   },
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "assessment": {
-    "localUnblockerAvailable": false,
-    "result": "no_current_local_native_unblocker_available",
-    "reason": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI."
+    "localUnblockerAvailable": true,
+    "result": "native_target_available_manual_validation_can_start",
+    "reason": "At least one adb device is online or the emulator reports hardware acceleration."
   },
   "nextActions": [
-    "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
-    "Use a host with hardware virtualization/KVM or connect a real Android device.",
-    "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
-    "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence."
+    "Run the optimized Android APK or Expo app on the available native target.",
+    "Execute docs/test-cases/manual-native-plan.json.",
+    "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json."
   ],
   "limitation": "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation."
 }

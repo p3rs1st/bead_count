@@ -169,12 +169,14 @@ const nativeRerunGate = nativeUnblockerReport.rerunGate;
 assert.equal(nativeUnblockerReport.passed, true, "native fixture staging requires a passing native unblocker report");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native fixture staging must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native fixture staging rerun flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native fixture staging requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native fixture staging requires a rerun gate reason that matches current target availability",
 );
 const fixtureStatus = fixtures.map((fixture) => {
   const absolutePath = path.join(process.cwd(), fixture.localPath);
@@ -277,8 +279,8 @@ assert.equal(report.passed, true, "native fixture staging report must be generat
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native fixture staging rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native fixture staging report must preserve the blocked native rerun gate",
+  report.rerunGate.status === "native_target_signal_available",
+  "native fixture staging report rerun flag must follow current target availability",
 );
 assert.equal(report.localFixtures.length, fixtures.length, "native fixture staging must track every required fixture");
 assert.deepEqual(missingFixtures, [], "native fixture staging local fixtures must exist before reporting");

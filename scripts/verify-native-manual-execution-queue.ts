@@ -315,12 +315,14 @@ assert.equal(handoffReport.passed, true, "native/manual handoff report must pass
 assert.deepEqual(evidenceGapsReport.rerunGate, nativeUnblockerReport.rerunGate, "execution queue evidence gap rerun gate must match native unblocker report");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native/manual execution queue must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native/manual execution queue rerun flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native/manual execution queue requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native/manual execution queue requires a rerun gate reason that matches current target availability",
 );
 assert.equal(draftReport.caseCount, requiredCases.length, "draft report case count must match required cases");
 assert.equal(evidenceGapsReport.caseCount, requiredCases.length, "evidence gap case count must match required cases");
@@ -1124,8 +1126,8 @@ const report = {
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native/manual execution queue rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native/manual execution queue report must preserve the blocked native rerun gate",
+  report.rerunGate.status === "native_target_signal_available",
+  "native/manual execution queue report rerun flag must follow current target availability",
 );
 assert(checklistText.includes(`Native rerun gate: ${report.rerunGate.status}`), "native/manual execution queue checklist must print native rerun gate");
 assert(

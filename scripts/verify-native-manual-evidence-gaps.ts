@@ -146,12 +146,14 @@ assert.equal(fixtureStagingReport.manualCasesStillRequired, true, "fixture stagi
 assert.equal(appLaunchPrepReport.manualCasesStillRequired, true, "app launch prep must not replace manual cases");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native/manual gap analysis must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native/manual gap analysis rerun flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native/manual gap analysis requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native/manual gap analysis requires a rerun gate reason that matches current target availability",
 );
 
 const draftByCase = new Map(draft.results.map((result) => [result.caseId, result]));
@@ -333,8 +335,8 @@ const report = {
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native/manual gap report rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native/manual gap report must preserve the blocked native rerun gate",
+  report.rerunGate.status === "native_target_signal_available",
+  "native/manual gap report rerun flag must follow current target availability",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

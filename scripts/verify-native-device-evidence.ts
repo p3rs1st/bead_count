@@ -359,12 +359,14 @@ const nativeRerunGate = nativeUnblockerReport.rerunGate;
 assert.equal(nativeUnblockerReport.passed, true, "native device evidence requires a passing native unblocker report");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native device evidence must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native device evidence rerun gate repeat flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native device evidence requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native device evidence requires a rerun gate reason that matches current target availability",
 );
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
@@ -595,7 +597,7 @@ if (selectedSerial) {
   const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshotArtifact = pngArtifact(screenshotRelativePath);
-  const deviceUiHierarchyPath = "/sdcard/Download/bead-count-test-fixtures/current-ui.xml";
+  const deviceUiHierarchyPath = "/sdcard/current-ui.xml";
   const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, "current-ui.xml");
   const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
   runCommand(ADB, shellArgs("rm", "-f", deviceUiHierarchyPath), 5000);
@@ -725,8 +727,8 @@ assert(report.evidenceArtifacts.adbDevices, "native device evidence collector mu
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native device evidence rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native device evidence report must preserve the blocked native rerun gate",
+  report.rerunGate.status === "native_target_signal_available",
+  "native device evidence report rerun flag must follow current target availability",
 );
 assert.equal(
   Object.keys(report.caseNoteTemplates).length,

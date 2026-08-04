@@ -458,16 +458,15 @@ assert(
 );
 
 assert.equal(nativeUnblockerReport.passed, true, "native unblocker report must pass before next-action summary");
-assert.equal(nativeUnblockerReport.adb.onlineDeviceCount, 0, "current next-action summary assumes no adb device is online");
 assert.equal(
   nativeUnblockerReport.assessment.localUnblockerAvailable,
-  false,
-  "current next-action summary must preserve no local native unblocker state",
+  nativeUnblockerReport.adb.onlineDeviceCount > 0 || nativeUnblockerReport.rerunGate.hasHardwareAcceleratedEmulator,
+  "current next-action summary local unblocker state must follow current native target signals",
 );
 assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "current next-action summary must preserve the blocked native rerun gate",
+  nativeUnblockerReport.rerunGate.status === "native_target_signal_available",
+  "current next-action summary rerun flag must follow current target availability",
 );
 assert.equal(
   nativeUnblockerReport.rerunGate.hasOnlineAdbDevice,

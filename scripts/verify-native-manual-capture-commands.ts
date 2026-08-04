@@ -190,12 +190,14 @@ assert.equal(
 );
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native/manual capture command script must preserve the blocked native rerun gate",
+  nativeRerunGate.status === "native_target_signal_available",
+  "native/manual capture command script rerun flag must follow current target availability",
 );
 assert(
-  /Do not repeat prior blocked/.test(nativeRerunGate.reason),
-  "native/manual capture command script requires a rerun gate reason that forbids repeated blocked native attempts",
+  nativeRerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(nativeRerunGate.reason)
+    : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
+  "native/manual capture command script requires a rerun gate reason that matches current target availability",
 );
 assert.equal(
   queueReport.allCaptureCommands.length,

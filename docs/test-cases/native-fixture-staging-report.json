@@ -1,35 +1,36 @@
 {
-  "generatedAt": "2026-08-04T15:36:43.306Z",
+  "generatedAt": "2026-08-04T16:22:15.639Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "6fa021d7d2d996adc365dd99648856584d617172aa4deccb94bed519eb0fe3d4"
+      "sha256": "397c66f06d2d8a4504e7cc00a3203beed3e2803297143115d9906e0cae200809"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "19a1bde1dfd18de6626fe51eb495853746af169e29c5a171df0a472631d785a1"
+      "sha256": "a02d8eb54790abb24eecc23cf670ce5b6bf77535ffe0d16f11589e03448cdaf5"
     }
   ],
   "passed": true,
   "status": "blocked",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "adb": {
     "adbExists": true,
     "onlineDeviceCount": 0,
     "selectedSerial": "",
     "devicesTail": [
-      "List of devices attached"
+      "List of devices attached",
+      "10.90.213.83:38477     offline product:PHK110 model:PHK110 device:OP5913L1 transport_id:11"
     ]
   },
   "localFixtures": [

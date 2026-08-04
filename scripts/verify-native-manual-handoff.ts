@@ -976,8 +976,8 @@ assert.deepEqual(
 );
 assert.equal(
   runbookReport.rerunGate.shouldRepeatBlockedNativeAttempts,
-  false,
-  "native manual runbook must not permit blocked native reruns without a new target signal",
+  runbookReport.rerunGate.status === "native_target_signal_available",
+  "native manual runbook rerun flag must follow current target availability",
 );
 assert.deepEqual(
   {
@@ -2490,9 +2490,9 @@ assert(
   "native manual handoff markdown must expose status, connected-device sequence, filtered capture recipes, missing artifact checklist, and completion boundary sections",
 );
 assert(
-  handoffMarkdown.includes("Native rerun gate: blocked_until_new_native_target_signal") &&
-    handoffMarkdown.includes("Repeat blocked native attempts: false"),
-  "native manual handoff markdown must preserve the blocked native rerun gate",
+  handoffMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
+    handoffMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`),
+  "native manual handoff markdown must preserve the current native rerun gate",
 );
 assert(
   report.caseHandoff.every((manualCase) => handoffMarkdown.includes(manualCase.id) && handoffMarkdown.includes(manualCase.captureCommand)),

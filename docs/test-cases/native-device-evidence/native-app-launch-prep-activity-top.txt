@@ -84,7 +84,7 @@ TASK null id=2 userId=0 displayId=0(type=INTERNAL)
         
     Choreographer:
       mFrameScheduled=false
-      mLastFrameTime=303511485 (92846 ms ago)
+      mLastFrameTime=304265691 (837517 ms ago)
     InsetsController:
       InsetsState
         mDisplayFrame=Rect(0, 0 - 1240, 2772)
@@ -109,14 +109,14 @@ TASK null id=2 userId=0 displayId=0(type=INTERNAL)
           Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@34c29a1 Priority=0
     View Hierarchy:
       DecorView@e5bf543[Launcher]
-        android.widget.LinearLayout{2a5a8ef V.E...... .......D 0,0-1240,2772 viewInfo = }
+        android.widget.LinearLayout{2a5a8ef V.E...... ......ID 0,0-1240,2772 viewInfo = }
           android.view.ViewStub{e69623c G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub viewInfo = }
-          android.widget.FrameLayout{1dbeffc V.E...... .......D 0,0-1240,2772 #1020002 android:id/content viewInfo = }
-            com.android.launcher3.OplusLauncherRootView{6ac2685 V.E...... .......D 0,0-1240,2772 #7f0a0322 app:id/launcher viewInfo = }
+          android.widget.FrameLayout{1dbeffc V.E...... ......ID 0,0-1240,2772 #1020002 android:id/content viewInfo = }
+            com.android.launcher3.OplusLauncherRootView{6ac2685 V.E...... ......ID 0,0-1240,2772 #7f0a0322 app:id/launcher viewInfo = }
               android.view.ViewStub{5354bc5 G.E...... ......I. 0,0-0,0 #7f0a058e app:id/task_view_container_stub viewInfo = }
               com.android.launcher3.OplusDragLayer{231d4c0 V.E...... ......ID 0,0-1240,2772 #7f0a0212 app:id/drag_layer viewInfo = }
-                com.android.launcher3.OplusWorkspace{c581439 V.ED..... .......D 0,0-1240,2772 #7f0a067d app:id/workspace viewInfo = }, alpha = 1.0
-                  com.android.launcher3.OplusCellLayout{ae71cda V.ED..... .......D 56,180-1184,2265 viewInfo = }
+                com.android.launcher3.OplusWorkspace{c581439 V.ED..... ......ID 0,0-1240,2772 #7f0a067d app:id/workspace viewInfo = }, alpha = 1.0
+                  com.android.launcher3.OplusCellLayout{ae71cda V.ED..... ......ID 56,180-1184,2265 viewInfo = }
                     com.android.launcher3.ShortcutAndWidgetContainer{9f60fe8 V.E...... .......D 0,0-1128,2085 viewInfo = }, alpha = 1.0
                       com.android.launcher3.OplusBubbleTextView{c0da601 VFED..CL. ......ID 0,1735-282,2082 #2 viewInfo = },Tag={WorkspaceItemInfo(id=2 type=APP container=desktop targetComponent=ComponentInfo{com.android.contacts/com.android.contacts.PeopleActivityAlias} screen=0 cell(0,5) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=电话本, update=false, limit=false, runtime=101000000, status=0 intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.android.contacts/.PeopleActivityAlias })}
                       com.android.launcher3.OplusBubbleTextView{19cbaf5 VFED..CL. ......ID 282,1735-564,2082 #3 viewInfo = },Tag={WorkspaceItemInfo(id=3 type=APP container=desktop targetComponent=ComponentInfo{com.coloros.gallery3d/com.coloros.gallery3d.app.MainActivity} screen=0 cell(1,5) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=相册, update=false, limit=false, runtime=101000000, status=0 intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.coloros.gallery3d/.app.MainActivity })}

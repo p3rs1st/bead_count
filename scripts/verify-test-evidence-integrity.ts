@@ -68,11 +68,12 @@ const expectedCountsByExtension = {
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 30,
+  ".png": 34,
   ".sh": 2,
-  ".txt": 180,
+  ".txt": 204,
   ".webp": 1,
   ".xlsx": 4,
+  ".xml": 1,
   ".zip": 9,
 } as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });
@@ -118,7 +119,7 @@ const assertSignature = (relativePath: string, buffer: Buffer) => {
     );
   } else if (extension === ".zip" || extension === ".xlsx") {
     assert.equal(buffer.subarray(0, 2).toString("ascii"), "PK", `${relativePath} must be a ZIP container`);
-  } else if ([".txt", ".md", ".log", ".err", ".pid", ".sh"].includes(extension)) {
+  } else if ([".txt", ".md", ".log", ".err", ".pid", ".sh", ".xml"].includes(extension)) {
     assert.doesNotThrow(() => textDecoder.decode(buffer), `${relativePath} must be valid UTF-8 text`);
   } else {
     assert.fail(`${relativePath} has an unsupported evidence extension: ${extension}`);
