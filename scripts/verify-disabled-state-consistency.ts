@@ -10,6 +10,15 @@ type CheckedControl = {
   kind: "complex" | "busy-only";
 };
 
+type DynamicDisabledReasonLabel = {
+  id: string;
+  actionLabel: string;
+  disabledReasonLabel: string;
+  variableName: string;
+  conditionSnippet: string;
+  bindingSnippet: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "disabled-state-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -22,6 +31,112 @@ const expectedControlBreakdown = {
   dynamicTextColorExceptions: 1,
 } as const;
 const expectedCheckedControlCount = expectedControlBreakdown.complex + expectedControlBreakdown.busyOnly;
+const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
+  {
+    id: "single-clear",
+    actionLabel: "清空单色编辑",
+    disabledReasonLabel: "单色编辑暂无内容可清空",
+    variableName: "singleClearAccessibilityLabel",
+    conditionSnippet: "const singleClearAccessibilityLabel = hasSingleEditInput ? '清空单色编辑' : '单色编辑暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={singleClearAccessibilityLabel}",
+  },
+  {
+    id: "query-clear",
+    actionLabel: "清空查询颜色",
+    disabledReasonLabel: "查询颜色暂无内容可清空",
+    variableName: "queryClearAccessibilityLabel",
+    conditionSnippet: "const queryClearAccessibilityLabel = hasQueryInput ? '清空查询颜色' : '查询颜色暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={queryClearAccessibilityLabel}",
+  },
+  {
+    id: "batch-reset",
+    actionLabel: "重置批量输入",
+    disabledReasonLabel: "批量输入暂无内容可重置",
+    variableName: "batchResetAccessibilityLabel",
+    conditionSnippet: "const batchResetAccessibilityLabel = hasBatchInput ? '重置批量输入' : '批量输入暂无内容可重置';",
+    bindingSnippet: "accessibilityLabel={batchResetAccessibilityLabel}",
+  },
+  {
+    id: "low-stock-target-reset",
+    actionLabel: "重置补货目标",
+    disabledReasonLabel: "补货目标已是默认值",
+    variableName: "lowStockTargetResetAccessibilityLabel",
+    conditionSnippet: "const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? '重置补货目标' : '补货目标已是默认值';",
+    bindingSnippet: "accessibilityLabel={lowStockTargetResetAccessibilityLabel}",
+  },
+  {
+    id: "inventory-search-clear",
+    actionLabel: "清空库存搜索",
+    disabledReasonLabel: "库存搜索暂无内容可清空",
+    variableName: "inventorySearchClearAccessibilityLabel",
+    conditionSnippet: "const inventorySearchClearAccessibilityLabel = hasInventorySearch ? '清空库存搜索' : '库存搜索暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={inventorySearchClearAccessibilityLabel}",
+  },
+  {
+    id: "inventory-list-reset",
+    actionLabel: "恢复全部库存筛选和搜索",
+    disabledReasonLabel: "库存已显示全部筛选和搜索",
+    variableName: "inventoryListViewResetAccessibilityLabel",
+    conditionSnippet: "const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
+    bindingSnippet: "accessibilityLabel={inventoryListViewResetAccessibilityLabel}",
+  },
+  {
+    id: "pattern-name-clear",
+    actionLabel: "清空图纸名称",
+    disabledReasonLabel: "图纸名称暂无内容可清空",
+    variableName: "patternNameClearAccessibilityLabel",
+    conditionSnippet: "const patternNameClearAccessibilityLabel = patternName.trim() ? '清空图纸名称' : '图纸名称暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={patternNameClearAccessibilityLabel}",
+  },
+  {
+    id: "pattern-search-clear",
+    actionLabel: "清空图纸搜索",
+    disabledReasonLabel: "图纸搜索暂无内容可清空",
+    variableName: "patternSearchClearAccessibilityLabel",
+    conditionSnippet: "const patternSearchClearAccessibilityLabel = hasPatternSearch ? '清空图纸搜索' : '图纸搜索暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={patternSearchClearAccessibilityLabel}",
+  },
+  {
+    id: "pattern-list-reset",
+    actionLabel: "恢复全部图纸筛选和搜索",
+    disabledReasonLabel: "图纸已显示全部筛选和搜索",
+    variableName: "patternListViewResetAccessibilityLabel",
+    conditionSnippet: "const patternListViewResetAccessibilityLabel = canResetPatternListView ? '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
+    bindingSnippet: "accessibilityLabel={patternListViewResetAccessibilityLabel}",
+  },
+  {
+    id: "account-search-clear",
+    actionLabel: "清空账号搜索",
+    disabledReasonLabel: "账号搜索暂无内容可清空",
+    variableName: "accountSearchClearAccessibilityLabel",
+    conditionSnippet: "const accountSearchClearAccessibilityLabel = hasAccountSearch ? '清空账号搜索' : '账号搜索暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={accountSearchClearAccessibilityLabel}",
+  },
+  {
+    id: "account-search-restore",
+    actionLabel: "恢复全部账号搜索",
+    disabledReasonLabel: "账号已显示全部搜索结果",
+    variableName: "accountSearchRestoreAccessibilityLabel",
+    conditionSnippet: "const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? '恢复全部账号搜索' : '账号已显示全部搜索结果';",
+    bindingSnippet: "accessibilityLabel={accountSearchRestoreAccessibilityLabel}",
+  },
+  {
+    id: "account-name-clear",
+    actionLabel: "清空新账号名称",
+    disabledReasonLabel: "新账号名称暂无内容可清空",
+    variableName: "accountNameClearAccessibilityLabel",
+    conditionSnippet: "const accountNameClearAccessibilityLabel = accountName.trim() ? '清空新账号名称' : '新账号名称暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={accountNameClearAccessibilityLabel}",
+  },
+  {
+    id: "rename-clear",
+    actionLabel: "清空重命名账号名称",
+    disabledReasonLabel: "重命名账号名称暂无内容可清空",
+    variableName: "renameClearAccessibilityLabel",
+    conditionSnippet: "const renameClearAccessibilityLabel = editingAccountName.trim() ? '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
+    bindingSnippet: "accessibilityLabel={renameClearAccessibilityLabel}",
+  },
+];
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -160,6 +275,10 @@ assert.equal(
   expectedControlBreakdown.dynamicTextColorExceptions,
   "dynamic text-color disabled-state exception count changed unexpectedly",
 );
+for (const labelContract of expectedDynamicDisabledReasonLabels) {
+  assert(appSource.includes(labelContract.conditionSnippet), `${labelContract.id} must define a dynamic disabled-reason accessibility label`);
+  assert(appSource.includes(labelContract.bindingSnippet), `${labelContract.id} must bind its dynamic disabled-reason accessibility label`);
+}
 assert.deepEqual(issues, [], "complex Pressable disabled state consistency issues were found");
 
 const report = {
@@ -174,12 +293,19 @@ const report = {
     dynamicTextColorExceptions: allowedDynamicTextColorControls.length,
   },
   dynamicTextColorExceptions: allowedDynamicTextColorControls,
+  dynamicDisabledReasonLabels: expectedDynamicDisabledReasonLabels.map((labelContract) => ({
+    id: labelContract.id,
+    actionLabel: labelContract.actionLabel,
+    disabledReasonLabel: labelContract.disabledReasonLabel,
+    variableName: labelContract.variableName,
+  })),
   assertions: [
     "complex Pressable disabled conditions share the same visual disabled style",
     "complex Pressable disabled conditions share the same disabled text style",
     "complex Pressable disabled conditions share the same accessibility disabled state",
     "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
     "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
+    "empty or default disabled utility controls expose reason-specific accessibility labels",
   ],
   limitation:
     "This verifier statically checks React Native Pressable disabled-state consistency in App.tsx, including busy-only controls. It does not execute native touch handling or replace device accessibility review.",

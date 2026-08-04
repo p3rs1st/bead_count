@@ -903,6 +903,22 @@ const expectedDisabledStateConsistencyAssertions = [
   "complex Pressable disabled conditions share the same accessibility disabled state",
   "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
   "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
+  "empty or default disabled utility controls expose reason-specific accessibility labels",
+] as const;
+const expectedDynamicDisabledReasonLabels = [
+  { id: "single-clear", actionLabel: "清空单色编辑", disabledReasonLabel: "单色编辑暂无内容可清空", variableName: "singleClearAccessibilityLabel" },
+  { id: "query-clear", actionLabel: "清空查询颜色", disabledReasonLabel: "查询颜色暂无内容可清空", variableName: "queryClearAccessibilityLabel" },
+  { id: "batch-reset", actionLabel: "重置批量输入", disabledReasonLabel: "批量输入暂无内容可重置", variableName: "batchResetAccessibilityLabel" },
+  { id: "low-stock-target-reset", actionLabel: "重置补货目标", disabledReasonLabel: "补货目标已是默认值", variableName: "lowStockTargetResetAccessibilityLabel" },
+  { id: "inventory-search-clear", actionLabel: "清空库存搜索", disabledReasonLabel: "库存搜索暂无内容可清空", variableName: "inventorySearchClearAccessibilityLabel" },
+  { id: "inventory-list-reset", actionLabel: "恢复全部库存筛选和搜索", disabledReasonLabel: "库存已显示全部筛选和搜索", variableName: "inventoryListViewResetAccessibilityLabel" },
+  { id: "pattern-name-clear", actionLabel: "清空图纸名称", disabledReasonLabel: "图纸名称暂无内容可清空", variableName: "patternNameClearAccessibilityLabel" },
+  { id: "pattern-search-clear", actionLabel: "清空图纸搜索", disabledReasonLabel: "图纸搜索暂无内容可清空", variableName: "patternSearchClearAccessibilityLabel" },
+  { id: "pattern-list-reset", actionLabel: "恢复全部图纸筛选和搜索", disabledReasonLabel: "图纸已显示全部筛选和搜索", variableName: "patternListViewResetAccessibilityLabel" },
+  { id: "account-search-clear", actionLabel: "清空账号搜索", disabledReasonLabel: "账号搜索暂无内容可清空", variableName: "accountSearchClearAccessibilityLabel" },
+  { id: "account-search-restore", actionLabel: "恢复全部账号搜索", disabledReasonLabel: "账号已显示全部搜索结果", variableName: "accountSearchRestoreAccessibilityLabel" },
+  { id: "account-name-clear", actionLabel: "清空新账号名称", disabledReasonLabel: "新账号名称暂无内容可清空", variableName: "accountNameClearAccessibilityLabel" },
+  { id: "rename-clear", actionLabel: "清空重命名账号名称", disabledReasonLabel: "重命名账号名称暂无内容可清空", variableName: "renameClearAccessibilityLabel" },
 ] as const;
 const expectedTextInputDisabledConsistencyMatrix = {
   checkedInputCount: 12,
@@ -3067,7 +3083,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 30,
+    sourceCheckCount: 31,
   },
   {
     id: "inventory-export",
@@ -3083,7 +3099,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 142,
+    sourceCheckCount: 144,
   },
   {
     id: "backup-export",
@@ -3123,7 +3139,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 137,
+    sourceCheckCount: 140,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3303,12 +3319,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 11,
+    sourceCheckCount: 12,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 12,
+    sourceCheckCount: 13,
   },
   {
     id: "query-result-live-region",
@@ -3390,7 +3406,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 18,
+    sourceCheckCount: 19,
     reportCount: 2,
   },
   {
@@ -3966,7 +3982,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 112,
+    sourceCheckCount: 113,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 58,
@@ -3980,7 +3996,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 40,
+    sourceCheckCount: 41,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -3994,7 +4010,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 199,
+    sourceCheckCount: 200,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,
@@ -4644,6 +4660,12 @@ const disabledStateConsistencyReport = JSON.parse(readText("docs/test-cases/disa
     label: string;
     disabledCondition: string;
     kind: "complex" | "busy-only";
+  }>;
+  dynamicDisabledReasonLabels: Array<{
+    id: string;
+    actionLabel: string;
+    disabledReasonLabel: string;
+    variableName: string;
   }>;
   assertions: string[];
   limitation: string;
@@ -8589,6 +8611,11 @@ assert.equal(
   disabledStateConsistencyReport.checkedControlBreakdown.dynamicTextColorExceptions,
   expectedDisabledStateConsistencyBreakdown.dynamicTextColorExceptions,
   "disabled-state consistency report should only allow the inventory swatch dynamic text-color exception",
+);
+assert.deepEqual(
+  disabledStateConsistencyReport.dynamicDisabledReasonLabels,
+  [...expectedDynamicDisabledReasonLabels],
+  "disabled-state consistency report dynamic disabled-reason labels changed unexpectedly",
 );
 assert.deepEqual(
   disabledStateConsistencyReport.assertions,
@@ -25339,6 +25366,7 @@ const report = {
     disabledStateConsistency: {
       checkedControlCount: disabledStateConsistencyReport.checkedControlCount,
       checkedControlBreakdown: disabledStateConsistencyReport.checkedControlBreakdown,
+      dynamicDisabledReasonLabels: disabledStateConsistencyReport.dynamicDisabledReasonLabels,
       assertions: disabledStateConsistencyReport.assertions,
       limitation: disabledStateConsistencyReport.limitation,
     },

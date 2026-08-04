@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-03T23:29:57.635Z",
+  "generatedAt": "2026-08-03T23:56:26.444Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "123f4d7b2c1c0f86e4b52de6abfe99c478ba5ffe70d4d03c3a46a973fb1aa7b3"
+      "sha256": "3ab27724f697be2efeb42ceec37e2face60f4d994ecd0575d3adbae9067ca2c1"
     },
     {
       "file": "App.tsx",
-      "sha256": "c62a6848f312a53aba8c32e6a39dcd3d647b837ecb4d4f5ca7fd68d9c486a539"
+      "sha256": "b91f5869309b61eb86b9492f13d644f2eda09ac8521c1ed0b501ed9f0b8cb117"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e63793e610fa688678a747e2e6b0920d0fc3b52e4ecf0e059f2c360a24e27b47"
+      "sha256": "7e8ef611a24a7d66317bcf75537b4f71f165c5eb13ce1d165d4a08fb6fd1ce30"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 907,
+    "sourceCheckCount": 910,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -194,7 +194,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 112,
+      "sourceCheckCount": 113,
       "reportEvidence": [
         {
           "reports": [
@@ -313,7 +313,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 40,
+      "sourceCheckCount": 41,
       "reportEvidence": [
         {
           "reports": [
@@ -449,7 +449,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 199,
+      "sourceCheckCount": 200,
       "reportEvidence": [
         {
           "reports": [

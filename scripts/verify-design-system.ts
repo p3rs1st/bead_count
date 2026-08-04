@@ -208,7 +208,7 @@ const requiredStyleSnippets = [
       "style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={[styles.inventoryCellStatusText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
-      "style={styles.inventorySummaryText}\n                accessibilityLabel=\"当前图纸筛选摘要\"\n                numberOfLines={1}\n                adjustsFontSizeToFit\n                minimumFontScale={0.75}",
+      "style={styles.inventorySummaryText}\n                accessibilityLabel=\"当前图纸筛选摘要\"\n                numberOfLines={2}\n                adjustsFontSizeToFit\n                minimumFontScale={0.75}",
       "style={styles.inventorySummaryText}\n                accessibilityLabel=\"当前账号搜索摘要\"\n                numberOfLines={1}\n                adjustsFontSizeToFit\n                minimumFontScale={0.75}",
       "style={styles.windowedListSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.dropdownTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
