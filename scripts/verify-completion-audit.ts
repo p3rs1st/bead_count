@@ -1679,7 +1679,7 @@ const expectedTestEvidenceCountsByExtension = {
   ".pid": 8,
   ".png": 41,
   ".sh": 2,
-  ".txt": 263,
+  ".txt": 264,
   ".webp": 1,
   ".xlsx": 4,
   ".xml": 8,

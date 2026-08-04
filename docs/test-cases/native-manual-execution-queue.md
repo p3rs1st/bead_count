@@ -4,7 +4,7 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 177
+Missing evidence files: 176
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
@@ -438,7 +438,7 @@ Acceptable new native target signals:
    - Category: manual-visual-review
    - Fixtures:
      - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-   - Missing evidence: 1
+   - Missing evidence: 0
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
@@ -454,7 +454,7 @@ Acceptable new native target signals:
      - native-visual-review-pattern-detail: ready (0 missing artifacts)
      - native-visual-review-account-export: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
-   - Result entry: missing_evidence_files
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
    - Evidence to list in candidate: 30 files including 21 queue artifacts
@@ -2062,7 +2062,7 @@ Category: manual-visual-review
 Fixtures: saved-web-screenshots
 Fixture files:
 - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-Missing evidence: 1
+Missing evidence: 0
 Capture manifest ready: 3/3
 Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`

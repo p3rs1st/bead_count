@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T22:30:50.856Z",
+  "generatedAt": "2026-08-04T22:51:46.372Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -27,19 +27,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "4b1f02132f49615d6d831f5ce65428cf1ab34e5382e333439fde3bbf59b36718"
+      "sha256": "fa2ebb1db820ef2ea4d873c1cb885743bd853b0858c141dfa4c5159708e564e2"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "dfda83751f2fc4b1edc165928f37df58f4ec96dd78a3512961194f6ddce637eb"
+      "sha256": "4ff38befb6093d106ecbf9778bc21130d3a1ad9a8cd670570292365885ced385"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d91801d889b08ee85d258903039ac383694b02bd0f176214bcfca3d279e8dd43"
+      "sha256": "0a79c662599b467689c5f3a56f26ae352d8c8636ad7cefc7e7a7c610126e3a50"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "eb47739f6da78c5e750b8ba1d82292f371624419ad5533f2b0eb62a56e122d28"
+      "sha256": "7978e22884cca4c28fc3c68d46a4c12bde1729cc3f10463080c5d37f306ff661"
     }
   ],
   "passed": true,
@@ -61,8 +61,8 @@
   "caseCount": 8,
   "totals": {
     "draftEvidence": 278,
-    "presentEvidence": 101,
-    "missingEvidence": 177,
+    "presentEvidence": 102,
+    "missingEvidence": 176,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -2058,8 +2058,8 @@
       "title": "Human review of saved Web screenshots and native screens",
       "requiredEvidenceCount": 8,
       "draftEvidenceCount": 30,
-      "presentEvidenceCount": 29,
-      "missingEvidenceCount": 1,
+      "presentEvidenceCount": 30,
+      "missingEvidenceCount": 0,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -2100,6 +2100,11 @@
           "path": "docs/test-cases/web-visual-review-report.json",
           "kind": "supporting",
           "bytes": 1830
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+          "kind": "notes",
+          "bytes": 12786
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
@@ -2207,12 +2212,7 @@
           "bytes": 886
         }
       ],
-      "missingEvidence": [
-        {
-          "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
-          "kind": "notes"
-        }
-      ],
+      "missingEvidence": [],
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Reviewer name",
@@ -2296,7 +2296,7 @@
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     }
   ],
   "resultEntryCompletionBoundary": {

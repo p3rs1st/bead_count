@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T22:30:51.151Z",
+  "generatedAt": "2026-08-04T22:51:46.670Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "eb47739f6da78c5e750b8ba1d82292f371624419ad5533f2b0eb62a56e122d28"
+      "sha256": "7978e22884cca4c28fc3c68d46a4c12bde1729cc3f10463080c5d37f306ff661"
     }
   ],
   "passed": true,
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 177,
+    "missingEvidence": 176,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -2994,7 +2994,7 @@
         }
       ],
       "fixtureStagingDetails": [],
-      "missingEvidenceCount": 1,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -3204,7 +3204,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     }
   ],
   "preparationCommands": [
@@ -3219,7 +3219,7 @@
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
     "lineCount": 2127,
     "caseCount": 8,
-    "missingEvidence": 177,
+    "missingEvidence": 176,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -5630,8 +5630,8 @@
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
       "draftEvidenceCount": 30,
-      "presentEvidenceCount": 29,
-      "missingEvidenceCount": 1,
+      "presentEvidenceCount": 30,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -5816,7 +5816,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     }
   ],
   "resultEntryCompletionBoundary": {

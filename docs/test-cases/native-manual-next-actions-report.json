@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T22:33:00.284Z",
+  "generatedAt": "2026-08-04T22:50:43.167Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0235b89cc8167548f9ffa40f39313ee22a996dc0fdf0c19f9a02397878ae40a3"
+      "sha256": "8076addd06851a6f5532d824f1bbb8666bab4774345cf39a82a6566f64076e8c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "1c438a19168caf23693019d5b7038c81deab10c454a3d9cf2fbf26c6d00f7382"
+      "sha256": "ec91b487765c923b907bf2226bddf4db0cb1f0f4bb14f88e9b753e027b538429"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "eb47739f6da78c5e750b8ba1d82292f371624419ad5533f2b0eb62a56e122d28"
+      "sha256": "7978e22884cca4c28fc3c68d46a4c12bde1729cc3f10463080c5d37f306ff661"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "c8a1fe8d11a16ee6cd3ad85d75688e5daa8b45e2da3210f83fa707b12ba8709d"
+      "sha256": "f4dd8dc6d53bccf806c3c4bf37de20fab3fa3bda2ebcf25225526632bcf5c562"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "dfda83751f2fc4b1edc165928f37df58f4ec96dd78a3512961194f6ddce637eb"
+      "sha256": "fa1704d4e2d88819acaeb9ce4eecc26c330dbc178f8b929348191b5f08eb1d5b"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d91801d889b08ee85d258903039ac383694b02bd0f176214bcfca3d279e8dd43"
+      "sha256": "25a0a435296517370ed714f4bd3a6f1c7a8a8de9fc96319bb922274deed86eb7"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "93bf79cb97fb89494ce722c21607cf3ba69ee143e90fbf2b0c153cbd4b08c3fc"
+      "sha256": "3788f2f2fc1a6a693e1ffe414e206e8555207c89ca69f38a5ec5069d2f482a76"
     }
   ],
   "manualPlanReport": {
@@ -97,7 +97,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 177,
+    "missingEvidence": 176,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -491,8 +491,8 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 1,
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+          "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 8,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,

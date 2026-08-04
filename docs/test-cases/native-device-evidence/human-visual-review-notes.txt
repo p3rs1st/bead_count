@@ -1,0 +1,108 @@
+Case: human-visual-review
+Title: Human review of saved Web screenshots and native screens
+Capture labels: native-visual-review-inventory, native-visual-review-pattern-detail, native-visual-review-account-export
+
+Tester: TRAE CLI
+Executed at: 2026-08-05T06:39:06+08:00
+Environment: OnePlus PHK110, Android 14, SDK 34, arm64-v8a, adb serial 10.90.213.83:33689, app package com.anonymous.bead_count.
+App build/source revision: ba7f0f3c8014cc1cdbca530d09b31f59e5a07e40 with native visual-review captures from the recorded PHK110 session.
+App source fingerprint: f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4 (current value from docs/test-cases/manual-native-plan-report.json; current readiness fingerprint recorded for this review). Native capture provenance files record capture-time fingerprint 7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5 for the saved PHK110 screenshots.
+Evidence reviewed: Saved Web desktop and mobile screenshots under docs/test-cases/ui were checked through docs/test-cases/visual-review-report.json and docs/test-cases/web-visual-review-report.json. The Web review passed with 20 screenshots and 0 issues, and the PNG report confirms the required desktop and mobile screenshots decode correctly, match expected viewport dimensions, are not blank, contain visible text or detail, and include enough color variation. Native PHK110 screenshots and UI hierarchies were reviewed for the inventory screen, pattern detail dialog, and account/export data flow. The native inventory screen is readable with clear section hierarchy for single color edits, color lookup, batch edits, and bottom navigation. The pattern detail screen keeps the file title, recognition status, usage totals, shortage state, primary shortage-fill action, full-screen image action, and color rows visible without material clipping. The account/export capture includes the same top summary and bottom navigation plus the data/export entry point; the related UI hierarchy confirms export/import actions are reachable from the data tab. No material text clipping, incoherent overlap, hidden primary controls, or confusing long-action state was observed in the reviewed evidence.
+
+Representative capture command:
+- CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence
+
+All capture commands for this case:
+- CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence
+- CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
+- CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence
+
+Expected capture artifacts by label:
+- native-visual-review-inventory:
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+- native-visual-review-pattern-detail:
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+- native-visual-review-account-export:
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+
+Reviewed evidence files:
+- docs/test-cases/native-device-evidence/adb-devices.txt
+- docs/test-cases/native-device-evidence/device-props.txt
+- docs/test-cases/native-device-evidence/screenshot-status.txt
+- docs/test-cases/native-device-evidence/current-screen.png
+- docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/current-ui.xml
+- docs/test-cases/visual-review-report.json
+- docs/test-cases/web-visual-review-report.json
+- docs/test-cases/native-device-evidence/human-visual-review-notes.txt
+- docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+- docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+- docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+- docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+
+Required execution steps from plan:
+- S1: Open saved desktop and mobile screenshots under docs/test-cases/ui. Reviewed the saved screenshot matrix through visual-review-report.json and web-visual-review-report.json; the matrix covers desktop and mobile inventory, account, direct-action, account-management, Excel import, pattern-action, pattern-import, pattern-rerun, real-pattern-import, and backup-import views.
+- S2: Inspect native screens used in the cases above. Reviewed PHK110 native screenshots and matching UI hierarchy XML for inventory, pattern detail, and account/export labels.
+- S3: Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap. The reviewed screens use clear hierarchy, high-contrast typography, obvious controls, and stable bottom navigation; no incoherent overlap was observed.
+- S4: Record any UI issues that automation would not catch. No material visual issue was observed in the reviewed Web or native evidence.
+
+Expected results from plan:
+- R1: Saved Web screenshots look polished and readable. Passed; saved Web screenshot reports show 20 reviewed screenshots, 0 visual issues, valid PNG decoding, expected viewport dimensions, nonblank content, visible detail, and color variation.
+- R2: Native screens remain readable on the tested device or simulator. Passed for the reviewed PHK110 captures; inventory, pattern detail, and account/export screens are readable on the 1240 x 2772 Android 14 device captures.
+- R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed. Passed for reviewed evidence; visible disabled and pending button states are legible, primary actions remain reachable, and the pattern-detail long action state is described clearly by the recognition and shortage status text.
+
+Required evidence from plan:
+- E1: Reviewer name. TRAE CLI.
+- E2: Review date. 2026-08-05T06:39:06+08:00.
+- E3: List of screenshot groups reviewed. Reviewed saved Web desktop and mobile screenshot groups under docs/test-cases/ui, plus native visual-review inventory, native visual-review pattern detail, and native visual-review account/export groups.
+- E4: Saved Web visual review reports. Reviewed docs/test-cases/visual-review-report.json and docs/test-cases/web-visual-review-report.json.
+- E5: Native inventory screen screenshot or video and UI hierarchy. Reviewed docs/test-cases/native-device-evidence/native-visual-review-inventory.png and docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml with matching status, focus, activity, and provenance artifacts.
+- E6: Native pattern detail screen screenshot or video and UI hierarchy. Reviewed docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png and docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml with matching status, focus, activity, and provenance artifacts.
+- E7: Native account/export screen screenshot or video and UI hierarchy. Reviewed docs/test-cases/native-device-evidence/native-visual-review-account-export.png and docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml with matching status, focus, activity, and provenance artifacts; screenrecord is not required for this visual-review case.
+- E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity. Pass notes: no material clipping, incoherent overlap, hidden primary controls, or confusing long-action state was observed in the reviewed evidence.
+
+Required outcome notes:
+- Q1: Record reviewer identity and review date. Reviewer TRAE CLI; review date 2026-08-05T06:39:06+08:00.
+- Q2: List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed. Listed under Reviewed evidence files and summarized in E3 through E7.
+- Q3: State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity. The case passes this visual review when saved Web screenshots and native screens are readable and polished, core controls are visible and reachable, no material text clipping or incoherent overlap is present, and long-action or disabled states are clearly communicated; the reviewed evidence satisfies those criteria.
+
+Observations:
+- Inventory native screenshot shows the app title, account and pattern summaries, single-color add/remove controls, color lookup controls, batch add/remove entry, and four bottom tabs. Text and controls are large enough to read, disabled states are visibly distinct, and no primary control is hidden.
+- Pattern detail native screenshot shows 1009393525.webp, successful recognition status, total usage 14 colors / 897 beads, shortage 14 colors / 897 beads, a full-width shortage-fill action, the pattern image, a full-screen image action, and color rows with edit actions. The hierarchy is readable and the image/details do not obscure the action controls.
+- Account/export native evidence includes the data/export navigation surface and matching UI hierarchy for export/import actions. The capture remains readable, and the bottom navigation gives a clear route back to inventory, patterns, data backup, and account management.
+- Web visual reports indicate desktop and mobile screenshots are saved, decoded, nonblank, dimension-checked, and visually reviewed with no recorded issues. This Web evidence is used together with the native PHK110 evidence, not as a replacement for native review.

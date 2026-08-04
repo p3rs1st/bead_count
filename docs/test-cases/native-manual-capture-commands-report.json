@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T22:31:39.071Z",
+  "generatedAt": "2026-08-04T22:51:56.669Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0235b89cc8167548f9ffa40f39313ee22a996dc0fdf0c19f9a02397878ae40a3"
+      "sha256": "49b5ed007c0e06485179023eed9a13ebd847ff76afe4f820747135b4ec8a6719"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "eb47739f6da78c5e750b8ba1d82292f371624419ad5533f2b0eb62a56e122d28"
+      "sha256": "7978e22884cca4c28fc3c68d46a4c12bde1729cc3f10463080c5d37f306ff661"
     }
   ],
   "manualPlanReport": {
@@ -65,7 +65,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "a64ab9110e94b02bb52133d3c7dad2bee8e90eb228ebf1498def68ad86fa99da",
+    "sha256": "66ca55473a402ac38dcfe1bbb99bd31a920dc02b7765541032ac2b5eb2197f13",
     "lineCount": 542,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -224,7 +224,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "missing_evidence_files",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
       "evidenceToListCount": 30,

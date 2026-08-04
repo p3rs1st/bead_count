@@ -1283,7 +1283,7 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 Title: Human review of saved Web screenshots and native screens
 Category: manual-visual-review
 Candidate status now: `pending`
-Ready for result entry now: `missing_evidence_files`
+Ready for result entry now: `needs_manual_observations_and_candidate_apply`
 Next capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`

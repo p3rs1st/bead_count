@@ -154,7 +154,7 @@ require_all_phase_finalization_confirmation() {
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 0"
-  echo "Missing evidence files: 177"
+  echo "Missing evidence files: 176"
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
@@ -311,7 +311,7 @@ print_plan() {
   echo '    Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt'
   echo '    Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt'
   echo '    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json'
-  echo '    Result-entry status: missing_evidence_files'
+  echo '    Result-entry status: needs_manual_observations_and_candidate_apply'
   echo '    Candidate checks: blocked_missing_evidence_files'
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.'
   echo '    Evidence paths to list: 30'
