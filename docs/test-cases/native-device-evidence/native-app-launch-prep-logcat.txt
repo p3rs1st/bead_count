@@ -3,40 +3,28 @@ exitCode=0
 signal=null
 
 stdout:
-08-05 04:35:31.147 14707 19326 E mous.bead_count: Loaded layer handle (1823005401777077171) for layer /my_product/lib64/libcolorx-loader.so
-08-05 04:35:31.147 14707 19326 E mous.bead_count: Looking for entrypoint ColorX_Check
-08-05 04:35:31.147 14707 19326 E mous.bead_count: Found ColorX_Check for /my_product/lib64/libcolorx-loader.so
-08-05 04:35:31.147 14707 19326 E mous.bead_count: Check failed
-08-05 04:35:31.179  1923  5715 I SurfaceFlinger: [SF client] NEW(0xb400007250c86100) for (14707:com.anonymous.bead_count)
-08-05 04:35:31.180 14707 14707 I DynamicFramerate [FRTCConfigManager]: FRTCConfigManager: FRTC_CAPABILITY = 120, package name = com.anonymous.bead_count, WINDOW_ANIMATION_SPEED_RATE = 10, MuitiWindowIdleFramerate = 60, PACKAGE_ENABLE = false
-08-05 04:35:31.180 14707 14707 I DynamicFramerate [DynamicFrameRateController]: init info: mPackageName = com.anonymous.bead_count, mIsEnabled = false
-08-05 04:35:31.185  3083  4111 I WindowManager: addWindow: New client android.os.BinderProxy@81f1be0 : window=Window{efd4e99 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
-08-05 04:35:31.188 14707 14707 I Quality : Skipped: false 1 cost 13.055105 refreshRate 8381077 bit true processName com.anonymous.bead_count
-08-05 04:35:31.190  3083  4843 I WindowManager: Window{efd4e99 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from NO_SURFACE to DRAW_PENDING; reason: resetDrawState
-08-05 04:35:31.211 14707 14707 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 04:35:31.215  3083  5048 I WindowManager: Window{efd4e99 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from DRAW_PENDING to COMMIT_DRAW_PENDING; reason: finishDrawingLocked
-08-05 04:35:31.216  3083  3174 I WindowManager: Window{efd4e99 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from COMMIT_DRAW_PENDING to READY_TO_SHOW; reason: commitFinishDrawingLocked
-08-05 04:35:31.218  3083  3174 I WindowManager: Window{efd4e99 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from READY_TO_SHOW to HAS_DRAWN; reason: performShowLocked
-08-05 04:35:31.219 14707 14707 I Quality : Skipped: false 1 cost 15.846917 refreshRate 8380618 bit true processName com.anonymous.bead_count
-08-05 04:35:31.224  3083  4843 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=bedbea1 Splash Screen com.anonymous.bead_count)/@0x228abc2 - animation-leash of window_animation)/@0x9b26dd3, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@2a13d10, mPreProcessingAnimations={}
-08-05 04:35:31.225  1513  1521 I statsd  : An anomaly (104840000001) (48)0x10000->10445[I] (48)0x20000->com.anonymous.bead_count[S] (48)0x30000->3[I]  has occurred! Informing subscribers.
-08-05 04:35:31.226  3083  4822 I InputDispatcher: updateFocusedWindow, efd4e99 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
-08-05 04:35:31.226  3083  4822 I InputDispatcher:     displayId=0, name='efd4e99 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity'
-08-05 04:35:31.228  3083  3174 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
-08-05 04:35:31.230  3083  4822 I ImeTracker: com.anonymous.bead_count:ab12f673: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-08-05 04:35:31.230  3083  4822 I ImeTracker: com.anonymous.bead_count:ab12f673: onCancelled at PHASE_SERVER_SHOULD_HIDE
-08-05 04:35:31.230  3083  5036 W InputManager-JNI: Input channel object 'bedbea1 Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
-08-05 04:35:31.230  3083  5036 I WindowManager: Window{bedbea1 u0 Splash Screen com.anonymous.bead_count} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
-08-05 04:35:31.235  3083  3170 I Quality : LaunchTime2.0: com.anonymous.bead_count/.MainActivity 1 199 com.android.shell 64 57 5014 4 186290176 0 0
-08-05 04:35:31.235  3083  3170 I ActivityTaskManager: Displayed com.anonymous.bead_count/.MainActivity for user 0: +206ms
-08-05 04:35:31.278 14707 19330 I ReactNativeJS: Running "main"
-08-05 04:35:31.333 14707 19330 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
-08-05 04:35:31.362 14707 14707 I Quality : Skipped: true 1 cost 8.711145 refreshRate 8380840 bit true processName com.anonymous.bead_count
-08-05 04:35:31.434 14707 14707 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 04:35:31.451 14707 14707 I Quality : Skipped: false 1 cost 13.143846 refreshRate 8380873 bit true processName com.anonymous.bead_count
-08-05 04:35:31.454 14707 14707 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 04:35:31.472 14707 14707 I Quality : Skipped: false 2 cost 17.781685 refreshRate 8380873 bit true processName com.anonymous.bead_count
-08-05 04:35:36.583 14707 14707 I Quality : Skipped: true 1 cost 9.2947235 refreshRate 8378655 bit true processName com.anonymous.bead_count
+08-05 04:57:08.319  3083  3174 I WindowManager: Window{6237c86 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from COMMIT_DRAW_PENDING to READY_TO_SHOW; reason: commitFinishDrawingLocked
+08-05 04:57:08.321  3083  3174 I WindowManager: Window{6237c86 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from READY_TO_SHOW to HAS_DRAWN; reason: performShowLocked
+08-05 04:57:08.324 19354 19354 I Quality : Skipped: false 1 cost 14.180194 refreshRate 8373210 bit true processName com.anonymous.bead_count
+08-05 04:57:08.324  3083  4878 I InputDispatcher: updateFocusedWindow, 6237c86 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
+08-05 04:57:08.324  3083  4878 I InputDispatcher:     displayId=0, name='6237c86 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity'
+08-05 04:57:08.327  1513  1521 I statsd  : An anomaly (104840000001) (48)0x10000->10447[I] (48)0x20000->com.anonymous.bead_count[S] (48)0x30000->3[I]  has occurred! Informing subscribers.
+08-05 04:57:08.328  3083  3170 I Quality : LaunchTime2.0: com.anonymous.bead_count/.MainActivity 1 189 com.android.shell 68 57 5049 4 188215296 0 0
+08-05 04:57:08.328  3083  3170 I ActivityTaskManager: Displayed com.anonymous.bead_count/.MainActivity for user 0: +206ms
+08-05 04:57:08.329  3083  3929 I ImeTracker: com.anonymous.bead_count:b79cdb8a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+08-05 04:57:08.329  3083  3929 I ImeTracker: com.anonymous.bead_count:b79cdb8a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+08-05 04:57:08.330  3083  4878 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=bd095d9 Splash Screen com.anonymous.bead_count)/@0xa1336 - animation-leash of window_animation)/@0xbb873a4, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@59d650d, mPreProcessingAnimations={}
+08-05 04:57:08.333  3083  3174 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
+08-05 04:57:08.335  3083  4164 W InputManager-JNI: Input channel object 'bd095d9 Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
+08-05 04:57:08.335  3083  4164 I WindowManager: Window{bd095d9 u0 Splash Screen com.anonymous.bead_count} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
+08-05 04:57:08.378 19354 24604 I ReactNativeJS: Running "main"
+08-05 04:57:08.436 19354 24604 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
+08-05 04:57:08.469 19354 19354 I Quality : Skipped: true 1 cost 8.4079 refreshRate 8372558 bit true processName com.anonymous.bead_count
+08-05 04:57:08.523 19354 19354 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
+08-05 04:57:08.540 19354 19354 I Quality : Skipped: false 1 cost 12.529254 refreshRate 8372353 bit true processName com.anonymous.bead_count
+08-05 04:57:08.542 19354 19354 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
+08-05 04:57:08.559 19354 19354 I Quality : Skipped: false 1 cost 15.4951725 refreshRate 8371953 bit true processName com.anonymous.bead_count
+08-05 04:57:13.696 19354 19354 I Quality : Skipped: true 1 cost 11.73322 refreshRate 8371460 bit true processName com.anonymous.bead_count
 
 stderr:
 

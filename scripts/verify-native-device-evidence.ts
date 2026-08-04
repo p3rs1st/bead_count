@@ -415,7 +415,7 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result",
     "",
     "Reviewed evidence files:",
-    "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "- TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.",
     "",
     "Result entry guidance:",
     "- Candidate checks remain blocked until real-device case artifacts and completed notes are present.",
@@ -742,6 +742,10 @@ for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
   assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} template must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${caseId} template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${caseId} template must include reviewed evidence section`);
+  assert(
+    templateText.includes("readiness only accepts non-TODO reviewed evidence paths"),
+    `${caseId} template must explain reviewed evidence TODO prompts are not accepted evidence`,
+  );
   assert(templateText.includes("ISO timestamp"), `${caseId} template must request an ISO-like execution timestamp`);
   assert(templateText.includes("Android OS version"), `${caseId} template must request native OS version`);
   assert(templateText.includes("SDK level"), `${caseId} template must request native SDK level`);

@@ -248,9 +248,9 @@ execute_matched_commands() {
 validate_filters
 validate_gate_values
 
-echo "Native rerun gate: native_target_signal_available"
-echo "Repeat blocked native attempts: true"
-echo "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted."
+echo "Native rerun gate: blocked_until_new_native_target_signal"
+echo "Repeat blocked native attempts: false"
+echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
 echo "Acceptable new native target signals:"
 echo '- An adb device reports state=device and can launch the app UI.'
 echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.'
@@ -500,7 +500,7 @@ fi
 
 COMMAND_29='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence'
 COMMAND_30='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence'
-COMMAND_31='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
+COMMAND_31='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence'
 if matches_filter "$COMMAND_29" || matches_filter "$COMMAND_30" || matches_filter "$COMMAND_31"; then
 echo "Case: human-visual-review (3 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
@@ -509,8 +509,8 @@ echo "  Suggested completed candidate: docs/test-cases/manual-native-results.com
 echo "  Result-entry status: missing_evidence_files"
 echo "  Candidate checks: blocked_missing_evidence_files"
 echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed."
-echo "  Evidence paths to list after capture: 32"
-echo "  Queue artifact paths expected from capture: 23"
+echo "  Evidence paths to list after capture: 30"
+echo "  Queue artifact paths expected from capture: 21"
 if matches_filter "$COMMAND_29"; then
 echo "Capture: human-visual-review / native-visual-review-inventory"
 run_or_print "$COMMAND_29"

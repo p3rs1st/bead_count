@@ -153,17 +153,17 @@ require_all_phase_finalization_confirmation() {
 
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
-  echo "Current online adb devices: 1"
-  echo "Missing evidence files: 200"
+  echo "Current online adb devices: 0"
+  echo "Missing evidence files: 177"
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
-  echo "Current app source fingerprint (sha256): 7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+  echo "Current app source fingerprint (sha256): f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4"
   echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
-  echo "Device-readiness blockers: device_evidence=evidence_collected, fixture_staging=staged, app_launch=launched"
-  echo "Native rerun gate: native_target_signal_available"
-  echo "Repeat blocked native attempts: true"
-  echo "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted."
+  echo "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked"
+  echo "Native rerun gate: blocked_until_new_native_target_signal"
+  echo "Repeat blocked native attempts: false"
+  echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   echo "Acceptable new native target signals:"
   echo '- An adb device reports state=device and can launch the app UI.'
   echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.'
@@ -193,10 +193,10 @@ print_plan() {
   echo "Result-entry required step prompts: 46"
   echo "Result-entry expected result prompts: 38"
   echo "Result-entry required outcome notes: 44"
-  echo "Result-entry evidence paths to list: 280"
-  echo "Result-entry queue artifact paths to list: 222"
-  echo "Result-entry ready capture commands: 6"
-  echo "Result-entry missing capture artifacts: 172"
+  echo "Result-entry evidence paths to list: 278"
+  echo "Result-entry queue artifact paths to list: 220"
+  echo "Result-entry ready capture commands: 7"
+  echo "Result-entry missing capture artifacts: 171"
   echo "Use the checklist while filling the completed candidate; it is not completion evidence."
   echo
   echo "Result-entry case handoff:"
@@ -314,9 +314,9 @@ print_plan() {
   echo '    Result-entry status: missing_evidence_files'
   echo '    Candidate checks: blocked_missing_evidence_files'
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.'
-  echo '    Evidence paths to list: 32'
-  echo '    Queue artifact paths expected: 23'
-  echo '    Missing capture artifacts: 1'
+  echo '    Evidence paths to list: 30'
+  echo '    Queue artifact paths expected: 21'
+  echo '    Missing capture artifacts: 0'
   echo '    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init'
   echo '    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness'
   echo '    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'

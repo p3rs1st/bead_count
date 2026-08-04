@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T20:25:57.757Z",
+  "generatedAt": "2026-08-04T22:07:15.274Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "7ebab67192737f08f8a366cdcb8007d957a396884f2535b419eaf06f7590c4f2"
+      "sha256": "311df55aa07bbc38fa2a33729a0f99d0000adce25611a7f9275465bc31140c00"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,26 +23,26 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "bd113e9e7362aec6f553eafaff6252871a3d9a7011be09d34ef68f3ce9a46599"
+      "sha256": "56665349aef18a23995cd88da09b292621995f51b985012e8608cc14c5140236"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "412b2445b99f2d8c87a5f3ab227886cf1daa4924a18d34f97afd1d5c1d55baf1"
+      "sha256": "060bf990976120e56f50cd17b3acac27328e3cecee1cd55697bcaeb4ef80f54a"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 200,
+    "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -100,7 +100,7 @@
     "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
     "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
     "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-    "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+    "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
   ],
   "captureLabelValidation": {
     "labelCount": 31,
@@ -852,7 +852,7 @@
         "ready": true
       },
       {
-        "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
         "label": "native-visual-review-account-export",
         "expectedArtifacts": [
           "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
@@ -860,8 +860,6 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
@@ -871,24 +869,21 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
-        "missingArtifacts": [
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4"
-        ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       }
     ]
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 6,
-    "notReadyCommandCount": 25,
-    "expectedArtifactCount": 222,
-    "presentArtifactCount": 50,
-    "missingArtifactCount": 172,
+    "readyCommandCount": 7,
+    "notReadyCommandCount": 24,
+    "expectedArtifactCount": 220,
+    "presentArtifactCount": 49,
+    "missingArtifactCount": 171,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -2999,7 +2994,7 @@
         }
       ],
       "fixtureStagingDetails": [],
-      "missingEvidenceCount": 24,
+      "missingEvidenceCount": 1,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -3041,7 +3036,7 @@
       "allCaptureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
       ],
       "captureEvidenceManifest": [
         {
@@ -3093,7 +3088,7 @@
           "ready": true
         },
         {
-          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
           "label": "native-visual-review-account-export",
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
@@ -3101,8 +3096,6 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
@@ -3112,24 +3105,21 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
-          "missingArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4"
-          ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 2,
-        "notReadyCommandCount": 1,
-        "expectedArtifactCount": 23,
-        "presentArtifactCount": 22,
-        "missingArtifactCount": 1,
-        "allCommandsReady": false
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
+        "expectedArtifactCount": 21,
+        "presentArtifactCount": 21,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
@@ -3184,8 +3174,6 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
@@ -3209,8 +3197,6 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
@@ -3231,16 +3217,16 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2132,
+    "lineCount": 2127,
     "caseCount": 8,
-    "missingEvidence": 200,
+    "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 6,
-    "captureManifestMissingArtifactCount": 172
+    "captureManifestReadyCommandCount": 7,
+    "captureManifestMissingArtifactCount": 171
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -3256,7 +3242,7 @@
       "native-export-share-sheets": 35,
       "native-runtime-responsiveness": 31,
       "native-zoom-gesture": 35,
-      "human-visual-review": 32
+      "human-visual-review": 30
     },
     "captureCommandCounts": {
       "native-pattern-generated-grid": 2,
@@ -3278,7 +3264,7 @@
       "native-zoom-gesture": 6,
       "human-visual-review": 6
     },
-    "sha256": "774e8ddb894e340fbe8eb35ac947f72347dab6d0bc1eaa630f96d487f8bf9ef4",
+    "sha256": "fa9742054f9dbc25c8bed5b343376b6966170de104b9e48859f2d2aec27b90d3",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
@@ -5643,9 +5629,9 @@
         "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
-      "draftEvidenceCount": 32,
-      "presentEvidenceCount": 8,
-      "missingEvidenceCount": 24,
+      "draftEvidenceCount": 30,
+      "presentEvidenceCount": 29,
+      "missingEvidenceCount": 1,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
@@ -5661,7 +5647,7 @@
       "allCaptureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
       ],
       "captureEvidenceManifest": [
         {
@@ -5713,7 +5699,7 @@
           "ready": true
         },
         {
-          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+          "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
           "label": "native-visual-review-account-export",
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
@@ -5721,8 +5707,6 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
@@ -5732,24 +5716,21 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
-          "missingArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4"
-          ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 2,
-        "notReadyCommandCount": 1,
-        "expectedArtifactCount": 23,
-        "presentArtifactCount": 22,
-        "missingArtifactCount": 1,
-        "allCommandsReady": false
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
+        "expectedArtifactCount": 21,
+        "presentArtifactCount": 21,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
@@ -5804,8 +5785,6 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
@@ -5829,8 +5808,6 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],

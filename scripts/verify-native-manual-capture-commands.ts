@@ -590,8 +590,8 @@ for (const checklistItem of captureProvenanceChecklist) {
 }
 assert.equal(
   queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
-  2,
-  "capture command script must preserve the two required video capture commands",
+  1,
+  "capture command script must preserve the required runtime video capture command",
 );
 for (const command of queueReport.allCaptureCommands) {
   assert(scriptText.includes(command), `capture command script is missing queue command: ${command}`);

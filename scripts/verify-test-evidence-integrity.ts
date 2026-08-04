@@ -68,12 +68,12 @@ const expectedCountsByExtension = {
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 35,
+  ".png": 41,
   ".sh": 2,
-  ".txt": 215,
+  ".txt": 263,
   ".webp": 1,
   ".xlsx": 4,
-  ".xml": 2,
+  ".xml": 8,
   ".zip": 9,
 } as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T20:28:22.099Z",
+  "generatedAt": "2026-08-04T22:07:10.873Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,38 +23,38 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "808413808f6e7855d3bf8ae0b3578b332be20fd64677e1f9989dec1cee0ac740"
+      "sha256": "ae7a082dde893d46f73e3d63485f1968090a19059cdcfb19a27a8da2c332199e"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "f7b1e835cf8f8e0d5b40abc81b82c65587b6dddbcf8ef2da3ee1902e665df760"
+      "sha256": "edb853c7a1560a2d35cde03413299ff6c1f8050a941444619769b366e57213a1"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "412b2445b99f2d8c87a5f3ab227886cf1daa4924a18d34f97afd1d5c1d55baf1"
+      "sha256": "060bf990976120e56f50cd17b3acac27328e3cecee1cd55697bcaeb4ef80f54a"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "1c780b2f9af67c68bc31954e1c6042cf6d7fa458070ac691fe1e67c772c8be84"
+      "sha256": "7fb8fee3f4d11ff98a03bd5a4461e72b984adfe560b443077066657e1a106bb0"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "9c2bc70a61d6e49d6b26e993ff34c996669d72c28201da6d15522b2484805d1b"
+      "sha256": "b9414600eab97f224d8e0c0c43fdf315edd6a334aad67e95b09737efae06497a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "f103debad76e6b55c44772f005e94f040ef3dd293d81146ebf95794dc1ccce8c"
+      "sha256": "331994e5be3c593c9f283fb99d4c37974797a2c4af7394d35724c36f0dd5bbc1"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "02abc6ec78ed4ce4f4b1bfce3629bd1caca16448a5a4a6c9e3006b1f2ec2f669"
+      "sha256": "b258264b7750356690dd1937ac8d45cfe80ddfcec5a1b62c79ec18ceb164ac63"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
+      "value": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
       "files": [
         "App.tsx",
         "app.json",
@@ -76,35 +76,35 @@
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "currentBlockers": {
-    "localUnblockerAvailable": true,
-    "onlineDeviceCount": 1,
-    "deviceEvidenceStatus": "evidence_collected",
-    "fixtureStagingStatus": "staged",
-    "appLaunchPrepStatus": "launched",
+    "localUnblockerAvailable": false,
+    "onlineDeviceCount": 0,
+    "deviceEvidenceStatus": "blocked",
+    "fixtureStagingStatus": "blocked",
+    "appLaunchPrepStatus": "blocked",
     "manualCasesStillRequired": true
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 200,
+    "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 6,
-    "captureManifestMissingArtifactCount": 172
+    "captureManifestReadyCommandCount": 7,
+    "captureManifestMissingArtifactCount": 171
   },
   "recommendedSession": {
     "helper": {
@@ -217,22 +217,22 @@
   "recommendedSequence": [
     {
       "phase": "connect-target",
-      "status": "native_target_available_manual_validation_can_start",
-      "detail": "At least one adb device is online or the emulator reports hardware acceleration.",
+      "status": "no_current_local_native_unblocker_available",
+      "detail": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
       "recommendedAdbCommand": "adb",
       "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
       "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
       "rerunGate": {
-        "status": "native_target_signal_available",
-        "shouldRepeatBlockedNativeAttempts": true,
-        "hasOnlineAdbDevice": true,
+        "status": "blocked_until_new_native_target_signal",
+        "shouldRepeatBlockedNativeAttempts": false,
+        "hasOnlineAdbDevice": false,
         "hasHardwareAcceleratedEmulator": false,
         "acceptableNewSignals": [
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
-        "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
       }
     },
     {
@@ -492,19 +492,19 @@
             "测试用例尽可能覆盖"
           ],
           "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 24,
+          "missingEvidenceCount": 1,
           "missingRequiredEvidenceCount": 8,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 3,
           "captureCommandCount": 3,
-          "captureManifestMissingArtifactCount": 1,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
           "nextCaptureLabel": "native-visual-review-inventory",
           "allCaptureCommands": [
             "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
-            "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+            "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
           ],
           "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
         }

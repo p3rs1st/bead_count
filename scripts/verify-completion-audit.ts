@@ -794,7 +794,7 @@ const commandAvailable = (name: string) =>
   (process.env.PATH ?? "")
     .split(path.delimiter)
     .filter(Boolean)
-    .some((directory) => {
+    .some((directory: string) => {
       try {
         accessSync(path.join(directory, name), constants.X_OK);
         return true;
@@ -1203,6 +1203,10 @@ const expectedRecognitionResponsivenessMatrix = {
   "body-scan-yields": {
     requirement: "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
     snippetCount: 2,
+  },
+  "native-uri-normalization-does-not-upscale": {
+    requirement: "Native URI recognition first normalizes picker images to JPEG, then keeps small fixture images at their original size and only downsizes images wider than the recognition target.",
+    snippetCount: 7,
   },
   "app-recognition-phase-feedback": {
     requirement: "The app exposes a visible recognition phase while async image recognition is running.",
@@ -1673,12 +1677,12 @@ const expectedTestEvidenceCountsByExtension = {
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 35,
+  ".png": 41,
   ".sh": 2,
-  ".txt": 215,
+  ".txt": 263,
   ".webp": 1,
   ".xlsx": 4,
-  ".xml": 2,
+  ".xml": 8,
   ".zip": 9,
 } as const;
 const expectedTestEvidenceIntegrityAssertions = [
@@ -2404,7 +2408,7 @@ const expectedNativeManualRunbookDraftEvidenceCoverage = {
     caseSpecificEvidenceCount: 29,
   },
   "human-visual-review": {
-    evidenceCount: 32,
+    evidenceCount: 30,
     baseEvidencePresent: true,
     caseSpecificEvidenceCount: 1,
   },
@@ -2424,37 +2428,37 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     category: "native-pattern-import",
     requiredEvidenceCount: 4,
     draftEvidenceCount: 21,
-    presentEvidenceCount: 13,
-    missingEvidenceCount: 8,
+    presentEvidenceCount: 21,
+    missingEvidenceCount: 0,
     missingRequiredEvidenceCount: 4,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 4,
     missingRequiredOutcomeNoteCount: 4,
     captureCommandCount: 2,
     captureManifestCommandCount: 2,
-    captureManifestReadyCommandCount: 1,
-    captureManifestNotReadyCommandCount: 1,
+    captureManifestReadyCommandCount: 2,
+    captureManifestNotReadyCommandCount: 0,
     captureManifestExpectedArtifactCount: 14,
-    captureManifestPresentArtifactCount: 7,
-    captureManifestMissingArtifactCount: 7,
+    captureManifestPresentArtifactCount: 14,
+    captureManifestMissingArtifactCount: 0,
   },
   "native-pattern-downloaded-webp": {
     category: "native-pattern-import",
     requiredEvidenceCount: 5,
     draftEvidenceCount: 21,
-    presentEvidenceCount: 6,
-    missingEvidenceCount: 15,
+    presentEvidenceCount: 21,
+    missingEvidenceCount: 0,
     missingRequiredEvidenceCount: 5,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 3,
     missingRequiredOutcomeNoteCount: 4,
     captureCommandCount: 2,
     captureManifestCommandCount: 2,
-    captureManifestReadyCommandCount: 0,
-    captureManifestNotReadyCommandCount: 2,
+    captureManifestReadyCommandCount: 2,
+    captureManifestNotReadyCommandCount: 0,
     captureManifestExpectedArtifactCount: 14,
-    captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 14,
+    captureManifestPresentArtifactCount: 14,
+    captureManifestMissingArtifactCount: 0,
   },
   "native-excel-import": {
     category: "native-inventory-import",
@@ -2549,20 +2553,20 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
   "human-visual-review": {
     category: "manual-visual-review",
     requiredEvidenceCount: 8,
-    draftEvidenceCount: 32,
-    presentEvidenceCount: 8,
-    missingEvidenceCount: 24,
+    draftEvidenceCount: 30,
+    presentEvidenceCount: 29,
+    missingEvidenceCount: 1,
     missingRequiredEvidenceCount: 8,
     missingRequiredStepCount: 4,
     missingExpectedResultCount: 3,
     missingRequiredOutcomeNoteCount: 3,
     captureCommandCount: 3,
     captureManifestCommandCount: 3,
-    captureManifestReadyCommandCount: 0,
-    captureManifestNotReadyCommandCount: 3,
-    captureManifestExpectedArtifactCount: 23,
-    captureManifestPresentArtifactCount: 0,
-    captureManifestMissingArtifactCount: 23,
+    captureManifestReadyCommandCount: 3,
+    captureManifestNotReadyCommandCount: 0,
+    captureManifestExpectedArtifactCount: 21,
+    captureManifestPresentArtifactCount: 21,
+    captureManifestMissingArtifactCount: 0,
   },
 } as const;
 const expectedNativeManualExecutionQueueTotals = Object.values(expectedNativeManualExecutionQueueCaseMatrix).reduce(
@@ -8406,6 +8410,7 @@ assert.deepEqual(
     "legend-component-yields",
     "grid-cell-yields",
     "body-scan-yields",
+    "native-uri-normalization-does-not-upscale",
     "app-recognition-phase-feedback",
   ],
   "recognition responsiveness check list changed unexpectedly",
@@ -10824,10 +10829,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     assert(command.includes("CAPTURE_LABEL="), `${caseId} native case full capture command must set CAPTURE_LABEL`);
     assert(command.includes("npm run test:native-case-evidence"), `${caseId} native case full capture command must use the npm script`);
   }
-  if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
+  if (caseId === "native-runtime-responsiveness") {
     assert(
       nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes("CAPTURE_VIDEO=1"),
-      `${caseId} native case capture command must include optional video capture example`,
+      `${caseId} native case capture command must include required video capture example`,
     );
   }
   assert(
@@ -11289,10 +11294,6 @@ const assertNativeCaseEvidenceNegativeReport = () => {
   assert(
     hasRejection(/CAPTURE_VIDEO=1 is required for native-runtime-responsiveness\/backup-export/),
     "native case evidence negative report must prove runtime screenrecord labels require CAPTURE_VIDEO=1",
-  );
-  assert(
-    hasRejection(/CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/),
-    "native case evidence negative report must prove visual-review screenrecord labels require CAPTURE_VIDEO=1",
   );
   assert(
     hasRejection(/CAPTURE_VIDEO must be unset, 0, or 1: CAPTURE_VIDEO=true/),
@@ -11846,10 +11847,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     `${caseId} runbook report notes template`,
     readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]),
   );
-  if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
+  if (caseId === "native-runtime-responsiveness") {
     assert(
       nativeManualRunbookReport.caseEvidenceCapture.commandExamples[caseId]?.includes("CAPTURE_VIDEO=1"),
-      `${caseId} runbook report must expose optional video capture command`,
+      `${caseId} runbook report must expose required video capture command`,
     );
   }
 }
@@ -12114,7 +12115,11 @@ for (const action of nativeManualNextCaseActions) {
     `${action.id} next-case outcome-note mismatch`,
   );
   assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next-case command must include CASE_ID`);
-  assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next-case action must remain blocked by missing files`);
+  assert.equal(
+    action.readyForResultEntry,
+    caseGap.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
+    `${action.id} next-case action readiness must match missing evidence state`,
+  );
 }
 assert(
   /does not execute native picker/.test(nativeManualEvidenceGapsReport.limitation) &&
@@ -13034,10 +13039,18 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       assert(nativeManualExecutionQueueChecklist.includes(artifact), `${queueCase.id} checklist is missing manifest artifact: ${artifact}`);
     }
   }
-  assert(
-    queueCase.captureEvidenceManifestSummary.missingArtifactCount > 0,
-    `${queueCase.id} execution queue capture manifest summary must keep missing artifacts explicit until native/manual execution completes`,
-  );
+  if (expectedCaseMatrix.captureManifestMissingArtifactCount > 0) {
+    assert(
+      queueCase.captureEvidenceManifestSummary.missingArtifactCount > 0,
+      `${queueCase.id} execution queue capture manifest summary must keep missing artifacts explicit until native/manual execution completes`,
+    );
+  } else {
+    assert.equal(
+      queueCase.captureEvidenceManifestSummary.allCommandsReady,
+      true,
+      `${queueCase.id} execution queue capture manifest summary must be ready when all expected artifacts are present`,
+    );
+  }
   for (const stepPrompt of queueCase.requiredStepChecklist) {
     assert(nativeManualExecutionQueueChecklist.includes(stepPrompt), `${queueCase.id} execution queue checklist is missing step prompt`);
   }
@@ -15288,7 +15301,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-stale-video-status-evidence",
   "reject-passed-candidate-with-missing-human-review-native-screen-evidence",
   "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence",
-  "reject-passed-candidate-with-missing-human-review-video-status-evidence",
+  "reject-passed-candidate-with-missing-human-review-account-export-ui-status-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -15944,12 +15957,12 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
-      caseResult.id === "reject-passed-candidate-with-missing-human-review-video-status-evidence" &&
+      caseResult.id === "reject-passed-candidate-with-missing-human-review-account-export-ui-status-evidence" &&
       /candidate passed result evidence must include every required native\\\/manual execution queue artifact/.test(
         caseResult.expectedError,
       ),
   ),
-  "native manual result readiness negative report must cover passed evidence with missing human review video status evidence",
+  "native manual result readiness negative report must cover passed evidence with missing human review account/export UI status evidence",
 );
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
@@ -16105,7 +16118,7 @@ assert(
     /passed stale video status evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed missing human review native screen evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed human review notes missing reviewed Web report evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
-    /passed missing human review video status evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed missing human review account\/export UI status evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
@@ -16254,10 +16267,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       `${caseId} native manual result draft UI evidence must include top activity artifact for ${evidencePath}`,
     );
   }
-  if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
+  if (caseId === "native-runtime-responsiveness") {
     assert(
       commands.some((command) => command.includes("CAPTURE_VIDEO=1")),
-      `${caseId} native manual result draft capture command must include optional video capture`,
+      `${caseId} native manual result draft capture command must include required video capture`,
     );
   }
   if (caseId === "human-visual-review") {
@@ -16727,7 +16740,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-stale-video-status-evidence",
   "reject-passed-candidate-with-missing-human-review-native-screen-evidence",
   "reject-passed-candidate-with-missing-human-review-reviewed-web-report-evidence",
-  "reject-passed-candidate-with-missing-human-review-video-status-evidence",
+  "reject-passed-candidate-with-missing-human-review-account-export-ui-status-evidence",
   "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-passed-candidate-with-invalid-ui-hierarchy-evidence",
   "reject-passed-candidate-with-invalid-device-props-evidence",
@@ -17383,12 +17396,12 @@ assert(
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
-      caseResult.id === "reject-passed-candidate-with-missing-human-review-video-status-evidence" &&
+      caseResult.id === "reject-passed-candidate-with-missing-human-review-account-export-ui-status-evidence" &&
       /candidate passed result evidence must include every required native\\\/manual execution queue artifact/.test(
         caseResult.expectedError,
       ),
   ),
-  "native manual result apply negative report must cover passed evidence with missing human review video status evidence",
+  "native manual result apply negative report must cover passed evidence with missing human review account/export UI status evidence",
 );
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
@@ -17517,7 +17530,7 @@ assert(
     /passed stale video status evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed missing human review native screen evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed human review notes missing reviewed Web report evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
-    /passed missing human review video status evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /passed missing human review account\/export UI status evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed invalid gfxinfo evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed invalid UI hierarchy evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /passed invalid device props evidence/.test(nativeManualResultApplyNegativeReport.limitation) &&

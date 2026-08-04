@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T19:21:20.642Z",
+  "generatedAt": "2026-08-04T22:08:03.994Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "8dac15a20220e030e584e0c72a0fa907f746cd5da261c7be11194fc5307b3e63"
+      "sha256": "311df55aa07bbc38fa2a33729a0f99d0000adce25611a7f9275465bc31140c00"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,23 +19,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "d7d67b39f520ae058703e7030b4938a11809446666fbfcd2a69e018ac7215f53"
+      "sha256": "32022944013aa32b72edd8c5026900fdb485a0754e1d884189b4d69d983a7938"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "67c4109c0218c30b9e17e4a51aeaa80c53d5f344d0ab071ebb22095d7d6f5139"
+      "sha256": "39998a711daa9299d2152746ebfccdf67822d90c9cec82313b2f307d75e50925"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "7f9f01cff2b1a9a0d0aa4b9b63462de46ad044fd889ad32be60d85bd09abb982"
+      "sha256": "9fea91531e2a6b56e9afa4debf96fb9d99680d2264d317c2eb62d298d8ae8314"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c40ff864dca7c60ad072f189bff3ea701b7e0e5871a420e17fb091d5abd2895c"
+      "sha256": "fa81a06ba4be7be0c00c2df330d8bddc448bcc118b4b608aad84b04738a342d7"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "774e8ddb894e340fbe8eb35ac947f72347dab6d0bc1eaa630f96d487f8bf9ef4"
+      "sha256": "fa9742054f9dbc25c8bed5b343376b6966170de104b9e48859f2d2aec27b90d3"
     }
   ],
   "passed": true,
@@ -50,9 +50,9 @@
     "stdoutTail": [
       "> bead_count@1.0.0 test:native-manual-execution-queue",
       "> tsx scripts/verify-native-manual-execution-queue.ts",
-      "Native rerun gate: native_target_signal_available",
-      "Repeat blocked native attempts: true",
-      "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
+      "Native rerun gate: blocked_until_new_native_target_signal",
+      "Repeat blocked native attempts: false",
+      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -79,7 +79,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:542:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:502:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1161:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1169:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -148,7 +148,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:542:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:502:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1161:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1169:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14) {",
       "  generatedMessage: false,",
       "  code: 'ERR_ASSERTION',",
@@ -160,12 +160,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "c40ff864dca7c60ad072f189bff3ea701b7e0e5871a420e17fb091d5abd2895c",
-    "queueChecklist": "254a6be34c9a22324751a45b53dbfdc1e3eda02729d658d0374377ed907d9f1e",
-    "candidateSkeleton": "774e8ddb894e340fbe8eb35ac947f72347dab6d0bc1eaa630f96d487f8bf9ef4",
-    "draftReport": "d7d67b39f520ae058703e7030b4938a11809446666fbfcd2a69e018ac7215f53",
-    "evidenceGapsReport": "67c4109c0218c30b9e17e4a51aeaa80c53d5f344d0ab071ebb22095d7d6f5139",
-    "handoffReport": "7f9f01cff2b1a9a0d0aa4b9b63462de46ad044fd889ad32be60d85bd09abb982"
+    "queueReport": "fa81a06ba4be7be0c00c2df330d8bddc448bcc118b4b608aad84b04738a342d7",
+    "queueChecklist": "17b085d85539fb3438310ab68dfb136f5fc234b8c162f24345f20c5197b99c21",
+    "candidateSkeleton": "fa9742054f9dbc25c8bed5b343376b6966170de104b9e48859f2d2aec27b90d3",
+    "draftReport": "32022944013aa32b72edd8c5026900fdb485a0754e1d884189b4d69d983a7938",
+    "evidenceGapsReport": "39998a711daa9299d2152746ebfccdf67822d90c9cec82313b2f307d75e50925",
+    "handoffReport": "9fea91531e2a6b56e9afa4debf96fb9d99680d2264d317c2eb62d298d8ae8314"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

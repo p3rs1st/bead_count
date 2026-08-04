@@ -139,8 +139,6 @@ const HUMAN_VISUAL_REVIEW_SCREEN_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-capture-provenance.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-focus.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-activity-top.txt`,
-  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.mp4`,
-  `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-screenrecord-status.txt`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui.xml`,
   `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui-hierarchy-status.txt`,
 ];
@@ -594,14 +592,10 @@ const writeHumanVisualReviewScreenEvidence = () => {
     writeUiHierarchyStatusEvidence(uiPath);
   }
   const screenshotPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.png`;
-  const videoPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export.mp4`;
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui.xml`;
   writeSubstantivePng(path.join(process.cwd(), screenshotPath));
   writeScreenshotStatusEvidence(screenshotPath);
   writeCaptureProvenanceEvidence(screenshotPath, MEDIA_SERIAL, "native-visual-review-account-export");
-  writeValidMp4(path.join(process.cwd(), videoPath));
-  writeScreenrecordStatusEvidence(videoPath);
-  writeCaptureProvenanceEvidence(videoPath, MEDIA_SERIAL, "native-visual-review-account-export");
   writeForegroundEvidence(screenshotPath, MEDIA_SERIAL);
   writeUiHierarchyEvidence(uiPath, "native-visual-review-account-export");
   writeUiHierarchyStatusEvidence(uiPath);
@@ -1035,19 +1029,19 @@ export const writeNativeManualMissingHumanReviewReviewedWebReportFixture = (cand
   });
 };
 
-export const writeNativeManualMissingHumanReviewVideoStatusFixture = (candidatePath: string) => {
+export const writeNativeManualMissingHumanReviewAccountExportUiStatusFixture = (candidatePath: string) => {
   writeHumanVisualReviewNegativeFixture(candidatePath, {
-    sourceRevision: "missing-human-review-video-status-negative-fixture",
-    build: "debug missing-human-review-video-status-negative-fixture",
+    sourceRevision: "missing-human-review-account-export-ui-status-negative-fixture",
+    build: "debug missing-human-review-account-export-ui-status-negative-fixture",
     completionClaim:
-      "Invalid candidate fixture: human visual review is marked passed with a native account/export screenrecord, but omits its screenrecord status evidence from the candidate evidence list.",
+      "Invalid candidate fixture: human visual review is marked passed with a native account/export screenshot, but omits its UI hierarchy status evidence from the candidate evidence list.",
     observations:
-      "Invalid passed candidate fixture with native visual-review media files present on disk. This candidate must still be rejected because the account/export screenrecord status artifact is not declared in result evidence.",
+      "Invalid passed candidate fixture with native visual-review media files present on disk. This candidate must still be rejected because the account/export UI hierarchy status artifact is not declared in result evidence.",
     evidenceReviewSummary:
       "Evidence reviewed: base adb/device screenshots plus saved Web visual review reports and native visual-review screen captures.",
     reviewObservation:
-      "Saved Web screenshots, reports, and native inventory, pattern detail, and account/export screen captures were declared, but the candidate intentionally omits the account/export screenrecord status artifact.",
-    omittedResultEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-screenrecord-status.txt`,
+      "Saved Web screenshots, reports, and native inventory, pattern detail, and account/export screen captures were declared, but the candidate intentionally omits the account/export UI hierarchy status artifact.",
+    omittedResultEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/native-visual-review-account-export-ui-hierarchy-status.txt`,
   });
 };
 

@@ -4,17 +4,17 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 200
+Missing evidence files: 177
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
-Capture manifest ready commands: 6/31
-Capture manifest missing artifacts: 172
-Native rerun gate: native_target_signal_available
-Repeat blocked native attempts: true
-Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
+Capture manifest ready commands: 7/31
+Capture manifest missing artifacts: 171
+Native rerun gate: blocked_until_new_native_target_signal
+Repeat blocked native attempts: false
+Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
 Acceptable new native target signals:
 - An adb device reports state=device and can launch the app UI.
 - The host exposes /dev/kvm and emulator -accel-check succeeds.
@@ -438,26 +438,26 @@ Acceptable new native target signals:
    - Category: manual-visual-review
    - Fixtures:
      - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-   - Missing evidence: 24
+   - Missing evidence: 1
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
    - Missing Q prompts: 3
    - First missing capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
-   - Capture manifest: 2/3 ready, 1 missing artifacts
+   - Capture manifest: 3/3 ready, 0 missing artifacts
    - Capture commands:
      - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
      - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
-     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence`
    - Capture artifact status:
      - native-visual-review-inventory: ready (0 missing artifacts)
      - native-visual-review-pattern-detail: ready (0 missing artifacts)
-     - native-visual-review-account-export: missing (1 missing artifacts)
+     - native-visual-review-account-export: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
-   - Evidence to list in candidate: 32 files including 23 queue artifacts
+   - Evidence to list in candidate: 30 files including 21 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Reviewer name
@@ -529,15 +529,15 @@ CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-cas
 CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
-CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence
 ```
 
 ## Fixture Staging
 
-Fixture staging status: staged
-Fixture staging result: native_fixtures_staged_to_device
+Fixture staging status: blocked
+Fixture staging result: no_adb_device_online_for_native_fixture_staging
 Device fixture directory: /sdcard/Download/bead-count-test-fixtures
-Fixtures ready on device: yes
+Fixtures ready on device: no
 
 ### native-pattern-generated-grid
 
@@ -985,8 +985,8 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
-- Evidence entries to keep: 32
-- Queue artifact evidence entries: 23
+- Evidence entries to keep: 30
+- Queue artifact evidence entries: 21
 - Queue artifact evidence:
   - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
   - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
@@ -1007,8 +1007,6 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
-  - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
   - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
 - Candidate commands:
@@ -1578,21 +1576,18 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
   - Missing artifacts: none
-- Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+- Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence`
   - Label: native-visual-review-account-export
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
-    - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
+  - Missing artifacts: none
 
 
 ## Cases
@@ -2067,15 +2062,15 @@ Category: manual-visual-review
 Fixtures: saved-web-screenshots
 Fixture files:
 - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-Missing evidence: 24
-Capture manifest ready: 2/3
-Capture manifest missing artifacts: 1
+Missing evidence: 1
+Capture manifest ready: 3/3
+Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-Evidence entries to list: 32
-Queue artifacts to list: 23
+Evidence entries to list: 30
+Queue artifacts to list: 21
 
 Code paths:
 - docs/test-cases/ui/*.png
@@ -2112,7 +2107,7 @@ Capture commands:
 ```bash
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
-CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence
 ```
 
 ## Finalization

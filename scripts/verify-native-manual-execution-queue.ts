@@ -606,6 +606,10 @@ const caseQueue = requiredCases.map((manualCase) => {
     assert(command.includes("npm run test:native-case-evidence"), `${manualCase.id} capture command must use native case evidence helper`);
   }
   const resultEntry = buildResultEntrySummary(caseGap.notesTemplate, draftEvidence, captureEvidenceManifest);
+  const readyForResultEntry =
+    caseGap.missingEvidenceCount > 0 || captureEvidenceManifestSummary.missingArtifactCount > 0
+      ? "missing_evidence_files"
+      : "needs_manual_observations_and_candidate_apply";
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -636,7 +640,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     notesTemplate: caseGap.notesTemplate,
     resultEntry,
     resultDraftStatus: caseGap.resultDraftStatus,
-    readyForResultEntry: caseGap.readyForResultEntry,
+    readyForResultEntry,
   };
 });
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T20:23:17.239Z",
+  "generatedAt": "2026-08-04T21:59:11.748Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,12 +23,12 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "412b2445b99f2d8c87a5f3ab227886cf1daa4924a18d34f97afd1d5c1d55baf1"
+      "sha256": "060bf990976120e56f50cd17b3acac27328e3cecee1cd55697bcaeb4ef80f54a"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
+    "value": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
     "files": [
       "App.tsx",
       "app.json",
@@ -47,7 +47,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
+      "value": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
       "files": [
         "App.tsx",
         "app.json",
@@ -68,41 +68,32 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "human-visual-review",
-  "captureLabel": "native-visual-review-account-export",
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "adb": {
     "adbExists": true,
-    "devices": [
-      {
-        "serial": "10.90.213.83:33689",
-        "state": "device",
-        "raw": "10.90.213.83:33689     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:12"
-      }
-    ],
-    "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.83:33689",
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "selectedSerial": "",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
     "packageName": "com.anonymous.bead_count",
-    "packageInstalled": true,
-    "mainActivityForeground": true,
-    "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
-      "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt"
-    ]
+    "packageInstalled": false,
+    "mainActivityForeground": false,
+    "focusArtifacts": []
   },
   "commandExamples": {
     "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -174,47 +165,14 @@
     "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
   },
   "capturedArtifacts": {
-    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-visual-review-account-export-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-visual-review-account-export-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "captured",
-  "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
-    "present": true,
-    "bytes": 319360,
-    "validPng": true,
-    "width": 1240,
-    "height": 2772
-  },
-  "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
-    "present": true,
-    "bytes": 20765,
-    "validXml": true,
-    "nodeCount": 58,
-    "textLikeAttributeCount": 46
-  },
-  "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
-    "present": true,
-    "bytes": 3298,
-    "nonblank": true
-  },
+  "status": "not_requested",
   "assessment": {
-    "captureReady": true,
-    "result": "native_case_evidence_captured_manual_result_still_required",
-    "reason": "Captured current-device evidence for human-visual-review. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
+    "captureReady": false,
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
   }
 }

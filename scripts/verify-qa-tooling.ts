@@ -39,8 +39,8 @@ const commandPath = (name: string) =>
   (process.env.PATH ?? "")
     .split(path.delimiter)
     .filter(Boolean)
-    .map((directory) => path.join(directory, name))
-    .find((candidatePath) => existsSync(candidatePath));
+    .map((directory: string) => path.join(directory, name))
+    .find((candidatePath: string) => existsSync(candidatePath));
 
 const run = (command: string, args: string[]): CommandProbe => {
   const result = spawnSync(command, args, {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T20:30:53.282Z",
+  "generatedAt": "2026-08-04T22:01:24.584Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,40 +19,40 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d1ea810cf329062a883de7ee3731c5a8c2b90b4343c2beb007a8d6fb65b0620d"
+      "sha256": "0d4f9c72c64bc257a67aa98df1ec4f38b8b758e660b4ddba650a24c24662b4cd"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "6d43fd8c0bdad586e9529b75429cc88085a0de22359ba8dee27aeb29b778fe44"
+      "sha256": "4496019cd8b05c2d7cd1601b417878f93d11efb01048359f4695674b8bdf4add"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "cda55ee8043f239b859c1f9e32d9e6684c2e83b2fa403cbf4c98b42c70668f97"
+      "sha256": "3712c08a748dc73a2c488fc7980a7ae6f2188b9646ceb2d9a41c918e60ee5fcb"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "338b0ecd3b616f54f53902e5ed27bf74976be3f757b87acf4b23f423513633df"
+      "sha256": "64a42b409b71121c4eb62b9e888e66592ced5e7025e806375f4b8326998722e8"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
+      "value": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
       "files": [
         "App.tsx",
         "app.json",
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "90ad8a5863dd9cc45fe4919eccc2d868a35931d77c5f15c1ec7db4d05165b4c5",
+    "sha256": "6fe10fe5bbd5aac25a56820d293ae6d4cf8d5de061b840ede8ba9daf8db3ea40",
     "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -98,7 +98,7 @@
     ],
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
+      "value": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
       "files": [
         "App.tsx",
         "app.json",
@@ -138,25 +138,25 @@
     }
   },
   "deviceReadinessSummary": {
-    "localUnblockerAvailable": true,
-    "onlineDeviceCount": 1,
-    "deviceEvidenceStatus": "evidence_collected",
-    "fixtureStagingStatus": "staged",
-    "appLaunchPrepStatus": "launched",
+    "localUnblockerAvailable": false,
+    "onlineDeviceCount": 0,
+    "deviceEvidenceStatus": "blocked",
+    "fixtureStagingStatus": "blocked",
+    "appLaunchPrepStatus": "blocked",
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "captureDeviceEvidenceGate": "npm run test:native-device-evidence",
     "captureDeviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "rerunGate": {
-      "status": "native_target_signal_available",
-      "shouldRepeatBlockedNativeAttempts": true,
-      "hasOnlineAdbDevice": true,
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
       "hasHardwareAcceleratedEmulator": false,
       "acceptableNewSignals": [
         "An adb device reports state=device and can launch the app UI.",
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     }
   },
   "resultEntrySummary": {
@@ -170,10 +170,10 @@
     "expectedResultPromptCount": 38,
     "requiredOutcomeNoteCount": 44,
     "completionBlockerReferenceCount": 47,
-    "evidenceToListCount": 280,
-    "queueArtifactEvidenceCount": 222,
-    "captureManifestReadyCommandCount": 6,
-    "captureManifestMissingArtifactCount": 172,
+    "evidenceToListCount": 278,
+    "queueArtifactEvidenceCount": 220,
+    "captureManifestReadyCommandCount": 7,
+    "captureManifestMissingArtifactCount": 171,
     "defaultCandidateExists": false
   },
   "resultEntryCompletionBoundary": {
@@ -371,9 +371,9 @@
       "readyForResultEntry": "missing_evidence_files",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-      "evidenceToListCount": 32,
-      "queueArtifactEvidenceCount": 23,
-      "captureManifestMissingArtifactCount": 1,
+      "evidenceToListCount": 30,
+      "queueArtifactEvidenceCount": 21,
+      "captureManifestMissingArtifactCount": 0,
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
@@ -381,17 +381,17 @@
   ],
   "planSummaryLines": [
     "Native/manual status: missing_native_manual_evidence",
-    "Current online adb devices: 1",
-    "Missing evidence files: 200",
+    "Current online adb devices: 0",
+    "Missing evidence files: 177",
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
-    "Current app source fingerprint (sha256): 7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5",
+    "Current app source fingerprint (sha256): f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
     "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
-    "Device-readiness blockers: device_evidence=evidence_collected, fixture_staging=staged, app_launch=launched",
-    "Native rerun gate: native_target_signal_available",
-    "Repeat blocked native attempts: true",
-    "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
+    "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked",
+    "Native rerun gate: blocked_until_new_native_target_signal",
+    "Repeat blocked native attempts: false",
+    "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
     "Acceptable new native target signals:",
     "- An adb device reports state=device and can launch the app UI.",
     "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -419,10 +419,10 @@
     "Result-entry required step prompts: 46",
     "Result-entry expected result prompts: 38",
     "Result-entry required outcome notes: 44",
-    "Result-entry evidence paths to list: 280",
-    "Result-entry queue artifact paths to list: 222",
-    "Result-entry ready capture commands: 6",
-    "Result-entry missing capture artifacts: 172",
+    "Result-entry evidence paths to list: 278",
+    "Result-entry queue artifact paths to list: 220",
+    "Result-entry ready capture commands: 7",
+    "Result-entry missing capture artifacts: 171",
     "Use the checklist while filling the completed candidate; it is not completion evidence.",
     "Result-entry case handoff:",
     "  Case: native-pattern-generated-grid",
@@ -539,9 +539,9 @@
     "    Result-entry status: missing_evidence_files",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-    "    Evidence paths to list: 32",
-    "    Queue artifact paths expected: 23",
-    "    Missing capture artifacts: 1",
+    "    Evidence paths to list: 30",
+    "    Queue artifact paths expected: 21",
+    "    Missing capture artifacts: 0",
     "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -599,9 +599,9 @@
         "    Result-entry status: missing_evidence_files",
         "    Candidate checks: blocked_missing_evidence_files",
         "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-        "    Evidence paths to list: 32",
-        "    Queue artifact paths expected: 23",
-        "    Missing capture artifacts: 1",
+        "    Evidence paths to list: 30",
+        "    Queue artifact paths expected: 21",
+        "    Missing capture artifacts: 0",
         "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -662,14 +662,14 @@
         "  Result-entry status: missing_evidence_files",
         "  Candidate checks: blocked_missing_evidence_files",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-        "  Evidence paths to list after capture: 32",
-        "  Queue artifact paths expected from capture: 23",
+        "  Evidence paths to list after capture: 30",
+        "  Queue artifact paths expected from capture: 21",
         "Capture: human-visual-review / native-visual-review-inventory",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "Capture: human-visual-review / native-visual-review-pattern-detail",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
         "Capture: human-visual-review / native-visual-review-account-export",
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
         "Matched command count: 31",
         "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],

@@ -1,6 +1,4 @@
 import { StatusBar } from 'expo-status-bar';
-import * as DocumentPicker from 'expo-document-picker';
-import * as ImagePicker from 'expo-image-picker';
 import {
   ActivityIndicator,
   Image,
@@ -1087,6 +1085,8 @@ const isWeb = Platform.OS === 'web';
 const loadFileTools = () => import('./src/lib/files');
 const loadPatternStorageTools = () => import('./src/lib/storage');
 const loadRecognitionTools = () => import('./src/lib/patternRecognition');
+const loadDocumentPicker = () => import('expo-document-picker');
+const loadImagePicker = () => import('expo-image-picker');
 const firstPickedAsset = (assets: PickedAsset[] | null | undefined, target: string): PickedAsset & { uri: string } => {
   const asset = assets?.[0];
   if (!asset?.uri) {
@@ -3181,6 +3181,7 @@ export default function App() {
           return parseExcelDeltasBase64Responsive(browserFile.base64);
         })()
         : await (async () => {
+          const DocumentPicker = await loadDocumentPicker();
           const file = await DocumentPicker.getDocumentAsync({
             type: [
               'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -3242,6 +3243,7 @@ export default function App() {
         assetFileName = browserFile.fileName;
         recognitionBase64 = jpegImage.base64;
       } else {
+        const ImagePicker = await loadImagePicker();
         const result = await ImagePicker.launchImageLibraryAsync({
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: false,
@@ -3801,6 +3803,7 @@ export default function App() {
         await waitForFileStageDelayForTesting();
         parsedBackup = await parseBackupZipBase64(backupFile.base64);
       } else {
+        const DocumentPicker = await loadDocumentPicker();
         const file = await (async () => {
           return DocumentPicker.getDocumentAsync({
             type: ['application/zip', 'application/x-zip-compressed', '*/*'],
