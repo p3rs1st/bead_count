@@ -1646,6 +1646,7 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 ] as const;
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
+  "docs/test-cases/patterns/pixelbeads-cute-cat.json",
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
@@ -1667,6 +1668,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all text evidence files are valid UTF-8",
   "all image and archive evidence files have expected signatures except named negative fixtures",
   "default completed native/manual result candidate and top-level temp entries are absent from saved evidence",
+  "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports",
 ] as const;
 const expectedAllowedEmptyEvidenceFiles = [
@@ -4714,6 +4716,20 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
       path: string;
       type: string;
     }>;
+  };
+  downloadedPatternFixture: {
+    metadataFile: string;
+    imageFile: string;
+    imageSha256: string;
+    metadataSha256: string;
+    sourcePage: string;
+    sourceImage: string;
+    format: string;
+    totalBeads: number;
+    colorCount: number;
+    gridSize: string;
+    countRowTotal: number;
+    automationStatus: string;
   };
   files: Array<{
     file: string;
@@ -8791,6 +8807,32 @@ assert.deepEqual(
   testEvidenceIntegrityReport.nativeManualResultCleanState.residualTempEntries,
   [],
   "test evidence integrity report must keep native/manual temp entries absent",
+);
+const downloadedPatternEvidenceImage = testEvidenceIntegrityReport.files.find(
+  (file) => file.file === "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+);
+const downloadedPatternEvidenceMetadata = testEvidenceIntegrityReport.files.find(
+  (file) => file.file === "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+);
+assert(downloadedPatternEvidenceImage, "test evidence integrity report must include downloaded WebP fixture image evidence");
+assert(downloadedPatternEvidenceMetadata, "test evidence integrity report must include downloaded WebP fixture metadata evidence");
+assert.deepEqual(
+  testEvidenceIntegrityReport.downloadedPatternFixture,
+  {
+    metadataFile: "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+    imageFile: "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+    imageSha256: downloadedPatternEvidenceImage.sha256,
+    metadataSha256: downloadedPatternEvidenceMetadata.sha256,
+    sourcePage: "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
+    sourceImage: pixelbeadsPatternMetadata.sourceImage,
+    format: "webp",
+    totalBeads: 680,
+    colorCount: 15,
+    gridSize: "28 x 32",
+    countRowTotal: 680,
+    automationStatus: pixelbeadsPatternMetadata.automationStatus,
+  },
+  "test evidence integrity report must pin downloaded WebP fixture source metadata and local evidence hashes",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.assertions,
@@ -26054,6 +26096,7 @@ const report = {
       totalBytes: testEvidenceIntegrityReport.totalBytes,
       allowedEmptyFileCount: testEvidenceIntegrityReport.allowedEmptyFiles.length,
       allowedInvalidSignatureFiles: testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
+      downloadedPatternFixture: testEvidenceIntegrityReport.downloadedPatternFixture,
       assertions: testEvidenceIntegrityReport.assertions,
       limitation: testEvidenceIntegrityReport.limitation,
     },
