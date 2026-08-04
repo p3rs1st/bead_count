@@ -179,7 +179,7 @@ Apply after readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native
 Title: Native import of generated grid JPEG
 Category: native-pattern-import
 Candidate status now: `pending`
-Ready for result entry now: `needs_manual_observations_and_candidate_apply`
+Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
@@ -293,7 +293,7 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 Title: Native import of downloaded Pixelbeads WebP
 Category: native-pattern-import
 Candidate status now: `pending`
-Ready for result entry now: `needs_manual_observations_and_candidate_apply`
+Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
@@ -1283,7 +1283,7 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 Title: Human review of saved Web screenshots and native screens
 Category: manual-visual-review
 Candidate status now: `pending`
-Ready for result entry now: `needs_manual_observations_and_candidate_apply`
+Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`

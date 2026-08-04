@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T23:30:55.846Z",
+  "generatedAt": "2026-08-04T23:55:48.823Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "df056b2a674d338c8f782c39d98310f80a329c42f55b716810ab77caf1970ca0"
+      "sha256": "48ecd80743e20f1684f793605e23d344d7fccf6367795ea68d5ce83b38adeaca"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f7baca9bce34f17d2d787fb2714e495f63fe356b6696afd850fca84970752ca4"
+      "sha256": "8708dbd53d93dfa3868e3a0112ce9f24d1f321a6cb407022aa3a0467628cf9b5"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e1d793646c5bbd7a8b6eb1f2c84aebbe4ca7ea53edfc33e4bf74ca744b7726b9"
+      "sha256": "6444a7575ab15e9063c16eb48ca3b8ec09eef3544b833d15551fd88146e720e8"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "f4fad490047df5217bbcd1335b5e50ea867df021a5a51d437f1fd961b758ac64"
+      "sha256": "446fb9898a10cdd455eaa259a760013c411adf823281f992afc056e6e6a4a03a"
     }
   ],
   "passed": true,
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "3e1d31bad5ecbee5cc5294ade6edee7ae51249080aa17ca2af74347a45eed57f",
+    "sha256": "6dc1bf2405bd9cc11b33754e4fabd2580d8c7ed31d114c0f3185cc82e0be288d",
     "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -201,7 +201,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
       "evidenceToListCount": 21,
@@ -225,7 +225,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
       "evidenceToListCount": 21,
@@ -368,7 +368,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
       "evidenceToListCount": 30,
@@ -431,7 +431,7 @@
     "    Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-    "    Result-entry status: needs_manual_observations_and_candidate_apply",
+    "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
     "    Evidence paths to list: 21",
@@ -446,7 +446,7 @@
     "    Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-    "    Result-entry status: needs_manual_observations_and_candidate_apply",
+    "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
     "    Evidence paths to list: 21",
@@ -536,7 +536,7 @@
     "    Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-    "    Result-entry status: needs_manual_observations_and_candidate_apply",
+    "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
     "    Evidence paths to list: 30",
@@ -596,7 +596,7 @@
         "    Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
         "    Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-        "    Result-entry status: needs_manual_observations_and_candidate_apply",
+        "    Result-entry status: stale_app_source_evidence_needs_recapture",
         "    Candidate checks: blocked_missing_evidence_files",
         "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "    Evidence paths to list: 30",
@@ -659,7 +659,7 @@
         "  Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
         "  Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-        "  Result-entry status: needs_manual_observations_and_candidate_apply",
+        "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "  Evidence paths to list after capture: 30",

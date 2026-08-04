@@ -339,6 +339,12 @@ const steps: Step[] = [
     restoreDeletedNativeEvidenceBeforeRun: true,
   },
   {
+    id: "native-manual-runbook",
+    command: "npm run test:native-manual-runbook",
+    purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
+    requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
+  },
+  {
     id: "native-manual-handoff-bootstrap",
     command: "npm run test:native-manual-handoff",
     purpose:
@@ -374,12 +380,6 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-execution-queue.md",
       "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
     ],
-  },
-  {
-    id: "native-manual-runbook",
-    command: "npm run test:native-manual-runbook",
-    purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
-    requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
   },
   {
     id: "native-manual-execution-queue",

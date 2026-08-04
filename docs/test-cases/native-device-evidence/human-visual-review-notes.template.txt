@@ -92,7 +92,7 @@ Result entry guidance:
 - Canonical notes file: docs/test-cases/native-device-evidence/human-visual-review-notes.txt
 - Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json
 - Live results target: docs/test-cases/manual-native-results.json
-- Ready for result entry: needs_manual_observations_and_candidate_apply
+- Ready for result entry: stale_app_source_evidence_needs_recapture
 - Candidate checks: blocked_missing_evidence_files
 - Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.
 - Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init

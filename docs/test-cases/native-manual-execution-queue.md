@@ -42,7 +42,7 @@ Acceptable new native target signals:
      - busy: ready (0 missing artifacts)
      - detail: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
    - Evidence to list in candidate: 21 files including 14 queue artifacts
@@ -87,7 +87,7 @@ Acceptable new native target signals:
      - picker: ready (0 missing artifacts)
      - result: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
    - Evidence to list in candidate: 21 files including 14 queue artifacts
@@ -454,7 +454,7 @@ Acceptable new native target signals:
      - native-visual-review-pattern-detail: ready (0 missing artifacts)
      - native-visual-review-account-export: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
    - Evidence to list in candidate: 30 files including 21 queue artifacts

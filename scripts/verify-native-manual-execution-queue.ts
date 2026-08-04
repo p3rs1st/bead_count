@@ -251,6 +251,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredSteps: number;
     missingExpectedResults: number;
     missingRequiredOutcomeNotes: number;
+    staleAppSourceFingerprintEvidence: number;
   };
   caseGaps: Array<{
     id: string;
@@ -260,6 +261,12 @@ const evidenceGapsReport = readJson<{
     draftEvidenceCount: number;
     presentEvidenceCount: number;
     missingEvidenceCount: number;
+    appSourceFingerprintEvidence: {
+      currentFingerprint: string;
+      evidenceWithFingerprintCount: number;
+      currentEvidenceCount: number;
+      staleEvidenceCount: number;
+    };
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
@@ -609,7 +616,10 @@ const caseQueue = requiredCases.map((manualCase) => {
   const readyForResultEntry =
     caseGap.missingEvidenceCount > 0 || captureEvidenceManifestSummary.missingArtifactCount > 0
       ? "missing_evidence_files"
-      : "needs_manual_observations_and_candidate_apply";
+      : caseGap.appSourceFingerprintEvidence.staleEvidenceCount > 0
+        ? "stale_app_source_evidence_needs_recapture"
+        : "needs_manual_observations_and_candidate_apply";
+  assert.equal(readyForResultEntry, caseGap.readyForResultEntry, `${manualCase.id} queue readiness must mirror evidence gap status`);
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -793,8 +803,8 @@ for (const action of nextActions) {
   );
   assert.equal(
     action.readyForResultEntry,
-    action.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
-    `${action.id} next action result-entry status must match missing evidence state`,
+    evidenceGapsReport.caseGaps.find((gap) => gap.id === action.id)?.readyForResultEntry,
+    `${action.id} next action result-entry status must match evidence gap status`,
   );
 }
 

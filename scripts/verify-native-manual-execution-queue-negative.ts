@@ -77,6 +77,7 @@ type EvidenceGapsReport = {
       kind: string;
     }>;
     nextCaptureCommand: string;
+    readyForResultEntry: string;
   }>;
 };
 
@@ -174,6 +175,7 @@ assert(caseGap, `${selectedCase.id} evidence gap is missing`);
 caseGap.draftEvidenceCount += 1;
 caseGap.missingEvidenceCount += 1;
 caseGap.missingEvidence.push({ path: emptyArtifact, kind: "status" });
+caseGap.readyForResultEntry = "missing_evidence_files";
 evidenceGapsReport.totals.draftEvidence += 1;
 evidenceGapsReport.totals.missingEvidence += 1;
 const handoffCase = handoffReport.caseHandoff.find((handoff) => handoff.id === selectedCase.id);

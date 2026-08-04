@@ -47,6 +47,14 @@ type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
 };
 
+type ManualPlanReport = {
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
@@ -56,6 +64,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -95,10 +104,28 @@ const evidenceKind = (relativePath: string) => {
   }
   return "supporting";
 };
+const appSourceFingerprintRegex = /\bApp source fingerprint:\s*([a-f0-9]{64})\b/gi;
+const appSourceFingerprintEvidence = (relativePath: string, currentAppSourceFingerprint: string) => {
+  if (!existsInRepo(relativePath) || fileBytes(relativePath) <= 0) {
+    return null;
+  }
+  const fingerprints = Array.from(readText(relativePath).matchAll(appSourceFingerprintRegex), (match) => match[1]);
+  if (fingerprints.length === 0) {
+    return null;
+  }
+  const uniqueFingerprints = Array.from(new Set(fingerprints));
+  return {
+    path: relativePath,
+    kind: evidenceKind(relativePath),
+    fingerprints: uniqueFingerprints,
+    current: uniqueFingerprints.includes(currentAppSourceFingerprint),
+  };
+};
 const firstMissingCaptureCommand = (draftResult: DraftResult) =>
   draftResult.captureCommands.find((command) => command.includes("npm run test:native-case-evidence")) ?? "";
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const draft = readJson<{
   schemaVersion: number;
   summary: { overallStatus: string; completionClaim: string };
@@ -134,6 +161,8 @@ const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/n
 const nativeRerunGate = nativeUnblockerReport.rerunGate;
 
 assert.equal(plan.schemaVersion, 1, "manual native plan schema version changed unexpectedly");
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "manual native gap report requires sha256 app source fingerprint");
+assert.match(manualPlanReport.appSourceFingerprint.value, /^[a-f0-9]{64}$/, "manual native gap report requires a valid app source fingerprint");
 assert.equal(draft.schemaVersion, 1, "manual native draft schema version changed unexpectedly");
 assert.equal(draft.summary.overallStatus, "pending", "manual native draft must remain pending");
 assert(/Draft only/.test(draft.summary.completionClaim), "manual native draft must not claim execution");
@@ -159,6 +188,7 @@ assert(
 const draftByCase = new Map(draft.results.map((result) => [result.caseId, result]));
 const requiredCases = plan.cases.filter((manualCase) => manualCase.required);
 const localFixtures = fixtureStagingReport.localFixtures.filter((fixture) => fixture.present && fixture.bytes > 0);
+const currentAppSourceFingerprint = manualPlanReport.appSourceFingerprint.value;
 const caseGaps = requiredCases.map((manualCase) => {
   const draftResult = draftByCase.get(manualCase.id);
   assert(draftResult, `${manualCase.id} is missing from the generated manual native draft`);
@@ -238,6 +268,18 @@ const caseGaps = requiredCases.map((manualCase) => {
     checklistItem: `Q${index + 1}: ${requiredOutcomeNote}`,
     status: "needs_manual_observation",
   }));
+  const appSourceFingerprintEvidenceFiles = draftResult.evidence
+    .filter((relativePath) => relativePath.endsWith("-capture-provenance.txt") || relativePath.endsWith("-notes.txt"))
+    .map((relativePath) => appSourceFingerprintEvidence(relativePath, currentAppSourceFingerprint))
+    .filter((evidence): evidence is NonNullable<typeof evidence> => evidence !== null);
+  const staleAppSourceFingerprints = appSourceFingerprintEvidenceFiles.filter((evidence) => !evidence.current);
+  const currentAppSourceFingerprintEvidence = appSourceFingerprintEvidenceFiles.filter((evidence) => evidence.current);
+  const readyForResultEntry =
+    missingEvidence.length > 0
+      ? "missing_evidence_files"
+      : staleAppSourceFingerprints.length > 0
+        ? "stale_app_source_evidence_needs_recapture"
+        : "needs_manual_observations_and_candidate_apply";
   const nextCaptureCommand = firstMissingCaptureCommand(draftResult);
   assert(nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} next capture command must target the case`);
 
@@ -251,6 +293,14 @@ const caseGaps = requiredCases.map((manualCase) => {
     missingEvidenceCount: missingEvidence.length,
     presentEvidence,
     missingEvidence,
+    appSourceFingerprintEvidence: {
+      currentFingerprint: currentAppSourceFingerprint,
+      evidenceWithFingerprintCount: appSourceFingerprintEvidenceFiles.length,
+      currentEvidenceCount: currentAppSourceFingerprintEvidence.length,
+      staleEvidenceCount: staleAppSourceFingerprints.length,
+      currentEvidence: currentAppSourceFingerprintEvidence,
+      staleEvidence: staleAppSourceFingerprints,
+    },
     missingRequiredEvidence,
     missingRequiredSteps,
     missingExpectedResults,
@@ -258,7 +308,7 @@ const caseGaps = requiredCases.map((manualCase) => {
     nextCaptureCommand,
     notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
     resultDraftStatus: draftResult.status,
-    readyForResultEntry: missingEvidence.length === 0 ? "needs_manual_observations_and_candidate_apply" : "missing_evidence_files",
+    readyForResultEntry,
   };
 });
 
@@ -269,6 +319,10 @@ const totalMissingRequiredEvidence = caseGaps.reduce((sum, manualCase) => sum + 
 const totalMissingRequiredSteps = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredSteps.length, 0);
 const totalMissingExpectedResults = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingExpectedResults.length, 0);
 const totalMissingRequiredOutcomeNotes = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredOutcomeNotes.length, 0);
+const totalStaleAppSourceFingerprintEvidence = caseGaps.reduce(
+  (sum, manualCase) => sum + manualCase.appSourceFingerprintEvidence.staleEvidenceCount,
+  0,
+);
 const executableCaptureCommands = caseGaps.map((manualCase) => manualCase.nextCaptureCommand);
 
 assert.equal(caseGaps.length, requiredCases.length, "gap report must include every required case");
@@ -282,6 +336,10 @@ const report = {
   passed: true,
   status: totalMissingEvidence === 0 ? "evidence_files_present_manual_result_still_required" : "missing_native_manual_evidence",
   rerunGate: nativeRerunGate,
+  appSourceFingerprint: {
+    ...manualPlanReport.appSourceFingerprint,
+    staleEvidenceCount: totalStaleAppSourceFingerprintEvidence,
+  },
   plan: "docs/test-cases/manual-native-plan.json",
   draft: "docs/test-cases/manual-native-results.device-draft.json",
   caseCount: requiredCases.length,
@@ -293,6 +351,7 @@ const report = {
     missingRequiredSteps: totalMissingRequiredSteps,
     missingExpectedResults: totalMissingExpectedResults,
     missingRequiredOutcomeNotes: totalMissingRequiredOutcomeNotes,
+    staleAppSourceFingerprintEvidence: totalStaleAppSourceFingerprintEvidence,
     localFixtureFilesReady: localFixtures.length,
   },
   fixtureStaging: {

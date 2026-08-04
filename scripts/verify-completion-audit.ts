@@ -1611,11 +1611,11 @@ const expectedLocalAuditSteps = [
   { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
   { id: "native-manual-evidence-gaps", command: "npm run test:native-manual-evidence-gaps" },
+  { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-handoff-bootstrap", command: "npm run test:native-manual-handoff" },
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-manual-execution-queue-bootstrap", command: "npm run test:native-manual-execution-queue" },
-  { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-apply-final-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-final-negative", command: "npm run test:native-result-apply-negative" },
@@ -1781,6 +1781,7 @@ const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -5959,6 +5960,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     missingRequiredSteps: number;
     missingExpectedResults: number;
     missingRequiredOutcomeNotes: number;
+    staleAppSourceFingerprintEvidence: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: {
@@ -5990,6 +5992,12 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     draftEvidenceCount: number;
     presentEvidenceCount: number;
     missingEvidenceCount: number;
+    appSourceFingerprintEvidence: {
+      currentFingerprint: string;
+      evidenceWithFingerprintCount: number;
+      currentEvidenceCount: number;
+      staleEvidenceCount: number;
+    };
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
@@ -11943,6 +11951,14 @@ assert.deepEqual(
   "native manual evidence gap totals changed unexpectedly",
 );
 assert.equal(
+  nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  nativeManualEvidenceGapsReport.caseGaps.reduce(
+    (total, caseGap) => total + caseGap.appSourceFingerprintEvidence.staleEvidenceCount,
+    0,
+  ),
+  "native manual evidence gap stale app-source fingerprint total must match case details",
+);
+assert.equal(
   nativeManualEvidenceGapsReport.fixtureStaging.result,
   nativeFixtureStagingReport.assessment.result,
   "native manual evidence gap fixture staging result mismatch",
@@ -12120,8 +12136,8 @@ for (const action of nativeManualNextCaseActions) {
   assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next-case command must include CASE_ID`);
   assert.equal(
     action.readyForResultEntry,
-    caseGap.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
-    `${action.id} next-case action readiness must match missing evidence state`,
+    caseGap.readyForResultEntry,
+    `${action.id} next-case action readiness must match evidence gap status`,
   );
 }
 assert(
@@ -20956,10 +20972,10 @@ const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit
   gateClosed: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady === false,
   caseCount: nativeManualExecutionQueueReport.totals.caseCount,
   blockedCaseCount: nativeManualExecutionQueueReport.nextActions.filter(
-    (action) => action.readyForResultEntry === "missing_evidence_files",
+    (action) => action.readyForResultEntry !== "ready",
   ).length,
   readyCaseCount: nativeManualExecutionQueueReport.nextActions.filter(
-    (action) => action.readyForResultEntry !== "missing_evidence_files",
+    (action) => action.readyForResultEntry === "ready",
   ).length,
   captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
   readyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
@@ -21013,7 +21029,7 @@ assert.equal(
 );
 assert.equal(
   nativeManualNextActionReadinessAudit.readyCaseCount,
-  nativeManualExecutionQueueReport.nextActions.filter((action) => action.readyForResultEntry !== "missing_evidence_files").length,
+  nativeManualExecutionQueueReport.nextActions.filter((action) => action.readyForResultEntry === "ready").length,
   "native manual next-action readiness audit ready case count must mirror execution queue",
 );
 assert.equal(
@@ -22518,7 +22534,7 @@ const nativeManualResultEntryCoverageSummary = {
   ),
   pendingSkeletonCaseCount: nativeManualResultEntryCoverageAuditCases.filter((item) => item.status === "pending").length,
   blockedResultEntryCaseCount: nativeManualResultEntryCoverageAuditCases.filter(
-    (item) => item.readyForResultEntry === "missing_evidence_files",
+    (item) => item.readyForResultEntry !== "ready",
   ).length,
   defaultCandidateExists: nativeManualResultEntryChecklistReport.summary.defaultCandidateExists,
   manualCasesStillRequired: nativeManualResultEntryChecklistReport.summary.manualCasesStillRequired,
@@ -22572,7 +22588,7 @@ assert.deepEqual(
     completionBlockerReferenceCount: nativeManualResultEntryChecklistReport.summary.completionBlockerReferenceCount,
     pendingSkeletonCaseCount: nativeManualResultEntryChecklistReport.summary.pendingSkeletonCaseCount,
     blockedResultEntryCaseCount: nativeManualResultEntryCoverageAuditCases.filter(
-      (item) => item.readyForResultEntry === "missing_evidence_files",
+      (item) => item.readyForResultEntry !== "ready",
     ).length,
     defaultCandidateExists: false,
     manualCasesStillRequired: true,

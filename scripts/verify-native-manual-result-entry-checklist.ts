@@ -489,8 +489,8 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   );
   assert.equal(
     manualCase.readyForResultEntry,
-    manualCase.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
-    `${manualCase.id} result entry readiness must match missing evidence state`,
+    queueAction.readyForResultEntry,
+    `${manualCase.id} result entry readiness must match the execution queue`,
   );
   assert.equal(queueAction.readyForResultEntry, manualCase.readyForResultEntry, `${manualCase.id} queue next action readiness mismatch`);
   assert.deepEqual(queueAction.allCaptureCommands, manualCase.allCaptureCommands, `${manualCase.id} queue next action commands mismatch`);
@@ -534,7 +534,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${manualCase.resultEntry.canonicalNotesFile} is completed.`;
   assert.equal(
     manualCase.readyForResultEntry,
-    manualCase.missingEvidenceCount > 0 ? "missing_evidence_files" : "needs_manual_observations_and_candidate_apply",
+    queueAction.readyForResultEntry,
     `${manualCase.id} candidate checks must stay blocked until evidence and manual observations are complete`,
   );
   assert(

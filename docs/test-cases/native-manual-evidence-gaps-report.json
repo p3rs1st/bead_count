@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T23:30:18.355Z",
+  "generatedAt": "2026-08-04T23:52:37.320Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "f8ebe793d08fe7e0b44c0ffc667662c1a0efae09ebecb8d22d00a0e54cf58cef"
+      "sha256": "a277a66196c369ea4a3b3492106c222ff5e965549fcc1748e2108fcfaf94f0df"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -22,24 +22,28 @@
       "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     },
     {
+      "file": "docs/test-cases/manual-native-plan-report.json",
+      "sha256": "48ecd80743e20f1684f793605e23d344d7fccf6367795ea68d5ce83b38adeaca"
+    },
+    {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
       "sha256": "56665349aef18a23995cd88da09b292621995f51b985012e8608cc14c5140236"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "8960e945f318e0a89238c6dc92ffb9d121d695238b9c520fbc2947d76d178f2b"
+      "sha256": "6a174d6f245e605f9f44920cbb558bbab9a8f8e5aaf6cd8736afcb72c4707a2a"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "cfe3dfa678c94f9fd63265a7f3ba9112caa83069c25fb4c50c52a14f44bf684c"
+      "sha256": "e3860adc16d9d35eac8bbc5a3a638080ab923154f7c08d813a427558b5020e57"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "ce5feb453b33e38c5d3fb199ac65586495b9076166fe66f79cbcb064ce80613c"
+      "sha256": "3747da938368d6d8aa629b170c1a40665c6a7d95c0986fc55270a603e048f37f"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "d51749041da5a1fe6e9f71c292a0d8ae209c5f1a7f855f96675a3660a5764c60"
+      "sha256": "80dd9685e9fb832476eadbe3abf3b6f9fd559062304986d4eefafad8fab892a8"
     }
   ],
   "passed": true,
@@ -56,6 +60,24 @@
     ],
     "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
+  "appSourceFingerprint": {
+    "algorithm": "sha256",
+    "value": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+    "files": [
+      "App.tsx",
+      "app.json",
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "src/lib/files.ts",
+      "src/lib/inventory.ts",
+      "src/lib/palette.ts",
+      "src/lib/patternRecognition.ts",
+      "src/lib/storage.ts",
+      "src/lib/types.ts"
+    ],
+    "staleEvidenceCount": 9
+  },
   "plan": "docs/test-cases/manual-native-plan.json",
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
   "caseCount": 8,
@@ -67,6 +89,7 @@
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
+    "staleAppSourceFingerprintEvidence": 9,
     "localFixtureFilesReady": 13
   },
   "fixtureStaging": {
@@ -275,6 +298,39 @@
         }
       ],
       "missingEvidence": [],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 3,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 3,
+        "currentEvidence": [],
+        "staleEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+            ],
+            "current": false
+          }
+        ]
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -350,7 +406,7 @@
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -468,6 +524,39 @@
         }
       ],
       "missingEvidence": [],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 3,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 3,
+        "currentEvidence": [],
+        "staleEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          }
+        ]
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -543,7 +632,7 @@
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-excel-import",
@@ -703,6 +792,14 @@
           "kind": "notes"
         }
       ],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 0,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [],
+        "staleEvidence": []
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -1122,6 +1219,14 @@
           "kind": "notes"
         }
       ],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 0,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [],
+        "staleEvidence": []
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -1489,6 +1594,14 @@
           "kind": "notes"
         }
       ],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 0,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [],
+        "staleEvidence": []
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -1720,6 +1833,14 @@
           "kind": "notes"
         }
       ],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 0,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [],
+        "staleEvidence": []
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -1967,6 +2088,14 @@
           "kind": "notes"
         }
       ],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 0,
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [],
+        "staleEvidence": []
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Device or simulator platform and OS version",
@@ -2213,6 +2342,48 @@
         }
       ],
       "missingEvidence": [],
+      "appSourceFingerprintEvidence": {
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "evidenceWithFingerprintCount": 4,
+        "currentEvidenceCount": 1,
+        "staleEvidenceCount": 3,
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4"
+            ],
+            "current": true
+          }
+        ],
+        "staleEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          }
+        ]
+      },
       "missingRequiredEvidence": [
         {
           "checklistItem": "E1: Reviewer name",
@@ -2296,7 +2467,7 @@
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     }
   ],
   "resultEntryCompletionBoundary": {

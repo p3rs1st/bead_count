@@ -1491,6 +1491,7 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft result pending`);
   assert(
     caseGap.readyForResultEntry === "missing_evidence_files" ||
+      caseGap.readyForResultEntry === "stale_app_source_evidence_needs_recapture" ||
       caseGap.readyForResultEntry === "needs_manual_observations_and_candidate_apply",
     `${caseGap.id} gap report result-entry readiness is unexpected`,
   );

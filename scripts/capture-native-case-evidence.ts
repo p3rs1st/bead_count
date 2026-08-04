@@ -69,6 +69,13 @@ type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
 };
 
+type NativeManualEvidenceGapsReport = {
+  caseGaps: Array<{
+    id: string;
+    readyForResultEntry: string;
+  }>;
+};
+
 type RunResult = {
   command: string;
   exitCode: number | null;
@@ -182,6 +189,7 @@ const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const DRAFT_RESULT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -415,9 +423,11 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
   };
   const resultEntry = fallbackResultEntry;
   const completionBlockersCoveredWhenPassed = completionBlockersCoveredWhenPassedByCase.get(manualCase.id) ?? [];
-  const readyForResultEntry = resultEntry.evidenceToList.every(artifactReadyInRepo)
-    ? "needs_manual_observations_and_candidate_apply"
-    : "missing_evidence_files";
+  const readyForResultEntry =
+    evidenceGapByCase.get(manualCase.id)?.readyForResultEntry ??
+    (resultEntry.evidenceToList.every(artifactReadyInRepo)
+      ? "needs_manual_observations_and_candidate_apply"
+      : "missing_evidence_files");
   const candidateBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${canonicalNotesFile} is completed.`;
 
   return [
@@ -817,6 +827,9 @@ assert(existsSync(PLAN_REPORT_PATH), "manual-native-plan-report.json is missing"
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const draftResultFile = readJson<ManualResultDraft>(DRAFT_RESULT_PATH);
+const evidenceGapsReport = existsSync(EVIDENCE_GAPS_REPORT_PATH)
+  ? readJson<NativeManualEvidenceGapsReport>(EVIDENCE_GAPS_REPORT_PATH)
+  : null;
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
 const nativeRerunGate = nativeUnblockerReport.rerunGate;
@@ -855,6 +868,7 @@ const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
 const manualCaseById = new Map(plan.cases.map((manualCase) => [manualCase.id, manualCase]));
 const fixtureById = new Map(plan.fixtures.map((fixture) => [fixture.id, fixture]));
 const draftResultByCase = new Map(draftResultFile.results.map((result) => [result.caseId, result]));
+const evidenceGapByCase = new Map((evidenceGapsReport?.caseGaps ?? []).map((caseGap) => [caseGap.id, caseGap]));
 const completionBlockersCoveredWhenPassedByCase = new Map(
   plan.cases.map((manualCase) => [
     manualCase.id,

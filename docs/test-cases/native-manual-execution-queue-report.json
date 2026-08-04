@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T23:30:40.120Z",
+  "generatedAt": "2026-08-04T23:54:40.994Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "311df55aa07bbc38fa2a33729a0f99d0000adce25611a7f9275465bc31140c00"
+      "sha256": "7a778502cd0204cfef688b9359c2dda926da344d3cf134f7f2c79d388e0f5057"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "d51749041da5a1fe6e9f71c292a0d8ae209c5f1a7f855f96675a3660a5764c60"
+      "sha256": "80dd9685e9fb832476eadbe3abf3b6f9fd559062304986d4eefafad8fab892a8"
     }
   ],
   "passed": true,
@@ -1077,7 +1077,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -1269,7 +1269,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-excel-import",
@@ -3204,7 +3204,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     }
   ],
   "preparationCommands": [
@@ -3483,7 +3483,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -3700,7 +3700,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-excel-import",
@@ -5816,7 +5816,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     }
   ],
   "resultEntryCompletionBoundary": {
