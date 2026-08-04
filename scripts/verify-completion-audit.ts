@@ -16281,10 +16281,28 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     );
   }
   if (caseId === "human-visual-review") {
+    assert.deepEqual(
+      commands.filter((command) => command.includes("CAPTURE_VIDEO=1")),
+      [],
+      "human-visual-review native manual result draft must not require CAPTURE_VIDEO=1",
+    );
+    assert.deepEqual(
+      evidence.filter((evidencePath) => evidencePath.endsWith(".mp4") || evidencePath.endsWith("-screenrecord-status.txt")),
+      [],
+      "human-visual-review native manual result draft must rely on screenshots and UI hierarchy instead of screenrecord evidence",
+    );
     for (const label of expectedVisualReviewScreenLabels) {
       assert(
         commands.some((command) => command.includes(`CAPTURE_LABEL=native-visual-review-${label}`)),
         `human-visual-review native manual result draft capture command must include native-visual-review-${label}`,
+      );
+      assert(
+        evidence.includes(`docs/test-cases/native-device-evidence/native-visual-review-${label}.png`),
+        `human-visual-review native manual result draft evidence must include native-visual-review-${label}.png`,
+      );
+      assert(
+        evidence.includes(`docs/test-cases/native-device-evidence/native-visual-review-${label}-ui.xml`),
+        `human-visual-review native manual result draft evidence must include native-visual-review-${label}-ui.xml`,
       );
     }
   }
