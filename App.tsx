@@ -1948,6 +1948,13 @@ export default function App() {
       const patternRollbackActionText = pattern.status === 'deducted' ? isBusy ? '处理中' : '回退' : '无需回退';
       const patternExportActionText = canInspect ? isBusy ? '处理中' : '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       const patternDeleteActionText = isBusy ? '处理中' : '删除';
+      const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;
+      const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;
+      const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;
+      const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;
+      const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
+      const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
+      const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;
       return {
         pattern,
         cardSummary,
@@ -1962,6 +1969,13 @@ export default function App() {
         patternRollbackActionText,
         patternExportActionText,
         patternDeleteActionText,
+        patternInspectAccessibilityLabel,
+        patternZoomAccessibilityLabel,
+        patternRerunAccessibilityLabel,
+        patternDeductAccessibilityLabel,
+        patternRollbackAccessibilityLabel,
+        patternExportAccessibilityLabel,
+        patternDeleteAccessibilityLabel,
         isInspectDisabled: !canInspect || isBusy,
         isZoomDisabled: !pattern.imageUri || isBusy,
         isRerunRecognitionDisabled: !canRerunRecognition || isBusy,
@@ -5064,6 +5078,13 @@ export default function App() {
                     patternRollbackActionText,
                     patternExportActionText,
                     patternDeleteActionText,
+                    patternInspectAccessibilityLabel,
+                    patternZoomAccessibilityLabel,
+                    patternRerunAccessibilityLabel,
+                    patternDeductAccessibilityLabel,
+                    patternRollbackAccessibilityLabel,
+                    patternExportAccessibilityLabel,
+                    patternDeleteAccessibilityLabel,
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
@@ -5138,7 +5159,7 @@ export default function App() {
                             disabled={isInspectDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isInspectDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 明细`}
+                            accessibilityLabel={patternInspectAccessibilityLabel}
                             onPress={() => openSelectedPattern(pattern)}
                           >
                             <Text
@@ -5160,7 +5181,7 @@ export default function App() {
                             disabled={isZoomDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isZoomDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 放大`}
+                            accessibilityLabel={patternZoomAccessibilityLabel}
                             onPress={() => openZoomedPattern(pattern)}
                           >
                             <Text
@@ -5182,7 +5203,7 @@ export default function App() {
                             disabled={isRerunRecognitionDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRerunRecognitionDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 重新识别`}
+                            accessibilityLabel={patternRerunAccessibilityLabel}
                             onPress={() => rerunPatternRecognition(pattern)}
                           >
                             <Text
@@ -5204,7 +5225,7 @@ export default function App() {
                             disabled={isDeductDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isDeductDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 扣减`}
+                            accessibilityLabel={patternDeductAccessibilityLabel}
                             onPress={() => onPatternUsePress(pattern)}
                           >
                             <Text
@@ -5226,7 +5247,7 @@ export default function App() {
                             disabled={isRollbackDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRollbackDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 回退`}
+                            accessibilityLabel={patternRollbackAccessibilityLabel}
                             onPress={() => requestRollbackPattern(pattern)}
                           >
                             <Text
@@ -5248,7 +5269,7 @@ export default function App() {
                             disabled={isPatternExportDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternExportDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 导出`}
+                            accessibilityLabel={patternExportAccessibilityLabel}
                             onPress={() => onExportPattern(pattern)}
                           >
                             <Text
@@ -5270,7 +5291,7 @@ export default function App() {
                             disabled={isPatternDeleteDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternDeleteDisabled, busy: isBusy }}
-                            accessibilityLabel={`${pattern.name} 删除`}
+                            accessibilityLabel={patternDeleteAccessibilityLabel}
                             onPress={() => requestDeletePattern(pattern)}
                           >
                             <Text

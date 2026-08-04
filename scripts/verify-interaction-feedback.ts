@@ -315,7 +315,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-detail-open",
     label: "打开图纸明细",
-    anchorSnippet: "accessibilityLabel={`${pattern.name} 明细`}",
+    anchorSnippet: "accessibilityLabel={patternInspectAccessibilityLabel}",
     onPressSnippet: "onPress={() => openSelectedPattern(pattern)}",
     handlerSnippets: [
       "const openSelectedPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
@@ -336,7 +336,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-deduct-entry",
     label: "图纸扣减入口",
-    anchorSnippet: "accessibilityLabel={`${pattern.name} 扣减`}",
+    anchorSnippet: "accessibilityLabel={patternDeductAccessibilityLabel}",
     onPressSnippet: "onPress={() => onPatternUsePress(pattern)}",
     handlerSnippets: [
       "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : '待识别';",
@@ -395,7 +395,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-rerun-recognition",
     label: "图纸重新识别",
-    anchorSnippet: "accessibilityLabel={`${pattern.name} 重新识别`}",
+    anchorSnippet: "accessibilityLabel={patternRerunAccessibilityLabel}",
     onPressSnippet: "onPress={() => rerunPatternRecognition(pattern)}",
     handlerSnippets: [
       "const rerunPatternRecognition = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
@@ -447,7 +447,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-rollback",
     label: "图纸回退",
-    anchorSnippet: "accessibilityLabel={`${pattern.name} 回退`}",
+    anchorSnippet: "accessibilityLabel={patternRollbackAccessibilityLabel}",
     onPressSnippet: "onPress={() => requestRollbackPattern(pattern)}",
     handlerSnippets: [
       "const patternRollbackActionText = pattern.status === 'deducted' ? isBusy ? '处理中' : '回退' : '无需回退';",
@@ -479,7 +479,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-export",
     label: "图纸导出",
-    anchorSnippet: "accessibilityLabel={`${pattern.name} 导出`}",
+    anchorSnippet: "accessibilityLabel={patternExportAccessibilityLabel}",
     onPressSnippet: "onPress={() => onExportPattern(pattern)}",
     handlerSnippets: [
       "const onExportPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
@@ -499,7 +499,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-delete-entry",
     label: "图纸删除入口",
-    anchorSnippet: "accessibilityLabel={`${pattern.name} 删除`}",
+    anchorSnippet: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     onPressSnippet: "onPress={() => requestDeletePattern(pattern)}",
     handlerSnippets: [
       "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
@@ -1482,6 +1482,13 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternRollbackActionText = pattern.status === 'deducted' ? isBusy ? '处理中' : '回退' : '无需回退';" },
       { file: "App.tsx", snippet: "const patternExportActionText = canInspect ? isBusy ? '处理中' : '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';" },
       { file: "App.tsx", snippet: "const patternDeleteActionText = isBusy ? '处理中' : '删除';" },
+      { file: "App.tsx", snippet: "const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;" },
+      { file: "App.tsx", snippet: "const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;" },
+      { file: "App.tsx", snippet: "const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;" },
+      { file: "App.tsx", snippet: "const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;" },
+      { file: "App.tsx", snippet: "const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;" },
+      { file: "App.tsx", snippet: "const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;" },
+      { file: "App.tsx", snippet: "const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;" },
       { file: "App.tsx", snippet: "pressed && !isInspectDisabled && styles.smallButtonPressed" },
       { file: "App.tsx", snippet: "pressed && !isZoomDisabled && styles.smallButtonPressed" },
       { file: "App.tsx", snippet: "pressed && !isRerunRecognitionDisabled && styles.smallButtonPressed" },
@@ -1510,6 +1517,13 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{patternRollbackActionText}" },
       { file: "App.tsx", snippet: "{patternExportActionText}" },
       { file: "App.tsx", snippet: "{patternDeleteActionText}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternInspectAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternZoomAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternRerunAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternDeductAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternRollbackAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternExportAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityLabel={patternDeleteAccessibilityLabel}" },
       { file: "App.tsx", snippet: "{patternRollbackConfirmActionText}" },
       { file: "App.tsx", snippet: "{patternDeleteConfirmActionText}" },
       { file: "App.tsx", snippet: "notify(\n        '无法扣减图纸'," },

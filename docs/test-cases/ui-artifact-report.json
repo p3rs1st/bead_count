@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-03T23:56:24.739Z",
+  "generatedAt": "2026-08-04T00:21:42.455Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "dbf079c70f61b2d4123da1f14b0a77ecd55c0c11785d1a25dd98b3b7a5a49858"
+      "sha256": "0f3c3df678df57267cc58be7e3eff370523fb5125e4762ecec73e3c194c1e24f"
     },
     {
       "file": "App.tsx",
-      "sha256": "b91f5869309b61eb86b9492f13d644f2eda09ac8521c1ed0b501ed9f0b8cb117"
+      "sha256": "f6118ba9d4eb58fbf50d87a5dfe7242143bd0ea4f0ed6b424bdd4f7e09daef59"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7e8ef611a24a7d66317bcf75537b4f71f165c5eb13ce1d165d4a08fb6fd1ce30"
+      "sha256": "ae43eeda8cf94b28da96961bb040e23b8525eeb668525b85271cb40e072ba998"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127395,
+      "bytes": 126890,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27915,
+      "bytes": 27668,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464707,
+      "bytes": 457225,
       "width": 1081,
       "height": 1999
     },
@@ -1099,7 +1099,7 @@
           "保存图纸文件",
           "分享图纸文件"
         ],
-        "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
+        "disabledControl": "accessibilityLabel={patternExportAccessibilityLabel}",
         "completionFeedback": "导出图纸 Excel 完成",
         "sourceCheckCount": 14
       },
@@ -1115,9 +1115,9 @@
           "选择图纸",
           "识别图纸"
         ],
-        "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
+        "disabledControl": "accessibilityLabel={patternDeleteAccessibilityLabel}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 243
+        "sourceCheckCount": 263
       },
       {
         "id": "account-mutating-actions",
