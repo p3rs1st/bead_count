@@ -1750,7 +1750,11 @@ export default function App() {
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
   const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';
-  const lowStockReplenishmentAccessibilityLabel = isBusy ? '填入低库存补货到批量输入，处理中' : '填入低库存补货到批量输入';
+  const lowStockReplenishmentAccessibilityLabel = isBusy
+    ? '填入低库存补货到批量输入，处理中'
+    : lowStockReplenishTotal > 0
+      ? '填入低库存补货到批量输入'
+      : '填入低库存补货到批量输入，无需补货';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2373,7 +2377,9 @@ export default function App() {
     : '当前筛选无需补货';
   const filteredPatternShortageFillAccessibilityLabel = isBusy
     ? '填入当前筛选图纸合并缺口到批量输入，处理中'
-    : '填入当前筛选图纸合并缺口到批量输入';
+    : filteredPatternCombinedShortage.colorCount
+      ? '填入当前筛选图纸合并缺口到批量输入'
+      : '填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货';
   const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
@@ -2389,7 +2395,11 @@ export default function App() {
   const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
   const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
   const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';
-  const dataLowStockFillAccessibilityLabel = isBusy ? '从数据概览填入低库存补货到批量输入，处理中' : '从数据概览填入低库存补货到批量输入';
+  const dataLowStockFillAccessibilityLabel = isBusy
+    ? '从数据概览填入低库存补货到批量输入，处理中'
+    : lowStockReplenishTotal > 0
+      ? '从数据概览填入低库存补货到批量输入'
+      : '从数据概览填入低库存补货到批量输入，无需补货';
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()

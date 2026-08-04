@@ -1045,7 +1045,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("可开工 0 张 / 需补货 1 张");
   await expect(dataSummary).toContainText("低库存");
   await expect(dataSummary).toContainText("0 色 / 需补 0 个");
-  await expect(page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入" })).toHaveAttribute("aria-disabled", "true");
+  const disabledDataLowStockFillButton = page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入，无需补货" });
+  await expect(disabledDataLowStockFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(disabledDataLowStockFillButton).toContainText("无需补货");
   const transferHint = page.getByLabel("完整备份导入目标提示");
   await expect(transferHint).toContainText("导入目标：主账号");
   await expect(transferHint).toContainText("备份会合并到当前账号，其他账号不会被覆盖");
@@ -1576,6 +1578,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
   await expect(fillLowStockToBatchButton).toContainText("无需补货");
   await expect(fillLowStockToBatchButton).toHaveAttribute("aria-disabled", "true");
+  await expect(fillLowStockToBatchButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，无需补货");
 
   await getQueryClearButton(page).click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
@@ -4228,6 +4231,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 搜索：h7 · 0 张 · 总用量 0 个");
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
+  await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
   await expect(page.getByText("当前筛选或搜索下没有图纸。")).toBeVisible();
   await resetPatternListViewButton.click();
   await expect(operationNotice(page)).toContainText("图纸筛选已恢复");
@@ -4251,6 +4255,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillFilteredPatternShortageButton).toContainText("当前筛选无需补货");
+  await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示需补货图纸" }).click();
@@ -4264,6 +4269,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillFilteredPatternShortageButton).toContainText("当前筛选无需补货");
+  await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
