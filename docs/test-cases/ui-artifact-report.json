@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T14:49:52.485Z",
+  "generatedAt": "2026-08-04T15:03:02.206Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "cb0d7d8d89606206489b1e38472dfa035fdf7a7c922e5120320c3da2512a767a"
+      "sha256": "c454574d4acb5aa221fb670dc7b82f2106700a160e19d5a85bb4177dfb8ef211"
     },
     {
       "file": "App.tsx",
-      "sha256": "fcdfb7bd082f441071e38cecc69a51196d5b57235ec3d0bac7b065a5b06e2204"
+      "sha256": "359315e72a47158242d87a7a83c6b589e3508a11aa54a5ffc9e56975653aa3a7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "43d444d769b79f1732addc39166cbbfc304e8b80b5360be1e81ad388ce3b83bd"
+      "sha256": "9c2c097898fa6046c7107e45e5e5555e5be8bfea45d0ba208ab83f10cfa39cc1"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34511,
+      "bytes": 34506,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31756,
+      "bytes": 32263,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468742,
+      "bytes": 464503,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 45,
+      "checkedCount": 47,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -323,7 +323,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 45,
+      "checkedCount": 47,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -1976,12 +1976,14 @@
           "data screen explains full backup ZIP versus inventory Excel import files",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
+          "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
           "inventory export completion summarizes exported colors and bead totals",
           "inventory export download failure shows error notice and clears busy state",
           "inventory export button recovers after download failure",
           "inventory export succeeds after download failure retry",
           "full backup download through UI",
           "full backup downloaded content contains account, inventory, pattern, and image",
+          "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
           "full backup export completion summarizes inventory and pattern totals",
           "full backup export download failure shows error notice and clears busy state",
           "full backup export button recovers after download failure",

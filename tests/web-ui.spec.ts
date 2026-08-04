@@ -1101,8 +1101,21 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInventoryExportFailure);
   await restoreBrowserDownload(page);
   const inventoryDownloadPromise = page.waitForEvent("download");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await inventoryExportButton.click();
+  await expect(page.getByLabel("正在处理：生成库存表")).toBeVisible();
+  await expect(page.getByLabel("正在处理：生成库存表")).toHaveAttribute("role", "progressbar");
+  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出中");
+  await expect(inventoryExportButton).toContainText("导出中");
+  await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，处理中");
+  await expect(backupExportButton).toContainText("处理中");
+  await expect(page.getByRole("button", { name: /导入完整数据备份到当前账号/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("正在处理：准备库存文件")).toBeVisible();
   const inventoryDownload = await inventoryDownloadPromise;
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_\d+\.xlsx$/);
   const inventoryDownloadPath = await inventoryDownload.path();
   expect(inventoryDownloadPath).toBeTruthy();
@@ -1118,8 +1131,21 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(operationNotice(page)).toContainText("导出库存 Excel 完成");
   await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆。");
   const backupDownloadPromise = page.waitForEvent("download");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await backupExportButton.click();
+  await expect(page.getByLabel("正在处理：打包备份")).toBeVisible();
+  await expect(page.getByLabel("正在处理：打包备份")).toHaveAttribute("role", "progressbar");
+  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出中");
+  await expect(backupExportButton).toContainText("导出中");
+  await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，处理中");
+  await expect(inventoryExportButton).toContainText("处理中");
+  await expect(page.getByRole("button", { name: /导入完整数据备份到当前账号/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("正在处理：准备备份文件")).toBeVisible();
   const backupDownload = await backupDownloadPromise;
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   expect(backupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
   const backupDownloadPath = await backupDownload.path();
   expect(backupDownloadPath).toBeTruthy();
@@ -1222,6 +1248,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen explains full backup ZIP versus inventory Excel import files",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
+        "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
         "inventory export completion summarizes exported colors and bead totals",
         "inventory export download failure shows error notice and clears busy state",
         "inventory export download failure preserves active account data snapshot",
@@ -1229,6 +1256,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "inventory export succeeds after download failure retry",
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
+        "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
         "full backup export completion summarizes inventory and pattern totals",
         "full backup export download failure shows error notice and clears busy state",
         "full backup export download failure preserves active account data snapshot",

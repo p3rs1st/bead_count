@@ -31,6 +31,7 @@
     "data screen explains full backup ZIP versus inventory Excel import files",
     "inventory workbook download through UI",
     "inventory workbook downloaded content matches active account",
+    "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
     "inventory export completion summarizes exported colors and bead totals",
     "inventory export download failure shows error notice and clears busy state",
     "inventory export download failure preserves active account data snapshot",
@@ -38,6 +39,7 @@
     "inventory export succeeds after download failure retry",
     "full backup download through UI",
     "full backup downloaded content contains account, inventory, pattern, and image",
+    "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
     "full backup export completion summarizes inventory and pattern totals",
     "full backup export download failure shows error notice and clears busy state",
     "full backup export download failure preserves active account data snapshot",
@@ -54,7 +56,7 @@
   "consoleErrors": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1785854984364.xlsx",
+      "fileName": "bead_inventory_1785855775163.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -74,7 +76,7 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1785854984524.zip",
+      "fileName": "bead_count_backup_1785855776220.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,
@@ -84,7 +86,7 @@
       }
     },
     "retryBackupZip": {
-      "fileName": "bead_count_backup_1785854984779.zip",
+      "fileName": "bead_count_backup_1785855776480.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,

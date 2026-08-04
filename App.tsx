@@ -3722,6 +3722,7 @@ export default function App() {
           busyRef.current = label;
           setBusy(label);
           await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
         });
         const exportSummary = await summarizeAccountDataResponsive(activeData);
         notify('导出完整数据备份完成', `已导出 ${exportSummary.message}。`);
@@ -3741,6 +3742,7 @@ export default function App() {
           busyRef.current = label;
           setBusy(label);
           await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
         });
       },
       {

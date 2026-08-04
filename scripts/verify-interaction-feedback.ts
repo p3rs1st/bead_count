@@ -571,6 +571,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onExportInventory = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出库存',",
       "await exportInventoryExcel(activeData, async (label) =>",
+      "await waitForFileStageDelayForTesting();",
       "const isInventoryExportDisabled = isBusy;",
       "disabled={isInventoryExportDisabled}",
       "accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}",
@@ -581,6 +582,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "inventory workbook download through UI",
+          "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
           "inventory export completion summarizes exported colors and bead totals",
         ],
       },
@@ -595,6 +597,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onExportBackup = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出数据',",
       "await buildBackupZip(activeAccount, activeData, async (label) =>",
+      "await waitForFileStageDelayForTesting();",
       "const isBackupExportDisabled = isBusy;",
       "disabled={isBackupExportDisabled}",
       "accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}",
@@ -605,6 +608,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "full backup download through UI",
+          "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
           "full backup export completion summarizes inventory and pattern totals",
         ],
       },

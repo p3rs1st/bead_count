@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T14:55:46.530Z",
+  "generatedAt": "2026-08-04T15:03:04.035Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4f294ad15375aee1a2b13f2477f9aebdd4b1b9c2f40bc8feae25be909b7a4eeb"
+      "sha256": "ad009c0a95b2374396fe3c9a14ede33aa90ea0b34a6ec1828dae75a210865744"
     },
     {
       "file": "App.tsx",
-      "sha256": "fcdfb7bd082f441071e38cecc69a51196d5b57235ec3d0bac7b065a5b06e2204"
+      "sha256": "359315e72a47158242d87a7a83c6b589e3508a11aa54a5ffc9e56975653aa3a7"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "43d444d769b79f1732addc39166cbbfc304e8b80b5360be1e81ad388ce3b83bd"
+      "sha256": "9c2c097898fa6046c7107e45e5e5555e5be8bfea45d0ba208ab83f10cfa39cc1"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1062,
+    "sourceCheckCount": 1066,
     "reportReferenceCount": 104,
-    "checkedItemCount": 425
+    "checkedItemCount": 427
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 195,
+      "sourceCheckCount": 197,
       "reportEvidence": [
         {
           "reports": [
@@ -1025,7 +1025,7 @@
     {
       "id": "inventory-export",
       "label": "导出当前账号库存 Excel",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -1034,6 +1034,7 @@
           ],
           "checkedItems": [
             "inventory workbook download through UI",
+            "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
             "inventory export completion summarizes exported colors and bead totals"
           ],
           "reportCount": 2
@@ -1043,7 +1044,7 @@
     {
       "id": "backup-export",
       "label": "导出当前账号完整数据备份",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -1052,6 +1053,7 @@
           ],
           "checkedItems": [
             "full backup download through UI",
+            "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
             "full backup export completion summarizes inventory and pattern totals"
           ],
           "reportCount": 2
