@@ -1157,7 +1157,7 @@ const busyProtectedActionCoverage = [
       "const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);",
       "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",
       "notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",
-      "const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
+      "const waitForUiPaint = () =>\n  new Promise<void>((resolve) => {\n    if (typeof requestAnimationFrame === 'function') {\n      requestAnimationFrame(() => resolve());\n      return;\n    }\n    setTimeout(resolve, 0);\n  });",
       "await waitForUiPaint();",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "accessibilityLabel={patternImportAccessibilityLabel}",

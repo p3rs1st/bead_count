@@ -792,6 +792,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setNotice(null);" },
       { file: "App.tsx", snippet: "busyRef.current = label;" },
       { file: "App.tsx", snippet: "setBusy(label);" },
+      { file: "App.tsx", snippet: "const waitForUiPaint = () =>\n  new Promise<void>((resolve) => {\n    if (typeof requestAnimationFrame === 'function') {\n      requestAnimationFrame(() => resolve());\n      return;\n    }\n    setTimeout(resolve, 0);\n  });" },
       { file: "App.tsx", snippet: "await waitForUiPaint();" },
       { file: "App.tsx", snippet: "notify(busyRef.current || label, error instanceof Error ? error.message : String(error), 'error');" },
       { file: "App.tsx", snippet: "return false;" },

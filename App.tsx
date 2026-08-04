@@ -1094,7 +1094,14 @@ const firstPickedAsset = (assets: PickedAsset[] | null | undefined, target: stri
   }
   return { ...asset, uri: asset.uri };
 };
-const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const waitForUiPaint = () =>
+  new Promise<void>((resolve) => {
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => resolve());
+      return;
+    }
+    setTimeout(resolve, 0);
+  });
 const patternListTaskYieldInterval = 200;
 const waitForPatternListTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const replacePatternByIdResponsive = async (
