@@ -489,7 +489,15 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
 
 const parseCaseId = () => {
   const cliArg = process.argv.slice(2).find((arg) => arg.startsWith("--case-id="));
-  return (process.env.CASE_ID || cliArg?.slice("--case-id=".length) || "").trim();
+  const value = (process.env.CASE_ID || cliArg?.slice("--case-id=".length) || "").trim();
+  if (!value) {
+    return "";
+  }
+  assert(
+    /^[a-z0-9_-]+$/.test(value),
+    `CASE_ID must be a simple queue id: CASE_ID=${value}`,
+  );
+  return value;
 };
 const parseOptionalBooleanEnv = (name: "CAPTURE_VIDEO" | "CAPTURE_VALIDATE_ONLY") => {
   const value = process.env[name] ?? "";

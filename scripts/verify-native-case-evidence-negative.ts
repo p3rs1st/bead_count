@@ -69,6 +69,22 @@ const negativeCases: NegativeCase[] = [
     expectedError: /unknown CASE_ID: unknown-native-case/,
   },
   {
+    id: "reject-malformed-case-id",
+    env: {
+      CASE_ID: "not a native case",
+      CAPTURE_LABEL: "busy",
+    },
+    expectedError: /CASE_ID must be a simple queue id: CASE_ID=not a native case/,
+  },
+  {
+    id: "reject-malformed-case-id-that-would-normalize-to-known-case",
+    env: {
+      CASE_ID: "native-pattern-generated-grid!",
+      CAPTURE_LABEL: "busy",
+    },
+    expectedError: /CASE_ID must be a simple queue id: CASE_ID=native-pattern-generated-grid!/,
+  },
+  {
     id: "reject-unknown-label-for-known-case",
     env: {
       CASE_ID: "native-pattern-generated-grid",

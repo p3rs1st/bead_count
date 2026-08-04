@@ -11058,132 +11058,124 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
     "uncaptured native case evidence result changed unexpectedly",
   );
 }
-assertSourceSnapshotsCurrent(
-  "native case evidence negative report",
-  nativeCaseEvidenceNegativeReport.sourceSnapshots,
-  expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
-);
-assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
-assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 10, "native case evidence negative report must cover all invalid parameter cases");
-assert.deepEqual(
-  nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
-  [
-    "reject-unknown-case-id",
-    "reject-unknown-label-for-known-case",
-    "reject-malformed-label-for-known-case",
-    "reject-malformed-label-that-would-normalize-to-known-case",
-    "reject-missing-video-flag-for-runtime-screenrecord",
-    "reject-missing-video-flag-for-visual-review-screenrecord",
-    "reject-invalid-capture-video-gate",
-    "reject-invalid-validate-only-gate",
-    "reject-non-integer-video-seconds",
-    "reject-out-of-range-video-seconds",
-  ],
-  "native case evidence negative report case ids changed unexpectedly",
-);
-assert.deepEqual(
-  nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
-  [false, false, false, false, false, false, false, false, false, false],
-  "native case evidence negative report must reject every invalid parameter case",
-);
-for (const result of nativeCaseEvidenceNegativeReport.results) {
-  assert.equal(result.exitCode, 1, `${result.id} native case evidence negative case must exit with code 1`);
-  assert.equal(result.signal, null, `${result.id} native case evidence negative case must exit without a signal`);
-  assert(
-    result.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
-    `${result.id} native case evidence negative case must record native-case-evidence command stdout`,
+const assertNativeCaseEvidenceNegativeReport = () => {
+  assertSourceSnapshotsCurrent(
+    "native case evidence negative report",
+    nativeCaseEvidenceNegativeReport.sourceSnapshots,
+    expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
   );
-  assert(result.expectedError.length > 0, `${result.id} native case evidence negative case must record its expected error`);
-  const expectedErrorPattern = new RegExp(result.expectedError.replace(/^\/|\/$/g, ""));
+  assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
+  assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 12, "native case evidence negative report must cover all invalid parameter cases");
+  assert.deepEqual(
+    nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
+    [
+      "reject-unknown-case-id",
+      "reject-malformed-case-id",
+      "reject-malformed-case-id-that-would-normalize-to-known-case",
+      "reject-unknown-label-for-known-case",
+      "reject-malformed-label-for-known-case",
+      "reject-malformed-label-that-would-normalize-to-known-case",
+      "reject-missing-video-flag-for-runtime-screenrecord",
+      "reject-missing-video-flag-for-visual-review-screenrecord",
+      "reject-invalid-capture-video-gate",
+      "reject-invalid-validate-only-gate",
+      "reject-non-integer-video-seconds",
+      "reject-out-of-range-video-seconds",
+    ],
+    "native case evidence negative report case ids changed unexpectedly",
+  );
+  assert.deepEqual(
+    nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
+    [false, false, false, false, false, false, false, false, false, false, false, false],
+    "native case evidence negative report must reject every invalid parameter case",
+  );
+  for (const result of nativeCaseEvidenceNegativeReport.results) {
+    assert.equal(result.exitCode, 1, `${result.id} native case evidence negative case must exit with code 1`);
+    assert.equal(result.signal, null, `${result.id} native case evidence negative case must exit without a signal`);
+    assert(
+      result.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
+      `${result.id} native case evidence negative case must record native-case-evidence command stdout`,
+    );
+    assert(result.expectedError.length > 0, `${result.id} native case evidence negative case must record its expected error`);
+    const expectedErrorPattern = new RegExp(result.expectedError.replace(/^\/|\/$/g, ""));
+    assert(
+      result.stderrTail.some((line) => expectedErrorPattern.test(line)),
+      `${result.id} native case evidence negative case must record the expected rejection stderr`,
+    );
+    assert(
+      result.stderrTail.some((line) => line.includes("Node.js")),
+      `${result.id} native case evidence negative case must record rejecting process stderr`,
+    );
+  }
+  const hasRejection = (pattern: RegExp) =>
+    nativeCaseEvidenceNegativeReport.results.some((result) => result.stderrTail.some((line) => pattern.test(line)));
+  assert(hasRejection(/unknown CASE_ID: unknown-native-case/), "native case evidence negative report must prove unknown CASE_ID is rejected");
   assert(
-    result.stderrTail.some((line) => expectedErrorPattern.test(line)),
-    `${result.id} native case evidence negative case must record the expected rejection stderr`,
+    hasRejection(/CASE_ID must be a simple queue id: CASE_ID=not a native case/),
+    "native case evidence negative report must prove malformed CASE_ID is rejected before lookup",
   );
   assert(
-    result.stderrTail.some((line) => line.includes("Node.js")),
-    `${result.id} native case evidence negative case must record rejecting process stderr`,
+    hasRejection(/CASE_ID must be a simple queue id: CASE_ID=native-pattern-generated-grid!/),
+    "native case evidence negative report must prove malformed CASE_ID cannot normalize to a known case",
   );
-}
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /unknown CASE_ID: unknown-native-case/.test(line)),
-  ),
-  "native case evidence negative report must prove unknown CASE_ID is rejected",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot/.test(line)),
-  ),
-  "native case evidence negative report must prove unknown CAPTURE_LABEL is rejected",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=not a real label/.test(line)),
-  ),
-  "native case evidence negative report must prove malformed CAPTURE_LABEL is rejected before sanitization",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=busy!/.test(line)),
-  ),
-  "native case evidence negative report must prove malformed CAPTURE_LABEL cannot normalize to a known label",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_VIDEO=1 is required for native-runtime-responsiveness\/backup-export/.test(line)),
-  ),
-  "native case evidence negative report must prove runtime screenrecord labels require CAPTURE_VIDEO=1",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/.test(line)),
-  ),
-  "native case evidence negative report must prove visual-review screenrecord labels require CAPTURE_VIDEO=1",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_VIDEO must be unset, 0, or 1: CAPTURE_VIDEO=true/.test(line)),
-  ),
-  "native case evidence negative report must prove invalid CAPTURE_VIDEO gates are rejected",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_VALIDATE_ONLY must be unset, 0, or 1: CAPTURE_VALIDATE_ONLY=yes/.test(line)),
-  ),
-  "native case evidence negative report must prove invalid CAPTURE_VALIDATE_ONLY gates are rejected",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=fast/.test(line)),
-  ),
-  "native case evidence negative report must prove non-integer CAPTURE_VIDEO_SECONDS is rejected",
-);
-assert(
-  nativeCaseEvidenceNegativeReport.results.some((result) =>
-    result.stderrTail.some((line) => /CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=31/.test(line)),
-  ),
-  "native case evidence negative report must prove out-of-range CAPTURE_VIDEO_SECONDS is rejected",
-);
-assert.equal(
-  nativeCaseEvidenceNegativeReport.preservedReport.file,
-  "docs/test-cases/native-case-evidence-capture-report.json",
-  "native case evidence negative report must preserve the capture report path",
-);
-assert.equal(
-  nativeCaseEvidenceNegativeReport.preservedReport.sha256,
-  sha256File("docs/test-cases/native-case-evidence-capture-report.json"),
-  "native case evidence negative report preserved report hash must match the current capture report",
-);
-assert.deepEqual(
-  nativeCaseEvidenceNegativeReport.preservedReport.appSourceFingerprint,
-  manualPlanReport.appSourceFingerprint,
-  "native case evidence negative report preserved app source fingerprint must match manual plan report",
-);
-assert(
-  /only checks native case evidence capture parameter validation/.test(nativeCaseEvidenceNegativeReport.limitation) &&
-    /does not execute native picker/.test(nativeCaseEvidenceNegativeReport.limitation),
-  "native case evidence negative report limitation must keep native execution boundary explicit",
-);
+  assert(
+    hasRejection(/unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot/),
+    "native case evidence negative report must prove unknown CAPTURE_LABEL is rejected",
+  );
+  assert(
+    hasRejection(/CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=not a real label/),
+    "native case evidence negative report must prove malformed CAPTURE_LABEL is rejected before sanitization",
+  );
+  assert(
+    hasRejection(/CAPTURE_LABEL must be a simple queue label: CAPTURE_LABEL=busy!/),
+    "native case evidence negative report must prove malformed CAPTURE_LABEL cannot normalize to a known label",
+  );
+  assert(
+    hasRejection(/CAPTURE_VIDEO=1 is required for native-runtime-responsiveness\/backup-export/),
+    "native case evidence negative report must prove runtime screenrecord labels require CAPTURE_VIDEO=1",
+  );
+  assert(
+    hasRejection(/CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/),
+    "native case evidence negative report must prove visual-review screenrecord labels require CAPTURE_VIDEO=1",
+  );
+  assert(
+    hasRejection(/CAPTURE_VIDEO must be unset, 0, or 1: CAPTURE_VIDEO=true/),
+    "native case evidence negative report must prove invalid CAPTURE_VIDEO gates are rejected",
+  );
+  assert(
+    hasRejection(/CAPTURE_VALIDATE_ONLY must be unset, 0, or 1: CAPTURE_VALIDATE_ONLY=yes/),
+    "native case evidence negative report must prove invalid CAPTURE_VALIDATE_ONLY gates are rejected",
+  );
+  assert(
+    hasRejection(/CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=fast/),
+    "native case evidence negative report must prove non-integer CAPTURE_VIDEO_SECONDS is rejected",
+  );
+  assert(
+    hasRejection(/CAPTURE_VIDEO_SECONDS must be an integer between 1 and 30: CAPTURE_VIDEO_SECONDS=31/),
+    "native case evidence negative report must prove out-of-range CAPTURE_VIDEO_SECONDS is rejected",
+  );
+  assert.equal(
+    nativeCaseEvidenceNegativeReport.preservedReport.file,
+    "docs/test-cases/native-case-evidence-capture-report.json",
+    "native case evidence negative report must preserve the capture report path",
+  );
+  assert.equal(
+    nativeCaseEvidenceNegativeReport.preservedReport.sha256,
+    sha256File("docs/test-cases/native-case-evidence-capture-report.json"),
+    "native case evidence negative report preserved report hash must match the current capture report",
+  );
+  assert.deepEqual(
+    nativeCaseEvidenceNegativeReport.preservedReport.appSourceFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "native case evidence negative report preserved app source fingerprint must match manual plan report",
+  );
+  assert(
+    /only checks native case evidence capture parameter validation/.test(nativeCaseEvidenceNegativeReport.limitation) &&
+      /does not execute native picker/.test(nativeCaseEvidenceNegativeReport.limitation),
+    "native case evidence negative report limitation must keep native execution boundary explicit",
+  );
+};
+assertNativeCaseEvidenceNegativeReport();
 assertSourceSnapshotsCurrent(
   "native case evidence queue preflight report",
   nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,
