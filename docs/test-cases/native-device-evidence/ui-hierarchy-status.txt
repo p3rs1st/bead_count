@@ -4,14 +4,14 @@ signal=null
 $ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 pull /sdcard/current-ui.xml docs/test-cases/native-device-evidence/current-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=15821
-outputSha256=b422500ad521637859fe1dbe6eca80ed7d52cd83b24202497da809f9f1cdd9cb
+outputBytes=15331
+outputSha256=2ac0de24df2caf93728d237f22c93d4f078627adba68f0ddcbfb63e840d09b30
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/current-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (15821 bytes in 0.073s)
+/sdcard/current-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (15331 bytes in 0.074s)
 
 stdout:
 UI hierchary dumped to: /sdcard/current-ui.xml

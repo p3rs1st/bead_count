@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T17:46:06.240Z",
+  "generatedAt": "2026-08-04T18:33:17.352Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ffebfdc6647f8d50ab821ed7f44cdb8ef8496e0a26b32648afbf301ad3a31044"
+      "sha256": "e57ee8c7a5c78c70f5a03fd59349d5a19c4194a3d97bf9e87e7bec153a059f1b"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "58a0fc3337945d3757e49836861bdab249b80a38b70bdf16b31a36a1d8392011"
+      "sha256": "740e9a0bff29060ac1332cd8966253cae3429d5e43a3c4ef5a167e63d2cd3805"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c8f7fdf503905a46e3987b2c90a9fa0a32253a79e7bfea54dfb4e0bf3c0f352b"
+      "sha256": "2ed840e21625ffc57aa9fb8ea852a20d22e7ba638edbe6249b326a01fae1d11e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "8f31e4eb91a47d3475a9bc7d82f82b13483a238f7a1c0242704f15e11b6d87a0"
+      "sha256": "de84fdaf89212a9e71a3534f9b9210e8d78271df37c75ce4d98b515fc23b9795"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "967bf3dc333deea749e88e772b02ab63c9539ecda6bd1e6e3f5e975de7637871"
+      "sha256": "c10d235da639b07e29f2c750d71cd7823dc9b73da59c45109ea17ea327fe5792"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "b953674f8e78d107fd51a588dfc733da87956b6040c3efe76f034dbf0854ab5b"
+      "sha256": "c3b4e4479c66c3bb4ebff82d0ebe83583275b19875051852ab7cdb46e50cbb11"
     }
   ],
   "automatedNativeReady": true,
@@ -75,10 +75,9 @@
     "adb": {
       "name": "adb",
       "available": true,
-      "path": "/home/liucaiyu/Android/Sdk/platform-tools/adb",
-      "source": "candidate",
-      "version": "Android Debug Bridge version 1.0.41",
-      "note": "Command is not on PATH, but a candidate executable was found in an Android SDK directory."
+      "path": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+      "source": "PATH",
+      "version": "Android Debug Bridge version 1.0.41"
     },
     "emulator": {
       "name": "emulator",

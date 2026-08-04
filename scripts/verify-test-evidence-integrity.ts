@@ -70,7 +70,7 @@ const expectedCountsByExtension = {
   ".pid": 8,
   ".png": 35,
   ".sh": 2,
-  ".txt": 212,
+  ".txt": 215,
   ".webp": 1,
   ".xlsx": 4,
   ".xml": 2,
