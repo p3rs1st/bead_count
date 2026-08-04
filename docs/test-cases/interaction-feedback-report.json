@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T03:29:59.218Z",
+  "generatedAt": "2026-08-04T03:45:34.732Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "771056d28b5a45ea4ecf305c4b9c840d49162572a3223d6d4c0493a58a5a8303"
+      "sha256": "deab9ab3baee59951b4ea6ea4a8921f9a45712da66ca72e8b6494e0702fd9d20"
     },
     {
       "file": "App.tsx",
-      "sha256": "c9df3be31a1545e1aeefb8284ac109f5fee8fdcbf18affae14737ded5d80bfe2"
+      "sha256": "a738e767f9bddcf5951b277fe80c159faa6be7429bbc1a36c68c43df49f950ae"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f48d681133430908d482836a7f66a088eb6a974f826700c4d7009df0733eca07"
+      "sha256": "6bbff543a08a7263d3138ca0e2a146f12673bd9ef232157380c2bd61976c9ac6"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1015,
+    "sourceCheckCount": 1021,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 187,
+      "sourceCheckCount": 190,
       "reportEvidence": [
         {
           "reports": [
@@ -613,7 +613,7 @@
     {
       "id": "single-inventory-apply",
       "label": "应用单色库存",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 7,
       "reportEvidence": [
         {
           "reports": [
@@ -642,7 +642,7 @@
     {
       "id": "batch-inventory-apply",
       "label": "应用批量库存",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [
@@ -660,7 +660,7 @@
     {
       "id": "batch-palette-fill",
       "label": "填入常用色卡到批量输入",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [

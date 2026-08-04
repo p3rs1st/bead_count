@@ -94,11 +94,12 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "single-inventory-apply",
     label: "应用单色库存",
-    anchorSnippet: 'accessibilityLabel="应用单色库存"',
+    anchorSnippet: "accessibilityLabel={singleApplyAccessibilityLabel}",
     onPressSnippet: "onPress={onSingleApply}",
     handlerSnippets: [
       "const onSingleApply = async () => {\n    if (isActionBlockedByBusy())",
       "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
+      "const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';",
     ],
     reportEvidence: [
       {
@@ -118,12 +119,13 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "batch-inventory-apply",
     label: "应用批量库存",
-    anchorSnippet: 'accessibilityLabel="应用批量库存"',
+    anchorSnippet: "accessibilityLabel={batchApplyAccessibilityLabel}",
     onPressSnippet: "onPress={onBatchApply}",
     handlerSnippets: [
       "const onBatchApply = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '保存库存',",
       "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);",
+      "const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';",
     ],
     reportEvidence: [
       {
@@ -138,11 +140,12 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "batch-palette-fill",
     label: "填入常用色卡到批量输入",
-    anchorSnippet: "accessibilityLabel={`填入${collection.label}到批量输入`}",
+    anchorSnippet: "accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}",
     onPressSnippet: "onPress={() => fillCollectionToBatch(collection.id)}",
     handlerSnippets: [
       "const fillCollectionToBatch = async (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {\n    if (isActionBlockedByBusy())",
       "const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;",
+      "const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;",
       "{collectionFillActionText(collection.label)}",
       "await runBusy('填入色卡', async () =>",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
@@ -798,7 +801,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{busyStatusText}" },
       { file: "App.tsx", snippet: "{busyCompletionHintText}" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByText(\"完成后会提示结果\")).toBeVisible();" },
-      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"填入MARD/COCO 221色到批量输入\")).toContainText(\"处理中\");" },
+      { file: "tests/web-ui.spec.ts", snippet: 'await expect(busyPaletteFillButton).toHaveAttribute("aria-label", "填入MARD/COCO 221色到批量输入，处理中");' },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"显示缺货颜色\" })).toContainText(\"处理中\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"显示识别异常图纸\" })).toContainText(\"处理中\");" },
       { file: "App.tsx", snippet: "const accountMainStatusText = isBusy ? '处理中' : isActiveAccount ? '当前' : '';" },

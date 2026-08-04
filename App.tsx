@@ -2772,13 +2772,18 @@ export default function App() {
   const queryEditActionText = queryColor ? isBusy ? '处理中' : '编辑' : '待查询';
   const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';
   const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';
+  const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';
+  const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? '补齐查询颜色，处理中' : '补齐查询颜色';
+  const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? '填入查询颜色图纸缺口到批量输入，处理中' : '填入查询颜色图纸缺口到批量输入';
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
+  const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
+  const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const batchApplyActionText = hasBatchInput
@@ -2788,6 +2793,7 @@ export default function App() {
         ? '完整解析并应用'
         : '批量应用'
     : '待输入';
+  const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
@@ -4104,7 +4110,7 @@ export default function App() {
                 ]}
                 disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
-                accessibilityLabel="应用单色库存"
+                accessibilityLabel={singleApplyAccessibilityLabel}
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={onSingleApply}
               >
@@ -4206,7 +4212,7 @@ export default function App() {
                   ]}
                   disabled={isQueryEditDisabled}
                   accessibilityRole="button"
-                  accessibilityLabel="编辑查询颜色"
+                  accessibilityLabel={queryEditAccessibilityLabel}
                   accessibilityState={{ disabled: isQueryEditDisabled, busy: isBusy }}
                   onPress={selectQueryColorForEdit}
                 >
@@ -4227,7 +4233,7 @@ export default function App() {
                   ]}
                   disabled={isQueryReplenishDisabled}
                   accessibilityRole="button"
-                  accessibilityLabel="补齐查询颜色"
+                  accessibilityLabel={queryReplenishAccessibilityLabel}
                   accessibilityState={{ disabled: isQueryReplenishDisabled, busy: isBusy }}
                   onPress={fillQueryColorToBatch}
                 >
@@ -4248,7 +4254,7 @@ export default function App() {
                   ]}
                   disabled={isQueryPatternDemandFillDisabled}
                   accessibilityRole="button"
-                  accessibilityLabel="填入查询颜色图纸缺口到批量输入"
+                  accessibilityLabel={queryPatternDemandFillAccessibilityLabel}
                   accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}
                   onPress={fillQueryPatternDemandToBatch}
                 >
@@ -4342,7 +4348,7 @@ export default function App() {
                   ]}
                   disabled={isBusy}
                   accessibilityRole="button"
-                  accessibilityLabel={`填入${collection.label}到批量输入`}
+                  accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >
@@ -4454,7 +4460,7 @@ export default function App() {
                 ]}
                 disabled={isBatchActionDisabled}
                 accessibilityRole="button"
-                accessibilityLabel="应用批量库存"
+                accessibilityLabel={batchApplyAccessibilityLabel}
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={onBatchApply}
               >
