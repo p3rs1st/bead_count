@@ -37,7 +37,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空单色编辑",
     disabledReasonLabel: "单色编辑暂无内容可清空",
     variableName: "singleClearAccessibilityLabel",
-    conditionSnippet: "const singleClearAccessibilityLabel = hasSingleEditInput ? '清空单色编辑' : '单色编辑暂无内容可清空';",
+    conditionSnippet: "const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={singleClearAccessibilityLabel}",
   },
   {
@@ -45,7 +45,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空查询颜色",
     disabledReasonLabel: "查询颜色暂无内容可清空",
     variableName: "queryClearAccessibilityLabel",
-    conditionSnippet: "const queryClearAccessibilityLabel = hasQueryInput ? '清空查询颜色' : '查询颜色暂无内容可清空';",
+    conditionSnippet: "const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={queryClearAccessibilityLabel}",
   },
   {
@@ -53,7 +53,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "重置批量输入",
     disabledReasonLabel: "批量输入暂无内容可重置",
     variableName: "batchResetAccessibilityLabel",
-    conditionSnippet: "const batchResetAccessibilityLabel = hasBatchInput ? '重置批量输入' : '批量输入暂无内容可重置';",
+    conditionSnippet: "const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';",
     bindingSnippet: "accessibilityLabel={batchResetAccessibilityLabel}",
   },
   {
@@ -61,7 +61,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "重置补货目标",
     disabledReasonLabel: "补货目标已是默认值",
     variableName: "lowStockTargetResetAccessibilityLabel",
-    conditionSnippet: "const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? '重置补货目标' : '补货目标已是默认值';",
+    conditionSnippet: "const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';",
     bindingSnippet: "accessibilityLabel={lowStockTargetResetAccessibilityLabel}",
   },
   {
@@ -69,7 +69,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空库存搜索",
     disabledReasonLabel: "库存搜索暂无内容可清空",
     variableName: "inventorySearchClearAccessibilityLabel",
-    conditionSnippet: "const inventorySearchClearAccessibilityLabel = hasInventorySearch ? '清空库存搜索' : '库存搜索暂无内容可清空';",
+    conditionSnippet: "const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={inventorySearchClearAccessibilityLabel}",
   },
   {
@@ -77,7 +77,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "恢复全部库存筛选和搜索",
     disabledReasonLabel: "库存已显示全部筛选和搜索",
     variableName: "inventoryListViewResetAccessibilityLabel",
-    conditionSnippet: "const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
+    conditionSnippet: "const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
     bindingSnippet: "accessibilityLabel={inventoryListViewResetAccessibilityLabel}",
   },
   {
@@ -85,7 +85,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空图纸名称",
     disabledReasonLabel: "图纸名称暂无内容可清空",
     variableName: "patternNameClearAccessibilityLabel",
-    conditionSnippet: "const patternNameClearAccessibilityLabel = patternName.trim() ? '清空图纸名称' : '图纸名称暂无内容可清空';",
+    conditionSnippet: "const patternNameClearAccessibilityLabel = patternName.trim() ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={patternNameClearAccessibilityLabel}",
   },
   {
@@ -93,7 +93,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空图纸搜索",
     disabledReasonLabel: "图纸搜索暂无内容可清空",
     variableName: "patternSearchClearAccessibilityLabel",
-    conditionSnippet: "const patternSearchClearAccessibilityLabel = hasPatternSearch ? '清空图纸搜索' : '图纸搜索暂无内容可清空';",
+    conditionSnippet: "const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={patternSearchClearAccessibilityLabel}",
   },
   {
@@ -101,7 +101,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "恢复全部图纸筛选和搜索",
     disabledReasonLabel: "图纸已显示全部筛选和搜索",
     variableName: "patternListViewResetAccessibilityLabel",
-    conditionSnippet: "const patternListViewResetAccessibilityLabel = canResetPatternListView ? '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
+    conditionSnippet: "const patternListViewResetAccessibilityLabel = canResetPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
     bindingSnippet: "accessibilityLabel={patternListViewResetAccessibilityLabel}",
   },
   {
@@ -109,7 +109,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空账号搜索",
     disabledReasonLabel: "账号搜索暂无内容可清空",
     variableName: "accountSearchClearAccessibilityLabel",
-    conditionSnippet: "const accountSearchClearAccessibilityLabel = hasAccountSearch ? '清空账号搜索' : '账号搜索暂无内容可清空';",
+    conditionSnippet: "const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={accountSearchClearAccessibilityLabel}",
   },
   {
@@ -117,7 +117,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "恢复全部账号搜索",
     disabledReasonLabel: "账号已显示全部搜索结果",
     variableName: "accountSearchRestoreAccessibilityLabel",
-    conditionSnippet: "const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? '恢复全部账号搜索' : '账号已显示全部搜索结果';",
+    conditionSnippet: "const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';",
     bindingSnippet: "accessibilityLabel={accountSearchRestoreAccessibilityLabel}",
   },
   {
@@ -125,7 +125,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空新账号名称",
     disabledReasonLabel: "新账号名称暂无内容可清空",
     variableName: "accountNameClearAccessibilityLabel",
-    conditionSnippet: "const accountNameClearAccessibilityLabel = accountName.trim() ? '清空新账号名称' : '新账号名称暂无内容可清空';",
+    conditionSnippet: "const accountNameClearAccessibilityLabel = accountName.trim() ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={accountNameClearAccessibilityLabel}",
   },
   {
@@ -133,7 +133,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空重命名账号名称",
     disabledReasonLabel: "重命名账号名称暂无内容可清空",
     variableName: "renameClearAccessibilityLabel",
-    conditionSnippet: "const renameClearAccessibilityLabel = editingAccountName.trim() ? '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
+    conditionSnippet: "const renameClearAccessibilityLabel = editingAccountName.trim() ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={renameClearAccessibilityLabel}",
   },
 ];

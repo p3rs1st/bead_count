@@ -1863,7 +1863,7 @@ export default function App() {
   const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
   const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;
   const inventoryListViewResetActionText = canResetInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
+  const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
@@ -2023,7 +2023,7 @@ export default function App() {
   const canResetPatternListView = patternFilter !== 'all' || hasPatternSearch;
   const isPatternListViewResetDisabled = !canResetPatternListView || isBusy;
   const patternListViewResetActionText = canResetPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const patternListViewResetAccessibilityLabel = canResetPatternListView ? '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
+  const patternListViewResetAccessibilityLabel = canResetPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;
@@ -2354,8 +2354,8 @@ export default function App() {
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = patternName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
-  const patternNameClearAccessibilityLabel = patternName.trim() ? '清空图纸名称' : '图纸名称暂无内容可清空';
-  const patternSearchClearAccessibilityLabel = hasPatternSearch ? '清空图纸搜索' : '图纸搜索暂无内容可清空';
+  const patternNameClearAccessibilityLabel = patternName.trim() ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
+  const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
     ? isBusy ? '处理中' : '补齐当前筛选缺口'
@@ -2403,9 +2403,9 @@ export default function App() {
   const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const accountNameClearActionText = accountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
-  const accountSearchClearAccessibilityLabel = hasAccountSearch ? '清空账号搜索' : '账号搜索暂无内容可清空';
-  const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? '恢复全部账号搜索' : '账号已显示全部搜索结果';
-  const accountNameClearAccessibilityLabel = accountName.trim() ? '清空新账号名称' : '新账号名称暂无内容可清空';
+  const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
+  const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
+  const accountNameClearAccessibilityLabel = accountName.trim() ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy ? '创建账号并切换，保存中' : '创建账号并切换';
@@ -2766,14 +2766,14 @@ export default function App() {
   const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';
   const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
-  const queryClearAccessibilityLabel = hasQueryInput ? '清空查询颜色' : '查询颜色暂无内容可清空';
+  const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
-  const singleClearAccessibilityLabel = hasSingleEditInput ? '清空单色编辑' : '单色编辑暂无内容可清空';
+  const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const batchApplyActionText = hasBatchInput
     ? isBusy
       ? '处理中'
@@ -2782,13 +2782,13 @@ export default function App() {
         : '批量应用'
     : '待输入';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
-  const batchResetAccessibilityLabel = hasBatchInput ? '重置批量输入' : '批量输入暂无内容可重置';
+  const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
-  const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? '重置补货目标' : '补货目标已是默认值';
+  const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
-  const inventorySearchClearAccessibilityLabel = hasInventorySearch ? '清空库存搜索' : '库存搜索暂无内容可清空';
+  const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -5669,7 +5669,7 @@ export default function App() {
               const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
               const isRenameSaveDisabled = isRenameClearDisabled;
               const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
-              const renameClearAccessibilityLabel = editingAccountName.trim() ? '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
+              const renameClearAccessibilityLabel = editingAccountName.trim() ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
