@@ -281,6 +281,25 @@ assert(
   ].every((snippet) => appSource.includes(snippet)),
   "busy modal close and cancel buttons must expose the processing reason in their accessibility labels",
 );
+assert(
+  [
+    "const patternDeductConfirmAccessibilityLabel = isBusy ? '确认扣减图纸库存，保存中' : '确认扣减图纸库存';",
+    "const patternForceDeductAccessibilityLabel = isBusy ? '强制扣减图纸库存到零，保存中' : '强制扣减图纸库存到零';",
+    "const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';",
+    "const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';",
+    "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",
+    "const accountCreateAccessibilityLabel = isBusy ? '创建账号并切换，保存中' : '创建账号并切换';",
+    "const renameSaveAccessibilityLabel = isBusy ? '保存重命名账号，保存中' : '保存重命名账号';",
+    "accessibilityLabel={patternDeductConfirmAccessibilityLabel}",
+    "accessibilityLabel={patternForceDeductAccessibilityLabel}",
+    "accessibilityLabel={patternRollbackConfirmAccessibilityLabel}",
+    "accessibilityLabel={patternDeleteConfirmAccessibilityLabel}",
+    "accessibilityLabel={accountDeleteConfirmAccessibilityLabel}",
+    "accessibilityLabel={accountCreateAccessibilityLabel}",
+    "accessibilityLabel={renameSaveAccessibilityLabel}",
+  ].every((snippet) => appSource.includes(snippet)),
+  "busy save and confirm buttons must expose the save reason in their accessibility labels",
+);
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
   6,
@@ -355,6 +374,7 @@ const report = {
     "busy tabs expose processing state in their accessibility labels",
     "busy notice close button exposes processing state in its accessibility label",
     "busy modal close and cancel buttons expose processing state in their accessibility labels",
+    "busy save and confirm buttons expose save state in their accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

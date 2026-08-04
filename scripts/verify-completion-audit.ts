@@ -877,6 +877,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "busy tabs expose processing state in their accessibility labels",
   "busy notice close button exposes processing state in its accessibility label",
   "busy modal close and cancel buttons expose processing state in their accessibility labels",
+  "busy save and confirm buttons expose save state in their accessibility labels",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3134,7 +3135,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 268,
+    sourceCheckCount: 272,
   },
   {
     id: "account-mutating-actions",
@@ -3142,7 +3143,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 142,
+    sourceCheckCount: 146,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3950,7 +3951,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 171,
+    sourceCheckCount: 180,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4077,20 +4078,20 @@ const expectedLongActionEntryPointEvidence = [
     checkedItemCount: 4,
   },
   { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
-  { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 19, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 23, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 22 },
-  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 13, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
+  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
-  { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 11, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
-  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
-  { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
+  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
 ] as const;
 
 const requiredFiles = [

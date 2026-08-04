@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T01:37:52.647Z",
+  "generatedAt": "2026-08-04T01:57:42.927Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ea484619d174fbae346211f1fd240426a3af0254300752177bcbef1b36fde49b"
+      "sha256": "09c0895967cd3bdb7d557c7f5e97c2cbb994e02102db09560224d0ce44548581"
     },
     {
       "file": "App.tsx",
-      "sha256": "3b96a321818f667d3330acba271af6d8205b900901046a43bc296b05f51ae998"
+      "sha256": "daa8a7b03d121d918f4a4626c9421c3ca1fd9c35b976247370836d7d49545ec8"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "92c8bbceeff383b9b0de83226bd17ec227100bced21ed474733fb79b47814cf6"
+      "sha256": "cfca82470aa1516c5045120369ab23ff126c9d6f105b5d90c7dbb23f96eca33c"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 951,
+    "sourceCheckCount": 969,
     "reportReferenceCount": 104,
     "checkedItemCount": 412
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 171,
+      "sourceCheckCount": 180,
       "reportEvidence": [
         {
           "reports": [
@@ -841,7 +841,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 19,
+      "sourceCheckCount": 23,
       "reportEvidence": [
         {
           "reports": [
@@ -930,7 +930,7 @@
     {
       "id": "pattern-rollback",
       "label": "图纸回退",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [
@@ -990,7 +990,7 @@
     {
       "id": "pattern-delete-confirm",
       "label": "确认删除图纸",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -1076,7 +1076,7 @@
     {
       "id": "account-create",
       "label": "创建账号并切换",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [
@@ -1116,7 +1116,7 @@
     {
       "id": "account-rename-save",
       "label": "保存重命名账号",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [
@@ -1138,7 +1138,7 @@
     {
       "id": "account-delete-confirm",
       "label": "确认删除账号",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [

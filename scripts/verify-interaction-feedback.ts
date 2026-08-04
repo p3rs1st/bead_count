@@ -343,11 +343,15 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';",
       "const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';",
       "const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';",
+      "const patternDeductConfirmAccessibilityLabel = isBusy ? '确认扣减图纸库存，保存中' : '确认扣减图纸库存';",
+      "const patternForceDeductAccessibilityLabel = isBusy ? '强制扣减图纸库存到零，保存中' : '强制扣减图纸库存到零';",
       "const dialogCancelActionText = isBusy ? '处理中' : '取消';",
       "{dialogCancelActionText}",
       "{patternShortageFillActionText}",
       "{patternDeductConfirmActionText}",
       "{patternForceDeductActionText}",
+      "accessibilityLabel={patternDeductConfirmAccessibilityLabel}",
+      "accessibilityLabel={patternForceDeductAccessibilityLabel}",
       "{patternDeductActionText}",
       "const onPatternUsePress = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('准备扣减', async () =>",
@@ -453,11 +457,12 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const patternRollbackActionText = pattern.status === 'deducted' ? isBusy ? '处理中' : '回退' : '无需回退';",
       "{patternRollbackActionText}",
       "const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';",
+      "const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';",
       "{patternRollbackConfirmActionText}",
+      "accessibilityLabel={patternRollbackConfirmAccessibilityLabel}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
-      'accessibilityLabel="确认回退图纸库存"',
       "onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}",
     ],
     reportEvidence: [
@@ -518,12 +523,13 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "pattern-delete-confirm",
     label: "确认删除图纸",
-    anchorSnippet: 'accessibilityLabel="确认删除图纸"',
+    anchorSnippet: "accessibilityLabel={patternDeleteConfirmAccessibilityLabel}",
     onPressSnippet: "onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}",
     handlerSnippets: [
       "const confirmDeletePattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
       "const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';",
+      "const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';",
       "const dialogCancelActionText = isBusy ? '处理中' : '取消';",
       "{dialogCancelActionText}",
       "{patternDeleteConfirmActionText}",
@@ -619,12 +625,13 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "account-create",
     label: "创建账号并切换",
-    anchorSnippet: 'accessibilityLabel="创建账号并切换"',
+    anchorSnippet: "accessibilityLabel={accountCreateAccessibilityLabel}",
     onPressSnippet: "onPress={addAccount}",
     handlerSnippets: [
       "const addAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))",
+      "const accountCreateAccessibilityLabel = isBusy ? '创建账号并切换，保存中' : '创建账号并切换';",
     ],
     reportEvidence: [
       {
@@ -662,12 +669,13 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "account-rename-save",
     label: "保存重命名账号",
-    anchorSnippet: 'accessibilityLabel="保存重命名账号"',
+    anchorSnippet: "accessibilityLabel={renameSaveAccessibilityLabel}",
     onPressSnippet: "onPress={saveRenameAccount}",
     handlerSnippets: [
       "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
+      "const renameSaveAccessibilityLabel = isBusy ? '保存重命名账号，保存中' : '保存重命名账号';",
     ],
     reportEvidence: [
       {
@@ -686,12 +694,13 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
   {
     id: "account-delete-confirm",
     label: "确认删除账号",
-    anchorSnippet: 'accessibilityLabel="确认删除账号"',
+    anchorSnippet: "accessibilityLabel={accountDeleteConfirmAccessibilityLabel}",
     onPressSnippet: "onPress={confirmDeleteAccount}",
     handlerSnippets: [
       "const confirmDeleteAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';",
+      "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",
       "const dialogCancelActionText = isBusy ? '处理中' : '取消';",
       "{dialogCancelActionText}",
       "{accountDeleteConfirmActionText}",
@@ -1640,7 +1649,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "new account name input can be cleared after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(newAccountNameInput).not.toBeEditable();" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(newAccountNameClearButton).toContainText(\"处理中\");" },
-      { file: "tests/web-ui.spec.ts", snippet: "await expect(createAndSwitchAccountButton).toContainText(\"保存中\");" },
+      { file: "tests/web-ui.spec.ts", snippet: 'await expect(busyCreateAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换，保存中");' },
       { file: "tests/web-ui.spec.ts", snippet: "account switch save failure keeps active account and transient inputs" },
       { file: "tests/web-ui.spec.ts", snippet: "account switch save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "account switch button recovers after save failure" },
@@ -1665,7 +1674,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "pattern deduct cancel works after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern deduct succeeds after save failure retry" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern deduct dialog labels disabled normal deduct while shortages remain" },
-      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"强制扣减图纸库存到零\" })).toContainText(\"保存中\");" },
+      { file: "tests/web-ui.spec.ts", snippet: 'await expect(busyForceDeductButton).toHaveAttribute("aria-label", "强制扣减图纸库存到零，保存中");' },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"填入图纸缺口到批量输入\" })).toContainText(\"生成中\");" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback save failure keeps deducted state and inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback save failure preserves active account data snapshot" },

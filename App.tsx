@@ -2332,6 +2332,8 @@ export default function App() {
   const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';
   const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';
   const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
+  const patternDeductConfirmAccessibilityLabel = isBusy ? '确认扣减图纸库存，保存中' : '确认扣减图纸库存';
+  const patternForceDeductAccessibilityLabel = isBusy ? '强制扣减图纸库存到零，保存中' : '强制扣减图纸库存到零';
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const dialogCancelActionText = isBusy ? '处理中' : '取消';
@@ -2341,6 +2343,8 @@ export default function App() {
   const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
+  const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
+  const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = patternName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
@@ -2370,6 +2374,7 @@ export default function App() {
   );
   const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
   const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';
+  const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';
   const deleteAccountImpactText = deleteAccountData && deleteAccountSummary
     ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
     : '';
@@ -2392,6 +2397,7 @@ export default function App() {
   const accountNameClearAccessibilityLabel = accountName.trim() ? '清空新账号名称' : '新账号名称暂无内容可清空';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
+  const accountCreateAccessibilityLabel = isBusy ? '创建账号并切换，保存中' : '创建账号并切换';
   const filteredAccounts = useMemo(
     () => buildFilteredAccountRows(
       state,
@@ -5654,6 +5660,7 @@ export default function App() {
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
+              const renameSaveAccessibilityLabel = isBusy ? '保存重命名账号，保存中' : '保存重命名账号';
               return (
                 <View
                   key={account.id}
@@ -5731,7 +5738,7 @@ export default function App() {
                           ]}
                           disabled={isRenameSaveDisabled}
                           accessibilityRole="button"
-                          accessibilityLabel="保存重命名账号"
+                          accessibilityLabel={renameSaveAccessibilityLabel}
                           accessibilityState={{ disabled: isRenameSaveDisabled, busy: isBusy }}
                           onPress={saveRenameAccount}
                         >
@@ -5995,7 +6002,7 @@ export default function App() {
               ]}
               disabled={isAccountCreateDisabled}
               accessibilityRole="button"
-              accessibilityLabel="创建账号并切换"
+              accessibilityLabel={accountCreateAccessibilityLabel}
               accessibilityState={{ disabled: isAccountCreateDisabled, busy: isBusy }}
               onPress={addAccount}
             >
@@ -6396,7 +6403,7 @@ export default function App() {
                 ]}
                 disabled={isPatternDeductConfirmDisabled}
                 accessibilityRole="button"
-                accessibilityLabel="确认扣减图纸库存"
+                accessibilityLabel={patternDeductConfirmAccessibilityLabel}
                 accessibilityState={{ disabled: isPatternDeductConfirmDisabled, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
@@ -6419,7 +6426,7 @@ export default function App() {
                   ]}
                   disabled={isPatternForceDeductDisabled}
                   accessibilityRole="button"
-                  accessibilityLabel="强制扣减图纸库存到零"
+                  accessibilityLabel={patternForceDeductAccessibilityLabel}
                   accessibilityState={{ disabled: isPatternForceDeductDisabled, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >
@@ -6476,7 +6483,7 @@ export default function App() {
                   pressed && !isPatternRollbackConfirmDisabled && styles.primaryButtonPressed,
                   isPatternRollbackConfirmDisabled && styles.disabledButton,
                 ]}
-                accessibilityLabel="确认回退图纸库存"
+                accessibilityLabel={patternRollbackConfirmAccessibilityLabel}
                 disabled={isPatternRollbackConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: isPatternRollbackConfirmDisabled, busy: isBusy }}
@@ -6534,7 +6541,7 @@ export default function App() {
                   pressed && !isPatternDeleteConfirmDisabled && styles.dangerButtonPressed,
                   isPatternDeleteConfirmDisabled && styles.disabledButton,
                 ]}
-                accessibilityLabel="确认删除图纸"
+                accessibilityLabel={patternDeleteConfirmAccessibilityLabel}
                 disabled={isPatternDeleteConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: isPatternDeleteConfirmDisabled, busy: isBusy }}
@@ -6592,7 +6599,7 @@ export default function App() {
                   pressed && !isAccountDeleteConfirmDisabled && styles.dangerButtonPressed,
                   isAccountDeleteConfirmDisabled && styles.disabledButton,
                 ]}
-                accessibilityLabel="确认删除账号"
+                accessibilityLabel={accountDeleteConfirmAccessibilityLabel}
                 disabled={isAccountDeleteConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: isAccountDeleteConfirmDisabled, busy: isBusy }}
