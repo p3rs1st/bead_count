@@ -876,6 +876,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "all pattern images expose image roles and pattern-specific accessibility labels",
   "busy tabs expose processing state in their accessibility labels",
   "busy notice close button exposes processing state in its accessibility label",
+  "busy modal close and cancel buttons expose processing state in their accessibility labels",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3133,7 +3134,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 263,
+    sourceCheckCount: 268,
   },
   {
     id: "account-mutating-actions",
@@ -3141,7 +3142,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 140,
+    sourceCheckCount: 142,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4012,7 +4013,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 214,
+    sourceCheckCount: 236,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 119,

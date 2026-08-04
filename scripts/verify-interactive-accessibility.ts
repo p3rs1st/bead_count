@@ -262,6 +262,25 @@ assert(
     appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}"),
   "busy notice close button must expose the processing reason in its accessibility label",
 );
+assert(
+  [
+    "const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';",
+    "const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';",
+    "const patternActionCancelAccessibilityLabel = isBusy ? '取消图纸扣减，处理中' : '取消图纸扣减';",
+    "const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';",
+    "const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';",
+    "const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';",
+    "const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';",
+    "accessibilityLabel={selectedPatternCloseAccessibilityLabel}",
+    "accessibilityLabel={zoomedPatternCloseAccessibilityLabel}",
+    "accessibilityLabel={patternActionCancelAccessibilityLabel}",
+    "accessibilityLabel={patternRollbackCancelAccessibilityLabel}",
+    "accessibilityLabel={patternDeleteCancelAccessibilityLabel}",
+    "accessibilityLabel={accountDeleteCancelAccessibilityLabel}",
+    "accessibilityLabel={renameCancelAccessibilityLabel}",
+  ].every((snippet) => appSource.includes(snippet)),
+  "busy modal close and cancel buttons must expose the processing reason in their accessibility labels",
+);
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
   6,
@@ -335,6 +354,7 @@ const report = {
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "busy tabs expose processing state in their accessibility labels",
     "busy notice close button exposes processing state in its accessibility label",
+    "busy modal close and cancel buttons expose processing state in their accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T01:14:06.876Z",
+  "generatedAt": "2026-08-04T01:37:50.855Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "344ea633655faef40aebc4fcefdd2e5ffd8935e05239ab26833e78ee6908f363"
+      "sha256": "b4ca9db18185569ecaad59a69cd3b0efdb1c9ce8b0d8a8fabf7d048bab9f868c"
     },
     {
       "file": "App.tsx",
-      "sha256": "731addea13e3beaf5a46d6bca905938c6299071d8cf2976749fe7ed8c02d617f"
+      "sha256": "3b96a321818f667d3330acba271af6d8205b900901046a43bc296b05f51ae998"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9641e0e09946ee18d217f37e84721ff9429010c43ac0488a6fd209b969faca8a"
+      "sha256": "92c8bbceeff383b9b0de83226bd17ec227100bced21ed474733fb79b47814cf6"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129923,
+      "bytes": 126890,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 71193,
+      "bytes": 69481,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464707,
+      "bytes": 457225,
       "width": 1081,
       "height": 1999
     },
@@ -187,7 +187,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 60877,
+      "bytes": 58633,
       "width": 1081,
       "height": 1999
     }
@@ -1117,7 +1117,7 @@
         ],
         "disabledControl": "accessibilityLabel={patternDeleteAccessibilityLabel}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 263
+        "sourceCheckCount": 268
       },
       {
         "id": "account-mutating-actions",
@@ -1132,7 +1132,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 140
+        "sourceCheckCount": 142
       }
     ],
     "busyInteractionReports": [

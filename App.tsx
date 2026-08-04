@@ -2308,6 +2308,7 @@ export default function App() {
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
+  const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
   const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
   const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
@@ -2316,6 +2317,7 @@ export default function App() {
     ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
     : '';
   const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
+  const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -2333,6 +2335,10 @@ export default function App() {
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const dialogCancelActionText = isBusy ? '处理中' : '取消';
+  const patternActionCancelAccessibilityLabel = isBusy ? '取消图纸扣减，处理中' : '取消图纸扣减';
+  const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';
+  const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';
+  const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
@@ -5646,6 +5652,7 @@ export default function App() {
               const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
               const renameClearAccessibilityLabel = editingAccountName.trim() ? '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
+              const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
               return (
                 <View
@@ -5703,7 +5710,7 @@ export default function App() {
                           ]}
                           disabled={isBusy}
                           accessibilityRole="button"
-                          accessibilityLabel="取消重命名账号"
+                          accessibilityLabel={renameCancelAccessibilityLabel}
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={cancelRenameAccount}
                         >
@@ -6054,7 +6061,7 @@ export default function App() {
               disabled={isBusy}
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
-              accessibilityLabel="关闭图纸明细"
+              accessibilityLabel={selectedPatternCloseAccessibilityLabel}
               onPress={closeSelectedPattern}
             >
               <Text
@@ -6343,7 +6350,7 @@ export default function App() {
                 ]}
                 disabled={isBusy}
                 accessibilityRole="button"
-                accessibilityLabel="取消图纸扣减"
+                accessibilityLabel={patternActionCancelAccessibilityLabel}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closePatternActionDialog}
               >
@@ -6450,7 +6457,7 @@ export default function App() {
                 ]}
                 disabled={isBusy}
                 accessibilityRole="button"
-                accessibilityLabel="取消回退图纸"
+                accessibilityLabel={patternRollbackCancelAccessibilityLabel}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeRollbackPatternDialog}
               >
@@ -6508,7 +6515,7 @@ export default function App() {
                 ]}
                 disabled={isBusy}
                 accessibilityRole="button"
-                accessibilityLabel="取消删除图纸"
+                accessibilityLabel={patternDeleteCancelAccessibilityLabel}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeletePatternDialog}
               >
@@ -6566,7 +6573,7 @@ export default function App() {
                 ]}
                 disabled={isBusy}
                 accessibilityRole="button"
-                accessibilityLabel="取消删除账号"
+                accessibilityLabel={accountDeleteCancelAccessibilityLabel}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeleteAccountDialog}
               >
@@ -6626,7 +6633,7 @@ export default function App() {
               disabled={isBusy}
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
-              accessibilityLabel="关闭全屏图纸"
+              accessibilityLabel={zoomedPatternCloseAccessibilityLabel}
               onPress={closeZoomedPattern}
             >
               <Text
