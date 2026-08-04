@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-04T14:38:05.998Z",
+  "generatedAt": "2026-08-04T14:49:52.485Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6803d929f3379c662019f3c0244f2e0a0406e9b4192da7f955ea17ae4dfb6769"
+      "sha256": "cb0d7d8d89606206489b1e38472dfa035fdf7a7c922e5120320c3da2512a767a"
     },
     {
       "file": "App.tsx",
-      "sha256": "7bf3bbccddb8e54bb2a8088109edf607c984e48ef2ca3396545859dadf68aa51"
+      "sha256": "fcdfb7bd082f441071e38cecc69a51196d5b57235ec3d0bac7b065a5b06e2204"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d78c630f12771413463dba1a00149252d033dfe8dc39828040da7aa1a8ced602"
+      "sha256": "43d444d769b79f1732addc39166cbbfc304e8b80b5360be1e81ad388ce3b83bd"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34506,
+      "bytes": 34511,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 130758,
+      "bytes": 129923,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 86444,
+      "bytes": 85954,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464503,
+      "bytes": 468742,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 138,
+      "checkedCount": 140,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -359,7 +359,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 138,
+      "checkedCount": 140,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1987,6 +1987,8 @@
           "full backup export button recovers after download failure",
           "full backup export succeeds after download failure retry",
           "pattern workbook downloaded content matches selected pattern beads",
+          "pattern export shows busy progress and disables duplicate export while preparing workbook",
+          "pattern export disables other pattern actions while preparing workbook",
           "pattern export completion summarizes exported colors and bead totals",
           "pattern export download failure shows error notice and clears busy state",
           "pattern export button recovers after download failure",

@@ -4757,8 +4757,22 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternExportFailure);
   await restoreBrowserDownload(page);
   const patternDownloadPromise = page.waitForEvent("download");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await page.getByLabel("库存充足图纸 导出").click();
+  await expect(page.getByLabel("正在处理：生成图纸表")).toBeVisible();
+  await expect(page.getByLabel("正在处理：生成图纸表")).toHaveAttribute("role", "progressbar");
+  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  const busyPatternExportButton = page.getByLabel(/^库存充足图纸 导出/);
+  await expect(busyPatternExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyPatternExportButton).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
+  await expect(busyPatternExportButton).toContainText("处理中");
+  await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 明细")).toContainText("处理中");
+  await expect(page.getByLabel("库存不足图纸 删除")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存不足图纸 删除")).toContainText("处理中");
+  await expect(page.getByLabel("正在处理：准备图纸文件")).toBeVisible();
   const patternDownload = await patternDownloadPromise;
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   expect(patternDownload.suggestedFilename()).toBe("pattern_库存充足图纸.xlsx");
   const patternDownloadPath = await patternDownload.path();
   expect(patternDownloadPath).toBeTruthy();
@@ -4997,6 +5011,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
+        "pattern export shows busy progress and disables duplicate export while preparing workbook",
+        "pattern export disables other pattern actions while preparing workbook",
         "pattern export completion summarizes exported colors and bead totals",
         "pattern export download failure shows error notice and clears busy state",
         "pattern export download failure preserves active account data snapshot",

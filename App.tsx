@@ -3763,6 +3763,7 @@ export default function App() {
           busyRef.current = label;
           setBusy(label);
           await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
         });
         const patternTotal = await totalPatternsBeadsResponsive([pattern]);
         notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`);

@@ -501,12 +501,15 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onExportPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出图纸',",
       "await exportPatternExcel(pattern, async (label) =>",
+      "await waitForFileStageDelayForTesting();",
     ],
     reportEvidence: [
       {
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern workbook download through UI",
+          "pattern export shows busy progress and disables duplicate export while preparing workbook",
+          "pattern export disables other pattern actions while preparing workbook",
           "pattern export completion summarizes exported colors and bead totals",
         ],
       },

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T14:38:07.778Z",
+  "generatedAt": "2026-08-04T14:55:46.530Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "24f47a218bd4c2b06501362dfefc85f9c15a4ac64da727f1ee0b07c5706c012f"
+      "sha256": "4f294ad15375aee1a2b13f2477f9aebdd4b1b9c2f40bc8feae25be909b7a4eeb"
     },
     {
       "file": "App.tsx",
-      "sha256": "7bf3bbccddb8e54bb2a8088109edf607c984e48ef2ca3396545859dadf68aa51"
+      "sha256": "fcdfb7bd082f441071e38cecc69a51196d5b57235ec3d0bac7b065a5b06e2204"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d78c630f12771413463dba1a00149252d033dfe8dc39828040da7aa1a8ced602"
+      "sha256": "43d444d769b79f1732addc39166cbbfc304e8b80b5360be1e81ad388ce3b83bd"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1060,
+    "sourceCheckCount": 1062,
     "reportReferenceCount": 104,
-    "checkedItemCount": 423
+    "checkedItemCount": 425
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 194,
+      "sourceCheckCount": 195,
       "reportEvidence": [
         {
           "reports": [
@@ -965,7 +965,7 @@
     {
       "id": "pattern-export",
       "label": "图纸导出",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [
@@ -974,6 +974,8 @@
           ],
           "checkedItems": [
             "pattern workbook download through UI",
+            "pattern export shows busy progress and disables duplicate export while preparing workbook",
+            "pattern export disables other pattern actions while preparing workbook",
             "pattern export completion summarizes exported colors and bead totals"
           ],
           "reportCount": 2
