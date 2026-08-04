@@ -1607,6 +1607,7 @@ const expectedLocalAuditSteps = [
   { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
   { id: "native-manual-evidence-gaps", command: "npm run test:native-manual-evidence-gaps" },
+  { id: "native-manual-handoff-bootstrap", command: "npm run test:native-manual-handoff" },
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-manual-execution-queue-bootstrap", command: "npm run test:native-manual-execution-queue" },
@@ -1625,6 +1626,19 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
   { id: "native-manual-session-preflight-negative", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
+  { id: "native-manual-execution-queue-final", command: "npm run test:native-manual-execution-queue" },
+  { id: "native-manual-capture-commands-final", command: "npm run test:native-manual-capture-commands" },
+  { id: "native-manual-next-actions-final", command: "npm run test:native-manual-next-actions" },
+  { id: "native-result-candidate-init-final-verify", command: "npm run test:native-result-candidate-init-verify" },
+  { id: "native-result-readiness-final-noop", command: "npm run test:native-result-readiness" },
+  { id: "native-result-apply-post-queue-noop", command: "npm run test:native-result-apply" },
+  { id: "native-manual-clean-state-final", command: "npm run test:native-manual-clean-state" },
+  { id: "native-manual-next-actions-clean-state-final", command: "npm run test:native-manual-next-actions" },
+  { id: "native-manual-result-entry-checklist-final", command: "npm run test:native-manual-result-entry-checklist" },
+  { id: "native-manual-session-script-final", command: "npm run test:native-manual-session-script" },
+  { id: "native-manual-session-preflight-final", command: "npm run test:native-manual-session-preflight" },
+  { id: "native-manual-session-preflight-negative-final", command: "npm run test:native-manual-session-preflight-negative" },
+  { id: "native-manual-handoff-final", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
@@ -1661,7 +1675,7 @@ const expectedTestEvidenceCountsByExtension = {
   ".pid": 8,
   ".png": 35,
   ".sh": 2,
-  ".txt": 212,
+  ".txt": 215,
   ".webp": 1,
   ".xlsx": 4,
   ".xml": 2,
@@ -19877,7 +19891,11 @@ const nativeTooling = {
 };
 assert.equal(nativeTooling.adb.available, true, "native tooling summary must expose adb availability");
 assert.equal(nativeTooling.emulator.available, true, "native tooling summary must expose emulator availability");
-assert.equal(nativeTooling.adb.onPath, false, "native tooling summary must preserve that adb is not on PATH in this shell");
+assert.equal(
+  nativeTooling.adb.onPath,
+  nativeUnblockerReport.currentEnvironment.adbOnPath,
+  "native tooling summary must mirror whether adb was on PATH when native unblocker evidence was generated",
+);
 assert.equal(
   nativeTooling.adb.recommendedCommand,
   nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,

@@ -3,32 +3,11 @@ exitCode=0
 signal=null
 
 stdout:
-08-05 02:27:12.578 11492 11492 I DynamicFramerate [FRTCConfigManager]: FRTCConfigManager: FRTC_CAPABILITY = 120, package name = com.anonymous.bead_count, WINDOW_ANIMATION_SPEED_RATE = 10, MuitiWindowIdleFramerate = 60, PACKAGE_ENABLE = false
-08-05 02:27:12.578 11492 11492 I DynamicFramerate [DynamicFrameRateController]: init info: mPackageName = com.anonymous.bead_count, mIsEnabled = false
-08-05 02:27:12.583  3062  4380 I WindowManager: addWindow: New client android.os.BinderProxy@aa51ae7 : window=Window{c290694 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
-08-05 02:27:12.587 11492 11492 I Quality : Skipped: false 1 cost 15.018177 refreshRate 8311442 bit true processName com.anonymous.bead_count
-08-05 02:27:12.589  3062  4694 I WindowManager: Window{c290694 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from NO_SURFACE to DRAW_PENDING; reason: resetDrawState
-08-05 02:27:12.611 11492 11492 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x153e1d3,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 02:27:12.617  3062  4694 I WindowManager: Window{c290694 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from DRAW_PENDING to COMMIT_DRAW_PENDING; reason: finishDrawingLocked
-08-05 02:27:12.619  3062  3152 I WindowManager: Window{c290694 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from COMMIT_DRAW_PENDING to READY_TO_SHOW; reason: commitFinishDrawingLocked
-08-05 02:27:12.621  3062  3152 I WindowManager: Window{c290694 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from READY_TO_SHOW to HAS_DRAWN; reason: performShowLocked
-08-05 02:27:12.622 11492 11492 I Quality : Skipped: false 1 cost 16.326801 refreshRate 8310923 bit true processName com.anonymous.bead_count
-08-05 02:27:12.627  3062  4694 I InputDispatcher: updateFocusedWindow, c290694 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
-08-05 02:27:12.627  3062  4694 I InputDispatcher:     displayId=0, name='c290694 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity'
-08-05 02:27:12.631  3062  5024 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=91ea0c5 Splash Screen com.anonymous.bead_count)/@0xd5aaef5 - animation-leash of window_animation)/@0xc573afb, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@e3ec718, mPreProcessingAnimations={}
-08-05 02:27:12.632  1484  1494 I statsd  : An anomaly (104840000001) (48)0x10000->10439[I] (48)0x20000->com.anonymous.bead_count[S] (48)0x30000->3[I]  has occurred! Informing subscribers.
-08-05 02:27:12.632  3062  3148 I Quality : LaunchTime2.0: com.anonymous.bead_count/.MainActivity 1 235 com.android.shell 55 76 5080 23 183062528 0 0
-08-05 02:27:12.632  3062  3148 I ActivityTaskManager: Displayed com.anonymous.bead_count/.MainActivity for user 0: +243ms
-08-05 02:27:12.635  3062  3152 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
-08-05 02:27:12.636  3062  4694 W InputManager-JNI: Input channel object '91ea0c5 Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
-08-05 02:27:12.637  3062  4694 I WindowManager: Window{91ea0c5 u0 Splash Screen com.anonymous.bead_count} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
-08-05 02:27:12.639  3062  3912 I ImeTracker: com.anonymous.bead_count:fe5dc269: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-08-05 02:27:12.640  3062  3912 I ImeTracker: com.anonymous.bead_count:fe5dc269: onCancelled at PHASE_SERVER_SHOULD_HIDE
-08-05 02:27:12.754 11492 21696 I ReactNativeJS: Running "main"
-08-05 02:27:12.804 11492 21696 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
-08-05 02:27:12.885 11492 11492 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x153e1d3,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 02:27:12.898 11492 11492 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x153e1d3,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 02:27:12.917 11492 11492 I Quality : Skipped: false 1 cost 12.757074 refreshRate 8310843 bit true processName com.anonymous.bead_count
+08-05 03:16:06.981 29740 29740 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0xf59f64f,currentBufferRatio=1.0,desiredRatio=1.0
+08-05 03:16:06.988 29740 29740 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0xf59f64f,currentBufferRatio=1.0,desiredRatio=1.0
+08-05 03:16:07.012 29740 29740 I Quality : Skipped: false 2 cost 17.64322 refreshRate 8311022 bit true processName com.anonymous.bead_count
+08-05 03:16:11.158  6533  2214 W yAF.TPLog.FrameworkUpdateListener: [com.anonymous.bead_count] removed. Stop sending intent
+08-05 03:16:12.022 29740 29740 I Quality : Skipped: true 1 cost 15.599667 refreshRate 8312451 bit true processName com.anonymous.bead_count
 
 stderr:
 

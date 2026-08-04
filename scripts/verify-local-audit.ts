@@ -336,6 +336,16 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
   },
   {
+    id: "native-manual-handoff-bootstrap",
+    command: "npm run test:native-manual-handoff",
+    purpose:
+      "Synchronize the handoff report with the latest plan, draft, and evidence-gap inputs before queue generation reads it.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-handoff-report.json",
+      "docs/test-cases/native-manual-handoff.md",
+    ],
+  },
+  {
     id: "native-result-apply-noop",
     command: "npm run test:native-result-apply",
     purpose: "Verify the safe manual/native result apply helper stays a no-op unless a candidate file is supplied.",
@@ -479,6 +489,115 @@ const steps: Step[] = [
     command: "npm run test:native-manual-handoff",
     purpose:
       "Validate that the native/manual plan, runbook, draft, apply helpers, next actions, session preflight, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-handoff-report.json",
+      "docs/test-cases/native-manual-handoff.md",
+    ],
+  },
+  {
+    id: "native-manual-execution-queue-final",
+    command: "npm run test:native-manual-execution-queue",
+    purpose:
+      "Refresh the execution queue one final time after handoff and session reports are current, so later audits see current source snapshots.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-execution-queue-report.json",
+      "docs/test-cases/native-manual-execution-queue.md",
+    ],
+  },
+  {
+    id: "native-manual-capture-commands-final",
+    command: "npm run test:native-manual-capture-commands",
+    purpose:
+      "Refresh the capture helper after the final execution queue so its source snapshot records the current queue hash.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-capture-commands-report.json",
+      "docs/test-cases/native-manual-capture-commands.sh",
+    ],
+  },
+  {
+    id: "native-manual-next-actions-final",
+    command: "npm run test:native-manual-next-actions",
+    purpose:
+      "Refresh the next-actions report after the final execution queue and capture helper so downstream session reports see current source snapshots.",
+    requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
+  },
+  {
+    id: "native-result-candidate-init-final-verify",
+    command: "npm run test:native-result-candidate-init-verify",
+    purpose:
+      "Refresh the completed-candidate initializer report after the final execution queue updates the skeleton snapshot.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-candidate-init-report.json"],
+  },
+  {
+    id: "native-result-readiness-final-noop",
+    command: "npm run test:native-result-readiness",
+    purpose:
+      "Refresh the manual/native result readiness report after the final execution queue updates the completed-candidate skeleton snapshot.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-readiness-report.json"],
+  },
+  {
+    id: "native-result-apply-post-queue-noop",
+    command: "npm run test:native-result-apply",
+    purpose:
+      "Refresh the manual/native result apply report after the final execution queue updates the completed-candidate skeleton snapshot.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
+  },
+  {
+    id: "native-manual-clean-state-final",
+    command: "npm run test:native-manual-clean-state",
+    purpose:
+      "Refresh clean-state after the final candidate-init, readiness, and apply reports are current.",
+    requiredArtifacts: ["docs/test-cases/native-manual-clean-state-report.json"],
+  },
+  {
+    id: "native-manual-next-actions-clean-state-final",
+    command: "npm run test:native-manual-next-actions",
+    purpose:
+      "Refresh the next-actions report after the final queue, capture helper, and clean-state reports are current.",
+    requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
+  },
+  {
+    id: "native-manual-result-entry-checklist-final",
+    command: "npm run test:native-manual-result-entry-checklist",
+    purpose:
+      "Refresh the result-entry checklist after the final queue, next-actions, readiness, and apply reports are current.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "docs/test-cases/native-manual-result-entry-checklist.md",
+    ],
+  },
+  {
+    id: "native-manual-session-script-final",
+    command: "npm run test:native-manual-session-script",
+    purpose:
+      "Refresh the phase-gated native/manual session shell after final next-actions, capture helper, and result-entry checklist reports are current.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-device-session.sh",
+      "docs/test-cases/native-manual-session-script-report.json",
+    ],
+  },
+  {
+    id: "native-manual-session-preflight-final",
+    command: "npm run test:native-manual-session-preflight",
+    purpose:
+      "Refresh the native/manual session preflight after the final session shell, next-actions, and capture helper reports are current.",
+    requiredArtifacts: ["docs/test-cases/native-manual-session-preflight-report.json"],
+  },
+  {
+    id: "native-manual-session-preflight-negative-final",
+    command: "npm run test:native-manual-session-preflight-negative",
+    purpose:
+      "Refresh the native/manual session preflight negative report after the final session shell, next-actions, and preflight reports are current.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-session-preflight-negative-report.json",
+      "docs/test-cases/native-manual-session-preflight-report.json",
+    ],
+  },
+  {
+    id: "native-manual-handoff-final",
+    command: "npm run test:native-manual-handoff",
+    purpose:
+      "Refresh handoff after final queue, next-actions, result-entry, and session reports are current.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-manual-handoff.md",
