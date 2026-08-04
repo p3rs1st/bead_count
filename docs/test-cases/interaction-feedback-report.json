@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-04T06:46:48.405Z",
+  "generatedAt": "2026-08-04T07:09:37.754Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "07e416bc854497045db8539987ea854ae58097140b2e5c696d8de88885db85c5"
+      "sha256": "c8eff017811f95e54a71e951167aa09e77c656457b320ad6e7030c0de337b125"
     },
     {
       "file": "App.tsx",
-      "sha256": "c775b28a464e8d0b57946f41ba9153571119c403245c922eeaea85f25e537b46"
+      "sha256": "53c9c1435b84f224d830f038606b1a0164d150a9b0da04ec6325cd1890a74605"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c321fa2574da75b53f94d4eb70f5885cd876a8c0f1db8da3f2fee29268cb48a1"
+      "sha256": "f8f34bbede665426abf2cddda638b1f2d24669d827202a2bd7f41197a4b862f6"
     }
   ],
   "summary": {
@@ -28,7 +28,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1047,
     "reportReferenceCount": 104,
-    "checkedItemCount": 415
+    "checkedItemCount": 416
   },
   "contracts": [
     {
@@ -924,7 +924,8 @@
             "failed pattern recovery persists the recognized bead total",
             "failed pattern recovery detail note states the successful recognition method",
             "failed pattern appears in the recognition anomaly filter",
-            "failed pattern shows the recognition failure reason in the pattern card"
+            "failed pattern shows the recognition failure reason in the pattern card",
+            "failed pattern card explains recovery actions and unavailable usage actions"
           ],
           "reportCount": 2
         }

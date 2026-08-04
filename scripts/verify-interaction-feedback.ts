@@ -454,6 +454,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "failed pattern recovery detail note states the successful recognition method",
           "failed pattern appears in the recognition anomaly filter",
           "failed pattern shows the recognition failure reason in the pattern card",
+          "failed pattern card explains recovery actions and unavailable usage actions",
         ],
       },
     ],

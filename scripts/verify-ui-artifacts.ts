@@ -521,6 +521,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "failed-pattern-rerun-report": [
     "failed pattern shows the recognition failure reason in the pattern card",
+    "failed pattern card explains recovery actions and unavailable usage actions",
     "failed pattern appears in the recognition anomaly filter",
     "failed pattern keeps detail and deduct disabled before recovery",
     "failed pattern exposes a re-recognition recovery action",
@@ -937,6 +938,7 @@ const completionNoticeCoverage = [
     reports: ["desktop-failed-pattern-rerun-report.json", "mobile-failed-pattern-rerun-report.json"],
     checkedItems: [
       "failed pattern shows the recognition failure reason in the pattern card",
+      "failed pattern card explains recovery actions and unavailable usage actions",
       "failed pattern appears in the recognition anomaly filter",
       "failed pattern keeps detail and deduct disabled before recovery",
       "failed pattern exposes a re-recognition recovery action",
@@ -2853,6 +2855,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern re-recognition updates the method label, bead count, and detail note",
       "deducted pattern disables re-recognition until rollback and labels it as already deducted",
       "failed pattern shows the recognition failure reason in the pattern card",
+      "failed pattern card explains recovery actions and unavailable usage actions",
       "failed pattern appears in the recognition anomaly filter",
       "failed pattern keeps detail and deduct disabled before recovery",
       "failed pattern exposes a re-recognition recovery action",

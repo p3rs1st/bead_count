@@ -3362,6 +3362,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(page.getByText("待恢复失败图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别失败 · 0 色 · 未扣减")).toBeVisible();
   await expect(page.getByText("待恢复失败图纸 识别失败。图片加载失败，请重新识别。")).toBeVisible();
+  await expect(page.getByText("识别失败，可重新识别或删除；明细、扣减和导出需识别成功后使用。", { exact: true })).toBeVisible();
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toHaveAttribute("aria-label", "待恢复失败图纸 明细，待识别");
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toContainText("待识别");
   await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toHaveAttribute("aria-label", "待恢复失败图纸 扣减，待识别");
@@ -3416,6 +3417,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
       project: testInfo.project.name,
       checked: [
         "failed pattern shows the recognition failure reason in the pattern card",
+        "failed pattern card explains recovery actions and unavailable usage actions",
         "failed pattern appears in the recognition anomaly filter",
         "failed pattern keeps detail and deduct disabled before recovery",
         "failed pattern exposes a re-recognition recovery action",
