@@ -1,0 +1,9 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:38477 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+exitCode=0
+signal=null
+
+stdout:
+08-04 23:53:56.733  3062  4863 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.anonymous.bead_count/.MainActivity mCallingUid=2000} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+
+stderr:
+

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T15:36:43.592Z",
+  "generatedAt": "2026-08-04T15:50:58.746Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -52,26 +52,54 @@
   },
   "adb": {
     "adbExists": true,
-    "devices": [],
-    "onlineDeviceCount": 0,
-    "selectedSerial": "",
+    "devices": [
+      {
+        "serial": "10.90.213.83:38477",
+        "state": "device",
+        "raw": "10.90.213.83:38477     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:11"
+      }
+    ],
+    "onlineDeviceCount": 1,
+    "selectedSerial": "10.90.213.83:38477",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
     "packageInstalled": false,
-    "mainActivityForeground": false
+    "mainActivityForeground": false,
+    "currentFocus": [
+      "mCurrentFocus=Window{78d2133 u0 com.android.packageinstaller/com.android.packageinstaller.oplus.OPlusPackageInstallerActivity}",
+      "  mFocusedApp=ActivityRecord{9fc024a u0 com.android.packageinstaller/.oplus.OPlusPackageInstallerActivity t86503}"
+    ],
+    "pidof": ""
   },
   "evidenceArtifacts": {
-    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
+    "install": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
+    "launch": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-app-launch-prep-activity-top.txt",
+    "pidofApp": "docs/test-cases/native-device-evidence/native-app-launch-prep-pidof.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-app-launch-prep-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-app-launch-prep-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-app-launch-prep.png"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
   "status": "blocked",
+  "screenshot": {
+    "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
+    "present": true,
+    "bytes": 162099,
+    "validPng": true,
+    "width": 1240,
+    "height": 2772
+  },
   "assessment": {
     "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch",
-    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
+    "result": "adb_device_online_but_install_failed",
+    "reason": "A native target is online (10.90.213.83:38477), but adb install did not succeed."
   }
 }
