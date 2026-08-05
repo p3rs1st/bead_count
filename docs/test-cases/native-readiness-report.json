@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T17:43:46.608Z",
+  "generatedAt": "2026-08-05T17:58:21.439Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "47b028cee25138535cd7f7a8e1d3a5275b1ac6e84555b7d098f201c4f10a943e"
+      "sha256": "aef504d20cd5e2dbaee692057ec2a919529eba5b70814c54f102a3454ac28899"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "65770c8eaba8a8bf1963fd6d9fa2d965a0af833c35b0204fbd686b9b2538eb12"
+      "sha256": "897910d05f8de44c8f40fd0a3ced7180e94d4dea454c7cb5e9ab4c8d6be51358"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "993ecb9e490dff4074780b46ad17ed3891697e09d2edf13344f07d877e63d58b"
+      "sha256": "76bb43decbf4f423c2127a794b3d4328936e408a2c201636dd42f01f142b4467"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ce9730cd280b17dbc409e657c7e58ace555c328c9ffd8e4bd804f285aee55329"
+      "sha256": "0fc62ec5dadc9dead5789f49d44fbbe577ad2759fea4a49a4c4e63227d7279ce"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "5c9426eb575660a576c33d9e65b47c6b7863037d5754fd69ece30505c7739c8f"
+      "sha256": "dd32c159387cdd14b1bf753b7a5976c51d60ff4b9fc72dd164ae2dfb03bdfcc4"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "fbc57daab2db40210e4d4973664c5afac8c90e72e2d75f9fa6ad346f9e96d039"
+      "sha256": "ad068446e8a077180a3392723685f2386e6db8489105bbb91de14f750572c3ba"
     }
   ],
   "automatedNativeReady": false,
@@ -926,6 +926,7 @@
   "recommendedNativeManualSession": {
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "recommendedConnectedDeviceSequence": [
+      "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

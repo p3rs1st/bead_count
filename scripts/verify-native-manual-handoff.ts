@@ -1064,6 +1064,7 @@ assert.deepEqual(
 assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
   [
+    "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -2484,6 +2485,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",
   steps: [
     "Connect a real Android device or stable simulator that can launch the app UI.",
+    "Run `npm run test:native-target-signal`; continue only when it reports a native target signal.",
     "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
     "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
     "Rerun `npm run test:native-manual-session-preflight` after prepare.",

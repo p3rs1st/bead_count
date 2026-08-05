@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T17:45:14.475Z",
+  "generatedAt": "2026-08-05T17:58:08.439Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "d98ca6bc0ee084d3ab29a29bc890560de55ba1d4edbb3b0564a850f32a2bc4d6"
+      "sha256": "82b237947e7d959a4e79fd96fd0a925eee5a8bbc8eddf158238ef774ada275ae"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "67fbcdd633e6dac58b3219abb3aec3fef24dde4cbbf35936d79fcaf376b87c70"
+      "sha256": "76e81770e2d1c22d68f25974fa995a81665277b7effc9d6a14cadc7d59b7eff0"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "47b028cee25138535cd7f7a8e1d3a5275b1ac6e84555b7d098f201c4f10a943e"
+      "sha256": "aef504d20cd5e2dbaee692057ec2a919529eba5b70814c54f102a3454ac28899"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ce9730cd280b17dbc409e657c7e58ace555c328c9ffd8e4bd804f285aee55329"
+      "sha256": "0fc62ec5dadc9dead5789f49d44fbbe577ad2759fea4a49a4c4e63227d7279ce"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "993ecb9e490dff4074780b46ad17ed3891697e09d2edf13344f07d877e63d58b"
+      "sha256": "76bb43decbf4f423c2127a794b3d4328936e408a2c201636dd42f01f142b4467"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "479380d8cd9ae89354844c6db379f241a0adede26268a8ce82c486bc44b8017a"
+      "sha256": "3794be90b2d541ffc537fd0246f42d5977b3bf017861f9e3b9954d5c166819eb"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -289,6 +289,7 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
+      "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -372,6 +373,7 @@
     "title": "Connected-Device Quick Start",
     "steps": [
       "Connect a real Android device or stable simulator that can launch the app UI.",
+      "Run `npm run test:native-target-signal`; continue only when it reports a native target signal.",
       "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
       "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
       "Rerun `npm run test:native-manual-session-preflight` after prepare.",

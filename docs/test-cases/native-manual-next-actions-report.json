@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T17:43:28.477Z",
+  "generatedAt": "2026-08-05T17:58:03.300Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "8f46327ce1c1402be4788ff4a3af190a8d7f1e255d79c2d13f53a8ac83dfdc64"
+      "sha256": "d3f92b479211b342585ea28347d94fa9712ea4ba5ab76fdd05e72f6ee4305dd5"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "993ecb9e490dff4074780b46ad17ed3891697e09d2edf13344f07d877e63d58b"
+      "sha256": "76bb43decbf4f423c2127a794b3d4328936e408a2c201636dd42f01f142b4467"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e53747fc87cfe51330bc0e9bbd47280dd774e26de027b850d71d635385f36b94"
+      "sha256": "9b14de96af39ef3af02de406796afa477e3959de7c2d990ab26eb98d0663effe"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "11a104afac05b12782dba3acde0142b208f3de346734b81c9f866c505fab2867"
+      "sha256": "7f38694d941c281d74d72e8edc2ea2ed8010b281a63d19d707dcd4784eeacf75"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "250281756da0e98aafd8ebc726fd682410cacc4b2a0bd63ebaf0e42dfcc668bb"
+      "sha256": "dc21c9c9dc06676ae20bf53ea663ef2d031b086f39ad3c6d3eb6da2041eac248"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "0129b6c42bbe36515f701f1d0b280ef92c057d85d017bde77a654310e154ddc7"
+      "sha256": "8d5474d65d8c099d56b665cc969281ee6dfc759c28da17dcf3a72539764d44f9"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "c7b06368f4a7b62b6dac94030b51aefdb03dacf8df78e2039454f9e67d6d2776"
+      "sha256": "387c8349d20411a4fec0d8752d59f083e3cc9d0c27f94ce8cf1c437e5e74e6b1"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "53288ad27149657d036734f4dd1a37d78d7775a45b8683c54385f14ce8526e46"
+      "sha256": "52a3d5971dbd77a188fe29a6b1f52948fb2571fe5ee26ee19844685173c001f5"
     }
   ],
   "manualPlanReport": {
@@ -155,6 +155,7 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
+      "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

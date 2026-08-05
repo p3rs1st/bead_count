@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T17:43:29.145Z",
+  "generatedAt": "2026-08-05T17:58:03.970Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "4705829665123b14aa3a99150c2f3f98b2d6a5f11b46abdcdff05e4abf0c4979"
+      "sha256": "27f1fdbf770071c37be4f7154cba7f3b88dc8cb02a62cf8c7875888943337415"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "47b028cee25138535cd7f7a8e1d3a5275b1ac6e84555b7d098f201c4f10a943e"
+      "sha256": "aef504d20cd5e2dbaee692057ec2a919529eba5b70814c54f102a3454ac28899"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ce9730cd280b17dbc409e657c7e58ace555c328c9ffd8e4bd804f285aee55329"
+      "sha256": "0fc62ec5dadc9dead5789f49d44fbbe577ad2759fea4a49a4c4e63227d7279ce"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e53747fc87cfe51330bc0e9bbd47280dd774e26de027b850d71d635385f36b94"
+      "sha256": "9b14de96af39ef3af02de406796afa477e3959de7c2d990ab26eb98d0663effe"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "fbc57daab2db40210e4d4973664c5afac8c90e72e2d75f9fa6ad346f9e96d039"
+      "sha256": "ad068446e8a077180a3392723685f2386e6db8489105bbb91de14f750572c3ba"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "3ff5a6a1f1f97e26b3f4d4b04611454d4ec8e495d86df260bcfb8b48a505cd1c",
-    "lineCount": 451,
+    "sha256": "4375eab3a027253feb56b4e5adafce0f80f98607517d1f4ae07a799e09e37fcb",
+    "lineCount": 452,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -438,12 +438,13 @@
     "Capture device-evidence ready check: docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "Connected-device quick start:",
     "  1. Connect a real Android device or stable simulator that can launch the app UI.",
-    "  2. Run npm run test:native-manual-session-preflight; continue only when it reports a native target signal.",
-    "  3. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "  4. Rerun npm run test:native-manual-session-preflight after prepare.",
-    "  5. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "  6. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "  7. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.",
+    "  2. Run npm run test:native-target-signal; continue only when it reports a native target signal.",
+    "  3. Run npm run test:native-manual-session-preflight; continue only when it reports a native target signal.",
+    "  4. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  5. Rerun npm run test:native-manual-session-preflight after prepare.",
+    "  6. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  8. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.",
     "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

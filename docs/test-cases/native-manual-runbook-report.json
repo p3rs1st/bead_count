@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T17:40:47.194Z",
+  "generatedAt": "2026-08-05T17:55:21.948Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -784,6 +784,7 @@
     "commandCount": 6,
     "requiresConnectedDeviceCommandCount": 4,
     "recommendedConnectedDeviceSequence": [
+      "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

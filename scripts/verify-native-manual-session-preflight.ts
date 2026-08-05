@@ -627,6 +627,7 @@ assert(
 assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
   [
+    "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

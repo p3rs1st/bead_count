@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T17:43:33.265Z",
+  "generatedAt": "2026-08-05T17:58:08.107Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "13c01985ba513bb725a7257d95b5039caf4a160651f065d1ba617fb602aaa095"
+      "sha256": "6f61bd556fa669e8efee03876d839bca0cc2c2e48b7433dcd20d6b603aa43242"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "47b028cee25138535cd7f7a8e1d3a5275b1ac6e84555b7d098f201c4f10a943e"
+      "sha256": "aef504d20cd5e2dbaee692057ec2a919529eba5b70814c54f102a3454ac28899"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "3ff5a6a1f1f97e26b3f4d4b04611454d4ec8e495d86df260bcfb8b48a505cd1c"
+      "sha256": "4375eab3a027253feb56b4e5adafce0f80f98607517d1f4ae07a799e09e37fcb"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "6bed4f86229997e2c0decc596c5c7ad4dde15ed4e12353bdfae79f5c3d6dd830"
+      "sha256": "d66f9083ef70ba4b2a1d75d20f1b50bd5201aa24864495159c2ace8941ea4993"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ce9730cd280b17dbc409e657c7e58ace555c328c9ffd8e4bd804f285aee55329"
+      "sha256": "0fc62ec5dadc9dead5789f49d44fbbe577ad2759fea4a49a4c4e63227d7279ce"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e53747fc87cfe51330bc0e9bbd47280dd774e26de027b850d71d635385f36b94"
+      "sha256": "9b14de96af39ef3af02de406796afa477e3959de7c2d990ab26eb98d0663effe"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "0129b6c42bbe36515f701f1d0b280ef92c057d85d017bde77a654310e154ddc7"
+      "sha256": "8d5474d65d8c099d56b665cc969281ee6dfc759c28da17dcf3a72539764d44f9"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "c7b06368f4a7b62b6dac94030b51aefdb03dacf8df78e2039454f9e67d6d2776"
+      "sha256": "387c8349d20411a4fec0d8752d59f083e3cc9d0c27f94ce8cf1c437e5e74e6b1"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "250281756da0e98aafd8ebc726fd682410cacc4b2a0bd63ebaf0e42dfcc668bb"
+      "sha256": "dc21c9c9dc06676ae20bf53ea663ef2d031b086f39ad3c6d3eb6da2041eac248"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "53288ad27149657d036734f4dd1a37d78d7775a45b8683c54385f14ce8526e46"
+      "sha256": "52a3d5971dbd77a188fe29a6b1f52948fb2571fe5ee26ee19844685173c001f5"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "7ba55568c856f1fcdcbe28a7ef16067612f1e4c092e0365bb7057c8ec7a00d25"
+      "sha256": "91c24d08863269140e7f5100ac17d817d9fb4ea4c93b44000a3ee985110722ce"
     }
   ],
   "passed": true,
@@ -234,6 +234,7 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
+      "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -646,8 +647,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "3ff5a6a1f1f97e26b3f4d4b04611454d4ec8e495d86df260bcfb8b48a505cd1c",
-      "lineCount": 451,
+      "sha256": "4375eab3a027253feb56b4e5adafce0f80f98607517d1f4ae07a799e09e37fcb",
+      "lineCount": 452,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",

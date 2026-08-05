@@ -553,6 +553,11 @@ assert.equal(
   "next-action report requires the phase-gated session helper generator script",
 );
 assert.equal(
+  packageJson.scripts["test:native-target-signal"],
+  "tsx scripts/verify-native-target-signal.ts",
+  "next-action report requires the lightweight native target-signal gate script",
+);
+assert.equal(
   packageJson.scripts["test:native-manual-session-preflight"],
   "tsx scripts/verify-native-manual-session-preflight.ts",
   "next-action report requires the phase-gated session preflight script",
@@ -689,6 +694,7 @@ const recommendedSession = {
   },
   commands: sessionCommands,
   recommendedConnectedDeviceSequence: [
+    "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     sessionCommands[1].command,
