@@ -469,7 +469,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     `- Notes template: ${resultEntry.notesTemplate}`,
     `- Canonical notes file: ${resultEntry.canonicalNotesFile}`,
     `- Suggested completed candidate: ${resultEntry.suggestedCandidateFile}`,
-    `- Live results target: ${resultEntry.liveResultFile}`,
+    `- Live results target written by apply helper: ${resultEntry.liveResultFile}`,
     `- Ready for result entry: ${readyForResultEntry}`,
     "- Candidate checks: blocked_missing_evidence_files",
     `- Candidate checks blocked while case reports: ${readyForResultEntry}`,

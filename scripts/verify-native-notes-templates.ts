@@ -422,8 +422,12 @@ const caseResults = requiredCases.map((manualCase) => {
     `${manualCase.id} result guidance must include suggested candidate`,
   );
   assert(
-    templateText.includes(`- Live results target: ${queueCase.resultEntry.liveResultFile}`),
-    `${manualCase.id} result guidance must include live result target`,
+    !templateText.includes(`- Live results target: ${queueCase.resultEntry.liveResultFile}`),
+    `${manualCase.id} result guidance must not present the live result file as a direct manual target`,
+  );
+  assert(
+    templateText.includes(`- Live results target written by apply helper: ${queueCase.resultEntry.liveResultFile}`),
+    `${manualCase.id} result guidance must state that apply writes the live result target`,
   );
   assert(
     templateText.includes(`- Ready for result entry: ${queueCase.readyForResultEntry}`),

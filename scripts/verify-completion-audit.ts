@@ -11282,8 +11282,12 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
     `${templateCase.id} native notes template must include suggested candidate`,
   );
   assert(
-    templateText.includes(`- Live results target: ${queueCase.resultEntry.liveResultFile}`),
-    `${templateCase.id} native notes template must include live result target`,
+    !templateText.includes(`- Live results target: ${queueCase.resultEntry.liveResultFile}`),
+    `${templateCase.id} native notes template must not present the live result file as a direct manual target`,
+  );
+  assert(
+    templateText.includes(`- Live results target written by apply helper: ${queueCase.resultEntry.liveResultFile}`),
+    `${templateCase.id} native notes template must state that apply writes the live result target`,
   );
   assert(
     templateText.includes(`- Ready for result entry: ${queueCase.readyForResultEntry}`),
