@@ -331,6 +331,16 @@ const steps: Step[] = [
     ],
   },
   {
+    id: "manual-plan-post-draft",
+    command: "npm run test:manual-plan",
+    purpose:
+      "Refresh the manual/native plan report after the generated draft rewrites the template, draft, and completed-candidate skeleton inputs.",
+    requiredArtifacts: [
+      "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.json",
+    ],
+  },
+  {
     id: "native-manual-evidence-gaps",
     command: "npm run test:native-manual-evidence-gaps",
     purpose:
@@ -404,17 +414,24 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-result-apply-negative-report.json",
       "docs/test-cases/native-manual-result-apply-report.json",
     ],
-    reuseExistingArtifacts: true,
   },
   {
     id: "native-result-readiness-negative",
     command: "npm run test:native-result-readiness-negative",
-    purpose: "Reuse the saved invalid-readiness-candidate rejection report so local audit does not mutate native evidence mid-chain.",
+    purpose:
+      "Refresh the saved invalid-readiness-candidate rejection report after the execution queue updates the completed-candidate skeleton snapshot.",
     requiredArtifacts: [
       "docs/test-cases/native-manual-result-readiness-negative-report.json",
       "docs/test-cases/native-manual-result-readiness-report.json",
     ],
-    reuseExistingArtifacts: true,
+  },
+  {
+    id: "native-manual-evidence-gaps-post-final-negative",
+    command: "npm run test:native-manual-evidence-gaps",
+    purpose:
+      "Refresh evidence-gap source snapshots after final negative result validation resets the live manual/native plan report.",
+    requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
+    restoreDeletedNativeEvidenceBeforeRun: true,
   },
   {
     id: "native-result-candidate-init-verify",
