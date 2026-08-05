@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T09:44:42.196Z",
+  "generatedAt": "2026-08-05T09:53:45.837Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,19 +31,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "2baf67f5172ebf32063d3d5c265c089f729f1b2413a2f327e9093a7a57d08b93"
+      "sha256": "442faf4f495e680e8a2d0d9c29b37492012a437e4e3ad9bf9e453e1ce20a584b"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "f661aa72b90ca560bd8be1a5d9e5c2a49fbc7140fdce562e300fefba33913a82"
+      "sha256": "b851b614ed3ad61fa5ba1a3771c48497819002d3d5342125ca65e81097be405b"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "46d8ec299d46f35ceb80e2170a3ce3aa1fbc15f4e6aaa89f35c86cfd087fbdbf"
+      "sha256": "bac2bc15747acb22b371d1fd4518c360b819976a40059c5ee91c1853b4d2857d"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "77c4afa6b4d22a57483374426e0c133ec0b2095c7362f7b9b84ef07e1c519c31"
+      "sha256": "414b9451b21cd4d8c0d0b11a88dc15b818513f781eda887a71ef170e0d668846"
     }
   ],
   "passed": true,
@@ -110,7 +110,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_adb_device_online_for_native_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
