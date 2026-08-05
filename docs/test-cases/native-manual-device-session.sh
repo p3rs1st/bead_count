@@ -184,6 +184,21 @@ print_plan() {
   echo '  8. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.'
   echo "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
   echo
+  echo "Next recommended capture:"
+  echo '  Case: native-pattern-generated-grid'
+  echo '  Label: busy'
+  echo '  Queue command: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence'
+  echo '  Filtered dry run: CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy bash docs/test-cases/native-manual-capture-commands.sh'
+  echo '  Filtered preflight: CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
+  echo '  Filtered interactive capture: CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh'
+  echo '  Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt'
+  echo '  Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt'
+  echo '  Completed candidate: docs/test-cases/manual-native-results.completed-candidate.json'
+  echo '  Result-entry status: stale_app_source_evidence_needs_recapture'
+  echo '  Candidate checks: blocked_missing_evidence_files'
+  echo '  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.'
+  echo "  Keep the same case and label across dry run, preflight, and interactive capture."
+  echo
   echo "Phases:"
   echo "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"

@@ -274,6 +274,7 @@ const assertions = [
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints a concise connected-device quick start before dense case handoff details",
+  "generated session shell prints a next recommended capture summary before dense case handoff details",
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
@@ -509,6 +510,39 @@ const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCas
   readinessCommand: manualCase.readinessCommand,
   applyCommand: manualCase.applyCommand,
 }));
+assert(resultEntryCaseSummaries.length > 0, "session script requires at least one native/manual result-entry case");
+assert(capturePhase.cases.length > 0, "session script requires at least one native/manual capture case");
+const nextRecommendedResultEntryCase = resultEntryCaseSummaries[0];
+const nextRecommendedCaptureCase = capturePhase.cases[0];
+assert.equal(
+  nextRecommendedResultEntryCase.id,
+  nextRecommendedCaptureCase.id,
+  "session script next recommended capture case must preserve the first capture phase case",
+);
+assert.equal(
+  nextRecommendedResultEntryCase.nextCaptureCommand,
+  nextRecommendedCaptureCase.nextCaptureCommand,
+  "session script next recommended capture command must match the capture phase",
+);
+const nextCaptureLabelMatch = /\bCAPTURE_LABEL=([^\s]+)/.exec(nextRecommendedResultEntryCase.nextCaptureCommand);
+assert(nextCaptureLabelMatch, "session script next recommended capture command must include CAPTURE_LABEL");
+const nextCaptureLabel = nextCaptureLabelMatch[1];
+const expandCaptureFilterCommand = (command: string) =>
+  command.replace("<case-id>", nextRecommendedResultEntryCase.id).replace("<label>", nextCaptureLabel);
+const nextRecommendedCapture = {
+  caseId: nextRecommendedResultEntryCase.id,
+  captureLabel: nextCaptureLabel,
+  nextCaptureCommand: nextRecommendedResultEntryCase.nextCaptureCommand,
+  filteredDryRunCommand: expandCaptureFilterCommand(captureFilterConsistency.dryRunCommand),
+  filteredPreflightCommand: expandCaptureFilterCommand(captureFilterConsistency.executionPreflightCommand),
+  filteredInteractiveCommand: expandCaptureFilterCommand(captureFilterConsistency.interactiveExecutionCommand),
+  notesTemplate: nextRecommendedResultEntryCase.notesTemplate,
+  canonicalNotesFile: nextRecommendedResultEntryCase.canonicalNotesFile,
+  suggestedCandidateFile: nextRecommendedResultEntryCase.suggestedCandidateFile,
+  readyForResultEntry: nextRecommendedResultEntryCase.readyForResultEntry,
+  candidateCheckStatus: nextRecommendedResultEntryCase.candidateCheckStatus,
+  candidateCheckBlockedReason: nextRecommendedResultEntryCase.candidateCheckBlockedReason,
+} as const;
 const notesCompletionGuardrailByCaseId = new Map(
   resultEntryChecklistReport.cases.map((manualCase) => [manualCase.id, manualCase.notesCompletionGuardrail]),
 );
@@ -795,6 +829,21 @@ const sessionLines = [
   `  echo ${shellQuote(`  8. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`)}`,
   "  echo \"  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.\"",
   "  echo",
+  "  echo \"Next recommended capture:\"",
+  `  echo ${shellQuote(`  Case: ${nextRecommendedCapture.caseId}`)}`,
+  `  echo ${shellQuote(`  Label: ${nextRecommendedCapture.captureLabel}`)}`,
+  `  echo ${shellQuote(`  Queue command: ${nextRecommendedCapture.nextCaptureCommand}`)}`,
+  `  echo ${shellQuote(`  Filtered dry run: ${nextRecommendedCapture.filteredDryRunCommand}`)}`,
+  `  echo ${shellQuote(`  Filtered preflight: ${nextRecommendedCapture.filteredPreflightCommand}`)}`,
+  `  echo ${shellQuote(`  Filtered interactive capture: ${nextRecommendedCapture.filteredInteractiveCommand}`)}`,
+  `  echo ${shellQuote(`  Canonical notes: ${nextRecommendedCapture.canonicalNotesFile}`)}`,
+  `  echo ${shellQuote(`  Notes template: ${nextRecommendedCapture.notesTemplate}`)}`,
+  `  echo ${shellQuote(`  Completed candidate: ${nextRecommendedCapture.suggestedCandidateFile}`)}`,
+  `  echo ${shellQuote(`  Result-entry status: ${nextRecommendedCapture.readyForResultEntry}`)}`,
+  `  echo ${shellQuote(`  Candidate checks: ${nextRecommendedCapture.candidateCheckStatus}`)}`,
+  `  echo ${shellQuote(`  Candidate blocked reason: ${nextRecommendedCapture.candidateCheckBlockedReason}`)}`,
+  "  echo \"  Keep the same case and label across dry run, preflight, and interactive capture.\"",
+  "  echo",
   "  echo \"Phases:\"",
   "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
@@ -1002,6 +1051,20 @@ assert(
       `  8. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`,
     ) &&
     dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
+    dryRun.stdout.includes("Next recommended capture:") &&
+    dryRun.stdout.includes(`  Case: ${nextRecommendedCapture.caseId}`) &&
+    dryRun.stdout.includes(`  Label: ${nextRecommendedCapture.captureLabel}`) &&
+    dryRun.stdout.includes(`  Queue command: ${nextRecommendedCapture.nextCaptureCommand}`) &&
+    dryRun.stdout.includes(`  Filtered dry run: ${nextRecommendedCapture.filteredDryRunCommand}`) &&
+    dryRun.stdout.includes(`  Filtered preflight: ${nextRecommendedCapture.filteredPreflightCommand}`) &&
+    dryRun.stdout.includes(`  Filtered interactive capture: ${nextRecommendedCapture.filteredInteractiveCommand}`) &&
+    dryRun.stdout.includes(`  Canonical notes: ${nextRecommendedCapture.canonicalNotesFile}`) &&
+    dryRun.stdout.includes(`  Notes template: ${nextRecommendedCapture.notesTemplate}`) &&
+    dryRun.stdout.includes(`  Completed candidate: ${nextRecommendedCapture.suggestedCandidateFile}`) &&
+    dryRun.stdout.includes(`  Result-entry status: ${nextRecommendedCapture.readyForResultEntry}`) &&
+    dryRun.stdout.includes(`  Candidate checks: ${nextRecommendedCapture.candidateCheckStatus}`) &&
+    dryRun.stdout.includes(`  Candidate blocked reason: ${nextRecommendedCapture.candidateCheckBlockedReason}`) &&
+    dryRun.stdout.includes("  Keep the same case and label across dry run, preflight, and interactive capture.") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     dryRun.stdout.includes(
@@ -1250,6 +1313,7 @@ const report = {
     candidateInitialization,
     captureFilterConsistency,
     staleSourceOnlyCapture,
+    nextRecommendedCapture,
   },
   deviceReadinessSummary,
   resultEntrySummary,

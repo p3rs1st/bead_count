@@ -86,6 +86,8 @@ type NextActionsReport = {
       phase: "capture-evidence";
       cases: Array<{
         id: string;
+        nextCaptureCommand: string;
+        notesTemplate: string;
         readyForResultEntry: string;
         candidateCheckStatus: string;
         candidateBlockedWhileCaseReports: string;
@@ -128,6 +130,20 @@ type SessionScriptReport = {
       algorithm: "sha256";
       value: string;
       files: string[];
+    };
+    nextRecommendedCapture: {
+      caseId: string;
+      captureLabel: string;
+      nextCaptureCommand: string;
+      filteredDryRunCommand: string;
+      filteredPreflightCommand: string;
+      filteredInteractiveCommand: string;
+      notesTemplate: string;
+      canonicalNotesFile: string;
+      suggestedCandidateFile: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateCheckBlockedReason: string;
     };
   };
   commandSummary: {
@@ -367,6 +383,7 @@ const assertions = [
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
+  "device session preflight mirrors the next recommended capture summary from the generated session plan",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight verifies the manual plan report app source fingerprint matches current app source before device execution",
@@ -565,6 +582,41 @@ assert.equal(
   "session preflight result-entry default candidate state must match clean-state report",
 );
 assert.equal(sessionScriptReport.script.file, "docs/test-cases/native-manual-device-session.sh");
+const firstCaptureCase = nextActionsReport.recommendedSequence[2].cases[0];
+assert(firstCaptureCase, "session preflight requires at least one capture case");
+const firstCaptureLabelMatch = /\bCAPTURE_LABEL=([^\s]+)/.exec(firstCaptureCase.nextCaptureCommand);
+assert(firstCaptureLabelMatch, "session preflight requires the first capture command to include CAPTURE_LABEL");
+const firstCaptureLabel = firstCaptureLabelMatch[1];
+assert.deepEqual(
+  sessionScriptReport.script.nextRecommendedCapture,
+  {
+    caseId: firstCaptureCase.id,
+    captureLabel: firstCaptureLabel,
+    nextCaptureCommand: firstCaptureCase.nextCaptureCommand,
+    filteredDryRunCommand: nextActionsReport.recommendedSession.captureFilterConsistency.dryRunCommand
+      .replace("<case-id>", firstCaptureCase.id)
+      .replace("<label>", firstCaptureLabel),
+    filteredPreflightCommand: nextActionsReport.recommendedSession.captureFilterConsistency.executionPreflightCommand
+      .replace("<case-id>", firstCaptureCase.id)
+      .replace("<label>", firstCaptureLabel),
+    filteredInteractiveCommand: nextActionsReport.recommendedSession.captureFilterConsistency.interactiveExecutionCommand
+      .replace("<case-id>", firstCaptureCase.id)
+      .replace("<label>", firstCaptureLabel),
+    notesTemplate: firstCaptureCase.notesTemplate,
+    canonicalNotesFile: firstCaptureCase.canonicalNotesFile,
+    suggestedCandidateFile: "docs/test-cases/manual-native-results.completed-candidate.json",
+    readyForResultEntry: firstCaptureCase.readyForResultEntry,
+    candidateCheckStatus: firstCaptureCase.candidateCheckStatus,
+    candidateCheckBlockedReason: firstCaptureCase.candidateCheckBlockedReason,
+  },
+  "session preflight requires the session script next recommended capture summary to mirror next-actions",
+);
+assert(
+  sessionScriptReport.script.nextRecommendedCapture.filteredDryRunCommand.includes("CAPTURE_CASE_ID=") &&
+    sessionScriptReport.script.nextRecommendedCapture.filteredPreflightCommand.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
+    sessionScriptReport.script.nextRecommendedCapture.filteredInteractiveCommand.includes("RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"),
+  "session preflight requires next recommended capture commands to cover dry run, preflight, and interactive capture",
+);
 assert.deepEqual(
   nextActionsReport.recommendedSession.helper,
   {

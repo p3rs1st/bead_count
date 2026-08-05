@@ -1905,6 +1905,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints a concise connected-device quick start before dense case handoff details",
+  "generated session shell prints a next recommended capture summary before dense case handoff details",
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
@@ -1937,6 +1938,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
+  "device session preflight mirrors the next recommended capture summary from the generated session plan",
   "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
   "device session preflight verifies bootstrapped adb is runnable before device execution",
   "device session preflight verifies the manual plan report app source fingerprint matches current app source before device execution",
@@ -6532,6 +6534,20 @@ const nativeManualSessionScriptReport = JSON.parse(
       algorithm: "sha256";
       value: string;
       files: string[];
+    };
+    nextRecommendedCapture: {
+      caseId: string;
+      captureLabel: string;
+      nextCaptureCommand: string;
+      filteredDryRunCommand: string;
+      filteredPreflightCommand: string;
+      filteredInteractiveCommand: string;
+      notesTemplate: string;
+      canonicalNotesFile: string;
+      suggestedCandidateFile: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateCheckBlockedReason: string;
     };
   };
   commandSummary: {
@@ -14104,6 +14120,33 @@ assert.deepEqual(
   })),
   "native manual session script result-entry case summaries must mirror the result-entry checklist report",
 );
+const expectedNextRecommendedCaptureCase = nativeManualNextActionsReport.recommendedSequence[2].cases[0];
+assert(expectedNextRecommendedCaptureCase, "native manual session script requires a next recommended capture case");
+const expectedNextRecommendedCapture = {
+  caseId: expectedNextRecommendedCaptureCase.id,
+  captureLabel: expectedNextRecommendedCaptureCase.nextCaptureLabel,
+  nextCaptureCommand: expectedNextRecommendedCaptureCase.nextCaptureCommand,
+  filteredDryRunCommand: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.dryRunCommand
+    .replace("<case-id>", expectedNextRecommendedCaptureCase.id)
+    .replace("<label>", expectedNextRecommendedCaptureCase.nextCaptureLabel),
+  filteredPreflightCommand: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.executionPreflightCommand
+    .replace("<case-id>", expectedNextRecommendedCaptureCase.id)
+    .replace("<label>", expectedNextRecommendedCaptureCase.nextCaptureLabel),
+  filteredInteractiveCommand: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency.interactiveExecutionCommand
+    .replace("<case-id>", expectedNextRecommendedCaptureCase.id)
+    .replace("<label>", expectedNextRecommendedCaptureCase.nextCaptureLabel),
+  notesTemplate: expectedNextRecommendedCaptureCase.notesTemplate,
+  canonicalNotesFile: expectedNextRecommendedCaptureCase.canonicalNotesFile,
+  suggestedCandidateFile: nativeManualNextActionsReport.recommendedSequence[3].defaultCandidate,
+  readyForResultEntry: expectedNextRecommendedCaptureCase.readyForResultEntry,
+  candidateCheckStatus: expectedNextRecommendedCaptureCase.candidateCheckStatus,
+  candidateCheckBlockedReason: expectedNextRecommendedCaptureCase.candidateCheckBlockedReason,
+};
+assert.deepEqual(
+  nativeManualSessionScriptReport.script.nextRecommendedCapture,
+  expectedNextRecommendedCapture,
+  "native manual session script next recommended capture summary must mirror next-actions",
+);
 assert.deepEqual(
   nativeManualSessionScriptReport.dryRunChecks.map((check) => ({ name: check.name, exitCode: check.exitCode })),
   [
@@ -14152,6 +14195,17 @@ assert(
     nativeManualSessionScript.includes(
       `Result-entry missing capture artifacts: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount}`,
     ) &&
+    nativeManualSessionScript.includes("Next recommended capture:") &&
+    nativeManualSessionScript.includes(`Case: ${expectedNextRecommendedCapture.caseId}`) &&
+    nativeManualSessionScript.includes(`Label: ${expectedNextRecommendedCapture.captureLabel}`) &&
+    nativeManualSessionScript.includes(`Queue command: ${expectedNextRecommendedCapture.nextCaptureCommand}`) &&
+    nativeManualSessionScript.includes(`Filtered dry run: ${expectedNextRecommendedCapture.filteredDryRunCommand}`) &&
+    nativeManualSessionScript.includes(`Filtered preflight: ${expectedNextRecommendedCapture.filteredPreflightCommand}`) &&
+    nativeManualSessionScript.includes(
+      `Filtered interactive capture: ${expectedNextRecommendedCapture.filteredInteractiveCommand}`,
+    ) &&
+    nativeManualSessionScript.includes(`Completed candidate: ${expectedNextRecommendedCapture.suggestedCandidateFile}`) &&
+    nativeManualSessionScript.includes("Keep the same case and label across dry run, preflight, and interactive capture.") &&
     nativeManualSessionScript.includes("Result-entry case handoff:") &&
     nativeManualSessionScriptReport.resultEntryCaseSummaries.every(
       (manualCase) =>
@@ -14232,6 +14286,25 @@ assert(
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Result-entry missing capture artifacts: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes("Next recommended capture:") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(`  Case: ${expectedNextRecommendedCapture.caseId}`) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(`  Label: ${expectedNextRecommendedCapture.captureLabel}`) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(`  Queue command: ${expectedNextRecommendedCapture.nextCaptureCommand}`) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `  Filtered dry run: ${expectedNextRecommendedCapture.filteredDryRunCommand}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `  Filtered preflight: ${expectedNextRecommendedCapture.filteredPreflightCommand}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `  Filtered interactive capture: ${expectedNextRecommendedCapture.filteredInteractiveCommand}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `  Completed candidate: ${expectedNextRecommendedCapture.suggestedCandidateFile}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      "  Keep the same case and label across dry run, preflight, and interactive capture.",
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry case handoff:") &&
     nativeManualSessionScriptReport.resultEntryCaseSummaries.every(

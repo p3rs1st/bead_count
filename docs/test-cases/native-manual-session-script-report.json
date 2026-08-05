@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:06:49.251Z",
+  "generatedAt": "2026-08-05T22:19:40.236Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "08a0286ed964aa0448df6389f1b165e7e4ba4046392c7528f6de6c7bfd4d7a87"
+      "sha256": "0e57b59c1b5f3c42a986eef49d1c8ac2303112e6adb74a1fe620504a2d8002d6"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "aa0d5f0efd0c3d858f29b09a98a7f2cab3e111acfe363adc47681938c53d195f"
+      "sha256": "86227d0e835406aa09c01fc0e8fb8edcd3237cf27fa4c8dd5395db61cf398018"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d74e4ac77f62f7369ee150233251e046b16681c2824dd21bff94c1309d903e51"
+      "sha256": "504673afed7a6b994e38d2b8c4b8c301803191e3a06406ad433be915d16e9081"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a4e56d08788a82dc9230f64eef35428a2610d43ae57d01628f0f98fc6e4f223c"
+      "sha256": "746d7de18c92fcd6a249cd7f49afb33da1ba71f5b6aa4cc467b67fcba30b0d91"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "7b4f33edab5dd80b6fca85d350bd30e6b8971c7c67889cc12259cbdfa1a5caad"
+      "sha256": "ac4a8da3b2c828498203ed81c4a721d0e3e5fdb7643d7027d940743a5f0fcdc7"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "c0c94fa06ea2db064a746e682f0d752a01d464bb3587eb9399dc2277f020a104",
-    "lineCount": 476,
+    "sha256": "bb1ae388b163276d722f64f25ea4d7030b597a62363a74756cf5eb348f28517a",
+    "lineCount": 491,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -155,6 +155,20 @@
       "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+    },
+    "nextRecommendedCapture": {
+      "caseId": "native-pattern-generated-grid",
+      "captureLabel": "busy",
+      "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "filteredDryRunCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy bash docs/test-cases/native-manual-capture-commands.sh",
+      "filteredPreflightCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
     }
   },
   "deviceReadinessSummary": {
@@ -446,6 +460,20 @@
     "  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  8. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.",
     "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
+    "Next recommended capture:",
+    "  Case: native-pattern-generated-grid",
+    "  Label: busy",
+    "  Queue command: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+    "  Filtered dry run: CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy bash docs/test-cases/native-manual-capture-commands.sh",
+    "  Filtered preflight: CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "  Filtered interactive capture: CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "  Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+    "  Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+    "  Completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+    "  Result-entry status: stale_app_source_evidence_needs_recapture",
+    "  Candidate checks: blocked_missing_evidence_files",
+    "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+    "  Keep the same case and label across dry run, preflight, and interactive capture.",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -908,6 +936,7 @@
     "generated session shell prints the result-entry checklist command and artifacts before finalization",
     "generated session shell prints result-entry checklist prompt counts in plan mode",
     "generated session shell prints a concise connected-device quick start before dense case handoff details",
+    "generated session shell prints a next recommended capture summary before dense case handoff details",
     "generated session shell prints every case result-entry handoff in plan mode",
     "generated session shell prints every case completion blocker coverage in plan mode",
     "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",

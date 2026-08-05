@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:06:53.412Z",
+  "generatedAt": "2026-08-05T22:19:44.374Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "c11f62dca4520bde493ffa43814a81913c7f2d1f4e82702e2312dbf045146ddf"
+      "sha256": "830652e7280a6d47f0e0444066c9b226bd3aa295c2ed91e67c3d8db1fb5d6e6c"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "aa0d5f0efd0c3d858f29b09a98a7f2cab3e111acfe363adc47681938c53d195f"
+      "sha256": "86227d0e835406aa09c01fc0e8fb8edcd3237cf27fa4c8dd5395db61cf398018"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "c0c94fa06ea2db064a746e682f0d752a01d464bb3587eb9399dc2277f020a104"
+      "sha256": "bb1ae388b163276d722f64f25ea4d7030b597a62363a74756cf5eb348f28517a"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "358249ff6582605b8534fbbcf5aa74ac8f4f7cc8c7d00ffc3ce0e216583bb8d2"
+      "sha256": "11b087dcb67e54d5fd1a820670081ca86e163997ec50af8e570b369f14dce212"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d74e4ac77f62f7369ee150233251e046b16681c2824dd21bff94c1309d903e51"
+      "sha256": "504673afed7a6b994e38d2b8c4b8c301803191e3a06406ad433be915d16e9081"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a4e56d08788a82dc9230f64eef35428a2610d43ae57d01628f0f98fc6e4f223c"
+      "sha256": "746d7de18c92fcd6a249cd7f49afb33da1ba71f5b6aa4cc467b67fcba30b0d91"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b2c38e371eae75c392e3c544e11ea41cc5fbdd26d7a0da46f1890545cef636fa"
+      "sha256": "db809fb171dfa18f00312be0fa864e649db7387b0a58a23dc2272af472075430"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "9962d3efbedaee5710806b93b41ab4994d6c68b7b2f8bb2d3832c6ace7f75942"
+      "sha256": "2ebfa960c6e0ae7e157f60ae68e580435d076ce7be4627bc4f9ddbf4804a340c"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "d93df90749be9f48a346412ff8ed24507585bf35bea525a0da7edfba9fdaef4e"
+      "sha256": "a885ca44db63d519573075c7700da106ced6fbd38d76de8bbe9b1ca1a196ebb7"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "a8734f48b310d2a0186e02161ce257cd40b050366a405b6feb943dd660084275"
+      "sha256": "113d12f3374a38ee646ced4a8322d9312ee42d0a0b08cf4816405ccde99d35e5"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "30e15ba12646b9ac49592f9215bd76461d78c23aca091e5164b380f7b2e95ba8"
+      "sha256": "3e4a297f0bd0f06df01062815606fc981a44beccc056ec9685d065f6dff4b68c"
     }
   ],
   "passed": true,
@@ -647,8 +647,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "c0c94fa06ea2db064a746e682f0d752a01d464bb3587eb9399dc2277f020a104",
-      "lineCount": 476,
+      "sha256": "bb1ae388b163276d722f64f25ea4d7030b597a62363a74756cf5eb348f28517a",
+      "lineCount": 491,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -798,6 +798,7 @@
     "device session preflight requires session parser negative checks before device execution",
     "device session preflight verifies the APK and local fixture inputs exist before device execution",
     "device session preflight mirrors the recommended phase-gated session commands from next actions",
+    "device session preflight mirrors the next recommended capture summary from the generated session plan",
     "device session preflight verifies generated session and capture helpers bootstrap Android SDK platform-tools",
     "device session preflight verifies bootstrapped adb is runnable before device execution",
     "device session preflight verifies the manual plan report app source fingerprint matches current app source before device execution",
