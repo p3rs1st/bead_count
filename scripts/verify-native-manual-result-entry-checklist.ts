@@ -297,6 +297,10 @@ const expectedRequiredFieldsToUpdate = [
   "requiredOutcomeNotes",
   "observations",
 ] as const;
+const EXPECTED_LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
+const EXPECTED_DRAFT_SOURCE_FILE = "docs/test-cases/manual-native-results.device-draft.json";
+const EXPECTED_CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
+const EXPECTED_COMPLETED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
 const assertions = [
   "result entry checklist preserves the native/manual case order from the execution queue",
   "every result entry maps to one pending candidate skeleton result",
@@ -476,6 +480,37 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   assert(/\bTODO\b/.test(skeletonResult.executedAt), `${manualCase.id} skeleton execution timestamp must keep TODO guidance`);
   assert(/\bTODO\b/.test(skeletonResult.environment), `${manualCase.id} skeleton environment must keep TODO guidance`);
   assert.equal(manualCase.resultEntry.statusWhenComplete, "passed", `${manualCase.id} completed result status must be passed`);
+  assert.equal(
+    manualCase.resultEntry.liveResultFile,
+    EXPECTED_LIVE_RESULT_FILE,
+    `${manualCase.id} live result file must stay on the canonical manual results path`,
+  );
+  assert.equal(
+    manualCase.resultEntry.draftSourceFile,
+    EXPECTED_DRAFT_SOURCE_FILE,
+    `${manualCase.id} draft source file must stay on the device draft path`,
+  );
+  assert.equal(
+    manualCase.resultEntry.candidateSkeletonFile,
+    EXPECTED_CANDIDATE_SKELETON_FILE,
+    `${manualCase.id} candidate skeleton file must stay on the skeleton path`,
+  );
+  assert.equal(
+    manualCase.resultEntry.suggestedCandidateFile,
+    EXPECTED_COMPLETED_CANDIDATE_FILE,
+    `${manualCase.id} suggested candidate file must stay on the completed-candidate path`,
+  );
+  assert.notEqual(
+    manualCase.resultEntry.canonicalNotesFile,
+    manualCase.notesTemplate,
+    `${manualCase.id} canonical notes file must not be the notes template`,
+  );
+  assert(
+    manualCase.notesTemplate.endsWith("-notes.template.txt") &&
+      manualCase.resultEntry.canonicalNotesFile.endsWith("-notes.txt") &&
+      !manualCase.resultEntry.canonicalNotesFile.endsWith(".template.txt"),
+    `${manualCase.id} notes files must distinguish template input from completed canonical notes`,
+  );
   assert.deepEqual(
     manualCase.resultEntry.requiredFieldsToUpdate,
     [...expectedRequiredFieldsToUpdate],
@@ -507,6 +542,10 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   assert(
     manualCase.resultEntry.evidenceToList.includes(manualCase.resultEntry.canonicalNotesFile),
     `${manualCase.id} result entry evidence must include canonical notes`,
+  );
+  assert(
+    !manualCase.resultEntry.evidenceToList.includes(manualCase.notesTemplate),
+    `${manualCase.id} result entry evidence must not list the notes template as completion evidence`,
   );
   assert(
     manualCase.resultEntry.queueArtifactEvidence.every((artifact) => manualCase.resultEntry.evidenceToList.includes(artifact)),
@@ -636,6 +675,23 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     manualCase.resultEntry.queueArtifactEvidence,
     `${manualCase.id} result-entry capture manifest rows must cover every queue artifact evidence path`,
   );
+  const notesCompletionGuardrail = {
+    templateFile: manualCase.notesTemplate,
+    canonicalNotesFile: manualCase.resultEntry.canonicalNotesFile,
+    candidateEvidenceUsesCanonicalNotes: manualCase.resultEntry.evidenceToList.includes(manualCase.resultEntry.canonicalNotesFile),
+    candidateEvidenceUsesTemplate: manualCase.resultEntry.evidenceToList.includes(manualCase.notesTemplate),
+    rule: `Copy ${manualCase.notesTemplate} to ${manualCase.resultEntry.canonicalNotesFile} after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.`,
+  };
+  assert.equal(
+    notesCompletionGuardrail.candidateEvidenceUsesCanonicalNotes,
+    true,
+    `${manualCase.id} notes guardrail must require canonical notes in candidate evidence`,
+  );
+  assert.equal(
+    notesCompletionGuardrail.candidateEvidenceUsesTemplate,
+    false,
+    `${manualCase.id} notes guardrail must keep the notes template out of candidate evidence`,
+  );
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -656,6 +712,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     queueArtifactEvidenceCount: manualCase.resultEntry.queueArtifactEvidence.length,
     canonicalNotesFile: manualCase.resultEntry.canonicalNotesFile,
     notesTemplate: manualCase.notesTemplate,
+    notesCompletionGuardrail,
     nextCaptureCommand: manualCase.nextCaptureCommand,
     captureCommands: manualCase.allCaptureCommands,
     candidateCheckStatus,
@@ -740,14 +797,10 @@ assert.equal(
 );
 
 const candidateFlow = {
-  liveResultFile: cases[0]?.evidenceToList.length ? queueReport.caseQueue[0].resultEntry.liveResultFile : "docs/test-cases/manual-native-results.json",
-  draftSourceFile: queueReport.caseQueue[0]?.resultEntry.draftSourceFile ?? "docs/test-cases/manual-native-results.device-draft.json",
-  candidateSkeletonFile:
-    queueReport.caseQueue[0]?.resultEntry.candidateSkeletonFile ??
-    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-  suggestedCandidateFile:
-    queueReport.caseQueue[0]?.resultEntry.suggestedCandidateFile ??
-    "docs/test-cases/manual-native-results.completed-candidate.json",
+  liveResultFile: cases[0]?.evidenceToList.length ? queueReport.caseQueue[0].resultEntry.liveResultFile : EXPECTED_LIVE_RESULT_FILE,
+  draftSourceFile: queueReport.caseQueue[0]?.resultEntry.draftSourceFile ?? EXPECTED_DRAFT_SOURCE_FILE,
+  candidateSkeletonFile: queueReport.caseQueue[0]?.resultEntry.candidateSkeletonFile ?? EXPECTED_CANDIDATE_SKELETON_FILE,
+  suggestedCandidateFile: queueReport.caseQueue[0]?.resultEntry.suggestedCandidateFile ?? EXPECTED_COMPLETED_CANDIDATE_FILE,
   defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
   candidateCheckStatus: "blocked_missing_evidence_files",
   candidateCheckBlockedReason:
@@ -773,13 +826,13 @@ const candidateFlow = {
   requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
   initializationCommand:
     queueReport.caseQueue[0]?.resultEntry.initializationCommand ??
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    `MANUAL_NATIVE_RESULTS_PATH=${EXPECTED_COMPLETED_CANDIDATE_FILE} npm run test:native-result-candidate-init`,
   readinessCommand:
     queueReport.caseQueue[0]?.resultEntry.readinessCommand ??
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    `MANUAL_NATIVE_RESULTS_PATH=${EXPECTED_COMPLETED_CANDIDATE_FILE} npm run test:native-result-readiness`,
   applyCommand:
     queueReport.caseQueue[0]?.resultEntry.applyCommand ??
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    `MANUAL_NATIVE_RESULTS_PATH=${EXPECTED_COMPLETED_CANDIDATE_FILE} npm run test:native-result-apply`,
 };
 assertPackageScripts(
   "candidate flow",
@@ -824,6 +877,18 @@ assert(
         requirement.includes("manual-native-plan-report.json"),
     ),
   "candidate flow summary requirements must cover tester, environment, execution-window, and app source fingerprint traceability",
+);
+assert.equal(candidateFlow.liveResultFile, EXPECTED_LIVE_RESULT_FILE, "candidate flow live result path must be canonical");
+assert.equal(candidateFlow.draftSourceFile, EXPECTED_DRAFT_SOURCE_FILE, "candidate flow draft source path must be canonical");
+assert.equal(
+  candidateFlow.candidateSkeletonFile,
+  EXPECTED_CANDIDATE_SKELETON_FILE,
+  "candidate flow skeleton path must be canonical",
+);
+assert.equal(
+  candidateFlow.suggestedCandidateFile,
+  EXPECTED_COMPLETED_CANDIDATE_FILE,
+  "candidate flow suggested candidate path must be canonical",
 );
 
 const caseNextStepSummary = {
@@ -1101,6 +1166,9 @@ const markdownLines = [
     `Next capture: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
     `Canonical notes: \`${manualCase.canonicalNotesFile}\``,
+    `Notes replacement rule: ${manualCase.notesCompletionGuardrail.rule}`,
+    `Candidate evidence uses canonical notes: ${manualCase.notesCompletionGuardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`,
+    `Candidate evidence uses notes template: ${manualCase.notesCompletionGuardrail.candidateEvidenceUsesTemplate ? "yes" : "no"}`,
     `Candidate checks now: \`${manualCase.candidateCheckStatus}\``,
     `Candidate checks blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
     `Candidate checks blocked reason: ${manualCase.candidateCheckBlockedReason}`,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T19:06:57.849Z",
+  "generatedAt": "2026-08-05T19:21:41.790Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "1b9ee519c3747b9405823e54b3b694101e7645aa9c7d8bd35c0b30a533cfad71"
+      "sha256": "65a98dd0815b4d0ff28810f1595d957b88e8b82cb14e6238b88a76a727239a95"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e3dfd2b9bd0e2a4bb9c76c6b77c969ccb9335bd4b8fe796f7f2bdaa567eea75b"
+      "sha256": "2336d72210875c0a617640206df02d06e5abd239c05d7b245bdad72b24361056"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "400584b86d6dbc269df1e12025ddedd49e95bd6d1a051d0601983828fd25385e"
+      "sha256": "0f9c86d95ca6858cef30646f088694e2cbe56fad610b99be29c1d01cfe395542"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d442e6fd46708eed67e267871eb8ff422bde42c6ef63d592d2ecda308aa72f29"
+      "sha256": "2d4aff0a9b4c558cdf25a81d55205feb0d92fb838eb8dd7a70a2185a86721c57"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,15 +47,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "849f7df2bb610bf1a5ccc38931e9a3c87658ec995da30216183d0b3d33316058"
+      "sha256": "30b8f373aa15c6599cba01585de57a2bd31708ac246e9f427b112c5950ea9c6a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "b4634e9047f5546559546f3b7515b971ba43bf2aae54c3ebfbc670ad4eaff582"
+      "sha256": "380e4544be81753a330738214ab59dc7dd298cf72d216ab440c62ad6a8a44b1b"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "63cf6bd097d6720a28cb084ff30d55e7a58ba8b005f350ba7afb1a5226911d82"
+      "sha256": "35c80d5ee2db7492eb714d0ac2ed64784521904430c2b9dcf66a1382bd78208d"
     }
   ],
   "passed": true,
@@ -705,6 +705,13 @@
       "queueArtifactEvidenceCount": 14,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -896,6 +903,13 @@
       "queueArtifactEvidenceCount": 14,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -1086,6 +1100,13 @@
       "queueArtifactEvidenceCount": 28,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1380,6 +1401,13 @@
       "queueArtifactEvidenceCount": 63,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1926,6 +1954,13 @@
       "queueArtifactEvidenceCount": 28,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -2212,6 +2247,13 @@
       "queueArtifactEvidenceCount": 24,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -2464,6 +2506,13 @@
       "queueArtifactEvidenceCount": 28,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -2749,6 +2798,13 @@
       "queueArtifactEvidenceCount": 21,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "notesCompletionGuardrail": {
+        "templateFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "candidateEvidenceUsesCanonicalNotes": true,
+        "candidateEvidenceUsesTemplate": false,
+        "rule": "Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence."
+      },
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "captureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",

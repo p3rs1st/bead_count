@@ -275,6 +275,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.
@@ -393,6 +396,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
@@ -511,6 +517,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
@@ -674,6 +683,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.
@@ -944,6 +956,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.
@@ -1099,6 +1114,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.
@@ -1243,6 +1261,9 @@ Ready for result entry now: `missing_evidence_files`
 Next capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.
@@ -1397,6 +1418,9 @@ Ready for result entry now: `stale_app_source_evidence_needs_recapture`
 Next capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.
