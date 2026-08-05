@@ -1065,7 +1065,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 
 ## Capture Evidence Manifest
 
-Each capture command below lists the evidence files the helper should create. Use this to check the device evidence directory before editing `manual-native-results.json`.
+Each capture command below lists the evidence files the helper should create. Use this to check the device evidence directory before completing `docs/test-cases/manual-native-results.completed-candidate.json`.
 
 ### native-pattern-generated-grid
 
@@ -2025,5 +2025,5 @@ npm run test:completion-audit
 git diff --check
 ```
 
-Completion stays blocked until every required native/manual case is executed on a real device or stable simulator, recorded in `manual-native-results.json`, accepted by the readiness/apply helpers, and confirmed by `npm run test:completion-audit`.
+Completion stays blocked until every required native/manual case is executed on a real device or stable simulator, recorded in the completed candidate, accepted by readiness, written to `manual-native-results.json` by the apply helper, and confirmed by `npm run test:completion-audit`.
 

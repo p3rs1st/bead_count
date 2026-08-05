@@ -1058,7 +1058,7 @@ const checklistLines = [
   "",
   "## Capture Evidence Manifest",
   "",
-  "Each capture command below lists the evidence files the helper should create. Use this to check the device evidence directory before editing `manual-native-results.json`.",
+  `Each capture command below lists the evidence files the helper should create. Use this to check the device evidence directory before completing \`${SUGGESTED_CANDIDATE_FILE}\`.`,
   "",
   ...caseQueue.flatMap((manualCase) => [
     `### ${manualCase.id}`,
@@ -1132,7 +1132,7 @@ const checklistLines = [
   "",
   ...buildCommandBlock(finalizationCommands),
   "",
-  "Completion stays blocked until every required native/manual case is executed on a real device or stable simulator, recorded in `manual-native-results.json`, accepted by the readiness/apply helpers, and confirmed by `npm run test:completion-audit`.",
+  "Completion stays blocked until every required native/manual case is executed on a real device or stable simulator, recorded in the completed candidate, accepted by readiness, written to `manual-native-results.json` by the apply helper, and confirmed by `npm run test:completion-audit`.",
   "",
 ];
 const checklistText = `${checklistLines.join("\n")}\n`;
@@ -1217,6 +1217,12 @@ assert(
 assert(
   checklistText.includes(`Native rerun gate reason: ${report.rerunGate.reason}`),
   "native/manual execution queue checklist must print native rerun gate reason",
+);
+assert(
+  checklistText.includes(`before completing \`${SUGGESTED_CANDIDATE_FILE}\``) &&
+    !checklistText.includes("before editing `manual-native-results.json`") &&
+    checklistText.includes("written to `manual-native-results.json` by the apply helper"),
+  "native/manual execution queue checklist must route result entry through the completed candidate and apply helper",
 );
 for (const signal of report.rerunGate.acceptableNewSignals) {
   assert(
