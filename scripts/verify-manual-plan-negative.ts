@@ -264,7 +264,7 @@ const pngChunk = (type: string, data: Buffer) => {
   crc.writeUInt32BE(crc32(Buffer.concat([typeBytes, data])), 0);
   return Buffer.concat([length, typeBytes, data, crc]);
 };
-const writeTestPng = (filePath: string, flat: boolean) => {
+const buildTestPng = (flat: boolean) => {
   const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(8, 0);
@@ -284,7 +284,10 @@ const writeTestPng = (filePath: string, flat: boolean) => {
     return Buffer.concat([Buffer.from([0]), pixels]);
   });
   const idat = deflateSync(Buffer.concat(rows));
-  writeFileSync(filePath, Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", idat), pngChunk("IEND", Buffer.alloc(0))]));
+  return Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", idat), pngChunk("IEND", Buffer.alloc(0))]);
+};
+const writeTestPng = (filePath: string, flat: boolean) => {
+  writeFileSync(filePath, buildTestPng(flat));
 };
 const writeFlatPng = (filePath: string) => writeTestPng(filePath, true);
 const writeSubstantivePng = (filePath: string) => writeTestPng(filePath, false);
@@ -298,6 +301,7 @@ const makeRepoRelativeTempEvidence = (fileName: string, content: string | Buffer
 const createdBaseEvidencePaths: string[] = [];
 const createdTemporaryDeviceEvidencePaths: string[] = [];
 const createdTemporaryOutsideEvidencePaths: string[] = [];
+const originalTemporaryDeviceEvidence = new Map<string, Buffer | null>();
 const BASE_DEVICE_EVIDENCE_ABSOLUTE = {
   adbDevices: path.join(DEVICE_EVIDENCE_DIR, "adb-devices.txt"),
   deviceProps: path.join(DEVICE_EVIDENCE_DIR, "device-props.txt"),
@@ -314,6 +318,32 @@ const rememberBaseDeviceEvidence = (filePath: string) => {
 };
 const restoreBaseDeviceEvidence = () => {
   for (const [filePath, content] of originalBaseDeviceEvidence) {
+    if (content === null) {
+      rmSync(filePath, { force: true });
+    } else {
+      writeFileSync(filePath, content);
+    }
+  }
+};
+const rememberTemporaryDeviceEvidence = (filePath: string) => {
+  if (!originalTemporaryDeviceEvidence.has(filePath)) {
+    originalTemporaryDeviceEvidence.set(filePath, existsSync(filePath) ? readFileSync(filePath) : null);
+  }
+  createdTemporaryDeviceEvidencePaths.push(filePath);
+};
+const writeTemporaryDeviceEvidence = (filePath: string, content: string | Buffer) => {
+  rememberTemporaryDeviceEvidence(filePath);
+  writeFileSync(filePath, content);
+};
+const writeTemporaryDevicePng = (filePath: string, flat: boolean) => {
+  writeTemporaryDeviceEvidence(filePath, buildTestPng(flat));
+};
+const removeTemporaryDeviceEvidence = (filePath: string) => {
+  rememberTemporaryDeviceEvidence(filePath);
+  rmSync(filePath, { force: true });
+};
+const restoreTemporaryDeviceEvidence = () => {
+  for (const [filePath, content] of originalTemporaryDeviceEvidence) {
     if (content === null) {
       rmSync(filePath, { force: true });
     } else {
@@ -476,16 +506,14 @@ const makeCaptureProvenanceEvidenceFor = (
   serial = "emulator-5554",
 ) => {
   const provenancePath = captureProvenancePathFor(relativeArtifactPath);
-  writeFileSync(provenancePath, wrappedCaptureProvenanceEvidence(caseId, label, relativeArtifactPath, serial));
-  createdTemporaryDeviceEvidencePaths.push(provenancePath);
+  writeTemporaryDeviceEvidence(provenancePath, wrappedCaptureProvenanceEvidence(caseId, label, relativeArtifactPath, serial));
   return path.relative(process.cwd(), provenancePath);
 };
 const makeForegroundEvidenceFor = (relativeArtifactPath: string, packageName = "com.anonymous.bead_count") => {
   const focusPath = foregroundFocusPathFor(relativeArtifactPath);
   const activityPath = foregroundActivityPathFor(relativeArtifactPath);
-  writeFileSync(focusPath, wrappedForegroundFocusEvidence("emulator-5554", packageName));
-  writeFileSync(activityPath, wrappedForegroundActivityEvidence("emulator-5554", packageName));
-  createdTemporaryDeviceEvidencePaths.push(focusPath, activityPath);
+  writeTemporaryDeviceEvidence(focusPath, wrappedForegroundFocusEvidence("emulator-5554", packageName));
+  writeTemporaryDeviceEvidence(activityPath, wrappedForegroundActivityEvidence("emulator-5554", packageName));
   return [path.relative(process.cwd(), focusPath), path.relative(process.cwd(), activityPath)];
 };
 const wrappedScreenrecordStatusEvidence = (
@@ -652,11 +680,10 @@ const makeCaseNotesEvidence = (
     ...reviewedEvidenceFiles,
   ].join("\n");
   const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
-  writeFileSync(
+  writeTemporaryDeviceEvidence(
     notesPath,
     includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence, checklistOptions) : contentWithReviewedEvidence,
   );
-  createdTemporaryDeviceEvidencePaths.push(notesPath);
   return path.relative(process.cwd(), notesPath);
 };
 const makeTempCaseNotesEvidence = (
@@ -685,21 +712,18 @@ const makeTempCaseNotesEvidence = (
 };
 const makeCaseSpecificImageEvidence = (caseId: string, label = "negative-temp-detail") => {
   const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}.png`);
-  writeSubstantivePng(imagePath);
-  createdTemporaryDeviceEvidencePaths.push(imagePath);
+  writeTemporaryDevicePng(imagePath, false);
   const relativeImagePath = path.relative(process.cwd(), imagePath);
   const statusPath = screenshotStatusPathFor(relativeImagePath);
-  writeFileSync(statusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
-  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  writeTemporaryDeviceEvidence(statusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
   return relativeImagePath;
 };
 const makeCaseSpecificUiHierarchyEvidence = (caseId: string, label = "negative-temp-detail") => {
   const uiPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}-ui.xml`);
-  writeFileSync(uiPath, uiHierarchyEvidence(caseId));
-  createdTemporaryDeviceEvidencePaths.push(uiPath);
+  writeTemporaryDeviceEvidence(uiPath, uiHierarchyEvidence(caseId));
   const relativeUiPath = path.relative(process.cwd(), uiPath);
   const statusPath = uiHierarchyStatusPathFor(relativeUiPath);
-  writeFileSync(
+  writeTemporaryDeviceEvidence(
     statusPath,
     wrappedUiHierarchyStatusEvidence(
       "emulator-5554",
@@ -707,7 +731,6 @@ const makeCaseSpecificUiHierarchyEvidence = (caseId: string, label = "negative-t
       `/sdcard/Download/bead-count-test-fixtures/${caseId}-${label}-ui.xml`,
     ),
   );
-  createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeUiPath;
 };
 const makeCaseSpecificVisualEvidence = (caseId: string) => [
@@ -740,12 +763,10 @@ const makeCaseSpecificLabeledVisualEvidence = (caseId: string, label: string) =>
 const makeNativeDeviceImageEvidence = (caseId: string) => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.png`);
-  writeSubstantivePng(imagePath);
-  createdTemporaryDeviceEvidencePaths.push(imagePath);
+  writeTemporaryDevicePng(imagePath, false);
   const relativeImagePath = path.relative(process.cwd(), imagePath);
   const statusPath = screenshotStatusPathFor(relativeImagePath);
-  writeFileSync(statusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
-  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  writeTemporaryDeviceEvidence(statusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
   return relativeImagePath;
 };
 const makeVisualReviewScreenEvidence = () =>
@@ -755,21 +776,18 @@ const makeVisualReviewScreenEvidence = () =>
         ? makeLabeledCaseSpecificMp4Evidence("native-visual-review", label)
         : (() => {
             const imagePath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}.png`);
-            writeSubstantivePng(imagePath);
-            createdTemporaryDeviceEvidencePaths.push(imagePath);
+            writeTemporaryDevicePng(imagePath, false);
             const relativeImagePath = path.relative(process.cwd(), imagePath);
             const screenshotStatusPath = screenshotStatusPathFor(relativeImagePath);
-            writeFileSync(screenshotStatusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
-            createdTemporaryDeviceEvidencePaths.push(screenshotStatusPath);
+            writeTemporaryDeviceEvidence(screenshotStatusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
             return relativeImagePath;
           })();
 
     const uiPath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}-ui.xml`);
-    writeFileSync(uiPath, uiHierarchyEvidence(`native-visual-review-${label}`));
-    createdTemporaryDeviceEvidencePaths.push(uiPath);
+    writeTemporaryDeviceEvidence(uiPath, uiHierarchyEvidence(`native-visual-review-${label}`));
     const relativeUiPath = path.relative(process.cwd(), uiPath);
     const uiStatusPath = uiHierarchyStatusPathFor(relativeUiPath);
-    writeFileSync(
+    writeTemporaryDeviceEvidence(
       uiStatusPath,
       wrappedUiHierarchyStatusEvidence(
         "emulator-5554",
@@ -777,7 +795,6 @@ const makeVisualReviewScreenEvidence = () =>
         `/sdcard/Download/bead-count-test-fixtures/native-visual-review-${label}-ui.xml`,
       ),
     );
-    createdTemporaryDeviceEvidencePaths.push(uiStatusPath);
 
     const mediaStatusPath = label === "account-export" ? screenrecordStatusPathFor(relativeMediaPath) : screenshotStatusPathFor(relativeMediaPath);
     const captureLabel = `native-visual-review-${label}`;
@@ -792,14 +809,12 @@ const makeVisualReviewScreenEvidence = () =>
   });
 const makeCaseSpecificTextEvidence = (caseId: string) => {
   const textPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-log.txt`);
-  writeFileSync(textPath, `Text-only case evidence for ${caseId}; this must not replace native image or video evidence.\n`);
-  createdTemporaryDeviceEvidencePaths.push(textPath);
+  writeTemporaryDeviceEvidence(textPath, `Text-only case evidence for ${caseId}; this must not replace native image or video evidence.\n`);
   return path.relative(process.cwd(), textPath);
 };
 const makeFakeCaseSpecificMp4Evidence = (caseId: string) => {
   const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.mp4`);
-  writeFileSync(videoPath, Buffer.concat([Buffer.from("not-an-mp4\n"), Buffer.alloc(2048, 1)]));
-  createdTemporaryDeviceEvidencePaths.push(videoPath);
+  writeTemporaryDeviceEvidence(videoPath, Buffer.concat([Buffer.from("not-an-mp4\n"), Buffer.alloc(2048, 1)]));
   return path.relative(process.cwd(), videoPath);
 };
 const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
@@ -810,12 +825,10 @@ const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
     Buffer.from([0x00, 0x00, 0x02, 0x00]),
     Buffer.from("isomiso2", "ascii"),
   ]);
-  writeFileSync(videoPath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
-  createdTemporaryDeviceEvidencePaths.push(videoPath);
+  writeTemporaryDeviceEvidence(videoPath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
   const relativeVideoPath = path.relative(process.cwd(), videoPath);
   const statusPath = screenrecordStatusPathFor(relativeVideoPath);
-  writeFileSync(statusPath, wrappedScreenrecordStatusEvidence("emulator-5554", relativeVideoPath));
-  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  writeTemporaryDeviceEvidence(statusPath, wrappedScreenrecordStatusEvidence("emulator-5554", relativeVideoPath));
   makeCaptureProvenanceEvidenceFor(caseId, "negative-temp", relativeVideoPath);
   makeForegroundEvidenceFor(relativeVideoPath);
   return relativeVideoPath;
@@ -828,11 +841,10 @@ const makeLabeledCaseSpecificMp4Evidence = (caseId: string, label: string) => {
     Buffer.from([0x00, 0x00, 0x02, 0x00]),
     Buffer.from("isomiso2", "ascii"),
   ]);
-  writeFileSync(videoPath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
-  createdTemporaryDeviceEvidencePaths.push(videoPath);
+  writeTemporaryDeviceEvidence(videoPath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
   const relativeVideoPath = path.relative(process.cwd(), videoPath);
   const statusPath = screenrecordStatusPathFor(relativeVideoPath);
-  writeFileSync(
+  writeTemporaryDeviceEvidence(
     statusPath,
     wrappedScreenrecordStatusEvidence(
       "emulator-5554",
@@ -840,15 +852,13 @@ const makeLabeledCaseSpecificMp4Evidence = (caseId: string, label: string) => {
       `/sdcard/Download/bead-count-test-fixtures/${caseId}-${label}.mp4`,
     ),
   );
-  createdTemporaryDeviceEvidencePaths.push(statusPath);
   makeCaptureProvenanceEvidenceFor(caseId, label, relativeVideoPath);
   makeForegroundEvidenceFor(relativeVideoPath);
   return relativeVideoPath;
 };
 const makeCaseSpecificGfxinfoEvidence = (caseId: string, label = "negative-temp-detail") => {
   const gfxinfoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}-gfxinfo.txt`);
-  writeFileSync(gfxinfoPath, wrappedGfxinfoEvidence());
-  createdTemporaryDeviceEvidencePaths.push(gfxinfoPath);
+  writeTemporaryDeviceEvidence(gfxinfoPath, wrappedGfxinfoEvidence());
   return path.relative(process.cwd(), gfxinfoPath);
 };
 const makeResponsivenessActionEvidence = (caseId: string) =>
@@ -933,8 +943,8 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
 const markSummaryPassed = (results: ManualResults) => {
   results.summary.overallStatus = "passed";
   results.summary.completionClaim = "All required native/manual cases passed with real-device evidence in this negative verifier fixture.";
-  results.summary.testedBy = "TRAE CLI";
-  results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T01:00:00Z";
+  results.summary.testedBy = [...new Set(results.results.map((result) => result.tester))].join(", ");
+  results.summary.executionWindow = "2026-07-27T00:00:00Z/2026-08-06T00:00:00Z";
   results.summary.environments = [PASSED_ENVIRONMENT];
 };
 const fillPassedCaptureCommands = (results: ManualResults) => {
@@ -1622,7 +1632,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-pattern-generated-grid result must exist");
       const duplicateNotes = path.join(DEVICE_EVIDENCE_DIR, "duplicate", `${target.caseId}-notes.txt`);
       mkdirSync(path.dirname(duplicateNotes), { recursive: true });
-      writeFileSync(
+      writeTemporaryDeviceEvidence(
         duplicateNotes,
         [
           "Tester: negative verifier",
@@ -1633,7 +1643,6 @@ const negativeCases: NegativeCase[] = [
           path.relative(process.cwd(), duplicateNotes),
         ].join("\n"),
       );
-      createdTemporaryDeviceEvidencePaths.push(duplicateNotes);
       target.evidence = [
         ...target.evidence,
         path.relative(process.cwd(), duplicateNotes),
@@ -1924,7 +1933,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-pattern-generated-grid result must exist");
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
-      rmSync(screenshotStatusPathFor(mediaPath), { force: true });
+      removeTemporaryDeviceEvidence(screenshotStatusPathFor(mediaPath));
     },
   },
   {
@@ -1942,12 +1951,15 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-pattern-generated-grid result must exist");
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
-      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-case-screen.png`));
+      writeTemporaryDeviceEvidence(
+        screenshotStatusPathFor(mediaPath),
+        wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-case-screen.png`),
+      );
     },
   },
   {
     id: "passed-case-screenshot-status-serial-mismatch",
-    expectedError: /passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
+    expectedError: /passed capture provenance must record Selected adb serial: emulator-5580/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1960,7 +1972,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-pattern-generated-grid result must exist");
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
-      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
+      writeTemporaryDeviceEvidence(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
     },
   },
   {
@@ -1978,7 +1990,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-pattern-generated-grid result must exist");
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
-      writeFileSync(
+      writeTemporaryDeviceEvidence(
         screenshotStatusPathFor(mediaPath),
         wrappedScreenshotStatusEvidence("emulator-5554", mediaPath).replace(
           /^outputSha256=[a-f0-9]+$/m,
@@ -2153,8 +2165,8 @@ const negativeCases: NegativeCase[] = [
       }
       const focusPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-focus.txt");
       const activityPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-activity-top.txt");
-      writeFileSync(focusPath, wrappedForegroundFocusEvidence("emulator-5554", "com.android.launcher"));
-      writeFileSync(activityPath, wrappedForegroundActivityEvidence("emulator-5554", "com.android.launcher"));
+      writeTemporaryDeviceEvidence(focusPath, wrappedForegroundFocusEvidence("emulator-5554", "com.android.launcher"));
+      writeTemporaryDeviceEvidence(activityPath, wrappedForegroundActivityEvidence("emulator-5554", "com.android.launcher"));
     },
   },
   {
@@ -2186,8 +2198,8 @@ const negativeCases: NegativeCase[] = [
       );
       const focusPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-focus.txt");
       const activityPath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-activity-top.txt");
-      writeFileSync(focusPath, wrappedForegroundFocusEvidence("emulator-5580"));
-      writeFileSync(activityPath, wrappedForegroundActivityEvidence("emulator-5580"));
+      writeTemporaryDeviceEvidence(focusPath, wrappedForegroundFocusEvidence("emulator-5580"));
+      writeTemporaryDeviceEvidence(activityPath, wrappedForegroundActivityEvidence("emulator-5580"));
     },
   },
   {
@@ -2228,7 +2240,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-runtime-responsiveness result must exist");
       const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
       assert(videoPath, "backup-export video evidence must exist in fixture");
-      rmSync(screenrecordStatusPathFor(videoPath), { force: true });
+      removeTemporaryDeviceEvidence(screenrecordStatusPathFor(videoPath));
     },
   },
   {
@@ -2246,7 +2258,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-runtime-responsiveness result must exist");
       const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
       assert(videoPath, "backup-export video evidence must exist in fixture");
-      writeFileSync(
+      writeTemporaryDeviceEvidence(
         screenrecordStatusPathFor(videoPath),
         wrappedScreenrecordStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-video.mp4`),
       );
@@ -2254,7 +2266,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-mp4-status-serial-mismatch",
-    expectedError: /passed native video evidence must use the same online adb device serial for screenrecord docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
+    expectedError: /passed capture provenance must record Selected adb serial: emulator-5580/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2267,7 +2279,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-runtime-responsiveness result must exist");
       const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
       assert(videoPath, "backup-export video evidence must exist in fixture");
-      writeFileSync(screenrecordStatusPathFor(videoPath), wrappedScreenrecordStatusEvidence("emulator-5580", videoPath));
+      writeTemporaryDeviceEvidence(screenrecordStatusPathFor(videoPath), wrappedScreenrecordStatusEvidence("emulator-5580", videoPath));
     },
   },
   {
@@ -2415,7 +2427,7 @@ const negativeCases: NegativeCase[] = [
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
       const statusPath = path.relative(process.cwd(), screenshotStatusPathFor(mediaPath));
       target.evidence = target.evidence.filter((evidencePath) => evidencePath !== statusPath);
-      rmSync(screenshotStatusPathFor(mediaPath), { force: true });
+      removeTemporaryDeviceEvidence(screenshotStatusPathFor(mediaPath));
     },
   },
   {
@@ -2433,12 +2445,15 @@ const negativeCases: NegativeCase[] = [
       assert(target, "human-visual-review result must exist");
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-visual-review-inventory.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
-      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-visual-screen.png`));
+      writeTemporaryDeviceEvidence(
+        screenshotStatusPathFor(mediaPath),
+        wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-visual-screen.png`),
+      );
     },
   },
   {
     id: "passed-human-review-screenshot-status-serial-mismatch",
-    expectedError: /human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-visual-review-inventory\.png/,
+    expectedError: /human-visual-review passed capture provenance must record Selected adb serial: emulator-5580/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2451,7 +2466,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "human-visual-review result must exist");
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-visual-review-inventory.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
-      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
+      writeTemporaryDeviceEvidence(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
     },
   },
   {
@@ -3004,8 +3019,7 @@ const negativeCases: NegativeCase[] = [
       assert(target, "native-pattern-generated-grid result must exist");
       const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
       const undeclaredEvidence = "docs/test-cases/native-device-evidence/native-pattern-generated-grid-unlisted.png";
-      writeSubstantivePng(path.join(process.cwd(), undeclaredEvidence));
-      createdBaseEvidencePaths.push(path.join(process.cwd(), undeclaredEvidence));
+      writeTemporaryDevicePng(path.join(process.cwd(), undeclaredEvidence), false);
       const notesEvidence = makeCaseNotesEvidence(
         target.caseId,
         [
@@ -3131,9 +3145,7 @@ try {
   for (const createdPath of createdBaseEvidencePaths) {
     rmSync(createdPath, { force: true });
   }
-  for (const createdPath of createdTemporaryDeviceEvidencePaths) {
-    rmSync(createdPath, { force: true });
-  }
+  restoreTemporaryDeviceEvidence();
   for (const createdPath of createdTemporaryOutsideEvidencePaths) {
     rmSync(createdPath, { force: true });
   }

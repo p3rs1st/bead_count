@@ -1,0 +1,141 @@
+Case: native-backup-import
+Title: Native backup ZIP import into another account
+
+Tester: TRAE CLI adb real-device capture
+Executed at: 2026-08-05T03:53:24.465Z
+Environment: OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:35317, app package com.anonymous.bead_count/.MainActivity.
+App build/source revision: Release APK installed by native app launch prep during the 2026-08-05 real-device run.
+App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
+Evidence reviewed: Reviewed base adb/device evidence, current screen and UI hierarchy, all nine native-backup-import screenshot/UI/provenance/focus/activity capture groups, and this notes file before recording the passed native backup import result.
+
+Reviewed evidence files:
+- docs/test-cases/native-device-evidence/adb-devices.txt
+- docs/test-cases/native-device-evidence/device-props.txt
+- docs/test-cases/native-device-evidence/screenshot-status.txt
+- docs/test-cases/native-device-evidence/current-screen.png
+- docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/current-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-before.png
+- docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-after.png
+- docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
+- docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-backup-import-notes.txt
+
+Required evidence from plan:
+- E1: Device or simulator platform and OS version - OnePlus PHK110 real Android device, Android 13 SDK 33.
+- E2: Screenshot and UI hierarchy before import showing target account - before capture shows the default account with 0 colors, 0 beads, and 0 patterns.
+- E3: Screenshot and UI hierarchy after import showing inventory or pattern merge - after capture shows the imported inventory and pattern totals in the active default account.
+- E4: Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail - missing-image-warning capture shows the one-image-not-restored warning while pattern data remains.
+- E5: Screenshot and UI hierarchy showing dirty backup sanitization results - dirty-sanitized capture shows only valid dirty backup rows merged.
+- E6: Screenshot and UI hierarchy showing invalid non-ZIP backup failure result - invalid-nonzip capture shows the unreadable-backup friendly failure.
+- E7: Screenshot and UI hierarchy showing corrupt-manifest backup failure result - corrupt-manifest capture shows the manifest-parse friendly failure.
+- E8: Screenshot and UI hierarchy showing missing-manifest backup failure result - missing-manifest capture shows the missing bead-count-backup.json friendly failure.
+- E9: Screenshot and UI hierarchy showing incompatible-version backup failure result - incompatible-version capture shows the incompatible-format friendly failure.
+- E10: Screenshot and UI hierarchy of incomplete-backup failure notice - incomplete-failure capture shows the incomplete-backup friendly failure.
+- E11: Tester notes on picker and responsiveness - DocumentPicker behavior, busy feedback, foreground state, and unchanged failure baseline are recorded below.
+
+Required execution steps from plan:
+- S1: Run the Expo app on a native simulator or real device. Completed on a OnePlus PHK110 real Android device.
+- S2: Create or switch to an account that does not already contain the backup data. The run used the default account from a clean target state.
+- S3: Open Data and import the backup ZIP fixture through the document picker. Completed through Android DocumentPicker after staging the ZIP as a selectable temporary xlsx copy.
+- S4: Inspect inventory and imported pattern detail after merge. The main import merged inventory and one pattern into the active account.
+- S5: Import the missing-pattern-image backup ZIP fixture through the document picker. Completed through the same native picker flow.
+- S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored. Confirmed in screenshot and UI hierarchy.
+- S7: Import the dirty backup ZIP fixture through the document picker. Completed through native picker.
+- S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered. Confirmed by the dirty-sanitized result.
+- S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker. Completed for all four negative fixtures.
+- S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged. Confirmed at the stable baseline of 3 colors, 71 beads, 5 patterns, and 29 pattern beads.
+- S11: Import the incomplete backup ZIP fixture through the document picker. Completed as the final negative fixture.
+- S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged. Confirmed with incomplete-failure screenshot and UI hierarchy.
+
+Expected results from plan:
+- R1: A visible busy label appears while importing. Busy and parsing feedback appeared during observed import flows and cleared after each result.
+- R2: The backup import completes with a visible completion notice. The main backup showed Data imported completion text.
+- R3: Inventory and patterns from the ZIP merge into the active account. The main import merged 2 colors, 20 beads, 1 pattern, and 7 pattern beads.
+- R4: Other accounts remain isolated. The UI targeted and reported merge into only the current default account.
+- R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning. Confirmed in the missing-image-warning capture.
+- R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads. It merged 1 valid color with 5 beads and 1 valid pattern with 2 beads.
+- R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged. Confirmed at the stable baseline.
+- R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged. Confirmed at the stable baseline.
+- R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged. Confirmed at the stable baseline.
+- R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged. Confirmed at the stable baseline.
+- R11: The incomplete backup fails with a visible friendly error. It showed that backup content is incomplete and should be re-exported.
+- R12: The failed incomplete backup import does not change inventory, patterns, or the active account. The account remained default with 3 colors, 71 beads, 5 patterns, and 29 pattern beads.
+
+Required outcome notes:
+- Q1: Record the target account before import. The target account was the default account with 0 colors, 0 beads, 0 patterns, and 0 pattern beads.
+- Q2: Record the backup import completion notice. The main import reported importing 2 colors, 20 beads, 1 pattern, and 7 pattern beads into the default account.
+- Q3: Describe the imported inventory or pattern merge result. The imported data merged into the active account, reaching 2 colors, 20 beads, 1 pattern, and 7 pattern beads after the main backup.
+- Q4: State whether other accounts remained isolated. Other accounts remained isolated because the import flow targeted and reported merging into only the current default account.
+- Q5: Record the missing-pattern-image backup warning and confirm the pattern detail remains available. The app reported that 1 pattern image was not restored, while inventory, pattern record, and usage detail remained available.
+- Q6: State whether the missing image zoom entry is disabled. The missing image zoom entry was disabled because the referenced image file was not restored.
+- Q7: Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows. Dirty backup sanitization filtered fractional, negative, unknown, invalid, and empty rows, then imported only valid rows.
+- Q8: Confirm the valid dirty backup pattern remains available after sanitization. The valid dirty backup pattern remained available with 2 pattern beads after sanitization.
+- Q9: Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data. It showed that the backup file could not be read and kept the baseline unchanged.
+- Q10: Record the corrupt-manifest backup parse failure notice and unchanged account data. It showed that the backup manifest could not be parsed and kept the baseline unchanged.
+- Q11: Record the missing-manifest backup failure notice and unchanged account data. It showed that bead-count-backup.json was missing and kept the baseline unchanged.
+- Q12: Record the incompatible-version backup failure notice and unchanged account data. It showed that the backup format was incompatible and kept the baseline unchanged.
+- Q13: Record the incomplete backup failure notice. The incomplete backup fixture showed backup content is incomplete and should be re-exported before import.
+- Q14: State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure. Inventory, patterns, and active account stayed unchanged after the incomplete backup failure at default account, 3 colors, 71 beads, 5 patterns, and 29 pattern beads.
+
+Observations:
+Native DocumentPicker backup import passed on OnePlus PHK110. The target account before import was the default account with 0 colors, 0 beads, and no pattern usage. The main backup import completed with visible data imported feedback and merged inventory plus pattern data into the current default account. Missing image, dirty data, invalid non-ZIP, corrupt manifest, missing manifest, incompatible version, and incomplete backup states all showed visible user-facing feedback. Failed negative fixtures kept the stable baseline unchanged at 3 colors, 71 beads, 5 patterns, and 29 pattern beads. DocumentPicker required staging each ZIP as a temporary xlsx copy in Download because the Android provider filtered or reordered ZIP files; after each selection the app returned to the Data screen, cleared busy state, stayed foregrounded, and did not silently hang or crash.

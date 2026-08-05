@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T03:01:11.805Z",
+  "generatedAt": "2026-08-05T04:04:08.416Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
+      "sha256": "da39b9f96d86cd13fe6d8799d99e30594c52192ff5d0492f5eb45d31951e1f38"
     }
   ],
   "appSourceFingerprint": {
@@ -71,14 +71,14 @@
     ],
     "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
-  "selectedSerial": "10.90.213.85:34571",
+  "selectedSerial": "10.90.213.85:35317",
   "adb": {
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.85:34571",
+        "serial": "10.90.213.85:35317",
         "state": "device",
-        "raw": "10.90.213.85:34571     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:19"
+        "raw": "10.90.213.85:35317     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:20"
       }
     ],
     "onlineDeviceCount": 1,
@@ -90,10 +90,10 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{1526993 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{be6d65b u0 com.anonymous.bead_count/.MainActivity} t34172}"
+      "mCurrentFocus=Window{c3e3eb2 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{d4de6db u0 com.anonymous.bead_count/.MainActivity} t34174}"
     ],
-    "pidof": "26294"
+    "pidof": "28584"
   },
   "device": {
     "props": [
@@ -139,7 +139,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 289415,
+    "bytes": 360859,
     "validPng": true,
     "width": 1240,
     "height": 2772
@@ -147,10 +147,10 @@
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 24991,
+    "bytes": 23164,
     "validXml": true,
-    "nodeCount": 70,
-    "textLikeAttributeCount": 66
+    "nodeCount": 65,
+    "textLikeAttributeCount": 53
   },
   "assessment": {
     "deviceEvidenceReady": true,

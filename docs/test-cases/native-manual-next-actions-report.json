@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T03:08:17.725Z",
+  "generatedAt": "2026-08-05T04:07:23.144Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2bc204cc07e3ad7385d704e1831248a31e8251a8f8d023e885da2082a85bbad3"
+      "sha256": "532cb120aff2cf4eab8e0b24b74341260248df57d82682b32f78a3e8a8f134a1"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "2c0d955d2dd82a74ae3fd1aaf5297c0a6a9e6a1ba95b16a5f7373f912899c1ae"
+      "sha256": "2d59f1c60451c49588dad321b34911d433b90d767c2edcfba082a8373ce5d563"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
+      "sha256": "da39b9f96d86cd13fe6d8799d99e30594c52192ff5d0492f5eb45d31951e1f38"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "adbc4aff7c96379c264c1d6087882b65a13366006a73232720305cdd7d350195"
+      "sha256": "7d9dd171649d7861a6366c6e50c5279e9735d11b2cfd858ced73a886bdcc2e5d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "9c48a9696fc840b4ed5df552b8f5d6bacbc2fbe3cc27f0b1ceb21a88997e3de9"
+      "sha256": "46f2645b7eba3dc18ee6607224243fc8a8bf7191699244e7ab60ef92bfe069df"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "01962deb9183342af2b1341d6569fbe0b25495cc5d56ef40925821795b21f6d4"
+      "sha256": "6c3684b92eac2cd885a612b844c99b51f57835ae440d9c9cd0ba5029cfdf7408"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "25dd2f5b4446f499d07ead75463ee3a93afc68503789d6d591fcdbe5464556cf"
+      "sha256": "cc15a9a5deac5204aa6a3911e13842cafbc9ef1ac8b919db8c7d21ac9b46f849"
     }
   ],
   "manualPlanReport": {
@@ -97,14 +97,14 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 176,
+    "missingEvidence": 83,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 7,
-    "captureManifestMissingArtifactCount": 171
+    "captureManifestReadyCommandCount": 20,
+    "captureManifestMissingArtifactCount": 80
   },
   "recommendedSession": {
     "helper": {
@@ -342,14 +342,14 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 29,
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+          "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 8,
           "missingExpectedResultCount": 6,
           "missingRequiredOutcomeNoteCount": 7,
           "captureCommandCount": 4,
-          "captureManifestMissingArtifactCount": 28,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "nextCaptureLabel": "before",
           "allCaptureCommands": [
@@ -371,14 +371,14 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 64,
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+          "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 11,
           "missingRequiredStepCount": 12,
           "missingExpectedResultCount": 12,
           "missingRequiredOutcomeNoteCount": 14,
           "captureCommandCount": 9,
-          "captureManifestMissingArtifactCount": 63,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "nextCaptureLabel": "before",
           "allCaptureCommands": [

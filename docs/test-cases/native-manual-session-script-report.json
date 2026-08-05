@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:02:29.323Z",
+  "generatedAt": "2026-08-05T04:07:23.827Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "37c3d7db7819e9e7a35bf1a7afe459fdc065591fe647cd6df68d89b467c70f79"
+      "sha256": "58b4d4003c09bf0896cbc6dff42b409fb1a64f6185225b5f2d6c8d4c855c6a5c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "6c8afec5655dadb5911c1950b3add15d86511667e4413b48dc9a2035fba7d3b1"
+      "sha256": "60193c4cb736f94cfeb2d8ce39ce542f2c1d7d773c947d080ebeb20cf97e3b02"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0832a0591a0a60d8f9737d0272df0b3fef66bd737802449397f382b7ddd36112"
+      "sha256": "2d59f1c60451c49588dad321b34911d433b90d767c2edcfba082a8373ce5d563"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "4267dc0fd4729b8ba40068adb93df04a198e37de1f97368da4396dca5ac5fe56"
+      "sha256": "aa66dd08829d0323231147b8d3831c284a9753135f835d8714ee8f3ce9cfc0a7"
     }
   ],
   "passed": true,
@@ -52,7 +52,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "402f70ff14dc18a28968679f368cc89f733e5e693ef5c852f8349cf6f2be78dd",
+    "sha256": "230898089473cf9da491b3e02a0a62c7f27b96e0dd9ae4438ee89902017f811f",
     "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -98,7 +98,7 @@
     ],
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -172,8 +172,8 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 278,
     "queueArtifactEvidenceCount": 220,
-    "captureManifestReadyCommandCount": 7,
-    "captureManifestMissingArtifactCount": 171,
+    "captureManifestReadyCommandCount": 20,
+    "captureManifestMissingArtifactCount": 80,
     "defaultCandidateExists": false
   },
   "resultEntryCompletionBoundary": {
@@ -225,7 +225,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
       "evidenceToListCount": 21,
@@ -248,12 +248,12 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "missing_evidence_files",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
-      "captureManifestMissingArtifactCount": 28,
+      "captureManifestMissingArtifactCount": 0,
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
@@ -272,12 +272,12 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "missing_evidence_files",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
       "evidenceToListCount": 70,
       "queueArtifactEvidenceCount": 63,
-      "captureManifestMissingArtifactCount": 63,
+      "captureManifestMissingArtifactCount": 0,
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
@@ -382,11 +382,11 @@
   "planSummaryLines": [
     "Native/manual status: missing_native_manual_evidence",
     "Current online adb devices: 1",
-    "Missing evidence files: 176",
+    "Missing evidence files: 83",
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
-    "Current app source fingerprint (sha256): 29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+    "Current app source fingerprint (sha256): e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
     "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
     "Device-readiness blockers: device_evidence=evidence_collected, fixture_staging=staged, app_launch=launched",
     "Native rerun gate: native_target_signal_available",
@@ -421,8 +421,8 @@
     "Result-entry required outcome notes: 44",
     "Result-entry evidence paths to list: 278",
     "Result-entry queue artifact paths to list: 220",
-    "Result-entry ready capture commands: 7",
-    "Result-entry missing capture artifacts: 171",
+    "Result-entry ready capture commands: 20",
+    "Result-entry missing capture artifacts: 80",
     "Use the checklist while filling the completed candidate; it is not completion evidence.",
     "Result-entry case handoff:",
     "  Case: native-pattern-generated-grid",
@@ -446,7 +446,7 @@
     "    Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-    "    Result-entry status: stale_app_source_evidence_needs_recapture",
+    "    Result-entry status: needs_manual_observations_and_candidate_apply",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
     "    Evidence paths to list: 21",
@@ -461,12 +461,12 @@
     "    Notes template: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-    "    Result-entry status: missing_evidence_files",
+    "    Result-entry status: needs_manual_observations_and_candidate_apply",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
-    "    Missing capture artifacts: 28",
+    "    Missing capture artifacts: 0",
     "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -476,12 +476,12 @@
     "    Notes template: docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-    "    Result-entry status: missing_evidence_files",
+    "    Result-entry status: needs_manual_observations_and_candidate_apply",
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
     "    Evidence paths to list: 70",
     "    Queue artifact paths expected: 63",
-    "    Missing capture artifacts: 63",
+    "    Missing capture artifacts: 0",
     "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",

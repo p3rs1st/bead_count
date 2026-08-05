@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T03:09:57.701Z",
+  "generatedAt": "2026-08-05T04:06:39.279Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "0cad90a8a9ca268e3f2edda3dcb15e99c9fd09b0fad4992017dc71e8bee12ef2"
+      "sha256": "60134d6b86e6749822f34869698630c587e9f80612aded73cb4ebf7e3bffd8f0"
     }
   ],
   "passed": true,
@@ -359,17 +359,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
     }
   },
   "draft": {
@@ -768,7 +768,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 147,
+    "missingEvidence": 91,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",

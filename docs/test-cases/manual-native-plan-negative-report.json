@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T01:56:16.746Z",
+  "generatedAt": "2026-08-05T04:26:42.617Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "58dafbc413832e5d70791bd998e6f75a7798973383ec4261f2c9d6e8302de8d5"
+      "sha256": "d7cc2677e23b2e9acce0b1339ecc7710f09fedfa130dca2e023d7749966ca4cd"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
+      "sha256": "574326ed8870b6186cc0ffddd9147bbdab5aaea9398b29b3cf46106e5e68a642"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697"
+      "sha256": "058635486aced955532363571e2051a31799b8abaeaed7e1ea4562ae416d6039"
     }
   ],
   "passed": true,
@@ -245,7 +245,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1814:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1790:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -1296,8 +1296,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native screenshot evidence must use the same online adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
-      "matchedError": "passed native screenshot evidence must use the same online adb device serial for docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+      "expectedError": "passed capture provenance must record Selected adb serial: emulator-5580",
+      "matchedError": "passed capture provenance must record Selected adb serial: emulator-5580",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1618,8 +1618,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native video evidence must use the same online adb device serial for screenrecord docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
-      "matchedError": "passed native video evidence must use the same online adb device serial for screenrecord docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
+      "expectedError": "passed capture provenance must record Selected adb serial: emulator-5580",
+      "matchedError": "passed capture provenance must record Selected adb serial: emulator-5580",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1802,8 +1802,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
-      "matchedError": "human-visual-review passed native screenshot evidence must use the same online adb device serial for docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
+      "expectedError": "human-visual-review passed capture provenance must record Selected adb serial: emulator-5580",
+      "matchedError": "human-visual-review passed capture provenance must record Selected adb serial: emulator-5580",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

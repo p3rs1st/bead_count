@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T03:15:06.917Z",
+  "generatedAt": "2026-08-05T04:25:08.888Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "8925738ef6ff77b8a988fc72258b9a087869d2576e9e33a0b7ab376a38fe3c1e"
+      "sha256": "058635486aced955532363571e2051a31799b8abaeaed7e1ea4562ae416d6039"
     }
   ],
   "appSourceFingerprint": {
@@ -90,15 +90,15 @@
   "results": {
     "file": "docs/test-cases/manual-native-results.json",
     "overallStatus": "blocked",
-    "passed": 2,
+    "passed": 3,
     "pending": 0,
-    "blocked": 6,
+    "blocked": 5,
     "failed": 0,
     "evidenceCounts": {
       "native-pattern-generated-grid": 30,
       "native-pattern-downloaded-webp": 34,
       "native-excel-import": 35,
-      "native-backup-import": 30,
+      "native-backup-import": 70,
       "native-export-share-sheets": 30,
       "native-runtime-responsiveness": 31,
       "native-zoom-gesture": 30,
@@ -375,7 +375,14 @@
         "测试所有 UI",
         "测试用例尽可能覆盖"
       ],
-      "native-backup-import": [],
+      "native-backup-import": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "native-export-share-sheets": [],
       "native-runtime-responsiveness": [],
       "native-zoom-gesture": [],
@@ -485,44 +492,6 @@
         "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt"
       ],
       "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened. The direct APK build produced debug and release APKs. The debug APK became non-responsive before picker interaction. The release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker interaction. The smaller x86_64-only release APK registered with package manager, and direct am start reached ReactNativeJS main, but runtime services timed out before picker interaction. The optimized current-source x86_64 release APK built successfully after startup lazy-loading; a later headless retry installed and foregrounded MainActivity, but 100% janky frames and a follow-up adb-shell UI smoke hang meant picker interaction still did not run. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
-    },
-    {
-      "caseId": "native-backup-import",
-      "status": "blocked",
-      "evidenceCount": 30,
-      "evidence": [
-        "docs/test-cases/native-readiness-report.json",
-        "docs/test-cases/native-unblocker-report.json",
-        "docs/test-cases/native-launch-attempt-report.json",
-        "docs/test-cases/native-direct-build-attempt-report.json",
-        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
-        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-app-related.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
-        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
-        "docs/test-cases/manual-native-plan.json",
-        "docs/test-cases/ui/web-import-backup.zip",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt"
-      ],
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, and direct debug/release APK install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start still timed out before native picker interaction, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
     },
     {
       "caseId": "native-export-share-sheets",

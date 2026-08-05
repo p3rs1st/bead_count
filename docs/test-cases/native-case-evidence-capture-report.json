@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T03:49:57.783Z",
+  "generatedAt": "2026-08-05T04:18:37.117Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "0cad90a8a9ca268e3f2edda3dcb15e99c9fd09b0fad4992017dc71e8bee12ef2"
+      "sha256": "60134d6b86e6749822f34869698630c587e9f80612aded73cb4ebf7e3bffd8f0"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
+      "sha256": "da39b9f96d86cd13fe6d8799d99e30594c52192ff5d0492f5eb45d31951e1f38"
     }
   ],
   "appSourceFingerprint": {
@@ -73,7 +73,7 @@
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
   "selectedCaseId": "native-backup-import",
-  "captureLabel": "incompatible-version",
+  "captureLabel": "incomplete-failure",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -104,8 +104,8 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
-      "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt"
+      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
+      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt"
     ]
   },
   "commandExamples": {
@@ -180,40 +180,40 @@
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
     "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
+    "packagePath": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
   "status": "captured",
   "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
+    "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
     "present": true,
-    "bytes": 352034,
+    "bytes": 264466,
     "validPng": true,
     "width": 1240,
     "height": 2772
   },
   "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
+    "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
     "present": true,
-    "bytes": 23116,
+    "bytes": 21311,
     "validXml": true,
-    "nodeCount": 65,
-    "textLikeAttributeCount": 53
+    "nodeCount": 60,
+    "textLikeAttributeCount": 54
   },
   "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-gfxinfo.txt",
+    "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-gfxinfo.txt",
     "present": true,
-    "bytes": 3131,
+    "bytes": 3111,
     "nonblank": true
   },
   "assessment": {

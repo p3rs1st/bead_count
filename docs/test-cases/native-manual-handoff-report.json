@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T03:10:09.490Z",
+  "generatedAt": "2026-08-05T04:07:28.289Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-test-evidence-integrity.ts",
-      "sha256": "6f816fc5d1f73707776ac3a78526e64e4e83846c1eb4408b1de4a7355000e78a"
+      "sha256": "7adbf928e77afd580e6a20e2469c42cc12eec71d6f8a3a98d02831ebcaf7e574"
     },
     {
       "file": "scripts/verify-disabled-state-consistency.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "97fd15585be85232193716a80244f16f03dba38353a30282a95bb14f8072a526"
+      "sha256": "58b4d4003c09bf0896cbc6dff42b409fb1a64f6185225b5f2d6c8d4c855c6a5c"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,19 +99,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "8742e98c1be055a91d01e5df8b41850458ef417fb924de79d10ebc1b9c4d9283"
+      "sha256": "60193c4cb736f94cfeb2d8ce39ce542f2c1d7d773c947d080ebeb20cf97e3b02"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2bc204cc07e3ad7385d704e1831248a31e8251a8f8d023e885da2082a85bbad3"
+      "sha256": "532cb120aff2cf4eab8e0b24b74341260248df57d82682b32f78a3e8a8f134a1"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "f07f80455616f22af2fd35da38e545d549b5e6fb61658271476961bfb6384c2c"
+      "sha256": "c529f2e3b1c726a3216d47f823ea6a7c850b3a52b85880215b809211cfd1aa54"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "0cad90a8a9ca268e3f2edda3dcb15e99c9fd09b0fad4992017dc71e8bee12ef2"
+      "sha256": "60134d6b86e6749822f34869698630c587e9f80612aded73cb4ebf7e3bffd8f0"
     }
   ],
   "passed": true,
@@ -677,8 +677,7 @@
         "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-excel-import-before.png",
         "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
@@ -687,7 +686,8 @@
         "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -714,8 +714,7 @@
         "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
         "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
@@ -724,7 +723,8 @@
         "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -751,8 +751,7 @@
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
@@ -761,7 +760,8 @@
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -788,8 +788,7 @@
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
@@ -798,7 +797,8 @@
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -825,8 +825,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-before.png",
         "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
@@ -835,7 +834,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -862,8 +862,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-after.png",
         "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
@@ -872,7 +871,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -899,8 +899,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
@@ -909,7 +908,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -936,8 +936,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
@@ -946,7 +945,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -973,8 +973,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
@@ -983,7 +982,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -1010,8 +1010,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
@@ -1020,7 +1019,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -1047,8 +1047,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
@@ -1057,7 +1056,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -1084,8 +1084,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
@@ -1094,7 +1093,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -1121,8 +1121,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
       ],
-      "presentArtifacts": [],
-      "missingArtifacts": [
+      "presentArtifacts": [
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
@@ -1131,7 +1130,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
       ],
-      "ready": false
+      "missingArtifacts": [],
+      "ready": true
     },
     {
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -1703,17 +1703,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-excel-import",
       "label": "before",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-excel-import-before.png",
-        "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
-        "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=before bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1721,17 +1713,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-excel-import",
       "label": "after-main",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
-        "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=after-main bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=after-main RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1739,17 +1723,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-excel-import",
       "label": "filtered-rows",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
-        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=filtered-rows bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=filtered-rows RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1757,17 +1733,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-excel-import",
       "label": "empty-failure",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
-        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=empty-failure bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-excel-import CAPTURE_LABEL_FILTER=empty-failure RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1775,17 +1743,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "before",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-before.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=before bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=before RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1793,17 +1753,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "after",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-after.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=after bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=after RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1811,17 +1763,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "missing-image-warning",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=missing-image-warning bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=missing-image-warning RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1829,17 +1773,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "dirty-sanitized",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=dirty-sanitized bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=dirty-sanitized RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1847,17 +1783,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "invalid-nonzip",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=invalid-nonzip bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=invalid-nonzip RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1865,17 +1793,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "corrupt-manifest",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=corrupt-manifest bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=corrupt-manifest RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1883,17 +1803,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "missing-manifest",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=missing-manifest bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=missing-manifest RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1901,17 +1813,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "incompatible-version",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=incompatible-version bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=incompatible-version RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -1919,17 +1823,9 @@
       "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",
       "caseId": "native-backup-import",
       "label": "incomplete-failure",
-      "ready": false,
-      "missingArtifactCount": 7,
-      "missingArtifacts": [
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
-        "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
-      ],
+      "ready": true,
+      "missingArtifactCount": 0,
+      "missingArtifacts": [],
       "dryRunCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=incomplete-failure bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=native-backup-import CAPTURE_LABEL_FILTER=incomplete-failure RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh"
     },
@@ -2254,17 +2150,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
     }
   },
   "draft": {
@@ -2279,8 +2175,8 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 147,
-    "staleAppSourceFingerprintEvidence": 7,
+    "missingEvidence": 91,
+    "staleAppSourceFingerprintEvidence": 6,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",
@@ -2302,24 +2198,16 @@
     "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
     "caseCount": 2,
-    "staleEvidenceCount": 7,
+    "staleEvidenceCount": 6,
     "cases": [
       {
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-pattern-generated-grid",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
-        "staleEvidenceCount": 3,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 2,
+        "currentEvidenceCount": 1,
         "staleEvidence": [
-          {
-            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "kind": "supporting",
-            "fingerprints": [
-              "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
-            ],
-            "current": false
-          },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
             "kind": "supporting",
@@ -2337,7 +2225,16 @@
             "current": false
           }
         ],
-        "currentEvidence": [],
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          }
+        ],
         "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
@@ -2424,8 +2321,8 @@
       "completionBlockerReferenceCount": 47,
       "evidenceToListCount": 278,
       "queueArtifactEvidenceCount": 220,
-      "captureManifestReadyCommandCount": 7,
-      "captureManifestMissingArtifactCount": 171,
+      "captureManifestReadyCommandCount": 20,
+      "captureManifestMissingArtifactCount": 80,
       "defaultCandidateExists": false
     },
     "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
@@ -2461,7 +2358,7 @@
         "caseCount": 8,
         "readyCaseCount": 0,
         "blockedCaseCount": 8,
-        "missingEvidenceBlockedCaseCount": 5,
+        "missingEvidenceBlockedCaseCount": 3,
         "nextCaptureCommands": [
           "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -2515,7 +2412,7 @@
         "caseCount": 8,
         "readyCaseCount": 0,
         "blockedCaseCount": 8,
-        "missingEvidenceBlockedCaseCount": 5,
+        "missingEvidenceBlockedCaseCount": 3,
         "nextCaptureCommands": [
           "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -2548,7 +2445,7 @@
         "caseCount": 8,
         "readyCaseCount": 0,
         "blockedCaseCount": 8,
-        "missingEvidenceBlockedCaseCount": 5,
+        "missingEvidenceBlockedCaseCount": 3,
         "nextCaptureCommands": [
           "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -2581,7 +2478,7 @@
         "caseCount": 8,
         "readyCaseCount": 0,
         "blockedCaseCount": 8,
-        "missingEvidenceBlockedCaseCount": 5,
+        "missingEvidenceBlockedCaseCount": 3,
         "nextCaptureCommands": [
           "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -2614,7 +2511,7 @@
         "caseCount": 8,
         "readyCaseCount": 0,
         "blockedCaseCount": 8,
-        "missingEvidenceBlockedCaseCount": 5,
+        "missingEvidenceBlockedCaseCount": 3,
         "nextCaptureCommands": [
           "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -2641,7 +2538,7 @@
         "caseCount": 2,
         "readyCaseCount": 0,
         "blockedCaseCount": 2,
-        "missingEvidenceBlockedCaseCount": 2,
+        "missingEvidenceBlockedCaseCount": 1,
         "nextCaptureCommands": [
           "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
