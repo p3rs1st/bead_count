@@ -285,6 +285,7 @@ const assertions = [
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry names the completion blockers covered when the native/manual case passes",
   "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
+  "every result entry repeats the current per-case ready-for-result-entry status in candidate check guidance",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -912,7 +913,7 @@ const markdownLines = [
     "Notes review guardrails:",
     ...manualCase.notesReviewGuardrails.map((guardrail) => `- ${guardrail}`),
     "",
-    "Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `missing_evidence_files`.",
+    `Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports \`${manualCase.readyForResultEntry}\`.`,
     "",
     "Candidate checks:",
     "```bash",
@@ -925,6 +926,17 @@ const markdownLines = [
   "Completion remains blocked until every case is executed on a real connected native device or stable simulator, every TODO is replaced with observed evidence, readiness accepts the completed candidate, apply writes the live result file, and `npm run test:completion-audit` reaches zero blockers.",
   "",
 ];
+const checklistMarkdown = markdownLines.join("\n");
+assert(
+  cases.every(
+    (manualCase) =>
+      checklistMarkdown.includes(`Ready for result entry now: \`${manualCase.readyForResultEntry}\``) &&
+      checklistMarkdown.includes(
+        `Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports \`${manualCase.readyForResultEntry}\`.`,
+      ),
+  ),
+  "result entry checklist markdown must repeat each case readiness status in candidate check guidance",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -951,7 +963,7 @@ const report = {
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-writeFileSync(CHECKLIST_PATH, `${markdownLines.join("\n")}\n`);
+writeFileSync(CHECKLIST_PATH, `${checklistMarkdown}\n`);
 console.log(`Native manual result-entry checklist generated: ${cases.length} cases, ${summary.captureCommandCount} capture commands.`);
 console.log(`Native rerun gate: ${nativeRerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`);

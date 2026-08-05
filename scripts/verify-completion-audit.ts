@@ -2123,6 +2123,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every capture command remains represented in both next-actions and result-entry guidance",
   "every result entry names the completion blockers covered when the native/manual case passes",
   "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
+  "every result entry repeats the current per-case ready-for-result-entry status in candidate check guidance",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -18576,6 +18577,10 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
       nativeManualResultEntryChecklistText.includes(manualCase.nextCaptureCommand) &&
       nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile) &&
       nativeManualResultEntryChecklistText.includes(manualCase.candidateCheckBlockedReason) &&
+      nativeManualResultEntryChecklistText.includes(`Ready for result entry now: \`${manualCase.readyForResultEntry}\``) &&
+      nativeManualResultEntryChecklistText.includes(
+        `Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports \`${manualCase.readyForResultEntry}\`.`,
+      ) &&
       manualCase.completionBlockersCoveredWhenPassed.every((requirement) =>
         nativeManualResultEntryChecklistText.includes(`\`${requirement}\``),
       ) &&
