@@ -417,6 +417,7 @@ const staleSourceOnlyCapture = {
   rule:
     "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
 } as const;
+const staleSourceOnlyCaseIdSet = new Set(staleSourceOnlyCapture.caseIds);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
 const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
 const nativeFixtureStagingReport = readJson<BlockedNativeReport>("docs/test-cases/native-fixture-staging-report.json");
@@ -676,6 +677,58 @@ const nextRecommendedCapture = {
     };
   })(),
 } as const;
+const shortcutExcludedCaptureCases = cases
+  .filter((manualCase) => {
+    const queueAction = queueReport.nextActions.find((action) => action.id === manualCase.id);
+    assert(queueAction, `${manualCase.id} must exist in queue next actions`);
+    return (
+      !staleSourceOnlyCaseIdSet.has(manualCase.id) &&
+      (queueAction.captureEvidenceManifestSummary.invalidArtifactCount ?? 0) > 0
+    );
+  })
+  .map((manualCase) => ({
+    caseId: manualCase.id,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    commandCount: manualCase.allCaptureCommands.length,
+    invalidArtifactCount:
+      queueReport.nextActions.find((action) => action.id === manualCase.id)?.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
+    nextCaptureCommand: manualCase.nextCaptureCommand,
+    filteredDryRunCommand: fillCaptureFilterCommand(
+      captureFilterConsistency.dryRunCommand,
+      manualCase.id,
+      manualCase.nextCaptureLabel,
+    ),
+    filteredPreflightCommand: fillCaptureFilterCommand(
+      captureFilterConsistency.executionPreflightCommand,
+      manualCase.id,
+      manualCase.nextCaptureLabel,
+    ),
+    filteredInteractiveCommand: fillCaptureFilterCommand(
+      captureFilterConsistency.interactiveExecutionCommand,
+      manualCase.id,
+      manualCase.nextCaptureLabel,
+    ),
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+    notesTemplate: manualCase.notesTemplate,
+    reason:
+      `${manualCase.id} is not covered by ${staleSourceOnlyCapture.gate} because readyForResultEntry is ${manualCase.readyForResultEntry}; run the full capture helper or these filtered commands separately after the shortcut.`,
+  }));
+const shortcutExcludedCapture = {
+  gate: staleSourceOnlyCapture.gate,
+  caseCount: shortcutExcludedCaptureCases.length,
+  commandCount: shortcutExcludedCaptureCases.reduce((total, manualCase) => total + manualCase.commandCount, 0),
+  cases: shortcutExcludedCaptureCases,
+  rule:
+    "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker.",
+} as const;
+assert(
+  shortcutExcludedCapture.cases.every((manualCase) => !staleSourceOnlyCaseIdSet.has(manualCase.caseId)),
+  "shortcut-excluded capture cases must not be covered by the stale-source-only shortcut",
+);
+assert(
+  shortcutExcludedCapture.cases.every((manualCase) => manualCase.invalidArtifactCount > 0),
+  "shortcut-excluded capture cases must have invalid capture artifacts to justify extra guidance",
+);
 
 const recommendedSequence = [
   {
@@ -702,6 +755,7 @@ const recommendedSequence = [
     filters: captureCommandsReport.script.filters,
     filterConsistency: captureFilterConsistency,
     staleSourceOnlyCapture,
+    shortcutExcludedCapture,
     captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
     commandCount: captureCommandsReport.commandCount,
     cases,
@@ -773,6 +827,7 @@ const recommendedSession = {
   captureFilterConsistency,
   nextRecommendedCapture,
   staleSourceOnlyCapture,
+  shortcutExcludedCapture,
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,
   candidateInitialization,

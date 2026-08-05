@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T23:23:40.489Z",
+  "generatedAt": "2026-08-05T23:37:57.317Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "964a907403383264aa1637699d17d1b189428d025ab9d23e13ed3f980f9e07ca"
+      "sha256": "2ed17e809834cf3677b38ccc2e0cbcf21968c2dcd4d5c9929aacf3bf101610e4"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d30afc6032e36eb9cc0b66ff7daa1f4a9145fb07065dd669c26e0c40aee6b56b"
+      "sha256": "52790a8c3ed315dfb7f853ff3d737877387cfa0cbc315bba5802fa51499ac586"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "f9856fec328796bd122f80b90579d6e1549663daa07347bf551bec971a4632f4"
+      "sha256": "9d81d926bf9ab9577b356eafa033fae554d366b85268f45ff686fe80a3ac54fb"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "b408170e8cbd5b57d18bb34634edc8ec068a8a13d75115888a1776253412a3e9"
+      "sha256": "3453aa92e216a9d81e76f82cbc873018fdb74be9fb3f733b955fa6ea6457bb1e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -385,6 +385,27 @@
       "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+    },
+    "shortcutExcludedCapture": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "caseCount": 1,
+      "commandCount": 4,
+      "cases": [
+        {
+          "caseId": "native-zoom-gesture",
+          "readyForResultEntry": "missing_evidence_files",
+          "commandCount": 4,
+          "invalidArtifactCount": 4,
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "filteredDryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+          "reason": "native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut."
+        }
+      ],
+      "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
     },
     "captureProvenanceChecklist": [
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",

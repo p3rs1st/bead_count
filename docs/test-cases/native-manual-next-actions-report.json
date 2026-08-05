@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T23:23:35.342Z",
+  "generatedAt": "2026-08-05T23:37:52.156Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "4dfe67e593abedd4f4dbb51bc61ce828c5fd5d7169e5b9051e82ea75232f39e5"
+      "sha256": "183be5c7be1c9595722546d410b790d0811aa90812fb71bc587fd037a56e5832"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "f9856fec328796bd122f80b90579d6e1549663daa07347bf551bec971a4632f4"
+      "sha256": "9d81d926bf9ab9577b356eafa033fae554d366b85268f45ff686fe80a3ac54fb"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "464d8bf130ccc180273cf7a7818f95701ffbc3dff5b2845259898c29ef3878e2"
+      "sha256": "8db51c8989fc3be3b36850b966db9b3d2ebcc243cd2777701659a95f2e7cce50"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "8c61c3d19a5a7d04dc87a1fb98079a1c863f02537aa3403c00a1a0f4ebf0c5f8"
+      "sha256": "c347b8bab9cac4c5515fc0ec05fac20c81c99ee8d468388e5f91aa4f0371e419"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "da3fcdebdf19cb62b92f7d4e05cb348c74527b3784e3494a87b34742c75120ed"
+      "sha256": "670cbd6aaa3f53f0182d9243bcdfd37f278ca41f7c7c49564e912156e2dc9eac"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "eaa61dc27cb3c4fbb5402dc53de7f0264d2179008569a44b3a2e71309e48db8a"
+      "sha256": "9b6ab7d3537166c8dce6a81ef33df3a2bc2190dbad0abb386109990eadd140ef"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "3bdfe390617239d237a668e639005b3d5e83093b912453a01daf8e0032b531b3"
+      "sha256": "0f486fbac2506a2e69c780b664b06878974b513f505f11fd9e11f1d9aaf36e88"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "304df85b9770721d5822453a53c84263f5d776e3172a64fcebdbfb376ad349de"
+      "sha256": "c604b1fa26e11c8c580f5357d82f07c64883a63413b711599f41339dad8f3e55"
     }
   ],
   "manualPlanReport": {
@@ -252,6 +252,27 @@
       "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
     },
+    "shortcutExcludedCapture": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "caseCount": 1,
+      "commandCount": 4,
+      "cases": [
+        {
+          "caseId": "native-zoom-gesture",
+          "readyForResultEntry": "missing_evidence_files",
+          "commandCount": 4,
+          "invalidArtifactCount": 4,
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "filteredDryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+          "reason": "native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut."
+        }
+      ],
+      "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
+    },
     "captureProvenanceChecklist": [
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -357,6 +378,27 @@
         "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+      },
+      "shortcutExcludedCapture": {
+        "gate": "STALE_SOURCE_ONLY=1",
+        "caseCount": 1,
+        "commandCount": 4,
+        "cases": [
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "commandCount": 4,
+            "invalidArtifactCount": 4,
+            "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "filteredDryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+            "filteredPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+            "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+            "reason": "native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut."
+          }
+        ],
+        "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
       },
       "captureProvenanceChecklist": [
         "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",

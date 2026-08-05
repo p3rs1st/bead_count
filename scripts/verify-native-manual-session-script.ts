@@ -25,6 +25,26 @@ type NextRecommendedCaptureArtifactStatus = {
   }>;
 };
 
+type ShortcutExcludedCapture = {
+  gate: "STALE_SOURCE_ONLY=1";
+  caseCount: number;
+  commandCount: number;
+  cases: Array<{
+    caseId: string;
+    readyForResultEntry: string;
+    commandCount: number;
+    invalidArtifactCount: number;
+    nextCaptureCommand: string;
+    filteredDryRunCommand: string;
+    filteredPreflightCommand: string;
+    filteredInteractiveCommand: string;
+    canonicalNotesFile: string;
+    notesTemplate: string;
+    reason: string;
+  }>;
+  rule: string;
+};
+
 type NextActionsReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -59,6 +79,7 @@ type NextActionsReport = {
       candidateCheckBlockedReason: string;
       artifactStatus: NextRecommendedCaptureArtifactStatus;
     };
+    shortcutExcludedCapture: ShortcutExcludedCapture;
   };
   recommendedSequence: [
     {
@@ -108,6 +129,7 @@ type NextActionsReport = {
         continuousExecutionCommand: string;
         rule: string;
       };
+      shortcutExcludedCapture: ShortcutExcludedCapture;
       nextRecommendedCapture: {
         caseId: string;
         captureLabel: string;
@@ -508,6 +530,7 @@ const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntr
 const candidateInitialization = nextActionsReport.recommendedSequence[3].candidateInitialization;
 const captureFilterConsistency = capturePhase.filterConsistency;
 const staleSourceOnlyCapture = capturePhase.staleSourceOnlyCapture;
+const shortcutExcludedCapture = capturePhase.shortcutExcludedCapture;
 const deviceReadinessSummary = {
   localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
   onlineDeviceCount: nextActionsReport.currentBlockers.onlineDeviceCount,
@@ -694,6 +717,20 @@ assert.deepEqual(
       "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
   },
   "session script requires next-actions to expose stale-source-only capture guidance",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.shortcutExcludedCapture,
+  shortcutExcludedCapture,
+  "session script requires recommended session shortcut-excluded guidance to match the capture phase",
+);
+assert(
+  shortcutExcludedCapture.cases.every(
+    (manualCase) =>
+      !staleSourceOnlyCapture.caseIds.includes(manualCase.caseId) &&
+      manualCase.invalidArtifactCount > 0 &&
+      manualCase.reason.includes(`not covered by ${staleSourceOnlyCapture.gate}`),
+  ),
+  "session script shortcut-excluded capture guidance must only include invalid cases outside STALE_SOURCE_ONLY=1",
 );
 const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
 const sessionLines = [
@@ -987,6 +1024,22 @@ const sessionLines = [
   `  echo ${shellQuote(`Stale-source-only dry run example: ${staleSourceOnlyCapture.dryRunCommand}`)}`,
   `  echo ${shellQuote(`Stale-source-only preflight example: ${staleSourceOnlyCapture.executionPreflightCommand}`)}`,
   `  echo ${shellQuote(`Stale-source-only interactive capture example: ${staleSourceOnlyCapture.interactiveExecutionCommand}`)}`,
+  `  echo ${shellQuote(`Shortcut-excluded stale/invalid cases: ${shortcutExcludedCapture.caseCount}`)}`,
+  `  echo ${shellQuote(`Shortcut-excluded commands: ${shortcutExcludedCapture.commandCount}`)}`,
+  `  echo ${shellQuote(`Shortcut-excluded rule: ${shortcutExcludedCapture.rule}`)}`,
+  ...shortcutExcludedCapture.cases.flatMap((manualCase) => [
+    `  echo ${shellQuote(`  Case: ${manualCase.caseId}`)}`,
+    `  echo ${shellQuote(`    Not covered by ${shortcutExcludedCapture.gate}: yes`)}`,
+    `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
+    `  echo ${shellQuote(`    Command count: ${manualCase.commandCount}`)}`,
+    `  echo ${shellQuote(`    Invalid capture artifacts: ${manualCase.invalidArtifactCount}`)}`,
+    `  echo ${shellQuote(`    Next capture: ${manualCase.nextCaptureCommand}`)}`,
+    `  echo ${shellQuote(`    Filtered dry run: ${manualCase.filteredDryRunCommand}`)}`,
+    `  echo ${shellQuote(`    Filtered preflight: ${manualCase.filteredPreflightCommand}`)}`,
+    `  echo ${shellQuote(`    Filtered interactive capture: ${manualCase.filteredInteractiveCommand}`)}`,
+    `  echo ${shellQuote(`    Canonical notes: ${manualCase.canonicalNotesFile}`)}`,
+    `  echo ${shellQuote(`    Reason: ${manualCase.reason}`)}`,
+  ]),
   "  echo \"Capture provenance checklist:\"",
   ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
   "}",
@@ -1198,6 +1251,23 @@ assert(
     dryRun.stdout.includes(`Stale-source-only dry run example: ${staleSourceOnlyCapture.dryRunCommand}`) &&
     dryRun.stdout.includes(`Stale-source-only preflight example: ${staleSourceOnlyCapture.executionPreflightCommand}`) &&
     dryRun.stdout.includes(`Stale-source-only interactive capture example: ${staleSourceOnlyCapture.interactiveExecutionCommand}`) &&
+    dryRun.stdout.includes(`Shortcut-excluded stale/invalid cases: ${shortcutExcludedCapture.caseCount}`) &&
+    dryRun.stdout.includes(`Shortcut-excluded commands: ${shortcutExcludedCapture.commandCount}`) &&
+    dryRun.stdout.includes(`Shortcut-excluded rule: ${shortcutExcludedCapture.rule}`) &&
+    shortcutExcludedCapture.cases.every(
+      (manualCase) =>
+        dryRun.stdout.includes(`  Case: ${manualCase.caseId}`) &&
+        dryRun.stdout.includes(`    Not covered by ${shortcutExcludedCapture.gate}: yes`) &&
+        dryRun.stdout.includes(`    Result-entry status: ${manualCase.readyForResultEntry}`) &&
+        dryRun.stdout.includes(`    Command count: ${manualCase.commandCount}`) &&
+        dryRun.stdout.includes(`    Invalid capture artifacts: ${manualCase.invalidArtifactCount}`) &&
+        dryRun.stdout.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
+        dryRun.stdout.includes(`    Filtered dry run: ${manualCase.filteredDryRunCommand}`) &&
+        dryRun.stdout.includes(`    Filtered preflight: ${manualCase.filteredPreflightCommand}`) &&
+        dryRun.stdout.includes(`    Filtered interactive capture: ${manualCase.filteredInteractiveCommand}`) &&
+        dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
+        dryRun.stdout.includes(`    Reason: ${manualCase.reason}`),
+    ) &&
     dryRun.stdout.includes("Capture provenance checklist:") &&
     dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
     dryRun.stdout.includes("Run native result readiness before apply; capture output alone is not completion evidence."),
@@ -1397,6 +1467,7 @@ const report = {
     candidateInitialization,
     captureFilterConsistency,
     staleSourceOnlyCapture,
+    shortcutExcludedCapture,
     nextRecommendedCapture,
   },
   deviceReadinessSummary,
