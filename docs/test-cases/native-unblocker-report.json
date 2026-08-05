@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T20:14:53.550Z",
+  "generatedAt": "2026-08-05T20:25:04.896Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "14b948c9ddffb97a974979a89ad5f232a62b309c5ed9ecd00e4291b003902c84"
+      "sha256": "330911ba8630530ff9694d0012cca35bd5c318cdf7a832a60b12d5b1a20df7b3"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "df78a1d76d50b3a50ee4e475023bef5fce8ff11860e2ba14fd4472d00a8fbd14"
+      "sha256": "e11cbf60d80d76279b21d5783359e1b89abf7c552c0d058a299ad10e56e915f0"
     }
   ],
   "passed": true,
@@ -107,7 +107,8 @@
     "Then refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",
     "Then refresh npm run test:native-manual-handoff and use docs/test-cases/native-manual-handoff.md Case Next Steps for the connected-device handoff table.",
     "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
-    "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence."
+    "Then record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json.",
+    "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after applying the completed candidate."
   ],
   "limitation": "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation."
 }

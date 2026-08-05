@@ -234,7 +234,7 @@ const report = {
         `Refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Execute docs/test-cases/manual-native-plan.json.",
-        "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json.",
+        "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json.",
       ]
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
@@ -243,7 +243,8 @@ const report = {
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Then refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
-        "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence.",
+        "Then record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json.",
+        "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after applying the completed candidate.",
       ],
   limitation:
     "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation.",
@@ -288,6 +289,16 @@ assert(
   report.nextActions.some((action) => action.includes(NATIVE_READINESS_REPORT_ARTIFACT) && action.includes("nativeManualCaseNextSteps")) &&
     report.nextActions.some((action) => action.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) && action.includes("Case Next Steps")),
   "native unblocker next actions must point to the per-case native/manual command sources",
+);
+assert(
+  report.nextActions.every((action) => action !== "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json.") &&
+    report.nextActions.some(
+      (action) =>
+        action.includes("docs/test-cases/manual-native-results.completed-candidate.json") &&
+        action.includes("readiness and apply") &&
+        action.includes("helper writes docs/test-cases/manual-native-results.json"),
+    ),
+  "native unblocker next actions must route result entry through the completed candidate and apply helper",
 );
 const nativeTargetGateMarkdown = [
   "# Native Target Gate",

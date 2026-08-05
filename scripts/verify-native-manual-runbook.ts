@@ -583,6 +583,7 @@ assert.equal(
 
 const requiredFiles = [
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.completed-candidate.json",
   "docs/test-cases/manual-native-results.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -611,7 +612,7 @@ const requiredFiles = [
 ];
 for (const relativePath of requiredFiles) {
   assert(runbook.includes(relativePath), `runbook does not reference ${relativePath}`);
-  if (!relativePath.endsWith("/")) {
+  if (!relativePath.endsWith("/") && relativePath !== "docs/test-cases/manual-native-results.completed-candidate.json") {
     assert(existsInRepo(relativePath), `${relativePath} is missing`);
   }
 }
@@ -837,6 +838,9 @@ const requiredLiterals = [
   "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",
   "After native/manual capture is complete, use this ordered sequence to move from collected evidence to a completion audit",
   "Do not skip ahead: each later command depends on the earlier gate being satisfied",
+  "It is only complete when every required case in `manual-native-plan.json` is executed on a real device or stable simulator, recorded in `docs/test-cases/manual-native-results.completed-candidate.json`, accepted by readiness, written to `docs/test-cases/manual-native-results.json` by the apply helper, and confirmed by `npm run test:completion-audit`",
+  "Completed candidate to fill after capture:",
+  "Live result written by apply helper:",
   "records the current adb/KVM/simulator signal without launching or repeating blocked native attempts",
   "a real adb device, KVM-capable host, or stable simulator can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts",
   "every capture command in the execution queue has the required screenshot, video when requested, UI hierarchy, foreground/focus, gfxinfo where required, and canonical notes artifacts",
@@ -984,6 +988,12 @@ assert(
     "For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the result in `manual-native-results.json`.",
   ),
   "runbook must not instruct testers to record native/manual case results directly in the live manual-native-results.json file",
+);
+assert(
+  !runbook.includes("Result file to update:") &&
+    runbook.includes("Completed candidate to fill after capture:") &&
+    runbook.includes("Live result written by apply helper:"),
+  "runbook scope must distinguish completed-candidate entry from the live apply-helper target",
 );
 
 const caseCoverage = plan.cases.map((manualCase) => {
