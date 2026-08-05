@@ -793,6 +793,10 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
     `${label} must include the current app source fingerprint`,
   );
   assert(
+    templateText.includes(`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`),
+    `${label} must include the current app source fingerprint files`,
+  );
+  assert(
     templateText.includes("current value from docs/test-cases/manual-native-plan-report.json"),
     `${label} must name the fingerprint source report`,
   );
@@ -13470,7 +13474,7 @@ const expectedNativeManualCaptureProvenanceChecklist = [
   "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
   "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
   "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-  "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+  "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
   "6. Run native result readiness before apply; capture output alone is not completion evidence.",
 ] as const;
 assert.deepEqual(
@@ -18826,6 +18830,7 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
       "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
       "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
       `Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: ${manualPlanReport.appSourceFingerprint.value} (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
+      `Canonical notes must include App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")} (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
       "Candidate captureCommands must match the queue commands exactly before running readiness.",
       `Run ${queueCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.`,
     ],
@@ -24196,6 +24201,14 @@ assert(
     manualCase.notesReviewGuardrails.some((guardrail) => guardrail.includes(nativeManualAppSourceFreshnessAudit.currentFingerprint)),
   ),
   "native manual app source freshness audit must mirror per-case notes fingerprint guardrails",
+);
+assert(
+  nativeManualResultEntryChecklistReport.cases.every((manualCase) =>
+    manualCase.notesReviewGuardrails.some((guardrail) =>
+      guardrail.includes(`App source fingerprint files: ${nativeManualAppSourceFreshnessAudit.fingerprintFiles.join(", ")}`),
+    ),
+  ),
+  "native manual app source freshness audit must mirror per-case notes fingerprint file-list guardrails",
 );
 for (const [reportName, negativeReport] of [
   ["readiness", nativeManualResultReadinessNegativeReport],

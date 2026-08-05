@@ -504,7 +504,7 @@ assert.deepEqual(
     "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
     "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
     "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-    "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+    "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
     "6. Run native result readiness before apply; capture output alone is not completion evidence.",
   ],
   "capture helper provenance checklist changed unexpectedly",

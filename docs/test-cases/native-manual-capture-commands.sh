@@ -208,7 +208,7 @@ preflight_matched_commands() {
   echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'
   echo '3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.'
   echo '4. After capture, copy concrete observations into the canonical case notes file, not the notes template.'
-  echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
+  echo '5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   local command
   for command in "${MATCHED_COMMANDS[@]}"; do
@@ -248,7 +248,7 @@ execute_matched_commands() {
       echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'
       echo '3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.'
       echo '4. After capture, copy concrete observations into the canonical case notes file, not the notes template.'
-      echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
+      echo '5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
       echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
       read -r -p "Put the native app on the matching screen, then press Enter to run this capture." _
     fi
@@ -280,7 +280,7 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo '2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.'
   echo '3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.'
   echo '4. After capture, copy concrete observations into the canonical case notes file, not the notes template.'
-  echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
+  echo '5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   echo "Command count: 31"
   echo "Stale source recapture case count: 7"

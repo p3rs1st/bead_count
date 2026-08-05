@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T21:25:48.238Z",
+  "generatedAt": "2026-08-05T21:39:18.463Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "95a0f4001b921bc6ad2c39d590218c6ba0c7aa005ba0606628d4bea6171aeaa7"
+      "sha256": "08a0286ed964aa0448df6389f1b165e7e4ba4046392c7528f6de6c7bfd4d7a87"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d1175472effeb0d43538bd8dc7f926d0c417f00c4305613c0eea4276e7322715"
+      "sha256": "ececd84febe73e45665ae01b711282774fd016ce4f4dec2128a3ad797cbfe131"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7c55398e920054b28290fb2db1e78df78cb0db01c1e9f43a5575d2a6359374ed"
+      "sha256": "45be8ad8ba7fcf3990ecab7a78f5b59e45c1f6a73b59dcf8f5d842423b529edb"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e5978832d878941a8d3a45a9ee93ab84ec780d7e74bc2c03e31264aef3afbbea"
+      "sha256": "64b63d927e8db41b700d85e7999431199d7a6c160bac9a124ba88eaef6aa3708"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "81500830958f42f25f73836ed1ae64fc5e690890ee263b6c73e1d0eca9cf6ee4"
+      "sha256": "e226c27464fd60b54821e1c6fcf69f12485cf01a51ec2d59ea6d0a5d4b77a2e6"
     }
   ],
   "passed": true,
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "c3dd4f9bb57c166f67c6605735f395d3623a5965cbb6eb219ae21f1df10c44a2",
+    "sha256": "c0c94fa06ea2db064a746e682f0d752a01d464bb3587eb9399dc2277f020a104",
     "lineCount": 476,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -653,7 +653,7 @@
     "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
     "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
     "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-    "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+    "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
     "6. Run native result readiness before apply; capture output alone is not completion evidence."
   ],
   "commandSummary": {
@@ -713,7 +713,7 @@
         "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
         "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
         "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-        "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
         "6. Run native result readiness before apply; capture output alone is not completion evidence."
       ],
       "stderrTail": []

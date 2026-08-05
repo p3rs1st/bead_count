@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T21:25:42.449Z",
+  "generatedAt": "2026-08-05T21:39:12.676Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "9d0459310256a801ff5da591df72ecbd144b879ff3e86f90fc40c10957c2d70c"
+      "sha256": "4660a5721ac1b4c010da5ee848a8a60d2147a7b9ca9d4eb462491d220b16e596"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "77b972b14530aa4192529bb5ca5210837bf7285bbb4255c83c3ad82b2268696b"
+      "sha256": "b968d8e63f98eef1dff994754f8819069ebaef9aed5d02ccadecefbd54b33251"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "0f26ced18ca6eabec467daa635d7e84340951e172319f11d224248c346e6a14e"
+      "sha256": "2e1c62b8e293dd0fd26ff4e3986f72f0f94862cddc388d9c530ccaefd8005efd"
     }
   ],
   "manualPlanReport": {
@@ -65,7 +65,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "1668925c62547335e5972398fead7e491b5f10f55618f73deacc72cacf04d60d",
+    "sha256": "54939e13c47903fca8a40eed7d640be68702dc33dd44d65ad3102e68864afc53",
     "lineCount": 614,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -100,7 +100,7 @@
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
       "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
       "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
       "6. Run native result readiness before apply; capture output alone is not completion evidence."
     ]
   },
@@ -577,7 +577,7 @@
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
       "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
       "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
       "6. Run native result readiness before apply; capture output alone is not completion evidence.",
       "Command count: 31",
       "Stale source recapture case count: 7",
@@ -727,7 +727,7 @@
         "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
         "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
         "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-        "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
         "6. Run native result readiness before apply; capture output alone is not completion evidence."
       ],
       "stderrTail": [

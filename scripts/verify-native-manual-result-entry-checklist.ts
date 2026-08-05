@@ -649,6 +649,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
     "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
     `Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: ${currentAppSourceFingerprintValue} (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
+    `Canonical notes must include App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")} (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).`,
     "Candidate captureCommands must match the queue commands exactly before running readiness.",
     `Run ${manualCase.resultEntry.readinessCommand} before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.`,
   ];
@@ -877,6 +878,16 @@ assert(
         requirement.includes("manual-native-plan-report.json"),
     ),
   "candidate flow summary requirements must cover tester, environment, execution-window, and app source fingerprint traceability",
+);
+assert(
+  cases.every((manualCase) =>
+    manualCase.notesReviewGuardrails.some(
+      (guardrail) =>
+        guardrail.includes("App source fingerprint files:") &&
+        guardrail.includes(manualPlanReport.appSourceFingerprint.files.join(", ")),
+    ),
+  ),
+  "result-entry checklist must require canonical notes to record app source fingerprint files",
 );
 assert.equal(candidateFlow.liveResultFile, EXPECTED_LIVE_RESULT_FILE, "candidate flow live result path must be canonical");
 assert.equal(candidateFlow.draftSourceFile, EXPECTED_DRAFT_SOURCE_FILE, "candidate flow draft source path must be canonical");

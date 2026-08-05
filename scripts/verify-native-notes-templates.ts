@@ -346,6 +346,10 @@ const caseResults = requiredCases.map((manualCase) => {
     `${manualCase.id} notes template must include the current app source fingerprint`,
   );
   assert(
+    templateText.includes(`App source fingerprint files: ${planReport.appSourceFingerprint.files.join(", ")}`),
+    `${manualCase.id} notes template must include the current app source fingerprint files`,
+  );
+  assert(
     templateText.includes("current value from docs/test-cases/manual-native-plan-report.json"),
     `${manualCase.id} notes template must name the fingerprint source report`,
   );

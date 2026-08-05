@@ -150,7 +150,7 @@ const captureProvenanceChecklist = [
   "Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
   "Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
   "After capture, copy concrete observations into the canonical case notes file, not the notes template.",
-  "Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+  "Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
   "Run native result readiness before apply; capture output alone is not completion evidence.",
 ] as const;
 const captureProvenanceChecklistLines = captureProvenanceChecklist.map((item, index) => `${index + 1}. ${item}`);

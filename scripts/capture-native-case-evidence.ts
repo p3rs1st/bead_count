@@ -444,6 +444,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count",
     "App build/source revision: TODO APK variant or source commit used for this native/manual run",
     `App source fingerprint: ${currentAppSourceFingerprint} (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)`,
+    `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")} (current file list from docs/test-cases/manual-native-plan-report.json; verify before execution)`,
     "Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result",
     "",
     "Representative capture command:",
@@ -1336,6 +1337,10 @@ for (const caseId of manualCaseIds) {
   );
   assert(templateText.includes("App build/source revision:"), `${caseId} notes template must request app build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${caseId} notes template must request app source fingerprint`);
+  assert(
+    templateText.includes(`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`),
+    `${caseId} notes template must request app source fingerprint files`,
+  );
   assert(templateText.includes("Representative capture command:"), `${caseId} notes template must include representative capture command guidance`);
   assert(
     templateText.includes(report.commandExamples[caseId]),
