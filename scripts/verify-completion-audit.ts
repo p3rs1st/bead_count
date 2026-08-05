@@ -5774,6 +5774,11 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     rerunGate: NativeRerunGate;
   };
   recommendedSession: NativeManualRecommendedSession;
+  connectedDeviceQuickStart: {
+    title: string;
+    steps: string[];
+    rerunGuard: string;
+  };
   firstBlockedCaseFilteredCaptureRecipe: {
     sourceReport: string;
     caseId: string;
@@ -18612,17 +18617,43 @@ assertSourceSnapshotsCurrent(
 assert.equal(nativeManualHandoffReport.passed, true, "native manual handoff report must pass");
 assert(
   nativeManualHandoffMarkdown.includes("# Native Manual Handoff") &&
+    nativeManualHandoffMarkdown.includes("## Connected-Device Quick Start") &&
     nativeManualHandoffMarkdown.includes("## Connected-Device Sequence") &&
     nativeManualHandoffMarkdown.includes("## Completion Boundary"),
-  "native manual handoff markdown must expose status, connected-device sequence, and completion boundary sections",
+  "native manual handoff markdown must expose status, connected-device quick start, connected-device sequence, and completion boundary sections",
 );
 assert(
   nativeManualHandoffMarkdown.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
     nativeManualHandoffMarkdown.includes(
       `Repeat blocked native attempts: ${String(nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ) &&
+    nativeManualHandoffMarkdown.includes(nativeManualHandoffReport.connectedDeviceQuickStart.rerunGuard) &&
     nativeManualHandoffMarkdown.includes("not completion evidence"),
   "native manual handoff markdown must mirror current native rerun and completion boundaries",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.connectedDeviceQuickStart,
+  {
+    title: "Connected-Device Quick Start",
+    steps: [
+      "Connect a real Android device or stable simulator that can launch the app UI.",
+      "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
+      "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+      "Rerun `npm run test:native-manual-session-preflight` after prepare.",
+      "Run `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+      "Run `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+      "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, initialize `docs/test-cases/manual-native-results.completed-candidate.json`, then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate.",
+    ],
+    rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
+  },
+  "native manual handoff report must expose the connected-device quick start",
+);
+assert(
+  nativeManualHandoffReport.connectedDeviceQuickStart.steps.every((step) => nativeManualHandoffMarkdown.includes(step)) &&
+    nativeManualHandoffMarkdown.includes(nativeManualHandoffReport.connectedDeviceQuickStart.title) &&
+    nativeManualHandoffMarkdown.includes("continue only when it reports a native target signal") &&
+    nativeManualHandoffMarkdown.includes("then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate"),
+  "native manual handoff markdown must include every connected-device quick-start line",
 );
 assert(
   nativeManualHandoffReport.recommendedSession.recommendedConnectedDeviceSequence.every((command) =>

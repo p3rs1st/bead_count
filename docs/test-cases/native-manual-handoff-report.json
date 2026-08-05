@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T10:55:47.044Z",
+  "generatedAt": "2026-08-05T11:04:57.370Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "7f1487f6de6fd2d1e5fefa42b22ab511e051291868626f5eb5edc17ac5e7677a"
+      "sha256": "05e11dfa8f6f4e3df8ef1d018d008eeef95643d0415db9940783d091e3c50488"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "d6ec702b6227204a0343d8bc05dcafa437c163c1b5aaa1dee1ae14436ff43698"
+      "sha256": "883e8b27d662c71dc9740daf749f1220168567aa4527b90816a9b77e8196a73e"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "de68c090108e39ad3fe0622743a6496c995f6c04b89fcbca892906be4ca18330"
+      "sha256": "94bd97625b1ff003ec2758370fff6f4e09ab24e65c3b84acf652edb2778b7bf2"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b9014532df567f8a0203ad04f412389496d8c4afdc1b143d71ce3229e3b3b767"
+      "sha256": "0ea327f16601086720c905b407692ca1b3c8f96880ed89612eacfb8a7077f9ad"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0efc448d64d2c44e42c44fa56fec18c8612cc420f0a753d5ab786f854a65f452"
+      "sha256": "5126d844097b9b26303c8267dfc49b58dd9c1dc60b57d65ab5de7dc38c756dd3"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "a82464a5dad557609d1fe7eeebac3f8ed7447979e2043bc14f870e6241efc127"
+      "sha256": "bfb55f1b893d17941772326b43aa11228545e2a552cbd6d627d2f6c9f135e60c"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -347,6 +347,19 @@
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+  },
+  "connectedDeviceQuickStart": {
+    "title": "Connected-Device Quick Start",
+    "steps": [
+      "Connect a real Android device or stable simulator that can launch the app UI.",
+      "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
+      "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+      "Rerun `npm run test:native-manual-session-preflight` after prepare.",
+      "Run `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+      "Run `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+      "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, initialize `docs/test-cases/manual-native-results.completed-candidate.json`, then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate."
+    ],
+    "rerunGuard": "Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
   },
   "firstBlockedCaseFilteredCaptureRecipe": {
     "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",

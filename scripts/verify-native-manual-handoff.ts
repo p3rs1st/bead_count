@@ -98,6 +98,12 @@ type RecommendedSession = {
   limitation: string;
 };
 
+type ConnectedDeviceQuickStart = {
+  title: string;
+  steps: string[];
+  rerunGuard: string;
+};
+
 type NativeRerunGate = {
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   shouldRepeatBlockedNativeAttempts: boolean;
@@ -2272,7 +2278,23 @@ const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
   commands.length ? commands.map((command) => `- \`${command}\``).join("\n") : `- ${empty}`;
+const formatMarkdownNumberedList = (items: readonly string[], empty = "None") =>
+  items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownTableRow = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
+
+const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
+  title: "Connected-Device Quick Start",
+  steps: [
+    "Connect a real Android device or stable simulator that can launch the app UI.",
+    "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
+    "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+    "Rerun `npm run test:native-manual-session-preflight` after prepare.",
+    "Run `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+    "Run `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
+    "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, initialize `docs/test-cases/manual-native-results.completed-candidate.json`, then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate.",
+  ],
+  rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -2304,6 +2326,7 @@ const report = {
     rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
   },
   recommendedSession: nextActionsReport.recommendedSession,
+  connectedDeviceQuickStart,
   firstBlockedCaseFilteredCaptureRecipe,
   caseFilteredCaptureRecipes,
   labelFilteredCaptureRecipes,
@@ -2447,6 +2470,12 @@ const handoffMarkdown = [
   "Acceptable new native target signals:",
   formatMarkdownList(report.rerunGate.acceptableNewSignals),
   "",
+  `## ${report.connectedDeviceQuickStart.title}`,
+  "",
+  formatMarkdownNumberedList(report.connectedDeviceQuickStart.steps),
+  "",
+  report.connectedDeviceQuickStart.rerunGuard,
+  "",
   "## Connected-Device Sequence",
   "",
   formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
@@ -2587,6 +2616,7 @@ const handoffMarkdown = [
 ].join("\n");
 assert(
   handoffMarkdown.includes("# Native Manual Handoff") &&
+    handoffMarkdown.includes("## Connected-Device Quick Start") &&
     handoffMarkdown.includes("## Connected-Device Sequence") &&
     handoffMarkdown.includes("## Stale App Source Recapture") &&
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
@@ -2598,8 +2628,16 @@ assert(
 );
 assert(
   handoffMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
-    handoffMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`),
+    handoffMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`) &&
+    handoffMarkdown.includes(report.connectedDeviceQuickStart.rerunGuard),
   "native manual handoff markdown must preserve the current native rerun gate",
+);
+assert(
+  report.connectedDeviceQuickStart.steps.every((step) => handoffMarkdown.includes(step)) &&
+    handoffMarkdown.includes(report.connectedDeviceQuickStart.title) &&
+    handoffMarkdown.includes("continue only when it reports a native target signal") &&
+    handoffMarkdown.includes("then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate"),
+  "native manual handoff markdown must include the concise connected-device quick start",
 );
 assert(
   report.staleAppSourceRecapture.cases.every((item) =>
