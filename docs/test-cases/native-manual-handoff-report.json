@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T15:38:04.558Z",
+  "generatedAt": "2026-08-05T15:50:18.164Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "7bb8a6e26abfe08bb0de6dfff77521f051e945be3b5a7404b3eeda621b7ff043"
+      "sha256": "8c65ffff7f27f7bf0799b11d0c353f5c088e1dcf8115a7b17eef39335caf0145"
     },
     {
       "file": "package.json",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "cd8c45fdc162723c67594897d1030a40d724428d806b09703f831d80bbbb7505"
+      "sha256": "5b1c76f2d80016a5ff725960df862979d56c29560207d1d25bacbadf95dbfa89"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5f4a7373bfe957a3d1956cb448e5c5caf3341444d396bb38aa94bc0c593c83da"
+      "sha256": "7218d8bea7d2842c16d5f0a60419f266e4979e29e3fa220f99dcff066fe8f269"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "f6088dd9ced7a7545bf86e7b481db815144aee62a1019dd0bec7376ce136d06c"
+      "sha256": "76c23ef6875031dba477e951579dda4dc4f75ff2ef8f78c864f129a8131a05d8"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "f942224b3d0c0f24364d103fcd12445b606df13a6ee62d1d31479042bfe689c0"
+      "sha256": "f83050485cb06f666198c915bbab83d5320080d8386929b89532affd873dfe1e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -315,6 +315,26 @@
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    "staleSourceOnlyCapture": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "source": "native-manual-execution-queue case readyForResultEntry",
+      "caseIds": [
+        "native-pattern-generated-grid",
+        "native-pattern-downloaded-webp",
+        "native-excel-import",
+        "native-backup-import",
+        "native-export-share-sheets",
+        "native-runtime-responsiveness",
+        "human-visual-review"
+      ],
+      "caseCount": 7,
+      "commandCount": 27,
+      "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
     },
     "captureProvenanceChecklist": [
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",

@@ -53,6 +53,18 @@ type NextActionsReport = {
       continuousExecutionCommand: string;
       rule: string;
     };
+    staleSourceOnlyCapture: {
+      gate: "STALE_SOURCE_ONLY=1";
+      source: string;
+      caseIds: string[];
+      caseCount: number;
+      commandCount: number;
+      dryRunCommand: string;
+      executionPreflightCommand: string;
+      interactiveExecutionCommand: string;
+      continuousExecutionCommand: string;
+      rule: string;
+    };
     captureProvenanceChecklist: string[];
     resultEntryChecklist: {
       command: string;

@@ -88,6 +88,13 @@ type CaptureCommandsReport = {
   commandCount: number;
   firstCommand: string;
   lastCommand: string;
+  staleSourceFilter: {
+    gate: "STALE_SOURCE_ONLY=1";
+    source: string;
+    caseIds: string[];
+    caseCount: number;
+    commandCount: number;
+  };
   limitation: string;
 };
 
@@ -380,6 +387,22 @@ const captureFilterConsistency = {
   rule:
     "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
 } as const;
+const staleSourceOnlyCapture = {
+  gate: captureCommandsReport.staleSourceFilter.gate,
+  source: captureCommandsReport.staleSourceFilter.source,
+  caseIds: captureCommandsReport.staleSourceFilter.caseIds,
+  caseCount: captureCommandsReport.staleSourceFilter.caseCount,
+  commandCount: captureCommandsReport.staleSourceFilter.commandCount,
+  dryRunCommand: `${captureCommandsReport.staleSourceFilter.gate} bash ${captureCommandsReport.script.file}`,
+  executionPreflightCommand:
+    `${captureCommandsReport.staleSourceFilter.gate} ${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
+  interactiveExecutionCommand:
+    `${captureCommandsReport.staleSourceFilter.gate} ${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
+  continuousExecutionCommand:
+    `${captureCommandsReport.staleSourceFilter.gate} ${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+  rule:
+    "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
+} as const;
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
 const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
 const nativeFixtureStagingReport = readJson<BlockedNativeReport>("docs/test-cases/native-fixture-staging-report.json");
@@ -455,6 +478,24 @@ assert.deepEqual(
   captureCommandsReport.script.filters,
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   "capture helper filters changed unexpectedly",
+);
+assert.deepEqual(
+  staleSourceOnlyCapture.caseIds,
+  queueReport.nextActions
+    .filter((action) => action.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+    .map((action) => action.id),
+  "stale-source-only capture cases must follow queue readyForResultEntry status",
+);
+assert.equal(
+  staleSourceOnlyCapture.commandCount,
+  queueReport.nextActions
+    .filter((action) => action.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+    .reduce((total, action) => total + action.allCaptureCommands.length, 0),
+  "stale-source-only capture command count must match queue stale-source commands",
+);
+assert(
+  staleSourceOnlyCapture.commandCount > 0 && staleSourceOnlyCapture.commandCount < captureCommandsReport.commandCount,
+  "stale-source-only capture shortcut must narrow the full capture command list",
 );
 assert.deepEqual(
   captureCommandsReport.script.captureProvenanceChecklist,
@@ -593,6 +634,7 @@ const recommendedSequence = [
     deviceEvidenceReadyCheck: captureCommandsReport.script.deviceEvidenceReadyCheck,
     filters: captureCommandsReport.script.filters,
     filterConsistency: captureFilterConsistency,
+    staleSourceOnlyCapture,
     captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
     commandCount: captureCommandsReport.commandCount,
     cases,
@@ -661,6 +703,7 @@ const recommendedSession = {
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",
   captureFilterConsistency,
+  staleSourceOnlyCapture,
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,
   candidateInitialization,

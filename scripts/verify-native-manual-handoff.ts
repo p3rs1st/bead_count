@@ -110,6 +110,18 @@ type RecommendedSession = {
     continuousExecutionCommand: string;
     rule: string;
   };
+  staleSourceOnlyCapture: {
+    gate: "STALE_SOURCE_ONLY=1";
+    source: string;
+    caseIds: string[];
+    caseCount: number;
+    commandCount: number;
+    dryRunCommand: string;
+    executionPreflightCommand: string;
+    interactiveExecutionCommand: string;
+    continuousExecutionCommand: string;
+    rule: string;
+  };
   resultEntryChecklist: {
     command: string;
     markdown: string;
@@ -2384,6 +2396,30 @@ assert(
   staleAppSourceRecaptureCases.every((item) => item.currentFingerprint === manualPlanReport.appSourceFingerprint.value),
   "native manual handoff stale app-source recapture cases must use the current manual plan fingerprint",
 );
+assert.deepEqual(
+  nextActionsReport.recommendedSession.staleSourceOnlyCapture.caseIds,
+  staleAppSourceRecaptureCases
+    .filter((item) => item.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+    .map((item) => item.caseId),
+  "native manual handoff stale-source-only capture shortcut must match queue stale-source recapture cases",
+);
+assert.equal(
+  nextActionsReport.recommendedSession.staleSourceOnlyCapture.commandCount,
+  staleAppSourceRecaptureCases
+    .filter((item) => item.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+    .reduce((total, item) => total + item.allCaptureCommands.length, 0),
+  "native manual handoff stale-source-only capture command count must match stale-source recapture commands",
+);
+assert(
+  nextActionsReport.recommendedSession.staleSourceOnlyCapture.dryRunCommand.includes("STALE_SOURCE_ONLY=1") &&
+    nextActionsReport.recommendedSession.staleSourceOnlyCapture.executionPreflightCommand.includes(
+      "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
+    ) &&
+    nextActionsReport.recommendedSession.staleSourceOnlyCapture.interactiveExecutionCommand.includes(
+      "RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+    ),
+  "native manual handoff stale-source-only capture shortcut must expose dry-run, preflight, and interactive commands",
+);
 const firstBlockedCaseFilteredCaptureRecipeLegacy = {
   sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
   caseId: firstBlockedAction.id,
@@ -2635,6 +2671,16 @@ const handoffMarkdown = [
   `- Current App source fingerprint: ${report.staleAppSourceRecapture.currentFingerprint}`,
   `- Stale evidence count: ${report.staleAppSourceRecapture.staleEvidenceCount}`,
   `- Instruction: ${report.staleAppSourceRecapture.instruction}`,
+  `- Shortcut gate: \`${report.recommendedSession.staleSourceOnlyCapture.gate}\``,
+  `- Shortcut cases: ${report.recommendedSession.staleSourceOnlyCapture.caseCount}`,
+  `- Shortcut commands: ${report.recommendedSession.staleSourceOnlyCapture.commandCount}`,
+  `- Shortcut rule: ${report.recommendedSession.staleSourceOnlyCapture.rule}`,
+  "- Shortcut dry run:",
+  `  - \`${report.recommendedSession.staleSourceOnlyCapture.dryRunCommand}\``,
+  "- Shortcut preflight:",
+  `  - \`${report.recommendedSession.staleSourceOnlyCapture.executionPreflightCommand}\``,
+  "- Shortcut interactive capture:",
+  `  - \`${report.recommendedSession.staleSourceOnlyCapture.interactiveExecutionCommand}\``,
   "",
   ...report.staleAppSourceRecapture.cases.flatMap((item) => [
     `### ${item.caseId}`,

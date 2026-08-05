@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T15:37:59.416Z",
+  "generatedAt": "2026-08-05T15:50:13.035Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "4e85673547020f281bc389f6e0f69bd612eaa9b625fe39ceb9b819868d4a4d5d"
+      "sha256": "8f46327ce1c1402be4788ff4a3af190a8d7f1e255d79c2d13f53a8ac83dfdc64"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "f6088dd9ced7a7545bf86e7b481db815144aee62a1019dd0bec7376ce136d06c"
+      "sha256": "76c23ef6875031dba477e951579dda4dc4f75ff2ef8f78c864f129a8131a05d8"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e599735c9da9207f13c4020d7fd07eb164743a1ce0140ca621a5e57aefdfd62a"
+      "sha256": "167c4329dc38cd246cf00f46889dcf27ee41e040ee3cef6a470c0cd0e954fdf3"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "20b0f1f1a08ac84beafab7d50c027e4deaa23f5d7e6ba3f88c38240f51e6431b"
+      "sha256": "7a7b93738a368230528c180a62a6f00279312ad5a2a776e1970470d11db4fa12"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3ee3c3fea222fa797bd2408ba4c5dd3b9ee4fb04d35517e9332b5ebf9668a8f0"
+      "sha256": "63a9aae989e9bc21eb396f47494ca828301315b8c1ad50cba8b336f77e8114fd"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "4372141a03052a7dd47f8d6986c806822354f72e3ee39d00a3a2f531f71fd7dc"
+      "sha256": "6043ce8db2e3c559a4570e2772604bd0144241efa2f81e2af7f64155360bec0a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b5789df3ac525897d43eae2b92d0e025f8477d274f90e7ea6a36e648ad56b9e3"
+      "sha256": "f79d5deaf43c9766a266ebc817d241ebc0f506433456393ff6d46123d9fa8a0a"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c0262cfb8ee956f22cd45b28e1a087c04efffa37ce0e0329cf688659c242e8bd"
+      "sha256": "6bda42ab0be1109dadc6188008338c06c8a96863a92ef9b934058d0e3eddea5a"
     }
   ],
   "manualPlanReport": {
@@ -182,6 +182,26 @@
       "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
     },
+    "staleSourceOnlyCapture": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "source": "native-manual-execution-queue case readyForResultEntry",
+      "caseIds": [
+        "native-pattern-generated-grid",
+        "native-pattern-downloaded-webp",
+        "native-excel-import",
+        "native-backup-import",
+        "native-export-share-sheets",
+        "native-runtime-responsiveness",
+        "human-visual-review"
+      ],
+      "caseCount": 7,
+      "commandCount": 27,
+      "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+    },
     "captureProvenanceChecklist": [
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -267,6 +287,26 @@
         "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+      },
+      "staleSourceOnlyCapture": {
+        "gate": "STALE_SOURCE_ONLY=1",
+        "source": "native-manual-execution-queue case readyForResultEntry",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "human-visual-review"
+        ],
+        "caseCount": 7,
+        "commandCount": 27,
+        "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
       },
       "captureProvenanceChecklist": [
         "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",

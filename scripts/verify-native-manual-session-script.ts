@@ -65,6 +65,18 @@ type NextActionsReport = {
         continuousExecutionCommand: string;
         rule: string;
       };
+      staleSourceOnlyCapture: {
+        gate: "STALE_SOURCE_ONLY=1";
+        source: string;
+        caseIds: string[];
+        caseCount: number;
+        commandCount: number;
+        dryRunCommand: string;
+        executionPreflightCommand: string;
+        interactiveExecutionCommand: string;
+        continuousExecutionCommand: string;
+        rule: string;
+      };
       captureProvenanceChecklist: string[];
       commandCount: number;
       cases: Array<{
@@ -114,6 +126,13 @@ type CaptureCommandsReport = {
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
     filters: string[];
+  };
+  staleSourceFilter: {
+    gate: "STALE_SOURCE_ONLY=1";
+    source: string;
+    caseIds: string[];
+    caseCount: number;
+    commandCount: number;
   };
   caseCount: number;
   commandCount: number;
@@ -434,6 +453,7 @@ const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizati
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
 const candidateInitialization = nextActionsReport.recommendedSequence[3].candidateInitialization;
 const captureFilterConsistency = capturePhase.filterConsistency;
+const staleSourceOnlyCapture = capturePhase.staleSourceOnlyCapture;
 const deviceReadinessSummary = {
   localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
   onlineDeviceCount: nextActionsReport.currentBlockers.onlineDeviceCount,
@@ -539,6 +559,26 @@ assert.deepEqual(
       "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
   },
   "session script requires next-actions to expose consistent capture-filter command variants",
+);
+assert.deepEqual(
+  staleSourceOnlyCapture,
+  {
+    gate: captureCommandsReport.staleSourceFilter.gate,
+    source: captureCommandsReport.staleSourceFilter.source,
+    caseIds: captureCommandsReport.staleSourceFilter.caseIds,
+    caseCount: captureCommandsReport.staleSourceFilter.caseCount,
+    commandCount: captureCommandsReport.staleSourceFilter.commandCount,
+    dryRunCommand: `${captureCommandsReport.staleSourceFilter.gate} bash ${captureCommandsReport.script.file}`,
+    executionPreflightCommand:
+      `${captureCommandsReport.staleSourceFilter.gate} ${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
+    interactiveExecutionCommand:
+      `${captureCommandsReport.staleSourceFilter.gate} ${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
+    continuousExecutionCommand:
+      `${captureCommandsReport.staleSourceFilter.gate} ${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+    rule:
+      "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
+  },
+  "session script requires next-actions to expose stale-source-only capture guidance",
 );
 const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
 const sessionLines = [
@@ -778,6 +818,13 @@ const sessionLines = [
   `  echo ${shellQuote(`Filtered dry run example: ${captureFilterConsistency.dryRunCommand}`)}`,
   `  echo ${shellQuote(`Filtered preflight example: ${captureFilterConsistency.executionPreflightCommand}`)}`,
   `  echo ${shellQuote(`Filtered interactive capture example: ${captureFilterConsistency.interactiveExecutionCommand}`)}`,
+  `  echo ${shellQuote(`Stale-source-only capture gate: ${staleSourceOnlyCapture.gate}`)}`,
+  `  echo ${shellQuote(`Stale-source-only cases: ${staleSourceOnlyCapture.caseCount}`)}`,
+  `  echo ${shellQuote(`Stale-source-only commands: ${staleSourceOnlyCapture.commandCount}`)}`,
+  `  echo ${shellQuote(`Stale-source-only rule: ${staleSourceOnlyCapture.rule}`)}`,
+  `  echo ${shellQuote(`Stale-source-only dry run example: ${staleSourceOnlyCapture.dryRunCommand}`)}`,
+  `  echo ${shellQuote(`Stale-source-only preflight example: ${staleSourceOnlyCapture.executionPreflightCommand}`)}`,
+  `  echo ${shellQuote(`Stale-source-only interactive capture example: ${staleSourceOnlyCapture.interactiveExecutionCommand}`)}`,
   "  echo \"Capture provenance checklist:\"",
   ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
   "}",
@@ -938,6 +985,11 @@ assert(
     dryRun.stdout.includes(`Filtered dry run example: ${captureFilterConsistency.dryRunCommand}`) &&
     dryRun.stdout.includes(`Filtered preflight example: ${captureFilterConsistency.executionPreflightCommand}`) &&
     dryRun.stdout.includes(`Filtered interactive capture example: ${captureFilterConsistency.interactiveExecutionCommand}`) &&
+    dryRun.stdout.includes(`Stale-source-only capture gate: ${staleSourceOnlyCapture.gate}`) &&
+    dryRun.stdout.includes(`Stale-source-only commands: ${staleSourceOnlyCapture.commandCount}`) &&
+    dryRun.stdout.includes(`Stale-source-only dry run example: ${staleSourceOnlyCapture.dryRunCommand}`) &&
+    dryRun.stdout.includes(`Stale-source-only preflight example: ${staleSourceOnlyCapture.executionPreflightCommand}`) &&
+    dryRun.stdout.includes(`Stale-source-only interactive capture example: ${staleSourceOnlyCapture.interactiveExecutionCommand}`) &&
     dryRun.stdout.includes("Capture provenance checklist:") &&
     dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
     dryRun.stdout.includes("Run native result readiness before apply; capture output alone is not completion evidence."),
@@ -1129,6 +1181,7 @@ const report = {
     resultEntryChecklist,
     candidateInitialization,
     captureFilterConsistency,
+    staleSourceOnlyCapture,
   },
   deviceReadinessSummary,
   resultEntrySummary,
