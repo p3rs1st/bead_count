@@ -75,6 +75,45 @@ Current app source fingerprint source: `docs/test-cases/manual-native-plan-repor
 - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
 - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
+## Case Next Steps
+
+Blocked cases now: 8/8
+Candidate checks now: `blocked_missing_evidence_files`
+Completion evidence: no
+
+- `native-pattern-generated-grid`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+- `native-pattern-downloaded-webp`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+- `native-excel-import`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+- `native-backup-import`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+- `native-export-share-sheets`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+- `native-runtime-responsiveness`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+- `native-zoom-gesture`: missing_evidence_files
+  - next capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+  - candidate blocked while case reports: `missing_evidence_files`
+- `human-visual-review`: stale_app_source_evidence_needs_recapture
+  - next capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+  - canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+
 ## Completion Blocker Coverage
 
 Use this matrix before filling the completed candidate to confirm every remaining objective blocker is covered by at least one passed native/manual case.

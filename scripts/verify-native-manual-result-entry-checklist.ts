@@ -809,6 +809,55 @@ assert(
   "candidate flow summary requirements must cover tester, environment, execution-window, and app source fingerprint traceability",
 );
 
+const caseNextStepSummary = {
+  caseCount: cases.length,
+  blockedCaseCount: cases.filter((manualCase) => manualCase.readyForResultEntry !== "ready").length,
+  readyCaseCount: cases.filter((manualCase) => manualCase.readyForResultEntry === "ready").length,
+  candidateCheckStatus: candidateFlow.candidateCheckStatus,
+  completionEvidence: completionBoundary.isCompletionEvidence,
+  rows: cases.map((manualCase) => ({
+    id: manualCase.id,
+    category: manualCase.category,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    nextCaptureCommand: manualCase.nextCaptureCommand,
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+    candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+    candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    captureManifestInvalidArtifactCount: manualCase.captureManifestInvalidArtifactCount,
+    requiredFieldCount: manualCase.requiredFieldsToUpdate.length,
+    evidenceToListCount: manualCase.evidenceToListCount,
+  })),
+};
+assert.equal(caseNextStepSummary.caseCount, summary.caseCount, "case next-step summary case count must mirror summary");
+assert.equal(
+  caseNextStepSummary.blockedCaseCount,
+  summary.blockedResultEntryCaseCount,
+  "case next-step summary blocked count must mirror summary",
+);
+assert.equal(caseNextStepSummary.readyCaseCount, 0, "case next-step summary must not claim ready cases before native/manual evidence");
+assert.equal(
+  caseNextStepSummary.completionEvidence,
+  false,
+  "case next-step summary must not be treated as completion evidence",
+);
+assert.deepEqual(
+  caseNextStepSummary.rows.map((manualCase) => manualCase.id),
+  cases.map((manualCase) => manualCase.id),
+  "case next-step summary must preserve case order",
+);
+assert(
+  caseNextStepSummary.rows.every(
+    (manualCase) =>
+      manualCase.candidateCheckStatus === candidateFlow.candidateCheckStatus &&
+      manualCase.candidateBlockedWhileCaseReports === manualCase.readyForResultEntry &&
+      manualCase.nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`) &&
+      manualCase.canonicalNotesFile.endsWith(`${manualCase.id}-notes.txt`) &&
+      manualCase.requiredFieldCount === summary.requiredFieldCount,
+  ),
+  "case next-step summary rows must expose case-specific capture, notes, candidate, and field requirements",
+);
+
 const completionBlockerCoverage = unique(cases.flatMap((manualCase) => manualCase.completionBlockersCoveredWhenPassed)).map(
   (requirement) => {
     const coveredCases = cases.filter((manualCase) => manualCase.completionBlockersCoveredWhenPassed.includes(requirement));
@@ -916,6 +965,19 @@ const markdownLines = [
   `- Initialize only after real native/manual capture artifacts and notes exist: \`${candidateFlow.initializationCommand}\``,
   `- Readiness: \`${candidateFlow.readinessCommand}\``,
   `- Apply: \`${candidateFlow.applyCommand}\``,
+  "",
+  "## Case Next Steps",
+  "",
+  `Blocked cases now: ${caseNextStepSummary.blockedCaseCount}/${caseNextStepSummary.caseCount}`,
+  `Candidate checks now: \`${caseNextStepSummary.candidateCheckStatus}\``,
+  `Completion evidence: ${caseNextStepSummary.completionEvidence ? "yes" : "no"}`,
+  "",
+  ...caseNextStepSummary.rows.flatMap((manualCase) => [
+    `- \`${manualCase.id}\`: ${manualCase.readyForResultEntry}`,
+    `  - next capture: \`${manualCase.nextCaptureCommand}\``,
+    `  - canonical notes: \`${manualCase.canonicalNotesFile}\``,
+    `  - candidate blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
+  ]),
   "",
   "## Completion Blocker Coverage",
   "",
@@ -1031,6 +1093,7 @@ const report = {
   completionBoundary,
   summary,
   candidateFlow,
+  caseNextStepSummary,
   completionBlockerCoverage,
   cases,
   assertions,
