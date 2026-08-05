@@ -19073,10 +19073,14 @@ const expectedStaleAppSourceRecaptureCases = nativeManualEvidenceGapsReport.case
   .map((caseGap) => {
     const queueAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === caseGap.id);
     assert(queueAction, `${caseGap.id} stale app-source recapture case must exist in execution queue`);
+    const resultEntryCase = nativeManualResultEntryChecklistReport.cases.find((manualCase) => manualCase.id === caseGap.id);
+    assert(resultEntryCase, `${caseGap.id} stale app-source recapture case must exist in result-entry checklist`);
     return {
       sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
       caseId: caseGap.id,
       readyForResultEntry: caseGap.readyForResultEntry,
+      candidateCheckStatus: resultEntryCase.candidateCheckStatus,
+      candidateCheckBlockedReason: resultEntryCase.candidateCheckBlockedReason,
       currentFingerprint: caseGap.appSourceFingerprintEvidence.currentFingerprint,
       staleEvidenceCount: caseGap.appSourceFingerprintEvidence.staleEvidenceCount,
       currentEvidenceCount: caseGap.appSourceFingerprintEvidence.currentEvidenceCount,
@@ -19108,6 +19112,8 @@ assert(
     [
       manualCase.caseId,
       manualCase.readyForResultEntry,
+      manualCase.candidateCheckStatus,
+      manualCase.candidateCheckBlockedReason,
       manualCase.currentFingerprint,
       manualCase.nextCaptureCommand,
       manualCase.canonicalNotesFile,

@@ -2202,10 +2202,14 @@ const staleAppSourceRecaptureCases = evidenceGapsReport.caseGaps
   .map((caseGap) => {
     const action = executionQueueReport.nextActions.find((candidate) => candidate.id === caseGap.id);
     assert(action, `${caseGap.id} stale app-source recapture case must exist in the execution queue`);
+    const resultEntryCase = resultEntryChecklistReport.cases.find((candidate) => candidate.id === caseGap.id);
+    assert(resultEntryCase, `${caseGap.id} stale app-source recapture case must exist in the result-entry checklist`);
     return {
       sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
       caseId: caseGap.id,
       readyForResultEntry: caseGap.readyForResultEntry,
+      candidateCheckStatus: resultEntryCase.candidateCheckStatus,
+      candidateCheckBlockedReason: resultEntryCase.candidateCheckBlockedReason,
       currentFingerprint: caseGap.appSourceFingerprintEvidence.currentFingerprint,
       staleEvidenceCount: caseGap.appSourceFingerprintEvidence.staleEvidenceCount,
       currentEvidenceCount: caseGap.appSourceFingerprintEvidence.currentEvidenceCount,
@@ -2234,6 +2238,16 @@ assert(
     ),
   ),
   "native manual handoff stale app-source recapture cases must expose only stale native evidence paths",
+);
+assert(
+  staleAppSourceRecaptureCases.every(
+    (item) =>
+      item.candidateCheckStatus === "blocked_missing_evidence_files" &&
+      item.candidateCheckBlockedReason.includes(item.caseId) &&
+      item.candidateCheckBlockedReason.includes(item.canonicalNotesFile) &&
+      /capture artifact/.test(item.candidateCheckBlockedReason),
+  ),
+  "native manual handoff stale app-source recapture cases must expose per-case candidate check blockers",
 );
 assert(
   staleAppSourceRecaptureCases.every((item) => item.currentFingerprint === manualPlanReport.appSourceFingerprint.value),
@@ -2491,6 +2505,9 @@ const handoffMarkdown = [
     `### ${item.caseId}`,
     "",
     `- Ready for result entry: ${item.readyForResultEntry}`,
+    `- Candidate checks: ${item.candidateCheckStatus}`,
+    `- Candidate checks blocked while case reports: ${item.readyForResultEntry}`,
+    `- Candidate blocked reason: ${item.candidateCheckBlockedReason}`,
     `- Current fingerprint evidence count: ${item.currentEvidenceCount}`,
     `- Stale fingerprint evidence count: ${item.staleEvidenceCount}`,
     `- Next capture command: \`${item.nextCaptureCommand}\``,
@@ -2644,6 +2661,8 @@ assert(
     [
       item.caseId,
       item.readyForResultEntry,
+      item.candidateCheckStatus,
+      item.candidateCheckBlockedReason,
       item.currentFingerprint,
       item.nextCaptureCommand,
       item.canonicalNotesFile,

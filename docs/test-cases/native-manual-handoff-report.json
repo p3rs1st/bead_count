@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T11:31:23.099Z",
+  "generatedAt": "2026-08-05T11:40:37.509Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "05e11dfa8f6f4e3df8ef1d018d008eeef95643d0415db9940783d091e3c50488"
+      "sha256": "d37f60a7b79fe5b1399b4e29387bcdff4731ca8b286cf7369c01d65538360850"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "d8d3fe3812a6d137846b5c7f992d92f83b96778bb6d598a69d6381dd6c3e3dbc"
+      "sha256": "52f7160aa6e529341404dc53f0ab3d4b99c0746218a4fc0b2f9b39fec66951c5"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "69e820037f9c8a674b0d79162047962bf40cdff90cb364420f05ceb392571409"
+      "sha256": "c367a765e42f26910703572598ab10f9720ef7ab9bee97067264fcec21b2dcb3"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "efa4ce713935f7029c7904b8cb2fd81b2e6ee3aa039bcaa49d619dccee93250c"
+      "sha256": "6a77a40897b65c61c7f004e3dd30851d0ac6cdf2ec3e38ad858ed8e0eb69551d"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8380b02dfaf30f7febef7b74bfe6968385195bf038d9b9638a42ff633d15fc88"
+      "sha256": "97f4a8bdc6f98a11edb06af393f64943985cfd688101274f0610e5c129bcb35b"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "6883ae86549282fce1f72ee66103e330639bb4e0c2b2e2bf35407c8e5d62deb3"
+      "sha256": "a6b84c24d4b0024870c7f66e429cffb3318afcd56de4267e3b0211a8b9f012ff"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2115,6 +2115,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-pattern-generated-grid",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
@@ -2158,6 +2160,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-pattern-downloaded-webp",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
@@ -2201,6 +2205,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-excel-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 5,
         "currentEvidenceCount": 0,
@@ -2262,6 +2268,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-backup-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 10,
         "currentEvidenceCount": 0,
@@ -2368,6 +2376,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-export-share-sheets",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 5,
         "currentEvidenceCount": 0,
@@ -2429,6 +2439,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-runtime-responsiveness",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
@@ -2481,6 +2493,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "native-zoom-gesture",
         "readyForResultEntry": "missing_evidence_files",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
@@ -2534,6 +2548,8 @@
         "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
         "caseId": "human-visual-review",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "currentFingerprint": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
