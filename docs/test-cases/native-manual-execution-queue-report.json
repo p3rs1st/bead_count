@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T19:44:52.648Z",
+  "generatedAt": "2026-08-05T19:53:55.684Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "9d4567b51fd616e22c4d8856c55379235db60a921978285d2233c0a93777d095"
+      "sha256": "2918b879e3f43ebb1bb75454e0ffbfff338989713b52f8cde7f7fcfd60e2f3f7"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "37eb7a9c273df3f72a3b50f4631e4ea4c207e4b2296836540f79ce0ff1f21b4f"
+      "sha256": "f687c6657df144a338c3ab2aa3904d7ac4f46eb56d6b983c8f5f1822d43de50b"
     }
   ],
   "passed": true,
@@ -3436,7 +3436,7 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 1956,
+    "lineCount": 2028,
     "caseCount": 8,
     "missingEvidence": 1,
     "missingRequiredEvidence": 54,
@@ -3483,7 +3483,7 @@
       "native-zoom-gesture": 6,
       "human-visual-review": 6
     },
-    "sha256": "76b8ca99c2dfc160cf21cdbea3d39f61fc8496d2047635f2e9be6d11053195b2",
+    "sha256": "50f9f6c6f20f4dca1f9a3c309e7d76a66aa6677645f9076a0e348b93f203747c",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [

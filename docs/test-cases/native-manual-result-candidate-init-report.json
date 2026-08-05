@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T19:45:14.362Z",
+  "generatedAt": "2026-08-05T19:54:17.387Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7c6ce389e61930f435f23f7ffbdd69b46aa9a8c17421f73f1f99e8c4f4b14a58"
+      "sha256": "d50fc3008f910cac77202a86b29bd0f9e633b94d29bb7182165f6b622752efcf"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "76b8ca99c2dfc160cf21cdbea3d39f61fc8496d2047635f2e9be6d11053195b2"
+      "sha256": "50f9f6c6f20f4dca1f9a3c309e7d76a66aa6677645f9076a0e348b93f203747c"
     }
   ],
   "manualPlanReport": {
@@ -66,7 +66,7 @@
   "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
   "defaultCandidateExists": false,
   "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
-  "createdTempCandidateSha256": "76b8ca99c2dfc160cf21cdbea3d39f61fc8496d2047635f2e9be6d11053195b2",
+  "createdTempCandidateSha256": "50f9f6c6f20f4dca1f9a3c309e7d76a66aa6677645f9076a0e348b93f203747c",
   "missingExplicitPathRejected": true,
   "missingExplicitPathReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
@@ -167,7 +167,7 @@
     "skeletonCompletionClaim": "Candidate skeleton only. Initialize manual-native-results.completed-candidate.json with the candidate-init helper only after real native/manual capture artifacts and notes exist, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
     "skeletonRequiredCaseCount": 8,
     "skeletonPendingCaseCount": 8,
-    "skeletonTodoCount": 37,
+    "skeletonTodoCount": 45,
     "createdCandidateIsSkeletonCopy": true,
     "requiresRealNativeExecution": true,
     "requiresTodoReplacement": true,

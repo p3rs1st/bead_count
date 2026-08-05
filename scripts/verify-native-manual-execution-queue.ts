@@ -186,6 +186,8 @@ const assertSimpleCaptureValue = (field: string, value: string, command: string)
     `capture command ${field} must be a simple queue value: ${field}=${value} in ${command}`,
   );
 };
+const buildNotesReplacementRule = (notesTemplate: string, canonicalNotesFile: string) =>
+  `Copy ${notesTemplate} to ${canonicalNotesFile} after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.`;
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const fixtureStagingReport = readJson<{
@@ -894,6 +896,7 @@ const candidateSkeleton = {
       observations: [
         `TODO: execute ${queueCase.title} on a real device or stable simulator before initializing ${SUGGESTED_CANDIDATE_FILE} with ${CANDIDATE_INIT_COMMAND}.`,
         `Use notes template ${queueCase.notesTemplate} and write canonical notes ${queueCase.resultEntry.canonicalNotesFile}.`,
+        buildNotesReplacementRule(queueCase.notesTemplate, queueCase.resultEntry.canonicalNotesFile),
         `Keep ${queueCase.resultEntry.evidenceToList.length} evidence entries, including ${queueCase.resultEntry.queueArtifactEvidence.length} queue artifacts, after the files exist.`,
         "Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate.",
       ].join(" "),
@@ -975,6 +978,9 @@ const checklistLines = [
     `   - Result entry: ${action.readyForResultEntry}`,
     `   - Result candidate: initialize \`${action.resultEntry.suggestedCandidateFile}\` with \`${action.resultEntry.initializationCommand}\`, replace every TODO, and do not edit \`${action.resultEntry.liveResultFile}\` directly`,
     `   - Canonical notes: \`${action.resultEntry.canonicalNotesFile}\``,
+    `   - Notes replacement rule: ${buildNotesReplacementRule(action.resultEntry.notesTemplate, action.resultEntry.canonicalNotesFile)}`,
+    "   - Candidate evidence uses canonical notes: yes",
+    "   - Candidate evidence uses notes template: no",
     `   - Evidence to list in candidate: ${action.resultEntry.evidenceToList.length} files including ${action.resultEntry.queueArtifactEvidence.length} queue artifacts`,
     `   - Candidate commands: \`${action.resultEntry.initializationCommand}\`, then \`${action.resultEntry.readinessCommand}\`, then \`${action.resultEntry.applyCommand}\``,
     "   - Required evidence:",
@@ -1035,6 +1041,9 @@ const checklistLines = [
     `- Status when complete: \`${manualCase.resultEntry.statusWhenComplete}\``,
     `- Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``,
     `- Notes template: \`${manualCase.resultEntry.notesTemplate}\``,
+    `- Notes replacement rule: ${buildNotesReplacementRule(manualCase.resultEntry.notesTemplate, manualCase.resultEntry.canonicalNotesFile)}`,
+    "- Candidate evidence uses canonical notes: yes",
+    "- Candidate evidence uses notes template: no",
     `- Required fields to update: ${manualCase.resultEntry.requiredFieldsToUpdate.join(", ")}`,
     `- Evidence entries to keep: ${manualCase.resultEntry.evidenceToList.length}`,
     `- Queue artifact evidence entries: ${manualCase.resultEntry.queueArtifactEvidence.length}`,
@@ -1093,6 +1102,9 @@ const checklistLines = [
     `First capture command: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
     `Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``,
+    `Notes replacement rule: ${buildNotesReplacementRule(manualCase.notesTemplate, manualCase.resultEntry.canonicalNotesFile)}`,
+    "Candidate evidence uses canonical notes: yes",
+    "Candidate evidence uses notes template: no",
     `Result candidate: \`${manualCase.resultEntry.suggestedCandidateFile}\``,
     `Evidence entries to list: ${manualCase.resultEntry.evidenceToList.length}`,
     `Queue artifacts to list: ${manualCase.resultEntry.queueArtifactEvidence.length}`,
@@ -1210,6 +1222,17 @@ for (const signal of report.rerunGate.acceptableNewSignals) {
   assert(
     checklistText.includes(`- ${signal}`),
     `native/manual execution queue checklist must print acceptable new target signal: ${signal}`,
+  );
+}
+for (const manualCase of caseQueue) {
+  const notesReplacementRule = buildNotesReplacementRule(manualCase.resultEntry.notesTemplate, manualCase.resultEntry.canonicalNotesFile);
+  assert(
+    checklistText.includes(`Notes template: \`${manualCase.resultEntry.notesTemplate}\``) &&
+      checklistText.includes(`Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``) &&
+      checklistText.includes(`Notes replacement rule: ${notesReplacementRule}`) &&
+      checklistText.includes("Candidate evidence uses canonical notes: yes") &&
+      checklistText.includes("Candidate evidence uses notes template: no"),
+    `${manualCase.id} execution queue checklist must print canonical-notes replacement guardrails`,
   );
 }
 

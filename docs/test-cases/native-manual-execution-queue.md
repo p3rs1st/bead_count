@@ -45,6 +45,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 21 files including 14 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -90,6 +93,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 21 files including 14 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -143,6 +149,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 35 files including 28 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -227,6 +236,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 70 files including 63 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -306,6 +318,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 35 files including 28 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -358,6 +373,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 31 files including 24 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -410,6 +428,9 @@ Acceptable new native target signals:
    - Result entry: missing_evidence_files
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 35 files including 28 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -457,6 +478,9 @@ Acceptable new native target signals:
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+   - Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+   - Candidate evidence uses canonical notes: yes
+   - Candidate evidence uses notes template: no
    - Evidence to list in candidate: 30 files including 21 queue artifacts
    - Candidate commands: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
@@ -659,6 +683,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 21
 - Queue artifact evidence entries: 14
@@ -691,6 +718,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 21
 - Queue artifact evidence entries: 14
@@ -723,6 +753,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 35
 - Queue artifact evidence entries: 28
@@ -769,6 +802,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 70
 - Queue artifact evidence entries: 63
@@ -850,6 +886,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 35
 - Queue artifact evidence entries: 28
@@ -896,6 +935,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 31
 - Queue artifact evidence entries: 24
@@ -938,6 +980,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 35
 - Queue artifact evidence entries: 28
@@ -984,6 +1029,9 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
+- Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+- Candidate evidence uses canonical notes: yes
+- Candidate evidence uses notes template: no
 - Required fields to update: status, completionBlockersCoveredWhenPassed, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
 - Evidence entries to keep: 30
 - Queue artifact evidence entries: 21
@@ -1436,6 +1484,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 21
 Queue artifacts to list: 14
@@ -1490,6 +1541,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 21
 Queue artifacts to list: 14
@@ -1549,6 +1603,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 35
 Queue artifacts to list: 28
@@ -1631,6 +1688,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 70
 Queue artifacts to list: 63
@@ -1722,6 +1782,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 35
 Queue artifacts to list: 28
@@ -1784,6 +1847,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 31
 Queue artifacts to list: 24
@@ -1842,6 +1908,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 35
 Queue artifacts to list: 28
@@ -1897,6 +1966,9 @@ Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
+Candidate evidence uses canonical notes: yes
+Candidate evidence uses notes template: no
 Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 Evidence entries to list: 30
 Queue artifacts to list: 21
