@@ -677,6 +677,10 @@ const executionQueueReport = readJson<{
     }>;
     nextCaptureCommand: string;
     notesTemplate: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
     resultEntry: {
       canonicalNotesFile: string;
     };

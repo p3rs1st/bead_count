@@ -28,6 +28,20 @@ type NextActionsReport = {
   };
   recommendedSession: {
     preflightCommand: string;
+    nextRecommendedCapture: {
+      caseId: string;
+      captureLabel: string;
+      nextCaptureCommand: string;
+      filteredDryRunCommand: string;
+      filteredPreflightCommand: string;
+      filteredInteractiveCommand: string;
+      notesTemplate: string;
+      canonicalNotesFile: string;
+      suggestedCandidateFile: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateCheckBlockedReason: string;
+    };
   };
   recommendedSequence: [
     {
