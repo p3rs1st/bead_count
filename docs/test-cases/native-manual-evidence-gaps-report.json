@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:17:58.162Z",
+  "generatedAt": "2026-08-05T02:44:45.944Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "37c3d7db7819e9e7a35bf1a7afe459fdc065591fe647cd6df68d89b467c70f79"
+      "sha256": "1cd8dbade98a83c488a4ec41efbe37a06abc329e511e090def8943924a1046ce"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -31,19 +31,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "797a911f3e5fef12b515ca40eea72fb941d608e5f00ad57105e3eff81539ee87"
+      "sha256": "575483da64a40656baffa572d208db9d251a72582a07ed867c2bc13ccaf1e277"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "d1d245351b4d40d906698cc702b84d436994d2b415abbf77d94803472e458bf8"
+      "sha256": "1dc4d19c1b948cc4a0a05c250ed3c1d04009fdc597e7439ce382ffd631fdd03a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "9b0c4c99f6c7891d51d4d39d8ea405148595b32006fcf29899a1f9ce29bb9a81"
+      "sha256": "8e931e7e9559ca8f04a68f2c91e1e464b232a0ec029e4c27a4d98774a8124644"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "3343289e2a8da643ba7230338125b942549cd365ae0749e732ad19568af7f357"
+      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
     }
   ],
   "passed": true,
@@ -62,7 +62,7 @@
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+    "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
     "files": [
       "App.tsx",
       "app.json",
@@ -199,27 +199,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
@@ -299,18 +299,19 @@
       ],
       "missingEvidence": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 3,
-        "currentEvidenceCount": 3,
-        "staleEvidenceCount": 0,
-        "currentEvidence": [
+        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 3,
+        "currentEvidence": [],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
               "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
             ],
-            "current": true
+            "current": false
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
@@ -318,7 +319,7 @@
             "fingerprints": [
               "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
             ],
-            "current": true
+            "current": false
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
@@ -326,10 +327,9 @@
             "fingerprints": [
               "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
             ],
-            "current": true
+            "current": false
           }
-        ],
-        "staleEvidence": []
+        ]
       },
       "missingRequiredEvidence": [
         {
@@ -406,7 +406,7 @@
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -425,32 +425,32 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
           "kind": "screenshot",
-          "bytes": 2457848
+          "bytes": 4212137
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
@@ -460,22 +460,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2613
+          "bytes": 2737
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
           "kind": "supporting",
-          "bytes": 463
+          "bytes": 464
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
           "kind": "supporting",
-          "bytes": 17131
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 47534
+          "bytes": 32440
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
@@ -485,7 +485,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
           "kind": "screenshot",
-          "bytes": 421713
+          "bytes": 428929
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
@@ -495,22 +495,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2614
+          "bytes": 2738
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
           "kind": "supporting",
-          "bytes": 375
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
           "kind": "supporting",
-          "bytes": 17130
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28518
+          "bytes": 28241
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
@@ -520,42 +520,42 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
           "kind": "notes",
-          "bytes": 9440
+          "bytes": 9862
         }
       ],
       "missingEvidence": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 3,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 3,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 3,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694"
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "kind": "notes",
             "fingerprints": [
-              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
             ],
-            "current": false
+            "current": true
           }
-        ]
+        ],
+        "staleEvidence": []
       },
       "missingRequiredEvidence": [
         {
@@ -632,7 +632,7 @@
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-excel-import",
@@ -651,27 +651,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         }
       ],
       "missingEvidence": [
@@ -793,7 +793,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 0,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 0,
@@ -938,27 +938,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         }
       ],
       "missingEvidence": [
@@ -1220,7 +1220,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 0,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 0,
@@ -1453,27 +1453,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         }
       ],
       "missingEvidence": [
@@ -1595,7 +1595,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 0,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 0,
@@ -1708,27 +1708,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         }
       ],
       "missingEvidence": [
@@ -1834,7 +1834,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 0,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 0,
@@ -1947,27 +1947,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         }
       ],
       "missingEvidence": [
@@ -2089,7 +2089,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 0,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 0,
@@ -2198,27 +2198,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 332
+          "bytes": 299
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 168376
+          "bytes": 428672
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 716
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 14904
+          "bytes": 28241
         },
         {
           "path": "docs/test-cases/visual-review-report.json",
@@ -2343,7 +2343,7 @@
       ],
       "missingEvidence": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+        "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,

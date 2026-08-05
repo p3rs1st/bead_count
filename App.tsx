@@ -3261,11 +3261,10 @@ export default function App() {
         await waitForUiPaint();
         await waitForFileStageDelayForTesting();
         const asset = firstPickedAsset(result.assets, '图纸导入');
-        const { copyPatternImage, readFileAsBase64 } = await loadPatternStorageTools();
+        const { copyPatternImage } = await loadPatternStorageTools();
         const ext = extensionFromFileName(asset.uri, 'jpg');
-        recognitionBase64 = await readFileAsBase64(asset.uri).catch(() => asset.base64 ?? '');
         imageUri = await copyPatternImage(asset.uri, ext);
-        recognitionImageUri = asset.uri;
+        recognitionImageUri = imageUri;
         assetFileName = asset.fileName ?? '';
       }
       const accountId = state?.activeAccountId;

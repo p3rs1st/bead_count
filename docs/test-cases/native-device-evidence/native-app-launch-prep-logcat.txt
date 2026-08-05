@@ -1,21 +1,9 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:46543 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:44357 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-05 10:11:15.084 15519 22646 I ReactNativeJS: Running "main"
-08-05 10:11:15.146 15519 22646 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
-08-05 10:11:15.177 15519 15519 I Quality : Skipped: true 1 cost 8.953706 refreshRate 8304138 bit true processName com.anonymous.bead_count
-08-05 10:11:15.191  3008  3080 I OplusAppSwitchManagerService:  handleAppVisible , r = ActivityRecord{99dc335 u0 com.anonymous.bead_count/.MainActivity} t34166}
-08-05 10:11:15.245 15519 15519 I Quality : Skipped: false 2 cost 18.398827 refreshRate 8304121 bit true processName com.anonymous.bead_count
-08-05 10:11:15.262 15519 15519 I Quality : Skipped: true 1 cost 10.805475 refreshRate 8304373 bit true processName com.anonymous.bead_count
-08-05 10:11:15.399  3008  3643 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=10811e9 Splash Screen com.anonymous.bead_count)/@0xe747eaf - animation-leash of window_animation)/@0x8d72bc, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@e975245, mPreProcessingAnimations={}
-08-05 10:11:15.403  3008  6503 W InputManager-JNI: Input channel object '10811e9 Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
-08-05 10:11:15.555  3008  3080 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
-08-05 10:11:15.555  3008  3080 I WindowManager: Window{10811e9 u0 Splash Screen com.anonymous.bead_count EXITING} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
-08-05 10:11:15.706  6722 22260 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.android.launcher, NextAppName = com.anonymous.bead_count
-08-05 10:11:15.723  6722 22260 I metis_v2_AppSwitchDataCollector: AppEnterEvent =  com.anonymous.bead_count, windowMode = 1,firstStart = true
-08-05 10:11:20.408 15519 15519 I Quality : Skipped: true 1 cost 8.473359 refreshRate 8302904 bit true processName com.anonymous.bead_count
+08-05 10:32:20.181 22680 22680 I Quality : Skipped: true 1 cost 9.053763 refreshRate 8305593 bit true processName com.anonymous.bead_count
 
 stderr:
 

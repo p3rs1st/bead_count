@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:02:23.561Z",
+  "generatedAt": "2026-08-05T02:44:19.573Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -19,18 +19,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "a40059b927732ac9726ae1d1843d40fd1280ea9705d0556e8c3f4ef238a910cf"
+      "sha256": "37eabffd39c7181fcc146658f35f712778ee476e00d9745f94bc8556b55f452a"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
+      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -65,7 +65,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "62af765e790aebd1afd654d0e0f77baec2d154a9ea9bb06bee0e589bd913b78f",
+    "sha256": "b89def8d0abaf47d4ae9533ad0a6de7d431c89d2f0588804ba498e6a8c81351e",
     "lineCount": 542,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -158,7 +158,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
       "evidenceToListCount": 21,

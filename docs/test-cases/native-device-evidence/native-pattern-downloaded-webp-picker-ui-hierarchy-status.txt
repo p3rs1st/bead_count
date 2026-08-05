@@ -1,17 +1,17 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:44357 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 pull /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:44357 pull /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=47534
-outputSha256=e92fc59021d6f80796a8d6c80b5dd3d38e6715820619a26d7fabfb82a735f0cd
+outputBytes=32440
+outputSha256=65c9560c590580941e94fc55941a3beff602318814f908cff891d5cd285db6fd
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml: 1 file pulled, 0 skipped. 0.3 MB/s (47534 bytes in 0.153s)
+/sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml: 1 file pulled, 0 skipped. 0.3 MB/s (32440 bytes in 0.111s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-picker-ui.xml

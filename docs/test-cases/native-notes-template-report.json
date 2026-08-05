@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:17:58.137Z",
+  "generatedAt": "2026-08-05T02:45:27.025Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
@@ -31,11 +31,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "37c3d7db7819e9e7a35bf1a7afe459fdc065591fe647cd6df68d89b467c70f79"
+      "sha256": "1cd8dbade98a83c488a4ec41efbe37a06abc329e511e090def8943924a1046ce"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "797a911f3e5fef12b515ca40eea72fb941d608e5f00ad57105e3eff81539ee87"
+      "sha256": "fb0a2fbd7b8b7805721e54c90ba269d0c2528888101b063d313c48981fa0f990"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
@@ -43,7 +43,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "19944a1aeccd11af4edcb29c7e0c96d99e98d44b808c81309365d9f0cccd5f80"
+      "sha256": "2bc204cc07e3ad7385d704e1831248a31e8251a8f8d023e885da2082a85bbad3"
     }
   ],
   "passed": true,
@@ -52,7 +52,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -100,7 +100,7 @@
       "requiredStepCount": 4,
       "expectedResultCount": 4,
       "requiredOutcomeNoteCount": 4,
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
       "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
@@ -121,7 +121,7 @@
       "requiredStepCount": 4,
       "expectedResultCount": 3,
       "requiredOutcomeNoteCount": 4,
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
       "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",

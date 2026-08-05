@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:02:28.662Z",
+  "generatedAt": "2026-08-05T02:44:09.835Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,15 +23,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "a40059b927732ac9726ae1d1843d40fd1280ea9705d0556e8c3f4ef238a910cf"
+      "sha256": "37eabffd39c7181fcc146658f35f712778ee476e00d9745f94bc8556b55f452a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0832a0591a0a60d8f9737d0272df0b3fef66bd737802449397f382b7ddd36112"
+      "sha256": "d66a8c00e92c84ee7906c44cf37e45f5ee20e242e4eb4a07299585be4c5237d6"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
+      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
@@ -39,11 +39,11 @@
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "d9015bed90d4f19d07e0c526103abb05cfe4fe46f7333e41e5c6ee3c161573f4"
+      "sha256": "1dc4d19c1b948cc4a0a05c250ed3c1d04009fdc597e7439ce382ffd631fdd03a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "89a647c157a3b1bb8787ab44dfec8e271255dd9d458afa0e3b2908b2937ad276"
+      "sha256": "8e931e7e9559ca8f04a68f2c91e1e464b232a0ec029e4c27a4d98774a8124644"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
@@ -54,7 +54,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -316,7 +316,7 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
           "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 5,
           "missingRequiredStepCount": 4,

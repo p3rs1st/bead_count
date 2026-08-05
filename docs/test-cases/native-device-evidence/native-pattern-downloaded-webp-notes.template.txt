@@ -9,7 +9,7 @@ Tester: TODO
 Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00
 Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count
 App build/source revision: TODO APK variant or source commit used for this native/manual run
-App source fingerprint: 29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5 (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
+App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
 
 Representative capture command:
@@ -74,7 +74,7 @@ Result entry guidance:
 - Canonical notes file: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt
 - Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json
 - Live results target: docs/test-cases/manual-native-results.json
-- Ready for result entry: stale_app_source_evidence_needs_recapture
+- Ready for result entry: needs_manual_observations_and_candidate_apply
 - Candidate checks: blocked_missing_evidence_files
 - Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
 - Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init

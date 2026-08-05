@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:08:01.328Z",
+  "generatedAt": "2026-08-05T02:29:00.921Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,11 +7,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "b7ddead2ce52be680f222e9a641b8b257683b1a922f2748a9552421bd75149b2"
+      "sha256": "41d5ebb1406f95ec7194f1c6aceb8782b38c4c5336561745faa403597b38323b"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "3343289e2a8da643ba7230338125b942549cd365ae0749e732ad19568af7f357"
+      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
     }
   ],
   "passed": true,
@@ -31,10 +31,10 @@
     "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
     "source": "native-direct-build-attempt-report",
     "present": true,
-    "bytes": 70827642,
+    "bytes": 70827226,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -54,13 +54,13 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.85:46543",
+        "serial": "10.90.213.85:44357",
         "state": "device",
-        "raw": "10.90.213.85:46543     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:17"
+        "raw": "10.90.213.85:44357     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:18"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.85:46543",
+    "selectedSerial": "10.90.213.85:44357",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
@@ -70,10 +70,10 @@
     "mainActivityForeground": true,
     "runtimeLoadErrorVisible": false,
     "currentFocus": [
-      "mCurrentFocus=Window{c654f4 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{99dc335 u0 com.anonymous.bead_count/.MainActivity} t34166}"
+      "mCurrentFocus=Window{796c724 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{df777a5 u0 com.anonymous.bead_count/.MainActivity} t34170}"
     ],
-    "pidof": "15519"
+    "pidof": "22680"
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -98,7 +98,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
     "present": true,
-    "bytes": 263094,
+    "bytes": 264691,
     "validPng": true,
     "width": 1240,
     "height": 2772

@@ -3,24 +3,34 @@ Title: Native import of downloaded Pixelbeads WebP
 Capture labels reviewed: picker, result
 
 Tester: TRAE CLI adb real-device capture
-Executed at: 2026-08-05T04:09:00+08:00
-Environment: OnePlus PHK110 Android 14 SDK 34 arm64-v8a, adb serial 10.90.213.83:33689, app package com.anonymous.bead_count.
-App build/source revision: release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk, APK sha256 8ff260235574a6d03e392b484113edbcee504f319621bd57c29f029c3d47606b, bundle sha256 f3bf6688242e73fd337d601b8270a940dac02551a55195f814ecacd31d47306b, working tree after source commit 8019e197d3aa6be268f8eb9de5dd00667f960b22 with WebP JPEG-normalization fix in src/lib/patternRecognition.ts.
-App source fingerprint: 7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5
-Evidence reviewed: Reviewed adb/device evidence plus native-pattern-downloaded-webp picker and result screenshots, UI hierarchies, capture provenance, focus/activity, screenshot status, UI dump status, logcat, and gfxinfo. The Android PhotoPicker accepted the staged Pixelbeads WebP, returned it to com.anonymous.bead_count as 1009393525.webp, and the fixed native build normalized the stored WebP through Expo ImageManipulator before recognition; rerun recognition completed with user-visible success, method 按格取色, 14 colors, and 897 total beads.
+Executed at: 2026-08-05T02:36:13.302Z
+Environment: OnePlus PHK110 Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:44357, app package com.anonymous.bead_count.
+App build/source revision: release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk, APK sha256 12b71043b5f61dada53fdad50c6ffa930f65a5d163fa0db8d90f273731d67949, app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c. The current source fix keeps native picker imports on the URI recognition path so WebP bytes are normalized by Expo ImageManipulator before JPEG decoding.
+App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
+Evidence reviewed: Reviewed adb/device evidence plus native-pattern-downloaded-webp picker and result screenshots, UI hierarchies, capture provenance, focus/activity, screenshot status, UI dump status, logcat, and gfxinfo. Android Photo Picker accepted the staged Pixelbeads WebP directly; the app imported it as 1002223518.jpg, normalized the stored image for recognition, and completed with user-visible success: method 按格取色, 14 colors, and 897 total beads.
 
 Reviewed evidence files:
+- docs/test-cases/manual-native-plan.json
+- docs/test-cases/manual-native-plan-report.json
+- docs/test-cases/native-direct-build-attempt-report.json
+- docs/test-cases/native-app-launch-prep-report.json
+- docs/test-cases/native-fixture-staging-report.json
+- docs/test-cases/patterns/pixelbeads-cute-cat.webp
 - docs/test-cases/native-device-evidence/adb-devices.txt
 - docs/test-cases/native-device-evidence/device-props.txt
 - docs/test-cases/native-device-evidence/screenshot-status.txt
 - docs/test-cases/native-device-evidence/current-screen.png
 - docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/current-ui.xml
+- docs/test-cases/native-device-evidence/native-app-launch-prep.png
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-pm-path.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-logcat.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-gfxinfo.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
@@ -28,6 +38,9 @@ Reviewed evidence files:
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-pm-path.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-logcat.txt
+- docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-gfxinfo.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt
@@ -41,34 +54,34 @@ Completion blockers covered when passed:
 - 测试用例尽可能覆盖
 
 Required fixtures from plan:
-- pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp. The fixture was staged to /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp and copied to /sdcard/DCIM/Camera/pixelbeads-cute-cat.webp so Android PhotoPicker showed it as the first recent image; device-side sha256 matched c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6.
+- pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp. The fixture was staged to /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp and copied to /sdcard/DCIM/Camera/pixelbeads-cute-cat.webp so Android Photo Picker showed it in recent images; local and staged fixture sha256 matched c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6.
 
 Required execution steps from plan:
-- S1: Run the Expo app on a native simulator or real device. Executed on the PHK110 real Android device through adb serial 10.90.213.83:33689 with com.anonymous.bead_count installed and foregrounded for result capture; picker capture correctly foregrounded Android PhotoPicker.
-- S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture. Opened the Patterns tab, tapped "选择图片并识别", and selected the first Android PhotoPicker image whose UI hierarchy described "拍摄于 2026年8月5日 上午3:50:14的照片"; this was the staged Pixelbeads WebP copy.
-- S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset. Android PhotoPicker accepted the WebP and returned it to the app; the app stored the selected asset as 1009393525.webp. Before the fix, rerun recognition failed with "SOI not found" because the stored WebP was passed to JPEG decoding; after the fix, native URI recognition normalized the stored image to JPEG internally and succeeded.
-- S4: Open the imported pattern detail if recognition succeeds. Recognition succeeded and enabled the WebP card actions, including 明细, 放大, 扣减, and 导出; the result capture reviewed the successful WebP card state. Detail opening remains available from the enabled 明细 action.
+- S1: Run the Expo app on a native simulator or real device. Executed on the PHK110 real Android device through adb serial 10.90.213.85:44357 with com.anonymous.bead_count installed and foregrounded for result capture; picker capture correctly foregrounded Android Photo Picker.
+- S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture. Opened the Patterns tab, tapped "选择图片并识别", and selected the first Android Photo Picker image from the staged fixture set.
+- S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset. Android Photo Picker accepted the WebP directly. The app received the selected asset, copied it into pattern storage as 1002223518.jpg, and recognition used the stored URI normalization path instead of passing raw WebP bytes into JPEG decoding.
+- S4: Open the imported pattern detail if recognition succeeds. Recognition succeeded and enabled the WebP card actions, including 明细, 放大, 重识别, 扣减, and 导出; the result capture reviewed the successful WebP card state. Detail opening remains available from the enabled 明细 action.
 
 Expected results from plan:
-- R1: The picker path either imports successfully or produces a documented, user-visible failure. The picker path imported successfully after the static picker import fix; the captured picker state shows Android PhotoPicker, and the result state shows the imported file as 1009393525.webp.
-- R2: If imported, recognition completes and the detail view shows the recognition method or note. The result UI hierarchy shows "1009393525.webp", "识别成功 · 按格取色 · 14 色 · 未扣减", "总用量 897 个", and the success notification "识别方式：按格取色 · 识别到 14 种颜色、897 个图纸用量。"
-- R3: No silent hang occurs during native image normalization. During rerun recognition the UI showed "正在识别色号用量，完成后会提示" and disabled card actions with "处理中, 忙碌中"; after completion it showed the success notification and re-enabled the successful card actions. No app freeze, crash, or foreground loss was observed.
+- R1: The picker path either imports successfully or produces a documented, user-visible failure. The picker path imported successfully after the native import fix; the captured picker state shows Android Photo Picker, and the result state shows the imported file as 1002223518.jpg.
+- R2: If imported, recognition completes and the detail view shows the recognition method or note. The result UI hierarchy shows "1002223518.jpg", "识别成功 · 按格取色 · 14 色 · 未扣减", "总用量 897 个", and the success notification "识别方式：按格取色 · 识别到 14 种颜色、897 个图纸用量。"
+- R3: No silent hang occurs during native image normalization. During recognition the UI showed "正在处理：识别图纸" and disabled controls with "忙碌中" labels; after completion it showed the success notification and re-enabled the successful card actions. No app freeze, crash, or foreground loss was observed.
 
 Required evidence from plan:
-- E1: Device or simulator platform and OS version. Reviewed adb-devices.txt and device-props.txt: OnePlus PHK110, Android 14, SDK 34, arm64-v8a, adb serial 10.90.213.83:33689.
-- E2: Screenshot and UI hierarchy of picker WebP state. Reviewed native-pattern-downloaded-webp-picker.png and native-pattern-downloaded-webp-picker-ui.xml; they show Android PhotoPicker foreground with the recent first image at bounds [0,764][307,1071], content description "拍摄于 2026年8月5日 上午3:50:14的照片".
-- E3: Screenshot and UI hierarchy of success or user-visible failure. Reviewed native-pattern-downloaded-webp-result.png and native-pattern-downloaded-webp-result-ui.xml; they show the app foreground with 1009393525.webp recognized successfully as 按格取色, 14 colors, and 897 total beads.
-- E4: Notes on picker WebP behavior. The platform picker accepted WebP directly. The app preserved the stored image as 1009393525.webp for preview and normalized it to JPEG only inside recognition, avoiding the previous "SOI not found" JPEG decoder failure.
+- E1: Device or simulator platform and OS version. Reviewed current adb/device evidence: OnePlus PHK110, Android 13, SDK 33, arm64-v8a, adb serial 10.90.213.85:44357.
+- E2: Screenshot and UI hierarchy of picker WebP state. Reviewed native-pattern-downloaded-webp-picker.png and native-pattern-downloaded-webp-picker-ui.xml; they show Android Photo Picker foreground with recent image tiles available for selection.
+- E3: Screenshot and UI hierarchy of success or user-visible failure. Reviewed native-pattern-downloaded-webp-result.png and native-pattern-downloaded-webp-result-ui.xml; they show the app foreground with 1002223518.jpg recognized successfully as 按格取色, 14 colors, and 897 total beads.
+- E4: Notes on picker WebP behavior. The platform picker accepted WebP directly. The app preserved a stored preview image and normalized the URI to JPEG inside recognition, avoiding the previous "SOI not found" JPEG decoder failure.
 - E5: Tester notes on responsiveness. The recognition phase displayed visible progress and disabled actions while busy, then completed with a notification and enabled result actions. No silent hang occurred during image normalization or recognition.
 
 Required outcome notes:
-- Q1: Describe the native picker WebP behavior. Android PhotoPicker displayed and accepted the staged Pixelbeads WebP directly, returning it to the app as a selected image asset; the app stored it as 1009393525.webp.
-- Q2: Record the user-visible success or failure state. Final reviewed state is success: "识别成功 · 按格取色 · 14 色 · 未扣减", "总用量 897 个", and success notification "1009393525.webp 重新识别成功".
+- Q1: Describe the native picker WebP behavior. Android Photo Picker displayed and accepted the staged Pixelbeads WebP directly, returning it to the app as a selected image asset.
+- Q2: Record the user-visible success or failure state. Final reviewed state is success: "识别成功 · 按格取色 · 14 色 · 未扣减", "总用量 897 个", and success notification "1002223518.jpg 识别成功".
 - Q3: State that no silent hang occurred, or mark the case failed/blocked. No silent hang occurred. The UI showed recognition progress, kept the app foregrounded, and returned to an interactive success state.
-- Q4: Record responsiveness notes during image normalization or recognition. During native WebP normalization and recognition, actions showed "处理中, 忙碌中"; after completion, 明细, 放大, 重新识别, 扣减, 导出, and 删除 were visible with the appropriate enabled or disabled state.
+- Q4: Record responsiveness notes during image normalization or recognition. During native WebP normalization and recognition, controls showed "处理中" or "忙碌中"; after completion, 明细, 放大, 重识别, 扣减, 导出, and 删除 were visible with the appropriate enabled or disabled state.
 
 Observations:
-- Initial real-device WebP import exposed a native gap: the stored 1009393525.webp preview worked, but recognition failed with "SOI not found" because src/lib/patternRecognition.ts tried to decode the WebP bytes as JPEG.
-- The fix normalizes native URI images through Expo ImageManipulator to JPEG before decodeJpegPixels, then reuses the normalized JPEG base64 for small images and downscales only images wider than the recognition target.
-- After rebuilding and installing the fixed release APK, rerun recognition on the same stored WebP succeeded without reselecting the file, proving the stored WebP image path and recognition normalization both work on the real Android device.
-- The successful WebP recognition result differs from the generated-grid JPEG fixture: WebP result is 14 colors and 897 beads, while the prior generated-grid JPEG result remains 3 colors and 85 beads.
+- Fresh current-build testing first reproduced the old failure as "图纸识别失败" / "SOI not found", because the native import branch read raw picker bytes as base64 and passed a WebP payload into recognizePatternImageBase64.
+- The fix keeps native picker imports on the URI recognition path: the app copies the selected asset, then calls recognizePatternImage(imageUri), which uses Expo ImageManipulator to normalize the image to JPEG before decodeJpegPixels.
+- After rebuilding and installing the fixed release APK, selecting the staged WebP completed without the "SOI not found" error and produced 14 colors / 897 beads on the real Android device.
+- The final result capture shows the recognized WebP card with enabled action buttons, and the app remained responsive throughout the busy and success states.
