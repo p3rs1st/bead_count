@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T12:38:05.985Z",
+  "generatedAt": "2026-08-05T12:46:36.713Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "ed4e527ed6f40c2247803503efc5d7725ae6cba3ea8f1ade590bbd808bd8bd19"
+      "sha256": "00aff5c0836c88244bacb43ab61e1a4030972a70c25f74e358dd4342860337ef"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "64625d0fc8c67934f22d1aa0816e63d01a879601c4e951613c187d6ff0f49b48"
+      "sha256": "2418445b3871b312750109943e023ca8b4eff0c98bf408751547d9716bc1e091"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "9305131ea62147465c665e7066c4b9cb4865171a3ca2ef53356f945fdd94dcd8"
+      "sha256": "37c213cff3ffb18540ee32aa0867de3c8161e70a9fa609c8360ebb725506dddb"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ac2eeb854d8fad20589f666f2868e453831a17798216bd4c3a26ea76fab8607b"
+      "sha256": "466f42ae1301d9a48e8eed924b0156a6b5f9d75c8b75f973819b0cdf9248ebdb"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,15 +47,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "9de7dc8486d4345de895e4d4772219fc2d589b15324f6568a827440a5e4d5c9b"
+      "sha256": "444ae79a57f0582fa960d528acf1e49f11186aaf08e3f2e1b9c8f11abfb1e653"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "c5995302fa481fa45f4d2dcb00fccfbc0f95bc321b38e1ecf7534076f75d3563"
+      "sha256": "46769df999901479b06c384421df28e676e9ed7a7ebbc0e63bbd8a6b0eafd8a2"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "807cf411fc77f3c52862df46cacab9fef8a00774b08ea9bb192f4d2a50a8bd77"
+      "sha256": "ee08f6f3c1ba3095c0136c05194c8270c0a46293dae7c342887d34dbdbc172b1"
     }
   ],
   "passed": true,
@@ -151,6 +151,65 @@
     "defaultCandidateExists": false,
     "candidateCheckStatus": "blocked_missing_evidence_files",
     "candidateCheckBlockedReason": "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    "caseReadinessBlockerCount": 8,
+    "caseReadinessBlockers": [
+      {
+        "id": "native-pattern-generated-grid",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
+      },
+      {
+        "id": "native-pattern-downloaded-webp",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed."
+      },
+      {
+        "id": "native-excel-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed."
+      },
+      {
+        "id": "native-backup-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed."
+      },
+      {
+        "id": "native-export-share-sheets",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed."
+      },
+      {
+        "id": "native-runtime-responsiveness",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed."
+      },
+      {
+        "id": "native-zoom-gesture",
+        "readyForResultEntry": "missing_evidence_files",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed."
+      },
+      {
+        "id": "human-visual-review",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed."
+      }
+    ],
     "summaryRequirements": [
       "Set summary.overallStatus to passed only after every required native/manual case result is passed.",
       "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
@@ -460,6 +519,7 @@
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -650,6 +710,7 @@
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -841,6 +902,7 @@
         "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1139,6 +1201,7 @@
         "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1679,6 +1742,7 @@
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1963,6 +2027,7 @@
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -2215,6 +2280,7 @@
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -2498,6 +2564,7 @@
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -2717,6 +2784,7 @@
     "every result entry names the completion blockers covered when the native/manual case passes",
     "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
     "every result entry repeats the current per-case ready-for-result-entry status in candidate check guidance",
+    "candidate flow exposes every per-case readiness blocker that currently blocks completed-candidate checks",
     "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
     "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
     "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",

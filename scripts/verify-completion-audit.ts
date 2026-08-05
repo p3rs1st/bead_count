@@ -2125,6 +2125,7 @@ const expectedNativeManualResultEntryChecklistAssertions = [
   "every result entry names the completion blockers covered when the native/manual case passes",
   "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
   "every result entry repeats the current per-case ready-for-result-entry status in candidate check guidance",
+  "candidate flow exposes every per-case readiness blocker that currently blocks completed-candidate checks",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -7336,6 +7337,14 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     defaultCandidateExists: boolean;
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
+    caseReadinessBlockerCount: number;
+    caseReadinessBlockers: Array<{
+      id: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      candidateCheckBlockedReason: string;
+    }>;
     summaryRequirements: string[];
     requiredFieldsToUpdate: string[];
     initializationCommand: string;
@@ -7376,6 +7385,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     nextCaptureCommand: string;
     captureCommands: string[];
     candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
     candidateCheckBlockedReason: string;
     initializationCommand: string;
     readinessCommand: string;
@@ -18390,6 +18400,14 @@ assert.deepEqual(
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
       "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    caseReadinessBlockerCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    caseReadinessBlockers: nativeManualExecutionQueueReport.caseQueue.map((queueCase) => ({
+      id: queueCase.id,
+      readyForResultEntry: queueCase.readyForResultEntry,
+      candidateCheckStatus: "blocked_missing_evidence_files",
+      candidateBlockedWhileCaseReports: queueCase.readyForResultEntry,
+      candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueCase.id} until every listed capture artifact exists and ${queueCase.resultEntry.canonicalNotesFile} is completed.`,
+    })),
     summaryRequirements: [
       "Set summary.overallStatus to passed only after every required native/manual case result is passed.",
       "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
@@ -18420,6 +18438,31 @@ assert.deepEqual(
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   "native manual result-entry checklist candidate flow must keep guarded candidate paths explicit",
+);
+assert.equal(
+  nativeManualResultEntryChecklistReport.candidateFlow.caseReadinessBlockerCount,
+  nativeManualResultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+  "native manual result-entry checklist candidate flow blocker count must mirror blocked result-entry cases",
+);
+assert.deepEqual(
+  nativeManualResultEntryChecklistReport.candidateFlow.caseReadinessBlockers.map((manualCase) => manualCase.id),
+  nativeManualResultEntryChecklistReport.cases
+    .filter((manualCase) => manualCase.readyForResultEntry !== "ready")
+    .map((manualCase) => manualCase.id),
+  "native manual result-entry checklist candidate flow blocker case order must mirror blocked cases",
+);
+assert(
+  nativeManualResultEntryChecklistText.includes(
+    `Candidate case readiness blockers: ${nativeManualResultEntryChecklistReport.candidateFlow.caseReadinessBlockerCount}`,
+  ) &&
+    nativeManualResultEntryChecklistReport.candidateFlow.caseReadinessBlockers.every((manualCase) =>
+      [
+        `- \`${manualCase.id}\`: case=\`${manualCase.readyForResultEntry}\`, candidate=\`${manualCase.candidateCheckStatus}\``,
+        `- blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
+        `- reason: ${manualCase.candidateCheckBlockedReason}`,
+      ].every((value) => nativeManualResultEntryChecklistText.includes(value)),
+    ),
+  "native manual result-entry checklist markdown must expose candidate flow case readiness blockers",
 );
 assert(
   nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some(
@@ -18602,6 +18645,11 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
     "blocked_missing_evidence_files",
     `${manualCase.id} candidate checks must remain blocked while evidence files are missing`,
   );
+  assert.equal(
+    manualCase.candidateBlockedWhileCaseReports,
+    manualCase.readyForResultEntry,
+    `${manualCase.id} candidate checks must expose the current case readiness blocker`,
+  );
   assert(
     manualCase.candidateCheckBlockedReason.includes(manualCase.id) &&
       manualCase.candidateCheckBlockedReason.includes(manualCase.canonicalNotesFile) &&
@@ -18648,6 +18696,9 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
       nativeManualResultEntryChecklistText.includes(manualCase.canonicalNotesFile) &&
       nativeManualResultEntryChecklistText.includes(manualCase.candidateCheckBlockedReason) &&
       nativeManualResultEntryChecklistText.includes(`Ready for result entry now: \`${manualCase.readyForResultEntry}\``) &&
+      nativeManualResultEntryChecklistText.includes(
+        `Candidate checks blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
+      ) &&
       nativeManualResultEntryChecklistText.includes(
         `Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports \`${manualCase.readyForResultEntry}\`.`,
       ) &&

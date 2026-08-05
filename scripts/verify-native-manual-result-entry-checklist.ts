@@ -293,6 +293,7 @@ const assertions = [
   "every result entry names the completion blockers covered when the native/manual case passes",
   "result entry checklist exposes a blocker-to-case coverage matrix for every remaining native/manual objective blocker",
   "every result entry repeats the current per-case ready-for-result-entry status in candidate check guidance",
+  "candidate flow exposes every per-case readiness blocker that currently blocks completed-candidate checks",
   "every result entry lists notes review guardrails for Reviewed evidence files, Evidence reviewed summary, capture provenance contents, App source fingerprint, capture commands, and readiness",
   "every blocked result entry labels candidate init, readiness, and apply commands as blocked until capture artifacts and canonical notes exist",
   "readiness and apply commands target the suggested completed-candidate path and are backed by package.json scripts",
@@ -641,6 +642,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     nextCaptureCommand: manualCase.nextCaptureCommand,
     captureCommands: manualCase.allCaptureCommands,
     candidateCheckStatus,
+    candidateBlockedWhileCaseReports: manualCase.readyForResultEntry,
     candidateCheckBlockedReason,
     initializationCommand: manualCase.resultEntry.initializationCommand,
     readinessCommand: manualCase.resultEntry.readinessCommand,
@@ -733,6 +735,16 @@ const candidateFlow = {
   candidateCheckStatus: "blocked_missing_evidence_files",
   candidateCheckBlockedReason:
     "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+  caseReadinessBlockerCount: cases.filter((manualCase) => manualCase.readyForResultEntry !== "ready").length,
+  caseReadinessBlockers: cases
+    .filter((manualCase) => manualCase.readyForResultEntry !== "ready")
+    .map((manualCase) => ({
+      id: manualCase.id,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    })),
   summaryRequirements: [
     "Set summary.overallStatus to passed only after every required native/manual case result is passed.",
     "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
@@ -765,6 +777,25 @@ assert.equal(
 assert(
   /capture artifact/.test(candidateFlow.candidateCheckBlockedReason) && /canonical notes/.test(candidateFlow.candidateCheckBlockedReason),
   "candidate flow blocked reason must mention capture artifacts and canonical notes",
+);
+assert.equal(
+  candidateFlow.caseReadinessBlockerCount,
+  summary.blockedResultEntryCaseCount,
+  "candidate flow blocker count must match blocked result-entry cases",
+);
+assert.deepEqual(
+  candidateFlow.caseReadinessBlockers.map((manualCase) => manualCase.id),
+  cases.filter((manualCase) => manualCase.readyForResultEntry !== "ready").map((manualCase) => manualCase.id),
+  "candidate flow blocker case order must mirror blocked result-entry cases",
+);
+assert(
+  candidateFlow.caseReadinessBlockers.every(
+    (manualCase) =>
+      manualCase.candidateCheckStatus === "blocked_missing_evidence_files" &&
+      manualCase.candidateBlockedWhileCaseReports === manualCase.readyForResultEntry &&
+      manualCase.candidateCheckBlockedReason.includes(manualCase.id),
+  ),
+  "candidate flow blockers must expose per-case readiness status, candidate status, and blocked reason",
 );
 assert(
   candidateFlow.summaryRequirements.some((requirement) => requirement.includes("summary.testedBy") && requirement.includes("tester")) &&
@@ -874,6 +905,12 @@ const markdownLines = [
   `- Live result file: \`${candidateFlow.liveResultFile}\``,
   `- Candidate checks now: \`${candidateFlow.candidateCheckStatus}\``,
   `- Candidate checks blocked reason: ${candidateFlow.candidateCheckBlockedReason}`,
+  `- Candidate case readiness blockers: ${candidateFlow.caseReadinessBlockerCount}`,
+  ...candidateFlow.caseReadinessBlockers.flatMap((manualCase) => [
+    `  - \`${manualCase.id}\`: case=\`${manualCase.readyForResultEntry}\`, candidate=\`${manualCase.candidateCheckStatus}\``,
+    `    - blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
+    `    - reason: ${manualCase.candidateCheckBlockedReason}`,
+  ]),
   "- Summary requirements before readiness/apply:",
   ...candidateFlow.summaryRequirements.map((requirement) => `  - ${requirement}`),
   `- Initialize only after real native/manual capture artifacts and notes exist: \`${candidateFlow.initializationCommand}\``,
@@ -908,6 +945,7 @@ const markdownLines = [
     `Notes template: \`${manualCase.notesTemplate}\``,
     `Canonical notes: \`${manualCase.canonicalNotesFile}\``,
     `Candidate checks now: \`${manualCase.candidateCheckStatus}\``,
+    `Candidate checks blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
     `Candidate checks blocked reason: ${manualCase.candidateCheckBlockedReason}`,
     `Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.map((requirement) => `\`${requirement}\``).join(", ")}`,
     `Evidence entries to keep: ${manualCase.evidenceToListCount}`,
@@ -971,7 +1009,8 @@ assert(
       checklistMarkdown.includes(`Ready for result entry now: \`${manualCase.readyForResultEntry}\``) &&
       checklistMarkdown.includes(
         `Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports \`${manualCase.readyForResultEntry}\`.`,
-      ),
+      ) &&
+      checklistMarkdown.includes(`Candidate checks blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``),
   ),
   "result entry checklist markdown must repeat each case readiness status in candidate check guidance",
 );
