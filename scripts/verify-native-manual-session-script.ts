@@ -34,6 +34,12 @@ type ShortcutExcludedCapture = {
     readyForResultEntry: string;
     commandCount: number;
     invalidArtifactCount: number;
+    invalidArtifactDetails: Array<{
+      command: string;
+      label: string;
+      artifact: string;
+      reason: string;
+    }>;
     nextCaptureCommand: string;
     filteredDryRunCommand: string;
     filteredPreflightCommand: string;
@@ -728,6 +734,8 @@ assert(
     (manualCase) =>
       !staleSourceOnlyCapture.caseIds.includes(manualCase.caseId) &&
       manualCase.invalidArtifactCount > 0 &&
+      manualCase.invalidArtifactDetails.length === manualCase.invalidArtifactCount &&
+      manualCase.invalidArtifactDetails.every((detail) => detail.artifact.length > 0 && detail.reason.length > 0) &&
       manualCase.reason.includes(`not covered by ${staleSourceOnlyCapture.gate}`),
   ),
   "session script shortcut-excluded capture guidance must only include invalid cases outside STALE_SOURCE_ONLY=1",
@@ -1033,6 +1041,10 @@ const sessionLines = [
     `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
     `  echo ${shellQuote(`    Command count: ${manualCase.commandCount}`)}`,
     `  echo ${shellQuote(`    Invalid capture artifacts: ${manualCase.invalidArtifactCount}`)}`,
+    `  echo ${shellQuote("    Invalid artifact reasons:")}`,
+    ...manualCase.invalidArtifactDetails.map(
+      (detail) => `  echo ${shellQuote(`      - ${detail.label}: ${detail.artifact}: ${detail.reason}`)}`,
+    ),
     `  echo ${shellQuote(`    Next capture: ${manualCase.nextCaptureCommand}`)}`,
     `  echo ${shellQuote(`    Filtered dry run: ${manualCase.filteredDryRunCommand}`)}`,
     `  echo ${shellQuote(`    Filtered preflight: ${manualCase.filteredPreflightCommand}`)}`,
@@ -1261,6 +1273,10 @@ assert(
         dryRun.stdout.includes(`    Result-entry status: ${manualCase.readyForResultEntry}`) &&
         dryRun.stdout.includes(`    Command count: ${manualCase.commandCount}`) &&
         dryRun.stdout.includes(`    Invalid capture artifacts: ${manualCase.invalidArtifactCount}`) &&
+        dryRun.stdout.includes("    Invalid artifact reasons:") &&
+        manualCase.invalidArtifactDetails.every((detail) =>
+          dryRun.stdout.includes(`      - ${detail.label}: ${detail.artifact}: ${detail.reason}`),
+        ) &&
         dryRun.stdout.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
         dryRun.stdout.includes(`    Filtered dry run: ${manualCase.filteredDryRunCommand}`) &&
         dryRun.stdout.includes(`    Filtered preflight: ${manualCase.filteredPreflightCommand}`) &&

@@ -686,33 +686,45 @@ const shortcutExcludedCaptureCases = cases
       (queueAction.captureEvidenceManifestSummary.invalidArtifactCount ?? 0) > 0
     );
   })
-  .map((manualCase) => ({
-    caseId: manualCase.id,
-    readyForResultEntry: manualCase.readyForResultEntry,
-    commandCount: manualCase.allCaptureCommands.length,
-    invalidArtifactCount:
-      queueReport.nextActions.find((action) => action.id === manualCase.id)?.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
-    nextCaptureCommand: manualCase.nextCaptureCommand,
-    filteredDryRunCommand: fillCaptureFilterCommand(
-      captureFilterConsistency.dryRunCommand,
-      manualCase.id,
-      manualCase.nextCaptureLabel,
-    ),
-    filteredPreflightCommand: fillCaptureFilterCommand(
-      captureFilterConsistency.executionPreflightCommand,
-      manualCase.id,
-      manualCase.nextCaptureLabel,
-    ),
-    filteredInteractiveCommand: fillCaptureFilterCommand(
-      captureFilterConsistency.interactiveExecutionCommand,
-      manualCase.id,
-      manualCase.nextCaptureLabel,
-    ),
-    canonicalNotesFile: manualCase.canonicalNotesFile,
-    notesTemplate: manualCase.notesTemplate,
-    reason:
-      `${manualCase.id} is not covered by ${staleSourceOnlyCapture.gate} because readyForResultEntry is ${manualCase.readyForResultEntry}; run the full capture helper or these filtered commands separately after the shortcut.`,
-  }));
+  .map((manualCase) => {
+    const queueAction = queueReport.nextActions.find((action) => action.id === manualCase.id);
+    assert(queueAction, `${manualCase.id} must exist in queue next actions`);
+    const invalidArtifactDetails = queueAction.captureEvidenceManifest.flatMap((entry) =>
+      (entry.invalidArtifactDetails ?? []).map((detail) => ({
+        command: entry.command,
+        label: entry.label,
+        artifact: detail.artifact,
+        reason: detail.reason,
+      })),
+    );
+    return {
+      caseId: manualCase.id,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      commandCount: manualCase.allCaptureCommands.length,
+      invalidArtifactCount: queueAction.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
+      invalidArtifactDetails,
+      nextCaptureCommand: manualCase.nextCaptureCommand,
+      filteredDryRunCommand: fillCaptureFilterCommand(
+        captureFilterConsistency.dryRunCommand,
+        manualCase.id,
+        manualCase.nextCaptureLabel,
+      ),
+      filteredPreflightCommand: fillCaptureFilterCommand(
+        captureFilterConsistency.executionPreflightCommand,
+        manualCase.id,
+        manualCase.nextCaptureLabel,
+      ),
+      filteredInteractiveCommand: fillCaptureFilterCommand(
+        captureFilterConsistency.interactiveExecutionCommand,
+        manualCase.id,
+        manualCase.nextCaptureLabel,
+      ),
+      canonicalNotesFile: manualCase.canonicalNotesFile,
+      notesTemplate: manualCase.notesTemplate,
+      reason:
+        `${manualCase.id} is not covered by ${staleSourceOnlyCapture.gate} because readyForResultEntry is ${manualCase.readyForResultEntry}; run the full capture helper or these filtered commands separately after the shortcut.`,
+    };
+  });
 const shortcutExcludedCapture = {
   gate: staleSourceOnlyCapture.gate,
   caseCount: shortcutExcludedCaptureCases.length,
@@ -728,6 +740,14 @@ assert(
 assert(
   shortcutExcludedCapture.cases.every((manualCase) => manualCase.invalidArtifactCount > 0),
   "shortcut-excluded capture cases must have invalid capture artifacts to justify extra guidance",
+);
+assert(
+  shortcutExcludedCapture.cases.every(
+    (manualCase) =>
+      manualCase.invalidArtifactDetails.length === manualCase.invalidArtifactCount &&
+      manualCase.invalidArtifactDetails.every((detail) => detail.artifact.length > 0 && detail.reason.length > 0),
+  ),
+  "shortcut-excluded capture cases must expose one invalid artifact reason for every invalid artifact",
 );
 
 const recommendedSequence = [

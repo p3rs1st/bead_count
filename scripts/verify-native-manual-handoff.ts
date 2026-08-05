@@ -98,6 +98,32 @@ type FingerprintEvidence = {
   current: boolean;
 };
 
+type ShortcutExcludedCapture = {
+  gate: "STALE_SOURCE_ONLY=1";
+  caseCount: number;
+  commandCount: number;
+  cases: Array<{
+    caseId: string;
+    readyForResultEntry: string;
+    commandCount: number;
+    invalidArtifactCount: number;
+    invalidArtifactDetails: Array<{
+      command: string;
+      label: string;
+      artifact: string;
+      reason: string;
+    }>;
+    nextCaptureCommand: string;
+    filteredDryRunCommand: string;
+    filteredPreflightCommand: string;
+    filteredInteractiveCommand: string;
+    canonicalNotesFile: string;
+    notesTemplate: string;
+    reason: string;
+  }>;
+  rule: string;
+};
+
 type RecommendedSession = {
   helper: {
     file: string;
@@ -153,6 +179,7 @@ type RecommendedSession = {
     continuousExecutionCommand: string;
     rule: string;
   };
+  shortcutExcludedCapture: ShortcutExcludedCapture;
   resultEntryChecklist: {
     command: string;
     markdown: string;
@@ -1084,6 +1111,15 @@ assertSameOrderedIds("manual/native plan cases", plan.cases.map((manualCase) => 
 assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native cases must remain required until completion");
 assert.equal(runbookReport.passed, true, "native manual runbook report must pass before handoff verification");
 assert.equal(nextActionsReport.passed, true, "native manual next-actions report must pass before handoff verification");
+assert(
+  Array.isArray(nextActionsReport.recommendedSession.shortcutExcludedCapture?.cases) &&
+    nextActionsReport.recommendedSession.shortcutExcludedCapture.cases.every(
+      (manualCase) =>
+        Array.isArray(manualCase.invalidArtifactDetails) &&
+        manualCase.invalidArtifactDetails.length === manualCase.invalidArtifactCount,
+    ),
+  "native manual handoff requires next-actions shortcut-excluded capture cases to expose invalid artifact details",
+);
 assert.equal(sessionPreflightReport.passed, true, "native manual session preflight report must pass before handoff verification");
 assert.deepEqual(
   runbookReport.rerunGate,
@@ -2857,6 +2893,15 @@ const handoffMarkdown = [
     ),
     "No stale cases outside shortcut",
   ),
+  "- Shortcut-excluded invalid artifact reasons:",
+  formatMarkdownList(
+    report.recommendedSession.shortcutExcludedCapture.cases.flatMap((item) =>
+      item.invalidArtifactDetails.map(
+        (detail) => `${item.caseId}/${detail.label}: ${detail.artifact}: ${detail.reason}`,
+      ),
+    ),
+    "No shortcut-excluded invalid artifacts",
+  ),
   "",
   ...report.staleAppSourceRecapture.cases.flatMap((item) => [
     `### ${item.caseId}`,
@@ -3115,8 +3160,16 @@ assert(
         handoffMarkdown.includes(item.caseId) &&
         handoffMarkdown.includes(item.readyForResultEntry) &&
         handoffMarkdown.includes(item.reason),
+    ) &&
+    report.recommendedSession.shortcutExcludedCapture.cases.every((item) =>
+      item.invalidArtifactDetails.every(
+        (detail) =>
+          handoffMarkdown.includes(`${item.caseId}/${detail.label}`) &&
+          handoffMarkdown.includes(detail.artifact) &&
+          handoffMarkdown.includes(detail.reason),
+      ),
     ),
-  "native manual handoff markdown must distinguish stale-source shortcut cases from stale cases with stronger blockers",
+  "native manual handoff markdown must distinguish stale-source shortcut cases from stale cases with stronger blockers and list invalid artifact reasons",
 );
 assert(
   report.caseHandoff.every((manualCase) => handoffMarkdown.includes(manualCase.id) && handoffMarkdown.includes(manualCase.captureCommand)),
