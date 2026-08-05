@@ -141,6 +141,8 @@ type NextActionsReport = {
         category: string;
         completionBlockersCoveredWhenPassed: string[];
         readyForResultEntry: string;
+        candidateCheckStatus: string;
+        candidateCheckBlockedReason: string;
         missingEvidenceCount: number;
         missingRequiredEvidenceCount: number;
         missingRequiredStepCount: number;
@@ -152,6 +154,10 @@ type NextActionsReport = {
         nextCaptureCommand: string;
         allCaptureCommands: string[];
         notesTemplate: string;
+        canonicalNotesFile: string;
+        initializationCommand: string;
+        readinessCommand: string;
+        applyCommand: string;
       }>;
     },
     {
@@ -517,6 +523,11 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   );
   assert.equal(nextAction.nextCaptureCommand, manualCase.nextCaptureCommand, `${manualCase.id} next-actions next command mismatch`);
   assert.equal(nextAction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} next-actions notes template mismatch`);
+  assert.equal(
+    nextAction.canonicalNotesFile,
+    manualCase.resultEntry.canonicalNotesFile,
+    `${manualCase.id} next-actions canonical notes mismatch`,
+  );
   assertPackageScripts(`${manualCase.id} capture`, manualCase.allCaptureCommands, packageJson);
   assertPackageScripts(
     `${manualCase.id} candidate`,
@@ -537,6 +548,27 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   );
   const candidateCheckStatus = "blocked_missing_evidence_files";
   const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${manualCase.resultEntry.canonicalNotesFile} is completed.`;
+  assert.equal(nextAction.candidateCheckStatus, candidateCheckStatus, `${manualCase.id} next-actions candidate status mismatch`);
+  assert.equal(
+    nextAction.candidateCheckBlockedReason,
+    candidateCheckBlockedReason,
+    `${manualCase.id} next-actions candidate blocked reason mismatch`,
+  );
+  assert.equal(
+    nextAction.initializationCommand,
+    manualCase.resultEntry.initializationCommand,
+    `${manualCase.id} next-actions candidate init command mismatch`,
+  );
+  assert.equal(
+    nextAction.readinessCommand,
+    manualCase.resultEntry.readinessCommand,
+    `${manualCase.id} next-actions candidate readiness command mismatch`,
+  );
+  assert.equal(
+    nextAction.applyCommand,
+    manualCase.resultEntry.applyCommand,
+    `${manualCase.id} next-actions candidate apply command mismatch`,
+  );
   assert.equal(
     manualCase.readyForResultEntry,
     queueAction.readyForResultEntry,

@@ -55,6 +55,12 @@ type QueueReport = {
     };
     nextCaptureCommand: string;
     notesTemplate: string;
+    resultEntry: {
+      canonicalNotesFile: string;
+      initializationCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
+    };
     readyForResultEntry: string;
   }>;
   preparationCommands: string[];
@@ -526,6 +532,12 @@ const captureCommandSet = new Set(queueReport.allCaptureCommands);
 const cases = queueReport.nextActions.map((action) => {
   assert(action.allCaptureCommands.length > 0, `${action.id} must expose capture commands`);
   assert(captureCommandSet.has(action.nextCaptureCommand), `${action.id} next capture command must come from queue commands`);
+  const candidateCheckStatus = "blocked_missing_evidence_files";
+  const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${action.id} until every listed capture artifact exists and ${action.resultEntry.canonicalNotesFile} is completed.`;
+  assert(
+    candidateCheckBlockedReason.includes(action.resultEntry.canonicalNotesFile),
+    `${action.id} candidate check blocked reason must name the canonical notes file`,
+  );
   for (const command of action.allCaptureCommands) {
     assert(captureCommandSet.has(command), `${action.id} capture command must come from queue commands: ${command}`);
     assert.equal(caseIdFromCommand(command), action.id, `${action.id} capture command CASE_ID mismatch`);
@@ -536,6 +548,8 @@ const cases = queueReport.nextActions.map((action) => {
     completionBlockersCoveredWhenPassed:
       completionBlockerRequirementsByCaseId[action.id as (typeof requiredCaseIds)[number]] ?? [],
     readyForResultEntry: action.readyForResultEntry,
+    candidateCheckStatus,
+    candidateCheckBlockedReason,
     missingEvidenceCount: action.missingEvidenceCount,
     missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
     missingRequiredStepCount: action.missingRequiredStepCount,
@@ -547,6 +561,10 @@ const cases = queueReport.nextActions.map((action) => {
     nextCaptureLabel: captureLabelFromCommand(action.nextCaptureCommand),
     allCaptureCommands: action.allCaptureCommands,
     notesTemplate: action.notesTemplate,
+    canonicalNotesFile: action.resultEntry.canonicalNotesFile,
+    initializationCommand: action.resultEntry.initializationCommand,
+    readinessCommand: action.resultEntry.readinessCommand,
+    applyCommand: action.resultEntry.applyCommand,
   };
 });
 

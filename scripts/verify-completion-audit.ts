@@ -7224,6 +7224,8 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         category: string;
         completionBlockersCoveredWhenPassed: string[];
         readyForResultEntry: string;
+        candidateCheckStatus: string;
+        candidateCheckBlockedReason: string;
         missingEvidenceCount: number;
         missingRequiredEvidenceCount: number;
         missingRequiredStepCount: number;
@@ -7235,6 +7237,10 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         nextCaptureLabel: string;
         allCaptureCommands: string[];
         notesTemplate: string;
+        canonicalNotesFile: string;
+        initializationCommand: string;
+        readinessCommand: string;
+        applyCommand: string;
       }>;
     },
     {
@@ -18121,6 +18127,8 @@ for (const manualCase of nextActionCapturePhase.cases) {
       category: queueAction.category,
       completionBlockersCoveredWhenPassed: expectedCompletionBlockersCoveredWhenPassed,
       readyForResultEntry: queueAction.readyForResultEntry,
+      candidateCheckStatus: "blocked_missing_evidence_files",
+      candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueAction.id} until every listed capture artifact exists and ${queueAction.resultEntry.canonicalNotesFile} is completed.`,
       missingEvidenceCount: queueAction.missingEvidenceCount,
       missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,
       missingRequiredStepCount: queueAction.missingRequiredStepCount,
@@ -18132,6 +18140,10 @@ for (const manualCase of nextActionCapturePhase.cases) {
       nextCaptureLabel: captureLabelFromCommand(queueAction.nextCaptureCommand),
       allCaptureCommands: queueAction.allCaptureCommands,
       notesTemplate: queueAction.notesTemplate,
+      canonicalNotesFile: queueAction.resultEntry.canonicalNotesFile,
+      initializationCommand: queueAction.resultEntry.initializationCommand,
+      readinessCommand: queueAction.resultEntry.readinessCommand,
+      applyCommand: queueAction.resultEntry.applyCommand,
     },
     `${manualCase.id} next action summary must mirror the execution queue action`,
   );

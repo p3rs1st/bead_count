@@ -69,9 +69,16 @@ type NextActionsReport = {
       commandCount: number;
       cases: Array<{
         id: string;
+        readyForResultEntry: string;
+        candidateCheckStatus: string;
+        candidateCheckBlockedReason: string;
         nextCaptureCommand: string;
         allCaptureCommands: string[];
         notesTemplate: string;
+        canonicalNotesFile: string;
+        initializationCommand: string;
+        readinessCommand: string;
+        applyCommand: string;
       }>;
     },
     {
@@ -476,6 +483,29 @@ assert.deepEqual(
   resultEntryCaseSummaries.map((manualCase) => manualCase.id),
   capturePhase.cases.map((manualCase) => manualCase.id),
   "session script result-entry cases must match capture phase case order",
+);
+assert.deepEqual(
+  resultEntryCaseSummaries.map((manualCase) => ({
+    id: manualCase.id,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+    initializationCommand: manualCase.initializationCommand,
+    readinessCommand: manualCase.readinessCommand,
+    applyCommand: manualCase.applyCommand,
+  })),
+  capturePhase.cases.map((manualCase) => ({
+    id: manualCase.id,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+    initializationCommand: manualCase.initializationCommand,
+    readinessCommand: manualCase.readinessCommand,
+    applyCommand: manualCase.applyCommand,
+  })),
+  "session script result-entry candidate guidance must match next-actions capture phase",
 );
 assert.deepEqual(
   capturePhase.captureProvenanceChecklist,
