@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T16:55:04.003Z",
+  "generatedAt": "2026-08-05T17:06:42.213Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6ca6a2631a027fc37322803dcf9777fc09168e1586a92df4df6b49f57aa7a097"
+      "sha256": "70f37f117489c6cb184def5d979b905ff646cb909dc20796e9a7d023c3f6bcb4"
     },
     {
       "file": "App.tsx",
@@ -2032,6 +2032,18 @@
       }
     ]
   },
+  "webObjectiveCoverage": {
+    "file": "docs/test-cases/web-ui-run-report.json",
+    "rowCount": 9,
+    "objectivePhraseCount": 23,
+    "coveredTitleCount": 15,
+    "expectedTitleCount": 15,
+    "expectedProjectCount": 2,
+    "expectedTestCount": 30,
+    "passedTestCount": 30,
+    "status": "passed",
+    "limitation": "This Web objective coverage matrix maps passed desktop/mobile Playwright tests to user requirements. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence."
+  },
   "assertions": [
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
@@ -2049,6 +2061,7 @@
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "fractional low-stock target input shows an inline default-value hint",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
+    "saved Web UI objective coverage maps passed desktop/mobile tests to user requirements",
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",

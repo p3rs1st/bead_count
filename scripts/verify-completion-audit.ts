@@ -899,6 +899,7 @@ const expectedUiArtifactAssertions = [
   "heavy file import/export work is pinned to cooperative UI-yield source checks",
   "fractional low-stock target input shows an inline default-value hint",
   "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
+  "saved Web UI objective coverage maps passed desktop/mobile tests to user requirements",
   "web Excel import fixture exists and is non-empty",
   "web Excel missing-amount fixture exists and is non-empty",
   "web backup import ZIP fixture exists and is non-empty",

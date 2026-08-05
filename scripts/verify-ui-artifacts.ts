@@ -16,10 +16,42 @@ type FeatureEntryCoverage = {
   screenshots: string[];
   reports: string[];
 } & ({ checkedItem: string } | { checkedItems: string[] });
+type WebUiObjectiveCoverageRow = {
+  id: string;
+  objectivePhrases: string[];
+  userRequirement: string;
+  testTitles: string[];
+  projects: string[];
+  expectedTestCount: number;
+  passedTestCount: number;
+  status: string;
+};
+type WebUiRunReport = {
+  passed: boolean;
+  projectCount: number;
+  titleCount: number;
+  testCount: number;
+  expectedProjects: string[];
+  expectedTitles: string[];
+  tests: Array<{ project: string; title: string; status: string }>;
+  objectiveCoverageSummary: {
+    rowCount: number;
+    objectivePhraseCount: number;
+    coveredTitleCount: number;
+    expectedTitleCount: number;
+    expectedProjectCount: number;
+    expectedTestCount: number;
+    passedTestCount: number;
+    status: string;
+    limitation: string;
+  };
+  objectiveCoverage: WebUiObjectiveCoverageRow[];
+};
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "ui-artifact-report.json");
+const WEB_UI_RUN_REPORT_PATH = path.join(ARTIFACT_DIR, "web-ui-run-report.json");
 const APP_SOURCE_PATH = path.join(process.cwd(), "App.tsx");
 const sourceSnapshotPaths = [
   "scripts/verify-ui-artifacts.ts",
@@ -3034,6 +3066,107 @@ const validateReport = (filePath: string, expectedProject: string, expectedKind:
   };
 };
 
+const validateWebUiObjectiveCoverage = () => {
+  const report = readJson(WEB_UI_RUN_REPORT_PATH) as WebUiRunReport;
+  assert.equal(report.passed, true, "Web UI run report must pass before mapping objective coverage");
+  assert.deepEqual(report.expectedProjects, [...projects], "Web UI objective coverage project matrix changed unexpectedly");
+  assert.equal(report.projectCount, projects.length, "Web UI run report project count changed unexpectedly");
+  assert.equal(report.titleCount, 15, "Web UI run report title count changed unexpectedly");
+  assert.equal(report.testCount, 30, "Web UI run report test count changed unexpectedly");
+  assert.equal(report.objectiveCoverageSummary.rowCount, 9, "Web UI objective coverage row count changed unexpectedly");
+  assert.equal(
+    report.objectiveCoverageSummary.objectivePhraseCount,
+    23,
+    "Web UI objective coverage phrase count changed unexpectedly",
+  );
+  assert.equal(
+    report.objectiveCoverageSummary.coveredTitleCount,
+    15,
+    "Web UI objective coverage covered-title count changed unexpectedly",
+  );
+  assert.equal(
+    report.objectiveCoverageSummary.expectedTitleCount,
+    15,
+    "Web UI objective coverage expected-title count changed unexpectedly",
+  );
+  assert.equal(
+    report.objectiveCoverageSummary.expectedProjectCount,
+    projects.length,
+    "Web UI objective coverage expected-project count changed unexpectedly",
+  );
+  assert.equal(
+    report.objectiveCoverageSummary.expectedTestCount,
+    30,
+    "Web UI objective coverage expected-test count changed unexpectedly",
+  );
+  assert.equal(
+    report.objectiveCoverageSummary.passedTestCount,
+    30,
+    "Web UI objective coverage passed-test count changed unexpectedly",
+  );
+  assert.equal(report.objectiveCoverageSummary.status, "passed", "Web UI objective coverage must pass");
+  assert(
+    /does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence/.test(
+      report.objectiveCoverageSummary.limitation,
+    ),
+    "Web UI objective coverage limitation must keep native/manual evidence gap explicit",
+  );
+  assert.equal(
+    report.objectiveCoverage.length,
+    report.objectiveCoverageSummary.rowCount,
+    "Web UI objective coverage rows do not match summary",
+  );
+
+  const expectedTitles = new Set(report.expectedTitles);
+  const coveredTitles = new Set<string>();
+  for (const row of report.objectiveCoverage) {
+    assert(row.id, "Web UI objective coverage row id is missing");
+    assert(row.userRequirement, `${row.id} Web UI objective coverage row is missing userRequirement`);
+    assert(row.objectivePhrases.length > 0, `${row.id} Web UI objective coverage row has no objective phrases`);
+    assert(row.testTitles.length > 0, `${row.id} Web UI objective coverage row has no test titles`);
+    assert.equal(row.status, "passed", `${row.id} Web UI objective coverage row must pass`);
+    assert.deepEqual(row.projects, [...projects], `${row.id} Web UI objective coverage projects changed unexpectedly`);
+    assert.equal(
+      row.expectedTestCount,
+      row.testTitles.length * projects.length,
+      `${row.id} Web UI objective coverage expected test count is inconsistent`,
+    );
+    assert.equal(
+      row.passedTestCount,
+      row.expectedTestCount,
+      `${row.id} Web UI objective coverage passed test count is inconsistent`,
+    );
+    for (const title of row.testTitles) {
+      assert(expectedTitles.has(title), `${row.id} Web UI objective coverage has unknown title: ${title}`);
+      coveredTitles.add(title);
+      for (const project of projects) {
+        assert(
+          report.tests.some((test) => test.project === project && test.title === title && test.status === "passed"),
+          `${row.id} Web UI objective coverage missing passed ${project} test: ${title}`,
+        );
+      }
+    }
+  }
+  assert.deepEqual(
+    [...coveredTitles].sort(),
+    [...expectedTitles].sort(),
+    "Web UI objective coverage does not cover every expected title",
+  );
+
+  return {
+    file: path.relative(process.cwd(), WEB_UI_RUN_REPORT_PATH),
+    rowCount: report.objectiveCoverageSummary.rowCount,
+    objectivePhraseCount: report.objectiveCoverageSummary.objectivePhraseCount,
+    coveredTitleCount: coveredTitles.size,
+    expectedTitleCount: report.objectiveCoverageSummary.expectedTitleCount,
+    expectedProjectCount: report.objectiveCoverageSummary.expectedProjectCount,
+    expectedTestCount: report.objectiveCoverageSummary.expectedTestCount,
+    passedTestCount: report.objectiveCoverageSummary.passedTestCount,
+    status: report.objectiveCoverageSummary.status,
+    limitation: report.objectiveCoverageSummary.limitation,
+  };
+};
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const summary = {
@@ -3117,6 +3250,7 @@ const summary = {
       reportCount: number;
     }>,
   },
+  webObjectiveCoverage: validateWebUiObjectiveCoverage(),
   assertions: [
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
@@ -3134,6 +3268,7 @@ const summary = {
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "fractional low-stock target input shows an inline default-value hint",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
+    "saved Web UI objective coverage maps passed desktop/mobile tests to user requirements",
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
