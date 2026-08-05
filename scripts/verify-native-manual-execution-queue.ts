@@ -951,6 +951,7 @@ const checklistLines = [
   `Capture commands: ${allCaptureCommands.length}`,
   `Capture manifest ready commands: ${captureEvidenceManifestSummary.readyCommandCount}/${captureEvidenceManifestSummary.commandCount}`,
   `Capture manifest missing artifacts: ${captureEvidenceManifestSummary.missingArtifactCount}`,
+  `Capture manifest invalid artifacts: ${captureEvidenceManifestSummary.invalidArtifactCount}`,
   `Native rerun gate: ${nativeRerunGate.status}`,
   `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
   `Native rerun gate reason: ${nativeRerunGate.reason}`,
@@ -980,14 +981,22 @@ const checklistLines = [
     `   - Missing R prompts: ${action.missingExpectedResultCount}`,
     `   - Missing Q prompts: ${action.missingRequiredOutcomeNoteCount}`,
     `   - First missing capture: \`${action.nextCaptureCommand}\``,
-    `   - Capture manifest: ${action.captureEvidenceManifestSummary.readyCommandCount}/${action.captureEvidenceManifestSummary.commandCount} ready, ${action.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts`,
+    `   - Capture manifest: ${action.captureEvidenceManifestSummary.readyCommandCount}/${action.captureEvidenceManifestSummary.commandCount} ready, ${action.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts, ${action.captureEvidenceManifestSummary.invalidArtifactCount} invalid artifacts`,
     "   - Capture commands:",
     ...action.allCaptureCommands.map((command) => `     - \`${command}\``),
     "   - Capture artifact status:",
     ...action.captureEvidenceManifest.map(
       (entry) =>
-        `     - ${entry.label}: ${entry.ready ? "ready" : "missing"} (${entry.missingArtifacts.length} missing artifacts)`,
+        `     - ${entry.label}: ${entry.ready ? "ready" : "not ready"} (${entry.missingArtifacts.length} missing artifacts, ${entry.invalidArtifacts.length} invalid artifacts)`,
     ),
+    ...(action.captureEvidenceManifest.some((entry) => entry.invalidArtifactDetails.length > 0)
+      ? [
+          "   - Invalid artifact reasons:",
+          ...action.captureEvidenceManifest.flatMap((entry) =>
+            entry.invalidArtifactDetails.map((detail) => `     - ${entry.label}: ${detail.artifact}: ${detail.reason}`),
+          ),
+        ]
+      : ["   - Invalid artifact reasons: none"]),
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
     `   - Result candidate: initialize \`${action.resultEntry.suggestedCandidateFile}\` with \`${action.resultEntry.initializationCommand}\`, replace every TODO, and do not edit \`${action.resultEntry.liveResultFile}\` directly`,
@@ -1081,11 +1090,18 @@ const checklistLines = [
       `- Command: \`${entry.command}\``,
       `  - Label: ${entry.label}`,
       `  - Ready: ${entry.ready ? "yes" : "no"}`,
+      `  - Invalid artifact count: ${entry.invalidArtifacts.length}`,
       "  - Expected artifacts:",
       ...entry.expectedArtifacts.map((artifact) => `    - ${artifact}`),
       ...(entry.missingArtifacts.length
         ? ["  - Missing artifacts:", ...entry.missingArtifacts.map((artifact) => `    - ${artifact}`)]
         : ["  - Missing artifacts: none"]),
+      ...(entry.invalidArtifactDetails.length
+        ? [
+            "  - Invalid artifact reasons:",
+            ...entry.invalidArtifactDetails.map((detail) => `    - ${detail.artifact}: ${detail.reason}`),
+          ]
+        : ["  - Invalid artifact reasons: none"]),
     ]),
     "",
   ]),
@@ -1113,6 +1129,7 @@ const checklistLines = [
     `Missing evidence: ${manualCase.missingEvidenceCount}`,
     `Capture manifest ready: ${manualCase.captureEvidenceManifestSummary.readyCommandCount}/${manualCase.captureEvidenceManifestSummary.commandCount}`,
     `Capture manifest missing artifacts: ${manualCase.captureEvidenceManifestSummary.missingArtifactCount}`,
+    `Capture manifest invalid artifacts: ${manualCase.captureEvidenceManifestSummary.invalidArtifactCount}`,
     `First capture command: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
     `Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``,

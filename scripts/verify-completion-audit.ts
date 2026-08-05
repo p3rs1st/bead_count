@@ -13317,15 +13317,19 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       nativeManualExecutionQueueChecklist.includes(`${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
       nativeManualExecutionQueueChecklist.includes(`- First missing capture: \`${queueCase.nextCaptureCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(
-        `- Capture manifest: ${queueCase.captureEvidenceManifestSummary.readyCommandCount}/${queueCase.captureEvidenceManifestSummary.commandCount} ready, ${queueCase.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts`,
+        `- Capture manifest: ${queueCase.captureEvidenceManifestSummary.readyCommandCount}/${queueCase.captureEvidenceManifestSummary.commandCount} ready, ${queueCase.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts, ${queueCase.captureEvidenceManifestSummary.invalidArtifactCount ?? 0} invalid artifacts`,
       ) &&
       nativeManualExecutionQueueChecklist.includes("   - Capture commands:") &&
       nativeManualExecutionQueueChecklist.includes("   - Capture artifact status:") &&
+      nativeManualExecutionQueueChecklist.includes("   - Invalid artifact reasons:") &&
       nativeManualExecutionQueueChecklist.includes(
         `Capture manifest ready: ${queueCase.captureEvidenceManifestSummary.readyCommandCount}/${queueCase.captureEvidenceManifestSummary.commandCount}`,
       ) &&
       nativeManualExecutionQueueChecklist.includes(
         `Capture manifest missing artifacts: ${queueCase.captureEvidenceManifestSummary.missingArtifactCount}`,
+      ) &&
+      nativeManualExecutionQueueChecklist.includes(
+        `Capture manifest invalid artifacts: ${queueCase.captureEvidenceManifestSummary.invalidArtifactCount ?? 0}`,
       ) &&
       nativeManualExecutionQueueChecklist.includes(`First capture command: \`${queueCase.nextCaptureCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``) &&
@@ -13378,6 +13382,18 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       ),
       `${queueCase.id} execution queue capture manifest invalid artifacts must be present capture provenance files`,
     );
+    for (const detail of entry.invalidArtifactDetails ?? []) {
+      assert.equal(
+        detail.artifact,
+        entry.invalidArtifacts?.find((artifact) => artifact === detail.artifact),
+        `${queueCase.id} execution queue invalid artifact detail must reference an invalid artifact`,
+      );
+      assert(
+        nativeManualExecutionQueueChecklist.includes(`${entry.label}: ${detail.artifact}: ${detail.reason}`) &&
+          nativeManualExecutionQueueChecklist.includes(`- ${detail.artifact}: ${detail.reason}`),
+        `${queueCase.id} execution queue checklist must include invalid artifact reason for ${entry.label}`,
+      );
+    }
     assert.deepEqual(
       [...entry.presentArtifacts, ...entry.missingArtifacts],
       entry.expectedArtifacts,
