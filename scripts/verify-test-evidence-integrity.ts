@@ -34,10 +34,31 @@ type DownloadedPatternMetadata = {
   automationStatus: string;
 };
 
+type NativeTargetSignalReport = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  mirrorsNativeUnblocker: boolean;
+  nativeUnblockerConsistency: {
+    statusMatches: boolean;
+    repeatGateMatches: boolean;
+    adbSignalMatches: boolean;
+    emulatorSignalMatches: boolean;
+    upstreamStatus: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+    localStatus: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+    refreshRequired: boolean;
+    refreshGuidance: string;
+  };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json");
 const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const PIXELBEADS_METADATA_PATH = "docs/test-cases/patterns/pixelbeads-cute-cat.json";
+const NATIVE_TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-report.json";
+const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
   PIXELBEADS_METADATA_PATH,
@@ -246,6 +267,51 @@ assert(downloadedPatternMetadataFile, "downloaded pattern fixture metadata must 
 assert.equal(downloadedPatternImage.extension, ".webp", "downloaded pattern fixture image must be tracked as WebP evidence");
 assert.equal(downloadedPatternMetadataFile.extension, ".json", "downloaded pattern fixture metadata must be tracked as JSON evidence");
 
+const nativeTargetSignalReport = JSON.parse(
+  readFileSync(path.join(process.cwd(), NATIVE_TARGET_SIGNAL_REPORT_PATH), "utf8"),
+) as NativeTargetSignalReport;
+const nativeTargetSignalMarkdown = readFileSync(
+  path.join(process.cwd(), NATIVE_TARGET_SIGNAL_MARKDOWN_PATH),
+  "utf8",
+);
+assert.equal(
+  nativeTargetSignalReport.mirrorsNativeUnblocker,
+  true,
+  "native target-signal evidence must mirror the refreshed native-unblocker gate",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.nativeUnblockerConsistency,
+  {
+    statusMatches: true,
+    repeatGateMatches: true,
+    adbSignalMatches: true,
+    emulatorSignalMatches: true,
+    upstreamStatus: nativeTargetSignalReport.status,
+    localStatus: nativeTargetSignalReport.status,
+    refreshRequired: false,
+    refreshGuidance: "The lightweight target signal currently matches the refreshed native-unblocker gate.",
+  },
+  "native target-signal evidence must expose native-unblocker consistency before device execution",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
+  false,
+  "native target-signal evidence must not become completion evidence",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native target-signal evidence must keep real native/manual evidence required",
+);
+assert(
+  nativeTargetSignalMarkdown.includes("## Native Unblocker Consistency") &&
+    nativeTargetSignalMarkdown.includes(`Upstream native-unblocker status: ${nativeTargetSignalReport.status}`) &&
+    nativeTargetSignalMarkdown.includes(`Local target-signal status: ${nativeTargetSignalReport.status}`) &&
+    nativeTargetSignalMarkdown.includes("Refresh native unblocker required: false") &&
+    nativeTargetSignalMarkdown.includes(nativeTargetSignalReport.nativeUnblockerConsistency.refreshGuidance),
+  "native target-signal markdown must expose native-unblocker consistency and refresh guidance",
+);
+
 const countsByExtension = evidenceFiles.reduce<Record<string, number>>((counts, file) => {
   counts[file.extension] = (counts[file.extension] ?? 0) + 1;
   return counts;
@@ -303,6 +369,15 @@ const report = {
     gridSize: downloadedPatternMetadata.expectedSummaryFromSourcePage.gridSize,
     countRowTotal: downloadedPatternMetadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
     automationStatus: downloadedPatternMetadata.automationStatus,
+  },
+  nativeTargetSignalIntegrity: {
+    reportFile: NATIVE_TARGET_SIGNAL_REPORT_PATH,
+    markdownFile: NATIVE_TARGET_SIGNAL_MARKDOWN_PATH,
+    status: nativeTargetSignalReport.status,
+    mirrorsNativeUnblocker: nativeTargetSignalReport.mirrorsNativeUnblocker,
+    refreshRequired: nativeTargetSignalReport.nativeUnblockerConsistency.refreshRequired,
+    completionEvidence: nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
+    requiresRealNativeManualEvidence: nativeTargetSignalReport.completionBoundary.requiresRealNativeManualEvidence,
   },
   files: evidenceFiles,
   assertions: [
