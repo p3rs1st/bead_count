@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T20:54:37.808Z",
+  "generatedAt": "2026-08-05T21:03:47.803Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1a353827a6cc1020ad90ef18c84fb6a602e386482658e58a13c754250b91379b"
+      "sha256": "4e93d91a218b1a6b63b0ddd1adc253def7c9e3a7cd2e34b406555875a996f9fa"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c704df488e28a135162b09ebc74d29ac113430f3bf863499c4e9df7c49e2ad36"
+      "sha256": "6f1ee7f45477e8783418586978b34f5b18af0eb51a32efea48cd3be1a3132f88"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e56b0fe72834df556fccd2290d617a4d8f92e5217be39c8a198792dd0c3dbf5b"
+      "sha256": "6c32a3f2ce65e569f17827e814be3b10019b39b803f8ac7fa6f7d973713e4bc7"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "602bfffef5edc743c343b2a38cea001e828e926d45d0ebd398b3ffdf2d001631"
+      "sha256": "21bf0ca43dcbd913d85762508f794eb3a072aae43fca6382a81e69fca8c753e6"
     }
   ],
   "passed": true,
@@ -722,12 +722,6 @@
       "name": "capture-dry-run",
       "exitCode": 0,
       "stdoutTail": [
-        "Capture: native-runtime-responsiveness / recognition",
-        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
-        "Capture: native-runtime-responsiveness / backup-import",
-        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
-        "Capture: native-runtime-responsiveness / backup-export",
-        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
         "Case: native-zoom-gesture (4 commands)",
         "  Notes template: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
         "  Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
@@ -739,6 +733,9 @@
         "  Candidate checks: blocked_missing_evidence_files",
         "  Candidate checks blocked while case reports: missing_evidence_files",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
+        "  Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "  Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "  Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
         "  Evidence paths to list after capture: 35",
         "  Queue artifact paths expected from capture: 28",
         "Capture: native-zoom-gesture / viewer-open",
@@ -760,6 +757,9 @@
         "  Candidate checks: blocked_missing_evidence_files",
         "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "  Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "  Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "  Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
         "  Evidence paths to list after capture: 30",
         "  Queue artifact paths expected from capture: 21",
         "Capture: human-visual-review / native-visual-review-inventory",

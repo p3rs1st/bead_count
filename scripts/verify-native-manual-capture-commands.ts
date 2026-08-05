@@ -27,6 +27,9 @@ type QueueReport = {
     resultEntry: {
       suggestedCandidateFile: string;
       canonicalNotesFile: string;
+      initializationCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
       evidenceToList: string[];
       queueArtifactEvidence: string[];
     };
@@ -229,6 +232,9 @@ const caseResultEntryGuidance = queueReport.caseQueue.map((manualCase) => ({
   notesTemplate: manualCase.notesTemplate,
   canonicalNotesFile: manualCase.resultEntry.canonicalNotesFile,
   suggestedCandidateFile: manualCase.resultEntry.suggestedCandidateFile,
+  initializationCommand: manualCase.resultEntry.initializationCommand,
+  readinessCommand: manualCase.resultEntry.readinessCommand,
+  applyCommand: manualCase.resultEntry.applyCommand,
   readyForResultEntry: manualCase.readyForResultEntry,
   candidateCheckStatus: "blocked_missing_evidence_files",
   candidateBlockedWhileCaseReports: manualCase.readyForResultEntry,
@@ -546,6 +552,9 @@ const scriptLines = [
       `echo "  Candidate checks: ${guidance.candidateCheckStatus}"`,
       `echo "  Candidate checks blocked while case reports: ${guidance.candidateBlockedWhileCaseReports}"`,
       `echo "  Candidate blocked reason: ${guidance.candidateCheckBlockedReason}"`,
+      `echo "  Candidate init: ${guidance.initializationCommand}"`,
+      `echo "  Candidate readiness: ${guidance.readinessCommand}"`,
+      `echo "  Candidate apply: ${guidance.applyCommand}"`,
       `echo "  Evidence paths to list after capture: ${guidance.evidenceToListCount}"`,
       `echo "  Queue artifact paths expected from capture: ${guidance.queueArtifactEvidenceCount}"`,
       ...manualCase.allCaptureCommands.flatMap((command) => [
@@ -711,7 +720,10 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
       result.stdout.includes("Candidate evidence uses canonical notes: yes") &&
       result.stdout.includes("Candidate evidence uses notes template: no") &&
       result.stdout.includes("Candidate checks: blocked_missing_evidence_files") &&
-      result.stdout.includes("Candidate checks blocked while case reports:"),
+      result.stdout.includes("Candidate checks blocked while case reports:") &&
+      result.stdout.includes("Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init") &&
+      result.stdout.includes("Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness") &&
+      result.stdout.includes("Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"),
     staleSourceFilterPrinted:
       result.stdout.includes(`Stale source recapture case count: ${staleSourceRecaptureCaseIds.length}`) &&
       result.stdout.includes(`Stale source recapture command count: ${countStaleSourceCommands()}`),
@@ -1072,7 +1084,7 @@ const report = {
     "generated shell script executes parsed capture commands directly without bash -lc",
     "generated shell script can run execution preflight without adb capture",
     "generated shell script can pause for per-capture confirmation before adb-backed execution",
-  "generated shell script prints case-specific canonical notes, candidate, case readiness blocker, blocked reason, and result-entry evidence counts beside capture commands",
+    "generated shell script prints case-specific canonical notes, candidate, case readiness blocker, blocked reason, candidate validation commands, and result-entry evidence counts beside capture commands",
     "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
     "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",

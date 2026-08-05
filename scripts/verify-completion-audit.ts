@@ -1863,7 +1863,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script executes parsed capture commands directly without bash -lc",
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
-  "generated shell script prints case-specific canonical notes, candidate, case readiness blocker, blocked reason, and result-entry evidence counts beside capture commands",
+  "generated shell script prints case-specific canonical notes, candidate, case readiness blocker, blocked reason, candidate validation commands, and result-entry evidence counts beside capture commands",
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
   "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
@@ -13512,6 +13512,9 @@ assert.deepEqual(
     notesTemplate: queueCase.notesTemplate,
     canonicalNotesFile: queueCase.resultEntry.canonicalNotesFile,
     suggestedCandidateFile: queueCase.resultEntry.suggestedCandidateFile,
+    initializationCommand: queueCase.resultEntry.initializationCommand,
+    readinessCommand: queueCase.resultEntry.readinessCommand,
+    applyCommand: queueCase.resultEntry.applyCommand,
     readyForResultEntry: queueCase.readyForResultEntry,
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateBlockedWhileCaseReports: queueCase.readyForResultEntry,
@@ -13881,6 +13884,15 @@ assert(
     nativeManualCaptureCommandScript.includes("Candidate checks: blocked_missing_evidence_files") &&
     nativeManualCaptureCommandScript.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
     nativeManualCaptureCommandScript.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
+    nativeManualCaptureCommandScript.includes(
+      "Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    ) &&
+    nativeManualCaptureCommandScript.includes(
+      "Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    ) &&
+    nativeManualCaptureCommandScript.includes(
+      "Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    ) &&
     nativeManualCaptureCommandScript.includes("Evidence paths to list after capture:") &&
     nativeManualCaptureCommandScript.includes("Queue artifact paths expected from capture:") &&
     nativeManualCaptureCommandScript.includes("selected adb serial matches the device used for every artifact") &&
