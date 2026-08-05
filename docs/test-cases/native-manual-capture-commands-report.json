@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T15:27:53.251Z",
+  "generatedAt": "2026-08-05T15:37:54.331Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "df1deef70ecea9c515145943938ddac01d28811923cdaaaef56125d99f494510"
+      "sha256": "276a65718e5c09ee75cd3945f8c09d00aac246bb4d8f443880ec673fe7d7cbf2"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8976008f89815a9a6329435541c8c077d1180febfc5a21f4e057664bf65fb46e"
+      "sha256": "f6088dd9ced7a7545bf86e7b481db815144aee62a1019dd0bec7376ce136d06c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "6050cf30edf3af087fd63a6441d8264fa9c667403f5d4ac27fcf73a3088de4f0"
+      "sha256": "20b0f1f1a08ac84beafab7d50c027e4deaa23f5d7e6ba3f88c38240f51e6431b"
     }
   ],
   "manualPlanReport": {
@@ -65,8 +65,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "3e5599452b31f3805d29c145af76549a2b701d52711f081ca5c455d75d65dff7",
-    "lineCount": 550,
+    "sha256": "89a0fa8a0b0bde3d3691f3b710cd1913fa4602f5c9bf4dc53451578cf41c33b9",
+    "lineCount": 564,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -263,6 +263,85 @@
       "expectedCommandCount": 1
     }
   ],
+  "staleSourceFilter": {
+    "gate": "STALE_SOURCE_ONLY=1",
+    "source": "native-manual-execution-queue case readyForResultEntry",
+    "caseIds": [
+      "native-pattern-generated-grid",
+      "native-pattern-downloaded-webp",
+      "native-excel-import",
+      "native-backup-import",
+      "native-export-share-sheets",
+      "native-runtime-responsiveness",
+      "human-visual-review"
+    ],
+    "caseCount": 7,
+    "commandCount": 27,
+    "dryRunCheck": {
+      "env": {
+        "STALE_SOURCE_ONLY": "1"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "expectedMatchedCommandCount": 27,
+      "matchedCommandCountReported": true,
+      "excludesNonStaleCases": true,
+      "stdoutTail": [
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "  Evidence paths to list after capture: 30",
+        "  Queue artifact paths expected from capture: 21",
+        "Capture: human-visual-review / native-visual-review-inventory",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-pattern-detail",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-account-export",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
+        "Matched command count: 27",
+        "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
+      ],
+      "stderrTail": []
+    },
+    "executionPreflightOnlyCheck": {
+      "env": {
+        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
+        "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY": "1",
+        "STALE_SOURCE_ONLY": "1"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "expectedMatchedCommandCount": 27,
+      "matchedCommandCountReported": true,
+      "stoppedBeforeAdbCapture": true,
+      "stdoutTail": [
+        "Native case evidence capture parameters valid: human-visual-review/native-visual-review-pattern-detail.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+        "Native case evidence capture parameters valid: human-visual-review/native-visual-review-account-export.",
+        "Native/manual capture preflight finished without executing adb capture."
+      ],
+      "stderrTail": []
+    },
+    "invalidGateCheck": {
+      "env": {
+        "STALE_SOURCE_ONLY": "true"
+      },
+      "expectedError": "Native/manual capture gate must be unset, 0, or 1: STALE_SOURCE_ONLY=true",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [],
+      "stderrTail": [
+        "Native/manual capture gate must be unset, 0, or 1: STALE_SOURCE_ONLY=true"
+      ]
+    }
+  },
   "dryRunChecks": [
     {
       "name": "all commands dry run",
@@ -276,6 +355,7 @@
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
+      "staleSourceFilterPrinted": true,
       "stdoutTail": [
         "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
@@ -306,6 +386,7 @@
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
+      "staleSourceFilterPrinted": true,
       "stdoutTail": [
         "Capture: native-backup-import / invalid-nonzip",
         "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
@@ -336,6 +417,7 @@
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
+      "staleSourceFilterPrinted": true,
       "stdoutTail": [
         "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
@@ -367,6 +449,7 @@
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
+      "staleSourceFilterPrinted": true,
       "stdoutTail": [
         "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
@@ -462,8 +545,6 @@
     "exitCode": 1,
     "signal": null,
     "stdoutTail": [
-      "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
-      "Capture provenance checklist:",
       "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
       "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
       "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
@@ -471,8 +552,10 @@
       "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
       "6. Run native result readiness before apply; capture output alone is not completion evidence.",
       "Command count: 31",
+      "Stale source recapture case count: 7",
+      "Stale source recapture command count: 27",
       "Native/manual capture commands from the generated queue: 31",
-      "Active filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all",
+      "Active filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all STALE_SOURCE_ONLY=0",
       "Matched command count: 0"
     ],
     "stderrTail": [

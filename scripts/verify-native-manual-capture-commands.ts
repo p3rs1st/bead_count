@@ -235,12 +235,21 @@ const caseResultEntryGuidance = queueReport.caseQueue.map((manualCase) => ({
   queueArtifactEvidenceCount: manualCase.resultEntry.queueArtifactEvidence.length,
 }));
 const resultEntryGuidanceByCaseId = new Map(caseResultEntryGuidance.map((guidance) => [guidance.id, guidance]));
+const staleSourceRecaptureCaseIds = queueReport.caseQueue
+  .filter((manualCase) => manualCase.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+  .map((manualCase) => manualCase.id);
+assert(
+  staleSourceRecaptureCaseIds.length > 0,
+  "capture command script should expose stale App source recapture filtering while stale cases remain",
+);
 const countMatchingCommands = (caseId?: string, label?: string) =>
   queueReport.allCaptureCommands.filter((command) => {
     const matchesCase = !caseId || command.includes(`CASE_ID=${caseId} `);
     const matchesLabel = !label || command.includes(`CAPTURE_LABEL=${label} `);
     return matchesCase && matchesLabel;
   }).length;
+const countStaleSourceCommands = () =>
+  queueReport.allCaptureCommands.filter((command) => staleSourceRecaptureCaseIds.includes(caseIdFromCommand(command))).length;
 const scriptLines = [
   "#!/usr/bin/env bash",
   "set -euo pipefail",
@@ -288,7 +297,17 @@ const scriptLines = [
   "  if [[ -n \"${CAPTURE_LABEL_FILTER:-}\" && \"$command\" != *\"CAPTURE_LABEL=${CAPTURE_LABEL_FILTER} \"* ]]; then",
   "    return 1",
   "  fi",
+  "  if [[ \"${STALE_SOURCE_ONLY:-0}\" == \"1\" ]]; then",
+  "    case \" $(stale_source_case_ids) \" in",
+  "      *\" $(capture_case_id \"$command\") \"*) ;;",
+  "      *) return 1 ;;",
+  "    esac",
+  "  fi",
   "  return 0",
+  "}",
+  "",
+  "stale_source_case_ids() {",
+  `  printf '%s ' ${staleSourceRecaptureCaseIds.map(shellSingleQuote).join(" ")}`,
   "}",
   "",
   "validate_optional_filter() {",
@@ -318,6 +337,7 @@ const scriptLines = [
   "  validate_optional_gate RUN_NATIVE_CAPTURE_COMMANDS \"${RUN_NATIVE_CAPTURE_COMMANDS:-}\"",
   "  validate_optional_gate RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY \"${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-}\"",
   "  validate_optional_gate RUN_NATIVE_CAPTURE_CONFIRM_EACH \"${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-}\"",
+  "  validate_optional_gate STALE_SOURCE_ONLY \"${STALE_SOURCE_ONLY:-}\"",
   "  if [[ \"${RUN_NATIVE_CAPTURE_COMMANDS:-0}\" != \"1\" && \"${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-0}\" == \"1\" ]]; then",
   "    echo \"RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1\" >&2",
   "    return 1",
@@ -491,15 +511,18 @@ const scriptLines = [
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
   '  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"',
+  '  echo "Stale source recapture filter: STALE_SOURCE_ONLY=1"',
   '  echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"',
   '  echo "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"',
   '  echo "Capture provenance checklist:"',
   ...captureProvenanceChecklistLines.map((item) => `  echo ${shellSingleQuote(item)}`),
   `  echo "Command count: ${queueReport.allCaptureCommands.length}"`,
+  `  echo "Stale source recapture case count: ${staleSourceRecaptureCaseIds.length}"`,
+  `  echo "Stale source recapture command count: ${countStaleSourceCommands()}"`,
   "fi",
   "",
   `echo "Native/manual capture commands from the generated queue: ${queueReport.allCaptureCommands.length}"`,
-  'echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}"',
+  'echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all} STALE_SOURCE_ONLY=${STALE_SOURCE_ONLY:-0}"',
   ...queueReport.caseQueue.flatMap((manualCase) => {
     const guidance = resultEntryGuidanceByCaseId.get(manualCase.id);
     assert(guidance, `${manualCase.id} capture helper must have result-entry guidance`);
@@ -557,6 +580,9 @@ assert(
 assert(
   scriptText.includes("CAPTURE_CASE_ID") &&
     scriptText.includes("CAPTURE_LABEL_FILTER") &&
+    scriptText.includes("STALE_SOURCE_ONLY") &&
+    scriptText.includes("stale_source_case_ids") &&
+    scriptText.includes("Stale source recapture command count:") &&
     scriptText.includes("matches_filter") &&
     scriptText.includes("run_or_print") &&
     scriptText.includes("allowed_capture_env_name") &&
@@ -583,7 +609,7 @@ assert(
     scriptText.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`) &&
     scriptText.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     scriptText.includes("No native/manual capture commands matched filters"),
-  "capture command script must expose case and label filters, preflight execution, case-specific result-entry guidance, a device-evidence gate, Android SDK PATH bootstrap, optional per-capture confirmation, and reject zero-match filters",
+  "capture command script must expose case, label, and stale-source filters, preflight execution, case-specific result-entry guidance, a device-evidence gate, Android SDK PATH bootstrap, optional per-capture confirmation, and reject zero-match filters",
 );
 assert(
   !scriptText.includes('bash -lc "$command"'),
@@ -673,10 +699,25 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
       result.stdout.includes("Canonical notes:") &&
       result.stdout.includes("Candidate checks: blocked_missing_evidence_files") &&
       result.stdout.includes("Candidate checks blocked while case reports:"),
+    staleSourceFilterPrinted:
+      result.stdout.includes(`Stale source recapture case count: ${staleSourceRecaptureCaseIds.length}`) &&
+      result.stdout.includes(`Stale source recapture command count: ${countStaleSourceCommands()}`),
     stdoutTail: outputTail(result.stdout),
     stderrTail: outputTail(result.stderr),
   };
 });
+const staleSourceDryRun = runDryRun({ STALE_SOURCE_ONLY: "1" });
+assert.equal(staleSourceDryRun.status, 0, "stale source dry run must pass without executing native capture");
+assert(
+  staleSourceDryRun.stdout.includes(`Matched command count: ${countStaleSourceCommands()}`),
+  "stale source dry run must report the stale-source command count",
+);
+assert(
+  staleSourceDryRun.stdout.includes("STALE_SOURCE_ONLY=1") &&
+    !staleSourceDryRun.stdout.includes("Case: native-zoom-gesture"),
+  "stale source dry run must expose the active filter and exclude non-stale cases",
+);
+assert.equal(staleSourceDryRun.stderr.trim(), "", "stale source dry run must not write stderr");
 const zeroMatchDryRun = runDryRun({ CAPTURE_CASE_ID: "not-a-native-manual-case" });
 assert.notEqual(zeroMatchDryRun.status, 0, "zero-match dry run must fail before native capture");
 assert(
@@ -746,6 +787,16 @@ const invalidGateChecks = invalidGateCheckInputs.map((check) => {
     stderrTail: outputTail(result.stderr),
   };
 });
+const invalidStaleSourceGate = runDryRun({ STALE_SOURCE_ONLY: "true" });
+assert.notEqual(invalidStaleSourceGate.status, 0, "invalid stale source filter gate must fail before matching capture commands");
+assert(
+  invalidStaleSourceGate.stderr.includes("Native/manual capture gate must be unset, 0, or 1: STALE_SOURCE_ONLY=true"),
+  "invalid stale source filter gate must explain the invalid gate value",
+);
+assert(
+  !invalidStaleSourceGate.stdout.includes("Matched command count:"),
+  "invalid stale source filter gate must fail before reporting matched commands",
+);
 const dependentGateCheckInputs: Array<{
   name: string;
   env: Record<string, string>;
@@ -836,6 +887,18 @@ const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((chec
     stderrTail: outputTail(result.stderr),
   };
 });
+const staleSourceExecutionPreflightOnly = runExecutionPreflightOnly({ STALE_SOURCE_ONLY: "1" });
+assert.equal(
+  staleSourceExecutionPreflightOnly.status,
+  0,
+  "stale source execution preflight must pass parameter preflight without executing adb capture",
+);
+assert(
+  staleSourceExecutionPreflightOnly.stdout.includes(`Matched command count: ${countStaleSourceCommands()}`) &&
+    staleSourceExecutionPreflightOnly.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
+  "stale source execution preflight must validate matched commands and stop before adb capture",
+);
+assert.equal(staleSourceExecutionPreflightOnly.stderr.trim(), "", "stale source execution preflight must not write stderr");
 const runMutatedScriptPreflight = (mutate: (value: string) => string) => {
   const originalScriptText = readFileSync(COMMAND_SCRIPT_PATH, "utf8");
   const mutatedScriptText = mutate(originalScriptText);
@@ -930,6 +993,49 @@ const report = {
       expectedCommandCount: countMatchingCommands("native-runtime-responsiveness", "backup-export"),
     },
   ],
+  staleSourceFilter: {
+    gate: "STALE_SOURCE_ONLY=1",
+    source: "native-manual-execution-queue case readyForResultEntry",
+    caseIds: staleSourceRecaptureCaseIds,
+    caseCount: staleSourceRecaptureCaseIds.length,
+    commandCount: countStaleSourceCommands(),
+    dryRunCheck: {
+      env: { STALE_SOURCE_ONLY: "1" },
+      exitCode: staleSourceDryRun.status,
+      signal: staleSourceDryRun.signal,
+      expectedMatchedCommandCount: countStaleSourceCommands(),
+      matchedCommandCountReported: staleSourceDryRun.stdout.includes(`Matched command count: ${countStaleSourceCommands()}`),
+      excludesNonStaleCases: !staleSourceDryRun.stdout.includes("Case: native-zoom-gesture"),
+      stdoutTail: outputTail(staleSourceDryRun.stdout),
+      stderrTail: outputTail(staleSourceDryRun.stderr),
+    },
+    executionPreflightOnlyCheck: {
+      env: {
+        RUN_NATIVE_CAPTURE_COMMANDS: "1",
+        RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1",
+        STALE_SOURCE_ONLY: "1",
+      },
+      exitCode: staleSourceExecutionPreflightOnly.status,
+      signal: staleSourceExecutionPreflightOnly.signal,
+      expectedMatchedCommandCount: countStaleSourceCommands(),
+      matchedCommandCountReported: staleSourceExecutionPreflightOnly.stdout.includes(
+        `Matched command count: ${countStaleSourceCommands()}`,
+      ),
+      stoppedBeforeAdbCapture: staleSourceExecutionPreflightOnly.stdout.includes(
+        "Native/manual capture preflight finished without executing adb capture.",
+      ),
+      stdoutTail: outputTail(staleSourceExecutionPreflightOnly.stdout),
+      stderrTail: outputTail(staleSourceExecutionPreflightOnly.stderr),
+    },
+    invalidGateCheck: {
+      env: { STALE_SOURCE_ONLY: "true" },
+      expectedError: "Native/manual capture gate must be unset, 0, or 1: STALE_SOURCE_ONLY=true",
+      exitCode: invalidStaleSourceGate.status,
+      signal: invalidStaleSourceGate.signal,
+      stdoutTail: outputTail(invalidStaleSourceGate.stdout),
+      stderrTail: outputTail(invalidStaleSourceGate.stderr),
+    },
+  },
   dryRunChecks,
   executionPreflightOnlyChecks,
   zeroMatchDryRun: {

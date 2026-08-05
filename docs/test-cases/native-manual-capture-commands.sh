@@ -44,7 +44,17 @@ matches_filter() {
   if [[ -n "${CAPTURE_LABEL_FILTER:-}" && "$command" != *"CAPTURE_LABEL=${CAPTURE_LABEL_FILTER} "* ]]; then
     return 1
   fi
+  if [[ "${STALE_SOURCE_ONLY:-0}" == "1" ]]; then
+    case " $(stale_source_case_ids) " in
+      *" $(capture_case_id "$command") "*) ;;
+      *) return 1 ;;
+    esac
+  fi
   return 0
+}
+
+stale_source_case_ids() {
+  printf '%s ' 'native-pattern-generated-grid' 'native-pattern-downloaded-webp' 'native-excel-import' 'native-backup-import' 'native-export-share-sheets' 'native-runtime-responsiveness' 'human-visual-review'
 }
 
 validate_optional_filter() {
@@ -74,6 +84,7 @@ validate_gate_values() {
   validate_optional_gate RUN_NATIVE_CAPTURE_COMMANDS "${RUN_NATIVE_CAPTURE_COMMANDS:-}"
   validate_optional_gate RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-}"
   validate_optional_gate RUN_NATIVE_CAPTURE_CONFIRM_EACH "${RUN_NATIVE_CAPTURE_CONFIRM_EACH:-}"
+  validate_optional_gate STALE_SOURCE_ONLY "${STALE_SOURCE_ONLY:-}"
   if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" && "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-0}" == "1" ]]; then
     echo "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 requires RUN_NATIVE_CAPTURE_COMMANDS=1" >&2
     return 1
@@ -259,6 +270,7 @@ echo '- A stable simulator session can launch the app UI and collect native pick
 if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."
   echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"
+  echo "Stale source recapture filter: STALE_SOURCE_ONLY=1"
   echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"
   echo "Interactive per-capture confirmation: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1"
   echo "Capture provenance checklist:"
@@ -269,10 +281,12 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo '5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   echo "Command count: 31"
+  echo "Stale source recapture case count: 7"
+  echo "Stale source recapture command count: 27"
 fi
 
 echo "Native/manual capture commands from the generated queue: 31"
-echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}"
+echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all} STALE_SOURCE_ONLY=${STALE_SOURCE_ONLY:-0}"
 
 COMMAND_1='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence'
 COMMAND_2='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence'
