@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T00:53:15.708Z",
+  "generatedAt": "2026-08-05T01:20:57.769Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "9e09fe1ed8581725cfb82db48eea7a9533c490f04951ea846309dde584fbdd07"
+      "sha256": "b26a2b45bd0ce6c8a390f225ddcfc5bd4cf395a960d8be4fe5b6bb4aa38d43e3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "68047128aa22574dffca7d09da991279c0ec9a61a46f4296bb1cfdf3dd68f7ea"
+      "sha256": "018bacdc7450e4792873873a8afb72583f084821c8c0e2eab75813ff3fe97e02"
     },
     {
       "file": "src/lib/palette.ts",
@@ -79,6 +79,7 @@
       "variable grid counts F2=36, B2=24, C5=12, H7=1",
       "one-cell rare colors are kept in grid recognition",
       "single-color grid counts H7=64",
+      "tiny false grid bounds fall back to un-cropped bead pixels",
       "generated two-color legend usage labels",
       "two-color legend counts F2=7, B2=3",
       "extended single-letter and ZG-series MARD legend prefixes are recognized",
@@ -94,6 +95,7 @@
     "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg",
     "generatedVariableCellGridPattern": "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
     "generatedSingleColorGridPattern": "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+    "generatedFalseTinyGridBoundsPattern": "docs/test-cases/patterns/generated-false-tiny-grid-bounds-pattern.jpg",
     "generatedTwoColorLegendPattern": "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
     "generatedExtendedPrefixLegendPattern": "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
     "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
@@ -439,6 +441,34 @@
       "method": "grid-color-count",
       "confidence": "medium",
       "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+    },
+    "falseTinyGridBounds": {
+      "beads": [
+        {
+          "key": "B2::F08",
+          "mard": "B2",
+          "coco": "F08",
+          "count": 810,
+          "colorHex": "#64F343"
+        },
+        {
+          "key": "C5::H07",
+          "mard": "C5",
+          "coco": "H07",
+          "count": 798,
+          "colorHex": "#06ABE3"
+        },
+        {
+          "key": "F2::C02",
+          "mard": "F2",
+          "coco": "C02",
+          "count": 780,
+          "colorHex": "#F73D48"
+        }
+      ],
+      "method": "pixel-color-cluster",
+      "confidence": "low",
+      "note": "未读取到可信色号用量栏，已按图纸主体颜色聚类估算。"
     },
     "twoColorLegend": {
       "beads": [

@@ -1,9 +1,17 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.239:36183 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:45395 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-
+08-05 09:11:26.480 25884 25884 I Quality : Skipped: false 1 cost 11.889287 refreshRate 8305703 bit true processName com.anonymous.bead_count
+08-05 09:11:26.605  6004  6004 I SG::UmsScanner: msg.what = 100, msg.obj = com.anonymous.bead_count
+08-05 09:11:26.605  6004  6004 I SG::UmsScanner: scanPkgInner pkg: com.anonymous.bead_count start...
+08-05 09:11:26.605  6004  6134 I SG::UmsScanner: queryAccessPackages in, pkg = com.anonymous.bead_count
+08-05 09:11:26.606  6004 28735 I SG::UmsScanner: delete: PackageInfo(packageName=com.anonymous.bead_count, path=[], updateTime=0, versionCode=0)
+08-05 09:11:26.606  6004 28735 I SG::StaticManager[RepositoryManager]: remove. packageInfo=PackageInfo(packageName=com.anonymous.bead_count, path=[], updateTime=0, versionCode=0)
+08-05 09:11:26.815  6614  6729 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.android.launcher, NextAppName = com.anonymous.bead_count
+08-05 09:11:26.821  6614  6729 I metis_v2_AppSwitchDataCollector: AppEnterEvent =  com.anonymous.bead_count, windowMode = 1
+08-05 09:11:30.668  6313 28649 W yAF.TPLog.FrameworkUpdateListener: [com.anonymous.bead_count] removed. Stop sending intent
 
 stderr:
 

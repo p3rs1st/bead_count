@@ -1,44 +1,37 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.239:36183 shell dumpsys activity top # first 120 lines selected by verifier
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:45395 shell dumpsys activity top # first 120 lines selected by verifier
 exitCode=0
 signal=null
 
 stdout:
-TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
-  ACTIVITY com.sec.android.app.launcher/com.android.quickstep.RecentsActivity e8d26ca pid=4290 userId=0 uid=10145 displayId=0(type=INTERNAL)
-    Local Activity eb015ee State:
+TASK null id=2 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY com.android.launcher/.Launcher e638f21 pid=4019 userId=0 uid=10175 displayId=0(type=INTERNAL)
+    Local Activity 45f75ec State:
       mResumed=false mStopped=true mFinished=false
       mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
       mChangingConfigurations=false
-      mCurrentConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}
+      mCurrentConfig={1.0 ?mcc??mnc [zh_CN] ldltr sw354dp w354dp h761dp 560dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1240, 2772) mAppBounds=Rect(0, 110 - 1240, 2772) mMaxBounds=Rect(0, 0 - 1240, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0mThemeChanged= 0, mThemeChangedFlags= 0, mFlipFont= 0, mScenario= -1, mAccessibleChanged= -1, mUxIconConfig= 3470610514986926112, mMaterialColor= 0, mUserId= 0, mFontUserId= 0, mFontVariationSettings= 226, mFoldingAngle = -1.0, mIconPackName= , mDarkModeBackgroundMaxL= 0.0, mDarkModeDialogBgMaxL= 27.0, mDarkModeForegroundMinL= 100.0, mOplusConfigType= 1, mOplusChangedConfigs= 0, OpSans= -1, mBurmeseFontFlag= 2, mFlag= 0, mFlexibleActivitySuitable= -1, mPuttDisplayFlag= -1}
       mLoadersStarted=true
-      Active Fragments in 1c628f9:
-        #0: ReportFragment{b71803e #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      Active Fragments in d7ff075:
+        #0: ReportFragment{a3b380a #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
           mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
           mState=3 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
           mAdded=true mRemoving=false mFromLayout=false mInLayout=false
           mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
           mRetainInstance=false mRetaining=false mUserVisibleHint=true
-          mFragmentManager=FragmentManager{1c628f9 in HostCallbacks{25aae9f}}
-          mHost=android.app.Activity$HostCallbacks@25aae9f
-          Child FragmentManager{fcafbec in ReportFragment{b71803e}}:
+          mFragmentManager=FragmentManager{d7ff075 in HostCallbacks{806187b}}
+          mHost=android.app.Activity$HostCallbacks@806187b
+          Child FragmentManager{301698 in ReportFragment{a3b380a}}:
             FragmentManager misc state:
-              mHost=android.app.Activity$HostCallbacks@25aae9f
-              mContainer=android.app.Fragment$1@6b75bb5
-              mParent=ReportFragment{b71803e #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+              mHost=android.app.Activity$HostCallbacks@806187b
+              mContainer=android.app.Fragment$1@cec1ef1
+              mParent=ReportFragment{a3b380a #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
               mCurState=3 mStateSaved=true mDestroyed=false
       Added Fragments:
-        #0: ReportFragment{b71803e #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+        #0: ReportFragment{a3b380a #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
       FragmentManager misc state:
-        mHost=android.app.Activity$HostCallbacks@25aae9f
-        mContainer=android.app.Activity$HostCallbacks@25aae9f
+        mHost=android.app.Activity$HostCallbacks@806187b
+        mContainer=android.app.Activity$HostCallbacks@806187b
         mCurState=3 mStateSaved=true mDestroyed=false
-    PhoneWindow:
-      mStatusBarColor=0x0 mForcedStatusBarColor=true
-      mNavigationBarColor=0x0 mForcedNavigationBarColor=false
-      mDeviceDefaultNavigationBarColor=0xFFF6F6F8
-      mDefaultNavigationBarColor=0xFFF6F6F8
-      mSettingsNavigationBarColor=0xFFF6F6F8
-      mThemeApplied=false
     ViewRoot:
       mAdded=true
       mRemoved=false
@@ -51,8 +44,15 @@ TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
       mTraversalScheduled=false
       mReportNextDraw=false
       mLastPerformTraversalsFailedReason=view_not_visible
-      mLastReportedMergedConfiguration={mGlobalConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.69 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0} mOverrideConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}}
-      mLastConfigurationFromResources={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}
+      mLastDisplaySource=From updateInternalDisplay 0 state 2 caller android.view.ViewRootImpl.updateConfiguration:6259 android.app.ActivityThread.handleActivityConfigurationChanged:6888 android.app.ActivityThread$ActivityClientRecord$1.onConfigurationChanged:683 android.view.ViewRootImpl.performConfigurationChange:6228 android.view.ViewRootImpl.handleResized:2108 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$ViewRootHandler.handleMessageImpl:6476 android.view.ViewRootImpl$ViewRootHandler.handleMessage:6441 android.os.Handler.dispatchMessage:106 android.os.Looper.loopOnce:257 android.os.Looper.loop:368 android.app.ActivityThread.main:8825 java.lang.reflect.Method.invoke:-2 com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run:572 com.android.internal.os.ZygoteInit.main:1049 <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> 
+      mLastDisplayStateSource=State 2 caller android.view.WindowManagerGlobal.addView:426 android.view.WindowManagerImpl.addView:150 android.app.ActivityThread.handleResumeActivity:5371 android.app.servertransaction.ResumeActivityItem.execute:64 android.app.servertransaction.ActivityTransactionItem.execute:45 android.app.servertransaction.TransactionExecutor.executeLifecycleState:185 android.app.servertransaction.TransactionExecutor.execute:103 android.app.ActivityThread$H.handleMessage:2627 android.os.Handler.dispatchMessage:106 android.os.Looper.loopOnce:257 android.os.Looper.loop:368 android.app.ActivityThread.main:8825 java.lang.reflect.Method.invoke:-2 com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run:572 com.android.internal.os.ZygoteInit.main:1049 <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> 
+      mLastDisplayCallEvent=onDisplayChanged 0 mDisplayId 0 state 2 time 1785883124089
+      mLastDisplayListenerState=registerListeners , time 1785792367151 caller android.view.ViewRootImpl.setView:1550 android.view.WindowManagerGlobal.addView:426 android.view.WindowManagerImpl.addView:150 android.app.ActivityThread.handleResumeActivity:5371 android.app.servertransaction.ResumeActivityItem.execute:64 android.app.servertransaction.ActivityTransactionItem.execute:45 android.app.servertransaction.TransactionExecutor.executeLifecycleState:185 android.app.servertransaction.TransactionExecutor.execute:103 android.app.ActivityThread$H.handleMessage:2627 android.os.Handler.dispatchMessage:106 android.os.Looper.loopOnce:257 android.os.Looper.loop:368 android.app.ActivityThread.main:8825 java.lang.reflect.Method.invoke:-2 com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run:572 com.android.internal.os.ZygoteInit.main:1049 <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> <bottom of call stack> 
+      mLastReportedMergedConfiguration={mGlobalConfig={1.0 ?mcc??mnc [zh_CN] ldltr sw354dp w354dp h761dp 560dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1240, 2772) mAppBounds=Rect(0, 110 - 1240, 2772) mMaxBounds=Rect(0, 0 - 1240, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.675 fontWeightAdjustment=0mThemeChanged= 0, mThemeChangedFlags= 0, mFlipFont= 0, mScenario= -1, mAccessibleChanged= -1, mUxIconConfig= 3470610514986926112, mMaterialColor= 0, mUserId= 0, mFontUserId= 0, mFontVariationSettings= 226, mFoldingAngle = -1.0, mIconPackName= , mDarkModeBackgroundMaxL= 0.0, mDarkModeDialogBgMaxL= 27.0, mDarkModeForegroundMinL= 100.0, mOplusConfigType= 1, mOplusChangedConfigs= 0, OpSans= -1, mBurmeseFontFlag= 2, mFlag= 0, mFlexibleActivitySuitable= -1, mPuttDisplayFlag= -1} mOverrideConfig={1.0 ?mcc??mnc [zh_CN] ldltr sw354dp w354dp h761dp 560dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1240, 2772) mAppBounds=Rect(0, 110 - 1240, 2772) mMaxBounds=Rect(0, 0 - 1240, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0mThemeChanged= 0, mThemeChangedFlags= 0, mFlipFont= 0, mScenario= -1, mAccessibleChanged= -1, mUxIconConfig= 3470610514986926112, mMaterialColor= 0, mUserId= 0, mFontUserId= 0, mFontVariationSettings= 226, mFoldingAngle = -1.0, mIconPackName= , mDarkModeBackgroundMaxL= 0.0, mDarkModeDialogBgMaxL= 27.0, mDarkModeForegroundMinL= 100.0, mOplusConfigType= 1, mOplusChangedConfigs= 0, OpSans= -1, mBurmeseFontFlag= 2, mFlag= 0, mFlexibleActivitySuitable= -1, mPuttDisplayFlag= -1}}
+      mLastConfigurationFromResources={1.0 ?mcc??mnc [zh_CN] ldltr sw354dp w354dp h761dp 560dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1240, 2772) mAppBounds=Rect(0, 110 - 1240, 2772) mMaxBounds=Rect(0, 0 - 1240, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0mThemeChanged= 0, mThemeChangedFlags= 0, mFlipFont= 0, mScenario= -1, mAccessibleChanged= -1, mUxIconConfig= 3470610514986926112, mMaterialColor= 0, mUserId= 0, mFontUserId= 0, mFontVariationSettings= 226, mFoldingAngle = -1.0, mIconPackName= , mDarkModeBackgroundMaxL= 0.0, mDarkModeDialogBgMaxL= 27.0, mDarkModeForegroundMinL= 100.0, mOplusConfigType= 1, mOplusChangedConfigs= 0, OpSans= -1, mBurmeseFontFlag= 2, mFlag= 0, mFlexibleActivitySuitable= -1, mPuttDisplayFlag= -1}
+      ViewRootImplExtImpl
+        mCancelDrawCount:0
+        mWaitingLastSyncDraw:false
       mIsAmbientMode=false
       mUnbufferedInputSource=0
       mAttachInfo=       AttachInfo:
@@ -64,12 +64,12 @@ TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
       android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
       android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
       android.view.ViewRootImpl$WindowInputEventReceiver
-       mInputChannel: 82dafd7 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity (client)
+       mInputChannel: 8566a5c com.android.launcher/com.android.launcher.Launcher (client)
        mSeqMap: {}
        mReceiverPtr:
         mInputConsumer:
           mResampleTouch = true
-          mChannel = 82dafd7 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity (client)
+          mChannel = 8566a5c com.android.launcher/com.android.launcher.Launcher (client)
           mMsgDeferred: false
           Batches:
               <empty>
@@ -84,45 +84,45 @@ TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
         
     Choreographer:
       mFrameScheduled=false
-      mLastFrameTime=38910306 (129447 ms ago)
+      mLastFrameTime=100311335 (132612 ms ago)
     InsetsController:
       InsetsState
-        mDisplayFrame=Rect(0, 0 - 1080, 2340)
-        mDisplayCutout=DisplayCutout{insets=Rect(0, 87 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(512, 0 - 568, 87), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={3.0} cutoutSpec={M 0,0 H -9.333333333333333 V 29 H 9.333333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
-        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=102, center=Point(102, 102)}, RoundedCorner{position=TopRight, radius=102, center=Point(978, 102)}, RoundedCorner{position=BottomRight, radius=102, center=Point(978, 2238)}, RoundedCorner{position=BottomLeft, radius=102, center=Point(102, 2238)}]}
-        mRoundedCornerFrame=Rect(0, 0 - 1080, 2340)
-        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 88) rotation=0}
-        mDisplayShape=DisplayShape{ spec=1769313948 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
-          InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1596][1080,2340] visible=false flags= insetsRoundedCornerFrame=false
-          InsetsSource id=27 type=displayCutout frame=[0,0][1080,87] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=afb0000 type=statusBars frame=[0,0][1080,88] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=afb0005 type=mandatorySystemGestures frame=[0,0][1080,123] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=afb0006 type=tappableElement frame=[0,0][1080,88] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890001 type=navigationBars frame=[0,2196][1080,2340] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890004 type=systemGestures frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890005 type=mandatorySystemGestures frame=[0,2196][1080,2340] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890006 type=tappableElement frame=[0,2196][1080,2340] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890024 type=systemGestures frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
+        mDisplayFrame=Rect(0, 0 - 1240, 2772)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 110 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(582, 0 - 658, 110), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1240 displayHeight=2772 physicalDisplayWidth=1240 physicalDisplayHeight=2772 density={3.5} cutoutSpec={M -38,0 L -38,110 L 38,110 L 38,0 Z} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=70, center=Point(70, 70)}, RoundedCorner{position=TopRight, radius=70, center=Point(1170, 70)}, RoundedCorner{position=BottomRight, radius=70, center=Point(1170, 2702)}, RoundedCorner{position=BottomLeft, radius=70, center=Point(70, 2702)}]}
+        mRoundedCornerFrame=Rect(0, 0 - 1240, 2772)
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(974, 0 - 1254, 110) rotation=0}
+        mDisplayShape=DisplayShape{ spec=-202948079 displayWidth=1240 displayHeight=2772 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+          InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1918][1240,2772] visible=false flags= insetsRoundedCornerFrame=false
+          InsetsSource id=27 type=displayCutout frame=[0,0][1240,110] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=13390000 type=statusBars frame=[0,0][1240,110] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=13390005 type=mandatorySystemGestures frame=[0,0][1240,152] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=13390006 type=tappableElement frame=[0,0][1240,110] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=6f410001 type=navigationBars frame=[0,2772][1240,2772] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+          InsetsSource id=6f410004 type=systemGestures frame=[0,0][105,2772] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=6f410005 type=mandatorySystemGestures frame=[0,2660][1240,2772] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=6f410006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=6f410024 type=systemGestures frame=[1135,0][1240,2772] visible=true flags= insetsRoundedCornerFrame=false
     WindowOnBackDispatcher:
-        Top Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda19@e875f50
+        Top Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@2d66cf1
         Callbacks: 
-          Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda19@e875f50 Priority=0
+          Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@2d66cf1 Priority=0
     View Hierarchy:
-      DecorView@abe1ab4[RecentsActivity]
-        r8.d{90bd926 V.ED..... ......ID 0,0-1080,2340} WBlurView - visibility:0, alpha:1.0
-        r8.c{f993967 V.ED..... ........ 0,0-1080,2340} ScrimView - visibility:0, alpha:1.0
-        android.widget.ImageView{650314 G.ED..... ......ID 0,0-1080,2340}
-        android.widget.LinearLayout{d760503 V.E...... ........ 0,0-1080,2340}
-          android.view.ViewStub{d01624a G.E...... ......I. 0,0-0,0 #10201cc android:id/action_mode_bar_stub}
-          android.widget.FrameLayout{bcc61b2 V.E...... ........ 0,88-1080,2196 #1020002 android:id/content}
-            androidx.constraintlayout.widget.ConstraintLayout{76a97bd V.E...... ........ 0,0-1080,2108}
-        android.widget.FrameLayout{a2df2b9 V.E...... .......D 0,0-1080,2340 #7f0a0429 app:id/recentContainer}
-          com.honeyspace.ui.honeypots.tasklist.presentation.TaskListContainerView{6cb38ce V.E...... ........ 0,0-1080,2340 #7f0a05dc app:id/taskListContainer}
-            he.g0{4193c80 V.ED..... ........ -648,0-1728,2340}
-            androidx.constraintlayout.widget.ConstraintLayout{30ec037 V.E...... ........ 0,0-1080,2340 #7f0a0136 app:id/clearAllContainer}
-              android.widget.Button{57af936 GFED..C.. ......I. 255,1764-825,1896 #7f0a0137 app:id/clear_all}
-              androidx.constraintlayout.widget.Guideline{d62c9a4 G.ED..... ......I. 0,1764-0,1764 #7f0a0245 app:id/guideline}
-            androidx.constraintlayout.widget.ConstraintLayout{4c595bb G.E...... ......I. 0,0-0,0 #7f0a01e6 app:id/emptyMessageContainer}
+      DecorView@a86f613[Launcher]
+        android.widget.LinearLayout{82e45d9 V.E...... .......D 0,0-1240,2772 viewInfo = }
+          android.view.ViewStub{15ccad6 G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub viewInfo = }
+          android.widget.FrameLayout{8a86820 V.E...... .......D 0,0-1240,2772 #1020002 android:id/content viewInfo = }
+            com.android.launcher3.OplusLauncherRootView{d9e1b23 V.E...... .......D 0,0-1240,2772 #7f0a0322 app:id/launcher viewInfo = }
+              android.view.ViewStub{1d3c157 G.E...... ......I. 0,0-0,0 #7f0a058e app:id/task_view_container_stub viewInfo = }
+              com.android.launcher3.OplusDragLayer{229713 V.E...... ......ID 0,0-1240,2772 #7f0a0212 app:id/drag_layer viewInfo = }
+                com.android.launcher3.OplusWorkspace{cda11eb V.ED..... .......D 0,0-1240,2772 #7f0a067d app:id/workspace viewInfo = }, alpha = 1.0
+                  com.android.launcher3.OplusCellLayout{50c7c52 V.ED..... .......D 56,180-1184,2265 viewInfo = }
+                    com.android.launcher3.ShortcutAndWidgetContainer{3c5f8dd V.E...... .......D 0,0-1128,2085 viewInfo = }, alpha = 1.0
+                      com.android.launcher3.OplusBubbleTextView{545671d VFED..CL. ......ID 0,1735-282,2082 #2 viewInfo = },Tag={WorkspaceItemInfo(id=2 type=APP container=desktop targetComponent=ComponentInfo{com.android.contacts/com.android.contacts.PeopleActivityAlias} screen=0 cell(0,5) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=电话本, update=false, limit=false, runtime=101000000, status=0 intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.android.contacts/.PeopleActivityAlias })}
+                      com.android.launcher3.OplusBubbleTextView{165ed92 VFED..CL. ......ID 282,1735-564,2082 #3 viewInfo = },Tag={WorkspaceItemInfo(id=3 type=APP container=desktop targetComponent=ComponentInfo{com.nearme.gamecenter/com.nearme.gamecenter.DefaultAlias} screen=0 cell(1,5) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=游戏中心, update=false, limit=false, runtime=110000000, status=0 intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.nearme.gamecenter/.DefaultAlias })}
+                      com.android.launcher3.OplusBubbleTextView{7b4d363 VFED..CL. ......ID 564,1735-846,2082 #4 viewInfo = },Tag={WorkspaceItemInfo(id=4 type=APP container=desktop targetComponent=ComponentInfo{com.coloros.gallery3d/com.coloros.gallery3d.app.MainActivity} screen=0 cell(2,5) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=相册, update=false, limit=false, runtime=101000000, status=0 intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.coloros.gallery3d/.app.MainActivity })}
+                      com.android.launcher3.OplusBubbleTextView{1f85b60 VFED..CL. ......ID 846,1735-1128,2082 #5 viewInfo = },Tag={WorkspaceItemInfo(id=5 type=APP container=desktop targetComponent=ComponentInfo{com.heytap.market/com.heytap.market.activity.MainActivity} screen=0 cell(3,5) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=软件商店, update=false, limit=false, runtime=101000000, status=0 intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.heytap.market/.activity.MainActivity })}
+                  com.android.launcher3.OplusCellLayout{a2d467f V.ED..... .......D 1241,180-2369,2265 viewInfo = }
 
 stderr:
 

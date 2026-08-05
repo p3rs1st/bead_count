@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T00:56:19.862Z",
+  "generatedAt": "2026-08-05T01:19:59.902Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -15,12 +15,12 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9751280dc9aff4272b0f9f680ad075ec95e94ced20fa1c24e08b9b46af85d113"
+      "sha256": "d49dd8497734cb690d590a7d6cf4d96943b8f1231ccdd9ca3cd60cad1a39af09"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "d00597820c8439d295190246407eba0ce25bab8973eb490aee3fdce173d41b40",
+    "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
     "files": [
       "App.tsx",
       "app.json",
@@ -39,7 +39,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "d00597820c8439d295190246407eba0ce25bab8973eb490aee3fdce173d41b40",
+      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
       "files": [
         "App.tsx",
         "app.json",
@@ -71,14 +71,14 @@
     ],
     "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
-  "selectedSerial": "10.76.222.239:36183",
+  "selectedSerial": "10.90.213.85:45395",
   "adb": {
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.76.222.239:36183",
+        "serial": "10.90.213.85:45395",
         "state": "device",
-        "raw": "10.76.222.239:36183    device product:e1qzcx model:SM_S9210 device:e1q transport_id:14"
+        "raw": "10.90.213.85:45395     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:15"
       }
     ],
     "onlineDeviceCount": 1,
@@ -90,24 +90,24 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{46f524e u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{9795e5b u0 com.anonymous.bead_count/.MainActivity t18695}"
+      "mCurrentFocus=Window{1e509a0 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{747ddae u0 com.anonymous.bead_count/.MainActivity t22867}"
     ],
-    "pidof": "26200"
+    "pidof": "26335"
   },
   "device": {
     "props": [
-      "samsung",
-      "SM-S9210",
+      "OnePlus",
+      "PHK110",
       "14",
       "34",
       "arm64-v8a"
     ],
     "wmSize": [
-      "Physical size: 1080x2340"
+      "Physical size: 1240x2772"
     ],
     "wmDensity": [
-      "Physical density: 480"
+      "Physical density: 560"
     ]
   },
   "evidenceArtifacts": {
@@ -139,18 +139,18 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 289596,
+    "bytes": 345305,
     "validPng": true,
-    "width": 1080,
-    "height": 2340
+    "width": 1240,
+    "height": 2772
   },
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 22456,
+    "bytes": 22315,
     "validXml": true,
-    "nodeCount": 63,
-    "textLikeAttributeCount": 55
+    "nodeCount": 62,
+    "textLikeAttributeCount": 56
   },
   "assessment": {
     "deviceEvidenceReady": true,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T00:53:56.488Z",
+  "generatedAt": "2026-08-05T01:10:18.802Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,11 +7,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "666199ffa0804aaa3e10398e2964a30fe2d552a7eac574486722e7d6c7a7a55e"
+      "sha256": "01befc2a2b44d05f2d506fce648360069b02005e7b90c8b393cf2dc79fdc3570"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9751280dc9aff4272b0f9f680ad075ec95e94ced20fa1c24e08b9b46af85d113"
+      "sha256": "d49dd8497734cb690d590a7d6cf4d96943b8f1231ccdd9ca3cd60cad1a39af09"
     }
   ],
   "passed": true,
@@ -34,7 +34,7 @@
     "bytes": 70826238,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "d00597820c8439d295190246407eba0ce25bab8973eb490aee3fdce173d41b40",
+      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
       "files": [
         "App.tsx",
         "app.json",
@@ -54,13 +54,13 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.76.222.239:36183",
+        "serial": "10.90.213.85:45395",
         "state": "device",
-        "raw": "10.76.222.239:36183    device product:e1qzcx model:SM_S9210 device:e1q transport_id:14"
+        "raw": "10.90.213.85:45395     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:15"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.76.222.239:36183",
+    "selectedSerial": "10.90.213.85:45395",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
@@ -70,10 +70,10 @@
     "mainActivityForeground": true,
     "runtimeLoadErrorVisible": false,
     "currentFocus": [
-      "mCurrentFocus=Window{46f524e u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{9795e5b u0 com.anonymous.bead_count/.MainActivity t18695}"
+      "mCurrentFocus=Window{6073ee4 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{1f42373 u0 com.anonymous.bead_count/.MainActivity t22865}"
     ],
-    "pidof": "26200"
+    "pidof": "25884"
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -95,10 +95,10 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
     "present": true,
-    "bytes": 228768,
+    "bytes": 259324,
     "validPng": true,
-    "width": 1080,
-    "height": 2340
+    "width": 1240,
+    "height": 2772
   },
   "assessment": {
     "launchReady": true,

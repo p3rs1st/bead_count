@@ -533,6 +533,29 @@ const buildSingleColorGridPattern = () => {
   });
 };
 
+const buildFalseTinyGridBoundsPattern = () => {
+  const red = hexToRgb(findPaletteColorByMard("F2")?.hex ?? "#F73D48");
+  const green = hexToRgb(findPaletteColorByMard("B2")?.hex ?? "#64F343");
+  const blue = hexToRgb(findPaletteColorByMard("C5")?.hex ?? "#06ABE3");
+  const line = { r: 120, g: 120, b: 120 };
+  const paper = { r: 255, g: 255, b: 255 };
+  return encodeJpeg(160, 160, (x, y) => {
+    if (x === 2 || x === 4 || y === 2 || y === 4) {
+      return line;
+    }
+    if (x >= 20 && x < 72 && y >= 24 && y < 84) {
+      return red;
+    }
+    if (x >= 86 && x < 140 && y >= 24 && y < 84) {
+      return green;
+    }
+    if (x >= 42 && x < 118 && y >= 104 && y < 146) {
+      return blue;
+    }
+    return paper;
+  });
+};
+
 const buildTwoColorLegendPattern = () => {
   const width = 720;
   const height = 720;
@@ -1477,6 +1500,18 @@ const runRecognitionChecks = async () => {
   assert.equal(singleColorCounts.get("H7"), 64, `single-color grid counts all cells: ${JSON.stringify(singleColorGridResult.beads)}`);
   assert.equal(singleColorGridResult.beads.length, 1, `single-color grid keeps exactly one color: ${JSON.stringify(singleColorGridResult.beads)}`);
 
+  const falseTinyGridBoundsPatternBase64 = buildFalseTinyGridBoundsPattern();
+  const falseTinyGridBoundsResult = await recognizePatternImageBase64(falseTinyGridBoundsPatternBase64);
+  assert.equal(
+    falseTinyGridBoundsResult.method,
+    "pixel-color-cluster",
+    "tiny false grid bounds fall back to un-cropped bead pixels",
+  );
+  const falseTinyGridMards = new Set(falseTinyGridBoundsResult.beads.map((item) => item.mard));
+  assert.ok(falseTinyGridMards.has("F2"), `false-grid fallback keeps red cluster: ${JSON.stringify(falseTinyGridBoundsResult.beads)}`);
+  assert.ok(falseTinyGridMards.has("B2"), `false-grid fallback keeps green cluster: ${JSON.stringify(falseTinyGridBoundsResult.beads)}`);
+  assert.ok(falseTinyGridMards.has("C5"), `false-grid fallback keeps blue cluster: ${JSON.stringify(falseTinyGridBoundsResult.beads)}`);
+
   const twoColorLegendPatternBase64 = buildTwoColorLegendPattern();
   const twoColorLegendResult = await recognizePatternImageBase64(twoColorLegendPatternBase64, gridPatternBase64);
   assert.equal(twoColorLegendResult.method, "legend-usage", "two-color legend usage must take priority over grid color counting");
@@ -1540,6 +1575,8 @@ const runRecognitionChecks = async () => {
     variableCellGridResult,
     singleColorGridPatternBase64,
     singleColorGridResult,
+    falseTinyGridBoundsPatternBase64,
+    falseTinyGridBoundsResult,
     twoColorLegendPatternBase64,
     twoColorLegendResult,
     extendedPrefixLegendPatternBase64,
@@ -1564,6 +1601,7 @@ const saveArtifacts = (
   const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
   const variableCellGridImagePath = path.join(PATTERN_DIR, "generated-variable-cell-grid-pattern.jpg");
   const singleColorGridImagePath = path.join(PATTERN_DIR, "generated-single-color-grid-pattern.jpg");
+  const falseTinyGridBoundsImagePath = path.join(PATTERN_DIR, "generated-false-tiny-grid-bounds-pattern.jpg");
   const twoColorLegendImagePath = path.join(PATTERN_DIR, "generated-two-color-legend-pattern.jpg");
   const extendedPrefixLegendImagePath = path.join(PATTERN_DIR, "generated-extended-prefix-legend-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
@@ -1572,6 +1610,7 @@ const saveArtifacts = (
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
   writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
   writeFileSync(singleColorGridImagePath, Buffer.from(recognition.singleColorGridPatternBase64, "base64"));
+  writeFileSync(falseTinyGridBoundsImagePath, Buffer.from(recognition.falseTinyGridBoundsPatternBase64, "base64"));
   writeFileSync(twoColorLegendImagePath, Buffer.from(recognition.twoColorLegendPatternBase64, "base64"));
   writeFileSync(extendedPrefixLegendImagePath, Buffer.from(recognition.extendedPrefixLegendPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
@@ -1628,6 +1667,7 @@ const saveArtifacts = (
           "variable grid counts F2=36, B2=24, C5=12, H7=1",
           "one-cell rare colors are kept in grid recognition",
           "single-color grid counts H7=64",
+          "tiny false grid bounds fall back to un-cropped bead pixels",
           "generated two-color legend usage labels",
           "two-color legend counts F2=7, B2=3",
           "extended single-letter and ZG-series MARD legend prefixes are recognized",
@@ -1643,6 +1683,7 @@ const saveArtifacts = (
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
         generatedVariableCellGridPattern: "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
         generatedSingleColorGridPattern: "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+        generatedFalseTinyGridBoundsPattern: "docs/test-cases/patterns/generated-false-tiny-grid-bounds-pattern.jpg",
         generatedTwoColorLegendPattern: "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
         generatedExtendedPrefixLegendPattern: "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
@@ -1656,6 +1697,7 @@ const saveArtifacts = (
         grid: recognition.gridResult,
         variableCellGrid: recognition.variableCellGridResult,
         singleColorGrid: recognition.singleColorGridResult,
+        falseTinyGridBounds: recognition.falseTinyGridBoundsResult,
         twoColorLegend: recognition.twoColorLegendResult,
         extendedPrefixLegend: recognition.extendedPrefixLegendResult,
         legendPriority: recognition.legendResult,

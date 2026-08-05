@@ -62,6 +62,11 @@ type GridLineBounds = {
   horizontalLines: number[];
 };
 
+type GridCellRecognition = {
+  beads: PatternBead[];
+  cellColorCount: number;
+};
+
 const hexToRgb = (hex: string) => {
   const normalized = hex.replace("#", "");
   if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
@@ -1243,14 +1248,14 @@ const recognizeLegendUsage = async (image: ReturnType<typeof decodeJpegPixels>):
 const recognizeByGridCells = async (
   image: ReturnType<typeof decodeJpegPixels>,
   gridBounds: GridLineBounds | null,
-): Promise<PatternBead[]> => {
+): Promise<GridCellRecognition> => {
   if (!gridBounds) {
-    return [];
+    return { beads: [], cellColorCount: 0 };
   }
   const columns = gridBounds.verticalLines.length - 1;
   const rows = gridBounds.horizontalLines.length - 1;
   if (columns < 8 || rows < 8) {
-    return [];
+    return { beads: [], cellColorCount: 0 };
   }
   const samplePositions: [number, number][] = [];
 
@@ -1346,16 +1351,36 @@ const recognizeByGridCells = async (
     }
   });
 
-  return Array.from(counts.values())
-    .filter((item) => item.count >= 1)
-    .sort((a, b) => b.count - a.count)
-    .map((item) => ({
-      key: paletteKey(item),
-      mard: item.mard,
-      coco: item.coco,
-      count: item.count,
-      colorHex: item.hex,
-    }));
+  return {
+    beads: Array.from(counts.values())
+      .filter((item) => item.count >= 1)
+      .sort((a, b) => b.count - a.count)
+      .map((item) => ({
+        key: paletteKey(item),
+        mard: item.mard,
+        coco: item.coco,
+        count: item.count,
+        colorHex: item.hex,
+      })),
+    cellColorCount: cellColors.length,
+  };
+};
+
+const describeRecognitionSamples = (
+  image: ReturnType<typeof decodeJpegPixels>,
+  samples: {
+    allPixels: number;
+    beadPixels: number;
+    chartPixels: number;
+    fallbackPixels: number;
+    gridBounds: GridLineBounds | null;
+    gridCellColors: number;
+  },
+) => {
+  const gridInfo = samples.gridBounds
+    ? `${samples.gridBounds.verticalLines.length}x${samples.gridBounds.horizontalLines.length}`
+    : "none";
+  return `尺寸 ${image.width}x${image.height}，有效采样 ${samples.allPixels}，主体颜色采样 ${samples.beadPixels}，裁剪采样 ${samples.chartPixels}，兜底采样 ${samples.fallbackPixels}，网格线 ${gridInfo}，格子颜色采样 ${samples.gridCellColors}`;
 };
 
 export const recognizePatternImageBase64 = async (
@@ -1412,22 +1437,31 @@ export const recognizePatternImageBase64 = async (
 
   const gridBounds = findGridBounds(image);
   const chartPixels = cropToBounds(beadPixels, gridBounds);
+  const recognitionPixels = chartPixels.length >= 20 ? chartPixels : beadPixels;
+  const gridRecognition = await recognizeByGridCells(image, gridBounds);
+  const sampleDescription = () => describeRecognitionSamples(image, {
+    allPixels: pixels.length,
+    beadPixels: beadPixels.length,
+    chartPixels: chartPixels.length,
+    fallbackPixels: recognitionPixels.length,
+    gridBounds,
+    gridCellColors: gridRecognition.cellColorCount,
+  });
 
-  if (chartPixels.length < 20) {
-    throw new Error("图纸无法识别：未找到足够的颜色格。");
-  }
-
-  const gridMatches = await recognizeByGridCells(image, gridBounds);
-  if (gridMatches.length >= 1) {
+  if (gridRecognition.beads.length >= 1) {
     return {
-      beads: gridMatches,
+      beads: gridRecognition.beads,
       method: "grid-color-count",
       confidence: "medium",
       note: "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。",
     };
   }
 
-  const clusteredMatches = await mergeByCluster(chartPixels);
+  if (recognitionPixels.length < 20) {
+    throw new Error(`图纸无法识别：未找到足够的颜色格。${sampleDescription()}`);
+  }
+
+  const clusteredMatches = await mergeByCluster(recognitionPixels);
   if (clusteredMatches.length >= 2) {
     return {
       beads: clusteredMatches,
@@ -1437,7 +1471,7 @@ export const recognizePatternImageBase64 = async (
     };
   }
 
-  const paletteMatches = await recognizeByPalette(chartPixels, PALETTE_SAMPLES, {
+  const paletteMatches = await recognizeByPalette(recognitionPixels, PALETTE_SAMPLES, {
     maxColors: 12,
     minRatio: 0.02,
     minTopRatio: 0.06,
@@ -1451,9 +1485,9 @@ export const recognizePatternImageBase64 = async (
     };
   }
 
-  const clusters = await clusterPixels(chartPixels);
+  const clusters = await clusterPixels(recognitionPixels);
   if (!clusters.length) {
-    throw new Error("图纸无法识别：颜色统计结果为空。");
+    throw new Error(`图纸无法识别：颜色统计结果为空。${sampleDescription()}`);
   }
 
   return {
