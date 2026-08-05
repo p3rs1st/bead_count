@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T21:03:42.049Z",
+  "generatedAt": "2026-08-05T21:13:37.893Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "12279aee19227ef2de9f7c1e4023fbb477bf606e0544b529f9044d4a3fcf5dbb"
+      "sha256": "9d0459310256a801ff5da591df72ecbd144b879ff3e86f90fc40c10957c2d70c"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "94176de7ca5373575566bcd5efe54fb52dbd71b8dcf11ae38480b99a0e8aec01"
+      "sha256": "c8441fdfb911e6b77fcfa4e4a39ef61305c381eb76868c8870507213d44ce8e1"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "3ae87ed8128be35caa7a4492af79cb1c27d7189a5fd879e489991e4aa894855f"
+      "sha256": "1dfd93ee5fd393280fc0009e206e9c531f66ef3c6fe445afea9b09cd1667509a"
     }
   ],
   "manualPlanReport": {
@@ -65,8 +65,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "17f8ba7ff8a11d3fe6b083d28df225a22938e3766394045e63e31a26b649a1d3",
-    "lineCount": 612,
+    "sha256": "1668925c62547335e5972398fead7e491b5f10f55618f73deacc72cacf04d60d",
+    "lineCount": 614,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -376,6 +376,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "appSourceFingerprintPrinted": true,
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
@@ -407,6 +408,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "appSourceFingerprintPrinted": true,
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
@@ -438,6 +440,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "appSourceFingerprintPrinted": true,
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
@@ -470,6 +473,7 @@
       "rerunGatePrinted": true,
       "repeatBlockedNativeAttemptsPrinted": true,
       "rerunGateReasonPrinted": true,
+      "appSourceFingerprintPrinted": true,
       "acceptableNewSignalsPrinted": true,
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,

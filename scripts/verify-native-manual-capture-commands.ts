@@ -513,6 +513,8 @@ const scriptLines = [
   `echo "Native rerun gate: ${nativeRerunGate.status}"`,
   `echo "Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}"`,
   `echo "Native rerun gate reason: ${nativeRerunGate.reason}"`,
+  `echo "Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}"`,
+  `echo "App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}"`,
   'echo "Acceptable new native target signals:"',
   ...nativeRerunGate.acceptableNewSignals.map((signal) => `echo ${shellSingleQuote(`- ${signal}`)}`),
   "",
@@ -712,6 +714,9 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
       `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ),
     rerunGateReasonPrinted: result.stdout.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`),
+    appSourceFingerprintPrinted:
+      result.stdout.includes(`Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`) &&
+      result.stdout.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`),
     acceptableNewSignalsPrinted: nativeRerunGate.acceptableNewSignals.every((signal) => result.stdout.includes(`- ${signal}`)),
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
     resultEntryGuidancePrinted:

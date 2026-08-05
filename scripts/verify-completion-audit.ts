@@ -6421,6 +6421,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     rerunGatePrinted: boolean;
     repeatBlockedNativeAttemptsPrinted: boolean;
     rerunGateReasonPrinted: boolean;
+    appSourceFingerprintPrinted: boolean;
     acceptableNewSignalsPrinted: boolean;
     provenanceChecklistPrinted: boolean;
     resultEntryGuidancePrinted: boolean;
@@ -13874,6 +13875,11 @@ assert(
     nativeManualCaptureCommandsReport.executionPreflightOnlyChecks.every(
       (check) => check.acceptableNewSignalsPrinted === true,
     ) &&
+    nativeManualCaptureCommandsReport.dryRunChecks.every((check) => check.appSourceFingerprintPrinted === true) &&
+    nativeManualCaptureCommandScript.includes(
+      `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
+    ) &&
+    nativeManualCaptureCommandScript.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
     nativeManualCaptureCommandScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
     nativeManualCaptureCommandScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualCaptureCommandScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
