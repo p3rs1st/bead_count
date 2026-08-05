@@ -25004,8 +25004,8 @@ const completionExitCriteria = [
     id: "native-target-signal",
     satisfied: completionEvidenceBoundaryAuditBase.nativeTargetSignalSummary.shouldRepeatBlockedNativeAttempts,
     blockingSignal: "native_rerun_gate_blocked",
-    evidence: "docs/test-cases/native-unblocker-report.json",
-    command: "npm run test:native-unblocker",
+    evidence: "docs/test-cases/native-target-signal-report.json",
+    command: "npm run test:native-target-signal",
     detail: completionEvidenceBoundaryAuditBase.nativeTargetSignalSummary.reason,
   },
   {
@@ -25131,7 +25131,7 @@ const exitCriterionUnblockPlanById = {
   "native-target-signal": {
     unblockScope: "global-native-target",
     nextGate: "native rerun target signal",
-    primaryCommand: "npm run test:native-unblocker",
+    primaryCommand: "npm run test:native-target-signal",
     prerequisiteCriteria: [],
     dependsOnNativeManualEvidence: false,
     requiredNativeCaseCount: 0,
@@ -25262,8 +25262,11 @@ const exitCriteriaUnblockPlanSummary = {
 const finalizationSequenceStepByCriterionId = {
   "native-target-signal": {
     id: "connect-native-target",
-    command: "npm run test:native-unblocker",
-    evidenceArtifacts: ["docs/test-cases/native-unblocker-report.json"],
+    command: "npm run test:native-target-signal",
+    evidenceArtifacts: [
+      "docs/test-cases/native-target-signal-report.json",
+      "docs/test-cases/native-unblocker-report.json",
+    ],
     requiresConnectedNativeTarget: false,
     requiresCompletedCandidate: false,
     requiresAppliedResults: false,
