@@ -679,7 +679,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
@@ -714,7 +714,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
@@ -749,7 +749,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
@@ -798,7 +798,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
@@ -882,7 +882,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
@@ -931,7 +931,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
@@ -976,7 +976,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
@@ -1025,7 +1025,7 @@ After native execution starts, initialize `docs/test-cases/manual-native-results
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live target: `docs/test-cases/manual-native-results.json`
+- Live target written by apply helper: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
 - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
 - Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`

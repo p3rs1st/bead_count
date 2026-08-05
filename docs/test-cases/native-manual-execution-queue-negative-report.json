@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T20:46:43.881Z",
+  "generatedAt": "2026-08-05T20:54:43.838Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "e7bdf8ebfe8fe82d3bee3728eedf142d7d4cbca217167979e3621f0fcd382e5c"
+      "sha256": "991e453a160fdc210a6457356c4915098d8d3443b2af7e40772cf1984457bd69"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "8c0bd69c24cfe12fefd3032fc78df997f1122657399de17766d2f9126c6c8c2d"
+      "sha256": "62792ac30c3e93896f1a65b4e3916fc0ca4f8abcf01b3abcf85f214ccd041362"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "d1adcc1c25f91137d8cb3019c964baf11d01865c841e6f080fd10c2c5c68d3d9"
+      "sha256": "80beaa6a033a7546794f90240936931ec3b70f563d175f1edd32ab36b6d2005e"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "a154ba525eef79b28b234978b4ef4321a3f5ef9ad62da4cd77bb5779011b8ea9"
+      "sha256": "e049e0e508c64ab3273bd35c3fce5c954fbcbb3886c1d721bca0bf7b8c862093"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8674c5ae51f2647ebb4743959ee6a0b37dffa769728c74d1d8a9bb4c826a48da"
+      "sha256": "6b44dd244a8e5a1cf8b5ed7af0c25c3e070cd1d637de2b58f4688f20e497093a"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -79,7 +79,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:575:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:535:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1258:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1260:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -148,7 +148,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:575:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:535:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1258:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1260:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14) {",
       "  generatedMessage: false,",
       "  code: 'ERR_ASSERTION',",
@@ -160,12 +160,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "8674c5ae51f2647ebb4743959ee6a0b37dffa769728c74d1d8a9bb4c826a48da",
-    "queueChecklist": "3ef95ca8c42f5bdfc02381e2f9f7ce2f89d60998d935a4d30a70e55b4c54c92c",
+    "queueReport": "6b44dd244a8e5a1cf8b5ed7af0c25c3e070cd1d637de2b58f4688f20e497093a",
+    "queueChecklist": "46c4a00d784f27f12c85dddb48e0a65da67da404c7f06896158ce71258c73c00",
     "candidateSkeleton": "50f9f6c6f20f4dca1f9a3c309e7d76a66aa6677645f9076a0e348b93f203747c",
-    "draftReport": "8c0bd69c24cfe12fefd3032fc78df997f1122657399de17766d2f9126c6c8c2d",
-    "evidenceGapsReport": "d1adcc1c25f91137d8cb3019c964baf11d01865c841e6f080fd10c2c5c68d3d9",
-    "handoffReport": "a154ba525eef79b28b234978b4ef4321a3f5ef9ad62da4cd77bb5779011b8ea9"
+    "draftReport": "62792ac30c3e93896f1a65b4e3916fc0ca4f8abcf01b3abcf85f214ccd041362",
+    "evidenceGapsReport": "80beaa6a033a7546794f90240936931ec3b70f563d175f1edd32ab36b6d2005e",
+    "handoffReport": "e049e0e508c64ab3273bd35c3fce5c954fbcbb3886c1d721bca0bf7b8c862093"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

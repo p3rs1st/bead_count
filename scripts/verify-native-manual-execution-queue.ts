@@ -1037,7 +1037,7 @@ const checklistLines = [
     `- Draft source: \`${manualCase.resultEntry.draftSourceFile}\``,
     `- Candidate skeleton: \`${manualCase.resultEntry.candidateSkeletonFile}\``,
     `- Suggested candidate: \`${manualCase.resultEntry.suggestedCandidateFile}\``,
-    `- Live target: \`${manualCase.resultEntry.liveResultFile}\``,
+    `- Live target written by apply helper: \`${manualCase.resultEntry.liveResultFile}\``,
     `- Status when complete: \`${manualCase.resultEntry.statusWhenComplete}\``,
     `- Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``,
     `- Notes template: \`${manualCase.resultEntry.notesTemplate}\``,
@@ -1220,6 +1220,8 @@ assert(
 );
 assert(
   checklistText.includes(`before completing \`${SUGGESTED_CANDIDATE_FILE}\``) &&
+    !checklistText.includes(`- Live target: \`${LIVE_RESULT_FILE}\``) &&
+    checklistText.includes(`- Live target written by apply helper: \`${LIVE_RESULT_FILE}\``) &&
     !checklistText.includes("before editing `manual-native-results.json`") &&
     checklistText.includes("written to `manual-native-results.json` by the apply helper"),
   "native/manual execution queue checklist must route result entry through the completed candidate and apply helper",

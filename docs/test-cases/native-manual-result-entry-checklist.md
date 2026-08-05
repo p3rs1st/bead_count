@@ -36,7 +36,7 @@ Current app source fingerprint source: `docs/test-cases/manual-native-plan-repor
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
 - Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
-- Live result file: `docs/test-cases/manual-native-results.json`
+- Live result file written by apply helper: `docs/test-cases/manual-native-results.json`
 - Candidate checks now: `blocked_missing_evidence_files`
 - Candidate checks blocked reason: Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.
 - Candidate case readiness blockers: 8

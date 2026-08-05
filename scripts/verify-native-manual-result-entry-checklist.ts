@@ -1087,7 +1087,7 @@ const markdownLines = [
   `- Draft source: \`${candidateFlow.draftSourceFile}\``,
   `- Candidate skeleton: \`${candidateFlow.candidateSkeletonFile}\``,
   `- Suggested candidate: \`${candidateFlow.suggestedCandidateFile}\``,
-  `- Live result file: \`${candidateFlow.liveResultFile}\``,
+  `- Live result file written by apply helper: \`${candidateFlow.liveResultFile}\``,
   `- Candidate checks now: \`${candidateFlow.candidateCheckStatus}\``,
   `- Candidate checks blocked reason: ${candidateFlow.candidateCheckBlockedReason}`,
   `- Candidate case readiness blockers: ${candidateFlow.caseReadinessBlockerCount}`,
@@ -1229,6 +1229,8 @@ const markdownLines = [
 ];
 const checklistMarkdown = markdownLines.join("\n");
 assert(
+  !checklistMarkdown.includes(`- Live result file: \`${EXPECTED_LIVE_RESULT_FILE}\``) &&
+    checklistMarkdown.includes(`- Live result file written by apply helper: \`${EXPECTED_LIVE_RESULT_FILE}\``) &&
   cases.every(
     (manualCase) =>
       checklistMarkdown.includes(`Ready for result entry now: \`${manualCase.readyForResultEntry}\``) &&
