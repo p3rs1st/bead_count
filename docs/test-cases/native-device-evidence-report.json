@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:19:59.902Z",
+  "generatedAt": "2026-08-05T01:32:00.979Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "d49dd8497734cb690d590a7d6cf4d96943b8f1231ccdd9ca3cd60cad1a39af09"
+      "sha256": "5930efcf8b9a118385d3de57dbece1d27389131e75d2c6dd630d4526a5be3233"
     }
   ],
   "appSourceFingerprint": {
@@ -58,73 +58,34 @@
     "manualCompletionAchieved": false
   },
   "passed": true,
-  "status": "evidence_collected",
+  "status": "blocked",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
-  "selectedSerial": "10.90.213.85:45395",
+  "selectedSerial": "",
   "adb": {
     "adbExists": true,
-    "devices": [
-      {
-        "serial": "10.90.213.85:45395",
-        "state": "device",
-        "raw": "10.90.213.85:45395     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:15"
-      }
-    ],
-    "onlineDeviceCount": 1,
+    "devices": [],
+    "onlineDeviceCount": 0,
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "packageInstalled": true,
-    "mainActivityForeground": true,
-    "currentFocus": [
-      "mCurrentFocus=Window{1e509a0 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{747ddae u0 com.anonymous.bead_count/.MainActivity t22867}"
-    ],
-    "pidof": "26335"
-  },
-  "device": {
-    "props": [
-      "OnePlus",
-      "PHK110",
-      "14",
-      "34",
-      "arm64-v8a"
-    ],
-    "wmSize": [
-      "Physical size: 1240x2772"
-    ],
-    "wmDensity": [
-      "Physical density: 560"
-    ]
+    "packageInstalled": false,
+    "mainActivityForeground": false
   },
   "evidenceArtifacts": {
-    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "deviceProps": "docs/test-cases/native-device-evidence/device-props.txt",
-    "wmSize": "docs/test-cases/native-device-evidence/wm-size.txt",
-    "wmDensity": "docs/test-cases/native-device-evidence/wm-density.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/pm-path.txt",
-    "resolveActivity": "docs/test-cases/native-device-evidence/resolve-activity.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/current-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/activity-top.txt",
-    "pidofApp": "docs/test-cases/native-device-evidence/pidof-app.txt",
-    "logcat": "docs/test-cases/native-device-evidence/logcat-app-tail.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/current-screen.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/current-ui.xml"
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "caseNoteTemplates": {
     "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -136,27 +97,11 @@
     "native-zoom-gesture": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
     "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
   },
-  "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/current-screen.png",
-    "present": true,
-    "bytes": 345305,
-    "validPng": true,
-    "width": 1240,
-    "height": 2772
-  },
-  "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/current-ui.xml",
-    "present": true,
-    "bytes": 22315,
-    "validXml": true,
-    "nodeCount": 62,
-    "textLikeAttributeCount": 56
-  },
   "assessment": {
-    "deviceEvidenceReady": true,
-    "result": "native_device_evidence_collected_manual_cases_still_required",
-    "reason": "A native target is online, the app package is installed, the app is foregrounded, and a valid screenshot was collected. Manual picker, share-sheet, gesture, responsiveness, and visual results still need to be executed and recorded."
+    "deviceEvidenceReady": false,
+    "result": "no_adb_device_online_for_native_device_evidence",
+    "reason": "No adb device is currently online, so native picker/share/gesture/manual evidence cannot be collected from this workstation."
   },
   "manualCasesStillRequired": true,
-  "limitation": "This collector captures environment, package, foreground, screenshot, and log artifacts only. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."
+  "limitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."
 }

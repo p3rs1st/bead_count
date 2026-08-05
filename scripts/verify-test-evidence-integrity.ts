@@ -63,17 +63,17 @@ const allowedInvalidSignatureEvidenceFiles = [
 const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSignatureEvidenceFiles);
 const expectedCountsByExtension = {
   ".err": 10,
-  ".jpg": 8,
+  ".jpg": 9,
   ".json": 89,
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 41,
+  ".png": 46,
   ".sh": 2,
   ".txt": 264,
   ".webp": 1,
   ".xlsx": 4,
-  ".xml": 8,
+  ".xml": 9,
   ".zip": 9,
 } as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });

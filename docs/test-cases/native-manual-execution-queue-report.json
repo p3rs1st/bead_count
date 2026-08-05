@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T00:42:50.018Z",
+  "generatedAt": "2026-08-05T01:34:04.935Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -23,26 +23,26 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "01e1b49ea7bec8df31f1d626f4e61cf2e76249375e9607fa34755a1450dcb520"
+      "sha256": "0cad90a8a9ca268e3f2edda3dcb15e99c9fd09b0fad4992017dc71e8bee12ef2"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9751280dc9aff4272b0f9f680ad075ec95e94ced20fa1c24e08b9b46af85d113"
+      "sha256": "5930efcf8b9a118385d3de57dbece1d27389131e75d2c6dd630d4526a5be3233"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
@@ -3264,7 +3264,7 @@
       "native-zoom-gesture": 6,
       "human-visual-review": 6
     },
-    "sha256": "118a50585b27bc661108b3aaeb0f50d4fbd030e31ffbb644d21b4f495a828341",
+    "sha256": "20be09e492c83ec14daca93ca7c9a0bba30969e98b882be0ff870c1402828fed",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [

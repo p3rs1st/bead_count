@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:09:46.671Z",
+  "generatedAt": "2026-08-05T01:34:20.648Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,34 +19,34 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "957e5a8cf0f4d5fd3f16f5ef724ae32fdcfad97e18f99a994f5b2f44e67cdc12"
+      "sha256": "4b960c119e96604377c161dad28b86f59859b420959dc185d68adfb77f286542"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "4ece8d61504e348c07849a9726102010216b1e92f5b58f724b4c308cf428f37b"
+      "sha256": "df7a50c45cc298f288bd22102294ba029a1ca775a4b2fd7f9aa246a4edbc5c1a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "83c2d98853fe8e8298314d9eb1bdb27fd12e03d245ff0003f71b2ab7a7532998"
+      "sha256": "e91baa49a92250feeedcb8645e18397a972ed27e7d62d0de720b7a155e5c1db8"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "966044f09d11851bb2e78fd8ec89c7203a7114e1d1332037ea83ddf56dd96667"
+      "sha256": "1e37e1fc9c883fe0361a056a7cc12e7294648d97466c2fa1a1c21c0b204dd084"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "402f70ff14dc18a28968679f368cc89f733e5e693ef5c852f8349cf6f2be78dd",
+    "sha256": "f54330b5148eb3441fe30cf333e1454d6044b7c70f3bb2545f2d52ee3a300f65",
     "lineCount": 413,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -138,25 +138,25 @@
     }
   },
   "deviceReadinessSummary": {
-    "localUnblockerAvailable": true,
-    "onlineDeviceCount": 1,
-    "deviceEvidenceStatus": "evidence_collected",
-    "fixtureStagingStatus": "staged",
-    "appLaunchPrepStatus": "launched",
+    "localUnblockerAvailable": false,
+    "onlineDeviceCount": 0,
+    "deviceEvidenceStatus": "blocked",
+    "fixtureStagingStatus": "blocked",
+    "appLaunchPrepStatus": "blocked",
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "captureDeviceEvidenceGate": "npm run test:native-device-evidence",
     "captureDeviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "rerunGate": {
-      "status": "native_target_signal_available",
-      "shouldRepeatBlockedNativeAttempts": true,
-      "hasOnlineAdbDevice": true,
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
       "hasHardwareAcceleratedEmulator": false,
       "acceptableNewSignals": [
         "An adb device reports state=device and can launch the app UI.",
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     }
   },
   "resultEntrySummary": {
@@ -381,17 +381,17 @@
   ],
   "planSummaryLines": [
     "Native/manual status: missing_native_manual_evidence",
-    "Current online adb devices: 1",
+    "Current online adb devices: 0",
     "Missing evidence files: 176",
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
     "Current app source fingerprint (sha256): 29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
     "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
-    "Device-readiness blockers: device_evidence=evidence_collected, fixture_staging=staged, app_launch=launched",
-    "Native rerun gate: native_target_signal_available",
-    "Repeat blocked native attempts: true",
-    "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
+    "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked",
+    "Native rerun gate: blocked_until_new_native_target_signal",
+    "Repeat blocked native attempts: false",
+    "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
     "Acceptable new native target signals:",
     "- An adb device reports state=device and can launch the app UI.",
     "- The host exposes /dev/kvm and emulator -accel-check succeeds.",

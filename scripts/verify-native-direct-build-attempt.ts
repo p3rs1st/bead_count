@@ -274,7 +274,7 @@ const observedAttempt = {
     buildLog: {
       path: DEBUG_BUILD_LOG_PATH,
       presentAtGeneration: existsSync(DEBUG_BUILD_LOG_PATH),
-      buildSuccessful: /BUILD SUCCESSFUL in 4m 46s/.test(debugBuildLog),
+      buildSuccessful: /^BUILD SUCCESSFUL in .+$/m.test(debugBuildLog),
       actionableTasks: debugBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
       usedTencentMavenMirror: debugBuildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
       completedAssembleDebug: /^> Task :app:assembleDebug$/m.test(debugBuildLog),
@@ -341,7 +341,7 @@ const observedAttempt = {
     buildLog: {
       path: RELEASE_BUILD_LOG_PATH,
       presentAtGeneration: existsSync(RELEASE_BUILD_LOG_PATH),
-      buildSuccessful: /BUILD SUCCESSFUL in 1m 50s/.test(releaseBuildLog),
+      buildSuccessful: /^BUILD SUCCESSFUL in .+$/m.test(releaseBuildLog),
       actionableTasks: releaseBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
       usedTencentMavenMirror: releaseBuildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
       completedAssembleRelease: /^> Task :app:assembleRelease$/m.test(releaseBuildLog),

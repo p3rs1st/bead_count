@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-05T00:31:26.432Z",
+  "generatedAt": "2026-08-05T01:39:10.906Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6dc2a2ee93a012c8df66c4548a7e624c75a3c5ae2eab84861a0d9da9e6c6137f"
+      "sha256": "3a8da3ef58ffeb5f40601b5a1d7e313c21e3ac673fe96f7b171e2519121a1b6c"
     },
     {
       "file": "App.tsx",
-      "sha256": "1c494d2777a82cc0ce2c20128657b1fdc25c0e1ccd4a752dede770516884aafa"
+      "sha256": "19923b528fea71051d9841fffa71ed85eb25bdd4c1c1507853c3db24d4fe40e4"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1074,
+    "sourceCheckCount": 1075,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -316,7 +316,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 41,
+      "sourceCheckCount": 42,
       "reportEvidence": [
         {
           "reports": [

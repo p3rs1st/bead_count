@@ -1681,17 +1681,17 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
-  ".jpg": 8,
+  ".jpg": 9,
   ".json": 89,
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 41,
+  ".png": 46,
   ".sh": 2,
   ".txt": 264,
   ".webp": 1,
   ".xlsx": 4,
-  ".xml": 8,
+  ".xml": 9,
   ".zip": 9,
 } as const;
 const expectedTestEvidenceIntegrityAssertions = [
@@ -4116,7 +4116,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 41,
+    sourceCheckCount: 42,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -8116,6 +8116,7 @@ assert.deepEqual(
     "variable grid counts F2=36, B2=24, C5=12, H7=1",
     "one-cell rare colors are kept in grid recognition",
     "single-color grid counts H7=64",
+    "tiny false grid bounds fall back to un-cropped bead pixels",
     "generated two-color legend usage labels",
     "two-color legend counts F2=7, B2=3",
     "extended single-letter and ZG-series MARD legend prefixes are recognized",
