@@ -97,23 +97,48 @@ const onlineAdbDevices = adbDevices.filter((device) => device.state === "device"
 const devKvmExists = existsSync("/dev/kvm");
 const hasHardwareAcceleratedEmulator = devKvmExists && accelCheckResult.exitCode === 0;
 const localTargetSignalAvailable = onlineAdbDevices.length > 0 || hasHardwareAcceleratedEmulator;
+const localSignalStatus = localTargetSignalAvailable
+  ? "native_target_signal_available"
+  : "blocked_until_new_native_target_signal";
+const localSignalReason = localTargetSignalAvailable
+  ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+  : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.";
 const rerunGate: NativeRerunGate = {
   ...nativeUnblockerReport.rerunGate,
-  status: localTargetSignalAvailable ? "native_target_signal_available" : "blocked_until_new_native_target_signal",
+  status: localSignalStatus,
   shouldRepeatBlockedNativeAttempts: localTargetSignalAvailable,
   hasOnlineAdbDevice: onlineAdbDevices.length > 0,
   hasHardwareAcceleratedEmulator,
-  reason: localTargetSignalAvailable
-    ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
-    : nativeUnblockerReport.rerunGate.reason,
+  reason: localSignalReason,
 };
+const nativeUnblockerConsistency = {
+  statusMatches: rerunGate.status === nativeUnblockerReport.rerunGate.status,
+  repeatGateMatches:
+    rerunGate.shouldRepeatBlockedNativeAttempts === nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  adbSignalMatches: rerunGate.hasOnlineAdbDevice === nativeUnblockerReport.rerunGate.hasOnlineAdbDevice,
+  emulatorSignalMatches:
+    rerunGate.hasHardwareAcceleratedEmulator === nativeUnblockerReport.rerunGate.hasHardwareAcceleratedEmulator,
+  upstreamStatus: nativeUnblockerReport.rerunGate.status,
+  localStatus: rerunGate.status,
+};
+const mirrorsNativeUnblocker = Object.values(nativeUnblockerConsistency)
+  .filter((value): value is boolean => typeof value === "boolean")
+  .every(Boolean);
+const refreshGuidance = mirrorsNativeUnblocker
+  ? "The lightweight target signal currently matches the refreshed native-unblocker gate."
+  : "Refresh npm run test:native-unblocker and then rerun npm run test:native-target-signal before starting native/manual execution.";
 
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
-  status: localTargetSignalAvailable ? "native_target_signal_available" : "blocked_until_new_native_target_signal",
-  mirrorsNativeUnblocker: rerunGate.status === nativeUnblockerReport.rerunGate.status,
+  status: localSignalStatus,
+  mirrorsNativeUnblocker,
+  nativeUnblockerConsistency: {
+    ...nativeUnblockerConsistency,
+    refreshRequired: !mirrorsNativeUnblocker,
+    refreshGuidance,
+  },
   rerunGate,
   observedSignals: {
     adbCommand: adbDevicesResult.command,
@@ -160,6 +185,25 @@ const report = {
     "This target-signal check only reads adb and emulator acceleration signals. It does not install or launch the app, run OS pickers, run share sheets, test gestures, or replace native/manual validation.",
 };
 
+assert.equal(
+  report.status,
+  report.observedSignals.localTargetSignalAvailable
+    ? "native_target_signal_available"
+    : "blocked_until_new_native_target_signal",
+  "target signal status must follow the current lightweight adb/KVM probe",
+);
+assert.equal(
+  report.rerunGate.reason,
+  report.observedSignals.localTargetSignalAvailable
+    ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+  "target signal reason must follow the current lightweight adb/KVM probe",
+);
+assert.equal(
+  report.nativeUnblockerConsistency.refreshRequired,
+  !report.mirrorsNativeUnblocker,
+  "target signal report must request a native-unblocker refresh when the upstream gate is stale",
+);
 assert.equal(report.rerunGate.acceptableNewSignals.length, 3, "target signal check must preserve canonical signal list");
 assert(report.rerunGate.acceptableNewSignals.some((signal) => /adb device/.test(signal)), "target signal check must cover adb devices");
 assert(report.rerunGate.acceptableNewSignals.some((signal) => /\/dev\/kvm|KVM/.test(signal)), "target signal check must cover KVM");
@@ -185,9 +229,13 @@ const nativeTargetSignalMarkdown = [
   "",
   `- Status: ${report.status}`,
   `- Mirrors native unblocker: ${report.mirrorsNativeUnblocker}`,
+  `- Upstream native-unblocker status: ${report.nativeUnblockerConsistency.upstreamStatus}`,
+  `- Local target-signal status: ${report.nativeUnblockerConsistency.localStatus}`,
+  `- Refresh native unblocker required: ${report.nativeUnblockerConsistency.refreshRequired}`,
   `- Native rerun gate: ${report.rerunGate.status}`,
   `- Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   `- Reason: ${report.rerunGate.reason}`,
+  `- Refresh guidance: ${report.nativeUnblockerConsistency.refreshGuidance}`,
   "",
   "## Observed Signals",
   "",
@@ -195,6 +243,15 @@ const nativeTargetSignalMarkdown = [
   `- /dev/kvm exists: ${report.observedSignals.devKvmExists}`,
   `- Emulator accel exit code: ${report.observedSignals.emulatorAccelExitCode}`,
   `- Local target signal available: ${report.observedSignals.localTargetSignalAvailable}`,
+  "",
+  "## Native Unblocker Consistency",
+  "",
+  `- Status matches: ${report.nativeUnblockerConsistency.statusMatches}`,
+  `- Repeat gate matches: ${report.nativeUnblockerConsistency.repeatGateMatches}`,
+  `- adb signal matches: ${report.nativeUnblockerConsistency.adbSignalMatches}`,
+  `- Emulator signal matches: ${report.nativeUnblockerConsistency.emulatorSignalMatches}`,
+  `- Refresh required: ${report.nativeUnblockerConsistency.refreshRequired}`,
+  `- Guidance: ${report.nativeUnblockerConsistency.refreshGuidance}`,
   "",
   "## Acceptable New Native Target Signals",
   "",
@@ -220,6 +277,7 @@ const nativeTargetSignalMarkdown = [
 assert(
   nativeTargetSignalMarkdown.includes("# Native Target Signal") &&
     nativeTargetSignalMarkdown.includes("## Current Signal") &&
+    nativeTargetSignalMarkdown.includes("## Native Unblocker Consistency") &&
     nativeTargetSignalMarkdown.includes("## Acceptable New Native Target Signals") &&
     nativeTargetSignalMarkdown.includes("## Next Commands") &&
     nativeTargetSignalMarkdown.includes("## Completion Boundary"),
@@ -228,6 +286,7 @@ assert(
 assert(
   nativeTargetSignalMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
     nativeTargetSignalMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`) &&
+    nativeTargetSignalMarkdown.includes(`Refresh native unblocker required: ${report.nativeUnblockerConsistency.refreshRequired}`) &&
     nativeTargetSignalMarkdown.includes("not completion evidence"),
   "native target signal markdown must preserve rerun and completion boundaries",
 );
