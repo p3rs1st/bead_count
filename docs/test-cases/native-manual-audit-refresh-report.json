@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-08-05T10:13:31.824Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-audit-refresh.ts",
+      "sha256": "2f8f9809a2518224aaa1dbadef3b8b241f07be665f1492b77cf3c9cf91d436eb"
+    },
+    {
+      "file": "scripts/refresh-native-manual-audit-evidence.ts",
+      "sha256": "bc3edf8899b835f3a338a0ec1d4843dde3e3a325b7c89262124f6569489a2608"
+    }
+  ],
+  "passed": true,
+  "refreshScript": "scripts/refresh-native-manual-audit-evidence.ts",
+  "guardrailCommandCount": 9,
+  "finalSnapshotCommandCount": 28,
+  "totalCommandCount": 37,
+  "assertions": [
+    "guardrail commands run before final sourceSnapshot rebuild",
+    "readiness and apply negative guardrails are excluded from the final rebuild phase",
+    "manual plan and native result draft are rebuilt before downstream native/manual reports",
+    "native unblocker is rebuilt before target-signal and execution-queue consumers",
+    "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
+    "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
+    "completion audit is the final command"
+  ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "reason": "This verifier checks the refresh orchestration order only. It does not execute native/manual cases or replace real device or stable simulator evidence."
+  }
+}

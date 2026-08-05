@@ -1,0 +1,140 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import * as ts from "typescript";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-audit-refresh-report.json");
+const REFRESH_SCRIPT = "scripts/refresh-native-manual-audit-evidence.ts";
+const sourceSnapshotPaths = ["scripts/verify-native-manual-audit-refresh.ts", REFRESH_SCRIPT] as const;
+
+const sha256RepoFile = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256RepoFile(relativePath),
+  }));
+const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
+
+const refreshSource = readText(REFRESH_SCRIPT);
+const sourceFile = ts.createSourceFile(REFRESH_SCRIPT, refreshSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+
+const readStringArrayConst = (name: string) => {
+  let values: string[] | undefined;
+
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.name.text === name &&
+      node.initializer &&
+      ts.isAsExpression(node.initializer) &&
+      ts.isArrayLiteralExpression(node.initializer.expression)
+    ) {
+      values = node.initializer.expression.elements.map((element) => {
+        assert(ts.isStringLiteral(element), `${name} must contain only string literal npm script names`);
+        return element.text;
+      });
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  visit(sourceFile);
+  assert(values, `${name} const array is missing`);
+  return values;
+};
+
+const guardrailCommands = readStringArrayConst("guardrailCommands");
+const finalSnapshotCommands = readStringArrayConst("finalSnapshotCommands");
+const allCommands = [...guardrailCommands, ...finalSnapshotCommands];
+const indexInFinal = (scriptName: string) => finalSnapshotCommands.indexOf(scriptName);
+const assertBeforeInFinal = (producer: string, consumer: string) => {
+  assert(indexInFinal(producer) >= 0, `${producer} must be present in final snapshot commands`);
+  assert(indexInFinal(consumer) >= 0, `${consumer} must be present in final snapshot commands`);
+  assert(indexInFinal(producer) < indexInFinal(consumer), `${producer} must run before ${consumer}`);
+};
+
+assert.equal(
+  finalSnapshotCommands[finalSnapshotCommands.length - 1],
+  "test:completion-audit",
+  "completion audit must be the final refresh step",
+);
+assert(guardrailCommands.includes("test:native-result-readiness-negative"), "readiness negative guardrail must run before final rebuild");
+assert(guardrailCommands.includes("test:native-result-apply-negative"), "apply negative guardrail must run before final rebuild");
+assert(
+  !finalSnapshotCommands.includes("test:native-result-readiness-negative"),
+  "readiness negative must not run after final sourceSnapshot consumers are rebuilt",
+);
+assert(
+  !finalSnapshotCommands.includes("test:native-result-apply-negative"),
+  "apply negative must not run after final sourceSnapshot consumers are rebuilt",
+);
+assertBeforeInFinal("test:manual-plan", "test:native-result-draft");
+assertBeforeInFinal("test:native-result-draft", "test:native-manual-execution-queue");
+assertBeforeInFinal("test:native-unblocker", "test:native-target-signal");
+assertBeforeInFinal("test:native-unblocker", "test:native-manual-execution-queue");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-capture-commands");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-case-evidence-queue-preflight");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-notes-templates");
+assertBeforeInFinal("test:native-manual-clean-state", "test:native-manual-next-actions");
+assertBeforeInFinal("test:native-manual-next-actions", "test:native-manual-result-entry-checklist");
+assertBeforeInFinal("test:native-manual-result-entry-checklist", "test:native-manual-session-script");
+assertBeforeInFinal("test:native-manual-session-script", "test:native-manual-session-preflight");
+assertBeforeInFinal("test:native-manual-session-preflight", "test:native-manual-handoff");
+assertBeforeInFinal("test:native-manual-handoff", "test:native-manual-execution-queue-negative");
+assertBeforeInFinal("test:native-manual-execution-queue-negative", "test:completion-audit");
+
+const duplicateCommands = allCommands.filter((command, index) => allCommands.indexOf(command) !== index);
+const allowedDuplicateCommands = new Set([
+  "test:manual-plan",
+  "test:native-result-draft",
+  "test:native-unblocker",
+  "test:native-manual-execution-queue",
+  "test:native-result-candidate-init-verify",
+  "test:native-result-readiness",
+  "test:native-result-apply",
+]);
+assert.deepEqual(
+  unique(duplicateCommands).filter((command) => !allowedDuplicateCommands.has(command)),
+  [],
+  "only upstream reset producers may intentionally appear in both phases",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  refreshScript: REFRESH_SCRIPT,
+  guardrailCommandCount: guardrailCommands.length,
+  finalSnapshotCommandCount: finalSnapshotCommands.length,
+  totalCommandCount: allCommands.length,
+  assertions: [
+    "guardrail commands run before final sourceSnapshot rebuild",
+    "readiness and apply negative guardrails are excluded from the final rebuild phase",
+    "manual plan and native result draft are rebuilt before downstream native/manual reports",
+    "native unblocker is rebuilt before target-signal and execution-queue consumers",
+    "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
+    "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
+    "completion audit is the final command",
+  ],
+  completionBoundary: {
+    isCompletionEvidence: false,
+    reason:
+      "This verifier checks the refresh orchestration order only. It does not execute native/manual cases or replace real device or stable simulator evidence.",
+  },
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(
+  `Native manual audit refresh verification passed: ${guardrailCommands.length} guardrail commands, ${finalSnapshotCommands.length} final commands.`,
+);
