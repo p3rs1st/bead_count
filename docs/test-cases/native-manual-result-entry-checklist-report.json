@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T16:00:27.780Z",
+  "generatedAt": "2026-08-05T16:15:56.580Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "e7f3d01cc2f1bac816d68bd93ee4566b3b910d4933326221a370618aac724006"
+      "sha256": "1b9ee519c3747b9405823e54b3b694101e7645aa9c7d8bd35c0b30a533cfad71"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "97b2b53b6031ab0f2470a80414fa86097b71e8c1af9313c49343606ca7996131"
+      "sha256": "febe75de41ee4765e77ba9bac11da61bce01dcefa86ce7217c289c11f73d4710"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c96c54ff3ddb134c9d87bd766485842b32ea74e40d1bca509c10d7163abc69e8"
+      "sha256": "06d44b81ad3b02a6f397457906a50e75ca4e4f2d598be2f053bb2987abe70008"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d9bb6c56a99afb00f83e561f7abdbc3d1ecfbf1bd42121502cf978d64fa36b90"
+      "sha256": "d7971d0f0789c580980309c0cccd15eb8f3f0104dded5ff582c1e9091f6b2836"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -47,15 +47,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "f6a0f91f5b99fa619e89e3a5ef38b9e787c545689dd3b4e7168facf37cbf5e0b"
+      "sha256": "f8e82d48029d8af0ec1f4e9b2bc5ed22c05c145fca75d9c30be76b4865a4fff0"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "5908a003ee6bf5924b365a37b66f56e690e164e11dccd0ef2919cc4e6fdbb8a6"
+      "sha256": "175b386a330a34745c8d238c1b2d5083104650663e8601817af3f4ed2450a4c8"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "d0bd6b02b6ba20b74fc2f87c91e6156c5c26496114519f78fd73f82684c0ca93"
+      "sha256": "33734b60a0c8a31a9db23ab18f63045a7b4455462f414380e10671c9459ddd22"
     }
   ],
   "passed": true,
@@ -346,6 +346,85 @@
         "captureManifestInvalidArtifactCount": 3,
         "requiredFieldCount": 12,
         "evidenceToListCount": 30
+      }
+    ]
+  },
+  "staleSourceRecaptureSummary": {
+    "gate": "STALE_SOURCE_ONLY=1",
+    "source": "native-manual-execution-queue case readyForResultEntry",
+    "caseIds": [
+      "native-pattern-generated-grid",
+      "native-pattern-downloaded-webp",
+      "native-excel-import",
+      "native-backup-import",
+      "native-export-share-sheets",
+      "native-runtime-responsiveness",
+      "human-visual-review"
+    ],
+    "caseCount": 7,
+    "commandCount": 27,
+    "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
+    "completionEvidence": false,
+    "cases": [
+      {
+        "id": "native-pattern-generated-grid",
+        "category": "native-pattern-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 2,
+        "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
+      },
+      {
+        "id": "native-pattern-downloaded-webp",
+        "category": "native-pattern-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 2,
+        "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
+      },
+      {
+        "id": "native-excel-import",
+        "category": "native-inventory-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 4,
+        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
+      },
+      {
+        "id": "native-backup-import",
+        "category": "native-backup",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 9,
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
+      },
+      {
+        "id": "native-export-share-sheets",
+        "category": "native-export",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 4,
+        "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
+      },
+      {
+        "id": "native-runtime-responsiveness",
+        "category": "native-responsiveness",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 3,
+        "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
+      },
+      {
+        "id": "human-visual-review",
+        "category": "manual-visual-review",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "captureCommandCount": 3,
+        "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt"
       }
     ]
   },

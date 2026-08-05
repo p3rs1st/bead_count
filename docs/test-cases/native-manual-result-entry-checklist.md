@@ -75,6 +75,33 @@ Current app source fingerprint source: `docs/test-cases/manual-native-plan-repor
 - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
 - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
 
+## Stale Source Recapture Shortcut
+
+Use this only after dry-run and preflight when a real native target is available. It narrows the capture helper to cases whose current evidence is stale for the current app source fingerprint.
+
+Gate: `STALE_SOURCE_ONLY=1`
+Cases: 7
+Capture commands: 27
+Completion evidence: no
+Rule: Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.
+
+Commands:
+```bash
+STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh
+STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh
+STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh
+STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh
+```
+
+Cases covered by this shortcut:
+- `native-pattern-generated-grid`: 2 commands, next=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+- `native-pattern-downloaded-webp`: 2 commands, next=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+- `native-excel-import`: 4 commands, next=`CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+- `native-backup-import`: 9 commands, next=`CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+- `native-export-share-sheets`: 4 commands, next=`CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+- `native-runtime-responsiveness`: 3 commands, next=`CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+- `human-visual-review`: 3 commands, next=`CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+
 ## Case Next Steps
 
 Blocked cases now: 8/8

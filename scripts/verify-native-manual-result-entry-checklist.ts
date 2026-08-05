@@ -39,6 +39,19 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type StaleSourceOnlyCapture = {
+  gate: "STALE_SOURCE_ONLY=1";
+  source: string;
+  caseIds: string[];
+  caseCount: number;
+  commandCount: number;
+  dryRunCommand: string;
+  executionPreflightCommand: string;
+  interactiveExecutionCommand: string;
+  continuousExecutionCommand: string;
+  rule: string;
+};
+
 type QueueCase = {
   id: string;
   title: string;
@@ -123,6 +136,9 @@ type NextActionsReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: string;
+  recommendedSession: {
+    staleSourceOnlyCapture: StaleSourceOnlyCapture;
+  };
   totals: {
     caseCount: number;
     captureCommandCount: number;
@@ -352,6 +368,7 @@ const candidateSkeleton = readJson<CandidateSkeleton>("docs/test-cases/manual-na
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const nativeRerunGate = queueReport.rerunGate;
+const staleSourceOnlyCapture = nextActionsReport.recommendedSession.staleSourceOnlyCapture;
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
@@ -858,6 +875,60 @@ assert(
   "case next-step summary rows must expose case-specific capture, notes, candidate, and field requirements",
 );
 
+const staleSourceRecaptureSummary = {
+  ...staleSourceOnlyCapture,
+  completionEvidence: completionBoundary.isCompletionEvidence,
+  cases: cases
+    .filter((manualCase) => manualCase.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+    .map((manualCase) => ({
+      id: manualCase.id,
+      category: manualCase.category,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      captureCommandCount: manualCase.captureCommandCount,
+      nextCaptureCommand: manualCase.nextCaptureCommand,
+      canonicalNotesFile: manualCase.canonicalNotesFile,
+    })),
+};
+assert.equal(staleSourceRecaptureSummary.gate, "STALE_SOURCE_ONLY=1", "stale-source recapture gate changed unexpectedly");
+assert.equal(
+  staleSourceRecaptureSummary.completionEvidence,
+  false,
+  "stale-source recapture summary must not be treated as completion evidence",
+);
+assert.deepEqual(
+  staleSourceRecaptureSummary.caseIds,
+  staleSourceRecaptureSummary.cases.map((manualCase) => manualCase.id),
+  "stale-source recapture case ids must mirror result-entry stale-source cases",
+);
+assert.equal(
+  staleSourceRecaptureSummary.caseCount,
+  staleSourceRecaptureSummary.cases.length,
+  "stale-source recapture case count must mirror result-entry stale-source cases",
+);
+assert.equal(
+  staleSourceRecaptureSummary.commandCount,
+  staleSourceRecaptureSummary.cases.reduce((total, manualCase) => total + manualCase.captureCommandCount, 0),
+  "stale-source recapture command count must mirror result-entry stale-source commands",
+);
+assert(
+  staleSourceRecaptureSummary.commandCount > 0 && staleSourceRecaptureSummary.commandCount < summary.captureCommandCount,
+  "stale-source recapture shortcut must narrow the full result-entry capture command list",
+);
+assert(
+  [
+    staleSourceRecaptureSummary.dryRunCommand,
+    staleSourceRecaptureSummary.executionPreflightCommand,
+    staleSourceRecaptureSummary.interactiveExecutionCommand,
+    staleSourceRecaptureSummary.continuousExecutionCommand,
+  ].every((command) => command.startsWith("STALE_SOURCE_ONLY=1 ") && command.includes("native-manual-capture-commands.sh")),
+  "stale-source recapture commands must use the capture helper with the stale-source gate",
+);
+assert(
+  staleSourceRecaptureSummary.rule.includes("stale_app_source_evidence_needs_recapture") &&
+    staleSourceRecaptureSummary.rule.includes("rerun dry run and preflight"),
+  "stale-source recapture rule must keep dry-run and preflight guardrails explicit",
+);
+
 const completionBlockerCoverage = unique(cases.flatMap((manualCase) => manualCase.completionBlockersCoveredWhenPassed)).map(
   (requirement) => {
     const coveredCases = cases.filter((manualCase) => manualCase.completionBlockersCoveredWhenPassed.includes(requirement));
@@ -965,6 +1036,30 @@ const markdownLines = [
   `- Initialize only after real native/manual capture artifacts and notes exist: \`${candidateFlow.initializationCommand}\``,
   `- Readiness: \`${candidateFlow.readinessCommand}\``,
   `- Apply: \`${candidateFlow.applyCommand}\``,
+  "",
+  "## Stale Source Recapture Shortcut",
+  "",
+  "Use this only after dry-run and preflight when a real native target is available. It narrows the capture helper to cases whose current evidence is stale for the current app source fingerprint.",
+  "",
+  `Gate: \`${staleSourceRecaptureSummary.gate}\``,
+  `Cases: ${staleSourceRecaptureSummary.caseCount}`,
+  `Capture commands: ${staleSourceRecaptureSummary.commandCount}`,
+  `Completion evidence: ${staleSourceRecaptureSummary.completionEvidence ? "yes" : "no"}`,
+  `Rule: ${staleSourceRecaptureSummary.rule}`,
+  "",
+  "Commands:",
+  "```bash",
+  staleSourceRecaptureSummary.dryRunCommand,
+  staleSourceRecaptureSummary.executionPreflightCommand,
+  staleSourceRecaptureSummary.interactiveExecutionCommand,
+  staleSourceRecaptureSummary.continuousExecutionCommand,
+  "```",
+  "",
+  "Cases covered by this shortcut:",
+  ...staleSourceRecaptureSummary.cases.map(
+    (manualCase) =>
+      `- \`${manualCase.id}\`: ${manualCase.captureCommandCount} commands, next=\`${manualCase.nextCaptureCommand}\`, notes=\`${manualCase.canonicalNotesFile}\``,
+  ),
   "",
   "## Case Next Steps",
   "",
@@ -1076,6 +1171,12 @@ assert(
   ),
   "result entry checklist markdown must repeat each case readiness status in candidate check guidance",
 );
+assert(
+  checklistMarkdown.includes("## Stale Source Recapture Shortcut") &&
+    checklistMarkdown.includes(staleSourceRecaptureSummary.dryRunCommand) &&
+    staleSourceRecaptureSummary.cases.every((manualCase) => checklistMarkdown.includes(`\`${manualCase.id}\``)),
+  "result entry checklist markdown must expose stale-source recapture guidance",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -1094,6 +1195,7 @@ const report = {
   summary,
   candidateFlow,
   caseNextStepSummary,
+  staleSourceRecaptureSummary,
   completionBlockerCoverage,
   cases,
   assertions,
