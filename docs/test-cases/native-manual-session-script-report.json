@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T10:44:14.982Z",
+  "generatedAt": "2026-08-05T10:54:46.951Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "c83d97e40bde8bb3be0730b64e9fb79effdb30b6d0feac3aa049d0ed56281325"
+      "sha256": "bca3e31311d8781e687ddc1b41c2d5414851e52074bbcc0e63504496452f8e49"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "dd62e0b73c139ff3415844a87d402156f01b46a06020daf4941b3473d18aa8ae"
+      "sha256": "de68c090108e39ad3fe0622743a6496c995f6c04b89fcbca892906be4ca18330"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b724ff19a82984b6fd55676c70db81cb2d8fdd6dc4790b7cda7a955cf6512ee3"
+      "sha256": "b9014532df567f8a0203ad04f412389496d8c4afdc1b143d71ce3229e3b3b767"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "d749dd0ee09c4f89f5125d0adbdcc5e26b3d93a31ca824f5066d22da93a73eda"
+      "sha256": "bee5a042938606420bec47e2875ffe711ba6952d10d26236cff82013afc0c3ef"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "3ef6929bb9cd723581ba486c19b90a38ad4b26ca72ff080069fe67b8ecd91755"
+      "sha256": "60b05769981db01858e7d3fcbb06fb4a288e6d136ae233970fab2ff98cef876e"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "b3b73a26f6b7e5edd536f0c8ae3fc19d3a4eba0cbdd53c40113498fb749a906e",
-    "lineCount": 422,
+    "sha256": "9a587c18daa62a7afd9fda3b2de23cd4c50b74b42cb6f85face90b82376b6465",
+    "lineCount": 432,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -408,6 +408,15 @@
     "Session preflight gate: npm run test:native-manual-session-preflight",
     "Capture device-evidence gate: npm run test:native-device-evidence",
     "Capture device-evidence ready check: docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
+    "Connected-device quick start:",
+    "  1. Connect a real Android device or stable simulator that can launch the app UI.",
+    "  2. Run npm run test:native-manual-session-preflight; continue only when it reports a native target signal.",
+    "  3. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  4. Rerun npm run test:native-manual-session-preflight after prepare.",
+    "  5. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  6. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  7. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.",
+    "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -827,6 +836,7 @@
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
     "generated session shell prints the result-entry checklist command and artifacts before finalization",
     "generated session shell prints result-entry checklist prompt counts in plan mode",
+    "generated session shell prints a concise connected-device quick start before dense case handoff details",
     "generated session shell prints every case result-entry handoff in plan mode",
     "generated session shell prints every case completion blocker coverage in plan mode",
     "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",

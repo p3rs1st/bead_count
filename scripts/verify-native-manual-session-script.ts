@@ -238,6 +238,7 @@ const assertions = [
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
+  "generated session shell prints a concise connected-device quick start before dense case handoff details",
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
@@ -678,6 +679,16 @@ const sessionLines = [
   `  echo "Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}"`,
   `  echo "Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}"`,
   "  echo",
+  "  echo \"Connected-device quick start:\"",
+  "  echo \"  1. Connect a real Android device or stable simulator that can launch the app UI.\"",
+  `  echo ${shellQuote(`  2. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`)}`,
+  "  echo \"  3. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  4. Rerun npm run test:native-manual-session-preflight after prepare.\"",
+  "  echo \"  5. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  6. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  `  echo ${shellQuote(`  7. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`)}`,
+  "  echo \"  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.\"",
+  "  echo",
   "  echo \"Phases:\"",
   "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
@@ -847,6 +858,17 @@ assert(
     dryRun.stdout.includes(`Session preflight gate: ${deviceReadinessSummary.preflightCommand}`) &&
     dryRun.stdout.includes(`Capture device-evidence gate: ${deviceReadinessSummary.captureDeviceEvidenceGate}`) &&
     dryRun.stdout.includes(`Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}`) &&
+    dryRun.stdout.includes("Connected-device quick start:") &&
+    dryRun.stdout.includes("  1. Connect a real Android device or stable simulator that can launch the app UI.") &&
+    dryRun.stdout.includes(`  2. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`) &&
+    dryRun.stdout.includes("  3. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
+    dryRun.stdout.includes("  4. Rerun npm run test:native-manual-session-preflight after prepare.") &&
+    dryRun.stdout.includes("  5. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
+    dryRun.stdout.includes("  6. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
+    dryRun.stdout.includes(
+      `  7. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`,
+    ) &&
+    dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     dryRun.stdout.includes(

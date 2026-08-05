@@ -1871,6 +1871,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
+  "generated session shell prints a concise connected-device quick start before dense case handoff details",
   "generated session shell prints every case result-entry handoff in plan mode",
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
@@ -14192,6 +14193,10 @@ assert(
     nativeManualSessionScript.includes("Result-entry required evidence prompts") &&
     nativeManualSessionScript.includes("Result-entry required outcome notes") &&
     nativeManualSessionScript.includes("Result-entry missing capture artifacts") &&
+    nativeManualSessionScript.includes("Connected-device quick start:") &&
+    nativeManualSessionScript.includes("Connect a real Android device or stable simulator that can launch the app UI.") &&
+    nativeManualSessionScript.includes("Rerun npm run test:native-manual-session-preflight after prepare.") &&
+    nativeManualSessionScript.includes("Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     nativeManualSessionScript.includes("must not be treated as completion evidence") &&
     nativeManualSessionScript.includes(nativeManualCaptureCommandsReport.script.file) &&
     nativeManualSessionScript.includes("run_candidate_command") &&

@@ -172,6 +172,16 @@ print_plan() {
   echo "Capture device-evidence gate: npm run test:native-device-evidence"
   echo "Capture device-evidence ready check: docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady"
   echo
+  echo "Connected-device quick start:"
+  echo "  1. Connect a real Android device or stable simulator that can launch the app UI."
+  echo '  2. Run npm run test:native-manual-session-preflight; continue only when it reports a native target signal.'
+  echo "  3. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  4. Rerun npm run test:native-manual-session-preflight after prepare."
+  echo "  5. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  6. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo '  7. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.'
+  echo "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
+  echo
   echo "Phases:"
   echo "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"
