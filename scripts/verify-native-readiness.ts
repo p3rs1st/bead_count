@@ -53,6 +53,44 @@ type CaseNextStepSummary = {
   }>;
 };
 
+type FingerprintEvidence = {
+  path: string;
+  kind: string;
+  fingerprints: string[];
+  current: boolean;
+};
+
+type NativeManualEvidenceGapsReport = {
+  status: string;
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    staleEvidenceCount: number;
+  };
+  totals: {
+    missingEvidence: number;
+    staleAppSourceFingerprintEvidence: number;
+  };
+  caseGaps: Array<{
+    id: string;
+    category: string;
+    readyForResultEntry: string;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    appSourceFingerprintEvidence: {
+      currentFingerprint: string;
+      currentEvidenceCount: number;
+      staleEvidenceCount: number;
+      staleEvidence: FingerprintEvidence[];
+    };
+  }>;
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-readiness-report.json");
 const sourceSnapshotPaths = [
@@ -284,6 +322,11 @@ const manualPlan = readJson<{
   fixtures: Array<{ id: string; path: string; required: boolean }>;
 }>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<{
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
   manualCompletionAchieved: boolean;
 }>("docs/test-cases/manual-native-plan-report.json");
 const nativeManualExecutionQueueReport = readJson<{
@@ -354,6 +397,9 @@ const nativeManualResultEntryChecklistReport = readJson<{
   };
   caseNextStepSummary: CaseNextStepSummary;
 }>("docs/test-cases/native-manual-result-entry-checklist-report.json");
+const nativeManualEvidenceGapsReport = readJson<NativeManualEvidenceGapsReport>(
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+);
 
 const requiredNativeDependencies = [
   "expo",
@@ -516,6 +562,89 @@ assert(
   ),
   "native readiness case next steps must expose executable capture commands and canonical notes files",
 );
+assert.equal(
+  nativeManualEvidenceGapsReport.manualCasesStillRequired,
+  true,
+  "native readiness evidence gap summary must not replace native/manual execution",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.appSourceFingerprint.value,
+  manualPlanReport.appSourceFingerprint.value,
+  "native readiness stale-source summary must use the current manual plan app source fingerprint",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.appSourceFingerprint.staleEvidenceCount,
+  nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "native readiness stale-source summary count must match evidence gap totals",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.caseGaps.reduce(
+    (total, manualCase) => total + manualCase.appSourceFingerprintEvidence.staleEvidenceCount,
+    0,
+  ),
+  nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "native readiness stale-source summary case counts must match evidence gap totals",
+);
+const staleAppSourceRecaptureCases = nativeManualEvidenceGapsReport.caseGaps
+  .filter((manualCase) => manualCase.appSourceFingerprintEvidence.staleEvidenceCount > 0)
+  .map((manualCase) => {
+    const nextStep = nativeManualCaseNextSteps.rows.find((row) => row.id === manualCase.id);
+    assert(nextStep, `${manualCase.id} stale-source recapture case must exist in native readiness case next steps`);
+    assert.equal(
+      nextStep.nextCaptureCommand,
+      manualCase.nextCaptureCommand,
+      `${manualCase.id} stale-source recapture command must match the case next step command`,
+    );
+    assert.equal(
+      manualCase.appSourceFingerprintEvidence.currentFingerprint,
+      manualPlanReport.appSourceFingerprint.value,
+      `${manualCase.id} stale-source recapture must use the current manual plan fingerprint`,
+    );
+    assert(
+      manualCase.nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`) &&
+        manualCase.nextCaptureCommand.includes("npm run test:native-case-evidence"),
+      `${manualCase.id} stale-source recapture must expose an executable capture command`,
+    );
+    assert(
+      manualCase.appSourceFingerprintEvidence.staleEvidence.every((evidence) => !evidence.current),
+      `${manualCase.id} stale-source recapture summary must only list stale evidence paths`,
+    );
+    return {
+      id: manualCase.id,
+      category: manualCase.category,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      currentFingerprint: manualCase.appSourceFingerprintEvidence.currentFingerprint,
+      staleEvidenceCount: manualCase.appSourceFingerprintEvidence.staleEvidenceCount,
+      currentEvidenceCount: manualCase.appSourceFingerprintEvidence.currentEvidenceCount,
+      staleEvidencePaths: manualCase.appSourceFingerprintEvidence.staleEvidence.map((evidence) => evidence.path),
+      nextCaptureCommand: manualCase.nextCaptureCommand,
+      notesTemplate: manualCase.notesTemplate,
+      candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    };
+  });
+const staleAppSourceRecapture = {
+  sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
+  status: nativeManualEvidenceGapsReport.status,
+  currentFingerprint: manualPlanReport.appSourceFingerprint.value,
+  caseCount: staleAppSourceRecaptureCases.length,
+  staleEvidenceCount: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  completionEvidence: false,
+  instruction:
+    "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and rewrite canonical notes with the current fingerprint before result entry.",
+  cases: staleAppSourceRecaptureCases,
+};
+assert.equal(
+  staleAppSourceRecapture.cases.reduce((total, manualCase) => total + manualCase.staleEvidenceCount, 0),
+  staleAppSourceRecapture.staleEvidenceCount,
+  "native readiness stale-source recapture case total must match stale evidence total",
+);
+assert.equal(
+  staleAppSourceRecapture.completionEvidence,
+  false,
+  "native readiness stale-source recapture summary must not be completion evidence",
+);
 const blockers = [
   ...(!commandChecks.expo.available
     ? [
@@ -587,6 +716,7 @@ const report = {
   manualCategoryStatus,
   nativeManualStatus,
   nativeManualCaseNextSteps,
+  staleAppSourceRecapture,
   recommendedNativeManualSession: {
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
@@ -607,6 +737,9 @@ const report = {
         androidEmulatorProbe?.bootProbe.attempted
           ? "Use a host with hardware virtualization/KVM, extend the emulator boot path until it reports sys.boot_completed=1, or connect a real Android device."
           : "Install or expose Android adb/emulator tools, or run on a machine with xcrun and iOS simulator support.",
+        staleAppSourceRecapture.caseCount > 0
+          ? `Recapture ${staleAppSourceRecapture.caseCount} stale App source fingerprint native/manual case(s) before result entry; see staleAppSourceRecapture.cases for the first capture command per case.`
+          : "No stale App source fingerprint recapture cases are currently listed.",
         nativeManualNextActionsReport.recommendedSession.preflightCommand,
         "Alternatively run the Expo app on a real device and execute the connected-device native/manual session sequence from recommendedNativeManualSession.",
         "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded.",
