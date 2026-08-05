@@ -1,9 +1,9 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 uninstall com.anonymous.bead_count # nonzero exit accepted by verifier: uninstall returns nonzero when the app package is not present before launch prep
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:46543 uninstall com.anonymous.bead_count # nonzero exit accepted by verifier: uninstall returns nonzero when the app package is not present before launch prep
 exitCode=0
 signal=null
 
 stdout:
-Success
+Failure [DELETE_FAILED_INTERNAL_ERROR]
 
 stderr:
 
