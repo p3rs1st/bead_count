@@ -151,6 +151,8 @@ const captureProvenanceChecklist = [
   "Run native result readiness before apply; capture output alone is not completion evidence.",
 ] as const;
 const captureProvenanceChecklistLines = captureProvenanceChecklist.map((item, index) => `${index + 1}. ${item}`);
+const buildNotesReplacementRule = (notesTemplate: string, canonicalNotesFile: string) =>
+  `Copy ${notesTemplate} to ${canonicalNotesFile} after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.`;
 
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
@@ -536,6 +538,9 @@ const scriptLines = [
       `echo "Case: ${manualCase.id} (${manualCase.allCaptureCommands.length} commands)"`,
       `echo "  Notes template: ${guidance.notesTemplate}"`,
       `echo "  Canonical notes: ${guidance.canonicalNotesFile}"`,
+      `echo ${shellSingleQuote(`  Notes replacement rule: ${buildNotesReplacementRule(guidance.notesTemplate, guidance.canonicalNotesFile)}`)}`,
+      `echo "  Candidate evidence uses canonical notes: yes"`,
+      `echo "  Candidate evidence uses notes template: no"`,
       `echo "  Suggested completed candidate: ${guidance.suggestedCandidateFile}"`,
       `echo "  Result-entry status: ${guidance.readyForResultEntry}"`,
       `echo "  Candidate checks: ${guidance.candidateCheckStatus}"`,
@@ -602,6 +607,11 @@ assert(
     scriptText.includes("Acceptable new native target signals:") &&
     nativeRerunGate.acceptableNewSignals.every((signal) => scriptText.includes(`- ${signal}`)) &&
     scriptText.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
+    scriptText.includes(
+      "Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    ) &&
+    scriptText.includes("Candidate evidence uses canonical notes: yes") &&
+    scriptText.includes("Candidate evidence uses notes template: no") &&
     scriptText.includes("Candidate checks: blocked_missing_evidence_files") &&
     scriptText.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
     scriptText.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
@@ -697,6 +707,9 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
     resultEntryGuidancePrinted:
       result.stdout.includes("Canonical notes:") &&
+      result.stdout.includes("Notes replacement rule:") &&
+      result.stdout.includes("Candidate evidence uses canonical notes: yes") &&
+      result.stdout.includes("Candidate evidence uses notes template: no") &&
       result.stdout.includes("Candidate checks: blocked_missing_evidence_files") &&
       result.stdout.includes("Candidate checks blocked while case reports:"),
     staleSourceFilterPrinted:

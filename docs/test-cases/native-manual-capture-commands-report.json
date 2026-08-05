@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T19:54:13.602Z",
+  "generatedAt": "2026-08-05T20:01:34.061Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "276a65718e5c09ee75cd3945f8c09d00aac246bb4d8f443880ec673fe7d7cbf2"
+      "sha256": "450d373fcc4c8c0a844e525571ca066a662560c03e3cfae57a2e436840ca5413"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "d50fc3008f910cac77202a86b29bd0f9e633b94d29bb7182165f6b622752efcf"
+      "sha256": "2ce5b4a498a854493f6704a57c4dfd7f60f55ad6fb1d5a1abd5bc570491f34c7"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "f687c6657df144a338c3ab2aa3904d7ac4f46eb56d6b983c8f5f1822d43de50b"
+      "sha256": "746774af7a0c2fa5c68cc77eb6cbd511384f3a5e56c4727314dc23e1eb6f0ce0"
     }
   ],
   "manualPlanReport": {
@@ -65,8 +65,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "89a0fa8a0b0bde3d3691f3b710cd1913fa4602f5c9bf4dc53451578cf41c33b9",
-    "lineCount": 564,
+    "sha256": "0b128de4f1451b4cec7d262905d9fb8836df89717cac8f21ff5fb54fb3fe5892",
+    "lineCount": 588,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -419,7 +419,7 @@
       "resultEntryGuidancePrinted": true,
       "staleSourceFilterPrinted": true,
       "stdoutTail": [
-        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  Candidate evidence uses notes template: no",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
@@ -451,7 +451,7 @@
       "resultEntryGuidancePrinted": true,
       "staleSourceFilterPrinted": true,
       "stdoutTail": [
-        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  Candidate evidence uses notes template: no",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",

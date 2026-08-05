@@ -294,6 +294,9 @@ if matches_filter "$COMMAND_1" || matches_filter "$COMMAND_2"; then
 echo "Case: native-pattern-generated-grid (2 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -317,6 +320,9 @@ if matches_filter "$COMMAND_3" || matches_filter "$COMMAND_4"; then
 echo "Case: native-pattern-downloaded-webp (2 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -342,6 +348,9 @@ if matches_filter "$COMMAND_5" || matches_filter "$COMMAND_6" || matches_filter 
 echo "Case: native-excel-import (4 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -380,6 +389,9 @@ if matches_filter "$COMMAND_9" || matches_filter "$COMMAND_10" || matches_filter
 echo "Case: native-backup-import (9 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -433,6 +445,9 @@ if matches_filter "$COMMAND_18" || matches_filter "$COMMAND_19" || matches_filte
 echo "Case: native-export-share-sheets (4 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -465,6 +480,9 @@ if matches_filter "$COMMAND_22" || matches_filter "$COMMAND_23" || matches_filte
 echo "Case: native-runtime-responsiveness (3 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -494,6 +512,9 @@ if matches_filter "$COMMAND_25" || matches_filter "$COMMAND_26" || matches_filte
 echo "Case: native-zoom-gesture (4 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: missing_evidence_files"
 echo "  Candidate checks: blocked_missing_evidence_files"
@@ -526,6 +547,9 @@ if matches_filter "$COMMAND_29" || matches_filter "$COMMAND_30" || matches_filte
 echo "Case: human-visual-review (3 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
 echo "  Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt"
+echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.'
+echo "  Candidate evidence uses canonical notes: yes"
+echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
 echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
 echo "  Candidate checks: blocked_missing_evidence_files"
