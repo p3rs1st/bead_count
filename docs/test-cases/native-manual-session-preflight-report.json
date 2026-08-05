@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:57:01.824Z",
+  "generatedAt": "2026-08-05T23:08:35.474Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "98617b38d14dd9a307f12bec5d4743492f1fdd8cafb871aa68a58cf2ad25d23b"
+      "sha256": "b5ebf7a1911f95c56a1facd711cd3231c5acae1441052ea01bb9040af85040f7"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ef8693c50c3819928c788e972a6728124df053c53cbc56359dc5e6742c35c0a6"
+      "sha256": "f9cfac0951c5b1e8500b54ba45343ca9ab4679999c2d08910e5fe3af37bda668"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "330b601667eb88457eca9c8d751598c932c88eb48900ed11a2d622e086536833"
+      "sha256": "9d5e70ecc2bdf0cee336d67ca4d58b4c7030fd21a3d02ef3a335d38f55224ead"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "c542ab2dae429413f1bc6aece3196d4ab2f502a9f2c03c09c68ccb9785bc250d"
+      "sha256": "83d224f456e2c0ee79fdac034d52e49974de72ab4cde1c8e6513be39a7c35573"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "560d1ab58157c96f863ff02d2823d9fbd488130b7bb14d2e8c306654a28facad"
+      "sha256": "20fe94ee41ba78ffe2d4425c2108b575d6d4fc223ce3845775f167591a74be03"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "1abcfbe74da8348f6b16a61dcb6417988e99c37abb9e374ca2332ce20b4d5830"
+      "sha256": "ee8b7ba7377dc44492413e22bec24622c06d99732ba9b2f45b18e7f69b42935b"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "47dd602567af75705e7c345fadd07eca41b79af84b1c0fbd8bf19554e6fbc314"
+      "sha256": "80cf3d2c7b9fad13aa27e7c36c3af233db3b746c03f48e165d16c064d9cf9cc3"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "2ae3c4a71dc0104b4515e7b27ac5173ba82a3f9d7ff459c549d1a815356dbc9c"
+      "sha256": "2c30751f366e166e4ae59e250a2ff64ead430f41ea0ebba982fc41f33de916bd"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "58e33ed61e1c47e12ee5e44d000d35d1e78f2fcd64a3d70857f777ad847393bf"
+      "sha256": "51041a4127bca5a3ce031ea60e0aaa4963fd765d415d4f0c36f0eea4edbab0b5"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "7ab3a74b58ce96d1d0203cb20d729ea4ec4d45ef90cc636f0204668bf9ae6ade"
+      "sha256": "bcb29e61c989ee9a191670221fe4f0ab95837643bb3ae8540c25f716756528eb"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "49e55e3bcfc8e6711ed4270244e9d6dd61682c0b2317948313d63cb8480043a7"
+      "sha256": "49defebc8a8b6ea99301af2333f2687a6bd41152a0c20fa55b73c64869342d26"
     }
   ],
   "passed": true,
@@ -302,6 +302,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ]
       }
     },
@@ -690,8 +696,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "330b601667eb88457eca9c8d751598c932c88eb48900ed11a2d622e086536833",
-      "lineCount": 508,
+      "sha256": "9d5e70ecc2bdf0cee336d67ca4d58b4c7030fd21a3d02ef3a335d38f55224ead",
+      "lineCount": 510,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:57:49.785Z",
+  "generatedAt": "2026-08-05T23:08:35.805Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "8ba7e0610676046a1f27b46b6c5a01b68e5a428ccfbd0861860089d38a639707"
+      "sha256": "3ad0658a94bae4dc114396debe15e60c3009931042b00e6f7547b7b94cb889df"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ee7b3957ec2dc506af11573caff87621515c2ff9b2820fa45ee7dc43cd87a5b8"
+      "sha256": "7a6232a47d8ab3d646159cde604231b6eaf3435117a6187bcbcf571d4cfdd85d"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -51,7 +51,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "991e453a160fdc210a6457356c4915098d8d3443b2af7e40772cf1984457bd69"
+      "sha256": "5d96557fce307d811e703bf6572900e8129e4e7d4a023e16a38be3f530ccf60b"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ef8693c50c3819928c788e972a6728124df053c53cbc56359dc5e6742c35c0a6"
+      "sha256": "f9cfac0951c5b1e8500b54ba45343ca9ab4679999c2d08910e5fe3af37bda668"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "560d1ab58157c96f863ff02d2823d9fbd488130b7bb14d2e8c306654a28facad"
+      "sha256": "20fe94ee41ba78ffe2d4425c2108b575d6d4fc223ce3845775f167591a74be03"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "4d4bc64f7a3468dbfb9ec976509e0268c1b951e5184434c7936488e4f5b553aa"
+      "sha256": "31e7507064c9e934ddab8c7686ecc8b3122cf74c5ff1baa43aa14f074b4513cf"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "b62bc6308b49d87c8c702e1e5eb8adab61a6348ecadfddcaeaeb652980fb4299"
+      "sha256": "6fa721cc977cde1eda4d8a4024ecd4e97cfec0d765aceef9036a82cd0aa9ae29"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -357,6 +357,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ]
       }
     },

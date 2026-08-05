@@ -19,6 +19,10 @@ type NextRecommendedCaptureArtifactStatus = {
   presentArtifacts: string[];
   missingArtifacts: string[];
   invalidArtifacts: string[];
+  invalidArtifactDetails: Array<{
+    artifact: string;
+    reason: string;
+  }>;
 };
 
 type NextActionsReport = {
@@ -905,6 +909,12 @@ const sessionLines = [
   ...(nextRecommendedCapture.artifactStatus.invalidArtifacts.length
     ? nextRecommendedCapture.artifactStatus.invalidArtifacts.map((artifact) => `  echo ${shellQuote(`    - ${artifact}`)}`)
     : ['  echo "    - None"']),
+  '  echo "  Invalid artifact reasons:"',
+  ...(nextRecommendedCapture.artifactStatus.invalidArtifactDetails.length
+    ? nextRecommendedCapture.artifactStatus.invalidArtifactDetails.map(
+      (detail) => `  echo ${shellQuote(`    - ${detail.artifact}: ${detail.reason}`)}`,
+    )
+    : ['  echo "    - None"']),
   "  echo \"  Keep the same case and label across dry run, preflight, and interactive capture.\"",
   "  echo",
   "  echo \"Phases:\"",
@@ -1135,6 +1145,9 @@ assert(
     nextRecommendedCapture.artifactStatus.expectedArtifacts.every((artifact) => dryRun.stdout.includes(`    - ${artifact}`)) &&
     nextRecommendedCapture.artifactStatus.missingArtifacts.every((artifact) => dryRun.stdout.includes(`    - ${artifact}`)) &&
     nextRecommendedCapture.artifactStatus.invalidArtifacts.every((artifact) => dryRun.stdout.includes(`    - ${artifact}`)) &&
+    nextRecommendedCapture.artifactStatus.invalidArtifactDetails.every((detail) =>
+      dryRun.stdout.includes(`    - ${detail.artifact}: ${detail.reason}`),
+    ) &&
     dryRun.stdout.includes("  Keep the same case and label across dry run, preflight, and interactive capture.") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&

@@ -214,6 +214,8 @@ print_plan() {
   echo "    - None"
   echo "  Invalid artifact paths:"
   echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt'
+  echo "  Invalid artifact reasons:"
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073'
   echo "  Keep the same case and label across dry run, preflight, and interactive capture."
   echo
   echo "Phases:"

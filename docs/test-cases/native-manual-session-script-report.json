@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:56:57.656Z",
+  "generatedAt": "2026-08-05T23:08:31.341Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "b3d64705f9f4f4e88cf11e208449e5a9b35bcb2e810c5586c5961bb960eecbfe"
+      "sha256": "13fa6e57da8aba2c8937eda95d655bb3715501fc65890cb9ed4d828a021c0f95"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ef8693c50c3819928c788e972a6728124df053c53cbc56359dc5e6742c35c0a6"
+      "sha256": "f9cfac0951c5b1e8500b54ba45343ca9ab4679999c2d08910e5fe3af37bda668"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "560d1ab58157c96f863ff02d2823d9fbd488130b7bb14d2e8c306654a28facad"
+      "sha256": "20fe94ee41ba78ffe2d4425c2108b575d6d4fc223ce3845775f167591a74be03"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "1abcfbe74da8348f6b16a61dcb6417988e99c37abb9e374ca2332ce20b4d5830"
+      "sha256": "ee8b7ba7377dc44492413e22bec24622c06d99732ba9b2f45b18e7f69b42935b"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "9ee75f7f209e53a7f91f2cae52107150ba87eb8c00489cceb4c828acd25ae0a7"
+      "sha256": "5a998db082d834e8eebf88bb6ddc7deca79dbdfb28762f36245244ceff86f43d"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "330b601667eb88457eca9c8d751598c932c88eb48900ed11a2d622e086536833",
-    "lineCount": 508,
+    "sha256": "9d5e70ecc2bdf0cee336d67ca4d58b4c7030fd21a3d02ef3a335d38f55224ead",
+    "lineCount": 510,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -196,6 +196,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ]
       }
     }
@@ -519,6 +525,8 @@
     "    - None",
     "  Invalid artifact paths:",
     "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+    "  Invalid artifact reasons:",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
     "  Keep the same case and label across dry run, preflight, and interactive capture.",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

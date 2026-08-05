@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:56:33.934Z",
+  "generatedAt": "2026-08-05T23:08:07.618Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "991e453a160fdc210a6457356c4915098d8d3443b2af7e40772cf1984457bd69"
+      "sha256": "5d96557fce307d811e703bf6572900e8129e4e7d4a023e16a38be3f530ccf60b"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "f9312a755dc65702b819a26aa63b00a9d624eba633f4b04c9eb5570cbda5a589"
+      "sha256": "edfdbe39e782831b683429caf3a1f511ec1b310ec6eb52efe8450cd0d3b02012"
     }
   ],
   "passed": true,
@@ -136,6 +136,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -162,6 +168,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -192,6 +204,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -218,6 +236,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -248,6 +272,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -274,6 +304,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -302,6 +338,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -328,6 +370,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -358,6 +406,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -384,6 +438,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -412,6 +472,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -438,6 +504,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -466,6 +538,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -492,6 +570,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -520,6 +604,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -547,6 +637,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -573,6 +669,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -603,6 +705,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -629,6 +737,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -657,6 +771,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -683,6 +803,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -715,6 +841,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -743,6 +875,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -773,6 +911,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       }
     ],
@@ -802,6 +946,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -828,6 +978,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       },
@@ -856,6 +1012,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -882,6 +1044,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -912,6 +1080,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -939,6 +1113,12 @@
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
         ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
+        ],
         "ready": false
       },
       {
@@ -965,6 +1145,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ],
         "ready": false
       }
@@ -1071,6 +1257,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -1097,6 +1289,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -1273,6 +1471,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -1299,6 +1503,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -1519,6 +1729,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -1545,6 +1761,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -1573,6 +1795,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -1599,6 +1827,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -1955,6 +2189,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -1981,6 +2221,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -2009,6 +2255,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2035,6 +2287,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -2063,6 +2321,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2089,6 +2353,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -2117,6 +2387,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2144,6 +2420,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2170,6 +2452,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -2431,6 +2719,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2457,6 +2751,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -2485,6 +2785,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2511,6 +2817,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -2737,6 +3049,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2766,6 +3084,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -2794,6 +3118,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -2994,6 +3324,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -3020,6 +3356,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -3048,6 +3390,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -3074,6 +3422,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -3270,6 +3624,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -3297,6 +3657,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -3323,6 +3689,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -3601,6 +3973,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -3627,6 +4005,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -3828,6 +4212,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -3854,6 +4244,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -4108,6 +4504,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4134,6 +4536,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -4162,6 +4570,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4188,6 +4602,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -4593,6 +5013,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4619,6 +5045,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -4647,6 +5079,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4673,6 +5111,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -4701,6 +5145,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4727,6 +5177,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -4755,6 +5211,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4782,6 +5244,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -4808,6 +5276,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -5093,6 +5567,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -5119,6 +5599,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -5147,6 +5633,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -5173,6 +5665,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -5425,6 +5923,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -5454,6 +5958,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -5482,6 +5992,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -5706,6 +6222,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -5732,6 +6254,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         },
@@ -5760,6 +6288,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -5786,6 +6320,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }
@@ -6006,6 +6546,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -6033,6 +6579,12 @@
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
           ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
+          ],
           "ready": false
         },
         {
@@ -6059,6 +6611,12 @@
           "missingArtifacts": [],
           "invalidArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
+          ],
+          "invalidArtifactDetails": [
+            {
+              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+            }
           ],
           "ready": false
         }

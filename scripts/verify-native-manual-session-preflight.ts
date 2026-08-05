@@ -19,6 +19,10 @@ type NextRecommendedCaptureArtifactStatus = {
   presentArtifacts: string[];
   missingArtifacts: string[];
   invalidArtifacts: string[];
+  invalidArtifactDetails: Array<{
+    artifact: string;
+    reason: string;
+  }>;
 };
 
 type PackageJson = {

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:56:56.979Z",
+  "generatedAt": "2026-08-05T23:08:30.667Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "8bdedb8a000c3b2f44ce86b1484a2c6953c2ef331101499012363704745c41e6"
+      "sha256": "4dfe67e593abedd4f4dbb51bc61ce828c5fd5d7169e5b9051e82ea75232f39e5"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "4d4bc64f7a3468dbfb9ec976509e0268c1b951e5184434c7936488e4f5b553aa"
+      "sha256": "31e7507064c9e934ddab8c7686ecc8b3122cf74c5ff1baa43aa14f074b4513cf"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "1abcfbe74da8348f6b16a61dcb6417988e99c37abb9e374ca2332ce20b4d5830"
+      "sha256": "ee8b7ba7377dc44492413e22bec24622c06d99732ba9b2f45b18e7f69b42935b"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "f9312a755dc65702b819a26aa63b00a9d624eba633f4b04c9eb5570cbda5a589"
+      "sha256": "edfdbe39e782831b683429caf3a1f511ec1b310ec6eb52efe8450cd0d3b02012"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "58e33ed61e1c47e12ee5e44d000d35d1e78f2fcd64a3d70857f777ad847393bf"
+      "sha256": "51041a4127bca5a3ce031ea60e0aaa4963fd765d415d4f0c36f0eea4edbab0b5"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "47dd602567af75705e7c345fadd07eca41b79af84b1c0fbd8bf19554e6fbc314"
+      "sha256": "80cf3d2c7b9fad13aa27e7c36c3af233db3b746c03f48e165d16c064d9cf9cc3"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "2ae3c4a71dc0104b4515e7b27ac5173ba82a3f9d7ff459c549d1a815356dbc9c"
+      "sha256": "2c30751f366e166e4ae59e250a2ff64ead430f41ea0ebba982fc41f33de916bd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "7ab3a74b58ce96d1d0203cb20d729ea4ec4d45ef90cc636f0204668bf9ae6ade"
+      "sha256": "bcb29e61c989ee9a191670221fe4f0ab95837643bb3ae8540c25f716756528eb"
     }
   ],
   "manualPlanReport": {
@@ -223,6 +223,12 @@
         "missingArtifacts": [],
         "invalidArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ],
+        "invalidArtifactDetails": [
+          {
+            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "reason": "capture provenance must include current App source fingerprint a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073"
+          }
         ]
       }
     },

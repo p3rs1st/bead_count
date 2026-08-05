@@ -161,6 +161,10 @@ type NativeManualRecommendedSession = {
       presentArtifacts: string[];
       missingArtifacts: string[];
       invalidArtifacts: string[];
+      invalidArtifactDetails: Array<{
+        artifact: string;
+        reason: string;
+      }>;
     };
   };
   captureProvenanceChecklist: string[];
@@ -458,6 +462,9 @@ function assertNativeManualNextRecommendedCaptureHandoff(input: {
       ...input.handoffCapture.artifactStatus.expectedArtifacts,
       ...input.handoffCapture.artifactStatus.missingArtifacts,
       ...input.handoffCapture.artifactStatus.invalidArtifacts,
+      ...input.handoffCapture.artifactStatus.invalidArtifactDetails.map(
+        (detail) => `${detail.artifact}: ${detail.reason}`,
+      ),
       "Keep the same case and label across dry run, preflight, and interactive capture.",
     ].every((value) => input.markdown.includes(value)),
     "native manual handoff markdown must include every next recommended capture detail",

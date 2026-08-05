@@ -51,6 +51,10 @@ type CaptureEvidenceManifestEntry = {
   presentArtifacts: string[];
   missingArtifacts: string[];
   invalidArtifacts: string[];
+  invalidArtifactDetails: Array<{
+    artifact: string;
+    reason: string;
+  }>;
   ready: boolean;
 };
 
@@ -167,6 +171,15 @@ const artifactReadyInRepo = (relativePath: string) => {
 const artifactHasCurrentAppSourceFingerprint = (relativePath: string, currentAppSourceFingerprint: string) =>
   artifactReadyInRepo(relativePath) &&
   readFileSync(path.join(process.cwd(), relativePath), "utf8").includes(`App source fingerprint: ${currentAppSourceFingerprint}`);
+const invalidArtifactDetail = (relativePath: string, currentAppSourceFingerprint: string) => {
+  if (!relativePath.endsWith("-capture-provenance.txt") || artifactHasCurrentAppSourceFingerprint(relativePath, currentAppSourceFingerprint)) {
+    return null;
+  }
+  return {
+    artifact: relativePath,
+    reason: `capture provenance must include current App source fingerprint ${currentAppSourceFingerprint}`,
+  };
+};
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = (): SourceSnapshot[] =>
@@ -459,11 +472,11 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
   }
   const presentArtifacts = expectedArtifacts.filter((artifact) => artifactReadyInRepo(artifact));
   const missingArtifacts = expectedArtifacts.filter((artifact) => !artifactReadyInRepo(artifact));
-  const invalidArtifacts = presentArtifacts.filter(
-    (artifact) =>
-      artifact.endsWith("-capture-provenance.txt") &&
-      !artifactHasCurrentAppSourceFingerprint(artifact, caseGap.appSourceFingerprintEvidence.currentFingerprint),
-  );
+  const invalidArtifactDetails = presentArtifacts.flatMap((artifact) => {
+    const detail = invalidArtifactDetail(artifact, caseGap.appSourceFingerprintEvidence.currentFingerprint);
+    return detail ? [detail] : [];
+  });
+  const invalidArtifacts = invalidArtifactDetails.map((detail) => detail.artifact);
   return {
     command,
     label,
@@ -471,6 +484,7 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
     presentArtifacts,
     missingArtifacts,
     invalidArtifacts,
+    invalidArtifactDetails,
     ready: missingArtifacts.length === 0 && invalidArtifacts.length === 0,
   };
 };

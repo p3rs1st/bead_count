@@ -18,6 +18,10 @@ type NextRecommendedCaptureArtifactStatus = {
   presentArtifacts: string[];
   missingArtifacts: string[];
   invalidArtifacts: string[];
+  invalidArtifactDetails: Array<{
+    artifact: string;
+    reason: string;
+  }>;
 };
 
 type CompletionBoundary = {
@@ -2813,6 +2817,12 @@ const handoffMarkdown = [
   formatMarkdownList(report.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifacts),
   "- Invalid artifact paths:",
   formatMarkdownList(report.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifacts),
+  "- Invalid artifact reasons:",
+  formatMarkdownList(
+    report.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactDetails.map(
+      (detail) => `${detail.artifact}: ${detail.reason}`,
+    ),
+  ),
   "- Keep the same case and label across dry run, preflight, and interactive capture.",
   "",
   "## Connected-Device Sequence",

@@ -50,6 +50,10 @@ type QueueReport = {
       presentArtifacts: string[];
       missingArtifacts: string[];
       invalidArtifacts?: string[];
+      invalidArtifactDetails?: Array<{
+        artifact: string;
+        reason: string;
+      }>;
       ready: boolean;
     }>;
     captureEvidenceManifestSummary: {
@@ -668,6 +672,7 @@ const nextRecommendedCapture = {
       presentArtifacts: manifest.presentArtifacts,
       missingArtifacts: manifest.missingArtifacts,
       invalidArtifacts: manifest.invalidArtifacts ?? [],
+      invalidArtifactDetails: manifest.invalidArtifactDetails ?? [],
     };
   })(),
 } as const;
