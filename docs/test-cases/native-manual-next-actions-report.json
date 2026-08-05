@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:07:23.144Z",
+  "generatedAt": "2026-08-05T06:15:32.923Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "532cb120aff2cf4eab8e0b24b74341260248df57d82682b32f78a3e8a8f134a1"
+      "sha256": "365d0fdb744d9274930850301f44b8cdf3eabb1f6867d6668e9491b44f47d219"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -35,15 +35,15 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "7d9dd171649d7861a6366c6e50c5279e9735d11b2cfd858ced73a886bdcc2e5d"
+      "sha256": "c957a4b6f7711e8756873d39b1c7cefeb5aafa3161ac41d0ae147c737c34695a"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "46f2645b7eba3dc18ee6607224243fc8a8bf7191699244e7ab60ef92bfe069df"
+      "sha256": "87053dcc14499bcdf58df7e4e6f8a4c9ac7b3836b9355c92daed20337ba97869"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "6c3684b92eac2cd885a612b844c99b51f57835ae440d9c9cd0ba5029cfdf7408"
+      "sha256": "062bd4087de3f8f9377d5c4371ce3864b2740c3fcdec893ec7d973f6ac5e5edf"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
@@ -54,7 +54,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+      "value": "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e",
       "files": [
         "App.tsx",
         "app.json",
@@ -97,14 +97,14 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 83,
+    "missingEvidence": 54,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 20,
-    "captureManifestMissingArtifactCount": 80
+    "captureManifestReadyCommandCount": 27,
+    "captureManifestMissingArtifactCount": 28
   },
   "recommendedSession": {
     "helper": {
@@ -405,14 +405,14 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "missing_evidence_files",
-          "missingEvidenceCount": 29,
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+          "missingEvidenceCount": 0,
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 5,
           "missingExpectedResultCount": 3,
           "missingRequiredOutcomeNoteCount": 5,
           "captureCommandCount": 4,
-          "captureManifestMissingArtifactCount": 28,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
           "nextCaptureLabel": "inventory-share-sheet",
           "allCaptureCommands": [
@@ -441,7 +441,7 @@
           "missingExpectedResultCount": 4,
           "missingRequiredOutcomeNoteCount": 3,
           "captureCommandCount": 3,
-          "captureManifestMissingArtifactCount": 24,
+          "captureManifestMissingArtifactCount": 0,
           "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
           "nextCaptureLabel": "recognition",
           "allCaptureCommands": [

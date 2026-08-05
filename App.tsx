@@ -4,6 +4,7 @@ import {
   Image,
   Keyboard,
   Modal,
+  PanResponder,
   Platform,
   Pressable,
   SafeAreaView,
@@ -14,6 +15,7 @@ import {
   TextInput,
   useWindowDimensions,
   View,
+  type GestureResponderEvent,
   type ImageStyle,
   type KeyboardTypeOptions,
 } from 'react-native';
@@ -88,6 +90,9 @@ const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const inputPlaceholderColor = '#7A8794';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
+const minPatternZoomScale = 1;
+const maxPatternZoomScale = 5;
+const clampValue = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const bottomTabsHeight = 72 + bottomSafeInset;
 const defaultLowStockTarget = 10;
 const queryPatternDemandPreviewLimit = 2;
@@ -1611,25 +1616,127 @@ function ZoomableImage({
   accessibilityLabel: string;
   dark?: boolean;
 }) {
+  const [scale, setScale] = useState(minPatternZoomScale);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const gestureRef = useRef({
+    distance: 0,
+    scale: minPatternZoomScale,
+    offset: { x: 0, y: 0 },
+    lastTapAt: 0,
+  });
+  const maxOffset = (nextScale: number) => ({
+    x: Math.max(0, (width * (nextScale - 1)) / 2),
+    y: Math.max(0, (height * (nextScale - 1)) / 2),
+  });
+  const clampOffset = (nextOffset: { x: number; y: number }, nextScale: number) => {
+    const bounds = maxOffset(nextScale);
+    return {
+      x: clampValue(nextOffset.x, -bounds.x, bounds.x),
+      y: clampValue(nextOffset.y, -bounds.y, bounds.y),
+    };
+  };
+  const updateScaleAndOffset = (nextScale: number, nextOffset: { x: number; y: number }) => {
+    const clampedScale = clampValue(nextScale, minPatternZoomScale, maxPatternZoomScale);
+    const clampedOffset = clampedScale === minPatternZoomScale
+      ? { x: 0, y: 0 }
+      : clampOffset(nextOffset, clampedScale);
+    setScale(clampedScale);
+    setOffset(clampedOffset);
+    gestureRef.current.scale = clampedScale;
+    gestureRef.current.offset = clampedOffset;
+  };
+  const touchDistance = (event: GestureResponderEvent) => {
+    const [first, second] = event.nativeEvent.touches;
+    if (!first || !second) {
+      return 0;
+    }
+    return Math.hypot(second.pageX - first.pageX, second.pageY - first.pageY);
+  };
+  const panResponder = useMemo(
+    () => PanResponder.create({
+      onStartShouldSetPanResponder: (event) =>
+        event.nativeEvent.touches.length >= 2 || gestureRef.current.scale > minPatternZoomScale,
+      onMoveShouldSetPanResponder: (_event, gestureState) =>
+        gestureRef.current.scale > minPatternZoomScale ||
+        Math.abs(gestureState.dx) > 4 ||
+        Math.abs(gestureState.dy) > 4,
+      onPanResponderGrant: (event) => {
+        gestureRef.current.distance = touchDistance(event);
+        gestureRef.current.scale = scale;
+        gestureRef.current.offset = offset;
+      },
+      onPanResponderMove: (event, gestureState) => {
+        const distance = touchDistance(event);
+        if (event.nativeEvent.touches.length >= 2 && distance > 0 && gestureRef.current.distance > 0) {
+          const nextScale = gestureRef.current.scale * (distance / gestureRef.current.distance);
+          updateScaleAndOffset(nextScale, gestureRef.current.offset);
+          return;
+        }
+        if (gestureRef.current.scale > minPatternZoomScale) {
+          updateScaleAndOffset(gestureRef.current.scale, {
+            x: gestureRef.current.offset.x + gestureState.dx,
+            y: gestureRef.current.offset.y + gestureState.dy,
+          });
+        }
+      },
+      onPanResponderRelease: () => {
+        gestureRef.current.distance = 0;
+      },
+      onPanResponderTerminate: () => {
+        gestureRef.current.distance = 0;
+      },
+      onPanResponderTerminationRequest: () => false,
+    }),
+    [height, offset, scale, width],
+  );
+  const onDoubleTapZoom = () => {
+    const now = Date.now();
+    if (now - gestureRef.current.lastTapAt > 300) {
+      gestureRef.current.lastTapAt = now;
+      return;
+    }
+    gestureRef.current.lastTapAt = 0;
+    if (scale > minPatternZoomScale) {
+      updateScaleAndOffset(minPatternZoomScale, { x: 0, y: 0 });
+      return;
+    }
+    updateScaleAndOffset(2.25, { x: 0, y: 0 });
+  };
+  const transformedImageLabel =
+    `${accessibilityLabel}，缩放 ${scale.toFixed(2)}x，偏移 ${Math.round(offset.x)},${Math.round(offset.y)}`;
+
   return (
-    <ScrollView
+    <View
       style={[styles.zoomableImageFrame, dark && styles.zoomableImageFrameDark, { width, height }]}
-      contentContainerStyle={[styles.zoomableImageContent, { width, height }]}
-      maximumZoomScale={5}
-      minimumZoomScale={1}
-      centerContent
-      bouncesZoom
-      showsHorizontalScrollIndicator={false}
-      showsVerticalScrollIndicator={false}
+      accessibilityLabel={transformedImageLabel}
+      {...panResponder.panHandlers}
     >
-      <Image
-        source={{ uri }}
-        style={[styles.zoomableImage, { width, height }] as ImageStyle}
-        resizeMode="contain"
-        accessibilityRole="image"
-        accessibilityLabel={accessibilityLabel}
-      />
-    </ScrollView>
+      <Pressable
+        style={[styles.zoomableImageContent, { width, height }]}
+        onPress={onDoubleTapZoom}
+        accessibilityRole="imagebutton"
+        accessibilityLabel={transformedImageLabel}
+      >
+        <Image
+          source={{ uri }}
+          style={[
+            styles.zoomableImage,
+            {
+              width,
+              height,
+              transform: [
+                { translateX: offset.x },
+                { translateY: offset.y },
+                { scale },
+              ],
+            },
+          ] as ImageStyle}
+          resizeMode="contain"
+          accessibilityRole="image"
+          accessibilityLabel={transformedImageLabel}
+        />
+      </Pressable>
+    </View>
   );
 }
 
@@ -6866,9 +6973,11 @@ export default function App() {
                 isBusy && styles.disabledButton,
               ]}
               disabled={isBusy}
+              hitSlop={{ top: 18, right: 18, bottom: 18, left: 18 }}
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               accessibilityLabel={zoomedPatternCloseAccessibilityLabel}
+              onPressIn={closeZoomedPattern}
               onPress={closeZoomedPattern}
             >
               <Text
@@ -8185,6 +8294,8 @@ const styles = StyleSheet.create({
     paddingTop: androidStatusBarInset,
     borderBottomWidth: 1,
     borderBottomColor: '#263442',
+    zIndex: 10,
+    elevation: 10,
   },
   zoomTitleGroup: {
     flex: 1,
@@ -8205,6 +8316,8 @@ const styles = StyleSheet.create({
   },
   zoomCloseButton: {
     flexShrink: 0,
+    zIndex: 11,
+    elevation: 11,
   },
   zoomCanvas: {
     flex: 1,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T06:08:20.084Z",
+  "generatedAt": "2026-08-05T06:50:40.143Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -32,7 +32,7 @@
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e",
+    "value": "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315",
     "files": [
       "App.tsx",
       "app.json",
@@ -51,7 +51,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e",
+      "value": "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315",
       "files": [
         "App.tsx",
         "app.json",
@@ -72,8 +72,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "detail",
+  "selectedCaseId": "native-zoom-gesture",
+  "captureLabel": "viewer-closed",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -90,13 +90,13 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.17:45543",
+        "serial": "10.76.222.201:41231",
         "state": "device",
-        "raw": "10.90.213.17:45543     device product:sunfish model:Pixel_4a device:sunfish transport_id:27"
+        "raw": "10.76.222.201:41231    device product:pa2qzcx model:SM_S9360 device:pa2q transport_id:28"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.17:45543",
+    "selectedSerial": "10.76.222.201:41231",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
@@ -104,8 +104,8 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt"
+      "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt",
+      "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt"
     ]
   },
   "commandExamples": {
@@ -179,46 +179,46 @@
   },
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
+    "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
   "status": "captured",
   "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+    "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
     "present": true,
-    "bytes": 157432,
+    "bytes": 330501,
     "validPng": true,
-    "width": 1080,
-    "height": 2340
+    "width": 1440,
+    "height": 3120
   },
   "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
+    "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
     "present": true,
-    "bytes": 16937,
+    "bytes": 26022,
     "validXml": true,
-    "nodeCount": 49,
-    "textLikeAttributeCount": 31
+    "nodeCount": 73,
+    "textLikeAttributeCount": 64
   },
   "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-gfxinfo.txt",
+    "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-gfxinfo.txt",
     "present": true,
-    "bytes": 3406,
+    "bytes": 6076,
     "nonblank": true
   },
   "assessment": {
     "captureReady": true,
     "result": "native_case_evidence_captured_manual_result_still_required",
-    "reason": "Captured current-device evidence for native-pattern-generated-grid. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
+    "reason": "Captured current-device evidence for native-zoom-gesture. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
   }
 }

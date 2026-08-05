@@ -1,19 +1,20 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35923 shell uiautomator dump /sdcard/current-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 shell uiautomator dump /sdcard/current-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35923 pull /sdcard/current-ui.xml docs/test-cases/native-device-evidence/current-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 pull /sdcard/current-ui.xml docs/test-cases/native-device-evidence/current-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=21311
-outputSha256=b89c26401ce3afa0d1f8c741a84eb01e5544349515ce384adecc0679d24a81e1
+outputBytes=22846
+outputSha256=f8223f5ff000bf034012de1936c258faa0c2df69d4504162a276d063df1746d8
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/current-ui.xml: 1 file pulled, 0 skipped. 0.3 MB/s (21311 bytes in 0.076s)
+/sdcard/current-ui.xml: 1 file pulled, 0 skipped. 3.5 MB/s (22846 bytes in 0.006s)
 
 stdout:
 UI hierchary dumped to: /sdcard/current-ui.xml
 
 stderr:
+

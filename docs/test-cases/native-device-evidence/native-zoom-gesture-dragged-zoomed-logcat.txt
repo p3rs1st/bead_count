@@ -1,0 +1,20 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+exitCode=0
+signal=null
+
+stdout:
+08-05 14:50:08.695  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
+08-05 14:50:08.696  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
+08-05 14:50:09.723  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
+08-05 14:50:09.723  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
+08-05 14:50:09.940  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
+08-05 14:50:09.940  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
+08-05 14:50:10.041  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
+08-05 14:50:10.042  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
+08-05 14:50:10.134 25550 26210 D SGM:GameManager: identifyGamePackage. com.anonymous.bead_count, mCurrentUserId: 0, callerUserId: 0, callingMethodInfo: com.samsung.android.game.SemGameManager.isGamePackage(SemGameManager.java:105)
+08-05 14:50:10.134 25550 26210 D SGM:SemGameManager: isGamePackage(), pkgName=com.anonymous.bead_count, ret=false
+08-05 14:50:10.149  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
+08-05 14:50:10.149  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
+
+stderr:
+

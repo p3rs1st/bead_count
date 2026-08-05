@@ -4,7 +4,7 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 54
+Missing evidence files: 29
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
@@ -87,7 +87,7 @@ Acceptable new native target signals:
      - picker: ready (0 missing artifacts)
      - result: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
    - Evidence to list in candidate: 21 files including 14 queue artifacts
@@ -140,7 +140,7 @@ Acceptable new native target signals:
      - filtered-rows: ready (0 missing artifacts)
      - empty-failure: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
    - Evidence to list in candidate: 35 files including 28 queue artifacts
@@ -224,7 +224,7 @@ Acceptable new native target signals:
      - incompatible-version: ready (0 missing artifacts)
      - incomplete-failure: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
    - Evidence to list in candidate: 70 files including 63 queue artifacts
@@ -303,7 +303,7 @@ Acceptable new native target signals:
      - pattern-share-sheet: ready (0 missing artifacts)
      - completion: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
-   - Result entry: needs_manual_observations_and_candidate_apply
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
    - Evidence to list in candidate: 35 files including 28 queue artifacts
@@ -339,7 +339,7 @@ Acceptable new native target signals:
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
      - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 e408708c3031342f6a135612c8e03d8f852aa9883984ad42ce7532c840c1b8e1)
-   - Missing evidence: 25
+   - Missing evidence: 0
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 4
@@ -355,7 +355,7 @@ Acceptable new native target signals:
      - backup-import: ready (0 missing artifacts)
      - backup-export: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
-   - Result entry: missing_evidence_files
+   - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
    - Evidence to list in candidate: 31 files including 24 queue artifacts
@@ -1806,7 +1806,7 @@ Fixture files:
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 e408708c3031342f6a135612c8e03d8f852aa9883984ad42ce7532c840c1b8e1)
-Missing evidence: 25
+Missing evidence: 0
 Capture manifest ready: 3/3
 Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`

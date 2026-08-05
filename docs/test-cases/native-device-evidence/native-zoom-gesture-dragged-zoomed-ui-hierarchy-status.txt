@@ -1,0 +1,20 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-dragged-zoomed-ui.xml
+exitCode=0
+signal=null
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 pull /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-dragged-zoomed-ui.xml docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
+pullExitCode=0
+pullSignal=null
+outputBytes=5401
+outputSha256=f348c742385c550c4eb26f724c7acb81c727c828f4bb5428087a5b28fcd7dd0b
+
+pull stdout:
+
+
+pull stderr:
+/sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-dragged-zoomed-ui.xml: 1 file pulled, 0 skipped. 1.3 MB/s (5401 bytes in 0.004s)
+
+stdout:
+UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-dragged-zoomed-ui.xml
+
+stderr:
+

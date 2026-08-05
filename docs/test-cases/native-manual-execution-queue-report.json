@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T05:11:30.931Z",
+  "generatedAt": "2026-08-05T06:15:32.916Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 54,
+    "missingEvidence": 29,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -1269,7 +1269,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-excel-import",
@@ -1581,7 +1581,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-backup-import",
@@ -2191,7 +2191,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-export-share-sheets",
@@ -2446,7 +2446,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-runtime-responsiveness",
@@ -2487,7 +2487,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
         }
       ],
-      "missingEvidenceCount": 25,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -2708,7 +2708,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-zoom-gesture",
@@ -3219,7 +3219,7 @@
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
     "lineCount": 1984,
     "caseCount": 8,
-    "missingEvidence": 54,
+    "missingEvidence": 29,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -3700,7 +3700,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-excel-import",
@@ -4046,7 +4046,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-backup-import",
@@ -4705,7 +4705,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-export-share-sheets",
@@ -4984,7 +4984,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-runtime-responsiveness",
@@ -5076,8 +5076,8 @@
         "Record completion or failure feedback and observed delay or duration."
       ],
       "draftEvidenceCount": 31,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 25,
+      "presentEvidenceCount": 31,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
@@ -5272,7 +5272,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
     },
     {
       "id": "native-zoom-gesture",
