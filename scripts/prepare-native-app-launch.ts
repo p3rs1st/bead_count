@@ -459,7 +459,7 @@ if (!apkPresent) {
     runCommand(ADB, ["-s", selectedSerial, "uninstall", PACKAGE_NAME], 60000),
     "uninstall returns nonzero when the app package is not present before launch prep",
   );
-  const install = runCommand(ADB, ["-s", selectedSerial, "install", "-r", "-d", apkPath], 180000);
+  const install = runCommand(ADB, ["-s", selectedSerial, "install", "--no-streaming", "-r", "-d", apkPath], 180000);
   const installConfirmUi = installSucceeded(install) ? undefined : dumpUiXml(selectedSerial, "native-app-launch-prep-install-confirm");
   const installConfirmVisible = Boolean(installConfirmUi && installerConfirmVisible(installConfirmUi));
   const installConfirmTap = installConfirmVisible

@@ -1,0 +1,11 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35923 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+exitCode=0
+signal=null
+
+stdout:
+08-05 12:40:26.120 30133 30133 I AndroidRuntime: Using default boot image
+08-05 12:40:26.120 30133 30133 I AndroidRuntime: Leaving lock profiling enabled
+08-05 12:40:27.218 15133 15133 I Quality : Skipped: true 1 cost 10.654386 refreshRate 8308235 bit true processName com.anonymous.bead_count
+
+stderr:
+

@@ -1,21 +1,18 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35923 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-05 12:06:15.265 13467 22823 I ReactNativeJS: Running "main"
-08-05 12:06:15.298  3008  3080 I OplusAppSwitchManagerService:  handleAppVisible , r = ActivityRecord{1cd49ca u0 com.anonymous.bead_count/.MainActivity} t34176}
-08-05 12:06:15.331 13467 22823 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
-08-05 12:06:15.439 13467 13467 I Quality : Skipped: false 2 cost 20.928152 refreshRate 8307931 bit true processName com.anonymous.bead_count
-08-05 12:06:15.465 13467 13467 I Quality : Skipped: true 2 cost 22.001663 refreshRate 8307705 bit true processName com.anonymous.bead_count
-08-05 12:06:15.517  3008  4765 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=30bc46e Splash Screen com.anonymous.bead_count)/@0x1e799ff - animation-leash of window_animation)/@0xac273cc, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@fdba615, mPreProcessingAnimations={}
-08-05 12:06:15.521  3008  4765 W InputManager-JNI: Input channel object '30bc46e Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
-08-05 12:06:15.554 21625 22864 I UMS.Scanner: panta-sugg(13001186): delete: PackageInfo(packageName=com.anonymous.bead_count, path=[], updateTime=0)
-08-05 12:06:15.680  3008  3080 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
-08-05 12:06:15.681  3008  3080 I WindowManager: Window{30bc46e u0 Splash Screen com.anonymous.bead_count EXITING} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
-08-05 12:06:15.811  6722  6919 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.android.launcher, NextAppName = com.anonymous.bead_count
-08-05 12:06:15.843  6722  6919 I metis_v2_AppSwitchDataCollector: AppEnterEvent =  com.anonymous.bead_count, windowMode = 1,firstStart = true
-08-05 12:06:19.468  5822 22591 W yAF.TPLog.FrameworkUpdateListener: [com.anonymous.bead_count] removed. Stop sending intent
+08-05 12:36:46.241  3008  3080 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
+08-05 12:36:46.241  3008  3080 I WindowManager: Window{3a7ed3b u0 Splash Screen com.anonymous.bead_count EXITING} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
+08-05 12:36:46.376  6722  9190 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.android.launcher, NextAppName = com.anonymous.bead_count
+08-05 12:36:46.394  6722  9190 I metis_v2_AppSwitchDataCollector: AppEnterEvent =  com.anonymous.bead_count, windowMode = 1,firstStart = true
+08-05 12:36:46.780 15891 28680 I Qsb:DBManager: fts record update:com.anonymous.bead_count
+08-05 12:36:47.322 15891 28846 I Qsb:DBManager: fts record update:com.anonymous.bead_count
+08-05 12:36:47.945 17252 28682 W cdo_md5 : refresh app: md5 and sign: compute: Md5DbItem{pkgName='com.anonymous.bead_count', md5='d0b69417637a7796860465b9f3a348f3', status='1_1785904603950_1785904603000', signList=[20f46148b72d8e5e5ca23d37a4f41490]} ,cost: 386
+08-05 12:36:47.945 17252 28682 W oneplus_check_upgrade: startCheckUpgrade: part app: [com.anonymous.bead_count] ,isCtaPass: true
+08-05 12:36:50.164  5822 28858 W yAF.TPLog.FrameworkUpdateListener: [com.anonymous.bead_count] removed. Stop sending intent
+08-05 12:36:51.096 15133 15133 I Quality : Skipped: true 1 cost 14.124933 refreshRate 8311041 bit true processName com.anonymous.bead_count
 
 stderr:
 
