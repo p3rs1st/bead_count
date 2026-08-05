@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T15:50:13.698Z",
+  "generatedAt": "2026-08-05T16:00:28.154Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "640e3753b91897960509c12d1ee4aa613d26e9e7fc65dffa651736f6f31838ca"
+      "sha256": "4705829665123b14aa3a99150c2f3f98b2d6a5f11b46abdcdff05e4abf0c4979"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5b1c76f2d80016a5ff725960df862979d56c29560207d1d25bacbadf95dbfa89"
+      "sha256": "97b2b53b6031ab0f2470a80414fa86097b71e8c1af9313c49343606ca7996131"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7218d8bea7d2842c16d5f0a60419f266e4979e29e3fa220f99dcff066fe8f269"
+      "sha256": "d9bb6c56a99afb00f83e561f7abdbc3d1ecfbf1bd42121502cf978d64fa36b90"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "167c4329dc38cd246cf00f46889dcf27ee41e040ee3cef6a470c0cd0e954fdf3"
+      "sha256": "bb39b05dca53ff7470981732d17afc1fc23b732048e1fb8caafd342c95ae7706"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "422dda4b20b22580147683539b414ba50080e57b9439deaeb6d15c45beb00b01"
+      "sha256": "031f2deb5e17c23dd2448577105339b3ed40d62134b486eeecb9984b82753757"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "bc569efe534190b5259895882d204788bfa93edac8940ac3cc822fa3db4e84ef",
-    "lineCount": 447,
+    "sha256": "3ff5a6a1f1f97e26b3f4d4b04611454d4ec8e495d86df260bcfb8b48a505cd1c",
+    "lineCount": 451,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -450,6 +450,9 @@
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
+    "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     "Result-entry checklist: npm run test:native-manual-result-entry-checklist",

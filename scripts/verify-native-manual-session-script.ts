@@ -616,6 +616,7 @@ const sessionLines = [
   "validate_session_gates() {",
   "  validate_optional_session_gate RUN_NATIVE_SESSION",
   "  validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE",
+  "  validate_optional_session_gate STALE_SOURCE_ONLY",
   "}",
   "",
   "run_command() {",
@@ -630,7 +631,7 @@ const sessionLines = [
   "",
   "allowed_session_env_name() {",
   "  case \"$1\" in",
-  "    RUN_NATIVE_CAPTURE_COMMANDS|RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY|RUN_NATIVE_CAPTURE_CONFIRM_EACH|MANUAL_NATIVE_RESULTS_PATH)",
+  "    RUN_NATIVE_CAPTURE_COMMANDS|RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY|RUN_NATIVE_CAPTURE_CONFIRM_EACH|MANUAL_NATIVE_RESULTS_PATH|STALE_SOURCE_ONLY)",
   "      return 0",
   "      ;;",
   "    *)",
@@ -769,6 +770,9 @@ const sessionLines = [
   "  echo \"  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo",
@@ -949,6 +953,15 @@ assert(
     dryRun.stdout.includes("  5. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
     dryRun.stdout.includes("  6. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
     dryRun.stdout.includes(
+      "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
+    dryRun.stdout.includes(
+      "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
+    dryRun.stdout.includes(
+      "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
+    dryRun.stdout.includes(
       `  7. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`,
     ) &&
     dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
@@ -1102,6 +1115,13 @@ assert(
     "Native/manual session gate must be unset, 0, or 1: RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=true",
   ),
   "session script malformed RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE rejection message changed",
+);
+
+const invalidStaleSourceGate = runSessionScript({ STALE_SOURCE_ONLY: "true" });
+assert.notEqual(invalidStaleSourceGate.status, 0, "session script must reject malformed STALE_SOURCE_ONLY values");
+assert(
+  invalidStaleSourceGate.stderr.includes("Native/manual session gate must be unset, 0, or 1: STALE_SOURCE_ONLY=true"),
+  "session script malformed STALE_SOURCE_ONLY rejection message changed",
 );
 
 const runMutatedSessionScript = (

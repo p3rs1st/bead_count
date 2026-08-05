@@ -32,6 +32,7 @@ validate_optional_session_gate() {
 validate_session_gates() {
   validate_optional_session_gate RUN_NATIVE_SESSION
   validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE
+  validate_optional_session_gate STALE_SOURCE_ONLY
 }
 
 run_command() {
@@ -46,7 +47,7 @@ run_command() {
 
 allowed_session_env_name() {
   case "$1" in
-    RUN_NATIVE_CAPTURE_COMMANDS|RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY|RUN_NATIVE_CAPTURE_CONFIRM_EACH|MANUAL_NATIVE_RESULTS_PATH)
+    RUN_NATIVE_CAPTURE_COMMANDS|RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY|RUN_NATIVE_CAPTURE_CONFIRM_EACH|MANUAL_NATIVE_RESULTS_PATH|STALE_SOURCE_ONLY)
       return 0
       ;;
     *)
@@ -187,6 +188,9 @@ print_plan() {
   echo "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"
+  echo "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
   echo
