@@ -280,6 +280,9 @@ const evidenceGapsReport = readJson<{
     notesTemplate: string;
     resultDraftStatus: string;
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
   }>;
   nextCommands: string[];
   manualCasesStillRequired: boolean;
@@ -641,6 +644,11 @@ const caseQueue = requiredCases.map((manualCase) => {
         ? "stale_app_source_evidence_needs_recapture"
         : "needs_manual_observations_and_candidate_apply";
   assert.equal(readyForResultEntry, caseGap.readyForResultEntry, `${manualCase.id} queue readiness must mirror evidence gap status`);
+  assert.equal(
+    caseGap.candidateBlockedWhileCaseReports,
+    caseGap.readyForResultEntry,
+    `${manualCase.id} queue candidate blocker must mirror evidence gap readiness`,
+  );
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -672,6 +680,9 @@ const caseQueue = requiredCases.map((manualCase) => {
     resultEntry,
     resultDraftStatus: caseGap.resultDraftStatus,
     readyForResultEntry,
+    candidateCheckStatus: caseGap.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: caseGap.candidateBlockedWhileCaseReports,
+    candidateCheckBlockedReason: caseGap.candidateCheckBlockedReason,
   };
 });
 
@@ -719,6 +730,9 @@ const nextActions = caseQueue.map((manualCase) => ({
   notesTemplate: manualCase.notesTemplate,
   resultEntry: manualCase.resultEntry,
   readyForResultEntry: manualCase.readyForResultEntry,
+  candidateCheckStatus: manualCase.candidateCheckStatus,
+  candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+  candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
 }));
 assertUnique("native/manual capture commands", allCaptureCommands);
 assert.equal(
@@ -826,6 +840,21 @@ for (const action of nextActions) {
     action.readyForResultEntry,
     evidenceGapsReport.caseGaps.find((gap) => gap.id === action.id)?.readyForResultEntry,
     `${action.id} next action result-entry status must match evidence gap status`,
+  );
+  assert.equal(
+    action.candidateCheckStatus,
+    evidenceGapsReport.caseGaps.find((gap) => gap.id === action.id)?.candidateCheckStatus,
+    `${action.id} next action candidate status must match evidence gap status`,
+  );
+  assert.equal(
+    action.candidateBlockedWhileCaseReports,
+    action.readyForResultEntry,
+    `${action.id} next action candidate blocker must match result-entry status`,
+  );
+  assert.equal(
+    action.candidateCheckBlockedReason,
+    evidenceGapsReport.caseGaps.find((gap) => gap.id === action.id)?.candidateCheckBlockedReason,
+    `${action.id} next action candidate blocked reason must match evidence gap reason`,
   );
 }
 

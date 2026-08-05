@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T13:31:45.789Z",
+  "generatedAt": "2026-08-05T13:45:24.534Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "c08472426ea109f88a39b662f49d9cedd35cd297d0d3c9d3a7e650bb787c0662"
+      "sha256": "9d4567b51fd616e22c4d8856c55379235db60a921978285d2233c0a93777d095"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "e621d6dfa73b0bec0c93660e32e575341b9c146e240449c1f2e83e067d6d216f"
+      "sha256": "e52c95b8f78d9b7bbf6edc41972ca802281371896709794c6b21220c041030e2"
     }
   ],
   "passed": true,
@@ -1178,7 +1178,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt are complete."
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -1377,7 +1380,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt are complete."
     },
     {
       "id": "native-excel-import",
@@ -1702,7 +1708,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt are complete."
     },
     {
       "id": "native-backup-import",
@@ -2340,7 +2349,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt are complete."
     },
     {
       "id": "native-export-share-sheets",
@@ -2608,7 +2620,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt are complete."
     },
     {
       "id": "native-runtime-responsiveness",
@@ -2880,7 +2895,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt are complete."
     },
     {
       "id": "native-zoom-gesture",
@@ -3165,7 +3183,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt are complete."
     },
     {
       "id": "human-visual-review",
@@ -3399,7 +3420,10 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt are complete."
     }
   ],
   "preparationCommands": [
@@ -3685,7 +3709,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt are complete."
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -3909,7 +3936,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt are complete."
     },
     {
       "id": "native-excel-import",
@@ -4268,7 +4298,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt are complete."
     },
     {
       "id": "native-backup-import",
@@ -4955,7 +4988,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt are complete."
     },
     {
       "id": "native-export-share-sheets",
@@ -5247,7 +5283,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt are complete."
     },
     {
       "id": "native-runtime-responsiveness",
@@ -5545,7 +5584,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt are complete."
     },
     {
       "id": "native-zoom-gesture",
@@ -5854,7 +5896,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "missing_evidence_files",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt are complete."
     },
     {
       "id": "human-visual-review",
@@ -6112,7 +6157,10 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt are complete."
     }
   ],
   "resultEntryCompletionBoundary": {

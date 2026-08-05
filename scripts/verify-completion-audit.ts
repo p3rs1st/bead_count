@@ -6205,6 +6205,9 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       applyCommand: string;
     };
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
   }>;
   preparationCommands: string[];
   executionChecklist: {
@@ -6305,6 +6308,9 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     };
     resultDraftStatus: string;
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
   }>;
   resultEntryCompletionBoundary: CompletionBoundary;
   finalizationCommands: string[];
@@ -12582,9 +12588,8 @@ assert.deepEqual(
   nativeManualNextCaseActions.map((nextAction) => {
     const queueCase = nativeManualExecutionQueueReport.caseQueue.find((manualCase) => manualCase.id === nextAction.id);
     assert(queueCase, `${nextAction.id} native manual execution queue next action must match a queue case`);
-    const { candidateCheckStatus, candidateBlockedWhileCaseReports, candidateCheckBlockedReason, ...queueComparableAction } = nextAction;
     return {
-      ...queueComparableAction,
+      ...nextAction,
       completionBlockersCoveredWhenPassed: queueCase.completionBlockersCoveredWhenPassed,
     };
   }),
@@ -13040,7 +13045,29 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   assert.equal(queueCase.nextCaptureCommand, caseGap.nextCaptureCommand, `${queueCase.id} execution queue next command mismatch`);
   assert.equal(queueCase.notesTemplate, caseGap.notesTemplate, `${queueCase.id} execution queue notes template mismatch`);
   assert.equal(queueCase.readyForResultEntry, caseGap.readyForResultEntry, `${queueCase.id} execution queue readiness mismatch`);
+  assert.equal(queueCase.candidateCheckStatus, caseGap.candidateCheckStatus, `${queueCase.id} execution queue candidate status mismatch`);
+  assert.equal(
+    queueCase.candidateBlockedWhileCaseReports,
+    caseGap.candidateBlockedWhileCaseReports,
+    `${queueCase.id} execution queue candidate blocker mismatch`,
+  );
+  assert.equal(
+    queueCase.candidateCheckBlockedReason,
+    caseGap.candidateCheckBlockedReason,
+    `${queueCase.id} execution queue candidate blocked reason mismatch`,
+  );
   assert.equal(nextAction.nextCaptureCommand, queueCase.nextCaptureCommand, `${queueCase.id} next action command must match queue case`);
+  assert.equal(nextAction.candidateCheckStatus, queueCase.candidateCheckStatus, `${queueCase.id} next action candidate status must match queue case`);
+  assert.equal(
+    nextAction.candidateBlockedWhileCaseReports,
+    queueCase.candidateBlockedWhileCaseReports,
+    `${queueCase.id} next action candidate blocker must match queue case`,
+  );
+  assert.equal(
+    nextAction.candidateCheckBlockedReason,
+    queueCase.candidateCheckBlockedReason,
+    `${queueCase.id} next action candidate blocked reason must match queue case`,
+  );
   assert(
     nextAction.allCaptureCommands.includes(nextAction.nextCaptureCommand),
     `${queueCase.id} next action first missing command must come from all capture commands`,

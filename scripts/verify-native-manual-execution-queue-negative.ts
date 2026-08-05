@@ -78,6 +78,9 @@ type EvidenceGapsReport = {
     }>;
     nextCaptureCommand: string;
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
   }>;
 };
 
@@ -176,6 +179,7 @@ caseGap.draftEvidenceCount += 1;
 caseGap.missingEvidenceCount += 1;
 caseGap.missingEvidence.push({ path: emptyArtifact, kind: "status" });
 caseGap.readyForResultEntry = "missing_evidence_files";
+caseGap.candidateBlockedWhileCaseReports = caseGap.readyForResultEntry;
 evidenceGapsReport.totals.draftEvidence += 1;
 evidenceGapsReport.totals.missingEvidence += 1;
 const handoffCase = handoffReport.caseHandoff.find((handoff) => handoff.id === selectedCase.id);
