@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T10:15:44.785Z",
+  "generatedAt": "2026-08-05T10:41:41.368Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,16 +23,16 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "a8c5b85290d20a6c2cc83892c4e9fe038959c907443f85728fef247421a48912"
+      "sha256": "c347f37dfdc30808c4c858f6e7bb0ac0f70d06df2ec74db1c07d5418e96ada2c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a2e62d63d3c65d7f256e6975e624838a9306badf8c31a9513d2e71661c79eb23"
+      "sha256": "4f74769b6805a9dcc4b9219e057bc616d643bb69b06323c50971977b7acaf822"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
+    "value": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
     "files": [
       "App.tsx",
       "app.json",
@@ -51,7 +51,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
+      "value": "a9fe30ae3aa8e049be86641048af64f5fa82d2671b88011aec261d3bc38d9073",
       "files": [
         "App.tsx",
         "app.json",
@@ -72,8 +72,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -173,10 +173,10 @@
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "no_adb_device_online_for_native_case_capture",
+    "reason": "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation."
   }
 }

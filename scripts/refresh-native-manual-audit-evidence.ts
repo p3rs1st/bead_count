@@ -78,6 +78,8 @@ const finalSnapshotCommands = [
   "test:native-manual-runbook",
   "test:native-manual-handoff",
   "test:native-manual-execution-queue-negative",
+  "test:web-run-report",
+  "test:local-audit",
   "test:completion-audit",
 ] as const;
 

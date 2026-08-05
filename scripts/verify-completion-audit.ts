@@ -1591,6 +1591,8 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/refresh-native-manual-audit-evidence.ts",
+  "scripts/verify-native-manual-audit-refresh.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-native-readiness.ts",
 ] as const;
@@ -1662,6 +1664,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-session-preflight-negative-final", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-manual-handoff-final", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
+  { id: "native-manual-audit-refresh", command: "npm run test:native-manual-audit-refresh" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -1691,7 +1694,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 89,
+  ".json": 90,
   ".log": 8,
   ".md": 6,
   ".mp4": 1,

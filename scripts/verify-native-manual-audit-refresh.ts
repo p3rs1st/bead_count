@@ -68,6 +68,16 @@ assert.equal(
   "test:completion-audit",
   "completion audit must be the final refresh step",
 );
+assert.equal(
+  finalSnapshotCommands[finalSnapshotCommands.length - 2],
+  "test:local-audit",
+  "local audit must be refreshed immediately before completion audit",
+);
+assert.equal(
+  finalSnapshotCommands[finalSnapshotCommands.length - 3],
+  "test:web-run-report",
+  "Web UI run report must be refreshed before local and completion audits",
+);
 assert(guardrailCommands.includes("test:native-result-readiness-negative"), "readiness negative guardrail must run before final rebuild");
 assert(guardrailCommands.includes("test:native-result-apply-negative"), "apply negative guardrail must run before final rebuild");
 assert(
@@ -91,7 +101,9 @@ assertBeforeInFinal("test:native-manual-result-entry-checklist", "test:native-ma
 assertBeforeInFinal("test:native-manual-session-script", "test:native-manual-session-preflight");
 assertBeforeInFinal("test:native-manual-session-preflight", "test:native-manual-handoff");
 assertBeforeInFinal("test:native-manual-handoff", "test:native-manual-execution-queue-negative");
-assertBeforeInFinal("test:native-manual-execution-queue-negative", "test:completion-audit");
+assertBeforeInFinal("test:native-manual-execution-queue-negative", "test:web-run-report");
+assertBeforeInFinal("test:web-run-report", "test:local-audit");
+assertBeforeInFinal("test:local-audit", "test:completion-audit");
 
 const duplicateCommands = allCommands.filter((command, index) => allCommands.indexOf(command) !== index);
 const allowedDuplicateCommands = new Set([
@@ -124,6 +136,8 @@ const report = {
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
+    "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",
+    "local audit is refreshed immediately before completion audit",
     "completion audit is the final command",
   ],
   completionBoundary: {

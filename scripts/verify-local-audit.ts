@@ -78,6 +78,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/refresh-native-manual-audit-evidence.ts",
+  "scripts/verify-native-manual-audit-refresh.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-native-readiness.ts",
 ] as const;
@@ -632,6 +634,13 @@ const steps: Step[] = [
     purpose:
       "Refresh execution-queue negative coverage after the final evidence-gap, handoff, queue, and skeleton reports are current.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
+  },
+  {
+    id: "native-manual-audit-refresh",
+    command: "npm run test:native-manual-audit-refresh",
+    purpose:
+      "Verify the native/manual audit evidence refresh orchestrator keeps guardrail resets before the final sourceSnapshot rebuild and completion audit.",
+    requiredArtifacts: ["docs/test-cases/native-manual-audit-refresh-report.json"],
   },
   {
     id: "native-case-evidence-queue-preflight",
