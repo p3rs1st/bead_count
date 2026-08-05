@@ -863,6 +863,7 @@ const requiredLiterals = [
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item, every `S*:` execution step, and every `R*:` expected result for that case",
   "Use `docs/test-cases/manual-native-results.template.json` for shape reference, but do not update `docs/test-cases/manual-native-results.json` directly",
   "The live file is only written by the apply helper after readiness accepts a separate completed-candidate JSON",
+  "For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the executed result in `docs/test-cases/manual-native-results.completed-candidate.json`",
   "Copy the executed case data into `docs/test-cases/manual-native-results.completed-candidate.json`, not the live result file, only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, execution step notes, expected result notes, outcome notes, and observations",
   "It refuses to create the default suggested candidate until all native/manual capture artifacts and canonical notes exist",
   "Keep the exact `E*`, `S*`, and `R*` prefixes when transferring completed notes into the completed candidate",
@@ -978,6 +979,12 @@ const requiredLiterals = [
 for (const literal of requiredLiterals) {
   assert(runbook.includes(literal), `runbook does not include required boundary text: ${literal}`);
 }
+assert(
+  !runbook.includes(
+    "For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the result in `manual-native-results.json`.",
+  ),
+  "runbook must not instruct testers to record native/manual case results directly in the live manual-native-results.json file",
+);
 
 const caseCoverage = plan.cases.map((manualCase) => {
   const occurrences = countMatches(runbook, manualCase.id);

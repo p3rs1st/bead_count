@@ -290,7 +290,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 
 ## Case Execution Checklist
 
-For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the result in `manual-native-results.json`.
+For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the executed result in `docs/test-cases/manual-native-results.completed-candidate.json`. Do not edit `docs/test-cases/manual-native-results.json` directly; the live result file is only written by the apply helper after readiness accepts the completed candidate.
 
 `native-pattern-generated-grid`:
 
