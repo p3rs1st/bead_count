@@ -405,6 +405,40 @@ const evidenceGapsReport = readJson<{
 }>(EVIDENCE_GAPS_REPORT_PATH);
 const nextActionsReport = readJson<{
   passed: boolean;
+  recommendedSession: {
+    commands: Array<{
+      phase: string;
+      command: string;
+      requiresConnectedDevice: boolean;
+      purpose: string;
+    }>;
+    recommendedConnectedDeviceSequence: string[];
+    guardedAllInOneCommand: string;
+    preflightCommand: string;
+    captureFilterConsistency: {
+      filters: string[];
+      dryRunCommand: string;
+      executionPreflightCommand: string;
+      interactiveExecutionCommand: string;
+      continuousExecutionCommand: string;
+      rule: string;
+    };
+    captureProvenanceChecklist: string[];
+    resultEntryChecklist: {
+      command: string;
+      markdown: string;
+      report: string;
+      purpose: string;
+    };
+    candidateInitialization: {
+      command: string;
+      candidate: string;
+      report: string;
+      purpose: string;
+    };
+    resultEntryCompletionBoundary: CompletionBoundary;
+    limitation: string;
+  };
   recommendedSequence: [
     {
       phase: "connect-target";
@@ -1971,6 +2005,40 @@ for (const manualCase of plan.cases) {
   assert(templateText.includes("Q1:"), `${manualCase.id} native case notes template must include Q-numbered outcome-note prompts`);
 }
 
+const connectedDeviceRunbookSummary = {
+  status: nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts ? "ready" : "blocked",
+  phaseCount: nextActionsReport.recommendedSession.commands.length,
+  commandCount: nextActionsReport.recommendedSession.commands.length,
+  requiresConnectedDeviceCommandCount: nextActionsReport.recommendedSession.commands.filter(
+    (command) => command.requiresConnectedDevice,
+  ).length,
+  recommendedConnectedDeviceSequence: nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+  preflightCommand: nextActionsReport.recommendedSession.preflightCommand,
+  guardedAllInOneCommand: nextActionsReport.recommendedSession.guardedAllInOneCommand,
+  captureFilterConsistency: nextActionsReport.recommendedSession.captureFilterConsistency,
+  captureProvenanceChecklist: nextActionsReport.recommendedSession.captureProvenanceChecklist,
+  resultEntryChecklist: nextActionsReport.recommendedSession.resultEntryChecklist,
+  candidateInitialization: nextActionsReport.recommendedSession.candidateInitialization,
+  completionBoundary: nextActionsReport.recommendedSession.resultEntryCompletionBoundary,
+  isCompletionEvidence: false,
+  limitation: nextActionsReport.recommendedSession.limitation,
+};
+assert.deepEqual(
+  connectedDeviceRunbookSummary.recommendedConnectedDeviceSequence,
+  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+  "connected-device runbook summary must mirror next-actions recommended session order",
+);
+assert.equal(
+  connectedDeviceRunbookSummary.completionBoundary.isCompletionEvidence,
+  false,
+  "connected-device runbook summary must preserve the non-completion-evidence boundary",
+);
+assert(
+  runbook.includes(connectedDeviceRunbookSummary.guardedAllInOneCommand) &&
+    runbook.includes(connectedDeviceRunbookSummary.preflightCommand),
+  "connected-device runbook summary commands must be present in the markdown runbook",
+);
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -2036,6 +2104,7 @@ const report = {
     nextCommands: evidenceGapsReport.nextCommands,
     manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
   },
+  connectedDeviceRunbookSummary,
   rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
   apply: {
     candidateInitReport: path.relative(process.cwd(), CANDIDATE_INIT_REPORT_PATH),

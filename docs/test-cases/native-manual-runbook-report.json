@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T14:17:07.853Z",
+  "generatedAt": "2026-08-05T14:28:43.682Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "43bd94130f0253e34f354e8cd30dfbd4763bcd6228a264a48ea534beab2713fa"
+      "sha256": "6311ea6b58fde0a866d440e817fff47c275de7c1981082df1d52c4c223bbbf5f"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -774,6 +774,68 @@
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"
     ],
     "manualCasesStillRequired": true
+  },
+  "connectedDeviceRunbookSummary": {
+    "status": "blocked",
+    "phaseCount": 6,
+    "commandCount": 6,
+    "requiresConnectedDeviceCommandCount": 4,
+    "recommendedConnectedDeviceSequence": [
+      "npm run test:native-manual-session-script",
+      "npm run test:native-manual-session-preflight",
+      "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-session-preflight",
+      "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:native-manual-result-entry-checklist",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
+    ],
+    "preflightCommand": "npm run test:native-manual-session-preflight",
+    "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "captureFilterConsistency": {
+      "filters": [
+        "CAPTURE_CASE_ID",
+        "CAPTURE_LABEL_FILTER"
+      ],
+      "dryRunCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    "captureProvenanceChecklist": [
+      "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+      "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+      "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+      "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+      "5. Canonical notes must include App source fingerprint, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "6. Run native result readiness before apply; capture output alone is not completion evidence."
+    ],
+    "resultEntryChecklist": {
+      "command": "npm run test:native-manual-result-entry-checklist",
+      "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
+      "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    },
+    "candidateInitialization": {
+      "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "report": "docs/test-cases/native-manual-result-candidate-init-report.json",
+      "purpose": "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply."
+    },
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "resultEntryAidOnly": true,
+      "connectsToDevice": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "requiresRealNativeManualEvidence": true,
+      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    },
+    "isCompletionEvidence": false,
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
