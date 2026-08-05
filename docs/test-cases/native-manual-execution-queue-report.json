@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:02:13.614Z",
+  "generatedAt": "2026-08-05T02:17:42.569Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
+      "sha256": "3343289e2a8da643ba7230338125b942549cd365ae0749e732ad19568af7f357"
     }
   ],
   "passed": true,
@@ -1077,7 +1077,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -3483,7 +3483,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-pattern-downloaded-webp",

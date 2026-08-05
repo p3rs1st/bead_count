@@ -42,7 +42,7 @@ Acceptable new native target signals:
      - busy: ready (0 missing artifacts)
      - detail: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
-   - Result entry: stale_app_source_evidence_needs_recapture
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
    - Evidence to list in candidate: 21 files including 14 queue artifacts

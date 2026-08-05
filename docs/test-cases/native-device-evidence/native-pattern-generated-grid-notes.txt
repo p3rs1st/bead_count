@@ -3,11 +3,11 @@ Title: Native import of generated grid JPEG
 Capture labels reviewed: busy, detail
 
 Tester: TRAE CLI adb real-device capture
-Executed at: 2026-08-05T09:53:23+08:00
-Environment: Dora real Android device OnePlus PHK110, Android 13, SDK 33, ABI arm64-v8a, adb serial 10.90.213.85:38431, app package com.anonymous.bead_count.
-App build/source revision: release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk, source checkpoint 25f5b6a41f0e.
+Executed at: 2026-08-05T10:15:31+08:00
+Environment: Dora real Android device OnePlus PHK110, Android 13, SDK 33, ABI arm64-v8a, adb serial 10.90.213.85:46543, app package com.anonymous.bead_count.
+App build/source revision: release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk, current native evidence checkpoint 80c7f764a5ee.
 App source fingerprint: 29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5
-Evidence reviewed: Reviewed adb/device evidence plus generated-grid busy and detail screenshots, UI hierarchies, capture provenance, focus/activity, screenshot status, and UI dump status. The current build recognized the generated grid with grid-color-count / 按格取色, total 3 colors and 85 beads. Formal detail evidence currently shows B2=30 and C5=15; F2=40 still needs a new scrolled detail capture after a later local-audit recapture reset the app state.
+Evidence reviewed: Reviewed adb/device evidence plus generated-grid busy and detail screenshots, UI hierarchies, capture provenance, focus/activity, screenshot status, and UI dump status. The current build recognized the generated grid with grid-color-count / 按格取色, total 3 colors and 85 beads. The refreshed formal detail evidence shows B2=30, C5=15, and the scrolled F2=40 row in native-pattern-generated-grid-detail-ui.xml.
 
 Reviewed evidence files:
 - docs/test-cases/native-device-evidence/adb-devices.txt
@@ -41,7 +41,7 @@ Completion blockers covered when passed:
 - 测试用例尽可能覆盖
 
 Required execution steps from plan:
-- S1: Run the Expo app on a native simulator or real device. Executed on the PHK110 real Android device through adb serial 10.90.213.85:38431 with com.anonymous.bead_count in foreground.
+- S1: Run the Expo app on a native simulator or real device. Executed on the PHK110 real Android device through adb serial 10.90.213.85:46543 with com.anonymous.bead_count in foreground.
 - S2: Open Patterns and choose the generated grid JPEG from the image picker. The generated grid fixture was imported into the native app through the native Photo Picker.
 - S3: Watch the import while recognition is running. The build completed this small generated-grid recognition faster than adb could capture an intermediate "正在识别" UI; the busy artifact records the immediate completion notification and foreground app state after triggering recognition.
 - S4: Open the imported pattern detail after success. The detail dialog was opened and captured under native-pattern-generated-grid-detail after recognition completed.
@@ -50,22 +50,22 @@ Expected results from plan:
 - R1: A visible busy label appears while selecting or recognizing the image. The code path sets the recognition busy state, and on this real device the small generated-grid fixture completed too quickly for adb to catch the intermediate label; the captured busy artifact shows immediate user-visible completion feedback rather than a silent hang.
 - R2: Recognition completes without an app freeze or native crash. The app stayed foregrounded and produced a success notification.
 - R3: The result shows success with method or note for grid-color-count. The detail hierarchy shows "识别成功 · 按格取色 · 未扣减" and the note "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"; this is the grid-color-count path.
-- R4: Recognized counts include F2=40, B2=30, and C5=15. Partially evidenced in the current repository artifacts: B2=30 and C5=15 are visible in native-pattern-generated-grid-detail-ui.xml, and the total is 85 across 3 colors. F2=40 was observed during live scroll review but needs a new repository capture because the later local-audit recapture reset the app state and overwrote the scrolled detail artifact.
+- R4: Recognized counts include F2=40, B2=30, and C5=15. The refreshed repository detail artifact shows B2=30, C5=15, and F2=40 in native-pattern-generated-grid-detail-ui.xml; the same dialog reports 3 colors and 85 total beads.
 
 Required evidence from plan:
 - E1: Device or simulator platform and OS version. device-props.txt records OnePlus PHK110, Android 13, SDK 33, arm64-v8a.
 - E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition. The busy label artifact set captured the immediate completion notification because the recognition window was shorter than adb screenshot/UI dump latency.
-- E3: Screenshot and UI hierarchy of pattern detail counts. The detail screenshot and UI hierarchy show the generated-grid detail dialog, "按格取色", total "3 色 / 85 个", B2=30, and C5=15. F2=40 still needs a refreshed repository capture after scrolling the detail list.
+- E3: Screenshot and UI hierarchy of pattern detail counts. The detail screenshot and UI hierarchy show the generated-grid detail dialog, "按格取色", B2=30, C5=15, F2=40, and the shortage row "库存 0 · 缺 40" for F2.
 - E4: Tester notes on responsiveness. The recognition did not freeze or crash; the UI returned a completion notification promptly and the app stayed foregrounded.
 
 Required outcome notes:
 - Q1: Record the observed recognition method, including grid-color-count if the case passed. Observed recognition method: grid-color-count / 按格取色.
-- Q2: Record the expected counts exactly as F2=40, B2=30, and C5=15. Expected counts are F2=40, B2=30, and C5=15. Current formal repository evidence shows B2=30 and C5=15; F2=40 needs the follow-up scrolled detail capture.
+- Q2: Record the expected counts exactly as F2=40, B2=30, and C5=15. Expected counts are F2=40, B2=30, and C5=15, and the current formal repository detail evidence shows all three values.
 - Q3: Record the busy state, or explain why recognition completed too quickly to capture it. Busy state was triggered by native recognition, but the fixture completed before adb could capture the intermediate "正在识别" UI; the busy artifact captures immediate success feedback with current-source provenance.
 - Q4: Record responsiveness notes during recognition. The recognition completed promptly with visible success feedback, no native crash, no app hang, and no foreground loss.
 
 Observations:
-- The current native URI recognition build was installed before this review. The current busy provenance reports app source fingerprint 29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5.
+- The current native URI recognition build was installed before this review. The current busy and detail provenance files report app source fingerprint 29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5.
 - The successful recognition method is grid-color-count / 按格取色. The detail view reports 3 colors / 85 beads and explains that no trusted legend count table was found, so the app counted the main bead grid.
-- The generated-grid detail hierarchy currently committed in the repository shows B2=30 and C5=15. Earlier live scroll inspection saw the hidden F2=40 row, but local-audit's later default recapture reset the app state before that scrolled view was preserved as repository evidence.
-- Follow-up required before marking this case passed: reopen the generated-grid detail, scroll to the F2 row, rerun CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence, and update these notes to remove the partial-evidence caveat.
+- The generated-grid detail hierarchy now preserves the scrolled rows for B2=30, C5=15, and F2=40. The F2 row is visible as "M F2 / C C02", "40", and "库存 0 · 缺 40" in docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml.
+- No freeze, native crash, or foreground loss was observed during import, recognition, or detail review; the app returned prompt success feedback after Photo Picker import and remained usable.

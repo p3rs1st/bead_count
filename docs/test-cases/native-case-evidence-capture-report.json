@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:00:02.506Z",
+  "generatedAt": "2026-08-05T02:15:26.679Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
+      "sha256": "3343289e2a8da643ba7230338125b942549cd365ae0749e732ad19568af7f357"
     }
   ],
   "appSourceFingerprint": {
@@ -73,7 +73,7 @@
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
   "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "busy",
+  "captureLabel": "detail",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -90,13 +90,13 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.85:38431",
+        "serial": "10.90.213.85:46543",
         "state": "device",
-        "raw": "10.90.213.85:38431     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:16"
+        "raw": "10.90.213.85:46543     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:17"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.85:38431",
+    "selectedSerial": "10.90.213.85:46543",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
@@ -104,8 +104,8 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt"
+      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
+      "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt"
     ]
   },
   "commandExamples": {
@@ -180,40 +180,40 @@
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
     "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+    "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
   "status": "captured",
   "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
     "present": true,
-    "bytes": 263570,
+    "bytes": 168095,
     "validPng": true,
     "width": 1240,
     "height": 2772
   },
   "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
     "present": true,
-    "bytes": 21311,
+    "bytes": 14904,
     "validXml": true,
-    "nodeCount": 60,
-    "textLikeAttributeCount": 54
+    "nodeCount": 43,
+    "textLikeAttributeCount": 27
   },
   "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
+    "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-gfxinfo.txt",
     "present": true,
-    "bytes": 3108,
+    "bytes": 3442,
     "nonblank": true
   },
   "assessment": {
