@@ -379,8 +379,8 @@ assert.equal(positiveReset.signal, null, "session preflight reset must exit with
 const finalPreflight = readJson<{ passed: boolean; status: string; manualCasesStillRequired: boolean }>(PREFLIGHT_REPORT);
 assert.equal(finalPreflight.passed, true, "session preflight reset report must pass");
 assert(
-  ["blocked_no_adb_device", "ready_for_native_manual_capture"].includes(finalPreflight.status),
-  "session preflight reset must preserve the current native target blocker or ready-for-capture gate",
+  ["blocked_no_adb_device", "device_connected_prepare_required", "ready_for_native_manual_capture"].includes(finalPreflight.status),
+  "session preflight reset must preserve the current native target blocker, prepare-required state, or ready-for-capture gate",
 );
 assert.equal(finalPreflight.manualCasesStillRequired, true, "session preflight reset must keep manual cases required");
 

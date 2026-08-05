@@ -1,30 +1,9 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.83:33689 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.239:36183 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-05 04:57:08.319  3083  3174 I WindowManager: Window{6237c86 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from COMMIT_DRAW_PENDING to READY_TO_SHOW; reason: commitFinishDrawingLocked
-08-05 04:57:08.321  3083  3174 I WindowManager: Window{6237c86 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from READY_TO_SHOW to HAS_DRAWN; reason: performShowLocked
-08-05 04:57:08.324 19354 19354 I Quality : Skipped: false 1 cost 14.180194 refreshRate 8373210 bit true processName com.anonymous.bead_count
-08-05 04:57:08.324  3083  4878 I InputDispatcher: updateFocusedWindow, 6237c86 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
-08-05 04:57:08.324  3083  4878 I InputDispatcher:     displayId=0, name='6237c86 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity'
-08-05 04:57:08.327  1513  1521 I statsd  : An anomaly (104840000001) (48)0x10000->10447[I] (48)0x20000->com.anonymous.bead_count[S] (48)0x30000->3[I]  has occurred! Informing subscribers.
-08-05 04:57:08.328  3083  3170 I Quality : LaunchTime2.0: com.anonymous.bead_count/.MainActivity 1 189 com.android.shell 68 57 5049 4 188215296 0 0
-08-05 04:57:08.328  3083  3170 I ActivityTaskManager: Displayed com.anonymous.bead_count/.MainActivity for user 0: +206ms
-08-05 04:57:08.329  3083  3929 I ImeTracker: com.anonymous.bead_count:b79cdb8a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-08-05 04:57:08.329  3083  3929 I ImeTracker: com.anonymous.bead_count:b79cdb8a: onCancelled at PHASE_SERVER_SHOULD_HIDE
-08-05 04:57:08.330  3083  4878 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=bd095d9 Splash Screen com.anonymous.bead_count)/@0xa1336 - animation-leash of window_animation)/@0xbb873a4, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@59d650d, mPreProcessingAnimations={}
-08-05 04:57:08.333  3083  3174 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
-08-05 04:57:08.335  3083  4164 W InputManager-JNI: Input channel object 'bd095d9 Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
-08-05 04:57:08.335  3083  4164 I WindowManager: Window{bd095d9 u0 Splash Screen com.anonymous.bead_count} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
-08-05 04:57:08.378 19354 24604 I ReactNativeJS: Running "main"
-08-05 04:57:08.436 19354 24604 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
-08-05 04:57:08.469 19354 19354 I Quality : Skipped: true 1 cost 8.4079 refreshRate 8372558 bit true processName com.anonymous.bead_count
-08-05 04:57:08.523 19354 19354 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 04:57:08.540 19354 19354 I Quality : Skipped: false 1 cost 12.529254 refreshRate 8372353 bit true processName com.anonymous.bead_count
-08-05 04:57:08.542 19354 19354 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=com.anonymous.bead_count/com.anonymous.bead_count.MainActivity)/@0x7d9c1f0,currentBufferRatio=1.0,desiredRatio=1.0
-08-05 04:57:08.559 19354 19354 I Quality : Skipped: false 1 cost 15.4951725 refreshRate 8371953 bit true processName com.anonymous.bead_count
-08-05 04:57:13.696 19354 19354 I Quality : Skipped: true 1 cost 11.73322 refreshRate 8371460 bit true processName com.anonymous.bead_count
+
 
 stderr:
 

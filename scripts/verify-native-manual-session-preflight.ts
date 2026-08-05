@@ -839,6 +839,16 @@ const adbStateConsistentWithReports =
   onlineDevices.length === appLaunchPrepReport.adb.onlineDeviceCount &&
   onlineDevices.length === deviceEvidenceReport.adb.onlineDeviceCount &&
   onlineDevices.length === nextActionsReport.currentBlockers.onlineDeviceCount;
+const reportOnlineDeviceCounts = {
+  fixtureStaging: fixtureStagingReport.adb.onlineDeviceCount,
+  appLaunchPrep: appLaunchPrepReport.adb.onlineDeviceCount,
+  deviceEvidence: deviceEvidenceReport.adb.onlineDeviceCount,
+  nextActions: nextActionsReport.currentBlockers.onlineDeviceCount,
+};
+const currentTargetStillAvailable =
+  onlineDevices.length > 0 &&
+  nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available" &&
+  nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts;
 const devicePreparationComplete =
   onlineDevices.length > 0 &&
   fixtureStagingReport.status === "staged" &&
@@ -872,7 +882,9 @@ const report = {
     stderrTail: tail(adbProbe.stderr),
     devices: adbDevices,
     onlineDeviceCount: onlineDevices.length,
+    reportOnlineDeviceCounts,
     reportCountsAligned: adbStateConsistentWithReports,
+    currentTargetStillAvailable,
   },
   gates: {
     sessionExecutionGate: sessionScriptReport.script.executionGate,
@@ -1076,8 +1088,13 @@ assert(
   report.adb.reportCountsAligned ||
     (report.adb.onlineDeviceCount === 0 &&
       nextActionsReport.currentBlockers.onlineDeviceCount > 0 &&
-      nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available"),
-  "session preflight adb count must either match dependency reports or expose that the previously available native target is now disconnected",
+      nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available") ||
+    (report.status === "device_connected_prepare_required" &&
+      report.adb.currentTargetStillAvailable &&
+      fixtureStagingReport.status === "staged" &&
+      appLaunchPrepReport.status === "launched" &&
+      deviceEvidenceReport.status === "blocked"),
+  "session preflight adb count must match dependency reports, expose a disconnected prior target, or expose a connected target that still needs refreshed device evidence",
 );
 assert.deepEqual(report.sessionCommands, nextActionsReport.recommendedSession, "session preflight must mirror next-actions session commands");
 assert.deepEqual(

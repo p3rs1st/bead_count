@@ -12,9 +12,9 @@ Missing Q prompts: 44
 Capture commands: 31
 Capture manifest ready commands: 7/31
 Capture manifest missing artifacts: 171
-Native rerun gate: blocked_until_new_native_target_signal
-Repeat blocked native attempts: false
-Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
+Native rerun gate: native_target_signal_available
+Repeat blocked native attempts: true
+Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
 Acceptable new native target signals:
 - An adb device reports state=device and can launch the app UI.
 - The host exposes /dev/kvm and emulator -accel-check succeeds.
@@ -534,10 +534,10 @@ CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export np
 
 ## Fixture Staging
 
-Fixture staging status: blocked
-Fixture staging result: no_adb_device_online_for_native_fixture_staging
+Fixture staging status: staged
+Fixture staging result: native_fixtures_staged_to_device
 Device fixture directory: /sdcard/Download/bead-count-test-fixtures
-Fixtures ready on device: no
+Fixtures ready on device: yes
 
 ### native-pattern-generated-grid
 

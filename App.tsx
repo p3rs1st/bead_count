@@ -40,6 +40,7 @@ type BrowserFile = {
 };
 type PickedAsset = {
   uri?: string;
+  base64?: string | null;
   fileName?: string | null;
 };
 type BatchPreview = {
@@ -3226,6 +3227,7 @@ export default function App() {
       let imageUri = '';
       let assetFileName = '';
       let recognitionBase64 = '';
+      let recognitionImageUri = '';
       if (isWeb) {
         const browserFile = await pickBrowserFileAsBase64('image/*');
         if (!browserFile) {
@@ -3247,6 +3249,7 @@ export default function App() {
         const result = await ImagePicker.launchImageLibraryAsync({
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: false,
+          base64: true,
           quality: 1,
         });
         if (result.canceled) {
@@ -3261,6 +3264,8 @@ export default function App() {
         const { copyPatternImage } = await loadPatternStorageTools();
         const ext = extensionFromFileName(asset.uri, 'jpg');
         imageUri = await copyPatternImage(asset.uri, ext);
+        recognitionBase64 = asset.base64 ?? '';
+        recognitionImageUri = asset.uri;
         assetFileName = asset.fileName ?? '';
       }
       const accountId = state?.activeAccountId;
@@ -3297,7 +3302,7 @@ export default function App() {
       const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
       const recognition = recognitionBase64
         ? await recognizePatternImageBase64(recognitionBase64)
-        : await recognizePatternImage(imageUri);
+        : await recognizePatternImage(recognitionImageUri || imageUri);
       const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
       const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();

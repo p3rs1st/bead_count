@@ -6521,7 +6521,14 @@ const nativeManualSessionPreflightReport = JSON.parse(
     stderrTail: string[];
     devices: Array<{ serial: string; state: string; raw: string }>;
     onlineDeviceCount: number;
+    reportOnlineDeviceCounts: {
+      fixtureStaging: number;
+      appLaunchPrep: number;
+      deviceEvidence: number;
+      nextActions: number;
+    };
     reportCountsAligned: boolean;
+    currentTargetStillAvailable: boolean;
   };
   gates: {
     sessionExecutionGate: string;
@@ -14189,10 +14196,13 @@ assertSourceSnapshotsCurrent(
 assert.equal(nativeManualSessionPreflightReport.passed, true, "native manual session preflight report must pass");
 assert.equal(
   nativeManualSessionPreflightReport.status,
-  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts &&
+    nativeDeviceEvidenceReport.status === "evidence_collected"
     ? "ready_for_native_manual_capture"
-    : "blocked_no_adb_device",
-  "native manual session preflight status must mirror current target availability",
+    : nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+      ? "device_connected_prepare_required"
+      : "blocked_no_adb_device",
+  "native manual session preflight status must mirror current target availability and preparation state",
 );
 assert(
   nativeDeviceEvidenceReport.status === "blocked" || nativeDeviceEvidenceReport.status === "evidence_collected",
@@ -14210,7 +14220,13 @@ assert.equal(
   nativeUnblockerReport.adb.onlineDeviceCount,
   "native manual session preflight adb online count must mirror native unblocker",
 );
-assert.equal(nativeManualSessionPreflightReport.adb.reportCountsAligned, true, "native manual session preflight adb count must match dependency reports");
+assert(
+  nativeManualSessionPreflightReport.adb.reportCountsAligned ||
+    (nativeManualSessionPreflightReport.status === "device_connected_prepare_required" &&
+      nativeManualSessionPreflightReport.adb.currentTargetStillAvailable &&
+      nativeDeviceEvidenceReport.status === "blocked"),
+  "native manual session preflight adb count must match dependency reports or expose the connected-target prepare-required state",
+);
 assert.deepEqual(
   {
     command: nativeManualSessionPreflightReport.adb.command,
@@ -23401,10 +23417,13 @@ assert.equal(
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.status,
-  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts &&
+    nativeDeviceEvidenceReport.status === "evidence_collected"
     ? "ready_for_native_manual_capture"
-    : "blocked_no_adb_device",
-  "native manual session preflight gate audit status must mirror current target availability",
+    : nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+      ? "device_connected_prepare_required"
+      : "blocked_no_adb_device",
+  "native manual session preflight gate audit status must mirror current target availability and preparation state",
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.gateClosed,
