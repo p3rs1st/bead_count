@@ -281,6 +281,7 @@ const caseGaps = requiredCases.map((manualCase) => {
         ? "stale_app_source_evidence_needs_recapture"
         : "needs_manual_observations_and_candidate_apply";
   const nextCaptureCommand = firstMissingCaptureCommand(draftResult);
+  const notesTemplate = caseEvidenceCaptureReport.notesTemplates[manualCase.id];
   assert(nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} next capture command must target the case`);
 
   return {
@@ -306,9 +307,12 @@ const caseGaps = requiredCases.map((manualCase) => {
     missingExpectedResults,
     missingRequiredOutcomeNotes,
     nextCaptureCommand,
-    notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
+    notesTemplate,
     resultDraftStatus: draftResult.status,
     readyForResultEntry,
+    candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateBlockedWhileCaseReports: readyForResultEntry,
+    candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and manual observations for ${notesTemplate} are complete.`,
   };
 });
 

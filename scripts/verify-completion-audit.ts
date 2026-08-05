@@ -6075,6 +6075,9 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     notesTemplate: string;
     resultDraftStatus: string;
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
   }>;
   resultEntryCompletionBoundary: CompletionBoundary;
   nextCommands: string[];
@@ -12150,6 +12153,23 @@ for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
     `${caseGap.id} evidence gap missing evidence count changed unexpectedly`,
   );
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} evidence gap draft status must remain pending`);
+  assert.equal(
+    caseGap.candidateCheckStatus,
+    "blocked_missing_evidence_files",
+    `${caseGap.id} evidence gap candidate checks must remain blocked until native/manual evidence is complete`,
+  );
+  assert.equal(
+    caseGap.candidateBlockedWhileCaseReports,
+    caseGap.readyForResultEntry,
+    `${caseGap.id} evidence gap candidate checks must expose the current readiness blocker`,
+  );
+  assert(
+    caseGap.candidateCheckBlockedReason.includes(caseGap.id) &&
+      caseGap.candidateCheckBlockedReason.includes(caseGap.notesTemplate) &&
+      /capture artifact/.test(caseGap.candidateCheckBlockedReason) &&
+      /manual observations/.test(caseGap.candidateCheckBlockedReason),
+    `${caseGap.id} evidence gap candidate check blocked reason must name the case, notes template, capture artifacts, and manual observations`,
+  );
   assert(
     caseGap.nextCaptureCommand.includes(`CASE_ID=${caseGap.id}`) &&
       caseGap.nextCaptureCommand.includes("npm run test:native-case-evidence"),
