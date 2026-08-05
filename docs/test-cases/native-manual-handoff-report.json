@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T12:15:07.615Z",
+  "generatedAt": "2026-08-05T12:30:19.400Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "d37f60a7b79fe5b1399b4e29387bcdff4731ca8b286cf7369c01d65538360850"
+      "sha256": "3fe1b445e4274d4c062bd1f7d6a95f94ece19c4a8c6708479c35369e58605d17"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "04c7e1eaa362facef7bb942c4a7889d3fd31d4ef1a46726b8bcc26a842ec9e23"
+      "sha256": "393432e6c828c5df71ad97c7b535db201bba7fae54a989bdd9117ab3a5b39aa8"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "70e86f6474e64b8d6d210cb74dc67912a7aa3f123268fd12647c0033dc8a5cf8"
+      "sha256": "ea3a04b3aacbe7878a9de977fd09f67347bb3783c9697f741155229fa1c03f54"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "343a11d4abe973fc4b4cf65b01052074ec83e7b477bad4f044d92318d949484b"
+      "sha256": "bc407ab018a470fab36c66f93b149b9e1e744a61114e5abd4eca7e021a4a28ea"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "fb507af76dfe53bdecde60ef2bc8799ddac18be8cd578c91b3009af40a3d3d27"
+      "sha256": "9b0b07bfdc7323d8a9dfd76915591b7f6adf26f3b7aac3c2be40ff875b273389"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "3d10cfec3df554c6026cb210380b50c74d948c5db2635887cdde0024654ecfc3"
+      "sha256": "2df44d6015a968e0d3520be93b89885215cd919cb42e7b85c0612f1f4a55839c"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2631,6 +2631,74 @@
     "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
     "candidateCheckStatus": "blocked_missing_evidence_files",
     "candidateCheckBlockedReason": "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    "sessionPreflightCandidateCheckStatus": "blocked_missing_evidence_files",
+    "sessionPreflightCaseReadinessBlockerCount": 8,
+    "sessionPreflightCaseReadinessBlockers": [
+      {
+        "id": "native-pattern-generated-grid",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
+      },
+      {
+        "id": "native-pattern-downloaded-webp",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
+      },
+      {
+        "id": "native-excel-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
+      },
+      {
+        "id": "native-backup-import",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
+      },
+      {
+        "id": "native-export-share-sheets",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
+      },
+      {
+        "id": "native-runtime-responsiveness",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
+      },
+      {
+        "id": "native-zoom-gesture",
+        "readyForResultEntry": "missing_evidence_files",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt"
+      },
+      {
+        "id": "human-visual-review",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt"
+      }
+    ],
     "requiredFieldsToUpdate": [
       "status",
       "completionBlockersCoveredWhenPassed",

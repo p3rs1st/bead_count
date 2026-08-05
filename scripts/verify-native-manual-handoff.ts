@@ -654,6 +654,19 @@ const sessionPreflightReport = readJson<{
     captureManifestInvalidArtifactCount?: number;
     defaultCandidateExists: boolean;
   };
+  resultCandidateSafety: {
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+    caseReadinessBlockerCount: number;
+    caseReadinessBlockers: Array<{
+      id: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      candidateCheckBlockedReason: string;
+      canonicalNotesFile: string;
+    }>;
+  };
 }>("docs/test-cases/native-manual-session-preflight-report.json");
 const draft = readJson<{
   schemaVersion: number;
@@ -1556,6 +1569,28 @@ assert.equal(
   "blocked_missing_evidence_files",
   "result-entry checklist must label candidate checks blocked while evidence files are missing",
 );
+assert.equal(
+  sessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
+  resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
+  "native manual handoff must keep preflight candidate check status aligned with result-entry checklist",
+);
+assert.equal(
+  sessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
+  REQUIRED_CASE_IDS.length,
+  "native manual handoff preflight candidate blocker count must cover every required case",
+);
+assert.deepEqual(
+  sessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
+  resultEntryChecklistReport.cases.map((manualCase) => ({
+    id: manualCase.id,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: manualCase.readyForResultEntry,
+    candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+  })),
+  "native manual handoff must mirror preflight per-case candidate blockers from the result-entry checklist",
+);
 assert(
   /capture artifact/.test(resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason) &&
     /canonical notes/.test(resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason),
@@ -2408,6 +2443,9 @@ const report = {
     suggestedCandidateFile: resultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
     candidateCheckStatus: resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
     candidateCheckBlockedReason: resultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
+    sessionPreflightCandidateCheckStatus: sessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
+    sessionPreflightCaseReadinessBlockerCount: sessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
+    sessionPreflightCaseReadinessBlockers: sessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
     requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: resultEntryChecklistReport.completionBlockerCoverage,
     completionBoundary: resultEntryChecklistReport.completionBoundary,
@@ -2596,10 +2634,23 @@ const handoffMarkdown = [
   `- Result-entry checklist: \`${report.resultEntryChecklist.command}\` -> \`${report.resultEntryChecklist.file}\``,
   `- Suggested candidate file: \`${report.resultEntryChecklist.suggestedCandidateFile}\``,
   `- Candidate check status now: ${report.resultEntryChecklist.candidateCheckStatus}`,
+  `- Session preflight candidate check status: ${report.resultEntryChecklist.sessionPreflightCandidateCheckStatus}`,
+  `- Session preflight case readiness blocker count: ${report.resultEntryChecklist.sessionPreflightCaseReadinessBlockerCount}`,
   `- Candidate blocked reason: ${report.resultEntryChecklist.candidateCheckBlockedReason}`,
   `- Candidate init report: \`${report.apply.candidateInitReport}\``,
   `- Readiness report: \`${report.apply.readinessReport}\``,
   `- Apply report: \`${report.apply.file}\``,
+  "",
+  formatMarkdownTableRow(["Case", "Ready For Result Entry", "Candidate Blocked While Case Reports", "Canonical Notes"]),
+  formatMarkdownTableRow(["---", "---", "---", "---"]),
+  ...report.resultEntryChecklist.sessionPreflightCaseReadinessBlockers.map((manualCase) =>
+    formatMarkdownTableRow([
+      manualCase.id,
+      manualCase.readyForResultEntry,
+      manualCase.candidateBlockedWhileCaseReports,
+      `\`${manualCase.canonicalNotesFile}\``,
+    ]),
+  ),
   "",
   "## Case Handoff",
   "",
@@ -2678,6 +2729,18 @@ assert(
 assert(
   report.caseHandoff.every((manualCase) => handoffMarkdown.includes(manualCase.id) && handoffMarkdown.includes(manualCase.captureCommand)),
   "native manual handoff markdown must include every required case and first capture command",
+);
+assert(
+  handoffMarkdown.includes("Session preflight case readiness blocker count") &&
+    report.resultEntryChecklist.sessionPreflightCaseReadinessBlockers.every((manualCase) =>
+      [
+        manualCase.id,
+        manualCase.readyForResultEntry,
+        manualCase.candidateBlockedWhileCaseReports,
+        manualCase.canonicalNotesFile,
+      ].every((value) => handoffMarkdown.includes(value)),
+    ),
+  "native manual handoff markdown must include every preflight case readiness blocker",
 );
 assert(
   [

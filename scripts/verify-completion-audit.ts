@@ -5924,6 +5924,16 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     suggestedCandidateFile: string;
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
+    sessionPreflightCandidateCheckStatus: string;
+    sessionPreflightCaseReadinessBlockerCount: number;
+    sessionPreflightCaseReadinessBlockers: Array<{
+      id: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      candidateCheckBlockedReason: string;
+      canonicalNotesFile: string;
+    }>;
     requiredFieldsToUpdate: string[];
     completionBlockerCoverage: Array<{
       requirement: string;
@@ -19180,12 +19190,28 @@ assert.deepEqual(
     suggestedCandidateFile: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
     candidateCheckStatus: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckStatus,
     candidateCheckBlockedReason: nativeManualResultEntryChecklistReport.candidateFlow.candidateCheckBlockedReason,
+    sessionPreflightCandidateCheckStatus: nativeManualSessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
+    sessionPreflightCaseReadinessBlockerCount:
+      nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
+    sessionPreflightCaseReadinessBlockers: nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
     requiredFieldsToUpdate: nativeManualResultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: nativeManualResultEntryChecklistReport.completionBlockerCoverage,
     completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     manualCasesStillRequired: nativeManualResultEntryChecklistReport.summary.manualCasesStillRequired,
   },
   "native manual handoff must expose result-entry checklist artifacts and summary",
+);
+assert(
+  nativeManualHandoffMarkdown.includes("Session preflight case readiness blocker count") &&
+    nativeManualHandoffReport.resultEntryChecklist.sessionPreflightCaseReadinessBlockers.every((manualCase) =>
+      [
+        manualCase.id,
+        manualCase.readyForResultEntry,
+        manualCase.candidateBlockedWhileCaseReports,
+        manualCase.canonicalNotesFile,
+      ].every((value) => nativeManualHandoffMarkdown.includes(value)),
+    ),
+  "native manual handoff markdown must include every preflight case readiness blocker",
 );
 assert.deepEqual(
   nativeManualHandoffReport.resultEntryChecklist.completionBlockerCoverage,
