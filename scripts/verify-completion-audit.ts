@@ -11187,6 +11187,10 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
     `${templateCase.id} native notes template must include candidate check status`,
   );
   assert(
+    templateText.includes(`- Candidate checks blocked while case reports: ${queueCase.readyForResultEntry}`),
+    `${templateCase.id} native notes template must include the readiness status that blocks candidate checks`,
+  );
+  assert(
     templateText.includes(`- Candidate blocked reason: ${expectedCandidateBlockedReason}`),
     `${templateCase.id} native notes template must include candidate blocked reason`,
   );

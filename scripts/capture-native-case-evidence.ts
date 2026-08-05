@@ -472,6 +472,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     `- Live results target: ${resultEntry.liveResultFile}`,
     `- Ready for result entry: ${readyForResultEntry}`,
     "- Candidate checks: blocked_missing_evidence_files",
+    `- Candidate checks blocked while case reports: ${readyForResultEntry}`,
     `- Candidate blocked reason: ${candidateBlockedReason}`,
     `- Candidate initialization command: ${resultEntry.initializationCommand}`,
     `- Candidate readiness command: ${resultEntry.readinessCommand}`,

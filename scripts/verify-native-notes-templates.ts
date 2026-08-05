@@ -434,6 +434,10 @@ const caseResults = requiredCases.map((manualCase) => {
     `${manualCase.id} result guidance must include blocked candidate check status`,
   );
   assert(
+    templateText.includes(`- Candidate checks blocked while case reports: ${queueCase.readyForResultEntry}`),
+    `${manualCase.id} result guidance must include the readiness status that blocks candidate checks`,
+  );
+  assert(
     templateText.includes(`- Candidate blocked reason: ${candidateCheckBlockedReason}`),
     `${manualCase.id} result guidance must include blocked candidate reason`,
   );
