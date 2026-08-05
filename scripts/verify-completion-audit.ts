@@ -22085,6 +22085,11 @@ type CompletionBlocker = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type NativeManualCaseReadinessBlocker = Pick<
+  NativeManualNextCaseAction,
+  "id" | "readyForResultEntry" | "candidateCheckStatus" | "candidateBlockedWhileCaseReports" | "candidateCheckBlockedReason"
+>;
+
 type NativeManualBlockerCoverageAuditItem = {
   requirement: string;
   status: ChecklistItem["status"];
@@ -22098,6 +22103,7 @@ type NativeManualBlockerCoverageAuditItem = {
   nextCaptureCommands: string[];
   candidateReadinessCommands: string[];
   candidateApplyCommands: string[];
+  caseReadinessBlockers: NativeManualCaseReadinessBlocker[];
   mirrorsResultEntryChecklist: boolean;
   mirrorsHandoff: boolean;
 };
@@ -22120,6 +22126,7 @@ type NativeManualBlockerClosureAuditItem = {
   canonicalNotesFiles: string[];
   candidateReadinessCommands: string[];
   candidateApplyCommands: string[];
+  caseReadinessBlockers: NativeManualCaseReadinessBlocker[];
   closureGates: {
     resultEntryReady: boolean;
     captureArtifactsReady: boolean;
@@ -22166,6 +22173,7 @@ type NativeManualCompletionBlockerGateMatrix = {
     openGates: string[];
     blockingSignals: string[];
     nativeCaseIds: string[];
+    caseReadinessBlockers: NativeManualCaseReadinessBlocker[];
   }>;
 };
 
@@ -22526,6 +22534,11 @@ const nativeManualBlockerCoverageAudit: NativeManualBlockerCoverageAuditItem[] =
     resultEntryCoverage.caseCount,
     `${blocker.requirement} result-entry coverage ready and blocked counts must partition cases`,
   );
+  assert.deepEqual(
+    nextActions.map((manualCase) => manualCase.id),
+    nativeCaseIds,
+    `${blocker.requirement} blocker case readiness blockers must preserve native case order`,
+  );
   return {
     requirement: blocker.requirement,
     status: blocker.status,
@@ -22539,6 +22552,13 @@ const nativeManualBlockerCoverageAudit: NativeManualBlockerCoverageAuditItem[] =
     nextCaptureCommands: resultEntryCoverage.nextCaptureCommands,
     candidateReadinessCommands: resultEntryCoverage.candidateReadinessCommands,
     candidateApplyCommands: resultEntryCoverage.candidateApplyCommands,
+    caseReadinessBlockers: nextActions.map((action) => ({
+      id: action.id,
+      readyForResultEntry: action.readyForResultEntry,
+      candidateCheckStatus: action.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: action.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: action.candidateCheckBlockedReason,
+    })),
     mirrorsResultEntryChecklist: true,
     mirrorsHandoff: true,
   };
@@ -24168,6 +24188,7 @@ const nativeManualBlockerClosureAuditItems: NativeManualBlockerClosureAuditItem[
       canonicalNotesFiles: readinessCases.map((manualCase) => manualCase.canonicalNotesFile),
       candidateReadinessCommands: coverage.candidateReadinessCommands,
       candidateApplyCommands: coverage.candidateApplyCommands,
+      caseReadinessBlockers: coverage.caseReadinessBlockers,
       closureGates,
       blockingSignals,
       mirrorsBlockerCoverage: true,
@@ -24261,6 +24282,11 @@ for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
     coverage.candidateApplyCommands,
     `${closureItem.requirement} closure apply commands mismatch`,
   );
+  assert.deepEqual(
+    closureItem.caseReadinessBlockers,
+    coverage.caseReadinessBlockers,
+    `${closureItem.requirement} closure case readiness blockers must mirror blocker coverage`,
+  );
   assert.equal(closureItem.gateClosed, true, `${closureItem.requirement} closure gate must remain closed`);
   assert.equal(
     closureItem.closureGates.sessionPreflightReady,
@@ -24320,6 +24346,7 @@ const nativeManualCompletionBlockerGateMatrix: NativeManualCompletionBlockerGate
     openGates: nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === true),
     blockingSignals: blocker.blockingSignals,
     nativeCaseIds: blocker.nativeCaseIds,
+    caseReadinessBlockers: blocker.caseReadinessBlockers,
   })),
 };
 assert.deepEqual(
@@ -24360,6 +24387,11 @@ for (const row of nativeManualCompletionBlockerGateMatrix.rows) {
   assert(closureItem, `${row.requirement} gate matrix references unknown closure item`);
   assert.deepEqual(row.blockingSignals, closureItem.blockingSignals, `${row.requirement} gate matrix signals mismatch`);
   assert.deepEqual(row.nativeCaseIds, closureItem.nativeCaseIds, `${row.requirement} gate matrix case ids mismatch`);
+  assert.deepEqual(
+    row.caseReadinessBlockers,
+    closureItem.caseReadinessBlockers,
+    `${row.requirement} gate matrix case readiness blockers mismatch`,
+  );
   assert.deepEqual(
     row.closedGates,
     nativeManualClosureGateNames.filter((gateName) => closureItem.closureGates[gateName] === false),
