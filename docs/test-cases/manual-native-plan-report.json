@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T05:13:33.805Z",
+  "generatedAt": "2026-08-05T06:13:29.462Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -22,13 +22,13 @@
       "sha256": "bf0818514d005051c698ac4270b86b076f8d9b9680296878fd9ee6da555b4dc9"
     },
     {
-      "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "7905e971e7d3cd8676f0f8fc3818a9b877b9758f738e93303ee3338ed0b3a96d"
+      "file": "docs/test-cases/manual-native-results.template.json",
+      "sha256": "bf0818514d005051c698ac4270b86b076f8d9b9680296878fd9ee6da555b4dc9"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+    "value": "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e",
     "files": [
       "App.tsx",
       "app.json",
@@ -43,8 +43,8 @@
       "src/lib/types.ts"
     ]
   },
-  "resultSource": "docs/test-cases/manual-native-results.json",
-  "resultKind": "actual-results",
+  "resultSource": "docs/test-cases/manual-native-results.template.json",
+  "resultKind": "override-results",
   "manualCompletionAchieved": false,
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
@@ -88,21 +88,21 @@
     ]
   },
   "results": {
-    "file": "docs/test-cases/manual-native-results.json",
-    "overallStatus": "blocked",
-    "passed": 4,
-    "pending": 0,
-    "blocked": 4,
+    "file": "docs/test-cases/manual-native-results.template.json",
+    "overallStatus": "pending",
+    "passed": 0,
+    "pending": 8,
+    "blocked": 0,
     "failed": 0,
     "evidenceCounts": {
-      "native-pattern-generated-grid": 30,
-      "native-pattern-downloaded-webp": 34,
-      "native-excel-import": 35,
-      "native-backup-import": 70,
-      "native-export-share-sheets": 30,
-      "native-runtime-responsiveness": 46,
-      "native-zoom-gesture": 30,
-      "human-visual-review": 29
+      "native-pattern-generated-grid": 0,
+      "native-pattern-downloaded-webp": 0,
+      "native-excel-import": 0,
+      "native-backup-import": 0,
+      "native-export-share-sheets": 0,
+      "native-runtime-responsiveness": 0,
+      "native-zoom-gesture": 0,
+      "human-visual-review": 0
     },
     "requiredEvidenceChecklistIds": {
       "native-pattern-generated-grid": [
@@ -359,7 +359,14 @@
       ]
     },
     "completionBlockersCoveredWhenPassed": {
-      "native-pattern-generated-grid": [],
+      "native-pattern-generated-grid": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "导入拼豆图纸并自动识别数量",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "native-pattern-downloaded-webp": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "导入拼豆图纸并自动识别数量",
@@ -383,7 +390,14 @@
         "测试所有 UI",
         "测试用例尽可能覆盖"
       ],
-      "native-export-share-sheets": [],
+      "native-export-share-sheets": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "支持导入导出账号内容",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
       "native-runtime-responsiveness": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "使用功能按钮时不能无提示卡住，长操作完成时提示",
@@ -392,8 +406,22 @@
         "测试所有 UI",
         "测试用例尽可能覆盖"
       ],
-      "native-zoom-gesture": [],
-      "human-visual-review": []
+      "native-zoom-gesture": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ],
+      "human-visual-review": [
+        "方便使用：常用流程可快捷完成且状态清晰",
+        "UI 符合现代审美且可读",
+        "多次测试并保证功能正确性",
+        "测试所有功能",
+        "测试所有 UI",
+        "测试用例尽可能覆盖"
+      ]
     },
     "expectedCompletionBlockersCoveredWhenPassed": {
       "native-pattern-generated-grid": [
@@ -464,154 +492,59 @@
   "blockers": [
     {
       "caseId": "native-pattern-generated-grid",
-      "status": "blocked",
-      "evidenceCount": 30,
-      "evidence": [
-        "docs/test-cases/native-readiness-report.json",
-        "docs/test-cases/native-unblocker-report.json",
-        "docs/test-cases/native-launch-attempt-report.json",
-        "docs/test-cases/native-direct-build-attempt-report.json",
-        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
-        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-app-related.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
-        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
-        "docs/test-cases/manual-native-plan.json",
-        "docs/test-cases/completion-audit-report.json",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt"
-      ],
-      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened. The direct APK build produced debug and release APKs. The debug APK became non-responsive before picker interaction. The release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker interaction. The smaller x86_64-only release APK registered with package manager, and direct am start reached ReactNativeJS main, but runtime services timed out before picker interaction. The optimized current-source x86_64 release APK built successfully after startup lazy-loading; a later headless retry installed and foregrounded MainActivity, but 100% janky frames and a follow-up adb-shell UI smoke hang meant picker interaction still did not run. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
+    },
+    {
+      "caseId": "native-pattern-downloaded-webp",
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
+    },
+    {
+      "caseId": "native-excel-import",
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
+    },
+    {
+      "caseId": "native-backup-import",
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
     },
     {
       "caseId": "native-export-share-sheets",
-      "status": "blocked",
-      "evidenceCount": 30,
-      "evidence": [
-        "docs/test-cases/native-readiness-report.json",
-        "docs/test-cases/native-unblocker-report.json",
-        "docs/test-cases/native-launch-attempt-report.json",
-        "docs/test-cases/native-direct-build-attempt-report.json",
-        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
-        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-app-related.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
-        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
-        "docs/test-cases/manual-native-plan.json",
-        "src/lib/files.ts",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt"
-      ],
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, and direct debug/release APK build/install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start still timed out before share-sheet actions could be triggered, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
+    },
+    {
+      "caseId": "native-runtime-responsiveness",
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
     },
     {
       "caseId": "native-zoom-gesture",
-      "status": "blocked",
-      "evidenceCount": 30,
-      "evidence": [
-        "docs/test-cases/native-readiness-report.json",
-        "docs/test-cases/native-unblocker-report.json",
-        "docs/test-cases/native-launch-attempt-report.json",
-        "docs/test-cases/native-direct-build-attempt-report.json",
-        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
-        "docs/test-cases/native-runtime/android-api35-launch-after-60s.png",
-        "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-release/android-api35-release-launch-after-45s.png",
-        "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-launch-after-45s.png",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-after-45s.png",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
-        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
-        "docs/test-cases/manual-native-plan.json",
-        "App.tsx",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt"
-      ],
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but the debug APK runtime became non-responsive, the release APK run was blocked by systemui ANR, the x86_64-only release run stayed behind launcher/SystemUI ANR, direct am start did not stay in a usable app foreground state before touch gesture behavior could be tested, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
     },
     {
       "caseId": "human-visual-review",
-      "status": "blocked",
-      "evidenceCount": 29,
-      "evidence": [
-        "docs/test-cases/visual-review-report.json",
-        "docs/test-cases/ui-artifact-report.json",
-        "docs/test-cases/native-readiness-report.json",
-        "docs/test-cases/native-unblocker-report.json",
-        "docs/test-cases/native-launch-attempt-report.json",
-        "docs/test-cases/native-direct-build-attempt-report.json",
-        "docs/test-cases/native-runtime/android-api35-launch.png",
-        "docs/test-cases/native-runtime/android-api35-launch-after-60s.png",
-        "docs/test-cases/native-runtime-release/android-api35-release-launch-after-45s.png",
-        "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-launch-after-45s.png",
-        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-after-45s.png",
-        "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
-        "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
-        "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
-        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
-        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
-        "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
-        "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt"
-      ],
-      "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 debug, release, x86_64-only release, and direct-start native launch screenshots were captured, but ANR dialogs and runtime-service timeouts blocked usable native interaction. The optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but 100% janky frames and the follow-up adb-shell UI smoke hang plus persisted-package FallbackHome screenshot still blocked usable native screens, so final human visual review cannot be completed until stable native execution is available. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
+      "status": "pending",
+      "evidenceCount": 0,
+      "evidence": [],
+      "observations": "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results."
     }
   ],
   "limitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked."

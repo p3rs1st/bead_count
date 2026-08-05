@@ -83,6 +83,12 @@ const checks = [
     pass: /const ImagePicker = await loadImagePicker\(\)[\s\S]*?ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?const asset = firstPickedAsset\(result\.assets, '图纸导入'\)[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
   },
   {
+    name: "native JPEG recognition preserves original bytes",
+    file: "src/lib/patternRecognition.ts",
+    assertion: "Native URI recognition tries direct JPEG decode before falling back to ImageManipulator normalization",
+    pass: /let sourceBase64 = await readFileAsBase64\(uri\)[\s\S]*?try \{[\s\S]*?sourceImage = decodeJpegPixels\(sourceBase64\)[\s\S]*?\} catch \{[\s\S]*?manipulateAsync\([\s\S]*?format: SaveFormat\.JPEG[\s\S]*?sourceImage = decodeJpegPixels\(sourceBase64\)/.test(readSource("src/lib/patternRecognition.ts")),
+  },
+  {
     name: "web pattern import bypasses Expo image picker",
     file: "App.tsx",
     assertion: "Web pattern import reads browser images and recognizes JPEG base64",

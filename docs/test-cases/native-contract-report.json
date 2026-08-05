@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T04:02:41.797Z",
+  "generatedAt": "2026-08-05T06:09:07.253Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-contracts.ts",
-      "sha256": "fefc27aa88d2b709b93438a275596168f91a07580952b879eaf0d6e5d8a1eed1"
+      "sha256": "6b9d126ae953bd9da1d979f21c68a75707a9eaa582f72a514db44a5bbfa83901"
     },
     {
       "file": "App.tsx",
@@ -26,7 +26,7 @@
       "sha256": "09c7fd85e59696b4b257ef1bfd7669faac46e2acdeb961b4da3e450f3c361855"
     }
   ],
-  "checkedCount": 14,
+  "checkedCount": 15,
   "checks": [
     {
       "name": "startup defers file and recognition tools",
@@ -56,6 +56,12 @@
       "name": "native pattern import uses ImagePicker",
       "file": "App.tsx",
       "assertion": "Pattern import lazy-loads ImagePicker for native devices and validates the returned image asset before copying",
+      "pass": true
+    },
+    {
+      "name": "native JPEG recognition preserves original bytes",
+      "file": "src/lib/patternRecognition.ts",
+      "assertion": "Native URI recognition tries direct JPEG decode before falling back to ImageManipulator normalization",
       "pass": true
     },
     {

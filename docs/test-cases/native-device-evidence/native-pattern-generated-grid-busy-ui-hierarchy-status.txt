@@ -1,17 +1,17 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.17:45543 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 pull /sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.17:45543 pull /sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=21311
-outputSha256=b89c26401ce3afa0d1f8c741a84eb01e5544349515ce384adecc0679d24a81e1
+outputBytes=23376
+outputSha256=3258d1706fa1bb1cd526c15cdd71ff4205c50a3b070ab7ad41eef4718d4d5ada
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21311 bytes in 0.097s)
+/sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml: 1 file pulled, 0 skipped. 0.3 MB/s (23376 bytes in 0.080s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-pattern-generated-grid-busy-ui.xml

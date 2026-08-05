@@ -112,7 +112,8 @@ const isTransparent = (pixel: Pixel) => pixel.a < 80;
 const isGridLine = (pixel: Pixel) => {
   const max = Math.max(pixel.r, pixel.g, pixel.b);
   const min = Math.min(pixel.r, pixel.g, pixel.b);
-  return max - min < 28 && pixel.r > 45 && pixel.r < 230;
+  const brightness = luminance(pixel);
+  return max - min < 36 && brightness > 24 && brightness < 244;
 };
 
 const isWhitePaper = (pixel: Pick<Pixel, "r" | "g" | "b">) => pixel.r > 246 && pixel.g > 246 && pixel.b > 246;
@@ -1509,19 +1510,27 @@ export const recognizePatternImageBase64 = async (
 
 export const recognizePatternImage = async (uri: string): Promise<PatternRecognitionResult> => {
   const { manipulateAsync, SaveFormat, readFileAsBase64 } = await loadExpoImageTools();
-  const normalizedSource = await manipulateAsync(
-    uri,
-    [],
-    { compress: 1, format: SaveFormat.JPEG, base64: true },
-  );
-  const sourceBase64 = normalizedSource.base64 ?? await readFileAsBase64(normalizedSource.uri);
-  const sourceImage = decodeJpegPixels(sourceBase64);
+  let sourceUri = uri;
+  let sourceBase64 = await readFileAsBase64(uri);
+  let sourceImage: ReturnType<typeof decodeJpegPixels>;
+  try {
+    sourceImage = decodeJpegPixels(sourceBase64);
+  } catch {
+    const normalizedSource = await manipulateAsync(
+      uri,
+      [],
+      { compress: 1, format: SaveFormat.JPEG, base64: true },
+    );
+    sourceUri = normalizedSource.uri;
+    sourceBase64 = normalizedSource.base64 ?? await readFileAsBase64(normalizedSource.uri);
+    sourceImage = decodeJpegPixels(sourceBase64);
+  }
   const normalizeForWidth = async (targetWidth: number) => {
     if (sourceImage.width <= targetWidth) {
       return sourceBase64;
     }
     const normalized = await manipulateAsync(
-      normalizedSource.uri,
+      sourceUri,
       [{ resize: { width: targetWidth } }],
       { compress: 1, format: SaveFormat.JPEG, base64: false },
     );
