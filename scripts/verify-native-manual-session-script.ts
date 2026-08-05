@@ -181,6 +181,13 @@ type ResultEntryChecklistReport = {
     queueArtifactEvidenceCount: number;
     canonicalNotesFile: string;
     notesTemplate: string;
+    notesCompletionGuardrail: {
+      templateFile: string;
+      canonicalNotesFile: string;
+      candidateEvidenceUsesCanonicalNotes: boolean;
+      candidateEvidenceUsesTemplate: boolean;
+      rule: string;
+    };
     nextCaptureCommand: string;
     candidateCheckStatus: string;
     candidateBlockedWhileCaseReports: string;
@@ -502,6 +509,28 @@ const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCas
   readinessCommand: manualCase.readinessCommand,
   applyCommand: manualCase.applyCommand,
 }));
+const notesCompletionGuardrailByCaseId = new Map(
+  resultEntryChecklistReport.cases.map((manualCase) => [manualCase.id, manualCase.notesCompletionGuardrail]),
+);
+const notesCompletionGuardrailFor = (caseId: string) => {
+  const guardrail = notesCompletionGuardrailByCaseId.get(caseId);
+  assert(guardrail, `${caseId} must have a notes completion guardrail`);
+  return guardrail;
+};
+assert(
+  resultEntryCaseSummaries.every(
+    (manualCase) => {
+      const guardrail = notesCompletionGuardrailFor(manualCase.id);
+      return (
+        guardrail.templateFile === manualCase.notesTemplate &&
+        guardrail.canonicalNotesFile === manualCase.canonicalNotesFile &&
+        guardrail.candidateEvidenceUsesCanonicalNotes === true &&
+        guardrail.candidateEvidenceUsesTemplate === false
+      );
+    },
+  ),
+  "session script result-entry handoff must carry canonical-notes guardrails from the checklist report",
+);
 assert.deepEqual(
   resultEntryCaseSummaries.map((manualCase) => manualCase.id),
   capturePhase.cases.map((manualCase) => manualCase.id),
@@ -798,25 +827,31 @@ const sessionLines = [
   "  echo \"Use the checklist while filling the completed candidate; it is not completion evidence.\"",
   "  echo",
   "  echo \"Result-entry case handoff:\"",
-  ...resultEntryCaseSummaries.flatMap((manualCase) => [
-    `  echo ${shellQuote(`  Case: ${manualCase.id}`)}`,
-    `  echo ${shellQuote(`    Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.join(", ")}`)}`,
-    `  echo ${shellQuote(`    Next capture: ${manualCase.nextCaptureCommand}`)}`,
-    `  echo ${shellQuote(`    Notes template: ${manualCase.notesTemplate}`)}`,
-    `  echo ${shellQuote(`    Canonical notes: ${manualCase.canonicalNotesFile}`)}`,
-    `  echo ${shellQuote(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`)}`,
-    `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
-    `  echo ${shellQuote(`    Candidate checks: ${manualCase.candidateCheckStatus}`)}`,
-    `  echo ${shellQuote(`    Candidate checks blocked while case reports: ${manualCase.candidateBlockedWhileCaseReports}`)}`,
-    `  echo ${shellQuote(`    Candidate blocked reason: ${manualCase.candidateCheckBlockedReason}`)}`,
-    `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
-    `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,
-    `  echo ${shellQuote(`    Missing capture artifacts: ${manualCase.captureManifestMissingArtifactCount}`)}`,
-    `  echo ${shellQuote(`    Invalid capture artifacts: ${manualCase.captureManifestInvalidArtifactCount}`)}`,
-    `  echo ${shellQuote(`    Candidate init: ${manualCase.initializationCommand}`)}`,
-    `  echo ${shellQuote(`    Candidate readiness: ${manualCase.readinessCommand}`)}`,
-    `  echo ${shellQuote(`    Candidate apply: ${manualCase.applyCommand}`)}`,
-  ]),
+  ...resultEntryCaseSummaries.flatMap((manualCase) => {
+    const guardrail = notesCompletionGuardrailFor(manualCase.id);
+    return [
+      `  echo ${shellQuote(`  Case: ${manualCase.id}`)}`,
+      `  echo ${shellQuote(`    Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.join(", ")}`)}`,
+      `  echo ${shellQuote(`    Next capture: ${manualCase.nextCaptureCommand}`)}`,
+      `  echo ${shellQuote(`    Notes template: ${manualCase.notesTemplate}`)}`,
+      `  echo ${shellQuote(`    Canonical notes: ${manualCase.canonicalNotesFile}`)}`,
+      `  echo ${shellQuote(`    Notes replacement rule: ${guardrail.rule}`)}`,
+      `  echo ${shellQuote(`    Candidate evidence uses canonical notes: ${guardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`)}`,
+      `  echo ${shellQuote(`    Candidate evidence uses notes template: ${guardrail.candidateEvidenceUsesTemplate ? "yes" : "no"}`)}`,
+      `  echo ${shellQuote(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`)}`,
+      `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
+      `  echo ${shellQuote(`    Candidate checks: ${manualCase.candidateCheckStatus}`)}`,
+      `  echo ${shellQuote(`    Candidate checks blocked while case reports: ${manualCase.candidateBlockedWhileCaseReports}`)}`,
+      `  echo ${shellQuote(`    Candidate blocked reason: ${manualCase.candidateCheckBlockedReason}`)}`,
+      `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
+      `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,
+      `  echo ${shellQuote(`    Missing capture artifacts: ${manualCase.captureManifestMissingArtifactCount}`)}`,
+      `  echo ${shellQuote(`    Invalid capture artifacts: ${manualCase.captureManifestInvalidArtifactCount}`)}`,
+      `  echo ${shellQuote(`    Candidate init: ${manualCase.initializationCommand}`)}`,
+      `  echo ${shellQuote(`    Candidate readiness: ${manualCase.readinessCommand}`)}`,
+      `  echo ${shellQuote(`    Candidate apply: ${manualCase.applyCommand}`)}`,
+    ];
+  }),
   "  echo",
   "  echo \"Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.\"",
   `  echo ${shellQuote(`Capture filter consistency rule: ${captureFilterConsistency.rule}`)}`,
@@ -982,18 +1017,29 @@ assert(
     dryRun.stdout.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
     dryRun.stdout.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
     resultEntryCaseSummaries.every(
-      (manualCase) =>
-        dryRun.stdout.includes(`  Case: ${manualCase.id}`) &&
-        dryRun.stdout.includes(
-          `    Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.join(", ")}`,
-        ) &&
-        dryRun.stdout.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
-        dryRun.stdout.includes(`    Notes template: ${manualCase.notesTemplate}`) &&
-        dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
-        dryRun.stdout.includes(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`) &&
-        dryRun.stdout.includes(`    Candidate init: ${manualCase.initializationCommand}`) &&
-        dryRun.stdout.includes(`    Candidate readiness: ${manualCase.readinessCommand}`) &&
-        dryRun.stdout.includes(`    Candidate apply: ${manualCase.applyCommand}`),
+      (manualCase) => {
+        const guardrail = notesCompletionGuardrailFor(manualCase.id);
+        return (
+          dryRun.stdout.includes(`  Case: ${manualCase.id}`) &&
+          dryRun.stdout.includes(
+            `    Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.join(", ")}`,
+          ) &&
+          dryRun.stdout.includes(`    Next capture: ${manualCase.nextCaptureCommand}`) &&
+          dryRun.stdout.includes(`    Notes template: ${manualCase.notesTemplate}`) &&
+          dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
+          dryRun.stdout.includes(`    Notes replacement rule: ${guardrail.rule}`) &&
+          dryRun.stdout.includes(
+            `    Candidate evidence uses canonical notes: ${guardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`,
+          ) &&
+          dryRun.stdout.includes(
+            `    Candidate evidence uses notes template: ${guardrail.candidateEvidenceUsesTemplate ? "yes" : "no"}`,
+          ) &&
+          dryRun.stdout.includes(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`) &&
+          dryRun.stdout.includes(`    Candidate init: ${manualCase.initializationCommand}`) &&
+          dryRun.stdout.includes(`    Candidate readiness: ${manualCase.readinessCommand}`) &&
+          dryRun.stdout.includes(`    Candidate apply: ${manualCase.applyCommand}`)
+        );
+      },
     ) &&
     dryRun.stdout.includes("CAPTURE_CASE_ID") &&
     dryRun.stdout.includes(`Capture filter consistency rule: ${captureFilterConsistency.rule}`) &&

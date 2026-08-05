@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T19:21:42.174Z",
+  "generatedAt": "2026-08-05T19:36:23.157Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "27f1fdbf770071c37be4f7154cba7f3b88dc8cb02a62cf8c7875888943337415"
+      "sha256": "95a0f4001b921bc6ad2c39d590218c6ba0c7aa005ba0606628d4bea6171aeaa7"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "2336d72210875c0a617640206df02d06e5abd239c05d7b245bdad72b24361056"
+      "sha256": "89c08a5510b2188e4218dd4da04822e19d37c3a9e98f090b0fc9d46d1484bcae"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "2d4aff0a9b4c558cdf25a81d55205feb0d92fb838eb8dd7a70a2185a86721c57"
+      "sha256": "a6ee168f5aed627d768d8aaf26bea9a833598f5d6bfc354651a6970d1b916ad2"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "ec5c6b8348b4f4eaf39fa3fc8ad2c89cfd0ffbdcdd3d28f0cb51c3866d4cacef"
+      "sha256": "a9fa814f00fbea69009dbee491c592a83358acbbd7dd4836b9ca302a279b1bde"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "4724acd1ac71edb1d053e130ae1f5b6488d48991614fea639a65e8b9dbf42ab8"
+      "sha256": "46334bf99cb4b5b8b36780511a99a526b88d977a8d4e2471a66eb2b008901a0a"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "4375eab3a027253feb56b4e5adafce0f80f98607517d1f4ae07a799e09e37fcb",
-    "lineCount": 452,
+    "sha256": "c3dd4f9bb57c166f67c6605735f395d3623a5965cbb6eb219ae21f1df10c44a2",
+    "lineCount": 476,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -481,6 +481,9 @@
     "    Next capture: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -498,6 +501,9 @@
     "    Next capture: CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt to docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -515,6 +521,9 @@
     "    Next capture: CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -532,6 +541,9 @@
     "    Next capture: CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt to docs/test-cases/native-device-evidence/native-backup-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -549,6 +561,9 @@
     "    Next capture: CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt to docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -566,6 +581,9 @@
     "    Next capture: CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -583,6 +601,9 @@
     "    Next capture: CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: missing_evidence_files",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -600,6 +621,9 @@
     "    Next capture: CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
     "    Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
     "    Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+    "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+    "    Candidate evidence uses canonical notes: yes",
+    "    Candidate evidence uses notes template: no",
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
@@ -643,9 +667,6 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-        "    Result-entry status: missing_evidence_files",
-        "    Candidate checks: blocked_missing_evidence_files",
         "    Candidate checks blocked while case reports: missing_evidence_files",
         "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
         "    Evidence paths to list: 35",
@@ -660,6 +681,9 @@
         "    Next capture: CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "    Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
         "    Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "    Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+        "    Candidate evidence uses canonical notes: yes",
+        "    Candidate evidence uses notes template: no",
         "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "    Result-entry status: stale_app_source_evidence_needs_recapture",
         "    Candidate checks: blocked_missing_evidence_files",
