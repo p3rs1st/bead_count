@@ -17,6 +17,8 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-gate.md");
 const NATIVE_UNBLOCKER_REPORT_ARTIFACT = "docs/test-cases/native-unblocker-report.json";
 const NATIVE_TARGET_GATE_ARTIFACT = "docs/test-cases/native-target-gate.md";
+const NATIVE_READINESS_REPORT_ARTIFACT = "docs/test-cases/native-readiness-report.json";
+const NATIVE_MANUAL_HANDOFF_ARTIFACT = "docs/test-cases/native-manual-handoff.md";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
@@ -229,12 +231,16 @@ const report = {
   nextActions: localUnblockerAvailable
     ? [
         "Run the optimized Android APK or Expo app on the available native target.",
+        `Refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
+        `Refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Execute docs/test-cases/manual-native-plan.json.",
         "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json.",
       ]
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
+        `After a new native target signal, refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
+        `Then refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
         "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence.",
       ],
@@ -276,6 +282,11 @@ assert(
     ? /native\/manual capture sequence can be attempted/.test(report.rerunGate.reason)
     : /Do not repeat prior blocked/.test(report.rerunGate.reason),
   "native unblocker rerun gate must explain the current rerun boundary",
+);
+assert(
+  report.nextActions.some((action) => action.includes(NATIVE_READINESS_REPORT_ARTIFACT) && action.includes("nativeManualCaseNextSteps")) &&
+    report.nextActions.some((action) => action.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) && action.includes("Case Next Steps")),
+  "native unblocker next actions must point to the per-case native/manual command sources",
 );
 const nativeTargetGateMarkdown = [
   "# Native Target Gate",
@@ -321,10 +332,18 @@ const nativeTargetGateMarkdown = [
   "",
   formatMarkdownList(report.nextActions),
   "",
+  "## Per-Case Command Sources",
+  "",
+  `- Refresh \`npm run test:native-readiness\`, then use \`${NATIVE_READINESS_REPORT_ARTIFACT}\` field \`nativeManualCaseNextSteps.rows[*].nextCaptureCommand\`.`,
+  `- Refresh \`npm run test:native-manual-handoff\`, then use \`${NATIVE_MANUAL_HANDOFF_ARTIFACT}\` section \`Case Next Steps\`.`,
+  "- These command sources are execution aids only; they do not collect evidence until run against a real device or stable simulator.",
+  "",
   "## Verification Commands After A New Signal",
   "",
   formatMarkdownCommands([
     "npm run test:native-unblocker",
+    "npm run test:native-readiness",
+    "npm run test:native-manual-handoff",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
@@ -346,8 +365,9 @@ const nativeTargetGateMarkdown = [
 assert(
   nativeTargetGateMarkdown.includes("# Native Target Gate") &&
     nativeTargetGateMarkdown.includes("## Current Gate") &&
+    nativeTargetGateMarkdown.includes("## Per-Case Command Sources") &&
     nativeTargetGateMarkdown.includes("## Completion Boundary"),
-  "native target gate markdown must expose current gate and completion boundary sections",
+  "native target gate markdown must expose current gate, per-case command sources, and completion boundary sections",
 );
 assert(
   nativeTargetGateMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
@@ -358,6 +378,13 @@ assert(
 assert(
   report.rerunGate.acceptableNewSignals.every((signal) => nativeTargetGateMarkdown.includes(signal)),
   "native target gate markdown must include every acceptable new native target signal",
+);
+assert(
+  nativeTargetGateMarkdown.includes(NATIVE_READINESS_REPORT_ARTIFACT) &&
+    nativeTargetGateMarkdown.includes("nativeManualCaseNextSteps.rows[*].nextCaptureCommand") &&
+    nativeTargetGateMarkdown.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) &&
+    nativeTargetGateMarkdown.includes("Case Next Steps"),
+  "native target gate markdown must include per-case command source references",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
