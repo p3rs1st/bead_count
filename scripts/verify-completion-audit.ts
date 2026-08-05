@@ -13710,6 +13710,8 @@ assert(
     nativeManualCaptureCommandScript.includes("Capture provenance checklist") &&
     nativeManualCaptureCommandScript.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
     nativeManualCaptureCommandScript.includes("Candidate checks: blocked_missing_evidence_files") &&
+    nativeManualCaptureCommandScript.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
+    nativeManualCaptureCommandScript.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
     nativeManualCaptureCommandScript.includes("Evidence paths to list after capture:") &&
     nativeManualCaptureCommandScript.includes("Queue artifact paths expected from capture:") &&
     nativeManualCaptureCommandScript.includes("selected adb serial matches the device used for every artifact") &&
@@ -14203,6 +14205,8 @@ assert(
     nativeManualSessionScript.includes("Result-entry required evidence prompts") &&
     nativeManualSessionScript.includes("Result-entry required outcome notes") &&
     nativeManualSessionScript.includes("Result-entry missing capture artifacts") &&
+    nativeManualSessionScript.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
+    nativeManualSessionScript.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
     nativeManualSessionScript.includes("Connected-device quick start:") &&
     nativeManualSessionScript.includes("Connect a real Android device or stable simulator that can launch the app UI.") &&
     nativeManualSessionScript.includes("Rerun npm run test:native-manual-session-preflight after prepare.") &&

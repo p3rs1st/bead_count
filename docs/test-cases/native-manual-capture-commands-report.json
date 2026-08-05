@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T11:23:23.336Z",
+  "generatedAt": "2026-08-05T11:31:12.882Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "46e7c56402725d91fe4f3c25a7c48d71465540fd4b92c0955be8c4165559cb08"
+      "sha256": "60408ac6c1b5ab868fa501eeeca5bb3bfac7d72b314de9a5c0d8c9c8c6608080"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6cd3ac6d7f13d99102ad7233748cf6825879a071706364302a29e41f50f859d4"
+      "sha256": "8380b02dfaf30f7febef7b74bfe6968385195bf038d9b9638a42ff633d15fc88"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "e49c865a6df5630c16bf80f1e033b4cf7e42fd8b32819be80a1904037cec1a71"
+      "sha256": "8cfc03c23151c80634c80d8241a0dd140a703ff535f7e85d79c28f9e268aea28"
     }
   ],
   "manualPlanReport": {
@@ -65,8 +65,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "993bc4a7f6909540c6e38766b58a993d2504080952a3aba1cdac7b3ae32827fd",
-    "lineCount": 542,
+    "sha256": "3e5599452b31f3805d29c145af76549a2b701d52711f081ca5c455d75d65dff7",
+    "lineCount": 550,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -269,7 +269,7 @@
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
-        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "  Evidence paths to list after capture: 30",
         "  Queue artifact paths expected from capture: 21",
@@ -329,11 +329,11 @@
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
-        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
         "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "  Evidence paths to list after capture: 31",
         "  Queue artifact paths expected from capture: 24",
@@ -360,11 +360,11 @@
       "provenanceChecklistPrinted": true,
       "resultEntryGuidancePrinted": true,
       "stdoutTail": [
-        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
         "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "  Evidence paths to list after capture: 31",
         "  Queue artifact paths expected from capture: 24",

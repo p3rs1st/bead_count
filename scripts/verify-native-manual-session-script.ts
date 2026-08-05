@@ -727,6 +727,7 @@ const sessionLines = [
     `  echo ${shellQuote(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`)}`,
     `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
     `  echo ${shellQuote(`    Candidate checks: ${manualCase.candidateCheckStatus}`)}`,
+    `  echo ${shellQuote(`    Candidate checks blocked while case reports: ${manualCase.readyForResultEntry}`)}`,
     `  echo ${shellQuote(`    Candidate blocked reason: ${manualCase.candidateCheckBlockedReason}`)}`,
     `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
     `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,
@@ -881,6 +882,8 @@ assert(
     dryRun.stdout.includes("Result-entry required outcome notes: 44") &&
     dryRun.stdout.includes(`Result-entry missing capture artifacts: ${resultEntrySummary.captureManifestMissingArtifactCount}`) &&
     dryRun.stdout.includes(`Result-entry invalid capture artifacts: ${resultEntrySummary.captureManifestInvalidArtifactCount}`) &&
+    dryRun.stdout.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
+    dryRun.stdout.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
     resultEntryCaseSummaries.every(
       (manualCase) =>
         dryRun.stdout.includes(`  Case: ${manualCase.id}`) &&

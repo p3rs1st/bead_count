@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T11:23:29.099Z",
+  "generatedAt": "2026-08-05T11:31:18.656Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "bca3e31311d8781e687ddc1b41c2d5414851e52074bbcc0e63504496452f8e49"
+      "sha256": "525533234782ec6fe478d2533cb34a7550c516ec46d5f300c5f41f34b601b319"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "b6deb284e02a1530fc5124938e33bdd043ab377f12d036d05d426c64d504d483"
+      "sha256": "69e820037f9c8a674b0d79162047962bf40cdff90cb364420f05ceb392571409"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f357a336857d494dcf88d05ad88047a1ba77cc38f2dc36420678714414ecbcd4"
+      "sha256": "efa4ce713935f7029c7904b8cb2fd81b2e6ee3aa039bcaa49d619dccee93250c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a143c02e82f171b3c4938ddfc2290e80bd20f02d75d0573b50038519e6de1ce4"
+      "sha256": "53b0e6c201608e722e85de49e23346d7cb1ef4d9905dec1e81119a7eea4902d6"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "9624a9001f03e39a8ecae1aac801725daf1e6d4c6b23eb168c6754b9ee0013e6"
+      "sha256": "146464b456a3c6399bdbbf31f03b36b18e5f4913f61dd43d30142e77572ece02"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "9a587c18daa62a7afd9fda3b2de23cd4c50b74b42cb6f85face90b82376b6465",
-    "lineCount": 432,
+    "sha256": "b85025eaf85fa9298fbd097e862a2d1ef742a39655b6e14d98571daefc434ac1",
+    "lineCount": 440,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -452,6 +452,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
     "    Evidence paths to list: 21",
     "    Queue artifact paths expected: 14",
@@ -468,6 +469,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
     "    Evidence paths to list: 21",
     "    Queue artifact paths expected: 14",
@@ -484,6 +486,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
@@ -500,6 +503,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
     "    Evidence paths to list: 70",
     "    Queue artifact paths expected: 63",
@@ -516,6 +520,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
@@ -532,6 +537,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
     "    Evidence paths to list: 31",
     "    Queue artifact paths expected: 24",
@@ -548,6 +554,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: missing_evidence_files",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
@@ -564,6 +571,7 @@
     "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
     "    Result-entry status: stale_app_source_evidence_needs_recapture",
     "    Candidate checks: blocked_missing_evidence_files",
+    "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
     "    Evidence paths to list: 30",
     "    Queue artifact paths expected: 21",
@@ -596,8 +604,6 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "    Invalid capture artifacts: 3",
-        "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
         "  Case: native-zoom-gesture",
@@ -608,6 +614,7 @@
         "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "    Result-entry status: missing_evidence_files",
         "    Candidate checks: blocked_missing_evidence_files",
+        "    Candidate checks blocked while case reports: missing_evidence_files",
         "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
         "    Evidence paths to list: 35",
         "    Queue artifact paths expected: 28",
@@ -624,6 +631,7 @@
         "    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "    Result-entry status: stale_app_source_evidence_needs_recapture",
         "    Candidate checks: blocked_missing_evidence_files",
+        "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "    Evidence paths to list: 30",
         "    Queue artifact paths expected: 21",
@@ -651,11 +659,9 @@
       "name": "capture-dry-run",
       "exitCode": 0,
       "stdoutTail": [
-        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
-        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
-        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "  Evidence paths to list after capture: 31",
         "  Queue artifact paths expected from capture: 24",
@@ -671,6 +677,7 @@
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: missing_evidence_files",
         "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: missing_evidence_files",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
         "  Evidence paths to list after capture: 35",
         "  Queue artifact paths expected from capture: 28",
@@ -688,6 +695,7 @@
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
         "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "  Evidence paths to list after capture: 30",
         "  Queue artifact paths expected from capture: 21",

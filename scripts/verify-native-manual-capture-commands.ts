@@ -515,6 +515,7 @@ const scriptLines = [
       `echo "  Suggested completed candidate: ${guidance.suggestedCandidateFile}"`,
       `echo "  Result-entry status: ${guidance.readyForResultEntry}"`,
       `echo "  Candidate checks: ${guidance.candidateCheckStatus}"`,
+      `echo "  Candidate checks blocked while case reports: ${guidance.readyForResultEntry}"`,
       `echo "  Candidate blocked reason: ${guidance.candidateCheckBlockedReason}"`,
       `echo "  Evidence paths to list after capture: ${guidance.evidenceToListCount}"`,
       `echo "  Queue artifact paths expected from capture: ${guidance.queueArtifactEvidenceCount}"`,
@@ -575,6 +576,8 @@ assert(
     nativeRerunGate.acceptableNewSignals.every((signal) => scriptText.includes(`- ${signal}`)) &&
     scriptText.includes("Canonical notes: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt") &&
     scriptText.includes("Candidate checks: blocked_missing_evidence_files") &&
+    scriptText.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&
+    scriptText.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
     scriptText.includes("Evidence paths to list after capture:") &&
     scriptText.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`) &&
     scriptText.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
@@ -665,7 +668,10 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
     rerunGateReasonPrinted: result.stdout.includes(`Native rerun gate reason: ${nativeRerunGate.reason}`),
     acceptableNewSignalsPrinted: nativeRerunGate.acceptableNewSignals.every((signal) => result.stdout.includes(`- ${signal}`)),
     provenanceChecklistPrinted: result.stdout.includes("Capture provenance checklist:"),
-    resultEntryGuidancePrinted: result.stdout.includes("Canonical notes:") && result.stdout.includes("Candidate checks: blocked_missing_evidence_files"),
+    resultEntryGuidancePrinted:
+      result.stdout.includes("Canonical notes:") &&
+      result.stdout.includes("Candidate checks: blocked_missing_evidence_files") &&
+      result.stdout.includes("Candidate checks blocked while case reports:"),
     stdoutTail: outputTail(result.stdout),
     stderrTail: outputTail(result.stderr),
   };
