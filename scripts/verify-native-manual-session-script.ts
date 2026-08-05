@@ -9,6 +9,18 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type NextRecommendedCaptureArtifactStatus = {
+  ready: boolean;
+  expectedArtifactCount: number;
+  presentArtifactCount: number;
+  missingArtifactCount: number;
+  invalidArtifactCount: number;
+  expectedArtifacts: string[];
+  presentArtifacts: string[];
+  missingArtifacts: string[];
+  invalidArtifacts: string[];
+};
+
 type NextActionsReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -41,6 +53,7 @@ type NextActionsReport = {
       readyForResultEntry: string;
       candidateCheckStatus: string;
       candidateCheckBlockedReason: string;
+      artifactStatus: NextRecommendedCaptureArtifactStatus;
     };
   };
   recommendedSequence: [
@@ -104,6 +117,7 @@ type NextActionsReport = {
         readyForResultEntry: string;
         candidateCheckStatus: string;
         candidateCheckBlockedReason: string;
+        artifactStatus: NextRecommendedCaptureArtifactStatus;
       };
       captureProvenanceChecklist: string[];
       commandCount: number;
@@ -570,6 +584,7 @@ const nextRecommendedCapture = {
   readyForResultEntry: nextRecommendedResultEntryCase.readyForResultEntry,
   candidateCheckStatus: nextRecommendedResultEntryCase.candidateCheckStatus,
   candidateCheckBlockedReason: nextRecommendedResultEntryCase.candidateCheckBlockedReason,
+  artifactStatus: nextActionsReport.recommendedSession.nextRecommendedCapture.artifactStatus,
 } as const;
 assert.deepEqual(
   nextActionsReport.recommendedSession.nextRecommendedCapture,
@@ -875,6 +890,21 @@ const sessionLines = [
   `  echo ${shellQuote(`  Result-entry status: ${nextRecommendedCapture.readyForResultEntry}`)}`,
   `  echo ${shellQuote(`  Candidate checks: ${nextRecommendedCapture.candidateCheckStatus}`)}`,
   `  echo ${shellQuote(`  Candidate blocked reason: ${nextRecommendedCapture.candidateCheckBlockedReason}`)}`,
+  `  echo ${shellQuote(`  Capture artifacts ready: ${String(nextRecommendedCapture.artifactStatus.ready)}`)}`,
+  `  echo ${shellQuote(`  Capture artifacts expected: ${nextRecommendedCapture.artifactStatus.expectedArtifactCount}`)}`,
+  `  echo ${shellQuote(`  Capture artifacts present: ${nextRecommendedCapture.artifactStatus.presentArtifactCount}`)}`,
+  `  echo ${shellQuote(`  Capture artifacts missing: ${nextRecommendedCapture.artifactStatus.missingArtifactCount}`)}`,
+  `  echo ${shellQuote(`  Capture artifacts invalid: ${nextRecommendedCapture.artifactStatus.invalidArtifactCount}`)}`,
+  '  echo "  Expected artifact paths:"',
+  ...nextRecommendedCapture.artifactStatus.expectedArtifacts.map((artifact) => `  echo ${shellQuote(`    - ${artifact}`)}`),
+  '  echo "  Missing artifact paths:"',
+  ...(nextRecommendedCapture.artifactStatus.missingArtifacts.length
+    ? nextRecommendedCapture.artifactStatus.missingArtifacts.map((artifact) => `  echo ${shellQuote(`    - ${artifact}`)}`)
+    : ['  echo "    - None"']),
+  '  echo "  Invalid artifact paths:"',
+  ...(nextRecommendedCapture.artifactStatus.invalidArtifacts.length
+    ? nextRecommendedCapture.artifactStatus.invalidArtifacts.map((artifact) => `  echo ${shellQuote(`    - ${artifact}`)}`)
+    : ['  echo "    - None"']),
   "  echo \"  Keep the same case and label across dry run, preflight, and interactive capture.\"",
   "  echo",
   "  echo \"Phases:\"",
@@ -1097,6 +1127,14 @@ assert(
     dryRun.stdout.includes(`  Result-entry status: ${nextRecommendedCapture.readyForResultEntry}`) &&
     dryRun.stdout.includes(`  Candidate checks: ${nextRecommendedCapture.candidateCheckStatus}`) &&
     dryRun.stdout.includes(`  Candidate blocked reason: ${nextRecommendedCapture.candidateCheckBlockedReason}`) &&
+    dryRun.stdout.includes(`  Capture artifacts ready: ${String(nextRecommendedCapture.artifactStatus.ready)}`) &&
+    dryRun.stdout.includes(`  Capture artifacts expected: ${nextRecommendedCapture.artifactStatus.expectedArtifactCount}`) &&
+    dryRun.stdout.includes(`  Capture artifacts present: ${nextRecommendedCapture.artifactStatus.presentArtifactCount}`) &&
+    dryRun.stdout.includes(`  Capture artifacts missing: ${nextRecommendedCapture.artifactStatus.missingArtifactCount}`) &&
+    dryRun.stdout.includes(`  Capture artifacts invalid: ${nextRecommendedCapture.artifactStatus.invalidArtifactCount}`) &&
+    nextRecommendedCapture.artifactStatus.expectedArtifacts.every((artifact) => dryRun.stdout.includes(`    - ${artifact}`)) &&
+    nextRecommendedCapture.artifactStatus.missingArtifacts.every((artifact) => dryRun.stdout.includes(`    - ${artifact}`)) &&
+    nextRecommendedCapture.artifactStatus.invalidArtifacts.every((artifact) => dryRun.stdout.includes(`    - ${artifact}`)) &&
     dryRun.stdout.includes("  Keep the same case and label across dry run, preflight, and interactive capture.") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&

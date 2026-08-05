@@ -197,6 +197,23 @@ print_plan() {
   echo '  Result-entry status: stale_app_source_evidence_needs_recapture'
   echo '  Candidate checks: blocked_missing_evidence_files'
   echo '  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.'
+  echo '  Capture artifacts ready: false'
+  echo '  Capture artifacts expected: 7'
+  echo '  Capture artifacts present: 7'
+  echo '  Capture artifacts missing: 0'
+  echo '  Capture artifacts invalid: 1'
+  echo "  Expected artifact paths:"
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png'
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt'
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt'
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt'
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt'
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml'
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt'
+  echo "  Missing artifact paths:"
+  echo "    - None"
+  echo "  Invalid artifact paths:"
+  echo '    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt'
   echo "  Keep the same case and label across dry run, preflight, and interactive capture."
   echo
   echo "Phases:"

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:45:33.278Z",
+  "generatedAt": "2026-08-05T22:57:01.824Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "4741225c7fd559b96a4ae5b82901d21246cbf7b453da795cb09128664a554a71"
+      "sha256": "98617b38d14dd9a307f12bec5d4743492f1fdd8cafb871aa68a58cf2ad25d23b"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "aa60f99ab1bcf59fcef6084eb67d699da14bf63e8d1f4f0138e892f98dc61237"
+      "sha256": "ef8693c50c3819928c788e972a6728124df053c53cbc56359dc5e6742c35c0a6"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "bb1ae388b163276d722f64f25ea4d7030b597a62363a74756cf5eb348f28517a"
+      "sha256": "330b601667eb88457eca9c8d751598c932c88eb48900ed11a2d622e086536833"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "c447de5f494f655776cfc126f6aef0c24f079e0876fda6b42773dc5e968454ee"
+      "sha256": "c542ab2dae429413f1bc6aece3196d4ab2f502a9f2c03c09c68ccb9785bc250d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0535f3b4928968efec6627c2f5413ae393b301cd0f7e435f09ddbc08e00cd465"
+      "sha256": "560d1ab58157c96f863ff02d2823d9fbd488130b7bb14d2e8c306654a28facad"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a74ca2d60c52301dcae94d76d5fa74b04f9334efc915e4b4c5cee7f9067b8b1a"
+      "sha256": "1abcfbe74da8348f6b16a61dcb6417988e99c37abb9e374ca2332ce20b4d5830"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b559b5f3912b477664aa51521d8562678ae7d55e947e3f2160983334c36a3db2"
+      "sha256": "47dd602567af75705e7c345fadd07eca41b79af84b1c0fbd8bf19554e6fbc314"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "08ba9392a4351d5286f3b7b9c90c82c025eb9d585f83f660c1b4584931f1f711"
+      "sha256": "2ae3c4a71dc0104b4515e7b27ac5173ba82a3f9d7ff459c549d1a815356dbc9c"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "ac7bceed66869f3f8ba30345d32abb7e8f4dad88fad6b0333c0bd248971522da"
+      "sha256": "58e33ed61e1c47e12ee5e44d000d35d1e78f2fcd64a3d70857f777ad847393bf"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "cd781e302d8e48bc64e04a536cacdc4cf360660ff7d5ff598af5811937884622"
+      "sha256": "7ab3a74b58ce96d1d0203cb20d729ea4ec4d45ef90cc636f0204668bf9ae6ade"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "917b6990eb9c0c327da4b0db0c279faff2dc38bd0fa95198206f683898690f46"
+      "sha256": "49e55e3bcfc8e6711ed4270244e9d6dd61682c0b2317948313d63cb8480043a7"
     }
   ],
   "passed": true,
@@ -274,7 +274,36 @@
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
       "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+      "artifactStatus": {
+        "ready": false,
+        "expectedArtifactCount": 7,
+        "presentArtifactCount": 7,
+        "missingArtifactCount": 0,
+        "invalidArtifactCount": 1,
+        "expectedArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+        ],
+        "presentArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+        ],
+        "missingArtifacts": [],
+        "invalidArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ]
+      }
     },
     "staleSourceOnlyCapture": {
       "gate": "STALE_SOURCE_ONLY=1",
@@ -661,8 +690,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "bb1ae388b163276d722f64f25ea4d7030b597a62363a74756cf5eb348f28517a",
-      "lineCount": 491,
+      "sha256": "330b601667eb88457eca9c8d751598c932c88eb48900ed11a2d622e086536833",
+      "lineCount": 508,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",

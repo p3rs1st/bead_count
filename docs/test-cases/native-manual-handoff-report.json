@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:45:33.609Z",
+  "generatedAt": "2026-08-05T22:57:49.785Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "1a775c6866ca8168c161334768aab0f51b884645d61fa50d2b5a38da467b97d9"
+      "sha256": "8ba7e0610676046a1f27b46b6c5a01b68e5a428ccfbd0861860089d38a639707"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "547ea010ad4d896761a3cf4d8233b5d74c4892b0f2e1f5505ec9a48f26b35616"
+      "sha256": "ee7b3957ec2dc506af11573caff87621515c2ff9b2820fa45ee7dc43cd87a5b8"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "aa60f99ab1bcf59fcef6084eb67d699da14bf63e8d1f4f0138e892f98dc61237"
+      "sha256": "ef8693c50c3819928c788e972a6728124df053c53cbc56359dc5e6742c35c0a6"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0535f3b4928968efec6627c2f5413ae393b301cd0f7e435f09ddbc08e00cd465"
+      "sha256": "560d1ab58157c96f863ff02d2823d9fbd488130b7bb14d2e8c306654a28facad"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "aa4d6587ce1efc35485a9a8436462bb418a145365cfa447a1f93e4738c7a9ee7"
+      "sha256": "4d4bc64f7a3468dbfb9ec976509e0268c1b951e5184434c7936488e4f5b553aa"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "ce0ebba473067d06c7c4977fc6de5d2a7ef94cf17f40ed2d494bc961c41ed065"
+      "sha256": "b62bc6308b49d87c8c702e1e5eb8adab61a6348ecadfddcaeaeb652980fb4299"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -329,7 +329,36 @@
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
       "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+      "artifactStatus": {
+        "ready": false,
+        "expectedArtifactCount": 7,
+        "presentArtifactCount": 7,
+        "missingArtifactCount": 0,
+        "invalidArtifactCount": 1,
+        "expectedArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+        ],
+        "presentArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+        ],
+        "missingArtifacts": [],
+        "invalidArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ]
+      }
     },
     "staleSourceOnlyCapture": {
       "gate": "STALE_SOURCE_ONLY=1",

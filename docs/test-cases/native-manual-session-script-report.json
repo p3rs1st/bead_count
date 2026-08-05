@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:45:29.159Z",
+  "generatedAt": "2026-08-05T22:56:57.656Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "eb91c3abf62eab52d16dd623f8c34341775cfe79fac4ac41447f2b2f769d5e0b"
+      "sha256": "b3d64705f9f4f4e88cf11e208449e5a9b35bcb2e810c5586c5961bb960eecbfe"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "aa60f99ab1bcf59fcef6084eb67d699da14bf63e8d1f4f0138e892f98dc61237"
+      "sha256": "ef8693c50c3819928c788e972a6728124df053c53cbc56359dc5e6742c35c0a6"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0535f3b4928968efec6627c2f5413ae393b301cd0f7e435f09ddbc08e00cd465"
+      "sha256": "560d1ab58157c96f863ff02d2823d9fbd488130b7bb14d2e8c306654a28facad"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a74ca2d60c52301dcae94d76d5fa74b04f9334efc915e4b4c5cee7f9067b8b1a"
+      "sha256": "1abcfbe74da8348f6b16a61dcb6417988e99c37abb9e374ca2332ce20b4d5830"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "a263396f974b95e90370db9d9e395a7d7218078b9acca75ad8b0c6ae201f5ca5"
+      "sha256": "9ee75f7f209e53a7f91f2cae52107150ba87eb8c00489cceb4c828acd25ae0a7"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "bb1ae388b163276d722f64f25ea4d7030b597a62363a74756cf5eb348f28517a",
-    "lineCount": 491,
+    "sha256": "330b601667eb88457eca9c8d751598c932c88eb48900ed11a2d622e086536833",
+    "lineCount": 508,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -168,7 +168,36 @@
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
       "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+      "artifactStatus": {
+        "ready": false,
+        "expectedArtifactCount": 7,
+        "presentArtifactCount": 7,
+        "missingArtifactCount": 0,
+        "invalidArtifactCount": 1,
+        "expectedArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+        ],
+        "presentArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
+        ],
+        "missingArtifacts": [],
+        "invalidArtifacts": [
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+        ]
+      }
     }
   },
   "deviceReadinessSummary": {
@@ -473,6 +502,23 @@
     "  Result-entry status: stale_app_source_evidence_needs_recapture",
     "  Candidate checks: blocked_missing_evidence_files",
     "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+    "  Capture artifacts ready: false",
+    "  Capture artifacts expected: 7",
+    "  Capture artifacts present: 7",
+    "  Capture artifacts missing: 0",
+    "  Capture artifacts invalid: 1",
+    "  Expected artifact paths:",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
+    "  Missing artifact paths:",
+    "    - None",
+    "  Invalid artifact paths:",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
     "  Keep the same case and label across dry run, preflight, and interactive capture.",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

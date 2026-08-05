@@ -43,6 +43,15 @@ type QueueReport = {
     missingExpectedResultCount: number;
     missingRequiredOutcomeNoteCount: number;
     allCaptureCommands: string[];
+    captureEvidenceManifest: Array<{
+      command: string;
+      label: string;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      invalidArtifacts?: string[];
+      ready: boolean;
+    }>;
     captureEvidenceManifestSummary: {
       commandCount: number;
       readyCommandCount: number;
@@ -644,6 +653,23 @@ const nextRecommendedCapture = {
   readyForResultEntry: firstCaptureCase.readyForResultEntry,
   candidateCheckStatus: firstCaptureCase.candidateCheckStatus,
   candidateCheckBlockedReason: firstCaptureCase.candidateCheckBlockedReason,
+  artifactStatus: (() => {
+    const manifest = queueReport.nextActions
+      .find((action) => action.id === firstCaptureCase.id)
+      ?.captureEvidenceManifest.find((entry) => entry.command === firstCaptureCase.nextCaptureCommand);
+    assert(manifest, "next recommended capture must expose its capture artifact manifest");
+    return {
+      ready: manifest.ready,
+      expectedArtifactCount: manifest.expectedArtifacts.length,
+      presentArtifactCount: manifest.presentArtifacts.length,
+      missingArtifactCount: manifest.missingArtifacts.length,
+      invalidArtifactCount: manifest.invalidArtifacts?.length ?? 0,
+      expectedArtifacts: manifest.expectedArtifacts,
+      presentArtifacts: manifest.presentArtifacts,
+      missingArtifacts: manifest.missingArtifacts,
+      invalidArtifacts: manifest.invalidArtifacts ?? [],
+    };
+  })(),
 } as const;
 
 const recommendedSequence = [

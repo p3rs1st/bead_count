@@ -151,6 +151,17 @@ type NativeManualRecommendedSession = {
     readyForResultEntry: string;
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
+    artifactStatus: {
+      ready: boolean;
+      expectedArtifactCount: number;
+      presentArtifactCount: number;
+      missingArtifactCount: number;
+      invalidArtifactCount: number;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      invalidArtifacts: string[];
+    };
   };
   captureProvenanceChecklist: string[];
   resultEntryChecklist: {
@@ -439,6 +450,14 @@ function assertNativeManualNextRecommendedCaptureHandoff(input: {
       input.handoffCapture.readyForResultEntry,
       input.handoffCapture.candidateCheckStatus,
       input.handoffCapture.candidateCheckBlockedReason,
+      `Capture artifacts ready: ${String(input.handoffCapture.artifactStatus.ready)}`,
+      `Capture artifacts expected: ${input.handoffCapture.artifactStatus.expectedArtifactCount}`,
+      `Capture artifacts present: ${input.handoffCapture.artifactStatus.presentArtifactCount}`,
+      `Capture artifacts missing: ${input.handoffCapture.artifactStatus.missingArtifactCount}`,
+      `Capture artifacts invalid: ${input.handoffCapture.artifactStatus.invalidArtifactCount}`,
+      ...input.handoffCapture.artifactStatus.expectedArtifacts,
+      ...input.handoffCapture.artifactStatus.missingArtifacts,
+      ...input.handoffCapture.artifactStatus.invalidArtifacts,
       "Keep the same case and label across dry run, preflight, and interactive capture.",
     ].every((value) => input.markdown.includes(value)),
     "native manual handoff markdown must include every next recommended capture detail",
@@ -14186,6 +14205,7 @@ const expectedNextRecommendedCapture = {
   readyForResultEntry: expectedNextRecommendedCaptureCase.readyForResultEntry,
   candidateCheckStatus: expectedNextRecommendedCaptureCase.candidateCheckStatus,
   candidateCheckBlockedReason: expectedNextRecommendedCaptureCase.candidateCheckBlockedReason,
+  artifactStatus: nativeManualNextActionsReport.recommendedSession.nextRecommendedCapture.artifactStatus,
 };
 assert.deepEqual(
   nativeManualSessionScriptReport.script.nextRecommendedCapture,

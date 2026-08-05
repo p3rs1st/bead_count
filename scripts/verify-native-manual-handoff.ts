@@ -8,6 +8,18 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type NextRecommendedCaptureArtifactStatus = {
+  ready: boolean;
+  expectedArtifactCount: number;
+  presentArtifactCount: number;
+  missingArtifactCount: number;
+  invalidArtifactCount: number;
+  expectedArtifacts: string[];
+  presentArtifacts: string[];
+  missingArtifacts: string[];
+  invalidArtifacts: string[];
+};
+
 type CompletionBoundary = {
   isCompletionEvidence: boolean;
   resultEntryAidOnly: boolean;
@@ -123,6 +135,7 @@ type RecommendedSession = {
     readyForResultEntry: string;
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
+    artifactStatus: NextRecommendedCaptureArtifactStatus;
   };
   staleSourceOnlyCapture: {
     gate: "STALE_SOURCE_ONLY=1";
@@ -2789,6 +2802,17 @@ const handoffMarkdown = [
   `- Result-entry status: ${report.recommendedSession.nextRecommendedCapture.readyForResultEntry}`,
   `- Candidate checks: ${report.recommendedSession.nextRecommendedCapture.candidateCheckStatus}`,
   `- Candidate blocked reason: ${report.recommendedSession.nextRecommendedCapture.candidateCheckBlockedReason}`,
+  `- Capture artifacts ready: ${String(report.recommendedSession.nextRecommendedCapture.artifactStatus.ready)}`,
+  `- Capture artifacts expected: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.expectedArtifactCount}`,
+  `- Capture artifacts present: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.presentArtifactCount}`,
+  `- Capture artifacts missing: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifactCount}`,
+  `- Capture artifacts invalid: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount}`,
+  "- Expected artifact paths:",
+  formatMarkdownList(report.recommendedSession.nextRecommendedCapture.artifactStatus.expectedArtifacts),
+  "- Missing artifact paths:",
+  formatMarkdownList(report.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifacts),
+  "- Invalid artifact paths:",
+  formatMarkdownList(report.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifacts),
   "- Keep the same case and label across dry run, preflight, and interactive capture.",
   "",
   "## Connected-Device Sequence",
@@ -3041,6 +3065,14 @@ assert(
     report.recommendedSession.nextRecommendedCapture.readyForResultEntry,
     report.recommendedSession.nextRecommendedCapture.candidateCheckStatus,
     report.recommendedSession.nextRecommendedCapture.candidateCheckBlockedReason,
+    `Capture artifacts ready: ${String(report.recommendedSession.nextRecommendedCapture.artifactStatus.ready)}`,
+    `Capture artifacts expected: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.expectedArtifactCount}`,
+    `Capture artifacts present: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.presentArtifactCount}`,
+    `Capture artifacts missing: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifactCount}`,
+    `Capture artifacts invalid: ${report.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount}`,
+    ...report.recommendedSession.nextRecommendedCapture.artifactStatus.expectedArtifacts,
+    ...report.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifacts,
+    ...report.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifacts,
     "Keep the same case and label across dry run, preflight, and interactive capture.",
   ].every((value) => handoffMarkdown.includes(value)),
   "native manual handoff markdown must include the next recommended capture summary",

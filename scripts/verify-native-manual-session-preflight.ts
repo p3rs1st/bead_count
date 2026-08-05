@@ -9,6 +9,18 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type NextRecommendedCaptureArtifactStatus = {
+  ready: boolean;
+  expectedArtifactCount: number;
+  presentArtifactCount: number;
+  missingArtifactCount: number;
+  invalidArtifactCount: number;
+  expectedArtifacts: string[];
+  presentArtifacts: string[];
+  missingArtifacts: string[];
+  invalidArtifacts: string[];
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -78,6 +90,7 @@ type NextActionsReport = {
       readyForResultEntry: string;
       candidateCheckStatus: string;
       candidateCheckBlockedReason: string;
+      artifactStatus: NextRecommendedCaptureArtifactStatus;
     };
     captureProvenanceChecklist: string[];
     resultEntryChecklist: {
@@ -158,6 +171,7 @@ type SessionScriptReport = {
       readyForResultEntry: string;
       candidateCheckStatus: string;
       candidateCheckBlockedReason: string;
+      artifactStatus: NextRecommendedCaptureArtifactStatus;
     };
   };
   commandSummary: {
@@ -622,6 +636,7 @@ assert.deepEqual(
     readyForResultEntry: firstCaptureCase.readyForResultEntry,
     candidateCheckStatus: firstCaptureCase.candidateCheckStatus,
     candidateCheckBlockedReason: firstCaptureCase.candidateCheckBlockedReason,
+    artifactStatus: nextActionsReport.recommendedSession.nextRecommendedCapture.artifactStatus,
   },
   "session preflight requires the session script next recommended capture summary to mirror next-actions",
 );
