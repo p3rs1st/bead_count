@@ -1238,7 +1238,7 @@ if (!selectedCaseId) {
             ? "adb_device_online_but_app_not_foreground_for_case_capture"
           : "adb_device_online_but_case_screenshot_invalid",
       reason: captureReady
-        ? `Captured current-device evidence for ${selectedCaseId}. The tester must still execute the manual steps, write observations, and update manual-native-results.json.`
+        ? `Captured current-device evidence for ${selectedCaseId}. The tester must still execute the manual steps, write observations in ${suggestedCandidateFile}, run readiness, and apply the candidate so the helper writes ${liveManualResultFile}.`
         : !packageInstalled
           ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed.`
           : !foregroundAccepted
@@ -1362,6 +1362,14 @@ assert.equal(report.manualCasesStillRequired, true, "native case capture must no
 assert(
   /does not execute native picker/.test(report.limitation) && /never marks manual-native-results\.json cases as passed/.test(report.limitation),
   "native case capture limitation must keep manual execution gap explicit",
+);
+assert(
+  !report.assessment.reason.includes("update manual-native-results.json") &&
+    (report.status !== "captured" ||
+      (report.assessment.reason.includes(suggestedCandidateFile) &&
+        report.assessment.reason.includes("run readiness") &&
+        report.assessment.reason.includes(`helper writes ${liveManualResultFile}`))),
+  "native case capture success guidance must route result entry through the completed candidate and apply helper",
 );
 if (report.status === "captured") {
   assert(report.selectedCaseId, "captured native case evidence must record a case id");
