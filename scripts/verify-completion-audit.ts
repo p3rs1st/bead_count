@@ -24554,6 +24554,7 @@ const nativeManualBlockerCommandRows = nativeManualBlockerClosureAudit.blockers.
   nextCaptureCommands: blocker.nextCaptureCommands,
   candidateReadinessCommands: blocker.candidateReadinessCommands,
   candidateApplyCommands: blocker.candidateApplyCommands,
+  caseReadinessBlockers: blocker.caseReadinessBlockers,
   commandReferenceCount:
     blocker.nextCaptureCommands.length + blocker.candidateReadinessCommands.length + blocker.candidateApplyCommands.length,
 }));
@@ -24633,6 +24634,11 @@ for (const row of nativeManualBlockerCommandSummary.rows) {
     row.candidateApplyCommands,
     closureItem.candidateApplyCommands,
     `${row.requirement} command summary apply commands mismatch`,
+  );
+  assert.deepEqual(
+    row.caseReadinessBlockers,
+    closureItem.caseReadinessBlockers,
+    `${row.requirement} command summary case readiness blockers mismatch`,
   );
   assert(row.commandReferenceCount > 0, `${row.requirement} command summary must expose executable commands`);
   for (const command of [
