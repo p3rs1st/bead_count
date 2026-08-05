@@ -32,6 +32,27 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type CaseNextStepSummary = {
+  caseCount: number;
+  blockedCaseCount: number;
+  readyCaseCount: number;
+  candidateCheckStatus: string;
+  completionEvidence: boolean;
+  rows: Array<{
+    id: string;
+    category: string;
+    readyForResultEntry: string;
+    nextCaptureCommand: string;
+    canonicalNotesFile: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    captureManifestInvalidArtifactCount: number;
+    requiredFieldCount: number;
+    evidenceToListCount: number;
+  }>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-readiness-report.json");
 const sourceSnapshotPaths = [
@@ -331,6 +352,7 @@ const nativeManualResultEntryChecklistReport = readJson<{
     requiresRealNativeManualEvidence: boolean;
     blockedUntil: string;
   };
+  caseNextStepSummary: CaseNextStepSummary;
 }>("docs/test-cases/native-manual-result-entry-checklist-report.json");
 
 const requiredNativeDependencies = [
@@ -464,6 +486,36 @@ const nativeManualStatus = {
   defaultSuggestedCandidateBlocked: nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlocked,
   rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
 };
+const nativeManualCaseNextSteps = nativeManualResultEntryChecklistReport.caseNextStepSummary;
+assert.equal(
+  nativeManualCaseNextSteps.caseCount,
+  nativeManualStatus.caseCount,
+  "native readiness case next steps must cover every native/manual case",
+);
+assert.equal(
+  nativeManualCaseNextSteps.blockedCaseCount,
+  nativeManualStatus.caseCount,
+  "native readiness case next steps must keep every case blocked until native/manual evidence exists",
+);
+assert.equal(
+  nativeManualCaseNextSteps.readyCaseCount,
+  0,
+  "native readiness case next steps must not claim ready cases before native/manual evidence exists",
+);
+assert.equal(
+  nativeManualCaseNextSteps.completionEvidence,
+  false,
+  "native readiness case next steps must not be completion evidence",
+);
+assert(
+  nativeManualCaseNextSteps.rows.every(
+    (manualCase) =>
+      manualCase.nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`) &&
+      manualCase.nextCaptureCommand.includes("npm run test:native-case-evidence") &&
+      manualCase.canonicalNotesFile.endsWith(`${manualCase.id}-notes.txt`),
+  ),
+  "native readiness case next steps must expose executable capture commands and canonical notes files",
+);
 const blockers = [
   ...(!commandChecks.expo.available
     ? [
@@ -534,6 +586,7 @@ const report = {
   fixtureStatus,
   manualCategoryStatus,
   nativeManualStatus,
+  nativeManualCaseNextSteps,
   recommendedNativeManualSession: {
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
