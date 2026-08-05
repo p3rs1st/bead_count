@@ -832,6 +832,14 @@ const resultEntryChecklistReport = readJson<{
     id: string;
     readyForResultEntry: string;
     canonicalNotesFile: string;
+    notesTemplate: string;
+    notesCompletionGuardrail: {
+      templateFile: string;
+      canonicalNotesFile: string;
+      candidateEvidenceUsesCanonicalNotes: boolean;
+      candidateEvidenceUsesTemplate: boolean;
+      rule: string;
+    };
     nextCaptureCommand: string;
     captureCommands: string[];
     candidateCheckStatus: string;
@@ -1561,6 +1569,26 @@ assert.equal(resultEntryChecklistReport.summary.pendingSkeletonCaseCount, REQUIR
 assert.equal(resultEntryChecklistReport.summary.blockedResultEntryCaseCount, REQUIRED_CASE_IDS.length, "result-entry checklist must keep every result entry blocked while evidence is missing");
 assert.equal(resultEntryChecklistReport.summary.defaultCandidateExists, false, "result-entry checklist must keep default completed candidate absent");
 assert.equal(resultEntryChecklistReport.summary.manualCasesStillRequired, true, "result-entry checklist must keep manual cases required");
+const notesCompletionGuardrailByCaseId = new Map(
+  resultEntryChecklistReport.cases.map((manualCase) => [manualCase.id, manualCase.notesCompletionGuardrail]),
+);
+const notesCompletionGuardrailFor = (caseId: string) => {
+  const guardrail = notesCompletionGuardrailByCaseId.get(caseId);
+  assert(guardrail, `${caseId} must have a result-entry notes completion guardrail`);
+  return guardrail;
+};
+assert(
+  resultEntryChecklistReport.cases.every((manualCase) => {
+    const guardrail = notesCompletionGuardrailFor(manualCase.id);
+    return (
+      guardrail.templateFile === manualCase.notesTemplate &&
+      guardrail.canonicalNotesFile === manualCase.canonicalNotesFile &&
+      guardrail.candidateEvidenceUsesCanonicalNotes === true &&
+      guardrail.candidateEvidenceUsesTemplate === false
+    );
+  }),
+  "native manual handoff must consume canonical-notes guardrails from the result-entry checklist",
+);
 assert.deepEqual(
   sessionPreflightReport.resultEntrySummary,
   {
@@ -2728,6 +2756,9 @@ const handoffMarkdown = [
   ...report.staleAppSourceRecapture.cases.flatMap((item) => [
     `### ${item.caseId}`,
     "",
+    ...(() => {
+      const guardrail = notesCompletionGuardrailFor(item.caseId);
+      return [
     `- Ready for result entry: ${item.readyForResultEntry}`,
     `- Candidate checks: ${item.candidateCheckStatus}`,
     `- Candidate checks blocked while case reports: ${item.readyForResultEntry}`,
@@ -2737,7 +2768,12 @@ const handoffMarkdown = [
     `- Next capture command: \`${item.nextCaptureCommand}\``,
     `- Canonical notes file: \`${item.canonicalNotesFile}\``,
     `- Notes template: \`${item.notesTemplate}\``,
+    `- Notes replacement rule: ${guardrail.rule}`,
+    `- Candidate evidence uses canonical notes: ${guardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`,
+    `- Candidate evidence uses notes template: ${guardrail.candidateEvidenceUsesTemplate ? "yes" : "no"}`,
     `- Recapture instruction: ${item.recaptureInstruction}`,
+      ];
+    })(),
     "- Stale evidence:",
     formatMarkdownList(
       item.staleEvidence.map((evidence) => `${evidence.path} -> ${evidence.fingerprints.join(", ")}`),
@@ -2846,17 +2882,22 @@ const handoffMarkdown = [
   `- Candidate check status: ${report.resultEntryChecklist.caseNextStepSummary.candidateCheckStatus}`,
   `- Completion evidence: ${report.resultEntryChecklist.caseNextStepSummary.completionEvidence}`,
   "",
-  formatMarkdownTableRow(["Case", "Category", "Ready For Result Entry", "Next Capture", "Canonical Notes"]),
-  formatMarkdownTableRow(["---", "---", "---", "---", "---"]),
-  ...report.resultEntryChecklist.caseNextStepSummary.rows.map((manualCase) =>
-    formatMarkdownTableRow([
-      manualCase.id,
-      manualCase.category,
-      manualCase.readyForResultEntry,
-      `\`${manualCase.nextCaptureCommand}\``,
-      `\`${manualCase.canonicalNotesFile}\``,
-    ]),
-  ),
+  ...report.resultEntryChecklist.caseNextStepSummary.rows.flatMap((manualCase) => {
+    const guardrail = notesCompletionGuardrailFor(manualCase.id);
+    return [
+      `### ${manualCase.id}`,
+      "",
+      `- Category: ${manualCase.category}`,
+      `- Ready for result entry: ${manualCase.readyForResultEntry}`,
+      `- Next capture: \`${manualCase.nextCaptureCommand}\``,
+      `- Canonical notes: \`${manualCase.canonicalNotesFile}\``,
+      `- Notes template: \`${guardrail.templateFile}\``,
+      `- Notes replacement rule: ${guardrail.rule}`,
+      `- Candidate evidence uses canonical notes: ${guardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`,
+      `- Candidate evidence uses notes template: ${guardrail.candidateEvidenceUsesTemplate ? "yes" : "no"}`,
+      "",
+    ];
+  }),
   "",
   "## Case Handoff",
   "",
@@ -2948,6 +2989,24 @@ assert(
 assert(
   report.caseHandoff.every((manualCase) => handoffMarkdown.includes(manualCase.id) && handoffMarkdown.includes(manualCase.captureCommand)),
   "native manual handoff markdown must include every required case and first capture command",
+);
+assert(
+  resultEntryChecklistReport.cases.every((manualCase) => {
+    const guardrail = notesCompletionGuardrailFor(manualCase.id);
+    return (
+      handoffMarkdown.includes(manualCase.id) &&
+      handoffMarkdown.includes(`Notes template: \`${guardrail.templateFile}\``) &&
+      handoffMarkdown.includes(`Canonical notes: \`${guardrail.canonicalNotesFile}\``) &&
+      handoffMarkdown.includes(`Notes replacement rule: ${guardrail.rule}`) &&
+      handoffMarkdown.includes(
+        `Candidate evidence uses canonical notes: ${guardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`,
+      ) &&
+      handoffMarkdown.includes(
+        `Candidate evidence uses notes template: ${guardrail.candidateEvidenceUsesTemplate ? "yes" : "no"}`,
+      )
+    );
+  }),
+  "native manual handoff markdown must include canonical-notes replacement guardrails for every result-entry case",
 );
 assert(
   handoffMarkdown.includes("Session preflight case readiness blocker count") &&
