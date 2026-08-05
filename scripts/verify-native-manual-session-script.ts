@@ -164,6 +164,7 @@ type ResultEntryChecklistReport = {
     notesTemplate: string;
     nextCaptureCommand: string;
     candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
     candidateCheckBlockedReason: string;
     initializationCommand: string;
     readinessCommand: string;
@@ -471,6 +472,7 @@ const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCas
   suggestedCandidateFile: resultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
   readyForResultEntry: manualCase.readyForResultEntry,
   candidateCheckStatus: manualCase.candidateCheckStatus,
+  candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
   candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
   evidenceToListCount: manualCase.evidenceToListCount,
   queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
@@ -760,7 +762,7 @@ const sessionLines = [
     `  echo ${shellQuote(`    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`)}`,
     `  echo ${shellQuote(`    Result-entry status: ${manualCase.readyForResultEntry}`)}`,
     `  echo ${shellQuote(`    Candidate checks: ${manualCase.candidateCheckStatus}`)}`,
-    `  echo ${shellQuote(`    Candidate checks blocked while case reports: ${manualCase.readyForResultEntry}`)}`,
+    `  echo ${shellQuote(`    Candidate checks blocked while case reports: ${manualCase.candidateBlockedWhileCaseReports}`)}`,
     `  echo ${shellQuote(`    Candidate blocked reason: ${manualCase.candidateCheckBlockedReason}`)}`,
     `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
     `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,

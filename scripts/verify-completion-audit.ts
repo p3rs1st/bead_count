@@ -6523,6 +6523,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     suggestedCandidateFile: string;
     readyForResultEntry: string;
     candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
     candidateCheckBlockedReason: string;
     evidenceToListCount: number;
     queueArtifactEvidenceCount: number;
@@ -13951,6 +13952,7 @@ assert.deepEqual(
     suggestedCandidateFile: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
     readyForResultEntry: manualCase.readyForResultEntry,
     candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
     candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
     evidenceToListCount: manualCase.evidenceToListCount,
     queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
@@ -14018,6 +14020,9 @@ assert(
         nativeManualSessionScript.includes(`Notes template: ${manualCase.notesTemplate}`) &&
         nativeManualSessionScript.includes(`Canonical notes: ${manualCase.canonicalNotesFile}`) &&
         nativeManualSessionScript.includes(`Suggested completed candidate: ${manualCase.suggestedCandidateFile}`) &&
+        nativeManualSessionScript.includes(
+          `Candidate checks blocked while case reports: ${manualCase.candidateBlockedWhileCaseReports}`,
+        ) &&
         nativeManualSessionScript.includes(`Candidate init: ${manualCase.initializationCommand}`) &&
         nativeManualSessionScript.includes(`Candidate readiness: ${manualCase.readinessCommand}`) &&
         nativeManualSessionScript.includes(`Candidate apply: ${manualCase.applyCommand}`),
@@ -14097,6 +14102,9 @@ assert(
         nativeManualSessionScriptReport.planSummaryLines.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
         nativeManualSessionScriptReport.planSummaryLines.includes(
           `    Suggested completed candidate: ${manualCase.suggestedCandidateFile}`,
+        ) &&
+        nativeManualSessionScriptReport.planSummaryLines.includes(
+          `    Candidate checks blocked while case reports: ${manualCase.candidateBlockedWhileCaseReports}`,
         ) &&
         nativeManualSessionScriptReport.planSummaryLines.includes(`    Candidate init: ${manualCase.initializationCommand}`) &&
         nativeManualSessionScriptReport.planSummaryLines.includes(`    Candidate readiness: ${manualCase.readinessCommand}`) &&
