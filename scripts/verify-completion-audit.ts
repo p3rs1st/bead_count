@@ -1724,7 +1724,7 @@ const expectedTestEvidenceCountsByExtension = {
   ".jpg": 9,
   ".json": 90,
   ".log": 8,
-  ".md": 6,
+  ".md": 7,
   ".mp4": 1,
   ".pid": 8,
   ".png": 70,
@@ -1742,7 +1742,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all image and archive evidence files have expected signatures except named negative fixtures",
   "default completed native/manual result candidate and top-level temp entries are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
-  "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports",
+  "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
 const expectedAllowedEmptyEvidenceFiles = [
   "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
@@ -4341,6 +4341,7 @@ const requiredFiles = [
   "docs/test-cases/native-target-gate.md",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
+  "docs/test-cases/native-target-signal.md",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",

@@ -268,7 +268,10 @@ const steps: Step[] = [
     command: "npm run test:native-target-signal",
     purpose:
       "Check the current adb and KVM target signals without installing, launching, or repeating blocked native attempts.",
-    requiredArtifacts: ["docs/test-cases/native-target-signal-report.json"],
+    requiredArtifacts: [
+      "docs/test-cases/native-target-signal-report.json",
+      "docs/test-cases/native-target-signal.md",
+    ],
   },
   {
     id: "manual-plan",

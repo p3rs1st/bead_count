@@ -66,7 +66,7 @@ const expectedCountsByExtension = {
   ".jpg": 9,
   ".json": 90,
   ".log": 8,
-  ".md": 6,
+  ".md": 7,
   ".pid": 8,
   ".png": 70,
   ".sh": 2,
@@ -312,7 +312,7 @@ const report = {
     "all image and archive evidence files have expected signatures except named negative fixtures",
     "default completed native/manual result candidate and top-level temp entries are absent from saved evidence",
     "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
-    "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports",
+    "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],
   limitation:
     "This verifier checks saved evidence integrity and signatures. It does not execute native/manual workflows or judge whether blocked native evidence is complete.",
