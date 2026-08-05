@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T17:55:21.948Z",
+  "generatedAt": "2026-08-05T18:03:38.850Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "20d17b208196b02ad59465df3960a0b8e63f2fb0ee3239f4443520313f1284f6"
+      "sha256": "b56dfc7cffcccd9fb50c2299854dd803a7ad990e8a857c5ebf8a15b414f228d7"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "84f5bbc13dbcdb2825dd4b1078e7f42a3e50ff9341188658ad2df85bddc87427"
+      "sha256": "9e770e3d32d5123be7dba589101222a1f8a5d380b6ee53a70eafaad0b698e2ef"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -203,6 +203,7 @@
       "docs/test-cases/native-manual-result-readiness-negative-report.json",
       "docs/test-cases/native-manual-result-apply-negative-report.json",
       "docs/test-cases/native-device-evidence/",
+      "docs/test-cases/native-target-signal-report.json",
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-device-evidence-report.json",
       "docs/test-cases/native-fixture-staging-report.json",
@@ -244,6 +245,7 @@
       "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

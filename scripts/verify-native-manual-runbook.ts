@@ -595,6 +595,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-device-evidence/",
+  "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -634,6 +635,7 @@ const requiredCommands = [
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+  "npm run test:native-target-signal",
   "npm run test:native-manual-session-script",
   "bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -757,13 +759,14 @@ assert(
 const finalizationSequenceHeaderIndex = runbook.indexOf("## Finalization Sequence");
 assert(finalizationSequenceHeaderIndex > -1, "runbook must include a native/manual finalization sequence section");
 const finalizationSequenceItems = [
-  "1. Confirm a native target signal is available.",
-  "2. Run the session preflight before capture.",
-  "3. Capture every required native/manual artifact and canonical notes file.",
-  "4. Initialize the completed-candidate result file after the capture artifacts and canonical notes exist.",
-  "5. Verify the completed candidate is ready to apply.",
-  "6. Apply the completed candidate to the live result file.",
-  "7. Run the zero-blocker completion audit.",
+  "1. Check the lightweight native target signal.",
+  "2. Confirm native/manual execution may continue.",
+  "3. Run the session preflight before capture.",
+  "4. Capture every required native/manual artifact and canonical notes file.",
+  "5. Initialize the completed-candidate result file after the capture artifacts and canonical notes exist.",
+  "6. Verify the completed candidate is ready to apply.",
+  "7. Apply the completed candidate to the live result file.",
+  "8. Run the zero-blocker completion audit.",
 ] as const;
 const finalizationSequenceIndexes = finalizationSequenceItems.map((item) => {
   const index = runbook.indexOf(item, finalizationSequenceHeaderIndex);
@@ -776,6 +779,7 @@ assert.deepEqual(
   "runbook finalization sequence steps must stay in gate order",
 );
 const finalizationSequenceCommands = [
+  "npm run test:native-target-signal",
   "npm run test:native-unblocker",
   "npm run test:native-manual-session-preflight",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -788,6 +792,7 @@ for (const command of finalizationSequenceCommands) {
   assert(runbook.includes(`Command: \`${command}\``), `runbook finalization sequence must include command: ${command}`);
 }
 const finalizationSequenceArtifacts = [
+  "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -832,6 +837,7 @@ const requiredLiterals = [
   "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",
   "After native/manual capture is complete, use this ordered sequence to move from collected evidence to a completion audit",
   "Do not skip ahead: each later command depends on the earlier gate being satisfied",
+  "records the current adb/KVM/simulator signal without launching or repeating blocked native attempts",
   "a real adb device, KVM-capable host, or stable simulator can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts",
   "every capture command in the execution queue has the required screenshot, video when requested, UI hierarchy, foreground/focus, gfxinfo where required, and canonical notes artifacts",
   "the candidate exists outside the live result file and every TODO has been replaced with real execution data",
