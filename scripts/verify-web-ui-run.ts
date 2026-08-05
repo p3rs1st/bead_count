@@ -33,6 +33,13 @@ type TestSummary = {
   durationMs: number;
 };
 
+type ObjectiveCoverageSpec = {
+  id: string;
+  objectivePhrases: string[];
+  userRequirement: string;
+  testTitles: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-ui-run-report.json");
 const sourceSnapshotPaths = [
@@ -61,6 +68,102 @@ const expectedTitles = [
   "empty successful pattern labels unavailable actions as no usage",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;
+
+const expectedObjectiveCoverage: ObjectiveCoverageSpec[] = [
+  {
+    id: "inventory-display-query-and-sufficiency",
+    objectivePhrases: ["查看库存数量", "查询指定颜色库存数量", "统计拼豆数量是否充足"],
+    userRequirement: "Inventory, query, pattern shortage, and sufficiency views are exercised through the Web UI.",
+    testTitles: [
+      "inventory, query, patterns, data, and accounts render without layout regressions",
+      "long inventory and pattern lists render in expandable windows",
+      "pattern deduct, rollback, force deduct, and delete work from UI controls",
+    ],
+  },
+  {
+    id: "inventory-mutation-workflows",
+    objectivePhrases: ["单色/批量增删库存数量"],
+    userRequirement: "Single-color edits, batch edits, and imported Excel deltas mutate inventory from UI controls.",
+    testTitles: [
+      "single and batch inventory edits plus account creation work from UI controls",
+      "Excel inventory import merges deltas from the web file picker",
+    ],
+  },
+  {
+    id: "pattern-import-and-recognition",
+    objectivePhrases: ["导入拼豆图纸", "自动识别拼豆图纸中的拼豆数量"],
+    userRequirement: "Generated JPEG, downloaded WebP, rerun, and failed-recovery pattern recognition flows are exercised.",
+    testTitles: [
+      "pattern image import recognizes a local file from the web picker",
+      "real downloaded WebP pattern imports through the web picker",
+      "pattern recognition can be rerun without deleting the pattern",
+      "failed pattern recognition can recover through re-recognition",
+    ],
+  },
+  {
+    id: "recognition-priority-and-method-label",
+    objectivePhrases: [
+      "识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’",
+      "识别方式显示标明",
+    ],
+    userRequirement: "Pattern detail assertions cover legend priority, grid-color fallback, and visible method labels.",
+    testTitles: [
+      "pattern image import recognizes a local file from the web picker",
+      "real downloaded WebP pattern imports through the web picker",
+      "pattern recognition can be rerun without deleting the pattern",
+    ],
+  },
+  {
+    id: "account-switch-import-export",
+    objectivePhrases: ["支持切换账号", "支持导入导出账号内容"],
+    userRequirement: "Account creation, rename, deletion, switching, isolation, and full backup import/export flows are exercised.",
+    testTitles: [
+      "single and batch inventory edits plus account creation work from UI controls",
+      "account rename and safe delete work from UI controls",
+      "full backup import merges inventory and patterns into the active web account",
+      "UI changes persist across reloads and stay account-isolated",
+    ],
+  },
+  {
+    id: "nonblocking-long-actions",
+    objectivePhrases: [
+      "使用过程无卡顿",
+      "在使用任何功能按钮时不能出现突然卡住且无提示的情况",
+      "较长时间的操作放在后台，完成时提示",
+    ],
+    userRequirement: "Long-running import, recognition, export, and persistence actions expose busy state and completion feedback.",
+    testTitles: [
+      "busy states disable long-action controls before file selection completes",
+      "Excel inventory import merges deltas from the web file picker",
+      "pattern image import recognizes a local file from the web picker",
+      "real downloaded WebP pattern imports through the web picker",
+      "full backup import merges inventory and patterns into the active web account",
+    ],
+  },
+  {
+    id: "modern-usable-ui",
+    objectivePhrases: ["方便使用", "UI符合现代审美", "参考流行app的ui配色、框架", "测试所有ui"],
+    userRequirement: "Desktop and mobile UI smoke, long-list, layout, direct-action, and empty-action states are exercised.",
+    testTitles: [
+      "inventory, query, patterns, data, and accounts render without layout regressions",
+      "long inventory and pattern lists render in expandable windows",
+      "key screens pass automated layout quality checks",
+      "empty successful pattern labels unavailable actions as no usage",
+    ],
+  },
+  {
+    id: "saved-broad-web-test-evidence",
+    objectivePhrases: ["自行生成测试用例", "多次测试，要求保证功能的正确性", "测试所有功能", "测试的用例、方式均保存下来", "测试用例要求尽可能覆盖"],
+    userRequirement: "The Web run records the full desktop/mobile matrix for every expected Playwright function group.",
+    testTitles: [...expectedTitles],
+  },
+  {
+    id: "downloaded-pattern-fixture",
+    objectivePhrases: ["部分功能需要从网上下载测试用例，比如拼豆图纸"],
+    userRequirement: "The downloaded Pixelbeads WebP fixture is imported and recognized through the Web UI.",
+    testTitles: ["real downloaded WebP pattern imports through the web picker"],
+  },
+];
 
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
@@ -133,6 +236,46 @@ assert.deepEqual(
 );
 assert(tests.every((test) => test.durationMs > 0), "Playwright Web UI run must record positive test durations");
 
+const passedTestKeys = new Set(tests.map((test) => `${test.project}::${test.title}`));
+const objectiveCoverage = expectedObjectiveCoverage.map((item) => {
+  for (const title of item.testTitles) {
+    assert(
+      expectedTitles.includes(title as (typeof expectedTitles)[number]),
+      `${item.id} references an unknown Web UI test title: ${title}`,
+    );
+  }
+  const expectedObjectiveTestKeys = expectedProjects.flatMap((project) =>
+    item.testTitles.map((title) => `${project}::${title}`),
+  );
+  const missingPassedTests = expectedObjectiveTestKeys.filter((key) => !passedTestKeys.has(key));
+  assert.deepEqual(missingPassedTests, [], `${item.id} objective coverage has missing passed tests`);
+  return {
+    ...item,
+    projects: [...expectedProjects],
+    expectedTestCount: expectedObjectiveTestKeys.length,
+    passedTestCount: expectedObjectiveTestKeys.length - missingPassedTests.length,
+    status: "passed" as const,
+  };
+});
+const coveredTitles = new Set(objectiveCoverage.flatMap((item) => item.testTitles));
+assert.deepEqual(
+  [...expectedTitles].filter((title) => !coveredTitles.has(title)),
+  [],
+  "Every expected Web UI test title must map to at least one objective coverage row",
+);
+const objectiveCoverageSummary = {
+  rowCount: objectiveCoverage.length,
+  objectivePhraseCount: new Set(objectiveCoverage.flatMap((item) => item.objectivePhrases)).size,
+  coveredTitleCount: coveredTitles.size,
+  expectedTitleCount: expectedTitles.length,
+  expectedProjectCount: expectedProjects.length,
+  expectedTestCount: expectedTestKeys.length,
+  passedTestCount: tests.length,
+  status: "passed" as const,
+  limitation:
+    "This Web objective coverage matrix maps passed desktop/mobile Playwright tests to user requirements. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence.",
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -146,6 +289,8 @@ const report = {
   expectedProjects,
   expectedTitles,
   tests,
+  objectiveCoverageSummary,
+  objectiveCoverage,
   stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-12),
   stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-12),
   limitation:

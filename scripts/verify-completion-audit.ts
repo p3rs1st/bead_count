@@ -1099,7 +1099,7 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "web-ui-run-size",
-    snippet: "28 total passed tests",
+    snippet: "30 total passed tests",
   },
   {
     id: "downloaded-pattern-coverage",

@@ -478,7 +478,7 @@ Generated cases in `scripts/verify-core.ts`:
 30. Web UI run report:
    - Runs `npx playwright test --reporter=json` through `npm run test:web-run-report` against `APP_URL`, defaulting to `http://localhost:8082`.
    - Requires an already running Expo Web server, matching `npm run test:web`.
-   - Verifies the expected desktop/mobile project matrix and 14 Playwright UI test titles, for 28 total passed tests.
+   - Verifies the expected desktop/mobile project matrix and 15 Playwright UI test titles, for 30 total passed tests.
    - Saves `docs/test-cases/web-ui-run-report.json`.
    - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
 
