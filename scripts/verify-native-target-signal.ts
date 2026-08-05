@@ -134,6 +134,7 @@ const report = {
   nextCommands: localTargetSignalAvailable
     ? [
         "npm run test:native-unblocker",
+        "npm run test:native-target-signal",
         "npm run test:native-manual-session-preflight",
         "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "npm run test:native-manual-session-preflight",
@@ -145,7 +146,7 @@ const report = {
     : [
         "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
-        "Then rerun npm run test:native-target-signal followed by npm run test:native-unblocker.",
+        "Then run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so this signal report mirrors the refreshed unblocker gate.",
       ],
   completionBoundary: {
     isCompletionEvidence: false,

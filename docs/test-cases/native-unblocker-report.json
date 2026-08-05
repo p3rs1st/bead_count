@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T18:10:25.462Z",
+  "generatedAt": "2026-08-05T18:17:56.797Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "06d5c42fa5c2fef4e260510c180193e6ab8dd97673a7aab1bc18ed856e659b89"
+      "sha256": "14b948c9ddffb97a974979a89ad5f232a62b309c5ed9ecd00e4291b003902c84"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "6605230cef812e3de16c2db5c81bb1045a2ce5836bb2bfa48fa4bb26ef259013"
+      "sha256": "7ecaec9ef9d62895b14fda852ce79e53a33792cdcaaba679a41e5290cbae8c4a"
     }
   ],
   "passed": true,
@@ -103,7 +103,7 @@
   "nextActions": [
     "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",
-    "After a new native target signal, run npm run test:native-target-signal to record the lightweight adb/KVM/simulator signal before the full unblocker gate.",
+    "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so the lightweight signal report mirrors the refreshed unblocker gate.",
     "Then refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",
     "Then refresh npm run test:native-manual-handoff and use docs/test-cases/native-manual-handoff.md Case Next Steps for the connected-device handoff table.",
     "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",

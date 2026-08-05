@@ -239,7 +239,7 @@ const report = {
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
-        "After a new native target signal, run npm run test:native-target-signal to record the lightweight adb/KVM/simulator signal before the full unblocker gate.",
+        "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so the lightweight signal report mirrors the refreshed unblocker gate.",
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Then refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",

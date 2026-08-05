@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T18:10:25.776Z",
+  "generatedAt": "2026-08-05T18:17:57.114Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "51117f0552f90e917c37ec525c7e9de5340bd48b1411a986b50eea97d822e54b"
+      "sha256": "67cbba856f640c8245cc9a309c75c6e34affd13f135147b80e42b9843e1e2a68"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a3ec75c3100d097f2eb6a32f717163de3b07bc7b11395280ade9233b2612f1bc"
+      "sha256": "8750eb694577efee4ab5b5cc262db0f3953be4a5f494029b60937a907d9afb47"
     }
   ],
   "passed": true,
@@ -51,7 +51,7 @@
   "nextCommands": [
     "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
     "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
-    "Then rerun npm run test:native-target-signal followed by npm run test:native-unblocker."
+    "Then run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so this signal report mirrors the refreshed unblocker gate."
   ],
   "completionBoundary": {
     "isCompletionEvidence": false,
