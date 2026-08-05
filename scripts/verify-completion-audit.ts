@@ -7626,6 +7626,9 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     expectedResultCount: number;
     requiredOutcomeNoteCount: number;
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
     canonicalNotesFile: string;
     suggestedCandidateFile: string;
     candidateInitializationCommand: string;
@@ -11096,6 +11099,9 @@ assert.deepEqual(
     expectedResultCount: templateCase.expectedResultCount,
     requiredOutcomeNoteCount: templateCase.requiredOutcomeNoteCount,
     readyForResultEntry: templateCase.readyForResultEntry,
+    candidateCheckStatus: templateCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: templateCase.candidateBlockedWhileCaseReports,
+    candidateCheckBlockedReason: templateCase.candidateCheckBlockedReason,
     canonicalNotesFile: templateCase.canonicalNotesFile,
     suggestedCandidateFile: templateCase.suggestedCandidateFile,
     candidateInitializationCommand: templateCase.candidateInitializationCommand,
@@ -11122,6 +11128,13 @@ assert.deepEqual(
     requiredOutcomeNoteCount: nativeManualDraftReport.requiredOutcomeNotes[manualCase.id]?.length ?? 0,
     readyForResultEntry:
       nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.readyForResultEntry ?? "",
+    candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateBlockedWhileCaseReports:
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.readyForResultEntry ?? "",
+    candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${
+      nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
+        .canonicalNotesFile ?? ""
+    } is completed.`,
     canonicalNotesFile:
       nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.resultEntry
         .canonicalNotesFile ?? "",
