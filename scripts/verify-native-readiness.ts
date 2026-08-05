@@ -32,6 +32,19 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type StaleSourceOnlyCapture = {
+  gate: "STALE_SOURCE_ONLY=1";
+  source: string;
+  caseIds: string[];
+  caseCount: number;
+  commandCount: number;
+  dryRunCommand: string;
+  executionPreflightCommand: string;
+  interactiveExecutionCommand: string;
+  continuousExecutionCommand: string;
+  rule: string;
+};
+
 type CaseNextStepSummary = {
   caseCount: number;
   blockedCaseCount: number;
@@ -365,6 +378,7 @@ const nativeManualNextActionsReport = readJson<{
       report: string;
       purpose: string;
     };
+    staleSourceOnlyCapture: StaleSourceOnlyCapture;
   };
   recommendedSequence: [
     {
@@ -633,6 +647,7 @@ const staleAppSourceRecapture = {
   completionEvidence: false,
   instruction:
     "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and rewrite canonical notes with the current fingerprint before result entry.",
+  shortcut: nativeManualNextActionsReport.recommendedSession.staleSourceOnlyCapture,
   cases: staleAppSourceRecaptureCases,
 };
 assert.equal(
@@ -644,6 +659,33 @@ assert.equal(
   staleAppSourceRecapture.completionEvidence,
   false,
   "native readiness stale-source recapture summary must not be completion evidence",
+);
+assert.equal(staleAppSourceRecapture.shortcut.gate, "STALE_SOURCE_ONLY=1", "native readiness stale-source shortcut gate changed");
+assert.deepEqual(
+  staleAppSourceRecapture.shortcut.caseIds,
+  nativeManualCaseNextSteps.rows
+    .filter((manualCase) => manualCase.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+    .map((manualCase) => manualCase.id),
+  "native readiness stale-source shortcut cases must mirror stale-source result-entry cases",
+);
+assert.equal(
+  staleAppSourceRecapture.shortcut.caseCount,
+  staleAppSourceRecapture.shortcut.caseIds.length,
+  "native readiness stale-source shortcut case count must match case ids",
+);
+assert(
+  staleAppSourceRecapture.shortcut.commandCount > 0 &&
+    staleAppSourceRecapture.shortcut.commandCount < nativeManualStatus.captureCommandCount,
+  "native readiness stale-source shortcut must narrow the full native/manual capture command list",
+);
+assert(
+  [
+    staleAppSourceRecapture.shortcut.dryRunCommand,
+    staleAppSourceRecapture.shortcut.executionPreflightCommand,
+    staleAppSourceRecapture.shortcut.interactiveExecutionCommand,
+    staleAppSourceRecapture.shortcut.continuousExecutionCommand,
+  ].every((command) => command.startsWith("STALE_SOURCE_ONLY=1 ") && command.includes("native-manual-capture-commands.sh")),
+  "native readiness stale-source shortcut commands must use the capture helper with the stale-source gate",
 );
 const blockers = [
   ...(!commandChecks.expo.available

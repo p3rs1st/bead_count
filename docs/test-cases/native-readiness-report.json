@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T16:16:14.412Z",
+  "generatedAt": "2026-08-05T16:29:39.631Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "71f65b7799850140b74844b5dffb2cbcbb2796fa30625cfa521b96a3fe8c7169"
+      "sha256": "f5340b6ff26203ec6829514711f364d0357f156b0223c60c6cf1a232183aa014"
     },
     {
       "file": "package.json",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "febe75de41ee4765e77ba9bac11da61bce01dcefa86ce7217c289c11f73d4710"
+      "sha256": "90f3f480f8835cdb356b7ad45a085296d6204a3e2e8a197082660433cf38b343"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "a9fd8ed41b82f80750293c744e2b006ed6284d45ad40a4efaa9d10cf29078bba"
+      "sha256": "29bdfb7111dbca168a4bf4f1e24b11920f77be822e8dbade610d2ae7ce019ceb"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "06d44b81ad3b02a6f397457906a50e75ca4e4f2d598be2f053bb2987abe70008"
+      "sha256": "d6913d90f8420e3595bec5fb358bf0dc18654d4b262ea2c932298c102eec2766"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d7971d0f0789c580980309c0cccd15eb8f3f0104dded5ff582c1e9091f6b2836"
+      "sha256": "2a2479fc45ca85fba33b17838008267142adc58ba2af8be9a63bffde9b32983d"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "cbf844eb5e19e947797ff3823c3a675cbf4865ede9b5f77c1d9441872b0eddcb"
+      "sha256": "87c0ed380dfb7faeee90ba26d87da2c352a1284dadd94e639a5705eedd511942"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "81be5b8e3437e95b423777474e2a1b03dd6e40c10244c60745b63262cde629dd"
+      "sha256": "2b95fd7dc0cbeaef7f2374d654bd97b74bea7346843762f55bea99d241f7ff57"
     }
   ],
   "automatedNativeReady": false,
@@ -742,6 +742,26 @@
     "staleEvidenceCount": 38,
     "completionEvidence": false,
     "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and rewrite canonical notes with the current fingerprint before result entry.",
+    "shortcut": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "source": "native-manual-execution-queue case readyForResultEntry",
+      "caseIds": [
+        "native-pattern-generated-grid",
+        "native-pattern-downloaded-webp",
+        "native-excel-import",
+        "native-backup-import",
+        "native-export-share-sheets",
+        "native-runtime-responsiveness",
+        "human-visual-review"
+      ],
+      "caseCount": 7,
+      "commandCount": 27,
+      "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+    },
     "cases": [
       {
         "id": "native-pattern-generated-grid",
