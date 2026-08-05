@@ -1835,7 +1835,7 @@ const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script executes parsed capture commands directly without bash -lc",
   "generated shell script can run execution preflight without adb capture",
   "generated shell script can pause for per-capture confirmation before adb-backed execution",
-  "generated shell script prints case-specific canonical notes, candidate, blocked reason, and result-entry evidence counts beside capture commands",
+  "generated shell script prints case-specific canonical notes, candidate, case readiness blocker, blocked reason, and result-entry evidence counts beside capture commands",
   "generated shell script prints adb serial, app foreground, current-screen, canonical-notes, evidence-review, and readiness guardrails before capture",
   "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
   "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
@@ -6357,6 +6357,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     suggestedCandidateFile: string;
     readyForResultEntry: string;
     candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
     candidateCheckBlockedReason: string;
     evidenceToListCount: number;
     queueArtifactEvidenceCount: number;
@@ -13396,6 +13397,7 @@ assert.deepEqual(
     suggestedCandidateFile: queueCase.resultEntry.suggestedCandidateFile,
     readyForResultEntry: queueCase.readyForResultEntry,
     candidateCheckStatus: "blocked_missing_evidence_files",
+    candidateBlockedWhileCaseReports: queueCase.readyForResultEntry,
     candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueCase.id} until every listed capture artifact exists and ${queueCase.resultEntry.canonicalNotesFile} is completed.`,
     evidenceToListCount: queueCase.resultEntry.evidenceToList.length,
     queueArtifactEvidenceCount: queueCase.resultEntry.queueArtifactEvidence.length,
