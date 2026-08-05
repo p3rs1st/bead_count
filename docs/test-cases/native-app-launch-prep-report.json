@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:32:01.559Z",
+  "generatedAt": "2026-08-05T01:56:37.020Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,25 +7,25 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "111d10cf871a6f3537ccae384989c82d6ed2a0c086fe32365b7262d57be8ddb2"
+      "sha256": "b7ddead2ce52be680f222e9a641b8b257683b1a922f2748a9552421bd75149b2"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "5930efcf8b9a118385d3de57dbece1d27389131e75d2c6dd630d4526a5be3233"
+      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
     }
   ],
   "passed": true,
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "apk": {
     "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
@@ -52,26 +52,60 @@
   },
   "adb": {
     "adbExists": true,
-    "devices": [],
-    "onlineDeviceCount": 0,
-    "selectedSerial": "",
+    "devices": [
+      {
+        "serial": "10.90.213.85:38431",
+        "state": "device",
+        "raw": "10.90.213.85:38431     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:16"
+      }
+    ],
+    "onlineDeviceCount": 1,
+    "selectedSerial": "10.90.213.85:38431",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "packageInstalled": false,
-    "mainActivityForeground": false
+    "packageInstalled": true,
+    "mainActivityForeground": true,
+    "runtimeLoadErrorVisible": false,
+    "currentFocus": [
+      "mCurrentFocus=Window{a39da38 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{6d82530 u0 com.anonymous.bead_count/.MainActivity} t34164}"
+    ],
+    "pidof": "14731"
   },
   "evidenceArtifacts": {
-    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
+    "uninstallExisting": "docs/test-cases/native-device-evidence/native-app-launch-prep-uninstall-existing.txt",
+    "install": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
+    "installConfirmUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-ui.txt",
+    "installConfirmTap": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-tap.txt",
+    "installConfirmAfterUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-after-ui.txt",
+    "launch": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-app-launch-prep-activity-top.txt",
+    "pidofApp": "docs/test-cases/native-device-evidence/native-app-launch-prep-pidof.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-app-launch-prep-logcat.txt",
+    "launchUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-launch-ui.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-app-launch-prep-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-app-launch-prep.png"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
-  "status": "blocked",
+  "status": "launched",
+  "screenshot": {
+    "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
+    "present": true,
+    "bytes": 264858,
+    "validPng": true,
+    "width": 1240,
+    "height": 2772
+  },
   "assessment": {
-    "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch",
-    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
+    "launchReady": true,
+    "result": "native_app_installed_and_foregrounded_manual_cases_still_required",
+    "reason": "The APK installed, MainActivity reached foreground, and a valid screenshot was captured without a React Native bundle load error. Manual picker, share-sheet, gesture, responsiveness, and visual cases still need execution."
   }
 }

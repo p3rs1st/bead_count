@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:36:31.615Z",
+  "generatedAt": "2026-08-05T02:02:35.293Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "b667e8f2cac21731d4287053685f3d4c0b194533c1ea5043366d18224de82999"
+      "sha256": "21a9f044a6e2841fb13b39c4b9067fef1b89d093370e8592e7f986a4edbc841f"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "9101b5dd185e786b692112a56d1c9e67baec5717d958e31eb8c992e244fc6b0b"
+      "sha256": "09eaa5895219a907854dc13f6d5ea7e46a2855872d2ef78a729a68fc448d13ef"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "f1d31f1db9db1b025a76cbfbeae8e5c1a90e15f2c4b55a6ede80098016905c00"
+      "sha256": "a40059b927732ac9726ae1d1843d40fd1280ea9705d0556e8c3f4ef238a910cf"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -50,9 +50,9 @@
     "stdoutTail": [
       "> bead_count@1.0.0 test:native-manual-execution-queue",
       "> tsx scripts/verify-native-manual-execution-queue.ts",
-      "Native rerun gate: blocked_until_new_native_target_signal",
-      "Repeat blocked native attempts: false",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Native rerun gate: native_target_signal_available",
+      "Repeat blocked native attempts: true",
+      "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -160,11 +160,11 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "f1d31f1db9db1b025a76cbfbeae8e5c1a90e15f2c4b55a6ede80098016905c00",
-    "queueChecklist": "afef9bf321a43de053189172edee1d7c0f8a6272b65cd03f421c229b7d67591c",
+    "queueReport": "a40059b927732ac9726ae1d1843d40fd1280ea9705d0556e8c3f4ef238a910cf",
+    "queueChecklist": "a53e0bd4190030b1f4fa0312d80d31557799985e041bccf6dc55207dd174369e",
     "candidateSkeleton": "20be09e492c83ec14daca93ca7c9a0bba30969e98b882be0ff870c1402828fed",
-    "draftReport": "b667e8f2cac21731d4287053685f3d4c0b194533c1ea5043366d18224de82999",
-    "evidenceGapsReport": "9101b5dd185e786b692112a56d1c9e67baec5717d958e31eb8c992e244fc6b0b",
+    "draftReport": "21a9f044a6e2841fb13b39c4b9067fef1b89d093370e8592e7f986a4edbc841f",
+    "evidenceGapsReport": "09eaa5895219a907854dc13f6d5ea7e46a2855872d2ef78a729a68fc448d13ef",
     "handoffReport": "41b499360180d4bd2cc5fa9aee0857cbffda2d447292e19974bea315be14eb13"
   },
   "assertions": [

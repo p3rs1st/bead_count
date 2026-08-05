@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:34:19.412Z",
+  "generatedAt": "2026-08-05T02:02:28.083Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4b960c119e96604377c161dad28b86f59859b420959dc185d68adfb77f286542"
+      "sha256": "37c3d7db7819e9e7a35bf1a7afe459fdc065591fe647cd6df68d89b467c70f79"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -75,16 +75,16 @@
     "manualCompletionAchieved": false
   },
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "queue": {
     "status": "missing_native_manual_evidence",

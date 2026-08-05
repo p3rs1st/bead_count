@@ -1,9 +1,10 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:45395 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-
+08-05 09:52:30.803  6722 16429 I metis_v2_WifiDataCollector: onScanResultsAvailable
+08-05 09:52:30.860  5612  7515 I OplusLocationManager: handleScanResult: WifiScanState = 0
 
 stderr:
 

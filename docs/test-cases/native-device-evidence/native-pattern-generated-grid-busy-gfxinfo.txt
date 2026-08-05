@@ -1,74 +1,64 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.239:36183 shell dumpsys gfxinfo com.anonymous.bead_count
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 shell dumpsys gfxinfo com.anonymous.bead_count
 exitCode=0
 signal=null
 
 stdout:
 Applications Graphics Acceleration Info:
-Uptime: 39079560 Realtime: 39079560
+Uptime: 426216253 Realtime: 426216253
 
-** Graphics info for pid 26200 [com.anonymous.bead_count] **
+** Graphics info for pid 14731 [com.anonymous.bead_count] **
 
-Stats since: 38910218071405ns
-Total frames rendered: 57
-Janky frames: 11 (19.30%)
-Janky frames (legacy): 14 (24.56%)
+Stats since: 426198067466531ns
+Total frames rendered: 11
+Janky frames: 5 (45.45%)
+Janky frames (legacy): 4 (36.36%)
 50th percentile: 5ms
-90th percentile: 27ms
-95th percentile: 29ms
-99th percentile: 42ms
-Number Missed Vsync: 0
-Number High input latency: 18
-Number Slow UI thread: 9
+90th percentile: 26ms
+95th percentile: 93ms
+99th percentile: 93ms
+Number Missed Vsync: 2
+Number High input latency: 8
+Number Slow UI thread: 3
 Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 9
-Number Frame deadline missed: 11
-Number Frame deadline missed (legacy): 8
-HISTOGRAM: 5ms=38 6ms=2 7ms=0 8ms=0 9ms=1 10ms=1 11ms=2 12ms=0 13ms=3 14ms=1 15ms=1 16ms=0 17ms=0 18ms=0 19ms=1 20ms=0 21ms=1 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=2 28ms=1 29ms=1 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=1 40ms=0 42ms=1 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 3
+HISTOGRAM: 5ms=6 6ms=0 7ms=1 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=1 23ms=0 24ms=1 25ms=0 26ms=1 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=1 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
 50th gpu percentile: 2ms
-90th gpu percentile: 7ms
-95th gpu percentile: 8ms
-99th gpu percentile: 11ms
-GPU HISTOGRAM: 1ms=8 2ms=39 3ms=0 4ms=0 5ms=0 6ms=3 7ms=3 8ms=2 9ms=1 10ms=0 11ms=1 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+90th gpu percentile: 2ms
+95th gpu percentile: 2ms
+99th gpu percentile: 2ms
+GPU HISTOGRAM: 1ms=5 2ms=6 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
 
 Pipeline=Skia (OpenGL)
-Memory policy:
-  Max surface area: 2527200
-  Max resource usage: 121.31MB (x48)
-  Background retention: 50% (altUiHidden = true)
-  GPU Context timeout: 10
-Contexts: 1 (stopped = 0)
 CPU Caches:
-  Glyph Cache: 655.47 KB (1 entry)
-  Glyph Count: 163 
+  Glyph Cache: 377.45 KB (1 entry)
+  Glyph Count: 162 
 Total CPU memory usage:
-  671206 bytes, 655.47 KB (0.00 bytes is purgeable)
+  386509 bytes, 377.45 KB (0.00 bytes is purgeable)
 GPU Caches:
   Other:
-    TextBlobCache: 30.22 KB (1 entry)
+    Other: 16.62 KB (1 entry)
   Image:
-    Texture: 541.99 KB (5 entries)
+    Texture: 66.91 KB (2 entries)
   Scratch:
-    Buffer Object: 78.00 KB (2 entries)
-    Texture: 2.04 MB (2 entries)
+    Buffer Object: 48.00 KB (1 entry)
+    Texture: 2.06 MB (2 entries)
 Total GPU memory usage:
-  2809624 bytes, 2.68 MB (400.21 KB is purgeable)
+  2295344 bytes, 2.19 MB (128.93 KB is purgeable)
 
 Profile data in ms:
 
-	com.anonymous.bead_count/com.anonymous.bead_count.MainActivity/android.view.ViewRootImpl@44ce84a (visibility=0)
+	com.anonymous.bead_count/com.anonymous.bead_count.MainActivity/android.view.ViewRootImpl@53f69a1 (visibility=0)
 View hierarchy:
 
-  com.anonymous.bead_count/com.anonymous.bead_count.MainActivity/android.view.ViewRootImpl@44ce84a
-  91 views, 203.93 kB of render nodes
+  com.anonymous.bead_count/com.anonymous.bead_count.MainActivity/android.view.ViewRootImpl@53f69a1
+  75 views, 170.18 kB of render nodes
 
 
 Total ViewRootImpl   : 1
-Total attached Views : 91
-Total RenderNode     : 203.93 kB (used) / 668.05 kB (capacity)
-
-Total STB frames rendered : 0
-  ProcessConfig(#-1)={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.170 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}
-  Application ResourcesConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.170 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}
+Total attached Views : 75
+Total RenderNode     : 170.18 kB (used) / 546.65 kB (capacity)
 
 stderr:
 

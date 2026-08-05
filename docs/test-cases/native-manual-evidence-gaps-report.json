@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:33:45.141Z",
+  "generatedAt": "2026-08-05T02:05:17.308Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4b960c119e96604377c161dad28b86f59859b420959dc185d68adfb77f286542"
+      "sha256": "37c3d7db7819e9e7a35bf1a7afe459fdc065591fe647cd6df68d89b467c70f79"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -31,34 +31,34 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "68d49c0db4360ef268bb6d802757ac5992cbc64a13e21c459b265a8f1cbb673b"
+      "sha256": "a47721fdf86cf5ae6e54b0838f04f33934e043759574b3ec85801a78fc8f091d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "3b019d375849137f6ecc475b7622458307667bd7e74825c62f2cc88091b95f9f"
+      "sha256": "d9015bed90d4f19d07e0c526103abb05cfe4fe46f7333e41e5c6ee3c161573f4"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "ee8723211de732b22b9c5a704b060c8805e12960a412bb720c151fa3343aedca"
+      "sha256": "89a647c157a3b1bb8787ab44dfec8e271255dd9d458afa0e3b2908b2937ad276"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "5930efcf8b9a118385d3de57dbece1d27389131e75d2c6dd630d4526a5be3233"
+      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
@@ -76,7 +76,7 @@
       "src/lib/storage.ts",
       "src/lib/types.ts"
     ],
-    "staleEvidenceCount": 9
+    "staleEvidenceCount": 7
   },
   "plan": "docs/test-cases/manual-native-plan.json",
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
@@ -89,28 +89,28 @@
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
-    "staleAppSourceFingerprintEvidence": 9,
+    "staleAppSourceFingerprintEvidence": 7,
     "localFixtureFilesReady": 13
   },
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
-    "status": "blocked",
-    "result": "no_adb_device_online_for_native_fixture_staging",
+    "status": "staged",
+    "result": "native_fixtures_staged_to_device",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-    "fixturesReadyOnDevice": false,
+    "fixturesReadyOnDevice": true,
     "localFixtureFilesReady": 13
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
-    "status": "blocked",
-    "result": "no_adb_device_online_for_native_app_launch",
+    "status": "launched",
+    "result": "native_app_installed_and_foregrounded_manual_cases_still_required",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "launchReady": false
+    "launchReady": true
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_adb_device_online_for_native_case_capture",
+    "result": "native_case_evidence_captured_manual_result_still_required",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -194,7 +194,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -209,7 +209,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -219,42 +219,42 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
           "kind": "screenshot",
-          "bytes": 289510
+          "bytes": 263570
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
           "kind": "status",
-          "bytes": 353
+          "bytes": 352
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2705
+          "bytes": 2707
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
           "kind": "supporting",
-          "bytes": 382
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10955
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22456
+          "bytes": 21311
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 883
+          "bytes": 881
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
@@ -294,16 +294,24 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
           "kind": "notes",
-          "bytes": 7405
+          "bytes": 7863
         }
       ],
       "missingEvidence": [],
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
         "evidenceWithFingerprintCount": 3,
-        "currentEvidenceCount": 1,
-        "staleEvidenceCount": 2,
+        "currentEvidenceCount": 3,
+        "staleEvidenceCount": 0,
         "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
+            ],
+            "current": true
+          },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
             "kind": "supporting",
@@ -311,26 +319,17 @@
               "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
             ],
             "current": true
-          }
-        ],
-        "staleEvidence": [
-          {
-            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "kind": "supporting",
-            "fingerprints": [
-              "d00597820c8439d295190246407eba0ce25bab8973eb490aee3fdce173d41b40"
-            ],
-            "current": false
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "kind": "notes",
             "fingerprints": [
-              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+              "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
             ],
-            "current": false
+            "current": true
           }
-        ]
+        ],
+        "staleEvidence": []
       },
       "missingRequiredEvidence": [
         {
@@ -407,7 +406,7 @@
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-pattern-downloaded-webp",
@@ -421,7 +420,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -436,7 +435,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -446,7 +445,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
@@ -647,7 +646,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -662,7 +661,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -672,7 +671,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         }
       ],
       "missingEvidence": [
@@ -934,7 +933,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -949,7 +948,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -959,7 +958,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         }
       ],
       "missingEvidence": [
@@ -1449,7 +1448,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1464,7 +1463,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -1474,7 +1473,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         }
       ],
       "missingEvidence": [
@@ -1704,7 +1703,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1719,7 +1718,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -1729,7 +1728,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         }
       ],
       "missingEvidence": [
@@ -1943,7 +1942,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1958,7 +1957,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -1968,7 +1967,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         }
       ],
       "missingEvidence": [
@@ -2194,7 +2193,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 133
+          "bytes": 223
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2209,7 +2208,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 345305
+          "bytes": 168376
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
@@ -2219,7 +2218,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22315
+          "bytes": 14904
         },
         {
           "path": "docs/test-cases/visual-review-report.json",

@@ -1,17 +1,42 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:45395 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-05 09:11:26.480 25884 25884 I Quality : Skipped: false 1 cost 11.889287 refreshRate 8305703 bit true processName com.anonymous.bead_count
-08-05 09:11:26.605  6004  6004 I SG::UmsScanner: msg.what = 100, msg.obj = com.anonymous.bead_count
-08-05 09:11:26.605  6004  6004 I SG::UmsScanner: scanPkgInner pkg: com.anonymous.bead_count start...
-08-05 09:11:26.605  6004  6134 I SG::UmsScanner: queryAccessPackages in, pkg = com.anonymous.bead_count
-08-05 09:11:26.606  6004 28735 I SG::UmsScanner: delete: PackageInfo(packageName=com.anonymous.bead_count, path=[], updateTime=0, versionCode=0)
-08-05 09:11:26.606  6004 28735 I SG::StaticManager[RepositoryManager]: remove. packageInfo=PackageInfo(packageName=com.anonymous.bead_count, path=[], updateTime=0, versionCode=0)
-08-05 09:11:26.815  6614  6729 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.android.launcher, NextAppName = com.anonymous.bead_count
-08-05 09:11:26.821  6614  6729 I metis_v2_AppSwitchDataCollector: AppEnterEvent =  com.anonymous.bead_count, windowMode = 1
-08-05 09:11:30.668  6313 28649 W yAF.TPLog.FrameworkUpdateListener: [com.anonymous.bead_count] removed. Stop sending intent
+08-05 09:59:50.753  3008  3080 I WindowStateExtImpl: onSurfaceShowChange show = true mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
+08-05 09:59:50.757 14731 14731 W SoLoader: Recording new base apk path: /data/app/~~ZIym0oH9p5pJmYixVw2yug==/com.anonymous.bead_count-RNvQ-vrPJNBY81v8GI-BEw==/base.apk
+08-05 09:59:50.757 14731 14731 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~ZIym0oH9p5pJmYixVw2yug==/com.anonymous.bead_count-RNvQ-vrPJNBY81v8GI-BEw==/base.apk!/lib/arm64-v8a]]
+08-05 09:59:50.759 14731 14731 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~ZIym0oH9p5pJmYixVw2yug==/com.anonymous.bead_count-RNvQ-vrPJNBY81v8GI-BEw==/lib/arm64 flags = 0]]
+08-05 09:59:50.779 14731 19311 E mous.bead_count: Loaded layer handle (992910208079112075) for layer /my_product/lib64/libcolorx-loader.so
+08-05 09:59:50.779 14731 19311 E mous.bead_count: Looking for entrypoint ColorX_Check
+08-05 09:59:50.779 14731 19311 E mous.bead_count: Found ColorX_Check for /my_product/lib64/libcolorx-loader.so
+08-05 09:59:50.779 14731 19311 E mous.bead_count: Check failed
+08-05 09:59:50.812  1794  4723 I SurfaceFlinger: [SF client] NEW(0xb400007769510b00) for (14731:com.anonymous.bead_count)
+08-05 09:59:50.819  3008  6242 I WindowManager: addWindow: New client android.os.BinderProxy@314269b : window=Window{a39da38 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
+08-05 09:59:50.822 14731 14731 I Quality : Skipped: false 1 cost 12.833958 refreshRate 8307511 bit true processName com.anonymous.bead_count
+08-05 09:59:50.823  3008  6242 I WindowManager: Window{a39da38 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from NO_SURFACE to DRAW_PENDING; reason: resetDrawState
+08-05 09:59:50.852 14731 14731 I DynamicFramerate [FRTCConfigManager]: FRTCConfigManager: FRTC_CAPABILITY = 120, package name = com.anonymous.bead_count, PACKAGE_ENABLE = false
+08-05 09:59:50.852 14731 14731 I DynamicFramerate [DynamicFrameRateController]: init info: mPackageName = com.anonymous.bead_count, mIsEnabled = false
+08-05 09:59:50.852  3008  6244 I WindowManager: Window{a39da38 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from DRAW_PENDING to COMMIT_DRAW_PENDING; reason: finishDrawingLocked
+08-05 09:59:50.853  3008  3080 I WindowManager: Window{a39da38 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from COMMIT_DRAW_PENDING to READY_TO_SHOW; reason: commitFinishDrawingLocked
+08-05 09:59:50.856  3008  3080 I WindowManager: Window{a39da38 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} state from READY_TO_SHOW to HAS_DRAWN; reason: performShowLocked
+08-05 09:59:50.859  3008  4747 I FocusResolver: updateFocusedWindow, a39da38 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
+08-05 09:59:50.859  3008  4747 I FocusResolver:     displayId=0, name='a39da38 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity'
+08-05 09:59:50.863  1414  1420 I statsd  : An anomaly (104840000001) (48)0x10000->10326[I] (48)0x20000->com.anonymous.bead_count[S] (48)0x30000->3[I]  has occurred! Informing subscribers.
+08-05 09:59:50.863  3008  3075 I Quality : LaunchTime2.0: com.anonymous.bead_count/.MainActivity 1 177 com.android.shell 64 48 7105 4 171245568 0 0
+08-05 09:59:50.863  3008  3075 I ActivityTaskManager: Displayed com.anonymous.bead_count/.MainActivity: +186ms
+08-05 09:59:50.909 14731 19316 I ReactNativeJS: Running "main"
+08-05 09:59:50.972 14731 19316 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
+08-05 09:59:51.005 14731 14731 I Quality : Skipped: true 1 cost 9.828998 refreshRate 8305768 bit true processName com.anonymous.bead_count
+08-05 09:59:51.026  3008  3080 I OplusAppSwitchManagerService:  handleAppVisible , r = ActivityRecord{6d82530 u0 com.anonymous.bead_count/.MainActivity} t34164}
+08-05 09:59:51.084 14731 14731 I Quality : Skipped: false 1 cost 13.974768 refreshRate 8306587 bit true processName com.anonymous.bead_count
+08-05 09:59:51.108 14731 14731 I Quality : Skipped: true 2 cost 21.462976 refreshRate 8306685 bit true processName com.anonymous.bead_count
+08-05 09:59:51.219  3008  4747 I SurfaceAnimationRunner: startAnimation requiresEdgeExtension=false, animationLeash=Surface(name=Surface(name=9c0c7de Splash Screen com.anonymous.bead_count)/@0xa2f6203 - animation-leash of window_animation)/@0x75bd580, runningAnim=com.android.server.wm.SurfaceAnimationRunner$RunningAnimation@e2717b9, mPreProcessingAnimations={}
+08-05 09:59:51.223  3008  6244 W InputManager-JNI: Input channel object '9c0c7de Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
+08-05 09:59:51.374  3008  3080 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.anonymous.bead_count parentPkgName = com.anonymous.bead_count
+08-05 09:59:51.374  3008  3080 I WindowManager: Window{9c0c7de u0 Splash Screen com.anonymous.bead_count EXITING} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
+08-05 09:59:51.538  6722  9827 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.android.launcher, NextAppName = com.anonymous.bead_count
+08-05 09:59:51.557  6722  9827 I metis_v2_AppSwitchDataCollector: AppEnterEvent =  com.anonymous.bead_count, windowMode = 1,firstStart = true
 
 stderr:
 

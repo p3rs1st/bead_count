@@ -1,44 +1,20 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.239:36183 shell dumpsys activity top # first 120 lines selected by verifier
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:38431 shell dumpsys activity top # first 120 lines selected by verifier
 exitCode=0
 signal=null
 
 stdout:
-TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
-  ACTIVITY com.sec.android.app.launcher/com.android.quickstep.RecentsActivity e8d26ca pid=4290 userId=0 uid=10145 displayId=0(type=INTERNAL)
-    Local Activity eb015ee State:
+TASK 10311:com.android.cts.verifier id=33114 userId=0
+  ACTIVITY com.android.cts.verifier/.view.MainActivity 99460ff pid=5732
+    Local Activity 2bbb815 State:
       mResumed=false mStopped=true mFinished=false
       mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
       mChangingConfigurations=false
-      mCurrentConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}
+      mCurrentConfig={1.0 ?mcc?mnc [zh_CN] ldltr sw354dp w354dp h744dp 560dpi nrml long hdr widecg port finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1240, 2772) mAppBounds=Rect(0, 110 - 1240, 2716) mMaxBounds=Rect(0, 0 - 1240, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0mThemeChanged= 0, mThemeChangedFlags= 0, mFlipFont= 0, mAccessibleChanged= -1, mUxIconConfig= 3470610514986926112, mMaterialColor= 0, mUserId= 0, mFontUserId= 0, mFontVariationSettings= 226, mFoldingAngle = -1.0, mIconPackName= , mDarkModeBackgroundMaxL= 0.0, mDarkModeDialogBgMaxL= 27.0, mDarkModeForegroundMinL= 100.0, mOplusConfigType= 1, mOplusChangedConfigs= 0, OpSans= 0, mBurmeseFontFlag= 2, mFlag= 0, mPuttDisplayFlag= -1}
       mLoadersStarted=true
-      Active Fragments in 1c628f9:
-        #0: ReportFragment{b71803e #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
-          mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
-          mState=3 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
-          mAdded=true mRemoving=false mFromLayout=false mInLayout=false
-          mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
-          mRetainInstance=false mRetaining=false mUserVisibleHint=true
-          mFragmentManager=FragmentManager{1c628f9 in HostCallbacks{25aae9f}}
-          mHost=android.app.Activity$HostCallbacks@25aae9f
-          Child FragmentManager{fcafbec in ReportFragment{b71803e}}:
-            FragmentManager misc state:
-              mHost=android.app.Activity$HostCallbacks@25aae9f
-              mContainer=android.app.Fragment$1@6b75bb5
-              mParent=ReportFragment{b71803e #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
-              mCurState=3 mStateSaved=true mDestroyed=false
-      Added Fragments:
-        #0: ReportFragment{b71803e #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
       FragmentManager misc state:
-        mHost=android.app.Activity$HostCallbacks@25aae9f
-        mContainer=android.app.Activity$HostCallbacks@25aae9f
+        mHost=android.app.Activity$HostCallbacks@6c78e06
+        mContainer=android.app.Activity$HostCallbacks@6c78e06
         mCurState=3 mStateSaved=true mDestroyed=false
-    PhoneWindow:
-      mStatusBarColor=0x0 mForcedStatusBarColor=true
-      mNavigationBarColor=0x0 mForcedNavigationBarColor=false
-      mDeviceDefaultNavigationBarColor=0xFFF6F6F8
-      mDefaultNavigationBarColor=0xFFF6F6F8
-      mSettingsNavigationBarColor=0xFFF6F6F8
-      mThemeApplied=false
     ViewRoot:
       mAdded=true
       mRemoved=false
@@ -49,10 +25,6 @@ TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
       mPendingInputEventCount=0
       mProcessInputEventsScheduled=false
       mTraversalScheduled=false
-      mReportNextDraw=false
-      mLastPerformTraversalsFailedReason=view_not_visible
-      mLastReportedMergedConfiguration={mGlobalConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.69 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0} mOverrideConfig={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}}
-      mLastConfigurationFromResources={1.0 ?mcc0mnc [zh_CN_#Hans,ko_KR] ldltr sw360dp w360dp h703dp 480dpi nrml long hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 87 - 1080, 2196) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0 mPopOver=off mOverlappingWithCutout=false mStageConfig=undefined mFreeformTaskPinningState=unpinned mCompatSandboxScale=-1.0 mDexTaskDockingState=none mFreeformTranslucent=UNDEFINED} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 desktop/d dm/n dc/d ?dcui themeSeq=0}
       mIsAmbientMode=false
       mUnbufferedInputSource=0
       mAttachInfo=       AttachInfo:
@@ -64,12 +36,12 @@ TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
       android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
       android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
       android.view.ViewRootImpl$WindowInputEventReceiver
-       mInputChannel: 82dafd7 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity (client)
+       mInputChannel: 3838652 com.android.cts.verifier/com.android.cts.verifier.view.MainActivity (client)
        mSeqMap: {}
        mReceiverPtr:
         mInputConsumer:
           mResampleTouch = true
-          mChannel = 82dafd7 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity (client)
+          mChannel = 3838652 com.android.cts.verifier/com.android.cts.verifier.view.MainActivity (client)
           mMsgDeferred: false
           Batches:
               <empty>
@@ -84,45 +56,73 @@ TASK null id=18559 userId=0 displayId=0(type=INTERNAL)
         
     Choreographer:
       mFrameScheduled=false
-      mLastFrameTime=38910306 (166496 ms ago)
+      mLastFrameTime=424034879 (2174547 ms ago)
     InsetsController:
       InsetsState
-        mDisplayFrame=Rect(0, 0 - 1080, 2340)
-        mDisplayCutout=DisplayCutout{insets=Rect(0, 87 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(512, 0 - 568, 87), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={3.0} cutoutSpec={M 0,0 H -9.333333333333333 V 29 H 9.333333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
-        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=102, center=Point(102, 102)}, RoundedCorner{position=TopRight, radius=102, center=Point(978, 102)}, RoundedCorner{position=BottomRight, radius=102, center=Point(978, 2238)}, RoundedCorner{position=BottomLeft, radius=102, center=Point(102, 2238)}]}
-        mRoundedCornerFrame=Rect(0, 0 - 1080, 2340)
-        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 88) rotation=0}
-        mDisplayShape=DisplayShape{ spec=1769313948 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
-          InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1596][1080,2340] visible=false flags= insetsRoundedCornerFrame=false
-          InsetsSource id=27 type=displayCutout frame=[0,0][1080,87] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=afb0000 type=statusBars frame=[0,0][1080,88] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=afb0005 type=mandatorySystemGestures frame=[0,0][1080,123] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=afb0006 type=tappableElement frame=[0,0][1080,88] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890001 type=navigationBars frame=[0,2196][1080,2340] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890004 type=systemGestures frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890005 type=mandatorySystemGestures frame=[0,2196][1080,2340] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890006 type=tappableElement frame=[0,2196][1080,2340] visible=true flags= insetsRoundedCornerFrame=false
-          InsetsSource id=23890024 type=systemGestures frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
-    WindowOnBackDispatcher:
-        Top Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda19@e875f50
-        Callbacks: 
-          Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda19@e875f50 Priority=0
+        mDisplayFrame=Rect(0, 0 - 1240, 2772)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 110 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(582, 0 - 658, 110), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1240 displayHeight=2772 physicalDisplayWidth=1240 physicalDisplayHeight=2772 density={3.5} cutoutSpec={M -38,0 L -38,110 L 38,110 L 38,0 Z} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=70, center=Point(70, 70)}, RoundedCorner{position=TopRight, radius=70, center=Point(1170, 70)}, RoundedCorner{position=BottomRight, radius=70, center=Point(1170, 2702)}, RoundedCorner{position=BottomLeft, radius=70, center=Point(70, 2702)}]}
+        mRoundedCornerFrame=Rect(0, 0 - 1240, 2772)
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(974, 0 - 1254, 110) rotation=0}
+          InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1240,110] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2716][1240,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_LEFT_GESTURES frame=[0,0][105,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_RIGHT_GESTURES frame=[1135,0][1240,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1240,152] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_BOTTOM_MANDATORY_GESTURES frame=[0,2660][1240,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_LEFT_DISPLAY_CUTOUT frame=[0,0][-100000,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_TOP_DISPLAY_CUTOUT frame=[0,0][1240,110] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_RIGHT_DISPLAY_CUTOUT frame=[100000,0][1240,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_BOTTOM_DISPLAY_CUTOUT frame=[0,100000][1240,2772] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1240,110] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_BOTTOM_TAPPABLE_ELEMENT frame=[0,0][0,0] visible=true insetsRoundedCornerFrame=false
+          InsetsSource type=ITYPE_IME frame=[0,0][0,0] visibleFrame=[0,1918][1240,2772] visible=false insetsRoundedCornerFrame=false
     View Hierarchy:
-      DecorView@abe1ab4[RecentsActivity]
-        r8.d{90bd926 V.ED..... ......ID 0,0-1080,2340} WBlurView - visibility:0, alpha:1.0
-        r8.c{f993967 V.ED..... ........ 0,0-1080,2340} ScrimView - visibility:0, alpha:1.0
-        android.widget.ImageView{650314 G.ED..... ......ID 0,0-1080,2340}
-        android.widget.LinearLayout{d760503 V.E...... ........ 0,0-1080,2340}
-          android.view.ViewStub{d01624a G.E...... ......I. 0,0-0,0 #10201cc android:id/action_mode_bar_stub}
-          android.widget.FrameLayout{bcc61b2 V.E...... ........ 0,88-1080,2196 #1020002 android:id/content}
-            androidx.constraintlayout.widget.ConstraintLayout{76a97bd V.E...... ........ 0,0-1080,2108}
-        android.widget.FrameLayout{a2df2b9 V.E...... .......D 0,0-1080,2340 #7f0a0429 app:id/recentContainer}
-          com.honeyspace.ui.honeypots.tasklist.presentation.TaskListContainerView{6cb38ce V.E...... ........ 0,0-1080,2340 #7f0a05dc app:id/taskListContainer}
-            he.g0{4193c80 V.ED..... ........ -648,0-1728,2340}
-            androidx.constraintlayout.widget.ConstraintLayout{30ec037 V.E...... ........ 0,0-1080,2340 #7f0a0136 app:id/clearAllContainer}
-              android.widget.Button{57af936 GFED..C.. ......I. 255,1764-825,1896 #7f0a0137 app:id/clear_all}
-              androidx.constraintlayout.widget.Guideline{d62c9a4 G.ED..... ......I. 0,1764-0,1764 #7f0a0245 app:id/guideline}
-            androidx.constraintlayout.widget.ConstraintLayout{4c595bb G.E...... ......I. 0,0-0,0 #7f0a01e6 app:id/emptyMessageContainer}
+      DecorView@ebbd085[MainActivity]
+        android.widget.LinearLayout{eec45df V.E...... .......D 0,0-1240,2772 viewInfo = }
+          android.view.ViewStub{ee17cc7 G.E...... ......I. 0,0-0,0 #10201c5 android:id/action_mode_bar_stub viewInfo = }
+          android.widget.FrameLayout{3f9ec7e V.E...... .......D 0,0-1240,2772 #1020002 android:id/content viewInfo = }
+            androidx.appcompat.widget.LinearLayoutCompat{5379e39 V.E...... .......D 0,0-1240,2772 viewInfo = }
+              android.widget.LinearLayout{49864cf V.E...... ........ 0,0-1240,508 viewInfo = }
+                android.widget.TextView{ab42e5c VFED..C.. ........ 431,-9-809,481 #7f080140 app:id/tv_head viewInfo = }
+              android.widget.ListView{ed86600 VFED.VC.. .......D 0,508-1240,2367 #7f0800b4 app:id/list_device viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{5074549 V.E...... .......D 0,0-1240,138 viewInfo = }
+                  android.widget.LinearLayout{aaaee4e V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{db76b6f V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{aec07c V.ED..... ........ 172,0-359,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{4f5ed05 V.ED..... ........ 359,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{1cba15a V.E...... .......D 0,142-1240,280 viewInfo = }
+                  android.widget.LinearLayout{4794f8b V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{e656868 V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{f6d5481 V.ED..... ........ 172,0-276,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{e127926 V.ED..... ........ 276,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{82b5967 V.E...... .......D 0,284-1240,422 viewInfo = }
+                  android.widget.LinearLayout{c5ca314 V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{299b7bd V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{a9d01b2 V.ED..... ........ 172,0-292,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{d0a2503 V.ED..... ........ 292,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{7eadc80 V.E...... .......D 0,426-1240,564 viewInfo = }
+                  android.widget.LinearLayout{92f12b9 V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{4d586fe V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{4800e5f V.ED..... ........ 172,0-234,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{b6140ac V.ED..... ........ 234,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{b252175 V.E...... .......D 0,568-1240,706 viewInfo = }
+                  android.widget.LinearLayout{47f150a V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{241317b V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{2f7bb98 V.ED..... ........ 172,0-326,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{e335ff1 V.ED..... ........ 326,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{88177d6 V.E...... .......D 0,710-1240,848 viewInfo = }
+                  android.widget.LinearLayout{7276a57 V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{478f944 V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{20d0a2d V.ED..... ........ 172,0-326,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{4753b62 V.ED..... ........ 326,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{dce54f3 V.E...... .......D 0,852-1240,990 viewInfo = }
+                  android.widget.LinearLayout{5ae65b0 V.E...... .......D 0,35-1240,138 viewInfo = }
+                    android.widget.ImageView{45d1c29 V.ED..... ......ID 53,19-137,103 #7f0800a7 app:id/item_icon viewInfo = }
+                    android.widget.TextView{aefabae V.ED..... ........ 172,0-326,103 #7f0800a8 app:id/item_name viewInfo = }
+                    android.widget.TextView{4ef4d4f V.ED..... ........ 326,15-1170,100 #7f0800aa app:id/item_value viewInfo = }
+                com.android.cts.verifier.view.ui.DeviceItemView{d8c2cdc V.E...... .......D 0,994-1240,1132 viewInfo = }
+                  android.widget.LinearLayout{88251e5 V.E...... .......D 0,35-1240,138 viewInfo = }
 
 stderr:
 
