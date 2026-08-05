@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T04:06:39.279Z",
+  "generatedAt": "2026-08-05T09:42:51.814Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "488bec5cbefea5e5ad53f07d52ae053789b3089714eb90620a78117a824ef5fe"
+      "sha256": "43bd94130f0253e34f354e8cd30dfbd4763bcd6228a264a48ea534beab2713fa"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "574326ed8870b6186cc0ffddd9147bbdab5aaea9398b29b3cf46106e5e68a642"
+      "sha256": "fa9d850ebd269918840d52d93be3260c8f259681916c9d498844935a93e13068"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "afe86eef3e558e5188e30e7070667870e19d1ca0a4da4e3232fc3f5867fa96d3"
+      "sha256": "d94e3dc2cef89747ed34bb80caae2d7675e806b8b664e68ff71e6650181fff05"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "60134d6b86e6749822f34869698630c587e9f80612aded73cb4ebf7e3bffd8f0"
+      "sha256": "a8c5b85290d20a6c2cc83892c4e9fe038959c907443f85728fef247421a48912"
     }
   ],
   "passed": true,
@@ -37,7 +37,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+      "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
       "files": [
         "App.tsx",
         "app.json",
@@ -274,20 +274,20 @@
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-    "fixturesReadyOnDevice": true,
-    "result": "native_fixtures_staged_to_device"
+    "fixturesReadyOnDevice": false,
+    "result": "no_adb_device_online_for_native_fixture_staging"
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "apkPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
-    "status": "launched",
-    "launchReady": true,
-    "result": "native_app_installed_and_foregrounded_manual_cases_still_required"
+    "status": "blocked",
+    "launchReady": false,
+    "result": "no_adb_device_online_for_native_app_launch"
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "captured",
-    "result": "native_case_evidence_captured_manual_result_still_required",
+    "status": "blocked",
+    "result": "no_adb_device_online_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -358,18 +358,7 @@
       "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
     },
     "capturedArtifacts": {
-      "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+      "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
     }
   },
   "draft": {
@@ -768,7 +757,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 91,
+    "missingEvidence": 1,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",
@@ -787,16 +776,16 @@
     "manualCasesStillRequired": true
   },
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "apply": {
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",

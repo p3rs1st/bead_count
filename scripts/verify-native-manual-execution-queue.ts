@@ -50,6 +50,7 @@ type CaptureEvidenceManifestEntry = {
   expectedArtifacts: string[];
   presentArtifacts: string[];
   missingArtifacts: string[];
+  invalidArtifacts: string[];
   ready: boolean;
 };
 
@@ -60,6 +61,7 @@ type CaptureEvidenceManifestSummary = {
   expectedArtifactCount: number;
   presentArtifactCount: number;
   missingArtifactCount: number;
+  invalidArtifactCount: number;
   allCommandsReady: boolean;
 };
 
@@ -162,6 +164,9 @@ const artifactReadyInRepo = (relativePath: string) => {
   const absolutePath = path.join(process.cwd(), relativePath);
   return existsSync(absolutePath) && statSync(absolutePath).isFile() && statSync(absolutePath).size > 0;
 };
+const artifactHasCurrentAppSourceFingerprint = (relativePath: string, currentAppSourceFingerprint: string) =>
+  artifactReadyInRepo(relativePath) &&
+  readFileSync(path.join(process.cwd(), relativePath), "utf8").includes(`App source fingerprint: ${currentAppSourceFingerprint}`);
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = (): SourceSnapshot[] =>
@@ -403,6 +408,8 @@ const canonicalNotesFileForTemplate = (notesTemplate: string) => {
 const buildExpectedArtifactsForCapture = (caseId: string, command: string, evidence: readonly string[]) => {
   const label = captureLabelFromCommand(command);
   const artifactStem = artifactStemFor(caseId, label);
+  const caseGap = evidenceGapsReport.caseGaps.find((gap) => gap.id === caseId);
+  assert(caseGap, `${caseId}/${label} capture manifest must have an evidence gap entry`);
   const expectedArtifacts = evidence.filter((evidencePath) =>
     evidencePath.startsWith("docs/test-cases/native-device-evidence/") && evidencePath.includes(`/${artifactStem}`),
   );
@@ -447,7 +454,20 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
   }
   const presentArtifacts = expectedArtifacts.filter((artifact) => artifactReadyInRepo(artifact));
   const missingArtifacts = expectedArtifacts.filter((artifact) => !artifactReadyInRepo(artifact));
-  return { command, label, expectedArtifacts, presentArtifacts, missingArtifacts, ready: missingArtifacts.length === 0 };
+  const invalidArtifacts = presentArtifacts.filter(
+    (artifact) =>
+      artifact.endsWith("-capture-provenance.txt") &&
+      !artifactHasCurrentAppSourceFingerprint(artifact, caseGap.appSourceFingerprintEvidence.currentFingerprint),
+  );
+  return {
+    command,
+    label,
+    expectedArtifacts,
+    presentArtifacts,
+    missingArtifacts,
+    invalidArtifacts,
+    ready: missingArtifacts.length === 0 && invalidArtifacts.length === 0,
+  };
 };
 const summarizeCaptureEvidenceManifest = (entries: readonly CaptureEvidenceManifestEntry[]): CaptureEvidenceManifestSummary => ({
   commandCount: entries.length,
@@ -456,6 +476,7 @@ const summarizeCaptureEvidenceManifest = (entries: readonly CaptureEvidenceManif
   expectedArtifactCount: entries.reduce((total, entry) => total + entry.expectedArtifacts.length, 0),
   presentArtifactCount: entries.reduce((total, entry) => total + entry.presentArtifacts.length, 0),
   missingArtifactCount: entries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
+  invalidArtifactCount: entries.reduce((total, entry) => total + entry.invalidArtifacts.length, 0),
   allCommandsReady: entries.every((entry) => entry.ready),
 });
 const buildResultEntrySummary = (
@@ -717,8 +738,8 @@ assert.equal(
 );
 assert.equal(
   captureEvidenceManifestSummary.allCommandsReady,
-  captureEvidenceManifestSummary.missingArtifactCount === 0,
-  "capture evidence manifest all-ready status must match missing artifacts",
+  captureEvidenceManifestSummary.missingArtifactCount === 0 && captureEvidenceManifestSummary.invalidArtifactCount === 0,
+  "capture evidence manifest all-ready status must match missing or invalid artifacts",
 );
 assert.equal(
   caseQueue.reduce((total, manualCase) => total + manualCase.missingEvidenceCount, 0),

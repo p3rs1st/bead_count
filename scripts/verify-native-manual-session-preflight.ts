@@ -125,6 +125,7 @@ type SessionScriptReport = {
     queueArtifactEvidenceCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     defaultCandidateExists: boolean;
   };
   resultEntryCompletionBoundary: CompletionBoundary;
@@ -257,11 +258,13 @@ type CleanStateReport = {
       readyForApply: boolean;
       missingEvidence: number;
       captureManifestMissingArtifactCount: number;
+      captureManifestInvalidArtifactCount?: number;
     };
     apply: {
       applied: boolean;
       missingEvidence: number;
       captureManifestMissingArtifactCount: number;
+      captureManifestInvalidArtifactCount?: number;
     };
   };
 };
@@ -515,9 +518,19 @@ assert.equal(
   "session preflight result-entry missing capture artifacts must match readiness clean-state snapshot",
 );
 assert.equal(
+  sessionScriptReport.resultEntrySummary.captureManifestInvalidArtifactCount ?? 0,
+  cleanStateReport.guardrailReports.readiness.captureManifestInvalidArtifactCount ?? 0,
+  "session preflight result-entry invalid capture artifacts must match readiness clean-state snapshot",
+);
+assert.equal(
   sessionScriptReport.resultEntrySummary.captureManifestMissingArtifactCount,
   cleanStateReport.guardrailReports.apply.captureManifestMissingArtifactCount,
   "session preflight result-entry missing capture artifacts must match apply clean-state snapshot",
+);
+assert.equal(
+  sessionScriptReport.resultEntrySummary.captureManifestInvalidArtifactCount ?? 0,
+  cleanStateReport.guardrailReports.apply.captureManifestInvalidArtifactCount ?? 0,
+  "session preflight result-entry invalid capture artifacts must match apply clean-state snapshot",
 );
 assert.equal(
   sessionScriptReport.resultEntrySummary.defaultCandidateExists,

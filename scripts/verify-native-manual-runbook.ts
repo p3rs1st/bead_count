@@ -1569,8 +1569,10 @@ assert.equal(
   "candidate init verifier default-target rejection candidate mismatch",
 );
 assert(
-  /requires all native\/manual capture artifacts/.test(candidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason),
-  "candidate init verifier default-target rejection must explain the capture-artifact gate",
+  /requires all current native\/manual capture artifacts|requires canonical native\/manual notes|requires every required manual\/native case/.test(
+    candidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+  ),
+  "candidate init verifier default-target rejection must explain the default-candidate gate",
 );
 assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifier must cover overwrite rejection");
 assert(
@@ -1615,7 +1617,7 @@ assert(
 );
 assert(
   /copies the pending TODO skeleton/.test(candidateInitReport.limitation) &&
-    /refuses the explicit default suggested candidate until native\/manual capture artifacts and canonical notes exist/.test(
+    /refuses the explicit default suggested candidate until current native\/manual capture artifacts, canonical notes, and verified manual completion exist/.test(
       candidateInitReport.limitation,
     ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&

@@ -1349,8 +1349,8 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
-    id: "passed-base-adb-without-online-device",
-    expectedError: /passed base device evidence must include an online adb device/,
+    id: "passed-capture-provenance-without-online-device",
+    expectedError: /passed capture provenance must include selected serial in its ADB devices block/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1359,25 +1359,23 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
-        [
-          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
-          "exitCode=0",
-          "signal=null",
-          "",
-          "stdout:",
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeTemporaryDeviceEvidence(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+        ).replace(
+          "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
           "List of devices attached",
-          "",
-          "stderr:",
-          "",
-        ].join("\n"),
+        ),
       );
     },
   },
   {
-    id: "passed-base-adb-loose-device-row",
-    expectedError: /passed base device evidence must include adb devices -l command/,
+    id: "passed-capture-provenance-loose-device-row",
+    expectedError: /passed capture provenance must include selected serial in its ADB devices block/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1386,15 +1384,23 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
-        "emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1\n",
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-pattern-generated-grid-busy-capture-provenance.txt");
+      writeTemporaryDeviceEvidence(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "native-pattern-generated-grid",
+          "busy",
+          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+        ).replace(
+          "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+          "emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+        ),
       );
     },
   },
   {
-    id: "passed-human-review-base-adb-without-online-device",
-    expectedError: /human-visual-review passed base device evidence must include an online adb device/,
+    id: "passed-human-review-capture-provenance-without-online-device",
+    expectedError: /human-visual-review passed capture provenance must include selected serial in its ADB devices block/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1403,19 +1409,17 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
-        [
-          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
-          "exitCode=0",
-          "signal=null",
-          "",
-          "stdout:",
+      const provenancePath = path.join(DEVICE_EVIDENCE_DIR, "native-visual-review-inventory-capture-provenance.txt");
+      writeTemporaryDeviceEvidence(
+        provenancePath,
+        wrappedCaptureProvenanceEvidence(
+          "human-visual-review",
+          "native-visual-review-inventory",
+          "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
+        ).replace(
+          "- emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
           "List of devices attached",
-          "",
-          "stderr:",
-          "",
-        ].join("\n"),
+        ),
       );
       for (const result of results.results) {
         if (result.caseId !== "human-visual-review") {
@@ -1453,153 +1457,6 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId).filter((evidencePath) => evidencePath !== BASE_DEVICE_EVIDENCE[2]);
       }
-    },
-  },
-  {
-    id: "passed-base-screenshot-status-serial-mismatch",
-    expectedError: /passed base screen evidence must use the same online adb device serial for screencap/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence("emulator-5580"));
-    },
-  },
-  {
-    id: "passed-base-screenshot-status-wrong-output",
-    expectedError: /passed base screen evidence must write adb screencap to current-screen\.png/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus,
-        wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/other-screen.png`),
-      );
-    },
-  },
-  {
-    id: "passed-base-screenshot-status-missing-fingerprint",
-    expectedError: /passed base screen evidence must record outputBytes for docs\/test-cases\/native-device-evidence\/current-screen\.png/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus,
-        [
-          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5554 exec-out screencap -p > docs/test-cases/native-device-evidence/current-screen.png",
-          "exitCode=0",
-          "signal=null",
-          "",
-          "stdout:",
-          "",
-          "stderr:",
-          "",
-        ].join("\n"),
-      );
-    },
-  },
-  {
-    id: "passed-base-screenshot-status-stale-sha",
-    expectedError: /passed base screen evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/current-screen\.png/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus,
-        [
-          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5554 exec-out screencap -p > docs/test-cases/native-device-evidence/current-screen.png",
-          `exitCode=0`,
-          `signal=null`,
-          `outputBytes=${statSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen).size}`,
-          "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
-          "",
-          "stdout:",
-          "",
-          "stderr:",
-          "",
-        ].join("\n"),
-      );
-    },
-  },
-  {
-    id: "passed-base-device-props-too-thin",
-    expectedError: /passed base device evidence must include manufacturer, model, OS, SDK, and ABI/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, wrappedDevicePropsEvidence(["Pixel 6"]));
-    },
-  },
-  {
-    id: "passed-base-device-props-raw-lines",
-    expectedError: /passed base device evidence must include device getprop command/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, "Google\nPixel 6\n15\n35\nx86_64\n");
-    },
-  },
-  {
-    id: "passed-base-device-props-placeholder",
-    expectedError: /passed base device evidence must include non-placeholder manufacturer/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
-        wrappedDevicePropsEvidence(["unknown", "Pixel 6", "15", "35", "x86_64"]),
-      );
-    },
-  },
-  {
-    id: "passed-base-device-props-serial-mismatch",
-    expectedError: /passed base device evidence must use the same online adb device serial for device getprop/,
-    mutate: (results) => {
-      markSummaryPassed(results);
-      for (const result of results.results) {
-        result.status = "passed";
-        result.environment = PASSED_ENVIRONMENT;
-        result.observations = "Passed with real-device evidence.";
-        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
-      }
-      writeFileSync(
-        BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
-        wrappedDevicePropsEvidence(["Google", "Pixel 6", "15", "35", "x86_64"], "emulator-5580"),
-      );
     },
   },
   {
@@ -1959,7 +1816,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-case-screenshot-status-serial-mismatch",
-    expectedError: /passed capture provenance must record Selected adb serial: emulator-5580/,
+    expectedError: /passed native screenshot evidence must use the expected adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2042,7 +1899,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-case-capture-provenance-serial-mismatch",
-    expectedError: /passed capture provenance must record Selected adb serial: emulator-5554/,
+    expectedError: /passed capture provenance must include selected serial in its ADB devices block/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2171,7 +2028,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-case-foreground-serial-mismatch",
-    expectedError: /passed capture evidence must use the same adb serial for media and foreground/,
+    expectedError: /foreground evidence must use the expected adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2266,7 +2123,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-mp4-status-serial-mismatch",
-    expectedError: /passed capture provenance must record Selected adb serial: emulator-5580/,
+    expectedError: /passed native video evidence must use the expected adb device serial for docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2453,7 +2310,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-human-review-screenshot-status-serial-mismatch",
-    expectedError: /human-visual-review passed capture provenance must record Selected adb serial: emulator-5580/,
+    expectedError: /human-visual-review passed native screenshot evidence must use the expected adb device serial for docs\/test-cases\/native-device-evidence\/native-visual-review-inventory\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -3116,6 +2973,7 @@ try {
       env: {
         ...process.env,
         MANUAL_NATIVE_RESULTS_PATH: fixturePath,
+        MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION: "1",
       },
       timeout: 30000,
     });

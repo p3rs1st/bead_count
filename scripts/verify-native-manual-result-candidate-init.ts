@@ -205,263 +205,270 @@ const runInitWithoutCandidatePath = (reportPath: string) => {
   });
 };
 
-assert(existsSync(SKELETON_PATH), "candidate skeleton is missing");
-assert(statSync(SKELETON_PATH).isFile(), "candidate skeleton must be a file");
-assert(statSync(SKELETON_PATH).size > 0, "candidate skeleton must not be empty");
-assert(!existsSync(DEFAULT_CANDIDATE_PATH), "default completed candidate must not already exist in the repository");
-const skeleton = readSkeleton();
-const skeletonTodoCount = countTodos(skeleton);
-assert.equal(skeleton.summary.overallStatus, "pending", "candidate skeleton must start pending");
-assert(
-  /Candidate skeleton only/.test(skeleton.summary.completionClaim) &&
-    /not execution evidence/.test(skeleton.summary.completionClaim) &&
-    /must not be applied as-is/.test(skeleton.summary.completionClaim),
-  "candidate skeleton summary must clearly reject use as completion evidence",
-);
-assert.equal(skeleton.results.length, 8, "candidate skeleton must contain all required native/manual cases");
-assert(
-  skeleton.results.every(
-    (result) =>
-      result.status === "pending" &&
-      result.observations.includes("TODO: execute") &&
-      result.observations.includes("real device or stable simulator"),
-  ),
-  "candidate skeleton cases must start pending with real-device TODO instructions",
-);
-assert(skeletonTodoCount > 0, "candidate skeleton must contain TODO placeholders for the real tester to fill");
+try {
+  assert(existsSync(SKELETON_PATH), "candidate skeleton is missing");
+  assert(statSync(SKELETON_PATH).isFile(), "candidate skeleton must be a file");
+  assert(statSync(SKELETON_PATH).size > 0, "candidate skeleton must not be empty");
+  assert(!existsSync(DEFAULT_CANDIDATE_PATH), "default completed candidate must not already exist in the repository");
+  const skeleton = readSkeleton();
+  const skeletonTodoCount = countTodos(skeleton);
+  assert.equal(skeleton.summary.overallStatus, "pending", "candidate skeleton must start pending");
+  assert(
+    /Candidate skeleton only/.test(skeleton.summary.completionClaim) &&
+      /not execution evidence/.test(skeleton.summary.completionClaim) &&
+      /must not be applied as-is/.test(skeleton.summary.completionClaim),
+    "candidate skeleton summary must clearly reject use as completion evidence",
+  );
+  assert.equal(skeleton.results.length, 8, "candidate skeleton must contain all required native/manual cases");
+  assert(
+    skeleton.results.every(
+      (result) =>
+        result.status === "pending" &&
+        result.observations.includes("TODO: execute") &&
+        result.observations.includes("real device or stable simulator"),
+    ),
+    "candidate skeleton cases must start pending with real-device TODO instructions",
+  );
+  assert(skeletonTodoCount > 0, "candidate skeleton must contain TODO placeholders for the real tester to fill");
 
-rmSync(TEMP_DIR, { recursive: true, force: true });
-mkdirSync(TEMP_DIR, { recursive: true });
-const missingPathReportPath = path.join(TEMP_DIR, "missing-path-report.json");
-const missingPathResult = runInitWithoutCandidatePath(missingPathReportPath);
-assert.notEqual(missingPathResult.status, 0, "candidate init must reject when MANUAL_NATIVE_RESULTS_PATH is missing");
-assert(
-  /MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target/.test(
-    `${missingPathResult.stdout}\n${missingPathResult.stderr}`,
-  ),
-  "candidate init missing-path rejection reason mismatch",
-);
-assert(!existsSync(DEFAULT_CANDIDATE_PATH), "missing MANUAL_NATIVE_RESULTS_PATH must not create the default completed candidate");
-const missingPathReport = JSON.parse(readFileSync(missingPathReportPath, "utf8")) as {
-  sourceSnapshots?: SourceSnapshot[];
-  manualPlanReport?: ManualPlanReportGate;
-  passed: boolean;
-  status: string;
-  candidate: string;
-  rejectionReason: string;
-};
-assertInitReportSourceSnapshots(missingPathReport.sourceSnapshots, "missing-path candidate init");
-assertManualPlanReportGate(missingPathReport.manualPlanReport, "missing-path candidate init");
-assert.equal(missingPathReport.passed, false, "missing-path candidate init report must fail");
-assert.equal(missingPathReport.status, "rejected", "missing-path candidate init report must record rejection");
-assert.equal(
-  missingPathReport.candidate,
-  repoRelative(DEFAULT_CANDIDATE_PATH),
-  "missing-path candidate init report must identify the refused default candidate",
-);
-assert(
-  /refusing to create docs\/test-cases\/manual-native-results\.completed-candidate\.json implicitly/.test(
-    missingPathReport.rejectionReason,
-  ),
-  "missing-path candidate init report rejection reason mismatch",
-);
-
-const defaultTargetBlockedReportPath = path.join(TEMP_DIR, "default-target-blocked-report.json");
-const defaultTargetBlockedResult = runInit(repoRelative(DEFAULT_CANDIDATE_PATH), defaultTargetBlockedReportPath);
-assert.notEqual(
-  defaultTargetBlockedResult.status,
-  0,
-  "candidate init must reject the default suggested candidate while native/manual capture evidence is incomplete",
-);
-assert(!existsSync(DEFAULT_CANDIDATE_PATH), "blocked default target init must not create the default completed candidate");
-assert(
-  /requires all native\/manual capture artifacts/.test(`${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`),
-  "candidate init default target rejection reason mismatch",
-);
-const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
-  sourceSnapshots?: SourceSnapshot[];
-  manualPlanReport?: ManualPlanReportGate;
-  rerunGate?: NativeRerunGate | null;
-  passed: boolean;
-  status: string;
-  candidate: string;
-  rejectionReason: string;
-};
-assertInitReportSourceSnapshots(defaultTargetBlockedReport.sourceSnapshots, "default target blocked candidate init");
-assertManualPlanReportGate(defaultTargetBlockedReport.manualPlanReport, "default target blocked candidate init");
-assert.deepEqual(
-  defaultTargetBlockedReport.rerunGate,
-  nativeRerunGate,
-  "default target blocked candidate init report must inherit the native rerun gate",
-);
-assert.equal(defaultTargetBlockedReport.passed, false, "default target blocked candidate init report must fail");
-assert.equal(defaultTargetBlockedReport.status, "rejected", "default target blocked candidate init report must record rejection");
-assert.equal(
-  defaultTargetBlockedReport.candidate,
-  repoRelative(DEFAULT_CANDIDATE_PATH),
-  "default target blocked candidate init report must identify the refused default candidate",
-);
-assert(
-  /requires all native\/manual capture artifacts/.test(defaultTargetBlockedReport.rejectionReason),
-  "default target blocked candidate init report rejection reason mismatch",
-);
-
-const tempCandidatePath = path.join(TEMP_DIR, "manual-native-results.completed-candidate.json");
-const tempReportPath = path.join(TEMP_DIR, "candidate-init-report.json");
-const createResult = runInit(tempCandidatePath, tempReportPath);
-assert.equal(createResult.status, 0, `candidate init must create a temp candidate: ${createResult.stderr}`);
-assert(existsSync(tempCandidatePath), "candidate init must write the temp candidate");
-assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init output must match the skeleton");
-const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
-  sourceSnapshots?: SourceSnapshot[];
-  manualPlanReport?: ManualPlanReportGate;
-  rerunGate?: NativeRerunGate | null;
-  passed: boolean;
-  status: string;
-  skeleton: string;
-  candidate: string;
-  candidateSha256: string;
-  commands: Record<string, string>;
-  limitation: string;
-};
-assertInitReportSourceSnapshots(tempReport.sourceSnapshots, "temp candidate init");
-assertManualPlanReportGate(tempReport.manualPlanReport, "temp candidate init");
-assert.deepEqual(tempReport.rerunGate, nativeRerunGate, "temp candidate init report must inherit the native rerun gate");
-assert.equal(tempReport.passed, true, "temp candidate init report must pass");
-assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
-assert.equal(tempReport.skeleton, repoRelative(SKELETON_PATH), "temp candidate init report skeleton path mismatch");
-assert.equal(tempReport.candidate, repoRelative(tempCandidatePath), "temp candidate init report candidate path mismatch");
-assert.equal(tempReport.candidateSha256, sha256Path(SKELETON_PATH), "temp candidate init report candidate hash mismatch");
-assert(
-  tempReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
-    tempReport.commands.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
-  "candidate init report must expose readiness and apply commands",
-);
-assert(
-  /refuses to overwrite files/.test(tempReport.limitation) &&
-    /refuses to create the default suggested candidate implicitly/.test(tempReport.limitation) &&
-    /symlinks, or directories/.test(tempReport.limitation) &&
-    /does not execute native workflows/.test(tempReport.limitation) &&
-    /does not.*edit manual-native-results\.json/.test(tempReport.limitation),
-  "candidate init report limitation must keep execution and live-result boundaries explicit",
-);
-
-const overwriteResult = runInit(tempCandidatePath, path.join(TEMP_DIR, "overwrite-report.json"));
-assert.notEqual(overwriteResult.status, 0, "candidate init must reject an existing target");
-assert(
-  /already exists and will not be overwritten/.test(`${overwriteResult.stdout}\n${overwriteResult.stderr}`),
-  "candidate init existing-target rejection reason mismatch",
-);
-assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init overwrite rejection must not alter the existing target");
-
-const symlinkTargetPath = path.join(TEMP_DIR, "symlink-target.json");
-const symlinkResult = runInit(symlinkTargetPath, path.join(TEMP_DIR, "symlink-report.json"));
-assert.equal(symlinkResult.status, 0, `candidate init must create a temp symlink target source: ${symlinkResult.stderr}`);
-const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-candidate.json");
-symlinkSync(symlinkTargetPath, symlinkCandidatePath);
-const symlinkRejectResult = runInit(symlinkCandidatePath, path.join(TEMP_DIR, "symlink-reject-report.json"));
-assert.notEqual(symlinkRejectResult.status, 0, "candidate init must reject a symlink target");
-assert(
-  /candidate init target must not be a symlink/.test(`${symlinkRejectResult.stdout}\n${symlinkRejectResult.stderr}`),
-  "candidate init symlink-target rejection reason mismatch",
-);
-assert.equal(sha256Path(symlinkTargetPath), sha256Path(SKELETON_PATH), "candidate init symlink rejection must not alter the link target");
-
-const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
-mkdirSync(directoryCandidatePath, { recursive: true });
-const directoryRejectResult = runInit(directoryCandidatePath, path.join(TEMP_DIR, "directory-reject-report.json"));
-assert.notEqual(directoryRejectResult.status, 0, "candidate init must reject a directory target");
-assert(
-  /candidate init target must be a file path, not a directory/.test(`${directoryRejectResult.stdout}\n${directoryRejectResult.stderr}`),
-  "candidate init directory-target rejection reason mismatch",
-);
-
-const disallowedCases = [
-  {
-    id: "reject-live-target",
-    candidatePath: LIVE_RESULTS_PATH,
-    expectedError: /candidate init target must not be the live manual-native-results\.json file/,
-  },
-  {
-    id: "reject-template-target",
-    candidatePath: TEMPLATE_PATH,
-    expectedError: /candidate init target must not be the manual-native-results\.template\.json file/,
-  },
-  {
-    id: "reject-draft-target",
-    candidatePath: DRAFT_PATH,
-    expectedError: /candidate init target must not be the generated manual-native-results\.device-draft\.json file/,
-  },
-  {
-    id: "reject-skeleton-target",
-    candidatePath: SKELETON_PATH,
-    expectedError: /candidate init target must not be the generated manual-native-results\.completed-candidate\.skeleton\.json file/,
-  },
-];
-const disallowedResults = disallowedCases.map((testCase) => {
-  const result = runInit(testCase.candidatePath, path.join(TEMP_DIR, `${testCase.id}-report.json`));
-  const output = `${result.stdout}\n${result.stderr}`;
-  assert.notEqual(result.status, 0, `${testCase.id} must fail`);
-  assert(testCase.expectedError.test(output), `${testCase.id} failed with unexpected output: ${output}`);
-  return {
-    id: testCase.id,
-    candidate: repoRelative(testCase.candidatePath),
-    exitCode: result.status,
-    signal: result.signal,
-    stdoutTail: commandTail(result.stdout),
-    stderrTail: commandTail(result.stderr),
+  rmSync(TEMP_DIR, { recursive: true, force: true });
+  mkdirSync(TEMP_DIR, { recursive: true });
+  const missingPathReportPath = path.join(TEMP_DIR, "missing-path-report.json");
+  const missingPathResult = runInitWithoutCandidatePath(missingPathReportPath);
+  assert.notEqual(missingPathResult.status, 0, "candidate init must reject when MANUAL_NATIVE_RESULTS_PATH is missing");
+  assert(
+    /MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target/.test(
+      `${missingPathResult.stdout}\n${missingPathResult.stderr}`,
+    ),
+    "candidate init missing-path rejection reason mismatch",
+  );
+  assert(!existsSync(DEFAULT_CANDIDATE_PATH), "missing MANUAL_NATIVE_RESULTS_PATH must not create the default completed candidate");
+  const missingPathReport = JSON.parse(readFileSync(missingPathReportPath, "utf8")) as {
+    sourceSnapshots?: SourceSnapshot[];
+    manualPlanReport?: ManualPlanReportGate;
+    passed: boolean;
+    status: string;
+    candidate: string;
+    rejectionReason: string;
   };
-});
+  assertInitReportSourceSnapshots(missingPathReport.sourceSnapshots, "missing-path candidate init");
+  assertManualPlanReportGate(missingPathReport.manualPlanReport, "missing-path candidate init");
+  assert.equal(missingPathReport.passed, false, "missing-path candidate init report must fail");
+  assert.equal(missingPathReport.status, "rejected", "missing-path candidate init report must record rejection");
+  assert.equal(
+    missingPathReport.candidate,
+    repoRelative(DEFAULT_CANDIDATE_PATH),
+    "missing-path candidate init report must identify the refused default candidate",
+  );
+  assert(
+    /refusing to create docs\/test-cases\/manual-native-results\.completed-candidate\.json implicitly/.test(
+      missingPathReport.rejectionReason,
+    ),
+    "missing-path candidate init report rejection reason mismatch",
+  );
 
-rmSync(TEMP_DIR, { recursive: true, force: true });
-const report = {
-  generatedAt: new Date().toISOString(),
-  sourceSnapshots: buildSourceSnapshots(),
-  manualPlanReport: expectedManualPlanReportGate,
-  rerunGate: nativeRerunGate,
-  passed: true,
-  skeleton: repoRelative(SKELETON_PATH),
-  suggestedCandidate: repoRelative(DEFAULT_CANDIDATE_PATH),
-  defaultCandidateExists: existsSync(DEFAULT_CANDIDATE_PATH),
-  createdTempCandidate: repoRelative(tempCandidatePath),
-  createdTempCandidateSha256: sha256Path(SKELETON_PATH),
-  missingExplicitPathRejected: missingPathResult.status !== 0,
-  missingExplicitPathReport: {
-    candidate: missingPathReport.candidate,
-    rejectionReason: missingPathReport.rejectionReason,
-  },
-  defaultSuggestedCandidateBlocked: defaultTargetBlockedResult.status !== 0,
-  defaultSuggestedCandidateBlockedReport: {
-    candidate: defaultTargetBlockedReport.candidate,
-    rejectionReason: defaultTargetBlockedReport.rejectionReason,
-  },
-  overwriteRejected: overwriteResult.status !== 0,
-  symlinkRejected: symlinkRejectResult.status !== 0,
-  directoryRejected: directoryRejectResult.status !== 0,
-  disallowedTargetCases: disallowedResults,
-  candidateSafety: {
-    skeletonOverallStatus: skeleton.summary.overallStatus,
-    skeletonCompletionClaim: skeleton.summary.completionClaim,
-    skeletonRequiredCaseCount: skeleton.results.length,
-    skeletonPendingCaseCount: skeleton.results.filter((result) => result.status === "pending").length,
-    skeletonTodoCount,
-    createdCandidateIsSkeletonCopy: true,
-    requiresRealNativeExecution: true,
-    requiresTodoReplacement: true,
-    requiresReadinessBeforeApply: true,
-    notCompletionEvidence: true,
-  },
-  commands: {
-    initCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-    readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-    applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-  },
-  limitation:
-    "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until native/manual capture artifacts and canonical notes exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
-};
+  const defaultTargetBlockedReportPath = path.join(TEMP_DIR, "default-target-blocked-report.json");
+  const defaultTargetBlockedResult = runInit(repoRelative(DEFAULT_CANDIDATE_PATH), defaultTargetBlockedReportPath);
+  assert.notEqual(
+    defaultTargetBlockedResult.status,
+    0,
+    "candidate init must reject the default suggested candidate while native/manual capture evidence is incomplete",
+  );
+  assert(!existsSync(DEFAULT_CANDIDATE_PATH), "blocked default target init must not create the default completed candidate");
+  assert(
+    /requires all current native\/manual capture artifacts|requires canonical native\/manual notes|requires every required manual\/native case/.test(
+      `${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`,
+    ),
+    "candidate init default target rejection reason mismatch",
+  );
+  const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
+    sourceSnapshots?: SourceSnapshot[];
+    manualPlanReport?: ManualPlanReportGate;
+    rerunGate?: NativeRerunGate | null;
+    passed: boolean;
+    status: string;
+    candidate: string;
+    rejectionReason: string;
+  };
+  assertInitReportSourceSnapshots(defaultTargetBlockedReport.sourceSnapshots, "default target blocked candidate init");
+  assertManualPlanReportGate(defaultTargetBlockedReport.manualPlanReport, "default target blocked candidate init");
+  assert.deepEqual(
+    defaultTargetBlockedReport.rerunGate,
+    nativeRerunGate,
+    "default target blocked candidate init report must inherit the native rerun gate",
+  );
+  assert.equal(defaultTargetBlockedReport.passed, false, "default target blocked candidate init report must fail");
+  assert.equal(defaultTargetBlockedReport.status, "rejected", "default target blocked candidate init report must record rejection");
+  assert.equal(
+    defaultTargetBlockedReport.candidate,
+    repoRelative(DEFAULT_CANDIDATE_PATH),
+    "default target blocked candidate init report must identify the refused default candidate",
+  );
+  assert(
+    /requires all current native\/manual capture artifacts|requires canonical native\/manual notes|requires every required manual\/native case/.test(
+      defaultTargetBlockedReport.rejectionReason,
+    ),
+    "default target blocked candidate init report rejection reason mismatch",
+  );
 
-mkdirSync(ARTIFACT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log(
-  "Native manual result candidate init verification passed: explicit path required, temp candidate created, and unsafe targets rejected.",
-);
+  const tempCandidatePath = path.join(TEMP_DIR, "manual-native-results.completed-candidate.json");
+  const tempReportPath = path.join(TEMP_DIR, "candidate-init-report.json");
+  const createResult = runInit(tempCandidatePath, tempReportPath);
+  assert.equal(createResult.status, 0, `candidate init must create a temp candidate: ${createResult.stderr}`);
+  assert(existsSync(tempCandidatePath), "candidate init must write the temp candidate");
+  assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init output must match the skeleton");
+  const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
+    sourceSnapshots?: SourceSnapshot[];
+    manualPlanReport?: ManualPlanReportGate;
+    rerunGate?: NativeRerunGate | null;
+    passed: boolean;
+    status: string;
+    skeleton: string;
+    candidate: string;
+    candidateSha256: string;
+    commands: Record<string, string>;
+    limitation: string;
+  };
+  assertInitReportSourceSnapshots(tempReport.sourceSnapshots, "temp candidate init");
+  assertManualPlanReportGate(tempReport.manualPlanReport, "temp candidate init");
+  assert.deepEqual(tempReport.rerunGate, nativeRerunGate, "temp candidate init report must inherit the native rerun gate");
+  assert.equal(tempReport.passed, true, "temp candidate init report must pass");
+  assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
+  assert.equal(tempReport.skeleton, repoRelative(SKELETON_PATH), "temp candidate init report skeleton path mismatch");
+  assert.equal(tempReport.candidate, repoRelative(tempCandidatePath), "temp candidate init report candidate path mismatch");
+  assert.equal(tempReport.candidateSha256, sha256Path(SKELETON_PATH), "temp candidate init report candidate hash mismatch");
+  assert(
+    tempReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
+      tempReport.commands.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+    "candidate init report must expose readiness and apply commands",
+  );
+  assert(
+    /refuses to overwrite files/.test(tempReport.limitation) &&
+      /refuses to create the default suggested candidate implicitly/.test(tempReport.limitation) &&
+      /symlinks, or directories/.test(tempReport.limitation) &&
+      /does not execute native workflows/.test(tempReport.limitation) &&
+      /does not.*edit manual-native-results\.json/.test(tempReport.limitation),
+    "candidate init report limitation must keep execution and live-result boundaries explicit",
+  );
+
+  const overwriteResult = runInit(tempCandidatePath, path.join(TEMP_DIR, "overwrite-report.json"));
+  assert.notEqual(overwriteResult.status, 0, "candidate init must reject an existing target");
+  assert(
+    /already exists and will not be overwritten/.test(`${overwriteResult.stdout}\n${overwriteResult.stderr}`),
+    "candidate init existing-target rejection reason mismatch",
+  );
+  assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init overwrite rejection must not alter the existing target");
+
+  const symlinkTargetPath = path.join(TEMP_DIR, "symlink-target.json");
+  const symlinkResult = runInit(symlinkTargetPath, path.join(TEMP_DIR, "symlink-report.json"));
+  assert.equal(symlinkResult.status, 0, `candidate init must create a temp symlink target source: ${symlinkResult.stderr}`);
+  const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-candidate.json");
+  symlinkSync(symlinkTargetPath, symlinkCandidatePath);
+  const symlinkRejectResult = runInit(symlinkCandidatePath, path.join(TEMP_DIR, "symlink-reject-report.json"));
+  assert.notEqual(symlinkRejectResult.status, 0, "candidate init must reject a symlink target");
+  assert(
+    /candidate init target must not be a symlink/.test(`${symlinkRejectResult.stdout}\n${symlinkRejectResult.stderr}`),
+    "candidate init symlink-target rejection reason mismatch",
+  );
+  assert.equal(sha256Path(symlinkTargetPath), sha256Path(SKELETON_PATH), "candidate init symlink rejection must not alter the link target");
+
+  const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
+  mkdirSync(directoryCandidatePath, { recursive: true });
+  const directoryRejectResult = runInit(directoryCandidatePath, path.join(TEMP_DIR, "directory-reject-report.json"));
+  assert.notEqual(directoryRejectResult.status, 0, "candidate init must reject a directory target");
+  assert(
+    /candidate init target must be a file path, not a directory/.test(`${directoryRejectResult.stdout}\n${directoryRejectResult.stderr}`),
+    "candidate init directory-target rejection reason mismatch",
+  );
+
+  const disallowedCases = [
+    {
+      id: "reject-live-target",
+      candidatePath: LIVE_RESULTS_PATH,
+      expectedError: /candidate init target must not be the live manual-native-results\.json file/,
+    },
+    {
+      id: "reject-template-target",
+      candidatePath: TEMPLATE_PATH,
+      expectedError: /candidate init target must not be the manual-native-results\.template\.json file/,
+    },
+    {
+      id: "reject-draft-target",
+      candidatePath: DRAFT_PATH,
+      expectedError: /candidate init target must not be the generated manual-native-results\.device-draft\.json file/,
+    },
+    {
+      id: "reject-skeleton-target",
+      candidatePath: SKELETON_PATH,
+      expectedError: /candidate init target must not be the generated manual-native-results\.completed-candidate\.skeleton\.json file/,
+    },
+  ];
+  const disallowedResults = disallowedCases.map((testCase) => {
+    const result = runInit(testCase.candidatePath, path.join(TEMP_DIR, `${testCase.id}-report.json`));
+    const output = `${result.stdout}\n${result.stderr}`;
+    assert.notEqual(result.status, 0, `${testCase.id} must fail`);
+    assert(testCase.expectedError.test(output), `${testCase.id} failed with unexpected output: ${output}`);
+    return {
+      id: testCase.id,
+      candidate: repoRelative(testCase.candidatePath),
+      exitCode: result.status,
+      signal: result.signal,
+      stdoutTail: commandTail(result.stdout),
+      stderrTail: commandTail(result.stderr),
+    };
+  });
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+    manualPlanReport: expectedManualPlanReportGate,
+    rerunGate: nativeRerunGate,
+    passed: true,
+    skeleton: repoRelative(SKELETON_PATH),
+    suggestedCandidate: repoRelative(DEFAULT_CANDIDATE_PATH),
+    defaultCandidateExists: existsSync(DEFAULT_CANDIDATE_PATH),
+    createdTempCandidate: repoRelative(tempCandidatePath),
+    createdTempCandidateSha256: sha256Path(SKELETON_PATH),
+    missingExplicitPathRejected: missingPathResult.status !== 0,
+    missingExplicitPathReport: {
+      candidate: missingPathReport.candidate,
+      rejectionReason: missingPathReport.rejectionReason,
+    },
+    defaultSuggestedCandidateBlocked: defaultTargetBlockedResult.status !== 0,
+    defaultSuggestedCandidateBlockedReport: {
+      candidate: defaultTargetBlockedReport.candidate,
+      rejectionReason: defaultTargetBlockedReport.rejectionReason,
+    },
+    overwriteRejected: overwriteResult.status !== 0,
+    symlinkRejected: symlinkRejectResult.status !== 0,
+    directoryRejected: directoryRejectResult.status !== 0,
+    disallowedTargetCases: disallowedResults,
+    candidateSafety: {
+      skeletonOverallStatus: skeleton.summary.overallStatus,
+      skeletonCompletionClaim: skeleton.summary.completionClaim,
+      skeletonRequiredCaseCount: skeleton.results.length,
+      skeletonPendingCaseCount: skeleton.results.filter((result) => result.status === "pending").length,
+      skeletonTodoCount,
+      createdCandidateIsSkeletonCopy: true,
+      requiresRealNativeExecution: true,
+      requiresTodoReplacement: true,
+      requiresReadinessBeforeApply: true,
+      notCompletionEvidence: true,
+    },
+    commands: {
+      initCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    },
+    limitation:
+      "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
+  };
+
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(
+    "Native manual result candidate init verification passed: explicit path required, temp candidate created, and unsafe targets rejected.",
+  );
+} finally {
+  rmSync(TEMP_DIR, { recursive: true, force: true });
+}

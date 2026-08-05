@@ -15,6 +15,7 @@ type CaptureManifestEntry = {
   expectedArtifacts: string[];
   presentArtifacts: string[];
   missingArtifacts: string[];
+  invalidArtifacts?: string[];
   ready: boolean;
 };
 
@@ -25,6 +26,7 @@ type CaptureManifestSummary = {
   expectedArtifactCount: number;
   presentArtifactCount: number;
   missingArtifactCount: number;
+  invalidArtifactCount?: number;
   allCommandsReady: boolean;
 };
 
@@ -126,6 +128,7 @@ type NextActionsReport = {
     captureCommandCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
   };
   recommendedSequence: [
     unknown,
@@ -145,6 +148,7 @@ type NextActionsReport = {
         missingRequiredOutcomeNoteCount: number;
         captureCommandCount: number;
         captureManifestMissingArtifactCount: number;
+        captureManifestInvalidArtifactCount?: number;
         nextCaptureCommand: string;
         allCaptureCommands: string[];
         notesTemplate: string;
@@ -559,9 +563,11 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     expectedArtifacts: entry.expectedArtifacts,
     presentArtifacts: entry.presentArtifacts,
     missingArtifacts: entry.missingArtifacts,
+    invalidArtifacts: entry.invalidArtifacts ?? [],
     expectedArtifactCount: entry.expectedArtifacts.length,
     presentArtifactCount: entry.presentArtifacts.length,
     missingArtifactCount: entry.missingArtifacts.length,
+    invalidArtifactCount: entry.invalidArtifacts?.length ?? 0,
   }));
   assert.deepEqual(
     captureManifestRows.map((entry) => entry.command),
@@ -588,6 +594,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     captureCommandCount: manualCase.allCaptureCommands.length,
     captureManifestReadyCommandCount: manualCase.captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: manualCase.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: manualCase.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
     evidenceToListCount: manualCase.resultEntry.evidenceToList.length,
     queueArtifactEvidenceCount: manualCase.resultEntry.queueArtifactEvidence.length,
     canonicalNotesFile: manualCase.resultEntry.canonicalNotesFile,
@@ -630,6 +637,7 @@ const summary = {
   queueArtifactEvidenceCount: cases.reduce((total, manualCase) => total + manualCase.queueArtifactEvidenceCount, 0),
   captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
   captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  captureManifestInvalidArtifactCount: queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
   manualCasesStillRequired: queueReport.manualCasesStillRequired,
 };
@@ -651,8 +659,8 @@ assert(
   "current result entry checklist must not claim every capture command is ready before manual/native completion",
 );
 assert(
-  summary.captureManifestMissingArtifactCount > 0,
-  "current result entry checklist must still expose missing capture artifacts before manual/native completion",
+  summary.captureManifestMissingArtifactCount > 0 || summary.captureManifestInvalidArtifactCount > 0,
+  "current result entry checklist must still expose missing or invalid capture artifacts before manual/native completion",
 );
 assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
 
@@ -807,6 +815,7 @@ const markdownLines = [
   `Queue artifact evidence entries: ${summary.queueArtifactEvidenceCount}`,
   `Capture manifest ready commands: ${summary.captureManifestReadyCommandCount}/${summary.captureCommandCount}`,
   `Capture manifest missing artifacts: ${summary.captureManifestMissingArtifactCount}`,
+  `Capture manifest invalid artifacts: ${summary.captureManifestInvalidArtifactCount}`,
   `Default completed candidate exists: ${summary.defaultCandidateExists ? "yes" : "no"}`,
   `Native rerun gate: ${nativeRerunGate.status}`,
   `Repeat blocked native attempts: ${String(nativeRerunGate.shouldRepeatBlockedNativeAttempts)}`,
@@ -865,6 +874,7 @@ const markdownLines = [
     `Evidence entries to keep: ${manualCase.evidenceToListCount}`,
     `Queue artifact evidence entries: ${manualCase.queueArtifactEvidenceCount}`,
     `Capture manifest missing artifacts: ${manualCase.captureManifestMissingArtifactCount}`,
+    `Capture manifest invalid artifacts: ${manualCase.captureManifestInvalidArtifactCount}`,
     "",
     "Required fields to replace in candidate:",
     ...manualCase.requiredFieldsToUpdate.map((field) => `- ${field}`),
@@ -891,8 +901,9 @@ const markdownLines = [
     "",
     "Capture manifest rows:",
     ...manualCase.captureManifestRows.flatMap((entry) => [
-      `- ${entry.label}: ready=${String(entry.ready)}, missing=${entry.missingArtifactCount}/${entry.expectedArtifactCount}, command=\`${entry.command}\``,
+      `- ${entry.label}: ready=${String(entry.ready)}, missing=${entry.missingArtifactCount}/${entry.expectedArtifactCount}, invalid=${entry.invalidArtifactCount}, command=\`${entry.command}\``,
       ...entry.missingArtifacts.map((artifact) => `  - missing: ${artifact}`),
+      ...entry.invalidArtifacts.map((artifact) => `  - invalid: ${artifact}`),
       ...(entry.presentArtifacts.length > 0
         ? entry.presentArtifacts.map((artifact) => `  - present: ${artifact}`)
         : ["  - present: none"]),

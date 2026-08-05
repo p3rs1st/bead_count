@@ -68,13 +68,14 @@ const expectedCountsByExtension = {
   ".log": 8,
   ".md": 6,
   ".pid": 8,
-  ".png": 59,
+  ".png": 70,
   ".sh": 2,
-  ".txt": 370,
+  ".txt": 461,
   ".webp": 1,
   ".xlsx": 4,
-  ".xml": 22,
+  ".xml": 33,
   ".zip": 9,
+  ".mp4": 1,
 } as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });
 
@@ -119,6 +120,12 @@ const assertSignature = (relativePath: string, buffer: Buffer) => {
     );
   } else if (extension === ".zip" || extension === ".xlsx") {
     assert.equal(buffer.subarray(0, 2).toString("ascii"), "PK", `${relativePath} must be a ZIP container`);
+  } else if (extension === ".mp4") {
+    assert(
+      buffer.length >= 12 &&
+        buffer.subarray(4, 8).toString("ascii") === "ftyp",
+      `${relativePath} must include an MP4 ftyp box`,
+    );
   } else if ([".txt", ".md", ".log", ".err", ".pid", ".sh", ".xml"].includes(extension)) {
     assert.doesNotThrow(() => textDecoder.decode(buffer), `${relativePath} must be valid UTF-8 text`);
   } else {

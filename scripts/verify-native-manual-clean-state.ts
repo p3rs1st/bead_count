@@ -18,6 +18,7 @@ type ReadinessReport = {
   queue: {
     missingEvidence: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     queueEvidenceComplete: boolean;
     manualCasesStillRequired: boolean;
   };
@@ -34,6 +35,7 @@ type ApplyReport = {
   queue: {
     missingEvidence: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     queueEvidenceComplete: boolean;
     manualCasesStillRequired: boolean;
   };
@@ -184,6 +186,7 @@ const report = {
       queueEvidenceComplete: readinessReport.queue.queueEvidenceComplete,
       missingEvidence: readinessReport.queue.missingEvidence,
       captureManifestMissingArtifactCount: readinessReport.queue.captureManifestMissingArtifactCount,
+      captureManifestInvalidArtifactCount: readinessReport.queue.captureManifestInvalidArtifactCount ?? 0,
       manualCasesStillRequired: readinessReport.queue.manualCasesStillRequired,
     },
     readinessNegative: {
@@ -198,6 +201,7 @@ const report = {
       queueEvidenceComplete: applyReport.queue.queueEvidenceComplete,
       missingEvidence: applyReport.queue.missingEvidence,
       captureManifestMissingArtifactCount: applyReport.queue.captureManifestMissingArtifactCount,
+      captureManifestInvalidArtifactCount: applyReport.queue.captureManifestInvalidArtifactCount ?? 0,
       manualCasesStillRequired: applyReport.queue.manualCasesStillRequired,
     },
     applyNegative: {

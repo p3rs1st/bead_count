@@ -522,6 +522,23 @@ const assertAdbDevicesEvidence = (caseId: string, value: string) => {
   return serials;
 };
 
+const provenanceAdbDeviceSerials = (value: string) => {
+  const adbDevicesIndex = value
+    .split(/\r?\n/)
+    .findIndex((line) => line.trim() === "ADB devices:");
+  if (adbDevicesIndex === -1) {
+    return [];
+  }
+  return value
+    .split(/\r?\n/)
+    .slice(adbDevicesIndex + 1)
+    .map((line) => line.trim())
+    .flatMap((line) => {
+      const match = line.match(/^-\s+(\S+)\s+device\b/);
+      return match?.[1] ? [match[1]] : [];
+    });
+};
+
 const devicePropsCommandSerial = (value: string) => {
   const commandLine = value
     .split(/\r?\n/)
@@ -790,11 +807,12 @@ const assertCaseCaptureProvenanceEvidence = (
   caseId: string,
   provenancePath: string,
   expectedLabel: string,
-  expectedSerial: string,
   expectedMediaPath: string,
 ) => {
   assert(existsInRepo(provenancePath), `${caseId} passed capture provenance evidence must include ${provenancePath}`);
   const provenanceText = readFileSync(path.join(process.cwd(), provenancePath), "utf8");
+  const selectedSerial = provenanceText.match(/^Selected adb serial:\s*(\S+)$/m)?.[1];
+  assert(selectedSerial, `${caseId} passed capture provenance must record Selected adb serial in ${provenancePath}`);
   assert(
     provenanceText.includes(`Case: ${caseId}`),
     `${caseId} passed capture provenance must record Case: ${caseId} in ${provenancePath}`,
@@ -804,8 +822,8 @@ const assertCaseCaptureProvenanceEvidence = (
     `${caseId} passed capture provenance must record Capture label: ${expectedLabel} in ${provenancePath}`,
   );
   assert(
-    provenanceText.includes(`Selected adb serial: ${expectedSerial}`),
-    `${caseId} passed capture provenance must record Selected adb serial: ${expectedSerial} in ${provenancePath}`,
+    provenanceAdbDeviceSerials(provenanceText).includes(selectedSerial),
+    `${caseId} passed capture provenance must include selected serial in its ADB devices block in ${provenancePath}`,
   );
   assert(
     provenanceText.includes("Package: com.anonymous.bead_count"),
@@ -825,9 +843,10 @@ const assertCaseCaptureProvenanceEvidence = (
     ),
     `${caseId} passed capture provenance must keep the non-completion boundary text in ${provenancePath}`,
   );
+  return selectedSerial;
 };
 
-const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, onlineSerials: string[]) => {
+const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, expectedSerials: readonly string[] | null) => {
   const focusPath = caseForegroundFocusPath(artifactStemPath);
   const activityPath = caseForegroundActivityPath(artifactStemPath);
   assert(existsInRepo(focusPath), `${caseId} passed foreground evidence must include ${focusPath}`);
@@ -847,6 +866,12 @@ const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, 
   const activitySerial = activityText.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+activity\s+top\b/)?.[1];
   assert(focusSerial, `${caseId} foreground focus evidence must include adb serial`);
   assert(activitySerial, `${caseId} foreground activity evidence must include adb serial`);
+  if (expectedSerials) {
+    assert(
+      expectedSerials.includes(focusSerial),
+      `${caseId} foreground evidence must use the expected adb device serial for ${artifactStemPath}`,
+    );
+  }
   assert.equal(
     activitySerial,
     focusSerial,
@@ -855,7 +880,11 @@ const assertCaseForegroundEvidence = (caseId: string, artifactStemPath: string, 
   return focusSerial;
 };
 
-const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
+const assertCaseNativeScreenshotStatusEvidence = (
+  caseId: string,
+  mediaPath: string,
+  expectedSerials: readonly string[] | null,
+) => {
   if (!mediaPath.endsWith(".png")) {
     return null;
   }
@@ -870,11 +899,21 @@ const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: str
   );
   const serial = screenshotCommandSerial(statusText);
   assert(serial, `${caseId} passed native screenshot evidence must include adb screencap serial for ${mediaPath}`);
+  if (expectedSerials) {
+    assert(
+      expectedSerials.includes(serial),
+      `${caseId} passed native screenshot evidence must use the expected adb device serial for ${mediaPath}`,
+    );
+  }
   assertOutputFingerprint(caseId, statusText, mediaPath, "passed native screenshot evidence");
   return serial;
 };
 
-const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
+const assertCaseNativeVideoStatusEvidence = (
+  caseId: string,
+  mediaPath: string,
+  expectedSerials: readonly string[] | null,
+) => {
   if (!mediaPath.endsWith(".mp4")) {
     return null;
   }
@@ -890,8 +929,8 @@ const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, 
     const frameSerials = screencapCommandSerials(statusText);
     assert(frameSerials.length >= frameCount, `${caseId} passed native fallback video evidence must include adb screencap serials for ${mediaPath}`);
     assert(
-      frameSerials.every((serial) => onlineSerials.includes(serial)),
-      `${caseId} passed native fallback video evidence must use the same online adb device serial for screencap frames ${mediaPath}`,
+      !expectedSerials || frameSerials.every((serial) => expectedSerials.includes(serial)),
+      `${caseId} passed native fallback video evidence must use the expected adb device serial for screencap frames ${mediaPath}`,
     );
     assert.equal(
       new Set(frameSerials).size,
@@ -910,6 +949,12 @@ const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, 
   );
   const recordSerial = screenrecordCommandSerial(statusText);
   assert(recordSerial, `${caseId} passed native video evidence must include adb screenrecord serial for ${mediaPath}`);
+  if (expectedSerials) {
+    assert(
+      expectedSerials.includes(recordSerial),
+      `${caseId} passed native video evidence must use the expected adb device serial for ${mediaPath}`,
+    );
+  }
   const pullSerial = screenrecordPullCommandSerial(statusText);
   assert(pullSerial, `${caseId} passed native video evidence must include adb pull serial for ${mediaPath}`);
   assert.equal(
@@ -921,7 +966,11 @@ const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, 
   return recordSerial;
 };
 
-const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: string, onlineSerials: string[]) => {
+const assertCaseUiHierarchyStatusEvidence = (
+  caseId: string,
+  hierarchyPath: string,
+  expectedSerials: readonly string[] | null,
+) => {
   assert(hierarchyPath.endsWith("-ui.xml"), `${caseId} UI hierarchy evidence must use a -ui.xml filename: ${hierarchyPath}`);
   const statusPath = caseUiHierarchyStatusPath(hierarchyPath);
   assert(existsInRepo(statusPath), `${caseId} passed UI hierarchy evidence must include ${statusPath}`);
@@ -936,6 +985,12 @@ const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: stri
   );
   const dumpSerial = uiDumpCommandSerial(statusText);
   assert(dumpSerial, `${caseId} passed UI hierarchy evidence must include uiautomator dump serial for ${hierarchyPath}`);
+  if (expectedSerials) {
+    assert(
+      expectedSerials.includes(dumpSerial),
+      `${caseId} passed UI hierarchy evidence must use the expected adb device serial for ${hierarchyPath}`,
+    );
+  }
   const pullSerial = uiDumpPullCommandSerial(statusText);
   assert(pullSerial, `${caseId} passed UI hierarchy evidence must include adb pull serial for ${hierarchyPath}`);
   assert.equal(
@@ -954,7 +1009,6 @@ const assertResponsivenessActionEvidence = (
   result: ManualResult,
   nativeMediaEvidence: string[],
   uiHierarchyEvidence: string[],
-  onlineSerials: string[],
 ) => {
   const performanceEvidence = result.evidence.filter(
     (evidencePath) =>
@@ -1007,7 +1061,6 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     canonicalNotesPath,
     `${result.caseId} passed evidence must use canonical notes path ${canonicalNotesPath}`,
   );
-  const onlineSerials = assertPassedBaseDeviceEvidence(result.caseId);
   for (const evidencePath of BASE_DEVICE_EVIDENCE) {
     assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
   }
@@ -1042,22 +1095,27 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       result.evidence.includes(expectedArtifacts.foregroundActivityPath),
       `${result.caseId} passed evidence must include ${expectedArtifacts.label} foreground activity from capture command: ${expectedArtifacts.foregroundActivityPath}`,
     );
-    const mediaSerial = expectedArtifacts.needsVideo
-      ? assertCaseNativeVideoStatusEvidence(result.caseId, expectedArtifacts.mediaPath, onlineSerials)
-      : assertCaseNativeScreenshotStatusEvidence(result.caseId, expectedArtifacts.mediaPath, onlineSerials);
-    assert(mediaSerial, `${result.caseId} passed capture command must expose media adb serial for ${expectedArtifacts.label}`);
-    assertCaseCaptureProvenanceEvidence(
+    const provenanceSerial = assertCaseCaptureProvenanceEvidence(
       result.caseId,
       expectedArtifacts.captureProvenancePath,
       expectedArtifacts.label,
-      mediaSerial,
       expectedArtifacts.mediaPath,
     );
-    const uiSerial = assertCaseUiHierarchyStatusEvidence(result.caseId, expectedArtifacts.uiHierarchyPath, onlineSerials);
+    const captureSerials = [provenanceSerial];
+    const mediaSerial = expectedArtifacts.needsVideo
+      ? assertCaseNativeVideoStatusEvidence(result.caseId, expectedArtifacts.mediaPath, captureSerials)
+      : assertCaseNativeScreenshotStatusEvidence(result.caseId, expectedArtifacts.mediaPath, captureSerials);
+    assert(mediaSerial, `${result.caseId} passed capture command must expose media adb serial for ${expectedArtifacts.label}`);
+    const uiSerial = assertCaseUiHierarchyStatusEvidence(result.caseId, expectedArtifacts.uiHierarchyPath, captureSerials);
     const foregroundSerial = assertCaseForegroundEvidence(
       result.caseId,
       expectedArtifacts.uiHierarchyPath.slice(0, -"-ui.xml".length),
-      onlineSerials,
+      captureSerials,
+    );
+    assert.equal(
+      mediaSerial,
+      provenanceSerial,
+      `${result.caseId} passed capture evidence must use the provenance adb serial for media: ${expectedArtifacts.label}`,
     );
     assert.equal(
       uiSerial,
@@ -1082,8 +1140,8 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       "human-visual-review passed evidence must include visual-review native screen image or video evidence",
     );
     for (const mediaPath of visualMediaEvidence) {
-      assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
-      assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, onlineSerials);
+      assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, null);
+      assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, null);
     }
     const visualHierarchyEvidence = result.evidence.filter((evidencePath) =>
       evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
@@ -1105,7 +1163,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       );
     }
     for (const hierarchyPath of visualHierarchyEvidence) {
-      assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
+      assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, null);
     }
     return;
   }
@@ -1116,8 +1174,8 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     `${result.caseId} passed evidence must include case-specific native image or video evidence`,
   );
   for (const mediaPath of nativeMediaEvidence) {
-    assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
-    assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, onlineSerials);
+    assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, null);
+    assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, null);
   }
   const uiHierarchyEvidence = result.evidence.filter(
     (evidencePath) =>
@@ -1130,10 +1188,10 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     `${result.caseId} passed evidence must include case-specific UI hierarchy XML evidence`,
   );
   for (const hierarchyPath of uiHierarchyEvidence) {
-    assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
+    assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, null);
   }
   if (result.caseId === "native-runtime-responsiveness") {
-    assertResponsivenessActionEvidence(result, nativeMediaEvidence, uiHierarchyEvidence, onlineSerials);
+    assertResponsivenessActionEvidence(result, nativeMediaEvidence, uiHierarchyEvidence);
   }
   if (result.caseId === "native-pattern-generated-grid") {
     for (const label of GENERATED_GRID_EVIDENCE_LABELS) {

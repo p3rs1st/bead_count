@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T06:09:07.253Z",
+  "generatedAt": "2026-08-05T09:41:25.755Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-contracts.ts",
-      "sha256": "6b9d126ae953bd9da1d979f21c68a75707a9eaa582f72a514db44a5bbfa83901"
+      "sha256": "a6db591811ade57ff49daa2e24d5126facb09ab0d2a175a281a2b44ebf181d46"
     },
     {
       "file": "App.tsx",
-      "sha256": "85469bbeb3e1cea35bdd583d08c4784441a29dc75c9ae2d8e06bbe39bd1aa051"
+      "sha256": "a680f751cc4114b4d09a3ab219070364a35557030b18844183d391e872fc4844"
     },
     {
       "file": "src/lib/files.ts",
@@ -95,9 +95,9 @@
       "pass": true
     },
     {
-      "name": "zoom viewer keeps native pinch support",
+      "name": "zoom viewer keeps Android gesture support",
       "file": "App.tsx",
-      "assertion": "ZoomableImage is backed by ScrollView with maximumZoomScale and bouncesZoom",
+      "assertion": "ZoomableImage uses PanResponder scale and offset state, double-tap zoom, drag while zoomed, and an elevated close button instead of Android-unreliable ScrollView maximumZoomScale",
       "pass": true
     },
     {

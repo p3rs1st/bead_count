@@ -645,6 +645,7 @@ const sessionPreflightReport = readJson<{
     queueArtifactEvidenceCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     defaultCandidateExists: boolean;
   };
 }>("docs/test-cases/native-manual-session-preflight-report.json");
@@ -750,6 +751,7 @@ const resultEntryChecklistReport = readJson<{
     queueArtifactEvidenceCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     defaultCandidateExists: boolean;
     manualCasesStillRequired: boolean;
   };
@@ -1522,6 +1524,7 @@ assert.deepEqual(
     queueArtifactEvidenceCount: resultEntryChecklistReport.summary.queueArtifactEvidenceCount,
     captureManifestReadyCommandCount: resultEntryChecklistReport.summary.captureManifestReadyCommandCount,
     captureManifestMissingArtifactCount: resultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+    captureManifestInvalidArtifactCount: resultEntryChecklistReport.summary.captureManifestInvalidArtifactCount ?? 0,
     defaultCandidateExists: resultEntryChecklistReport.summary.defaultCandidateExists,
   },
   "native manual handoff must keep session preflight result-entry workload aligned with the checklist report",
@@ -1715,8 +1718,10 @@ assert.equal(
   "candidate init verifier default-target rejection candidate mismatch",
 );
 assert(
-  /requires all native\/manual capture artifacts/.test(candidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason),
-  "candidate init verifier default-target rejection must explain the capture-artifact gate",
+  /requires all current native\/manual capture artifacts|requires canonical native\/manual notes|requires every required manual\/native case/.test(
+    candidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
+  ),
+  "candidate init verifier default-target rejection must explain the default-candidate gate",
 );
 assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifier must cover overwrite rejection");
 assert.equal(candidateInitReport.symlinkRejected, true, "candidate init verifier must cover symlink target rejection");
@@ -1781,7 +1786,7 @@ assert(
 );
 assert(
   /copies the pending TODO skeleton/.test(candidateInitReport.limitation) &&
-    /refuses the explicit default suggested candidate until native\/manual capture artifacts and canonical notes exist/.test(
+    /refuses the explicit default suggested candidate until current native\/manual capture artifacts, canonical notes, and verified manual completion exist/.test(
       candidateInitReport.limitation,
     ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
@@ -2187,7 +2192,7 @@ assert.equal(
   "native manual handoff missing artifact checklist count must match label recipes",
 );
 const staleAppSourceRecaptureCases = evidenceGapsReport.caseGaps
-  .filter((caseGap) => caseGap.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+  .filter((caseGap) => caseGap.appSourceFingerprintEvidence.staleEvidenceCount > 0)
   .map((caseGap) => {
     const action = executionQueueReport.nextActions.find((candidate) => candidate.id === caseGap.id);
     assert(action, `${caseGap.id} stale app-source recapture case must exist in the execution queue`);

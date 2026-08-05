@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T04:49:46.158Z",
+  "generatedAt": "2026-08-05T09:45:15.775Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "67e2c1d4b6c466343e2420b730b44da3f73becd64fbd56f63d53dc5286de5b8a"
+      "sha256": "7dc11ea39524218d9e6904cab59b130f27e8ed954a000e9dcc373b3ca12d3034"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "0c38b615e59b866df460cc1ab2f2845ebfb3cf684d7cd783156017702b335efb"
+      "sha256": "c10d82a669b55613e041c0f047e374230672946593208df3589ec8d50e51719f"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,18 +19,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "84d4b0e8359c8f1dfed289439a2d183af95709ba561b871ecc7240183e0833ac"
+      "sha256": "0a9bcef09262efa5717d968bb52e3d298c1ecd20ac977e5de36a99833e35e89a"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "f02e093143576e4e919acb5ab2b8679a4f728fa70db494bd7c276d912654700d"
+      "sha256": "ecf044bb52ac24f21084d58543d16ba306254b00dfeec3310d5b41195ed6179f"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+      "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
       "files": [
         "App.tsx",
         "app.json",
@@ -50,23 +50,23 @@
     "manualCompletionAchieved": false
   },
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "passed": true,
   "skeleton": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
   "defaultCandidateExists": false,
   "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
-  "createdTempCandidateSha256": "f02e093143576e4e919acb5ab2b8679a4f728fa70db494bd7c276d912654700d",
+  "createdTempCandidateSha256": "ecf044bb52ac24f21084d58543d16ba306254b00dfeec3310d5b41195ed6179f",
   "missingExplicitPathRejected": true,
   "missingExplicitPathReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
@@ -75,7 +75,7 @@
   "defaultSuggestedCandidateBlocked": true,
   "defaultSuggestedCandidateBlockedReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
-    "rejectionReason": "default completed-candidate target requires all native/manual capture artifacts to exist before initialization; run the connected-device capture flow first"
+    "rejectionReason": "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first"
   },
   "overwriteRejected": true,
   "symlinkRejected": true,
@@ -179,5 +179,5 @@
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
   },
-  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until native/manual capture artifacts and canonical notes exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist."
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist."
 }

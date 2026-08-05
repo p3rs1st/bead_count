@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T04:26:42.617Z",
+  "generatedAt": "2026-08-05T09:42:42.897Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "d7cc2677e23b2e9acce0b1339ecc7710f09fedfa130dca2e023d7749966ca4cd"
+      "sha256": "268716e08410895bd194d3cf4207b22494b49983c9107bf4c2fa165462f336df"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "574326ed8870b6186cc0ffddd9147bbdab5aaea9398b29b3cf46106e5e68a642"
+      "sha256": "fa9d850ebd269918840d52d93be3260c8f259681916c9d498844935a93e13068"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,12 +19,12 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "058635486aced955532363571e2051a31799b8abaeaed7e1ea4562ae416d6039"
+      "sha256": "e5019a8bdcf21e51109b81b7ededec830659ba0797858455b822974037bdccd2"
     }
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 97,
+  "caseCount": 89,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -245,7 +245,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1790:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1877:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -694,18 +694,18 @@
       "passed": true
     },
     {
-      "id": "passed-base-adb-without-online-device",
+      "id": "passed-capture-provenance-without-online-device",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed base device evidence must include an online adb device",
-      "matchedError": "passed base device evidence must include an online adb device",
+      "expectedError": "passed capture provenance must include selected serial in its ADB devices block",
+      "matchedError": "passed capture provenance must include selected serial in its ADB devices block",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -717,18 +717,18 @@
       "passed": true
     },
     {
-      "id": "passed-base-adb-loose-device-row",
+      "id": "passed-capture-provenance-loose-device-row",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed base device evidence must include adb devices -l command",
-      "matchedError": "passed base device evidence must include adb devices -l command",
+      "expectedError": "passed capture provenance must include selected serial in its ADB devices block",
+      "matchedError": "passed capture provenance must include selected serial in its ADB devices block",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -740,18 +740,18 @@
       "passed": true
     },
     {
-      "id": "passed-human-review-base-adb-without-online-device",
+      "id": "passed-human-review-capture-provenance-without-online-device",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed base device evidence must include an online adb device",
-      "matchedError": "human-visual-review passed base device evidence must include an online adb device",
+      "expectedError": "human-visual-review passed capture provenance must include selected serial in its ADB devices block",
+      "matchedError": "human-visual-review passed capture provenance must include selected serial in its ADB devices block",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -798,190 +798,6 @@
       ],
       "stderrTail": [
         "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-screenshot-status-serial-mismatch",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base screen evidence must use the same online adb device serial for screencap",
-      "matchedError": "passed base screen evidence must use the same online adb device serial for screencap",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-screenshot-status-wrong-output",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base screen evidence must write adb screencap to current-screen\\.png",
-      "matchedError": "passed base screen evidence must write adb screencap to current-screen.png",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-screenshot-status-missing-fingerprint",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base screen evidence must record outputBytes for docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
-      "matchedError": "passed base screen evidence must record outputBytes for docs/test-cases/native-device-evidence/current-screen.png",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at Function._load (node:internal/modules/cjs/loader:1282:12) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-screenshot-status-stale-sha",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base screen evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
-      "matchedError": "passed base screen evidence must record outputSha256 for docs/test-cases/native-device-evidence/current-screen.png",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at Function._load (node:internal/modules/cjs/loader:1282:12) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-device-props-too-thin",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base device evidence must include manufacturer, model, OS, SDK, and ABI",
-      "matchedError": "passed base device evidence must include manufacturer, model, OS, SDK, and ABI",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-device-props-raw-lines",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base device evidence must include device getprop command",
-      "matchedError": "passed base device evidence must include device getprop command",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-device-props-placeholder",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base device evidence must include non-placeholder manufacturer",
-      "matchedError": "passed base device evidence must include non-placeholder manufacturer",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
-        "  generatedMessage: false,",
-        "  code: 'ERR_ASSERTION',",
-        "  actual: false,",
-        "  expected: true,",
-        "  operator: '=='",
-        "}",
-        "Node.js v22.16.0"
-      ],
-      "passed": true
-    },
-    {
-      "id": "passed-base-device-props-serial-mismatch",
-      "fixture": "removed after verifier rejection",
-      "exitCode": 1,
-      "signal": null,
-      "expectedError": "passed base device evidence must use the same online adb device serial for device getprop",
-      "matchedError": "passed base device evidence must use the same online adb device serial for device getprop",
-      "stdoutTail": [
-        "> bead_count@1.0.0 test:manual-plan",
-        "> tsx scripts/verify-manual-plan.ts"
-      ],
-      "stderrTail": [
-        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -1296,8 +1112,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed capture provenance must record Selected adb serial: emulator-5580",
-      "matchedError": "passed capture provenance must record Selected adb serial: emulator-5580",
+      "expectedError": "passed native screenshot evidence must use the expected adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "matchedError": "passed native screenshot evidence must use the expected adb device serial for docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1388,8 +1204,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed capture provenance must record Selected adb serial: emulator-5554",
-      "matchedError": "passed capture provenance must record Selected adb serial: emulator-5554",
+      "expectedError": "passed capture provenance must include selected serial in its ADB devices block",
+      "matchedError": "passed capture provenance must include selected serial in its ADB devices block",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1526,19 +1342,19 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed capture evidence must use the same adb serial for media and foreground",
-      "matchedError": "passed capture evidence must use the same adb serial for media and foreground",
+      "expectedError": "foreground evidence must use the expected adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy",
+      "matchedError": "foreground evidence must use the expected adb device serial for docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
-        "  actual: 'emulator-5580',",
-        "  expected: 'emulator-5554',",
-        "  operator: 'strictEqual'",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
         "}",
         "Node.js v22.16.0"
       ],
@@ -1618,8 +1434,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed capture provenance must record Selected adb serial: emulator-5580",
-      "matchedError": "passed capture provenance must record Selected adb serial: emulator-5580",
+      "expectedError": "passed native video evidence must use the expected adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
+      "matchedError": "passed native video evidence must use the expected adb device serial for docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1802,8 +1618,8 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed capture provenance must record Selected adb serial: emulator-5580",
-      "matchedError": "human-visual-review passed capture provenance must record Selected adb serial: emulator-5580",
+      "expectedError": "human-visual-review passed native screenshot evidence must use the expected adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
+      "matchedError": "human-visual-review passed native screenshot evidence must use the expected adb device serial for docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

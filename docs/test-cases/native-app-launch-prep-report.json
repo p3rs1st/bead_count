@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:36:00.760Z",
+  "generatedAt": "2026-08-05T09:42:43.780Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,34 +7,34 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "2648fc7c5fbd6b5e989213b0e74ad1121996a115c1b32f76f0c4b7c7ae8d940b"
+      "sha256": "1f9d11dbac3c8361a595fda4c32b6fb85f2be6710f403efd07d4af66dca1bc51"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "da39b9f96d86cd13fe6d8799d99e30594c52192ff5d0492f5eb45d31951e1f38"
+      "sha256": "77c4afa6b4d22a57483374426e0c133ec0b2095c7362f7b9b84ef07e1c519c31"
     }
   ],
   "passed": true,
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "apk": {
     "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
     "source": "native-direct-build-attempt-report",
     "present": true,
-    "bytes": 70827226,
+    "bytes": 70830594,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+      "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
       "files": [
         "App.tsx",
         "app.json",
@@ -52,57 +52,26 @@
   },
   "adb": {
     "adbExists": true,
-    "devices": [
-      {
-        "serial": "10.90.213.85:35923",
-        "state": "device",
-        "raw": "10.90.213.85:35923     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:21"
-      }
-    ],
-    "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.85:35923",
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "selectedSerial": "",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "packageInstalled": true,
-    "mainActivityForeground": true,
-    "runtimeLoadErrorVisible": false,
-    "currentFocus": [
-      "mCurrentFocus=Window{eda64db u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{ee0a127 u0 com.anonymous.bead_count/.MainActivity} t34178}"
-    ],
-    "pidof": "15133"
+    "packageInstalled": false,
+    "mainActivityForeground": false
   },
   "evidenceArtifacts": {
-    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "uninstallExisting": "docs/test-cases/native-device-evidence/native-app-launch-prep-uninstall-existing.txt",
-    "install": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
-    "launch": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-app-launch-prep-activity-top.txt",
-    "pidofApp": "docs/test-cases/native-device-evidence/native-app-launch-prep-pidof.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-app-launch-prep-logcat.txt",
-    "launchUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-launch-ui.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-app-launch-prep-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-app-launch-prep.png"
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
-  "status": "launched",
-  "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
-    "present": true,
-    "bytes": 264899,
-    "validPng": true,
-    "width": 1240,
-    "height": 2772
-  },
+  "status": "blocked",
   "assessment": {
-    "launchReady": true,
-    "result": "native_app_installed_and_foregrounded_manual_cases_still_required",
-    "reason": "The APK installed, MainActivity reached foreground, and a valid screenshot was captured without a React Native bundle load error. Manual picker, share-sheet, gesture, responsiveness, and visual cases still need execution."
+    "launchReady": false,
+    "result": "no_adb_device_online_for_native_app_launch",
+    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
   }
 }

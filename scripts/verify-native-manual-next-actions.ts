@@ -31,6 +31,7 @@ type QueueReport = {
     expectedArtifactCount: number;
     presentArtifactCount: number;
     missingArtifactCount: number;
+    invalidArtifactCount?: number;
     allCommandsReady: boolean;
   };
   nextActions: Array<{
@@ -49,6 +50,7 @@ type QueueReport = {
       expectedArtifactCount: number;
       presentArtifactCount: number;
       missingArtifactCount: number;
+      invalidArtifactCount?: number;
       allCommandsReady: boolean;
     };
     nextCaptureCommand: string;
@@ -412,8 +414,9 @@ assert(
   "current queue must not claim every capture command is ready before manual/native completion",
 );
 assert(
-  queueReport.captureEvidenceManifestSummary.missingArtifactCount > 0,
-  "current queue must still expose missing capture artifacts before manual/native completion",
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount > 0 ||
+    (queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0) > 0,
+  "current queue must still expose missing or invalid capture artifacts before manual/native completion",
 );
 assert.equal(queueReport.captureEvidenceManifestSummary.allCommandsReady, false, "current queue must remain not ready");
 assert(

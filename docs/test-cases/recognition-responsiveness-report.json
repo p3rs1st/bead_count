@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-08-05T04:02:36.958Z",
+  "generatedAt": "2026-08-05T09:41:20.923Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-recognition-responsiveness.ts",
-      "sha256": "425d86e2fb6c7a2fdabfddf18799f24bbee143e0a490f80a417af4ee214ad47d"
+      "sha256": "00db9556db185c25e5ca287a38517a3fd0cfa9e080c155b72f64c2e669bb8ec0"
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "018bacdc7450e4792873873a8afb72583f084821c8c0e2eab75813ff3fe97e02"
+      "sha256": "ce6da8fe66fcc4f9fb155f96432b857dacb144121429868a5e4ad166b972d3e9"
     },
     {
       "file": "App.tsx",
-      "sha256": "85469bbeb3e1cea35bdd583d08c4784441a29dc75c9ae2d8e06bbe39bd1aa051"
+      "sha256": "a680f751cc4114b4d09a3ab219070364a35557030b18844183d391e872fc4844"
     },
     {
       "file": "docs/test-cases/core-report.json",
-      "sha256": "dcbd2da8cafccf25166b3d937201f72f9ca6420b226fab6c30c12494f2b5ab96"
+      "sha256": "cee49b04ce5aea4a20d98fe32cd4f35d4faf545ec65fbeb47915bad70e2ad82a"
     }
   ],
   "checks": [
@@ -47,8 +47,8 @@
     },
     {
       "id": "native-uri-normalization-does-not-upscale",
-      "requirement": "Native URI recognition first normalizes picker images to JPEG, then keeps small fixture images at their original size and only downsizes images wider than the recognition target.",
-      "snippetCount": 7
+      "requirement": "Native URI recognition tries direct JPEG bytes first, falls back to JPEG normalization for picker formats such as WebP, then keeps small fixture images at their original size and only downsizes images wider than the recognition target.",
+      "snippetCount": 11
     },
     {
       "id": "app-recognition-phase-feedback",

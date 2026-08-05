@@ -62,6 +62,7 @@ type ExecutionQueueReport = {
     expectedArtifactCount: number;
     presentArtifactCount: number;
     missingArtifactCount: number;
+    invalidArtifactCount?: number;
     allCommandsReady: boolean;
   };
   captureEvidenceManifest: Record<
@@ -1306,7 +1307,8 @@ const queueCaptureManifestComplete =
   queueReport.captureEvidenceManifestSummary.allCommandsReady &&
   queueReport.captureEvidenceManifestSummary.readyCommandCount === queueReport.captureEvidenceManifestSummary.commandCount &&
   queueReport.captureEvidenceManifestSummary.notReadyCommandCount === 0 &&
-  queueReport.captureEvidenceManifestSummary.missingArtifactCount === 0;
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount === 0 &&
+  (queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0) === 0;
 const currentCaptureArtifactPaths = unique(
   Object.values(queueReport.captureEvidenceManifest).flatMap((entries) =>
     entries.flatMap((entry) => entry.expectedArtifacts),
@@ -1368,6 +1370,7 @@ const writeReport = (
       captureManifestExpectedArtifactCount: queueReport.captureEvidenceManifestSummary.expectedArtifactCount,
       captureManifestPresentArtifactCount: queueReport.captureEvidenceManifestSummary.presentArtifactCount,
       captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+      captureManifestInvalidArtifactCount: queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
       queueCaptureManifestComplete,
       currentCaptureArtifactCount: currentCaptureArtifactPaths.length,
       currentMissingCaptureArtifactCount: currentMissingCaptureArtifacts.length,
@@ -1564,7 +1567,7 @@ if (!queueEvidenceComplete) {
       ? "candidate cannot be applied while the native/manual execution queue still has missing evidence files"
       : queueCaptureManifestComplete
         ? "candidate cannot be applied while the native/manual execution queue references missing capture artifact files"
-        : "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts";
+        : "candidate cannot be applied while the native/manual execution queue still has missing or invalid capture artifacts";
   writeReport("blocked_missing_queue_evidence", {
     passed: false,
     candidate,

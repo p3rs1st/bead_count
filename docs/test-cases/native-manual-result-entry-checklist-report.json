@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T05:11:31.426Z",
+  "generatedAt": "2026-08-05T09:45:17.380Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "bb448f41d9293e5b2c922373a3c39b3b48a4e923c47e54d813f31d4e73ef023a"
+      "sha256": "efc2b6836381047ec22668c49e23e0de1c74ba60168fe955876fc438b9866cc2"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "5d405c5c7f40591a214aad003719980c424cb19a96bcaa626b1817a4f27e7b4f"
+      "sha256": "fab0c16c33e670eb73692da72184e5c0748d2676ad595af531f9002bf8e017c2"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "5681b20ba549edcb789cada31bb8ea0d644dac0cae04a9ba4ac4ccec4ae381b6"
+      "sha256": "28dbe2e9d05d4d5ba2f5102c2a2533846886f023fbf4cfde54e1e0f02aad60fb"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -31,50 +31,50 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "03f975f1155b9371c21aed7ad692b1cb4a92682800b48c74a8dd6be2263c33b1"
+      "sha256": "557b61878c08a7ece4f04697d598cdb92821fa79853b6f2b274f22fd5333d1dd"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6bd0cefbc642d3b0bb73a43b334e9f36d91c57ae50b8c6cf46579a0ae972d987"
+      "sha256": "0a9bcef09262efa5717d968bb52e3d298c1ecd20ac977e5de36a99833e35e89a"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "60193c4cb736f94cfeb2d8ce39ce542f2c1d7d773c947d080ebeb20cf97e3b02"
+      "sha256": "01b0ffc991ff565a9c438687f7b61264785aed91d6b5c85fcaa81541cd678ed5"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "f02e093143576e4e919acb5ab2b8679a4f728fa70db494bd7c276d912654700d"
+      "sha256": "ecf044bb52ac24f21084d58543d16ba306254b00dfeec3310d5b41195ed6179f"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "732ee6508ed700b2efb81a295d2f201433e96c572c9b49496221fcf41951cd2d"
+      "sha256": "ce2cc017018b736533c4ca4bff3f849319ab0b96447685d2286941b3808a5457"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "0af81cc974cc7b53933be71d6a3f05de9862433855585b1cae1d8ac6bb3ab4b8"
+      "sha256": "f2a054e5a6174095f98a007f7c77eda04c2e6bc67adb8991033924fac9a84024"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "cc15a9a5deac5204aa6a3911e13842cafbc9ef1ac8b919db8c7d21ac9b46f849"
+      "sha256": "d8b8e951be8e57592874bdc83148907b95fd43b6920802478acf192a91d10562"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+    "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
     "sourceReport": "docs/test-cases/manual-native-plan-report.json",
     "files": [
       "App.tsx",
@@ -94,7 +94,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+      "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
       "files": [
         "App.tsx",
         "app.json",
@@ -137,8 +137,9 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 278,
     "queueArtifactEvidenceCount": 220,
-    "captureManifestReadyCommandCount": 27,
-    "captureManifestMissingArtifactCount": 28,
+    "captureManifestReadyCommandCount": 0,
+    "captureManifestMissingArtifactCount": 0,
+    "captureManifestInvalidArtifactCount": 31,
     "defaultCandidateExists": false,
     "manualCasesStillRequired": true
   },
@@ -155,7 +156,7 @@
       "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
       "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
       "Set summary.environments to include each executed result environment exactly.",
-      "Every passed summary environment and result environment must include App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+      "Every passed summary environment and result environment must include App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
       "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed."
     ],
     "requiredFieldsToUpdate": [
@@ -192,7 +193,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
-      "missingEvidenceBlockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 1,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -246,7 +247,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
-      "missingEvidenceBlockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 1,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -279,7 +280,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
-      "missingEvidenceBlockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 1,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -312,7 +313,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
-      "missingEvidenceBlockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 1,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -345,7 +346,7 @@
       "caseCount": 8,
       "readyCaseCount": 0,
       "blockedCaseCount": 8,
-      "missingEvidenceBlockedCaseCount": 2,
+      "missingEvidenceBlockedCaseCount": 1,
       "nextCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -392,7 +393,7 @@
       "caseCount": 1,
       "readyCaseCount": 0,
       "blockedCaseCount": 1,
-      "missingEvidenceBlockedCaseCount": 1,
+      "missingEvidenceBlockedCaseCount": 0,
       "nextCaptureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
       ],
@@ -446,8 +447,9 @@
       "missingExpectedResultCount": 4,
       "missingRequiredOutcomeNoteCount": 4,
       "captureCommandCount": 2,
-      "captureManifestReadyCommandCount": 2,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 2,
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
@@ -543,7 +545,7 @@
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
           "label": "busy",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
@@ -563,14 +565,18 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
           "label": "detail",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
@@ -590,9 +596,13 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -602,7 +612,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -620,15 +630,16 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 4,
       "captureCommandCount": 2,
-      "captureManifestReadyCommandCount": 2,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 2,
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
@@ -724,7 +735,7 @@
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
           "label": "picker",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
@@ -744,14 +755,18 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
           "label": "result",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
@@ -771,9 +786,13 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -783,7 +802,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -800,15 +819,16 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
       "missingRequiredOutcomeNoteCount": 7,
       "captureCommandCount": 4,
-      "captureManifestReadyCommandCount": 4,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 4,
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -945,7 +965,7 @@
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "label": "before",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-before.png",
             "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
@@ -965,14 +985,18 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
           "label": "after-main",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
@@ -992,14 +1016,18 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
           "label": "filtered-rows",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
@@ -1019,14 +1047,18 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
           "label": "empty-failure",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
@@ -1046,9 +1078,13 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -1058,7 +1094,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -1076,15 +1112,16 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 11,
       "missingRequiredStepCount": 12,
       "missingExpectedResultCount": 12,
       "missingRequiredOutcomeNoteCount": 14,
       "captureCommandCount": 9,
-      "captureManifestReadyCommandCount": 9,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 9,
       "evidenceToListCount": 70,
       "queueArtifactEvidenceCount": 63,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
@@ -1318,7 +1355,7 @@
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
           "label": "before",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-before.png",
             "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
@@ -1338,14 +1375,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
           "label": "after",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-after.png",
             "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
@@ -1365,14 +1406,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
           "label": "missing-image-warning",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
@@ -1392,14 +1437,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
           "label": "dirty-sanitized",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
@@ -1419,14 +1468,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
           "label": "invalid-nonzip",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
@@ -1446,14 +1499,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
           "label": "corrupt-manifest",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
@@ -1473,14 +1530,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
           "label": "missing-manifest",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
@@ -1500,14 +1561,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
           "label": "incompatible-version",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
@@ -1527,14 +1592,18 @@
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
           "label": "incomplete-failure",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
@@ -1554,9 +1623,13 @@
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -1566,7 +1639,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -1584,15 +1657,16 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 5,
       "captureCommandCount": 4,
-      "captureManifestReadyCommandCount": 4,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 4,
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
@@ -1721,7 +1795,7 @@
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
           "label": "inventory-share-sheet",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
@@ -1741,14 +1815,18 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
           "label": "backup-share-sheet",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
@@ -1768,14 +1846,18 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
           "label": "pattern-share-sheet",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
@@ -1795,14 +1877,18 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
           "label": "completion",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
@@ -1822,9 +1908,13 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -1834,7 +1924,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -1852,15 +1942,16 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files",
-      "missingEvidenceCount": 25,
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
       "missingRequiredOutcomeNoteCount": 3,
       "captureCommandCount": 3,
-      "captureManifestReadyCommandCount": 3,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 3,
       "evidenceToListCount": 31,
       "queueArtifactEvidenceCount": 24,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
@@ -1980,7 +2071,7 @@
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
           "label": "recognition",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
@@ -2002,14 +2093,18 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 8,
           "presentArtifactCount": 8,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
           "label": "backup-import",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
@@ -2031,14 +2126,18 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 8,
           "presentArtifactCount": 8,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
           "label": "backup-export",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
@@ -2060,9 +2159,13 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 8,
           "presentArtifactCount": 8,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -2072,7 +2175,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -2091,14 +2194,15 @@
       ],
       "candidateStatus": "pending",
       "readyForResultEntry": "missing_evidence_files",
-      "missingEvidenceCount": 29,
+      "missingEvidenceCount": 1,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 4,
       "captureCommandCount": 4,
       "captureManifestReadyCommandCount": 0,
-      "captureManifestMissingArtifactCount": 28,
+      "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 4,
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
@@ -2236,8 +2340,7 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
@@ -2246,9 +2349,14 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -2263,8 +2371,7 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
@@ -2273,9 +2380,14 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
@@ -2290,8 +2402,7 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
@@ -2300,9 +2411,14 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
@@ -2317,8 +2433,7 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
@@ -2327,9 +2442,14 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
           ],
+          "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
-          "presentArtifactCount": 0,
-          "missingArtifactCount": 7
+          "presentArtifactCount": 7,
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -2339,7 +2459,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]
@@ -2364,8 +2484,9 @@
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 3,
       "captureCommandCount": 3,
-      "captureManifestReadyCommandCount": 3,
+      "captureManifestReadyCommandCount": 0,
       "captureManifestMissingArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 3,
       "evidenceToListCount": 30,
       "queueArtifactEvidenceCount": 21,
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
@@ -2480,7 +2601,7 @@
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
           "label": "native-visual-review-inventory",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
@@ -2500,14 +2621,18 @@
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
           "label": "native-visual-review-pattern-detail",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
@@ -2527,14 +2652,18 @@
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
           "label": "native-visual-review-account-export",
-          "ready": true,
+          "ready": false,
           "expectedArtifacts": [
             "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
@@ -2554,9 +2683,13 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
+          "invalidArtifacts": [
+            "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
+          ],
           "expectedArtifactCount": 7,
           "presentArtifactCount": 7,
-          "missingArtifactCount": 0
+          "missingArtifactCount": 0,
+          "invalidArtifactCount": 1
         }
       ],
       "notesReviewGuardrails": [
@@ -2566,7 +2699,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
       ]

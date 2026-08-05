@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:07:18.063Z",
+  "generatedAt": "2026-08-05T09:45:12.013Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -19,18 +19,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "532cb120aff2cf4eab8e0b24b74341260248df57d82682b32f78a3e8a8f134a1"
+      "sha256": "0a9bcef09262efa5717d968bb52e3d298c1ecd20ac977e5de36a99833e35e89a"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "da39b9f96d86cd13fe6d8799d99e30594c52192ff5d0492f5eb45d31951e1f38"
+      "sha256": "77c4afa6b4d22a57483374426e0c133ec0b2095c7362f7b9b84ef07e1c519c31"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
+      "value": "439e6f12852d3377a22384bdc98e0eb324533e77cbe43eb49eac2a2b8de9110d",
       "files": [
         "App.tsx",
         "app.json",
@@ -52,20 +52,20 @@
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "3966b7b923a1e61292d155e8a8854659f8a3571002dd6fa5c44fbf15a770a93c",
+    "sha256": "993bc4a7f6909540c6e38766b58a993d2504080952a3aba1cdac7b3ae32827fd",
     "lineCount": 542,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -80,16 +80,16 @@
     "deviceEvidenceGate": "npm run test:native-device-evidence",
     "deviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "rerunGate": {
-      "status": "native_target_signal_available",
-      "shouldRepeatBlockedNativeAttempts": true,
-      "hasOnlineAdbDevice": true,
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
       "hasHardwareAcceleratedEmulator": false,
       "acceptableNewSignals": [
         "An adb device reports state=device and can launch the app UI.",
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     },
     "filters": [
       "CAPTURE_CASE_ID",
@@ -158,7 +158,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
       "evidenceToListCount": 21,
@@ -169,7 +169,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "evidenceToListCount": 35,
@@ -180,7 +180,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
       "evidenceToListCount": 70,
@@ -191,7 +191,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "missing_evidence_files",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
       "evidenceToListCount": 35,
@@ -202,7 +202,7 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
-      "readyForResultEntry": "missing_evidence_files",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
       "evidenceToListCount": 31,
@@ -332,7 +332,7 @@
         "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
         "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-        "  Result-entry status: missing_evidence_files",
+        "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "  Evidence paths to list after capture: 31",
@@ -363,7 +363,7 @@
         "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
         "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
-        "  Result-entry status: missing_evidence_files",
+        "  Result-entry status: stale_app_source_evidence_needs_recapture",
         "  Candidate checks: blocked_missing_evidence_files",
         "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
         "  Evidence paths to list after capture: 31",
@@ -399,9 +399,9 @@
         "Native case evidence capture parameters valid: native-backup-import/incompatible-version.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: native_target_signal_available",
-        "Repeat blocked native attempts: true",
-        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -434,9 +434,9 @@
         "6. Run native result readiness before apply; capture output alone is not completion evidence.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: native_target_signal_available",
-        "Repeat blocked native attempts: true",
-        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -579,9 +579,9 @@
         "Native case evidence capture parameters valid: native-runtime-responsiveness/recognition.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: native_target_signal_available",
-        "Repeat blocked native attempts: true",
-        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",

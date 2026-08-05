@@ -758,11 +758,6 @@ const auditStartedAtMs = Date.now();
 const stepResults = steps.map(runStep);
 const auditDurationMs = Date.now() - auditStartedAtMs;
 const failedSteps = stepResults.filter((step) => !step.passed);
-assert.deepEqual(
-  failedSteps.map((step) => ({ id: step.id, exitCode: step.exitCode, missingArtifacts: step.missingArtifacts })),
-  [],
-  "Local audit has failed steps",
-);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -788,6 +783,11 @@ const report = {
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+assert.deepEqual(
+  failedSteps.map((step) => ({ id: step.id, exitCode: step.exitCode, missingArtifacts: step.missingArtifacts })),
+  [],
+  "Local audit has failed steps",
+);
 console.log(
   `Local audit passed: ${stepResults.length} prerequisite steps in ${auditDurationMs}ms. Run npm run test:completion-audit to refresh final objective status.`,
 );

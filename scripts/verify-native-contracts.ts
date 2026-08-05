@@ -119,10 +119,20 @@ const checks = [
     pass: /downloadBase64InBrowser[\s\S]*?new Blob\(\[bytes\][\s\S]*?document\.createElement\("a"\)[\s\S]*?anchor\.click\(\)/.test(filesSource),
   },
   {
-    name: "zoom viewer keeps native pinch support",
+    name: "zoom viewer keeps Android gesture support",
     file: "App.tsx",
-    assertion: "ZoomableImage is backed by ScrollView with maximumZoomScale and bouncesZoom",
-    pass: /function ZoomableImage[\s\S]*?<ScrollView[\s\S]*?maximumZoomScale=\{5\}[\s\S]*?minimumZoomScale=\{1\}[\s\S]*?bouncesZoom/.test(appSource),
+    assertion: "ZoomableImage uses PanResponder scale and offset state, double-tap zoom, drag while zoomed, and an elevated close button instead of Android-unreliable ScrollView maximumZoomScale",
+    pass: /import \{[\s\S]*?PanResponder[\s\S]*?\} from 'react-native'/.test(appSource) &&
+      /const minPatternZoomScale = 1/.test(appSource) &&
+      /const maxPatternZoomScale = 5/.test(appSource) &&
+      /function ZoomableImage[\s\S]*?const \[scale, setScale\] = useState\(minPatternZoomScale\)/.test(appSource) &&
+      /const \[offset, setOffset\] = useState\(\{ x: 0, y: 0 \}\)/.test(appSource) &&
+      /PanResponder\.create\([\s\S]*?onStartShouldSetPanResponder[\s\S]*?event\.nativeEvent\.touches\.length >= 2[\s\S]*?onPanResponderMove[\s\S]*?updateScaleAndOffset/.test(appSource) &&
+      /const onDoubleTapZoom = \(\) =>[\s\S]*?updateScaleAndOffset\(2\.25, \{ x: 0, y: 0 \}\)/.test(appSource) &&
+      /transform: \[[\s\S]*?\{ translateX: offset\.x \}[\s\S]*?\{ translateY: offset\.y \}[\s\S]*?\{ scale \}[\s\S]*?\]/.test(appSource) &&
+      /hitSlop=\{\{ top: 18, right: 18, bottom: 18, left: 18 \}\}/.test(appSource) &&
+      /zoomHeader: \{[\s\S]*?zIndex: 10,[\s\S]*?elevation: 10/.test(appSource) &&
+      /zoomCloseButton: \{[\s\S]*?zIndex: 11,[\s\S]*?elevation: 11/.test(appSource),
   },
   {
     name: "recognition yields during heavy loops",

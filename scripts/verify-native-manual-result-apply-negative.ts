@@ -184,15 +184,13 @@ const writePassedAllSummaryTraceabilityFixture = (
   liveResults.summary.overallStatus = "passed";
   liveResults.summary.completionClaim = "Passed summary traceability negative verification fixture.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-08-06T00:00:00Z";
   liveResults.summary.environments = [environment];
   for (const result of liveResults.results as Array<Record<string, unknown>>) {
     result.status = "passed";
     result.tester = "TRAE CLI";
     result.environment = environment;
-    if (!result.executedAt) {
-      result.executedAt = "2026-07-30T00:00:00Z";
-    }
+    result.executedAt = "2026-07-30T00:00:00Z";
     if (!Array.isArray(result.evidence) || result.evidence.length === 0) {
       result.evidence = ["docs/test-cases/manual-native-plan.json"];
     }
@@ -423,11 +421,35 @@ const writePlaceholderCaptureArtifact = (artifactPath: string) => {
   writeFileSync(absolutePath, `placeholder capture artifact for negative verifier: ${artifactPath}\n`);
   placeholderCaptureArtifacts.add(absolutePath);
 };
+const removedCaptureArtifacts = new Map<string, Buffer>();
+const removeCurrentCaptureArtifact = (artifactPath: string) => {
+  const absolutePath = path.join(process.cwd(), artifactPath);
+  assert(existsSync(absolutePath), `capture artifact must exist before removal: ${artifactPath}`);
+  if (!removedCaptureArtifacts.has(absolutePath)) {
+    removedCaptureArtifacts.set(absolutePath, readFileSync(absolutePath));
+  }
+  rmSync(absolutePath, { force: true });
+};
+const removeFirstCurrentCaptureArtifact = () => {
+  const queueReport = JSON.parse(readFileSync(QUEUE_REPORT_PATH, "utf8")) as {
+    captureEvidenceManifest: Record<string, Array<{ expectedArtifacts: string[] }>>;
+  };
+  const artifactPath = Object.values(queueReport.captureEvidenceManifest)
+    .flat()
+    .flatMap((entry) => entry.expectedArtifacts)
+    .find((candidatePath) => existsSync(path.join(process.cwd(), candidatePath)));
+  assert(artifactPath, "missing-artifact fixture must find a current capture artifact to remove");
+  removeCurrentCaptureArtifact(artifactPath);
+};
 const cleanupPlaceholderCaptureArtifacts = () => {
   for (const artifactPath of placeholderCaptureArtifacts) {
     rmSync(artifactPath, { force: true });
   }
   placeholderCaptureArtifacts.clear();
+  for (const [artifactPath, content] of removedCaptureArtifacts) {
+    writeFileSync(artifactPath, content);
+  }
+  removedCaptureArtifacts.clear();
 };
 
 const writeQueueCompleteReportFixture = () => {
@@ -446,6 +468,7 @@ const writeQueueCompleteReportFixture = () => {
         expectedArtifacts: string[];
         presentArtifacts: string[];
         missingArtifacts: string[];
+        invalidArtifacts?: string[];
         ready: boolean;
       }>
     >;
@@ -455,6 +478,7 @@ const writeQueueCompleteReportFixture = () => {
       notReadyCommandCount: number;
       presentArtifactCount: number;
       missingArtifactCount: number;
+      invalidArtifactCount?: number;
       allCommandsReady: boolean;
     };
     caseQueue: Array<{
@@ -467,6 +491,7 @@ const writeQueueCompleteReportFixture = () => {
         expectedArtifacts: string[];
         presentArtifacts: string[];
         missingArtifacts: string[];
+        invalidArtifacts?: string[];
         ready: boolean;
       }>;
       captureEvidenceManifestSummary: {
@@ -475,6 +500,7 @@ const writeQueueCompleteReportFixture = () => {
         notReadyCommandCount: number;
         presentArtifactCount: number;
         missingArtifactCount: number;
+        invalidArtifactCount?: number;
         allCommandsReady: boolean;
       };
     }>;
@@ -494,18 +520,21 @@ const writeQueueCompleteReportFixture = () => {
     for (const entry of queueCase.captureEvidenceManifest) {
       entry.presentArtifacts = [...entry.presentArtifacts, ...entry.missingArtifacts];
       entry.missingArtifacts = [];
+      entry.invalidArtifacts = [];
       entry.ready = true;
     }
     queueCase.captureEvidenceManifestSummary.readyCommandCount = queueCase.captureEvidenceManifestSummary.commandCount;
     queueCase.captureEvidenceManifestSummary.notReadyCommandCount = 0;
     queueCase.captureEvidenceManifestSummary.presentArtifactCount += queueCase.captureEvidenceManifestSummary.missingArtifactCount;
     queueCase.captureEvidenceManifestSummary.missingArtifactCount = 0;
+    queueCase.captureEvidenceManifestSummary.invalidArtifactCount = 0;
     queueCase.captureEvidenceManifestSummary.allCommandsReady = true;
   }
   for (const entries of Object.values(queueReport.captureEvidenceManifest)) {
     for (const entry of entries) {
       entry.presentArtifacts = [...entry.presentArtifacts, ...entry.missingArtifacts];
       entry.missingArtifacts = [];
+      entry.invalidArtifacts = [];
       entry.ready = true;
     }
   }
@@ -513,6 +542,7 @@ const writeQueueCompleteReportFixture = () => {
   queueReport.captureEvidenceManifestSummary.notReadyCommandCount = 0;
   queueReport.captureEvidenceManifestSummary.presentArtifactCount += queueReport.captureEvidenceManifestSummary.missingArtifactCount;
   queueReport.captureEvidenceManifestSummary.missingArtifactCount = 0;
+  queueReport.captureEvidenceManifestSummary.invalidArtifactCount = 0;
   queueReport.captureEvidenceManifestSummary.allCommandsReady = true;
   writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);
 };
@@ -570,7 +600,7 @@ const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
   liveResults.summary.overallStatus = "blocked";
   liveResults.summary.completionClaim = "Invalid passed candidate fixture missing one required queue evidence path.";
   liveResults.summary.testedBy = "TRAE CLI";
-  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-08-06T00:00:00Z";
   liveResults.summary.environments = [
     passedEnvironmentFixture("missing-queue-evidence-negative-fixture"),
   ];
@@ -595,12 +625,43 @@ const writeQueueCountsCompleteButCaptureManifestMissingFixture = () => {
       missingExpectedResults: number;
     };
     nextActions: unknown[];
+    captureEvidenceManifest: Record<
+      string,
+      Array<{
+        expectedArtifacts: string[];
+        presentArtifacts: string[];
+        missingArtifacts: string[];
+        ready: boolean;
+      }>
+    >;
+    captureEvidenceManifestSummary: {
+      commandCount: number;
+      readyCommandCount: number;
+      notReadyCommandCount: number;
+      presentArtifactCount: number;
+      missingArtifactCount: number;
+      allCommandsReady: boolean;
+    };
     caseQueue: Array<{
       missingEvidenceCount: number;
       missingRequiredEvidenceCount: number;
       missingRequiredStepCount: number;
       missingExpectedResultCount: number;
       readyForResultEntry: string;
+      captureEvidenceManifest?: Array<{
+        expectedArtifacts: string[];
+        presentArtifacts: string[];
+        missingArtifacts: string[];
+        ready: boolean;
+      }>;
+      captureEvidenceManifestSummary?: {
+        commandCount: number;
+        readyCommandCount: number;
+        notReadyCommandCount: number;
+        presentArtifactCount: number;
+        missingArtifactCount: number;
+        allCommandsReady: boolean;
+      };
     }>;
   };
   queueReport.status = "ready_for_result_entry";
@@ -615,7 +676,57 @@ const writeQueueCountsCompleteButCaptureManifestMissingFixture = () => {
     queueCase.missingRequiredStepCount = 0;
     queueCase.missingExpectedResultCount = 0;
     queueCase.readyForResultEntry = "ready";
+    if (queueCase.captureEvidenceManifestSummary) {
+      queueCase.captureEvidenceManifestSummary.readyCommandCount = queueCase.captureEvidenceManifestSummary.commandCount;
+      queueCase.captureEvidenceManifestSummary.notReadyCommandCount = 0;
+      queueCase.captureEvidenceManifestSummary.presentArtifactCount += queueCase.captureEvidenceManifestSummary.missingArtifactCount;
+      queueCase.captureEvidenceManifestSummary.missingArtifactCount = 0;
+      queueCase.captureEvidenceManifestSummary.allCommandsReady = true;
+    }
+    for (const entry of queueCase.captureEvidenceManifest ?? []) {
+      entry.presentArtifacts = [...entry.presentArtifacts, ...entry.missingArtifacts];
+      entry.missingArtifacts = [];
+      entry.ready = true;
+    }
   }
+  for (const entries of Object.values(queueReport.captureEvidenceManifest)) {
+    for (const entry of entries) {
+      entry.presentArtifacts = [...entry.presentArtifacts, ...entry.missingArtifacts];
+      entry.missingArtifacts = [];
+      entry.ready = true;
+    }
+  }
+  queueReport.captureEvidenceManifestSummary.readyCommandCount = queueReport.captureEvidenceManifestSummary.commandCount;
+  queueReport.captureEvidenceManifestSummary.notReadyCommandCount = 0;
+  queueReport.captureEvidenceManifestSummary.presentArtifactCount += queueReport.captureEvidenceManifestSummary.missingArtifactCount;
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount = 0;
+  queueReport.captureEvidenceManifestSummary.allCommandsReady = true;
+
+  const firstCase = queueReport.caseQueue.find((queueCase) => queueCase.captureEvidenceManifest?.length);
+  const firstCaseEntry = firstCase?.captureEvidenceManifest?.[0];
+  const firstGlobalEntry = Object.values(queueReport.captureEvidenceManifest).flat()[0];
+  const missingArtifact = firstGlobalEntry?.expectedArtifacts[0];
+  assert(firstCase?.captureEvidenceManifestSummary, "capture manifest missing fixture must have a case manifest summary");
+  assert(firstCaseEntry, "capture manifest missing fixture must have a case manifest entry");
+  assert(firstGlobalEntry, "capture manifest missing fixture must have a global manifest entry");
+  assert(missingArtifact, "capture manifest missing fixture must have an artifact to mark missing");
+  const markMissing = (entry: { expectedArtifacts: string[]; presentArtifacts: string[]; missingArtifacts: string[]; ready: boolean }) => {
+    entry.presentArtifacts = entry.expectedArtifacts.filter((artifactPath) => artifactPath !== missingArtifact);
+    entry.missingArtifacts = [missingArtifact];
+    entry.ready = false;
+  };
+  markMissing(firstCaseEntry);
+  markMissing(firstGlobalEntry);
+  firstCase.captureEvidenceManifestSummary.readyCommandCount -= 1;
+  firstCase.captureEvidenceManifestSummary.notReadyCommandCount = 1;
+  firstCase.captureEvidenceManifestSummary.presentArtifactCount -= 1;
+  firstCase.captureEvidenceManifestSummary.missingArtifactCount = 1;
+  firstCase.captureEvidenceManifestSummary.allCommandsReady = false;
+  queueReport.captureEvidenceManifestSummary.readyCommandCount -= 1;
+  queueReport.captureEvidenceManifestSummary.notReadyCommandCount = 1;
+  queueReport.captureEvidenceManifestSummary.presentArtifactCount -= 1;
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount = 1;
+  queueReport.captureEvidenceManifestSummary.allCommandsReady = false;
   writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);
 };
 
@@ -1071,9 +1182,11 @@ const negativeCases: NegativeCase[] = [
     candidatePath: resultExecutedAtOutsideSummaryWindowCandidatePath,
     expectedError: /candidate result native-pattern-generated-grid executedAt must fall within candidate summary executionWindow/,
     prepare: () => {
-      writeMalformedResultFixture(resultExecutedAtOutsideSummaryWindowCandidatePath, (results) => {
-        (results[0] as Record<string, unknown>).executedAt = "2026-07-30T00:02:00Z";
-      });
+      const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResultsLooseFixture;
+      liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+      fillCompletionBlockerCoverage(liveResults as ManualResultsFixture);
+      (liveResults.results[0] as Record<string, unknown>).executedAt = "2026-07-30T00:02:00Z";
+      writeFileSync(resultExecutedAtOutsideSummaryWindowCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
     },
   },
   {
@@ -1303,7 +1416,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-queue-has-missing-evidence",
     candidatePath: blockedByQueueCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|or invalid capture artifacts)/,
     prepare: () => {
       writeLiveManualResultsFixture(blockedByQueueCandidatePath);
     },
@@ -1311,7 +1424,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
     candidatePath: blockedByCaptureManifestCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|or invalid capture artifacts)/,
     prepare: () => {
       writeQueueCountsCompleteButCaptureManifestMissingFixture();
       writeLiveManualResultsFixture(blockedByCaptureManifestCandidatePath);
@@ -1405,7 +1518,7 @@ const negativeCases: NegativeCase[] = [
       liveResults.summary.overallStatus = "blocked";
       liveResults.summary.completionClaim = "Invalid passed candidate fixture for apply negative verification.";
       liveResults.summary.testedBy = "TRAE CLI";
-      liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-07-30T00:01:00Z";
+      liveResults.summary.executionWindow = "2026-07-27T00:00:00Z/2026-08-06T00:00:00Z";
       liveResults.summary.environments = [
         passedEnvironmentFixture("outside-evidence-negative-fixture"),
       ];
@@ -1804,6 +1917,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
     prepare: () => {
       writeQueueCompleteReportFixture();
+      removeFirstCurrentCaptureArtifact();
       writeLiveManualResultsFixture(blockedByMissingArtifactFilesCandidatePath);
     },
   },

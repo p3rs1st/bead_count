@@ -120,6 +120,7 @@ const defaultCandidateEvidenceGate = () => {
     captureEvidenceManifestSummary: {
       allCommandsReady: boolean;
       missingArtifactCount: number;
+      invalidArtifactCount?: number;
     };
     caseQueue: Array<{
       id: string;
@@ -134,12 +135,18 @@ const defaultCandidateEvidenceGate = () => {
       const absoluteNotesPath = path.join(process.cwd(), notesPath);
       return !existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile() || statSync(absoluteNotesPath).size === 0;
     });
-  if (!queueReport.captureEvidenceManifestSummary.allCommandsReady || queueReport.captureEvidenceManifestSummary.missingArtifactCount > 0) {
+  const invalidArtifactCount = queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0;
+  if (
+    !queueReport.captureEvidenceManifestSummary.allCommandsReady ||
+    queueReport.captureEvidenceManifestSummary.missingArtifactCount > 0 ||
+    invalidArtifactCount > 0
+  ) {
     return {
       ready: false,
       reason:
-        "default completed-candidate target requires all native/manual capture artifacts to exist before initialization; run the connected-device capture flow first",
+        "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first",
       missingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+      invalidArtifactCount,
       missingCanonicalNotes: missingNotes,
     };
   }
@@ -149,6 +156,17 @@ const defaultCandidateEvidenceGate = () => {
       reason:
         "default completed-candidate target requires canonical native/manual notes to exist before initialization; complete the notes files first",
       missingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+      invalidArtifactCount,
+      missingCanonicalNotes: missingNotes,
+    };
+  }
+  if (!manualPlanReportGate.manualCompletionAchieved) {
+    return {
+      ready: false,
+      reason:
+        "default completed-candidate target requires every required manual/native case to be completed and verified before initialization",
+      missingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+      invalidArtifactCount,
       missingCanonicalNotes: missingNotes,
     };
   }
@@ -156,6 +174,7 @@ const defaultCandidateEvidenceGate = () => {
     ready: true,
     reason: "default completed-candidate evidence gate passed",
     missingArtifactCount: 0,
+    invalidArtifactCount: 0,
     missingCanonicalNotes: [],
   };
 };

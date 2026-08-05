@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T06:17:49.178Z",
+  "generatedAt": "2026-08-05T09:42:43.491Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
@@ -7,30 +7,29 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "da39b9f96d86cd13fe6d8799d99e30594c52192ff5d0492f5eb45d31951e1f38"
+      "sha256": "77c4afa6b4d22a57483374426e0c133ec0b2095c7362f7b9b84ef07e1c519c31"
     }
   ],
   "passed": true,
-  "status": "staged",
+  "status": "blocked",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "adb": {
     "adbExists": true,
-    "onlineDeviceCount": 1,
-    "selectedSerial": "10.76.222.201:41231",
+    "onlineDeviceCount": 0,
+    "selectedSerial": "",
     "devicesTail": [
-      "List of devices attached",
-      "10.76.222.201:41231    device product:pa2qzcx model:SM_S9360 device:pa2q transport_id:28"
+      "List of devices attached"
     ]
   },
   "localFixtures": [
@@ -166,134 +165,11 @@
     }
   ],
   "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-  "mkdir": {
-    "exitCode": 0,
-    "stdoutTail": [],
-    "stderrTail": []
-  },
-  "pushResults": [
-    {
-      "id": "generated-grid-pattern",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/patterns/generated-grid-pattern.jpg: 1 file pushed, 0 skipped. 575.0 MB/s (47482 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "pixelbeads-cute-cat-webp",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/patterns/pixelbeads-cute-cat.webp: 1 file pushed, 0 skipped. 2138.5 MB/s (290564 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-import-deltas",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-import-deltas.xlsx: 1 file pushed, 0 skipped. 239.5 MB/s (16224 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-missing-amount-deltas",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-missing-amount-deltas.xlsx: 1 file pushed, 0 skipped. 261.1 MB/s (16333 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-empty-deltas",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-empty-deltas.xlsx: 1 file pushed, 0 skipped. 428.2 MB/s (15909 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-import-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-import-backup.zip: 1 file pushed, 0 skipped. 1207.4 MB/s (112594 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-incomplete-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-incomplete-backup.zip: 1 file pushed, 0 skipped. 9.0 MB/s (239 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-missing-pattern-image-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-missing-pattern-image-backup.zip: 1 file pushed, 0 skipped. 39.6 MB/s (1298 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-dirty-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-dirty-backup.zip: 1 file pushed, 0 skipped. 1762.8 MB/s (225035 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-invalid-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-invalid-backup.zip: 1 file pushed, 0 skipped. 0.4 MB/s (16 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-corrupt-manifest-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-corrupt-manifest-backup.zip: 1 file pushed, 0 skipped. 5.7 MB/s (157 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-missing-manifest-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-missing-manifest-backup.zip: 1 file pushed, 0 skipped. 5.2 MB/s (141 bytes in 0.000s)"
-      ]
-    },
-    {
-      "id": "web-incompatible-backup",
-      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip",
-      "exitCode": 0,
-      "stdoutTail": [],
-      "stderrTail": [
-        "docs/test-cases/ui/web-incompatible-backup.zip: 1 file pushed, 0 skipped. 8.6 MB/s (236 bytes in 0.000s)"
-      ]
-    }
-  ],
+  "pushResults": [],
   "assessment": {
-    "fixturesReadyOnDevice": true,
-    "result": "native_fixtures_staged_to_device",
-    "reason": "Native fixture files were pushed to /sdcard/Download/bead-count-test-fixtures on 10.76.222.201:41231. Manual picker cases still need execution."
+    "fixturesReadyOnDevice": false,
+    "result": "no_adb_device_online_for_native_fixture_staging",
+    "reason": "No adb device is currently online, so native fixture files were not pushed."
   },
   "manualCasesStillRequired": true,
   "limitation": "This staging helper only copies test fixtures to a connected Android target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases."

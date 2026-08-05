@@ -1714,7 +1714,9 @@ function ZoomableImage({
       <Pressable
         style={[styles.zoomableImageContent, { width, height }]}
         onPress={onDoubleTapZoom}
-        accessibilityRole="imagebutton"
+        disabled={false}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: false }}
         accessibilityLabel={transformedImageLabel}
       >
         <Image

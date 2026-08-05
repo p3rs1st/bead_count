@@ -137,6 +137,7 @@ type ResultEntryChecklistReport = {
     queueArtifactEvidenceCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     defaultCandidateExists: boolean;
     manualCasesStillRequired: boolean;
   };
@@ -148,6 +149,7 @@ type ResultEntryChecklistReport = {
     missingEvidenceCount: number;
     captureCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
     evidenceToListCount: number;
     queueArtifactEvidenceCount: number;
     canonicalNotesFile: string;
@@ -448,6 +450,7 @@ const resultEntrySummary = {
   queueArtifactEvidenceCount: resultEntryChecklistReport.summary.queueArtifactEvidenceCount,
   captureManifestReadyCommandCount: resultEntryChecklistReport.summary.captureManifestReadyCommandCount,
   captureManifestMissingArtifactCount: resultEntryChecklistReport.summary.captureManifestMissingArtifactCount,
+  captureManifestInvalidArtifactCount: resultEntryChecklistReport.summary.captureManifestInvalidArtifactCount ?? 0,
   defaultCandidateExists: resultEntryChecklistReport.summary.defaultCandidateExists,
 };
 const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCase) => ({
@@ -463,6 +466,7 @@ const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCas
   evidenceToListCount: manualCase.evidenceToListCount,
   queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
   captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
+  captureManifestInvalidArtifactCount: manualCase.captureManifestInvalidArtifactCount ?? 0,
   initializationCommand: manualCase.initializationCommand,
   readinessCommand: manualCase.readinessCommand,
   applyCommand: manualCase.applyCommand,
@@ -699,6 +703,7 @@ const sessionLines = [
   `  echo "Result-entry queue artifact paths to list: ${resultEntrySummary.queueArtifactEvidenceCount}"`,
   `  echo "Result-entry ready capture commands: ${resultEntrySummary.captureManifestReadyCommandCount}"`,
   `  echo "Result-entry missing capture artifacts: ${resultEntrySummary.captureManifestMissingArtifactCount}"`,
+  `  echo "Result-entry invalid capture artifacts: ${resultEntrySummary.captureManifestInvalidArtifactCount}"`,
   "  echo \"Use the checklist while filling the completed candidate; it is not completion evidence.\"",
   "  echo",
   "  echo \"Result-entry case handoff:\"",
@@ -715,6 +720,7 @@ const sessionLines = [
     `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
     `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,
     `  echo ${shellQuote(`    Missing capture artifacts: ${manualCase.captureManifestMissingArtifactCount}`)}`,
+    `  echo ${shellQuote(`    Invalid capture artifacts: ${manualCase.captureManifestInvalidArtifactCount}`)}`,
     `  echo ${shellQuote(`    Candidate init: ${manualCase.initializationCommand}`)}`,
     `  echo ${shellQuote(`    Candidate readiness: ${manualCase.readinessCommand}`)}`,
     `  echo ${shellQuote(`    Candidate apply: ${manualCase.applyCommand}`)}`,
@@ -852,6 +858,7 @@ assert(
     dryRun.stdout.includes("Result-entry expected result prompts: 38") &&
     dryRun.stdout.includes("Result-entry required outcome notes: 44") &&
     dryRun.stdout.includes(`Result-entry missing capture artifacts: ${resultEntrySummary.captureManifestMissingArtifactCount}`) &&
+    dryRun.stdout.includes(`Result-entry invalid capture artifacts: ${resultEntrySummary.captureManifestInvalidArtifactCount}`) &&
     resultEntryCaseSummaries.every(
       (manualCase) =>
         dryRun.stdout.includes(`  Case: ${manualCase.id}`) &&

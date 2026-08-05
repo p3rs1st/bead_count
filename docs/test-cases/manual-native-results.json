@@ -3,7 +3,7 @@
   "updatedAt": "2026-08-05",
   "summary": {
     "overallStatus": "blocked",
-    "completionClaim": "Native/manual validation remains blocked overall because native-zoom-gesture and human-visual-review still require real-device or stable simulator execution. Current real-device evidence now covers native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-runtime-responsiveness on OnePlus PHK110 Android devices with com.anonymous.bead_count installed from the current release APK.",
+    "completionClaim": "Native/manual validation remains blocked overall. Historical real-device evidence exists for native-pattern-downloaded-webp, native-excel-import, native-backup-import, and native-runtime-responsiveness, but it was captured against an older app source fingerprint before the current ZoomableImage accessibility and gesture-source changes. These cases need fresh real-device or stable simulator execution before they can count as current-source passed evidence.",
     "testedBy": "TRAE CLI",
     "executionWindow": "2026-07-27T11:38:50Z/2026-08-05T05:07:35.153Z",
     "environments": [
@@ -21,10 +21,10 @@
       "xcrun unavailable",
       "bead_count_api35_light recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but stopped before sys.boot_completed=1, install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review",
       "bead_count_api35_light quick UI capture probe reached direct am start and produced a PNG, but the captured screen was not usable bead_count UI and no picker/share/gesture/manual validation completed",
-      "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:44357, installed current release APK for native-pattern-downloaded-webp and captured picker/result evidence.",
-      "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:34571, installed current release APK for native-excel-import and captured before, after-main, filtered-rows, and empty-failure DocumentPicker evidence.",
-      "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:35317, installed current release APK for native-backup-import and captured before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure DocumentPicker evidence.",
-      "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:35923, installed current release APK for native-runtime-responsiveness and captured generated-grid recognition, backup import, and backup export evidence."
+      "Historical OnePlus real Android device model PHK110 evidence exists for native-pattern-downloaded-webp on adb serial 10.90.213.85:44357, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c and must be refreshed for the current source.",
+      "Historical OnePlus real Android device model PHK110 evidence exists for native-excel-import on adb serial 10.90.213.85:34571, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c and must be refreshed for the current source.",
+      "Historical OnePlus real Android device model PHK110 evidence exists for native-backup-import on adb serial 10.90.213.85:35317, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c and must be refreshed for the current source.",
+      "Historical OnePlus real Android device model PHK110 evidence exists for native-runtime-responsiveness on adb serial 10.90.213.85:35923, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c and must be refreshed for the current source."
     ]
   },
   "results": [
@@ -70,7 +70,7 @@
     },
     {
       "caseId": "native-pattern-downloaded-webp",
-      "status": "passed",
+      "status": "blocked",
       "tester": "TRAE CLI adb real-device capture",
       "executedAt": "2026-08-05T02:36:13.302Z",
       "environment": "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:44357, app package com.anonymous.bead_count/.MainActivity. Release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk, APK sha256 12b71043b5f61dada53fdad50c6ffa930f65a5d163fa0db8d90f273731d67949, App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c.",
@@ -110,7 +110,7 @@
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
       ],
-      "observations": "Android Photo Picker accepted the staged pixelbeads-cute-cat.webp fixture directly. The app imported it, copied it into pattern storage, and the current native import path sent the stored URI through Expo ImageManipulator JPEG normalization before JPEG decoding, so the previous SOI not found failure did not recur. During recognition the app stayed foregrounded and showed the visible busy state 正在处理：识别图纸 with disabled controls. The final result UI shows 1002223518.jpg 识别成功, 识别方式：按格取色, 14 colors, 897 total beads, 图纸 1 张 / 897 个, 识别成功 · 按格取色 · 14 色 · 未扣减, 总用量 897 个, and enabled 明细/放大/重识别/扣减/导出 actions. No silent hang, crash, foreground loss, or user-visible SOI not found error was observed.",
+      "observations": "Historical Android Photo Picker WebP evidence is retained for reference, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c. The current source changed after that capture, so this case remains blocked until native-pattern-downloaded-webp picker/result evidence is re-executed on a real device or stable simulator with the current app source fingerprint.",
       "completionBlockersCoveredWhenPassed": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "导入拼豆图纸并自动识别数量",
@@ -132,7 +132,7 @@
     },
     {
       "caseId": "native-excel-import",
-      "status": "passed",
+      "status": "blocked",
       "tester": "TRAE CLI adb real-device capture",
       "executedAt": "2026-08-05T02:58:00.000Z",
       "environment": "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:34571, app package com.anonymous.bead_count/.MainActivity. Release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk after source commit 9a97b98fc78cebc6a07f69ae866174cb2dc034c4, App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c.",
@@ -173,7 +173,7 @@
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
       ],
-      "observations": "The target inventory before Excel import started at 默认账号 · 0 色 · 0 个. C5/H07 was seeded to 2 through the app UI so the negative C5 -2 delta could be observed. The main Excel import showed completion notice Excel 已导入 / 已处理 3 种拼豆，库存总数 2 → 15（+13） and applied F2 +11, B2 +4, and C5 -2 to the active account. The missing-amount workbook ignored missing, zero, and fractional rows and applied only the valid B2 +6 row, showing Excel 已导入 / 已处理 1 种拼豆，库存总数 15 → 21（+6）. The empty Excel workbook showed the failure notice 没有可导入的记录 / 请填写 MARD 或 COCO，并填写非 0 整数数量, and the inventory remained 默认账号 · 3 色 · 21 个. DocumentPicker required copying the staged xlsx fixtures to /sdcard/Download and rescanning media before they appeared in 最近; after selection, busy labels and processing feedback appeared where observable, cleared after each import or failure, and the app remained responsive with no silent hang, crash, or foreground loss.",
+      "observations": "Historical native Excel import evidence is retained for reference, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c. The current source changed after that capture, so this case remains blocked until the before, after-main, filtered-rows, and empty-failure DocumentPicker flow is re-executed on a real device or stable simulator with the current app source fingerprint.",
       "completionBlockersCoveredWhenPassed": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "多次测试并保证功能正确性",
@@ -225,7 +225,7 @@
     },
     {
       "caseId": "native-backup-import",
-      "status": "passed",
+      "status": "blocked",
       "tester": "TRAE CLI adb real-device capture",
       "executedAt": "2026-08-05T03:53:24.465Z",
       "environment": "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:35317, app package com.anonymous.bead_count/.MainActivity. Release APK installed by native app launch prep during the 2026-08-05 real-device run, App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c.",
@@ -301,7 +301,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
       ],
-      "observations": "Native DocumentPicker backup import passed on OnePlus PHK110. The target account before import was 默认账号 · 0 色 · 0 个, 图纸 0 张 / 0 个. The main backup showed completion notice 数据已导入 / 导入 2 色、20 个拼豆、1 张图纸、7 个图纸用量。已合并到 默认账号，当前账号共 2 色、20 个拼豆、1 张图纸、7 个图纸用量。 Inventory and pattern merge landed in the active account, and other accounts remained isolated because the import target stayed 默认账号 and the UI described current-account merge without overwriting other accounts. The missing pattern image backup imported inventory and pattern data, showed 1 张图纸图片未恢复，可重新导入图片, retained pattern detail and usage, and the missing image zoom entry was disabled because the image was not restored. The dirty backup sanitization filtered fractional, negative, unknown, invalid, and empty rows, importing only 1 valid color with 5 beads and 1 valid pattern with 2 beads. Invalid non-ZIP, corrupt-manifest, missing-manifest, incompatible-version, and incomplete backup fixtures each showed the expected friendly failure notice and kept the account data unchanged at 默认账号 · 3 色 · 71 个 and 图纸 5 张 / 29 个. The incomplete backup showed 备份文件内容不完整，请重新导出完整备份后再导入。 DocumentPicker required staging each ZIP as a temporary .xlsx copy in Download because the Android provider filtered or reordered ZIP files; after each selection the app returned to the Data screen with visible feedback, cleared busy state, and stayed foregrounded and responsive with no silent hang or crash.",
+      "observations": "Historical native backup import evidence is retained for reference, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c. The current source changed after that capture, so this case remains blocked until the backup import, missing-image warning, dirty backup, invalid non-ZIP, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure DocumentPicker flows are re-executed on a real device or stable simulator with the current app source fingerprint.",
       "completionBlockersCoveredWhenPassed": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "支持导入导出账号内容",
@@ -421,7 +421,7 @@
     },
     {
       "caseId": "native-runtime-responsiveness",
-      "status": "passed",
+      "status": "blocked",
       "tester": "TRAE CLI adb real-device capture",
       "executedAt": "2026-08-05T05:07:35.153Z",
       "environment": "OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:35923, app package com.anonymous.bead_count/.MainActivity. Release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk after git revision 8ed399befa1e838ee0536a3b2ff3d45e232fc37b, App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c.",
@@ -473,7 +473,7 @@
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
       ],
-      "observations": "Recognition responsiveness was executed on the PHK110 real Android device by importing the generated grid fixture through Android PhotoPicker after staging generated-grid-runtime-20260805.jpg from docs/test-cases/patterns/generated-grid-pattern.jpg. The app stayed foregrounded and completed within seconds with visible completion feedback: 1002223598.jpg 识别成功, 颜色聚类, 7 colors, and 17837 pattern beads. Backup import responsiveness was executed through Android DocumentsUI using the selectable /sdcard/Download/web-import-backup.xlsx copy of the generated backup ZIP content; after selection the app returned to MainActivity and showed 数据已导入, merging 2 colors, 20 beads, 1 pattern, and 7 pattern beads into 默认账号. Backup export responsiveness was executed from Data on the populated account and showed 导出完整数据备份完成 with 2 colors, 40 beads, 2 patterns, and 17844 pattern beads. The device did not provide adb shell screenrecord, so the backup-export video evidence uses the explicit hostEncodedFallback=used path with 8 real adb screencap frames, hostFfmpegExitCode=0, outputBytes=197343, and outputSha256=4ba888f488a89872a85fbceebca747f8370e98121f57cc95f62bc2e471481695. Recognition, backup import, and backup export all surfaced completion feedback instead of a silent hang or failure, the app remained in com.anonymous.bead_count foreground focus, conflicting long-action controls were not observed double-submitting and disabled states such as 无需补货 were present where appropriate, and gfxinfo for recognition/export showed low jank around 0.11% rather than ANR-like 100% janky frames. Observed delay/duration: recognition settled within the adb polling window after PhotoPicker selection, backup import completed after the DocumentsUI file selection, and backup export is represented by an 8 second host-encoded fallback MP4 capture window. Q1: Record recognition, backup import, and backup export responsiveness. Q2: Mention visible busy state and disabled conflicting buttons. Q3: Record completion or failure feedback and observed delay or duration.",
+      "observations": "Historical native runtime responsiveness evidence is retained for reference, but it was captured against older app source fingerprint e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c. The current source changed after that capture, so this case remains blocked until recognition, backup import, and backup export responsiveness are re-executed on a real device or stable simulator with the current app source fingerprint.",
       "completionBlockersCoveredWhenPassed": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "使用功能按钮时不能无提示卡住，长操作完成时提示",
