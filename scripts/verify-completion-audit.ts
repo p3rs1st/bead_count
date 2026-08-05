@@ -5905,7 +5905,16 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     sourceReport: string;
     currentFingerprint: string;
     caseCount: number;
+    staleSourceOnlyCaseCount: number;
+    nonShortcutCaseCount: number;
     staleEvidenceCount: number;
+    staleSourceOnlyCaseIds: string[];
+    nonShortcutCases: Array<{
+      caseId: string;
+      readyForResultEntry: string;
+      nextCaptureCommand: string;
+      reason: string;
+    }>;
     cases: Array<{
       sourceReport: string;
       caseId: string;
@@ -19328,7 +19337,25 @@ assert.deepEqual(
     sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
     currentFingerprint: manualPlanReport.appSourceFingerprint.value,
     caseCount: expectedStaleAppSourceRecaptureCases.length,
+    staleSourceOnlyCaseCount: 7,
+    nonShortcutCaseCount: 1,
     staleEvidenceCount: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+    staleSourceOnlyCaseIds: [
+      "native-pattern-generated-grid",
+      "native-pattern-downloaded-webp",
+      "native-excel-import",
+      "native-backup-import",
+      "native-export-share-sheets",
+      "native-runtime-responsiveness",
+      "human-visual-review",
+    ],
+    nonShortcutCases: [{
+      caseId: "native-zoom-gesture",
+      readyForResultEntry: "missing_evidence_files",
+      nextCaptureCommand: "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      reason:
+        "This case has stale App source fingerprint evidence but is not included in STALE_SOURCE_ONLY=1 because the queue reports a stronger non-stale-only blocker.",
+    }],
     cases: expectedStaleAppSourceRecaptureCases,
     instruction:
       "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",

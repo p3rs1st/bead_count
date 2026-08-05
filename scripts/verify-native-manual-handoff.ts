@@ -2366,6 +2366,12 @@ const staleAppSourceRecaptureCases = evidenceGapsReport.caseGaps
         "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry.",
     };
   });
+const staleSourceOnlyRecaptureCases = staleAppSourceRecaptureCases.filter(
+  (item) => item.readyForResultEntry === "stale_app_source_evidence_needs_recapture",
+);
+const nonShortcutStaleAppSourceRecaptureCases = staleAppSourceRecaptureCases.filter(
+  (item) => item.readyForResultEntry !== "stale_app_source_evidence_needs_recapture",
+);
 assert.equal(
   staleAppSourceRecaptureCases.reduce((total, item) => total + item.staleEvidenceCount, 0),
   evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
@@ -2398,17 +2404,28 @@ assert(
 );
 assert.deepEqual(
   nextActionsReport.recommendedSession.staleSourceOnlyCapture.caseIds,
-  staleAppSourceRecaptureCases
-    .filter((item) => item.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
-    .map((item) => item.caseId),
+  staleSourceOnlyRecaptureCases.map((item) => item.caseId),
   "native manual handoff stale-source-only capture shortcut must match queue stale-source recapture cases",
 );
 assert.equal(
   nextActionsReport.recommendedSession.staleSourceOnlyCapture.commandCount,
-  staleAppSourceRecaptureCases
-    .filter((item) => item.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
-    .reduce((total, item) => total + item.allCaptureCommands.length, 0),
+  staleSourceOnlyRecaptureCases.reduce((total, item) => total + item.allCaptureCommands.length, 0),
   "native manual handoff stale-source-only capture command count must match stale-source recapture commands",
+);
+assert(
+  nonShortcutStaleAppSourceRecaptureCases.every((item) => item.readyForResultEntry === "missing_evidence_files"),
+  "native manual handoff non-shortcut stale app-source cases must explain their non-stale-only blocker",
+);
+assert(
+  nonShortcutStaleAppSourceRecaptureCases.every(
+    (item) => !nextActionsReport.recommendedSession.staleSourceOnlyCapture.caseIds.includes(item.caseId),
+  ),
+  "native manual handoff non-shortcut stale app-source cases must be excluded from STALE_SOURCE_ONLY=1",
+);
+assert.equal(
+  staleSourceOnlyRecaptureCases.length + nonShortcutStaleAppSourceRecaptureCases.length,
+  staleAppSourceRecaptureCases.length,
+  "native manual handoff stale app-source shortcut partition must cover every stale case",
 );
 assert(
   nextActionsReport.recommendedSession.staleSourceOnlyCapture.dryRunCommand.includes("STALE_SOURCE_ONLY=1") &&
@@ -2557,7 +2574,17 @@ const report = {
     sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
     currentFingerprint: manualPlanReport.appSourceFingerprint.value,
     caseCount: staleAppSourceRecaptureCases.length,
+    staleSourceOnlyCaseCount: staleSourceOnlyRecaptureCases.length,
+    nonShortcutCaseCount: nonShortcutStaleAppSourceRecaptureCases.length,
     staleEvidenceCount: evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+    staleSourceOnlyCaseIds: staleSourceOnlyRecaptureCases.map((item) => item.caseId),
+    nonShortcutCases: nonShortcutStaleAppSourceRecaptureCases.map((item) => ({
+      caseId: item.caseId,
+      readyForResultEntry: item.readyForResultEntry,
+      nextCaptureCommand: item.nextCaptureCommand,
+      reason:
+        "This case has stale App source fingerprint evidence but is not included in STALE_SOURCE_ONLY=1 because the queue reports a stronger non-stale-only blocker.",
+    })),
     cases: staleAppSourceRecaptureCases,
     instruction:
       "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
@@ -2646,6 +2673,8 @@ const handoffMarkdown = [
   `- Missing evidence files: ${report.evidenceGaps.missingEvidence}`,
   `- Stale App source fingerprint evidence: ${report.evidenceGaps.staleAppSourceFingerprintEvidence}`,
   `- Stale-source recapture cases: ${report.staleAppSourceRecapture.caseCount}`,
+  `- Stale-source shortcut cases: ${report.staleAppSourceRecapture.staleSourceOnlyCaseCount}`,
+  `- Non-shortcut stale cases: ${report.staleAppSourceRecapture.nonShortcutCaseCount}`,
   `- Manual cases still required: ${report.evidenceGaps.manualCasesStillRequired}`,
   `- Native rerun gate: ${report.rerunGate.status}`,
   `- Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`,
@@ -2670,6 +2699,9 @@ const handoffMarkdown = [
   `- Source report: \`${report.staleAppSourceRecapture.sourceReport}\``,
   `- Current App source fingerprint: ${report.staleAppSourceRecapture.currentFingerprint}`,
   `- Stale evidence count: ${report.staleAppSourceRecapture.staleEvidenceCount}`,
+  `- All stale-fingerprint cases: ${report.staleAppSourceRecapture.caseCount}`,
+  `- Shortcut-eligible stale-source-only cases: ${report.staleAppSourceRecapture.staleSourceOnlyCaseCount}`,
+  `- Non-shortcut stale cases: ${report.staleAppSourceRecapture.nonShortcutCaseCount}`,
   `- Instruction: ${report.staleAppSourceRecapture.instruction}`,
   `- Shortcut gate: \`${report.recommendedSession.staleSourceOnlyCapture.gate}\``,
   `- Shortcut cases: ${report.recommendedSession.staleSourceOnlyCapture.caseCount}`,
@@ -2681,6 +2713,15 @@ const handoffMarkdown = [
   `  - \`${report.recommendedSession.staleSourceOnlyCapture.executionPreflightCommand}\``,
   "- Shortcut interactive capture:",
   `  - \`${report.recommendedSession.staleSourceOnlyCapture.interactiveExecutionCommand}\``,
+  "- Shortcut case IDs:",
+  formatMarkdownList(report.staleAppSourceRecapture.staleSourceOnlyCaseIds),
+  "- Stale cases outside shortcut:",
+  formatMarkdownList(
+    report.staleAppSourceRecapture.nonShortcutCases.map(
+      (item) => `${item.caseId} (${item.readyForResultEntry}) -> ${item.reason}`,
+    ),
+    "No stale cases outside shortcut",
+  ),
   "",
   ...report.staleAppSourceRecapture.cases.flatMap((item) => [
     `### ${item.caseId}`,
@@ -2889,6 +2930,18 @@ assert(
     ].every((value) => handoffMarkdown.includes(value)),
   ),
   "native manual handoff markdown must include every stale app-source recapture case, fingerprint, evidence path, and command",
+);
+assert(
+  handoffMarkdown.includes(`Shortcut-eligible stale-source-only cases: ${report.staleAppSourceRecapture.staleSourceOnlyCaseCount}`) &&
+    handoffMarkdown.includes(`Non-shortcut stale cases: ${report.staleAppSourceRecapture.nonShortcutCaseCount}`) &&
+    report.staleAppSourceRecapture.staleSourceOnlyCaseIds.every((caseId) => handoffMarkdown.includes(caseId)) &&
+    report.staleAppSourceRecapture.nonShortcutCases.every(
+      (item) =>
+        handoffMarkdown.includes(item.caseId) &&
+        handoffMarkdown.includes(item.readyForResultEntry) &&
+        handoffMarkdown.includes(item.reason),
+    ),
+  "native manual handoff markdown must distinguish stale-source shortcut cases from stale cases with stronger blockers",
 );
 assert(
   report.caseHandoff.every((manualCase) => handoffMarkdown.includes(manualCase.id) && handoffMarkdown.includes(manualCase.captureCommand)),
