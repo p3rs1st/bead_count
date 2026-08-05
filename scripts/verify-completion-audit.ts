@@ -22168,6 +22168,9 @@ type NativeManualCaseCoverageAuditItem = {
   category: string;
   status: string;
   readyForResultEntry: string;
+  candidateCheckStatus: string;
+  candidateBlockedWhileCaseReports: string;
+  candidateCheckBlockedReason: string;
   deliverableIds: string[];
   promptChecklistIds: string[];
   blockerRequirements: string[];
@@ -22195,6 +22198,9 @@ type NativeManualCommandCoverageAuditCase = {
   caseId: string;
   status: string;
   readyForResultEntry: string;
+  candidateCheckStatus: string;
+  candidateBlockedWhileCaseReports: string;
+  candidateCheckBlockedReason: string;
   nextCaptureCommand: string;
   captureCommands: string[];
   captureCommandCount: number;
@@ -22224,6 +22230,7 @@ type NativeManualResultEntryCoverageAuditCase = {
   notesReviewGuardrailCount: number;
   completionBlockerReferenceCount: number;
   candidateCheckStatus: string;
+  candidateBlockedWhileCaseReports: string;
   candidateCheckBlockedReason: string;
   mirrorsExecutionQueue: boolean;
   mirrorsResultEntryChecklist: boolean;
@@ -22542,6 +22549,9 @@ const nativeManualCaseCoverageAudit: NativeManualCaseCoverageAuditItem[] = nativ
       category: manualCase.category,
       status: manualCase.candidateStatus,
       readyForResultEntry: manualCase.readyForResultEntry,
+      candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
       deliverableIds,
       promptChecklistIds,
       blockerRequirements,
@@ -22643,6 +22653,21 @@ for (const caseCoverage of nativeManualCaseCoverageAudit) {
     caseCoverage.captureManifestAllCommandsReady,
     manualCase.captureManifestMissingArtifactCount === 0 && manualCase.captureManifestInvalidArtifactCount === 0,
     `${caseCoverage.caseId} case coverage capture readiness must match missing or invalid artifact state`,
+  );
+  assert.equal(
+    caseCoverage.candidateCheckStatus,
+    manualCase.candidateCheckStatus,
+    `${caseCoverage.caseId} case coverage candidate status must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.candidateBlockedWhileCaseReports,
+    manualCase.candidateBlockedWhileCaseReports,
+    `${caseCoverage.caseId} case coverage candidate readiness blocker must mirror result-entry checklist`,
+  );
+  assert.equal(
+    caseCoverage.candidateCheckBlockedReason,
+    manualCase.candidateCheckBlockedReason,
+    `${caseCoverage.caseId} case coverage candidate blocked reason must mirror result-entry checklist`,
   );
   assert.equal(
     caseCoverage.candidateReadinessCommand,
@@ -22765,6 +22790,9 @@ const nativeManualCommandCoverageAuditCases: NativeManualCommandCoverageAuditCas
       caseId: queueCase.id,
       status: manualCase.candidateStatus,
       readyForResultEntry: manualCase.readyForResultEntry,
+      candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
       nextCaptureCommand: queueCase.nextCaptureCommand,
       captureCommands: queueCase.allCaptureCommands,
       captureCommandCount: queueCase.allCaptureCommands.length,
@@ -22903,6 +22931,21 @@ for (const commandCoverage of nativeManualCommandCoverageAudit.cases) {
     manualCase.captureManifestMissingArtifactCount,
     `${commandCoverage.caseId} missing capture artifact count coverage mismatch`,
   );
+  assert.equal(
+    commandCoverage.candidateCheckStatus,
+    manualCase.candidateCheckStatus,
+    `${commandCoverage.caseId} command coverage candidate status mismatch`,
+  );
+  assert.equal(
+    commandCoverage.candidateBlockedWhileCaseReports,
+    manualCase.candidateBlockedWhileCaseReports,
+    `${commandCoverage.caseId} command coverage candidate readiness blocker mismatch`,
+  );
+  assert.equal(
+    commandCoverage.candidateCheckBlockedReason,
+    manualCase.candidateCheckBlockedReason,
+    `${commandCoverage.caseId} command coverage candidate blocked reason mismatch`,
+  );
   assert.equal(commandCoverage.initializationCommand, manualCase.initializationCommand, `${commandCoverage.caseId} init command coverage mismatch`);
   assert.equal(commandCoverage.readinessCommand, manualCase.readinessCommand, `${commandCoverage.caseId} readiness command coverage mismatch`);
   assert.equal(commandCoverage.applyCommand, manualCase.applyCommand, `${commandCoverage.caseId} apply command coverage mismatch`);
@@ -22934,6 +22977,7 @@ const nativeManualResultEntryCoverageAuditCases: NativeManualResultEntryCoverage
       notesReviewGuardrailCount: manualCase.notesReviewGuardrails.length,
       completionBlockerReferenceCount: manualCase.completionBlockersCoveredWhenPassed.length,
       candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
       candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
       mirrorsExecutionQueue: true,
       mirrorsResultEntryChecklist: true,
@@ -23130,9 +23174,10 @@ for (const resultEntryCoverage of nativeManualResultEntryCoverageAudit.cases) {
     `${resultEntryCoverage.caseId} result-entry coverage must include every queue artifact in candidate evidence`,
   );
   assert(
+    resultEntryCoverage.candidateBlockedWhileCaseReports === resultEntryCoverage.readyForResultEntry &&
     resultEntryCoverage.candidateCheckBlockedReason.includes(resultEntryCoverage.caseId) &&
       resultEntryCoverage.candidateCheckBlockedReason.includes(resultEntryCoverage.canonicalNotesFile),
-    `${resultEntryCoverage.caseId} result-entry coverage blocked reason must name case and canonical notes`,
+    `${resultEntryCoverage.caseId} result-entry coverage candidate blocker must match readiness and name case and canonical notes`,
   );
   assert(
     resultEntryCoverage.mirrorsExecutionQueue &&
