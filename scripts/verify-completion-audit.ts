@@ -34,6 +34,9 @@ type NativeManualNextCaseAction = {
   nextCaptureCommand: string;
   notesTemplate: string;
   readyForResultEntry: string;
+  candidateCheckStatus: string;
+  candidateBlockedWhileCaseReports: string;
+  candidateCheckBlockedReason: string;
 };
 
 type NativeManualNextActionReadinessAuditCase = {
@@ -12257,6 +12260,9 @@ const nativeManualNextCaseActions = nativeManualEvidenceGapsReport.caseGaps.map(
   nextCaptureCommand: caseGap.nextCaptureCommand,
   notesTemplate: caseGap.notesTemplate,
   readyForResultEntry: caseGap.readyForResultEntry,
+  candidateCheckStatus: caseGap.candidateCheckStatus,
+  candidateBlockedWhileCaseReports: caseGap.candidateBlockedWhileCaseReports,
+  candidateCheckBlockedReason: caseGap.candidateCheckBlockedReason,
 }));
 assert.equal(
   nativeManualNextCaseActions.length,
@@ -12297,6 +12303,21 @@ for (const action of nativeManualNextCaseActions) {
     action.readyForResultEntry,
     caseGap.readyForResultEntry,
     `${action.id} next-case action readiness must match evidence gap status`,
+  );
+  assert.equal(
+    action.candidateCheckStatus,
+    caseGap.candidateCheckStatus,
+    `${action.id} next-case action candidate status must match evidence gap status`,
+  );
+  assert.equal(
+    action.candidateBlockedWhileCaseReports,
+    caseGap.candidateBlockedWhileCaseReports,
+    `${action.id} next-case action candidate blocker must match evidence gap readiness`,
+  );
+  assert.equal(
+    action.candidateCheckBlockedReason,
+    caseGap.candidateCheckBlockedReason,
+    `${action.id} next-case action candidate blocked reason must match evidence gap reason`,
   );
 }
 assert(
@@ -12561,8 +12582,9 @@ assert.deepEqual(
   nativeManualNextCaseActions.map((nextAction) => {
     const queueCase = nativeManualExecutionQueueReport.caseQueue.find((manualCase) => manualCase.id === nextAction.id);
     assert(queueCase, `${nextAction.id} native manual execution queue next action must match a queue case`);
+    const { candidateCheckStatus, candidateBlockedWhileCaseReports, candidateCheckBlockedReason, ...queueComparableAction } = nextAction;
     return {
-      ...nextAction,
+      ...queueComparableAction,
       completionBlockersCoveredWhenPassed: queueCase.completionBlockersCoveredWhenPassed,
     };
   }),
@@ -21249,6 +21271,9 @@ const nativeManualCompletionActionFor = (caseId: string, context: string): Nativ
     nextCaptureCommand: action.nextCaptureCommand,
     notesTemplate: action.notesTemplate,
     readyForResultEntry: action.readyForResultEntry,
+    candidateCheckStatus: action.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: action.candidateBlockedWhileCaseReports,
+    candidateCheckBlockedReason: action.candidateCheckBlockedReason,
   };
 };
 const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
@@ -21283,19 +21308,26 @@ const nativeManualBlockerSummary = {
   rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   recommendedSession: nativeManualNextActionsReport.recommendedSession,
   resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
-  nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => ({
-    id: action.id,
-    category: action.category,
-    missingEvidenceCount: action.missingEvidenceCount,
-    missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
-    missingRequiredStepCount: action.missingRequiredStepCount,
-    missingExpectedResultCount: action.missingExpectedResultCount,
-    missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
-    captureCommandCount: action.allCaptureCommands.length,
-    captureManifestMissingArtifactCount: action.captureEvidenceManifestSummary.missingArtifactCount,
-    nextCaptureCommand: action.nextCaptureCommand,
-    readyForResultEntry: action.readyForResultEntry,
-  })),
+  nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => {
+    const evidenceAction = nativeManualActionByCaseId.get(action.id);
+    assert(evidenceAction, `${action.id} native manual blocker summary action must match the evidence gap action`);
+    return {
+      id: action.id,
+      category: action.category,
+      missingEvidenceCount: action.missingEvidenceCount,
+      missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+      missingRequiredStepCount: action.missingRequiredStepCount,
+      missingExpectedResultCount: action.missingExpectedResultCount,
+      missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+      captureCommandCount: action.allCaptureCommands.length,
+      captureManifestMissingArtifactCount: action.captureEvidenceManifestSummary.missingArtifactCount,
+      nextCaptureCommand: action.nextCaptureCommand,
+      readyForResultEntry: action.readyForResultEntry,
+      candidateCheckStatus: evidenceAction.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: evidenceAction.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: evidenceAction.candidateCheckBlockedReason,
+    };
+  }),
 };
 assert.deepEqual(
   nativeManualBlockerSummary,
@@ -21333,6 +21365,9 @@ assert.deepEqual(
         captureManifestMissingArtifactCount: queueAction.captureEvidenceManifestSummary.missingArtifactCount,
         nextCaptureCommand: action.nextCaptureCommand,
         readyForResultEntry: action.readyForResultEntry,
+        candidateCheckStatus: action.candidateCheckStatus,
+        candidateBlockedWhileCaseReports: action.candidateBlockedWhileCaseReports,
+        candidateCheckBlockedReason: action.candidateCheckBlockedReason,
       };
     }),
   },
@@ -25911,6 +25946,21 @@ if (!manualNativeCovered) {
         action.readyForResultEntry,
         expectedAction.readyForResultEntry,
         `${requiredBlocker.requirement} blocker result-entry readiness mismatch for ${caseId}`,
+      );
+      assert.equal(
+        action.candidateCheckStatus,
+        expectedAction.candidateCheckStatus,
+        `${requiredBlocker.requirement} blocker candidate status mismatch for ${caseId}`,
+      );
+      assert.equal(
+        action.candidateBlockedWhileCaseReports,
+        expectedAction.candidateBlockedWhileCaseReports,
+        `${requiredBlocker.requirement} blocker candidate readiness blocker mismatch for ${caseId}`,
+      );
+      assert.equal(
+        action.candidateCheckBlockedReason,
+        expectedAction.candidateCheckBlockedReason,
+        `${requiredBlocker.requirement} blocker candidate blocked reason mismatch for ${caseId}`,
       );
       assert.deepEqual(
         action.allCaptureCommands,
