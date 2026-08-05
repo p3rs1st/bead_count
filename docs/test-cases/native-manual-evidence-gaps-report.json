@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:37:41.318Z",
+  "generatedAt": "2026-08-05T04:49:25.424Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "4044f815bd76d05b9b9d0ee03e04a1d15427b5f70186255a781f203224668cb1"
+      "sha256": "a74a6080aa295badca1471781734ced958f18e6f04a2bc31bd398cc938ba37c5"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -83,8 +83,8 @@
   "caseCount": 8,
   "totals": {
     "draftEvidence": 278,
-    "presentEvidence": 195,
-    "missingEvidence": 83,
+    "presentEvidence": 224,
+    "missingEvidence": 54,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -199,7 +199,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -214,7 +214,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -425,7 +425,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -440,7 +440,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -651,7 +651,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -666,7 +666,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -1007,7 +1007,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -1022,7 +1022,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -1655,8 +1655,8 @@
       "title": "Native inventory, backup, and pattern export share sheets",
       "requiredEvidenceCount": 6,
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 29,
+      "presentEvidenceCount": 35,
+      "missingEvidenceCount": 0,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -1666,7 +1666,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -1681,138 +1681,207 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
           "bytes": 21311
-        }
-      ],
-      "missingEvidence": [
+        },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 295388
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 366
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2843
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 372
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 18582
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 951
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 327267
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 363
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2813
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 372
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 16858
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 936
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 276712
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 364
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2823
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 371
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 18579
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 941
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 352224
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 355
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2734
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 27669
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 896
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
-          "kind": "notes"
+          "kind": "notes",
+          "bytes": 7624
         }
       ],
+      "missingEvidence": [],
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
-        "evidenceWithFingerprintCount": 0,
-        "currentEvidenceCount": 0,
+        "evidenceWithFingerprintCount": 5,
+        "currentEvidenceCount": 5,
         "staleEvidenceCount": 0,
-        "currentEvidence": [],
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          }
+        ],
         "staleEvidence": []
       },
       "missingRequiredEvidence": [
@@ -1902,7 +1971,7 @@
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-runtime-responsiveness",
@@ -1921,7 +1990,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -1936,7 +2005,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -2160,7 +2229,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -2175,7 +2244,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -2411,7 +2480,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 630
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
@@ -2426,7 +2495,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 610
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",

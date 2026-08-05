@@ -1,0 +1,10 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35923 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+exitCode=0
+signal=null
+
+stdout:
+08-05 12:44:35.126  6722  6919 I metis_v2_AppSwitchDataCollector: AppExitEvent =  com.anonymous.bead_count, NextAppName = android
+08-05 12:44:41.329  3008  4046 I OplusHansManager : uid=10333, pkg=com.anonymous.bead_count cannot transition from R to M, importance=visibleActivity
+
+stderr:
+

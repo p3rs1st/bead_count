@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:38:02.076Z",
+  "generatedAt": "2026-08-05T04:49:58.352Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "eae36399f302b8b3ea076a2ab2654536fbfca6926749be5571c8a0a2dc8f96b4"
+      "sha256": "84d4b0e8359c8f1dfed289439a2d183af95709ba561b871ecc7240183e0833ac"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
@@ -2150,17 +2150,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
     }
   },
   "draft": {
@@ -2175,7 +2175,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 83,
+    "missingEvidence": 54,
     "staleAppSourceFingerprintEvidence": 7,
     "caseCount": 8,
     "nextCommands": [

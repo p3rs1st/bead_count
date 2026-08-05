@@ -4,14 +4,14 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 83
+Missing evidence files: 54
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
-Capture manifest ready commands: 20/31
-Capture manifest missing artifacts: 80
+Capture manifest ready commands: 24/31
+Capture manifest missing artifacts: 52
 Native rerun gate: native_target_signal_available
 Repeat blocked native attempts: true
 Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
@@ -285,25 +285,25 @@ Acceptable new native target signals:
 5. native-export-share-sheets
    - Category: native-export
    - Fixtures: none
-   - Missing evidence: 29
+   - Missing evidence: 0
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
    - Missing Q prompts: 5
    - First missing capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
-   - Capture manifest: 0/4 ready, 28 missing artifacts
+   - Capture manifest: 4/4 ready, 0 missing artifacts
    - Capture commands:
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
      - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
    - Capture artifact status:
-     - inventory-share-sheet: missing (7 missing artifacts)
-     - backup-share-sheet: missing (7 missing artifacts)
-     - pattern-share-sheet: missing (7 missing artifacts)
-     - completion: missing (7 missing artifacts)
+     - inventory-share-sheet: ready (0 missing artifacts)
+     - backup-share-sheet: ready (0 missing artifacts)
+     - pattern-share-sheet: ready (0 missing artifacts)
+     - completion: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
-   - Result entry: missing_evidence_files
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
    - Evidence to list in candidate: 35 files including 28 queue artifacts
@@ -1239,7 +1239,7 @@ Each capture command below lists the evidence files the helper should create. Us
 
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
   - Label: inventory-share-sheet
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
@@ -1248,17 +1248,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
   - Label: backup-share-sheet
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
@@ -1267,17 +1260,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
   - Label: pattern-share-sheet
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
@@ -1286,17 +1272,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
   - Label: completion
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
@@ -1305,14 +1284,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
+  - Missing artifacts: none
 
 ### native-runtime-responsiveness
 
@@ -1796,9 +1768,9 @@ CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:nativ
 Title: Native inventory, backup, and pattern export share sheets
 Category: native-export
 Fixtures: none
-Missing evidence: 29
-Capture manifest ready: 0/4
-Capture manifest missing artifacts: 28
+Missing evidence: 0
+Capture manifest ready: 4/4
+Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`

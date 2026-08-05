@@ -1,0 +1,76 @@
+Case: native-export-share-sheets
+Title: Native inventory, backup, and pattern export share sheets
+
+Tester: TRAE CLI adb real-device capture
+Executed at: 2026-08-05T12:46:00+08:00
+Environment: OnePlus real Android device model PHK110, Android OS 13, SDK 33, arm64-v8a, adb serial 10.90.213.85:35923, app package com.anonymous.bead_count/.MainActivity.
+App build/source revision: Release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk after git revision 8ed399befa1e838ee0536a3b2ff3d45e232fc37b.
+App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
+Evidence reviewed: Reviewed base device artifacts plus inventory export, backup export, pattern export, and completion capture screenshots, UI hierarchy XML, foreground focus files, screenshot status files, capture provenance, activity, gfxinfo, and logs for the native export share-sheet run.
+
+Reviewed evidence files:
+- docs/test-cases/native-device-evidence/adb-devices.txt
+- docs/test-cases/native-device-evidence/device-props.txt
+- docs/test-cases/native-device-evidence/screenshot-status.txt
+- docs/test-cases/native-device-evidence/current-screen.png
+- docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/current-ui.xml
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
+- docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
+- docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
+- docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
+- docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt
+
+Required execution steps from plan:
+- S1: Ran the app on the PHK110 real Android device with one recognized pattern imported into the active account. Header showed 默认账号 · 2 色 · 20 个 and 图纸 1 张 / 7 个.
+- S2: Exported inventory Excel from Data. The Android native share sheet opened with preview filename bead_inventory_1785904857546.xlsx.
+- S3: Exported full backup ZIP from Data. The Android native share sheet opened with preview filename bead_count_backup_1785905074260.zip.
+- S4: Exported a pattern workbook from the pattern action panel. The Android native share sheet opened with preview filename pattern_备份导入图纸.xlsx.
+- S5: Dismissed each native share sheet with Android Back and returned to com.anonymous.bead_count without a crash or foreground loss.
+
+Expected results from plan:
+- R1: Each export opened a native share sheet when sharing was available. Inventory export native share sheet, backup export native share sheet, and pattern export native share sheet were all captured with ChooserActivity focus.
+- R2: Each export returned to the app without a crash. Completion capture foreground focus was com.anonymous.bead_count/.MainActivity.
+- R3: The app showed a visible completion notice after the export action. The final completion notice was 导出图纸 Excel 完成 with detail 备份导入图纸 · 2 色、7 个图纸用量。
+
+Required evidence from plan:
+- E1: Device platform and OS version are in device-props.txt and adb-devices.txt: OnePlus PHK110, Android 13, SDK 33, arm64-v8a, serial 10.90.213.85:35923.
+- E2: Inventory export screenshot and UI hierarchy show the native share sheet, ChooserActivity focus, and bead_inventory_1785904857546.xlsx.
+- E3: Backup export screenshot and UI hierarchy show the native share sheet, ChooserActivity focus, and bead_count_backup_1785905074260.zip.
+- E4: Pattern export screenshot and UI hierarchy show the native share sheet, ChooserActivity focus, and pattern_备份导入图纸.xlsx.
+- E5: Completion screenshot and UI hierarchy show the app completion notice after export: 导出图纸 Excel 完成.
+- E6: These notes list all three export actions and return behavior.
+
+Required outcome notes:
+- Q1: Inventory export produced bead_inventory_1785904857546.xlsx in the native share sheet; backup export produced bead_count_backup_1785905074260.zip; pattern export produced pattern_备份导入图纸.xlsx.
+- Q2: Inventory export native share sheet opened with ChooserActivity focus and returned to the app when dismissed.
+- Q3: Backup export native share sheet opened with ChooserActivity focus and returned to the app when dismissed.
+- Q4: Pattern export native share sheet opened with ChooserActivity focus and returned to the app when dismissed.
+- Q5: The app completion notice after returning from export was 导出图纸 Excel 完成, with 备份导入图纸 · 2 色、7 个图纸用量。
+
+Observations:
+- The native inventory export, backup export, and pattern export share sheet flows were executed on the PHK110 real Android device. Each flow opened the Android/OPlus share sheet with visible share targets such as OnePlus transfer, Bluetooth, cloud service, or mail. The app remained usable after each Back dismissal, and the final app screen showed the expected export completion notice. No silent hang, crash, or foreground loss was observed during these export actions.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:38:02.397Z",
+  "generatedAt": "2026-08-05T04:50:06.768Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 83,
+    "missingEvidence": 54,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -539,8 +539,7 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
@@ -549,7 +548,8 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -563,8 +563,7 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
@@ -573,7 +572,8 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
@@ -587,8 +587,7 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
@@ -597,7 +596,8 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
@@ -611,8 +611,7 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
@@ -621,7 +620,8 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       }
     ],
     "native-runtime-responsiveness": [
@@ -879,11 +879,11 @@
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 20,
-    "notReadyCommandCount": 11,
+    "readyCommandCount": 24,
+    "notReadyCommandCount": 7,
     "expectedArtifactCount": 220,
-    "presentArtifactCount": 140,
-    "missingArtifactCount": 80,
+    "presentArtifactCount": 168,
+    "missingArtifactCount": 52,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -2198,7 +2198,7 @@
       "category": "native-export",
       "fixtureDetails": [],
       "fixtureStagingDetails": [],
-      "missingEvidenceCount": 29,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
@@ -2257,8 +2257,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
@@ -2267,7 +2266,8 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -2281,8 +2281,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
@@ -2291,7 +2290,8 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
@@ -2305,8 +2305,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
@@ -2315,7 +2314,8 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
@@ -2329,8 +2329,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
@@ -2339,17 +2338,18 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 28,
-        "allCommandsReady": false
+        "presentArtifactCount": 28,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
@@ -2446,7 +2446,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-runtime-responsiveness",
@@ -3217,16 +3217,16 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2036,
+    "lineCount": 2008,
     "caseCount": 8,
-    "missingEvidence": 83,
+    "missingEvidence": 54,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 20,
-    "captureManifestMissingArtifactCount": 80
+    "captureManifestReadyCommandCount": 24,
+    "captureManifestMissingArtifactCount": 52
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -4761,8 +4761,8 @@
         "Record the app completion notice after returning from export."
       ],
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 29,
+      "presentEvidenceCount": 35,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
@@ -4794,8 +4794,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
@@ -4804,7 +4803,8 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -4818,8 +4818,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
@@ -4828,7 +4827,8 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
@@ -4842,8 +4842,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
@@ -4852,7 +4851,8 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
@@ -4866,8 +4866,7 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
@@ -4876,17 +4875,18 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 28,
-        "allCommandsReady": false
+        "presentArtifactCount": 28,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
@@ -4984,7 +4984,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-runtime-responsiveness",
