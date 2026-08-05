@@ -67,6 +67,20 @@ type NextActionsReport = {
       phase: "connect-target";
       rerunGate: NativeRerunGate;
     },
+    {
+      phase: "prepare-device";
+    },
+    {
+      phase: "capture-evidence";
+      cases: Array<{
+        id: string;
+        readyForResultEntry: string;
+        candidateCheckStatus: string;
+        candidateBlockedWhileCaseReports: string;
+        candidateCheckBlockedReason: string;
+        canonicalNotesFile: string;
+      }>;
+    },
     ...unknown[],
   ];
 };
@@ -349,6 +363,7 @@ const assertions = [
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
+  "device session preflight exposes per-case candidate readiness blockers from next actions",
   "device session preflight mirrors result-entry checklist prompt counts from the session script report",
   "device session preflight reports blocked status while no adb device is online",
 ] as const;
@@ -862,6 +877,16 @@ const currentTargetStillAvailable =
   onlineDevices.length > 0 &&
   nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available" &&
   nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts;
+const nextActionCapturePhase = nextActionsReport.recommendedSequence[2];
+assert.equal(nextActionCapturePhase.phase, "capture-evidence", "session preflight requires next-actions capture phase case guidance");
+const resultCandidateCaseReadinessBlockers = nextActionCapturePhase.cases.map((manualCase) => ({
+  id: manualCase.id,
+  readyForResultEntry: manualCase.readyForResultEntry,
+  candidateCheckStatus: manualCase.candidateCheckStatus,
+  candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+  candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+  canonicalNotesFile: manualCase.canonicalNotesFile,
+}));
 const devicePreparationComplete =
   onlineDevices.length > 0 &&
   fixtureStagingReport.status === "staged" &&
@@ -959,6 +984,8 @@ const report = {
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
       "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    caseReadinessBlockerCount: resultCandidateCaseReadinessBlockers.length,
+    caseReadinessBlockers: resultCandidateCaseReadinessBlockers,
     requiresRealNativeExecution: true,
     requiresSeparateCompletedCandidate: true,
     requiresReadinessBeforeApply: true,
@@ -1079,6 +1106,8 @@ assert.deepEqual(
   {
     candidateCheckStatus: report.resultCandidateSafety.candidateCheckStatus,
     candidateCheckBlockedReason: report.resultCandidateSafety.candidateCheckBlockedReason,
+    caseReadinessBlockerCount: report.resultCandidateSafety.caseReadinessBlockerCount,
+    caseReadinessBlockers: report.resultCandidateSafety.caseReadinessBlockers,
     requiresRealNativeExecution: report.resultCandidateSafety.requiresRealNativeExecution,
     requiresSeparateCompletedCandidate: report.resultCandidateSafety.requiresSeparateCompletedCandidate,
     requiresReadinessBeforeApply: report.resultCandidateSafety.requiresReadinessBeforeApply,
@@ -1088,12 +1117,27 @@ assert.deepEqual(
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
       "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    caseReadinessBlockerCount: 8,
+    caseReadinessBlockers: nextActionCapturePhase.cases.map((manualCase) => ({
+      id: manualCase.id,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+      canonicalNotesFile: manualCase.canonicalNotesFile,
+    })),
     requiresRealNativeExecution: true,
     requiresSeparateCompletedCandidate: true,
     requiresReadinessBeforeApply: true,
     notCompletionEvidence: true,
   },
   "session preflight must keep result candidate safety boundaries explicit",
+);
+assert(
+  report.resultCandidateSafety.caseReadinessBlockers.every(
+    (manualCase) => manualCase.candidateBlockedWhileCaseReports === manualCase.readyForResultEntry,
+  ),
+  "session preflight per-case candidate blockers must mirror result-entry readiness state",
 );
 assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep APK input available");
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");

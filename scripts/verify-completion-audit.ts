@@ -1912,6 +1912,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight keeps prepare, capture, finalization, and result application unexecuted",
   "device session preflight keeps completed-candidate and temporary result boundaries explicit",
   "device session preflight labels default candidate init, readiness, and apply as blocked until capture artifacts and canonical notes exist",
+  "device session preflight exposes per-case candidate readiness blockers from next actions",
   "device session preflight mirrors result-entry checklist prompt counts from the session script report",
   "device session preflight reports blocked status while no adb device is online",
 ] as const;
@@ -6679,6 +6680,15 @@ const nativeManualSessionPreflightReport = JSON.parse(
     };
     candidateCheckStatus: string;
     candidateCheckBlockedReason: string;
+    caseReadinessBlockerCount: number;
+    caseReadinessBlockers: Array<{
+      id: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      candidateCheckBlockedReason: string;
+      canonicalNotesFile: string;
+    }>;
     requiresRealNativeExecution: boolean;
     requiresSeparateCompletedCandidate: boolean;
     requiresReadinessBeforeApply: boolean;
@@ -14501,12 +14511,27 @@ assert.deepEqual(
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
       "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
+    caseReadinessBlockerCount: nativeManualNextActionsReport.recommendedSequence[2].cases.length,
+    caseReadinessBlockers: nativeManualNextActionsReport.recommendedSequence[2].cases.map((manualCase) => ({
+      id: manualCase.id,
+      readyForResultEntry: manualCase.readyForResultEntry,
+      candidateCheckStatus: manualCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+      canonicalNotesFile: manualCase.canonicalNotesFile,
+    })),
     requiresRealNativeExecution: true,
     requiresSeparateCompletedCandidate: true,
     requiresReadinessBeforeApply: true,
     notCompletionEvidence: true,
   },
   "native manual session preflight must expose result candidate safety boundaries",
+);
+assert(
+  nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockers.every(
+    (manualCase) => manualCase.candidateBlockedWhileCaseReports === manualCase.readyForResultEntry,
+  ),
+  "native manual session preflight candidate blockers must mirror case readiness state",
 );
 assert.equal(nativeManualSessionPreflightReport.inputs.apk.presentNow, true, "native manual session preflight must keep APK input available");
 assert(nativeManualSessionPreflightReport.inputs.apk.bytesNow > 0, "native manual session preflight APK input must be non-empty");
@@ -22213,6 +22238,11 @@ type NativeManualSessionPreflightGateAudit = {
     requiresReadinessBeforeApply: boolean;
     notCompletionEvidence: boolean;
     candidateCheckStatus: string;
+    caseReadinessBlockerCount: number;
+    caseReadinessBlockers: Array<{
+      id: string;
+      candidateBlockedWhileCaseReports: string;
+    }>;
   };
   completionBoundary: CompletionBoundary;
   manualCasesStillRequired: boolean;
@@ -23549,6 +23579,13 @@ const nativeManualSessionPreflightGateAudit: NativeManualSessionPreflightGateAud
     requiresReadinessBeforeApply: nativeManualSessionPreflightReport.resultCandidateSafety.requiresReadinessBeforeApply,
     notCompletionEvidence: nativeManualSessionPreflightReport.resultCandidateSafety.notCompletionEvidence,
     candidateCheckStatus: nativeManualSessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
+    caseReadinessBlockerCount: nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
+    caseReadinessBlockers: nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockers.map(
+      (manualCase) => ({
+        id: manualCase.id,
+        candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+      }),
+    ),
   },
   completionBoundary: nativeManualSessionPreflightReport.resultEntryCompletionBoundary,
   manualCasesStillRequired: nativeManualSessionPreflightReport.manualCasesStillRequired,
@@ -23637,6 +23674,11 @@ assert.deepEqual(
     requiresReadinessBeforeApply: true,
     notCompletionEvidence: true,
     candidateCheckStatus: "blocked_missing_evidence_files",
+    caseReadinessBlockerCount: nativeManualNextActionsReport.recommendedSequence[2].cases.length,
+    caseReadinessBlockers: nativeManualNextActionsReport.recommendedSequence[2].cases.map((manualCase) => ({
+      id: manualCase.id,
+      candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+    })),
   },
   "native manual session preflight gate audit must preserve candidate safety boundaries",
 );
