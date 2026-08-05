@@ -688,6 +688,7 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const currentAppSourceFingerprintFilesLine = `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`;
 const caseIdFromCommand = (command: string) => {
   const match = command.match(/\bCASE_ID=([^\s]+)/);
   assert(match, `capture command must include CASE_ID: ${command}`);
@@ -793,7 +794,7 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
     `${label} must include the current app source fingerprint`,
   );
   assert(
-    templateText.includes(`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`),
+    templateText.includes(currentAppSourceFingerprintFilesLine),
     `${label} must include the current app source fingerprint files`,
   );
   assert(
@@ -22299,6 +22300,31 @@ type NativeManualAppSourceFreshnessAudit = {
   gateClosed: boolean;
 };
 
+const assertNativeManualAppSourceFreshnessMirrorsResultEntry = (
+  audit: NativeManualAppSourceFreshnessAudit,
+  resultEntryChecklist: {
+    candidateFlow: { summaryRequirements: string[] };
+    cases: Array<{ notesReviewGuardrails: string[] }>;
+  },
+) => {
+  assert(
+    resultEntryChecklist.candidateFlow.summaryRequirements.some((requirement) =>
+      requirement.includes(audit.currentFingerprint),
+    ),
+    "native manual app source freshness audit must mirror candidate summary fingerprint requirement",
+  );
+  assert(
+    resultEntryChecklist.cases.every((manualCase) => {
+      const guardrails = manualCase.notesReviewGuardrails;
+      return (
+        guardrails.some((guardrail) => guardrail.includes(audit.currentFingerprint)) &&
+        guardrails.some((guardrail) => guardrail.includes(`App source fingerprint files: ${audit.fingerprintFiles.join(", ")}`))
+      );
+    }),
+    "native manual app source freshness audit must mirror per-case notes fingerprint and file-list guardrails",
+  );
+};
+
 type NativeManualCaseCoverageAuditItem = {
   caseId: string;
   title: string;
@@ -24190,25 +24216,9 @@ assert(
   ),
   "native manual app source freshness audit synced reports must all use the current fingerprint",
 );
-assert(
-  nativeManualResultEntryChecklistReport.candidateFlow.summaryRequirements.some((requirement) =>
-    requirement.includes(nativeManualAppSourceFreshnessAudit.currentFingerprint),
-  ),
-  "native manual app source freshness audit must mirror candidate summary fingerprint requirement",
-);
-assert(
-  nativeManualResultEntryChecklistReport.cases.every((manualCase) =>
-    manualCase.notesReviewGuardrails.some((guardrail) => guardrail.includes(nativeManualAppSourceFreshnessAudit.currentFingerprint)),
-  ),
-  "native manual app source freshness audit must mirror per-case notes fingerprint guardrails",
-);
-assert(
-  nativeManualResultEntryChecklistReport.cases.every((manualCase) =>
-    manualCase.notesReviewGuardrails.some((guardrail) =>
-      guardrail.includes(`App source fingerprint files: ${nativeManualAppSourceFreshnessAudit.fingerprintFiles.join(", ")}`),
-    ),
-  ),
-  "native manual app source freshness audit must mirror per-case notes fingerprint file-list guardrails",
+assertNativeManualAppSourceFreshnessMirrorsResultEntry(
+  nativeManualAppSourceFreshnessAudit,
+  nativeManualResultEntryChecklistReport,
 );
 for (const [reportName, negativeReport] of [
   ["readiness", nativeManualResultReadinessNegativeReport],
