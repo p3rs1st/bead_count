@@ -88,6 +88,27 @@ type NativeManualNextActionReadinessAudit = {
   cases: NativeManualNextActionReadinessAuditCase[];
 };
 
+type CaseNextStepSummary = {
+  caseCount: number;
+  blockedCaseCount: number;
+  readyCaseCount: number;
+  candidateCheckStatus: string;
+  completionEvidence: boolean;
+  rows: Array<{
+    id: string;
+    category: string;
+    readyForResultEntry: string;
+    nextCaptureCommand: string;
+    canonicalNotesFile: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    captureManifestInvalidArtifactCount: number;
+    requiredFieldCount: number;
+    evidenceToListCount: number;
+  }>;
+};
+
 type NativeManualRecommendedSession = {
   helper: {
     file: string;
@@ -5941,6 +5962,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
       candidateCheckBlockedReason: string;
       canonicalNotesFile: string;
     }>;
+    caseNextStepSummary: CaseNextStepSummary;
     requiredFieldsToUpdate: string[];
     completionBlockerCoverage: Array<{
       requirement: string;
@@ -7374,6 +7396,7 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
     readinessCommand: string;
     applyCommand: string;
   };
+  caseNextStepSummary: CaseNextStepSummary;
   completionBlockerCoverage: Array<{
     requirement: string;
     caseIds: string[];
@@ -19349,6 +19372,7 @@ assert.deepEqual(
     sessionPreflightCaseReadinessBlockerCount:
       nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
     sessionPreflightCaseReadinessBlockers: nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
+    caseNextStepSummary: nativeManualResultEntryChecklistReport.caseNextStepSummary,
     requiredFieldsToUpdate: nativeManualResultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: nativeManualResultEntryChecklistReport.completionBlockerCoverage,
     completionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,

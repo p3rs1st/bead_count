@@ -19,6 +19,27 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type CaseNextStepSummary = {
+  caseCount: number;
+  blockedCaseCount: number;
+  readyCaseCount: number;
+  candidateCheckStatus: string;
+  completionEvidence: boolean;
+  rows: Array<{
+    id: string;
+    category: string;
+    readyForResultEntry: string;
+    nextCaptureCommand: string;
+    canonicalNotesFile: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    captureManifestInvalidArtifactCount: number;
+    requiredFieldCount: number;
+    evidenceToListCount: number;
+  }>;
+};
+
 type ManualCase = {
   id: string;
   category: string;
@@ -783,6 +804,7 @@ const resultEntryChecklistReport = readJson<{
     readinessCommand: string;
     applyCommand: string;
   };
+  caseNextStepSummary: CaseNextStepSummary;
   completionBlockerCoverage: Array<{
     requirement: string;
     caseIds: string[];
@@ -1549,6 +1571,80 @@ assert.deepEqual(
   "native manual handoff must keep session preflight result-entry workload aligned with the checklist report",
 );
 assertSameOrderedIds("result-entry checklist cases", resultEntryChecklistReport.cases.map((manualCase) => manualCase.id));
+assert.equal(
+  resultEntryChecklistReport.caseNextStepSummary.caseCount,
+  resultEntryChecklistReport.summary.caseCount,
+  "result-entry checklist next-step summary case count must match the result-entry summary",
+);
+assert.equal(
+  resultEntryChecklistReport.caseNextStepSummary.blockedCaseCount,
+  resultEntryChecklistReport.summary.blockedResultEntryCaseCount,
+  "result-entry checklist next-step summary blocked case count must match the result-entry summary",
+);
+assert.equal(
+  resultEntryChecklistReport.caseNextStepSummary.readyCaseCount,
+  0,
+  "result-entry checklist next-step summary must not claim ready cases before native/manual evidence exists",
+);
+assert.equal(
+  resultEntryChecklistReport.caseNextStepSummary.candidateCheckStatus,
+  resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
+  "result-entry checklist next-step summary candidate status must mirror candidate flow",
+);
+assert.equal(
+  resultEntryChecklistReport.caseNextStepSummary.completionEvidence,
+  false,
+  "result-entry checklist next-step summary must not be completion evidence",
+);
+assertSameOrderedIds(
+  "result-entry checklist next-step summary rows",
+  resultEntryChecklistReport.caseNextStepSummary.rows.map((manualCase) => manualCase.id),
+);
+for (const row of resultEntryChecklistReport.caseNextStepSummary.rows) {
+  const checklistCase = resultEntryChecklistReport.cases.find((manualCase) => manualCase.id === row.id);
+  const planCase = plan.cases.find((manualCase) => manualCase.id === row.id);
+  assert(checklistCase, `${row.id} next-step summary row must exist in result-entry checklist cases`);
+  assert(planCase, `${row.id} next-step summary row must exist in the manual/native plan`);
+  assert.equal(row.category, planCase.category, `${row.id} next-step summary category must match the manual/native plan`);
+  assert.equal(
+    row.readyForResultEntry,
+    checklistCase.readyForResultEntry,
+    `${row.id} next-step summary readiness must match the result-entry checklist case`,
+  );
+  assert.equal(
+    row.candidateCheckStatus,
+    resultEntryChecklistReport.candidateFlow.candidateCheckStatus,
+    `${row.id} next-step summary candidate check status must mirror candidate flow`,
+  );
+  assert.equal(
+    row.candidateBlockedWhileCaseReports,
+    row.readyForResultEntry,
+    `${row.id} next-step summary must preserve the case-level blocked state`,
+  );
+  assert.equal(
+    row.candidateCheckBlockedReason,
+    checklistCase.candidateCheckBlockedReason,
+    `${row.id} next-step summary blocked reason must match the result-entry checklist case`,
+  );
+  assert.equal(
+    row.nextCaptureCommand,
+    checklistCase.nextCaptureCommand,
+    `${row.id} next-step summary next capture command must match the result-entry checklist case`,
+  );
+  assert(
+    row.nextCaptureCommand.includes(`CASE_ID=${row.id}`) && row.nextCaptureCommand.includes("npm run test:native-case-evidence"),
+    `${row.id} next-step summary must include an executable case-filtered capture command`,
+  );
+  assert.equal(
+    row.canonicalNotesFile,
+    checklistCase.canonicalNotesFile,
+    `${row.id} next-step summary canonical notes file must match the result-entry checklist case`,
+  );
+  assert(
+    row.canonicalNotesFile.endsWith(`${row.id}-notes.txt`),
+    `${row.id} next-step summary canonical notes file must be the case notes file`,
+  );
+}
 assert.equal(
   resultEntryChecklistReport.candidateFlow.initializationCommand,
   "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
@@ -2446,6 +2542,7 @@ const report = {
     sessionPreflightCandidateCheckStatus: sessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
     sessionPreflightCaseReadinessBlockerCount: sessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
     sessionPreflightCaseReadinessBlockers: sessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
+    caseNextStepSummary: resultEntryChecklistReport.caseNextStepSummary,
     requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: resultEntryChecklistReport.completionBlockerCoverage,
     completionBoundary: resultEntryChecklistReport.completionBoundary,
@@ -2652,6 +2749,26 @@ const handoffMarkdown = [
     ]),
   ),
   "",
+  "## Case Next Steps",
+  "",
+  `- Case count: ${report.resultEntryChecklist.caseNextStepSummary.caseCount}`,
+  `- Blocked case count: ${report.resultEntryChecklist.caseNextStepSummary.blockedCaseCount}`,
+  `- Ready case count: ${report.resultEntryChecklist.caseNextStepSummary.readyCaseCount}`,
+  `- Candidate check status: ${report.resultEntryChecklist.caseNextStepSummary.candidateCheckStatus}`,
+  `- Completion evidence: ${report.resultEntryChecklist.caseNextStepSummary.completionEvidence}`,
+  "",
+  formatMarkdownTableRow(["Case", "Category", "Ready For Result Entry", "Next Capture", "Canonical Notes"]),
+  formatMarkdownTableRow(["---", "---", "---", "---", "---"]),
+  ...report.resultEntryChecklist.caseNextStepSummary.rows.map((manualCase) =>
+    formatMarkdownTableRow([
+      manualCase.id,
+      manualCase.category,
+      manualCase.readyForResultEntry,
+      `\`${manualCase.nextCaptureCommand}\``,
+      `\`${manualCase.canonicalNotesFile}\``,
+    ]),
+  ),
+  "",
   "## Case Handoff",
   "",
   formatMarkdownTableRow(["Case", "Category", "First Capture", "Notes Template", "Blockers Covered"]),
@@ -2691,8 +2808,9 @@ assert(
     handoffMarkdown.includes("## All Case Filtered Capture Recipes") &&
     handoffMarkdown.includes("## Label Filtered Capture Recipes") &&
     handoffMarkdown.includes("## Missing Capture Artifact Checklist") &&
+    handoffMarkdown.includes("## Case Next Steps") &&
     handoffMarkdown.includes("## Completion Boundary"),
-  "native manual handoff markdown must expose status, connected-device sequence, filtered capture recipes, missing artifact checklist, and completion boundary sections",
+  "native manual handoff markdown must expose status, connected-device sequence, filtered capture recipes, missing artifact checklist, case next steps, and completion boundary sections",
 );
 assert(
   handoffMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
@@ -2741,6 +2859,21 @@ assert(
       ].every((value) => handoffMarkdown.includes(value)),
     ),
   "native manual handoff markdown must include every preflight case readiness blocker",
+);
+assert(
+  handoffMarkdown.includes("## Case Next Steps") &&
+    handoffMarkdown.includes(`Candidate check status: ${report.resultEntryChecklist.caseNextStepSummary.candidateCheckStatus}`) &&
+    handoffMarkdown.includes(`Completion evidence: ${report.resultEntryChecklist.caseNextStepSummary.completionEvidence}`) &&
+    report.resultEntryChecklist.caseNextStepSummary.rows.every((manualCase) =>
+      [
+        manualCase.id,
+        manualCase.category,
+        manualCase.readyForResultEntry,
+        manualCase.nextCaptureCommand,
+        manualCase.canonicalNotesFile,
+      ].every((value) => handoffMarkdown.includes(value)),
+    ),
+  "native manual handoff markdown must include every result-entry case next step",
 );
 assert(
   [
