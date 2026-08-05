@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-04T23:56:52.393Z",
+  "generatedAt": "2026-08-05T00:18:25.695Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "c0316818399f42d3714e96c9308cf859008a14e9e96e0766759d38e813f31117"
+      "sha256": "0e565b64a7d1f6ec35f859595f252acfc3a0a5dc93f580207037f7053aa03949"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f40e4f72bdff4c31ef5ce7a93cbe52efb865e0b1e869ddde6be39c94026ffdb2"
+      "sha256": "8f174e83d156a509ebd874817857cf7309b069273302a3fe32122903029e0bc2"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "48ecd80743e20f1684f793605e23d344d7fccf6367795ea68d5ce83b38adeaca"
+      "sha256": "4c05e15dd5c7cfa55be4bc4b2d9808fadd9a028c845eb56e68543a1258e3a67f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,19 +99,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "8708dbd53d93dfa3868e3a0112ce9f24d1f321a6cb407022aa3a0467628cf9b5"
+      "sha256": "5b0b0501f5b6dc3b3d021fbfd4be86855de2b17c672f4436afd64f72b4b46257"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "3a4811f5b16d0f38eee1813a0e363d7ea9755e7bf76d3a810bb99df6beb737e8"
+      "sha256": "5b8de33428e9de783a669673ded5377207b5eab34dd078ffd2dd1c40d8898a75"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "8e04b7819c13ccedd00c28da65127cbe556991547e607f5b9311cedfd20e4736"
+      "sha256": "91aa236c510bad57f968681e5e27bd5441fd34dc90e8fcdf3e83a93407a41758"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "56665349aef18a23995cd88da09b292621995f51b985012e8608cc14c5140236"
+      "sha256": "01e1b49ea7bec8df31f1d626f4e61cf2e76249375e9607fa34755a1450dcb520"
     }
   ],
   "passed": true,
@@ -2269,6 +2269,7 @@
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
     "missingEvidence": 176,
+    "staleAppSourceFingerprintEvidence": 9,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",
@@ -2285,6 +2286,154 @@
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"
     ],
     "manualCasesStillRequired": true
+  },
+  "staleAppSourceRecapture": {
+    "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
+    "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+    "caseCount": 3,
+    "staleEvidenceCount": 9,
+    "cases": [
+      {
+        "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "caseId": "native-pattern-generated-grid",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "staleEvidenceCount": 3,
+        "currentEvidenceCount": 0,
+        "staleEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "613d034cec815f0e110a35c0e5f892d0d6b2a62bbfe02d2f057c6ba4f05483de"
+            ],
+            "current": false
+          }
+        ],
+        "currentEvidence": [],
+        "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "allCaptureCommands": [
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+        ],
+        "recaptureInstruction": "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry."
+      },
+      {
+        "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "caseId": "native-pattern-downloaded-webp",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "staleEvidenceCount": 3,
+        "currentEvidenceCount": 0,
+        "staleEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "ebb2f42861dac959c4f5100adbbcfeca0e06eb8c1804e0341669f1db23085694"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          }
+        ],
+        "currentEvidence": [],
+        "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "allCaptureCommands": [
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
+        ],
+        "recaptureInstruction": "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry."
+      },
+      {
+        "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "caseId": "human-visual-review",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "currentFingerprint": "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4",
+        "staleEvidenceCount": 3,
+        "currentEvidenceCount": 1,
+        "staleEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+            ],
+            "current": false
+          }
+        ],
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4"
+            ],
+            "current": true
+          }
+        ],
+        "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "allCaptureCommands": [
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+          "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
+        ],
+        "recaptureInstruction": "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry."
+      }
+    ],
+    "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint."
   },
   "resultEntryChecklist": {
     "file": "docs/test-cases/native-manual-result-entry-checklist.md",

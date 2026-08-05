@@ -54,6 +54,13 @@ type ManualPlanReportGate = {
   manualCompletionAchieved: boolean;
 };
 
+type FingerprintEvidence = {
+  path: string;
+  kind: string;
+  fingerprints: string[];
+  current: boolean;
+};
+
 type RecommendedSession = {
   helper: {
     file: string;
@@ -686,6 +693,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredSteps: number;
     missingExpectedResults: number;
     missingRequiredOutcomeNotes: number;
+    staleAppSourceFingerprintEvidence: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: { result: string };
@@ -701,6 +709,14 @@ const evidenceGapsReport = readJson<{
     requiredEvidenceCount: number;
     draftEvidenceCount: number;
     missingEvidenceCount: number;
+    appSourceFingerprintEvidence: {
+      currentFingerprint: string;
+      evidenceWithFingerprintCount: number;
+      currentEvidenceCount: number;
+      staleEvidenceCount: number;
+      currentEvidence: FingerprintEvidence[];
+      staleEvidence: FingerprintEvidence[];
+    };
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
@@ -2170,6 +2186,48 @@ assert.equal(
   labelFilteredCaptureRecipes.reduce((total, recipe) => total + recipe.missingArtifacts.length, 0),
   "native manual handoff missing artifact checklist count must match label recipes",
 );
+const staleAppSourceRecaptureCases = evidenceGapsReport.caseGaps
+  .filter((caseGap) => caseGap.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+  .map((caseGap) => {
+    const action = executionQueueReport.nextActions.find((candidate) => candidate.id === caseGap.id);
+    assert(action, `${caseGap.id} stale app-source recapture case must exist in the execution queue`);
+    return {
+      sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
+      caseId: caseGap.id,
+      readyForResultEntry: caseGap.readyForResultEntry,
+      currentFingerprint: caseGap.appSourceFingerprintEvidence.currentFingerprint,
+      staleEvidenceCount: caseGap.appSourceFingerprintEvidence.staleEvidenceCount,
+      currentEvidenceCount: caseGap.appSourceFingerprintEvidence.currentEvidenceCount,
+      staleEvidence: caseGap.appSourceFingerprintEvidence.staleEvidence,
+      currentEvidence: caseGap.appSourceFingerprintEvidence.currentEvidence,
+      nextCaptureCommand: caseGap.nextCaptureCommand,
+      notesTemplate: caseGap.notesTemplate,
+      canonicalNotesFile: action.resultEntry.canonicalNotesFile,
+      allCaptureCommands: action.allCaptureCommands,
+      recaptureInstruction:
+        "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry.",
+    };
+  });
+assert.equal(
+  staleAppSourceRecaptureCases.reduce((total, item) => total + item.staleEvidenceCount, 0),
+  evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "native manual handoff stale app-source recapture total must match the evidence gap report",
+);
+assert(
+  staleAppSourceRecaptureCases.every((item) =>
+    item.staleEvidence.every(
+      (evidence) =>
+        evidence.path.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+        !evidence.current &&
+        evidence.fingerprints.every((fingerprint) => fingerprint !== item.currentFingerprint),
+    ),
+  ),
+  "native manual handoff stale app-source recapture cases must expose only stale native evidence paths",
+);
+assert(
+  staleAppSourceRecaptureCases.every((item) => item.currentFingerprint === manualPlanReport.appSourceFingerprint.value),
+  "native manual handoff stale app-source recapture cases must use the current manual plan fingerprint",
+);
 const firstBlockedCaseFilteredCaptureRecipeLegacy = {
   sourceReport: "docs/test-cases/native-manual-execution-queue-report.json",
   caseId: firstBlockedAction.id,
@@ -2281,9 +2339,19 @@ const report = {
     file: "docs/test-cases/native-manual-evidence-gaps-report.json",
     status: evidenceGapsReport.status,
     missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    staleAppSourceFingerprintEvidence: evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
     caseCount: evidenceGapsReport.caseCount,
     nextCommands: evidenceGapsReport.nextCommands,
     manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
+  },
+  staleAppSourceRecapture: {
+    sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
+    currentFingerprint: manualPlanReport.appSourceFingerprint.value,
+    caseCount: staleAppSourceRecaptureCases.length,
+    staleEvidenceCount: evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+    cases: staleAppSourceRecaptureCases,
+    instruction:
+      "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
   },
   resultEntryChecklist: {
     file: "docs/test-cases/native-manual-result-entry-checklist.md",
@@ -2363,6 +2431,8 @@ const handoffMarkdown = [
   `- Native/manual status: ${report.evidenceGaps.status}`,
   `- Required cases: ${report.plan.requiredCaseCount}`,
   `- Missing evidence files: ${report.evidenceGaps.missingEvidence}`,
+  `- Stale App source fingerprint evidence: ${report.evidenceGaps.staleAppSourceFingerprintEvidence}`,
+  `- Stale-source recapture cases: ${report.staleAppSourceRecapture.caseCount}`,
   `- Manual cases still required: ${report.evidenceGaps.manualCasesStillRequired}`,
   `- Native rerun gate: ${report.rerunGate.status}`,
   `- Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`,
@@ -2376,6 +2446,37 @@ const handoffMarkdown = [
   "",
   formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
   "",
+  "## Stale App Source Recapture",
+  "",
+  `- Source report: \`${report.staleAppSourceRecapture.sourceReport}\``,
+  `- Current App source fingerprint: ${report.staleAppSourceRecapture.currentFingerprint}`,
+  `- Stale evidence count: ${report.staleAppSourceRecapture.staleEvidenceCount}`,
+  `- Instruction: ${report.staleAppSourceRecapture.instruction}`,
+  "",
+  ...report.staleAppSourceRecapture.cases.flatMap((item) => [
+    `### ${item.caseId}`,
+    "",
+    `- Ready for result entry: ${item.readyForResultEntry}`,
+    `- Current fingerprint evidence count: ${item.currentEvidenceCount}`,
+    `- Stale fingerprint evidence count: ${item.staleEvidenceCount}`,
+    `- Next capture command: \`${item.nextCaptureCommand}\``,
+    `- Canonical notes file: \`${item.canonicalNotesFile}\``,
+    `- Notes template: \`${item.notesTemplate}\``,
+    `- Recapture instruction: ${item.recaptureInstruction}`,
+    "- Stale evidence:",
+    formatMarkdownList(
+      item.staleEvidence.map((evidence) => `${evidence.path} -> ${evidence.fingerprints.join(", ")}`),
+      "No stale evidence",
+    ),
+    "- Current fingerprint evidence:",
+    formatMarkdownList(
+      item.currentEvidence.map((evidence) => `${evidence.path} -> ${evidence.fingerprints.join(", ")}`),
+      "No current fingerprint evidence",
+    ),
+    "- All capture commands:",
+    formatMarkdownCommands(item.allCaptureCommands),
+    "",
+  ]),
   "## First Blocked Case Filtered Capture",
   "",
   `- Source queue: \`${report.firstBlockedCaseFilteredCaptureRecipe.sourceReport}\``,
@@ -2482,6 +2583,7 @@ const handoffMarkdown = [
 assert(
   handoffMarkdown.includes("# Native Manual Handoff") &&
     handoffMarkdown.includes("## Connected-Device Sequence") &&
+    handoffMarkdown.includes("## Stale App Source Recapture") &&
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
     handoffMarkdown.includes("## All Case Filtered Capture Recipes") &&
     handoffMarkdown.includes("## Label Filtered Capture Recipes") &&
@@ -2493,6 +2595,23 @@ assert(
   handoffMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
     handoffMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`),
   "native manual handoff markdown must preserve the current native rerun gate",
+);
+assert(
+  report.staleAppSourceRecapture.cases.every((item) =>
+    [
+      item.caseId,
+      item.readyForResultEntry,
+      item.currentFingerprint,
+      item.nextCaptureCommand,
+      item.canonicalNotesFile,
+      item.notesTemplate,
+      String(item.staleEvidenceCount),
+      ...item.staleEvidence.flatMap((evidence) => [evidence.path, ...evidence.fingerprints]),
+      ...item.currentEvidence.flatMap((evidence) => [evidence.path, ...evidence.fingerprints]),
+      ...item.allCaptureCommands,
+    ].every((value) => handoffMarkdown.includes(value)),
+  ),
+  "native manual handoff markdown must include every stale app-source recapture case, fingerprint, evidence path, and command",
 );
 assert(
   report.caseHandoff.every((manualCase) => handoffMarkdown.includes(manualCase.id) && handoffMarkdown.includes(manualCase.captureCommand)),

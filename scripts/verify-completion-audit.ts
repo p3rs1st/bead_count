@@ -340,6 +340,13 @@ type AppSourceFingerprint = {
   files: string[];
 };
 
+type FingerprintEvidence = {
+  path: string;
+  kind: string;
+  fingerprints: string[];
+  current: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
 const MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-summary.md");
@@ -5835,9 +5842,32 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     file: string;
     status: string;
     missingEvidence: number;
+    staleAppSourceFingerprintEvidence: number;
     caseCount: number;
     nextCommands: string[];
     manualCasesStillRequired: boolean;
+  };
+  staleAppSourceRecapture: {
+    sourceReport: string;
+    currentFingerprint: string;
+    caseCount: number;
+    staleEvidenceCount: number;
+    cases: Array<{
+      sourceReport: string;
+      caseId: string;
+      readyForResultEntry: string;
+      currentFingerprint: string;
+      staleEvidenceCount: number;
+      currentEvidenceCount: number;
+      staleEvidence: FingerprintEvidence[];
+      currentEvidence: FingerprintEvidence[];
+      nextCaptureCommand: string;
+      notesTemplate: string;
+      canonicalNotesFile: string;
+      allCaptureCommands: string[];
+      recaptureInstruction: string;
+    }>;
+    instruction: string;
   };
   resultEntryChecklist: {
     file: string;
@@ -5997,6 +6027,8 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
       evidenceWithFingerprintCount: number;
       currentEvidenceCount: number;
       staleEvidenceCount: number;
+      currentEvidence: FingerprintEvidence[];
+      staleEvidence: FingerprintEvidence[];
     };
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
@@ -18527,6 +18559,10 @@ assert(
   nativeManualHandoffMarkdown.includes("## Missing Capture Artifact Checklist"),
   "native manual handoff markdown must expose missing capture artifact checklist",
 );
+assert(
+  nativeManualHandoffMarkdown.includes("## Stale App Source Recapture"),
+  "native manual handoff markdown must expose stale app-source recapture guidance",
+);
 assert.deepEqual(
   nativeManualHandoffReport.manualPlanReport,
   {
@@ -18887,6 +18923,11 @@ assert.equal(
   "native manual handoff evidence gap missing evidence mismatch",
 );
 assert.equal(
+  nativeManualHandoffReport.evidenceGaps.staleAppSourceFingerprintEvidence,
+  nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "native manual handoff evidence gap stale app-source fingerprint evidence mismatch",
+);
+assert.equal(
   nativeManualHandoffReport.evidenceGaps.caseCount,
   nativeManualEvidenceGapsReport.caseCount,
   "native manual handoff evidence gap case count mismatch",
@@ -18895,6 +18936,58 @@ assert.equal(
   nativeManualHandoffReport.evidenceGaps.manualCasesStillRequired,
   true,
   "native manual handoff evidence gap summary must keep manual cases required",
+);
+const expectedStaleAppSourceRecaptureCases = nativeManualEvidenceGapsReport.caseGaps
+  .filter((caseGap) => caseGap.readyForResultEntry === "stale_app_source_evidence_needs_recapture")
+  .map((caseGap) => {
+    const queueAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === caseGap.id);
+    assert(queueAction, `${caseGap.id} stale app-source recapture case must exist in execution queue`);
+    return {
+      sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
+      caseId: caseGap.id,
+      readyForResultEntry: caseGap.readyForResultEntry,
+      currentFingerprint: caseGap.appSourceFingerprintEvidence.currentFingerprint,
+      staleEvidenceCount: caseGap.appSourceFingerprintEvidence.staleEvidenceCount,
+      currentEvidenceCount: caseGap.appSourceFingerprintEvidence.currentEvidenceCount,
+      staleEvidence: caseGap.appSourceFingerprintEvidence.staleEvidence,
+      currentEvidence: caseGap.appSourceFingerprintEvidence.currentEvidence,
+      nextCaptureCommand: caseGap.nextCaptureCommand,
+      notesTemplate: caseGap.notesTemplate,
+      canonicalNotesFile: queueAction.resultEntry.canonicalNotesFile,
+      allCaptureCommands: queueAction.allCaptureCommands,
+      recaptureInstruction:
+        "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry.",
+    };
+  });
+assert.deepEqual(
+  nativeManualHandoffReport.staleAppSourceRecapture,
+  {
+    sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
+    currentFingerprint: manualPlanReport.appSourceFingerprint.value,
+    caseCount: expectedStaleAppSourceRecaptureCases.length,
+    staleEvidenceCount: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+    cases: expectedStaleAppSourceRecaptureCases,
+    instruction:
+      "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
+  },
+  "native manual handoff stale app-source recapture summary must derive from evidence gaps and execution queue",
+);
+assert(
+  nativeManualHandoffReport.staleAppSourceRecapture.cases.every((manualCase) =>
+    [
+      manualCase.caseId,
+      manualCase.readyForResultEntry,
+      manualCase.currentFingerprint,
+      manualCase.nextCaptureCommand,
+      manualCase.canonicalNotesFile,
+      manualCase.notesTemplate,
+      String(manualCase.staleEvidenceCount),
+      ...manualCase.staleEvidence.flatMap((evidence) => [evidence.path, ...evidence.fingerprints]),
+      ...manualCase.currentEvidence.flatMap((evidence) => [evidence.path, ...evidence.fingerprints]),
+      ...manualCase.allCaptureCommands,
+    ].every((value) => nativeManualHandoffMarkdown.includes(value)),
+  ),
+  "native manual handoff markdown must include every stale app-source recapture case, fingerprint, evidence path, and command",
 );
 assert.deepEqual(
   nativeManualHandoffReport.resultEntryChecklist,
