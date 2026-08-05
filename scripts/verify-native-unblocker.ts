@@ -239,7 +239,8 @@ const report = {
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
-        `After a new native target signal, refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
+        "After a new native target signal, run npm run test:native-target-signal to record the lightweight adb/KVM/simulator signal before the full unblocker gate.",
+        `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Then refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
         "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence.",
@@ -349,6 +350,7 @@ const nativeTargetGateMarkdown = [
   "## Verification Commands After A New Signal",
   "",
   formatMarkdownCommands([
+    "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-readiness",
     "npm run test:native-manual-handoff",
@@ -390,6 +392,7 @@ assert(
 );
 assert(
   nativeTargetGateMarkdown.includes(NATIVE_READINESS_REPORT_ARTIFACT) &&
+    nativeTargetGateMarkdown.includes("npm run test:native-target-signal") &&
     nativeTargetGateMarkdown.includes("nativeManualCaseNextSteps.rows[*].nextCaptureCommand") &&
     nativeTargetGateMarkdown.includes("staleAppSourceRecapture.shortcut") &&
     nativeTargetGateMarkdown.includes("STALE_SOURCE_ONLY=1") &&
