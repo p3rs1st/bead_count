@@ -53,6 +53,19 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type StaleSourceOnlyCapture = {
+  gate: "STALE_SOURCE_ONLY=1";
+  source: string;
+  caseIds: string[];
+  caseCount: number;
+  commandCount: number;
+  dryRunCommand: string;
+  executionPreflightCommand: string;
+  interactiveExecutionCommand: string;
+  continuousExecutionCommand: string;
+  rule: string;
+};
+
 type NativeRerunGate = {
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   shouldRepeatBlockedNativeAttempts: boolean;
@@ -430,6 +443,7 @@ const nextActionsReport = readJson<{
       report: string;
       purpose: string;
     };
+    staleSourceOnlyCapture: StaleSourceOnlyCapture;
     candidateInitialization: {
       command: string;
       candidate: string;
@@ -627,6 +641,9 @@ const requiredCommands = [
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
+  "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-session-preflight",
   "npm run test:native-result-draft",
   "npm run test:native-manual-result-entry-checklist",
@@ -694,6 +711,28 @@ assert(
     return true;
   }),
   "runbook must summarize acceptable new native target signals",
+);
+assert(
+  runbook.includes("If only stale App source fingerprint evidence needs recapture") &&
+    runbook.includes("STALE_SOURCE_ONLY=1") &&
+    runbook.includes("stale_app_source_evidence_needs_recapture") &&
+    runbook.includes("does not create completion evidence"),
+  "runbook must explain stale-source-only session capture as a non-completion-evidence aid",
+);
+assert(
+  runbook.includes("STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh") &&
+    runbook.includes(
+      "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
+    runbook.includes(
+      "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    ),
+  "runbook must include stale-source-only session dry-run, preflight, and interactive commands",
+);
+assert(
+  nextActionsReport.recommendedSession.staleSourceOnlyCapture.gate === "STALE_SOURCE_ONLY=1" &&
+    nextActionsReport.recommendedSession.staleSourceOnlyCapture.commandCount > 0,
+  "runbook stale-source-only guidance must mirror an active next-actions shortcut",
 );
 const sessionPreflightIndex = runbook.indexOf("npm run test:native-manual-session-preflight");
 assert(sessionPreflightIndex > -1, "runbook must reference the native/manual session preflight command");
@@ -2018,6 +2057,7 @@ const connectedDeviceRunbookSummary = {
   captureFilterConsistency: nextActionsReport.recommendedSession.captureFilterConsistency,
   captureProvenanceChecklist: nextActionsReport.recommendedSession.captureProvenanceChecklist,
   resultEntryChecklist: nextActionsReport.recommendedSession.resultEntryChecklist,
+  staleSourceOnlyCapture: nextActionsReport.recommendedSession.staleSourceOnlyCapture,
   candidateInitialization: nextActionsReport.recommendedSession.candidateInitialization,
   completionBoundary: nextActionsReport.recommendedSession.resultEntryCompletionBoundary,
   isCompletionEvidence: false,

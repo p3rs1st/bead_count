@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T16:33:34.647Z",
+  "generatedAt": "2026-08-05T16:42:06.636Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "6311ea6b58fde0a866d440e817fff47c275de7c1981082df1d52c4c223bbbf5f"
+      "sha256": "20d17b208196b02ad59465df3960a0b8e63f2fb0ee3239f4443520313f1284f6"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "d94e3dc2cef89747ed34bb80caae2d7675e806b8b664e68ff71e6650181fff05"
+      "sha256": "84f5bbc13dbcdb2825dd4b1078e7f42a3e50ff9341188658ad2df85bddc87427"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -251,6 +251,9 @@
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
+      "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-session-preflight",
       "npm run test:native-result-draft",
       "npm run test:native-manual-result-entry-checklist",
@@ -817,6 +820,26 @@
       "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
       "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+    },
+    "staleSourceOnlyCapture": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "source": "native-manual-execution-queue case readyForResultEntry",
+      "caseIds": [
+        "native-pattern-generated-grid",
+        "native-pattern-downloaded-webp",
+        "native-excel-import",
+        "native-backup-import",
+        "native-export-share-sheets",
+        "native-runtime-responsiveness",
+        "human-visual-review"
+      ],
+      "caseCount": 7,
+      "commandCount": 27,
+      "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
     },
     "candidateInitialization": {
       "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",

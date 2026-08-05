@@ -160,6 +160,14 @@ NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_
 
 The default session helper invocation prints the current plan without running adb commands. Run `npm run test:native-manual-session-preflight` after regenerating the session helper and before the `prepare` phase so missing local APK, fixture inputs, adb binary, clean-state, or stale session inputs fail before device execution starts. After `prepare` refreshes device evidence, fixture staging, and app launch reports for the selected target, rerun `npm run test:native-manual-session-preflight` before capture; that second pass is the device-readiness gate and should report `ready_for_native_manual_capture` before `capture-preflight` or `capture-interactive`. `RUN_NATIVE_SESSION=1` is required before preparation, capture execution, or finalization commands run. `NATIVE_SESSION_PHASE=finalize` requires `MANUAL_NATIVE_RESULTS_PATH`, and `NATIVE_SESSION_PHASE=all` additionally requires `RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1` before continuing from interactive capture into result finalization. The session helper still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows by itself; it only sequences the existing preparation, capture-helper, and result-application guardrails.
 
+If only stale App source fingerprint evidence needs recapture, use the `STALE_SOURCE_ONLY=1` session variants after the same dry-run and preflight gates. This narrows the capture helper to cases whose current `readyForResultEntry` is `stale_app_source_evidence_needs_recapture`; it is still a capture aid only and does not create completion evidence:
+
+```bash
+STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh
+STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+```
+
 The session plan also prints the result-entry checklist command and artifact paths so the tester can review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization. The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence.
 
 ## Finalization Sequence
