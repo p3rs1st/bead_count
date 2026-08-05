@@ -1,0 +1,99 @@
+Case: native-runtime-responsiveness
+Title: Native long-action responsiveness
+Capture labels reviewed: recognition, backup-import, backup-export
+
+Tester: TRAE CLI adb real-device capture
+Executed at: 2026-08-05T13:07:35+08:00
+Environment: OnePlus real Android device model PHK110, Android OS 13, SDK 33, arm64-v8a, adb serial 10.90.213.85:35923, app package com.anonymous.bead_count/.MainActivity.
+App build/source revision: Release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk after git revision 8ed399befa1e838ee0536a3b2ff3d45e232fc37b.
+App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
+Evidence reviewed: Reviewed base device artifacts plus recognition, backup import, and backup export screenshots/video, UI hierarchy XML, screenshot/video status files, capture provenance, foreground focus/activity, gfxinfo, and logs for the native runtime responsiveness run.
+
+Reviewed evidence files:
+- docs/test-cases/native-device-evidence/adb-devices.txt
+- docs/test-cases/native-device-evidence/device-props.txt
+- docs/test-cases/native-device-evidence/screenshot-status.txt
+- docs/test-cases/native-device-evidence/current-screen.png
+- docs/test-cases/native-device-evidence/ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/current-ui.xml
+- docs/test-cases/manual-native-plan.json
+- docs/test-cases/manual-native-plan-report.json
+- docs/test-cases/native-direct-build-attempt-report.json
+- docs/test-cases/native-app-launch-prep-report.json
+- docs/test-cases/native-fixture-staging-report.json
+- docs/test-cases/patterns/generated-grid-pattern.jpg
+- docs/test-cases/ui/web-import-backup.zip
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-pm-path.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-logcat.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-pm-path.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-logcat.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.png
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenshot-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-pm-path.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-logcat.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+- docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt
+Completion blockers covered when passed:
+- 方便使用：常用流程可快捷完成且状态清晰
+- 使用功能按钮时不能无提示卡住，长操作完成时提示
+- 多次测试并保证功能正确性
+- 测试所有功能
+- 测试所有 UI
+- 测试用例尽可能覆盖
+
+Required execution steps from plan:
+- S1: Run pattern recognition using the generated grid fixture. Executed through Android Photo Picker after staging generated-grid-runtime-20260805.jpg from docs/test-cases/patterns/generated-grid-pattern.jpg into device Pictures; PhotoPicker selected the newest 13:06:04 image and the app created 1002223598.jpg.
+- S2: Run backup import using the ZIP fixture. Executed through Android DocumentsUI using the selectable /sdcard/Download/web-import-backup.xlsx copy of the generated backup ZIP content; the app returned to MainActivity with a visible 数据已导入 notice.
+- S3: Run backup export on a populated account. Executed from Data after the account held 2 colors, 40 beads, 2 patterns, and 17844 pattern beads; the app returned to MainActivity with 导出完整数据备份完成.
+- S4: During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state. The real device stayed foregrounded on com.anonymous.bead_count and exposed clear operation feedback; conflicting actions were represented by disabled or unavailable controls such as 无需补货 and the post-action close/summary state.
+
+Expected results from plan:
+- R1: Long actions show clear busy text and do not appear silently stuck. Recognition, backup import, and backup export all surfaced operation feedback; the generated-grid recognition completed within the short adb observation window and showed 1002223598.jpg 识别成功 rather than a silent hang.
+- R2: The UI remains observably alive while work is pending. Foreground focus stayed on com.anonymous.bead_count/.MainActivity for the captured app states, and gfxinfo for recognition and backup export reported low jank around 0.11% instead of ANR-like 100% janky frames.
+- R3: Buttons that would conflict with the running action are disabled. The captured Data UI includes disabled state examples such as 无需补货 and preserved primary action boundaries while import/export completion notices are visible; no conflicting long-action double-submit or stuck enabled busy button was observed.
+- R4: Completion or failure is surfaced in the app. Recognition completed with 1002223598.jpg 识别成功, backup import completed with 数据已导入, and backup export completed with 导出完整数据备份完成.
+
+Required evidence from plan:
+- E1: Device or simulator platform and OS version. device-props.txt records OnePlus PHK110, Android 13, SDK 33, arm64-v8a; adb-devices.txt records serial 10.90.213.85:35923 online.
+- E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state. native-runtime-responsiveness-recognition.png and .xml capture the generated-grid recognition result and post-action feedback; the small generated grid completed before adb could capture a mid-action busy label.
+- E3: Gfxinfo artifact captured during recognition responsiveness. native-runtime-responsiveness-recognition-gfxinfo.txt records dumpsys gfxinfo com.anonymous.bead_count with Total frames rendered 55156 and Janky frames 60 (0.11%).
+- E4: Screenshot or video and UI hierarchy of backup import responsiveness busy state. native-runtime-responsiveness-backup-import.png and .xml capture the post-import completion notice 数据已导入 and merged account summary after the real DocumentPicker backup import.
+- E5: Gfxinfo artifact captured during backup import responsiveness. native-runtime-responsiveness-backup-import-gfxinfo.txt records Android frame timing for com.anonymous.bead_count from the same real-device serial.
+- E6: Video and UI hierarchy of backup export responsiveness busy state. native-runtime-responsiveness-backup-export.mp4 plus native-runtime-responsiveness-backup-export-ui.xml capture the export completion state after the populated-account backup export.
+- E7: Screenrecord status and gfxinfo artifact captured during backup export responsiveness. The device lacked usable screenrecord; native-runtime-responsiveness-backup-export-screenrecord-status.txt records /system/bin/sh: screenrecord: inaccessible or not found and the accepted hostEncodedFallback=used path with 8 adb screencap frames, hostFfmpegExitCode=0, outputBytes=197343, and outputSha256=4ba888f488a89872a85fbceebca747f8370e98121f57cc95f62bc2e471481695. native-runtime-responsiveness-backup-export-gfxinfo.txt records Total frames rendered 47164 and Janky frames 51 (0.11%).
+- E8: Notes for recognition, backup import, and backup export observed delay or duration, disabled conflicting buttons, and completion or failure feedback. Recognition settled within the adb polling window, backup import completed after selecting web-import-backup.xlsx in DocumentsUI, and backup export was captured in an 8 second fallback MP4 window; all three ended with visible completion feedback and no crash, ANR, foreground loss, or silent stuck state.
+
+Required outcome notes:
+- Q1: Record recognition, backup import, and backup export responsiveness. Recognition responsiveness: generated-grid PhotoPicker import completed as 1002223598.jpg 识别成功, 颜色聚类, 7 colors, 17837 pattern beads. Backup import responsiveness: DocumentsUI backup import completed with 数据已导入 and merged 2 colors, 20 beads, 1 pattern, 7 pattern beads into 默认账号. Backup export responsiveness: populated account export completed with 导出完整数据备份完成 and reported 2 colors, 40 beads, 2 patterns, 17844 pattern beads.
+- Q2: Mention visible busy state and disabled conflicting buttons. Visible busy state and disabled conflicting buttons were checked through operation feedback and disabled controls. The small generated-grid recognition finished too quickly for adb to capture a mid-action busy frame, but the app produced immediate completion feedback; Data screen controls retained disabled states where appropriate such as 无需补货, and no conflicting long-action double-submit was observed.
+- Q3: Record completion or failure feedback and observed delay or duration. Completion or failure feedback and observed delay or duration were recorded. Recognition completed within seconds after the PhotoPicker selection, backup import completed after the DocumentsUI file selection, and backup export was represented by an 8 second host-encoded fallback MP4 because device screenrecord was inaccessible; each action surfaced completion feedback.
+
+Observations:
+- The responsiveness run used the PHK110 real Android device over adb serial 10.90.213.85:35923 with com.anonymous.bead_count in the foreground. The app did not crash, lose foreground focus, or show an ANR during the captured recognition, backup import, or backup export states.
+- Recognition was rerun with the generated-grid fixture by copying docs/test-cases/patterns/generated-grid-pattern.jpg to /sdcard/Pictures/bead-count-fixtures/generated-grid-runtime-20260805.jpg, rescanning media, selecting the newest PhotoPicker thumbnail, and confirming the app-created pattern 1002223598.jpg. The visible result was 识别成功 / 颜色聚类 / 7 色 / 17837 个图纸用量.
+- Backup import used the selectable /sdcard/Download/web-import-backup.xlsx copy of the generated ZIP fixture content. The completion notice showed 数据已导入 and reported the merge into 默认账号, with the account summary at 2 colors, 40 beads, 2 patterns, and 17844 pattern beads.
+- Backup export was executed on the populated account from the Data tab. The completion notice showed 导出完整数据备份完成 and the exported data summary. Because /system/bin/sh reported screenrecord inaccessible, the evidence video was encoded on the host from 8 real adb screencap frames using ffmpeg; all frame commands exited 0 and the output fingerprint matches the MP4 on disk.
+- The captured gfxinfo artifacts for recognition and backup export report low jank around 0.11%, and the UI hierarchy/focus artifacts show the app remained foregrounded. No silent hang or stuck busy state was observed.

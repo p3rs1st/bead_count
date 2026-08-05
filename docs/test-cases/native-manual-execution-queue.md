@@ -10,8 +10,8 @@ Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
-Capture manifest ready commands: 24/31
-Capture manifest missing artifacts: 52
+Capture manifest ready commands: 27/31
+Capture manifest missing artifacts: 28
 Native rerun gate: native_target_signal_available
 Repeat blocked native attempts: true
 Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
@@ -345,15 +345,15 @@ Acceptable new native target signals:
    - Missing R prompts: 4
    - Missing Q prompts: 3
    - First missing capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
-   - Capture manifest: 0/3 ready, 24 missing artifacts
+   - Capture manifest: 3/3 ready, 0 missing artifacts
    - Capture commands:
      - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
      - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
      - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
    - Capture artifact status:
-     - recognition: missing (8 missing artifacts)
-     - backup-import: missing (8 missing artifacts)
-     - backup-export: missing (8 missing artifacts)
+     - recognition: ready (0 missing artifacts)
+     - backup-import: ready (0 missing artifacts)
+     - backup-export: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -1290,7 +1290,7 @@ Each capture command below lists the evidence files the helper should create. Us
 
 - Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
   - Label: recognition
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
@@ -1300,18 +1300,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
   - Label: backup-import
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
@@ -1321,18 +1313,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
   - Label: backup-export
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
@@ -1342,15 +1326,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+  - Missing artifacts: none
 
 ### native-zoom-gesture
 
@@ -1831,8 +1807,8 @@ Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 e408708c3031342f6a135612c8e03d8f852aa9883984ad42ce7532c840c1b8e1)
 Missing evidence: 25
-Capture manifest ready: 0/3
-Capture manifest missing artifacts: 24
+Capture manifest ready: 3/3
+Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`

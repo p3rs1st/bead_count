@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
@@ -194,6 +194,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const FFMPEG = "/opt/tiger/ss_bin/ffmpeg";
 const PACKAGE_NAME = "com.anonymous.bead_count";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const sourceSnapshotPaths = [
@@ -651,6 +652,48 @@ const runToFile = (command: string, args: string[], outputPath: string, timeout 
   }
 };
 
+const captureHostEncodedVideoFallback = (
+  selectedSerial: string,
+  artifactStem: string,
+  videoPath: string,
+  captureVideoSeconds: number,
+) => {
+  const fallbackDir = path.join("/tmp", `bead-count-native-video-${process.pid}-${artifactStem}`);
+  rmSync(fallbackDir, { recursive: true, force: true });
+  mkdirSync(fallbackDir, { recursive: true });
+  const frameCount = Math.max(2, Math.min(captureVideoSeconds, 8));
+  const frameResults: Array<{ framePath: string; result: RunResult }> = [];
+  for (let index = 0; index < frameCount; index += 1) {
+    const framePath = path.join(fallbackDir, `frame-${String(index + 1).padStart(3, "0")}.png`);
+    const result = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], framePath, 10000);
+    frameResults.push({ framePath, result });
+    if (index < frameCount - 1) {
+      spawnSync("sleep", ["1"], { cwd: process.cwd(), encoding: "utf8" });
+    }
+  }
+  const ffmpegCommand = existsSync(FFMPEG) ? FFMPEG : "ffmpeg";
+  const ffmpegResult = runCommand(
+    ffmpegCommand,
+    [
+      "-y",
+      "-framerate",
+      "1",
+      "-i",
+      path.join(fallbackDir, "frame-%03d.png"),
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-vf",
+      "scale=trunc(iw/2)*2:trunc(ih/2)*2",
+      videoPath,
+    ],
+    30000,
+  );
+  rmSync(fallbackDir, { recursive: true, force: true });
+  return { frameCount, frameResults, ffmpegResult };
+};
+
 const fileFingerprintLines = (relativePath: string) => {
   const absolutePath = path.join(process.cwd(), relativePath);
   if (!existsSync(absolutePath)) {
@@ -1058,6 +1101,11 @@ if (!selectedCaseId) {
             stdoutTail: [],
             stderrTail: ["Skipped because screenrecord did not exit successfully."],
           };
+    const shouldUseHostEncodedFallback =
+      !existsSync(videoPath) || statSync(videoPath).size === 0 || pullResult.exitCode !== 0;
+    const hostEncodedFallback = shouldUseHostEncodedFallback
+      ? captureHostEncodedVideoFallback(selectedSerial, artifactStem, videoPath, captureVideoSeconds)
+      : null;
     video = videoArtifact(videoRelativePath);
     videoArtifactPath = videoRelativePath;
     videoStatusArtifact = writeCommand(
@@ -1067,6 +1115,22 @@ if (!selectedCaseId) {
         `$ ${pullResult.command}`,
         `pullExitCode=${pullResult.exitCode ?? "null"}`,
         `pullSignal=${pullResult.signal ?? "null"}`,
+        ...(hostEncodedFallback
+          ? [
+              "hostEncodedFallback=used",
+              `hostEncodedFallbackFrameCount=${hostEncodedFallback.frameCount}`,
+              ...hostEncodedFallback.frameResults.flatMap(({ framePath, result }, index) => [
+                `$ ${result.command}`,
+                `frameIndex=${index + 1}`,
+                `framePath=${framePath}`,
+                `frameExitCode=${result.exitCode ?? "null"}`,
+                `frameSignal=${result.signal ?? "null"}`,
+              ]),
+              `$ ${hostEncodedFallback.ffmpegResult.command}`,
+              `hostFfmpegExitCode=${hostEncodedFallback.ffmpegResult.exitCode ?? "null"}`,
+              `hostFfmpegSignal=${hostEncodedFallback.ffmpegResult.signal ?? "null"}`,
+            ]
+          : ["hostEncodedFallback=not_used"]),
         ...fileFingerprintLines(videoRelativePath),
         "",
         "pull stdout:",
@@ -1074,6 +1138,16 @@ if (!selectedCaseId) {
         "",
         "pull stderr:",
         pullResult.stderr.trim(),
+        ...(hostEncodedFallback
+          ? [
+              "",
+              "fallback ffmpeg stdout:",
+              hostEncodedFallback.ffmpegResult.stdout.trim(),
+              "",
+              "fallback ffmpeg stderr:",
+              hostEncodedFallback.ffmpegResult.stderr.trim(),
+            ]
+          : []),
       ],
     );
   }

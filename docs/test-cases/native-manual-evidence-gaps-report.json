@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:49:25.424Z",
+  "generatedAt": "2026-08-05T05:11:31.084Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d4a46dce9e1c0c55f106e57bdced16777663bb7788a8b78e80761fccc0a3a981"
+      "sha256": "03f975f1155b9371c21aed7ad692b1cb4a92682800b48c74a8dd6be2263c33b1"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a74a6080aa295badca1471781734ced958f18e6f04a2bc31bd398cc938ba37c5"
+      "sha256": "737f6e8599ebfbf3a7e98c0061b7933dd53c75111fa8d5b3b5474d2bcff1e714"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -83,8 +83,8 @@
   "caseCount": 8,
   "totals": {
     "draftEvidence": 278,
-    "presentEvidence": 224,
-    "missingEvidence": 54,
+    "presentEvidence": 249,
+    "missingEvidence": 29,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -1979,8 +1979,8 @@
       "title": "Native long-action responsiveness",
       "requiredEvidenceCount": 8,
       "draftEvidenceCount": 31,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 25,
+      "presentEvidenceCount": 31,
+      "missingEvidenceCount": 0,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -2011,116 +2011,173 @@
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
           "bytes": 21311
-        }
-      ],
-      "missingEvidence": [
+        },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 378024
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 359
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2777
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 26214
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 916
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
-          "kind": "performance"
+          "kind": "performance",
+          "bytes": 3159
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 361975
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 361
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2797
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 23283
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 926
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt",
-          "kind": "performance"
+          "kind": "performance",
+          "bytes": 3151
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
-          "kind": "video"
+          "kind": "video",
+          "bytes": 197343
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 7630
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 3015
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 23200
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 926
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt",
-          "kind": "performance"
+          "kind": "performance",
+          "bytes": 3151
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
-          "kind": "notes"
+          "kind": "notes",
+          "bytes": 13191
         }
       ],
+      "missingEvidence": [],
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
-        "evidenceWithFingerprintCount": 0,
-        "currentEvidenceCount": 0,
+        "evidenceWithFingerprintCount": 4,
+        "currentEvidenceCount": 4,
         "staleEvidenceCount": 0,
-        "currentEvidence": [],
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          }
+        ],
         "staleEvidence": []
       },
       "missingRequiredEvidence": [
@@ -2210,7 +2267,7 @@
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-zoom-gesture",

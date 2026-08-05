@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T04:50:06.768Z",
+  "generatedAt": "2026-08-05T05:11:30.931Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -638,8 +638,7 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
@@ -649,7 +648,8 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -664,8 +664,7 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
@@ -675,7 +674,8 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -690,8 +690,7 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
@@ -701,7 +700,8 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       }
     ],
     "native-zoom-gesture": [
@@ -879,11 +879,11 @@
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 24,
-    "notReadyCommandCount": 7,
+    "readyCommandCount": 27,
+    "notReadyCommandCount": 4,
     "expectedArtifactCount": 220,
-    "presentArtifactCount": 168,
-    "missingArtifactCount": 52,
+    "presentArtifactCount": 192,
+    "missingArtifactCount": 28,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -2546,8 +2546,7 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
@@ -2557,7 +2556,8 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -2572,8 +2572,7 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
@@ -2583,7 +2582,8 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -2598,8 +2598,7 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
@@ -2609,17 +2608,18 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 3,
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 24,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 24,
-        "allCommandsReady": false
+        "presentArtifactCount": 24,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
@@ -3217,7 +3217,7 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2008,
+    "lineCount": 1984,
     "caseCount": 8,
     "missingEvidence": 54,
     "missingRequiredEvidence": 54,
@@ -3225,8 +3225,8 @@
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 24,
-    "captureManifestMissingArtifactCount": 52
+    "captureManifestReadyCommandCount": 27,
+    "captureManifestMissingArtifactCount": 28
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -5109,8 +5109,7 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
@@ -5120,7 +5119,8 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -5135,8 +5135,7 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
@@ -5146,7 +5145,8 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -5161,8 +5161,7 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
@@ -5172,17 +5171,18 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 3,
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 24,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 24,
-        "allCommandsReady": false
+        "presentArtifactCount": 24,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",

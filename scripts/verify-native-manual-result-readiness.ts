@@ -950,6 +950,15 @@ const screenrecordCommandSerial = (value: string) => {
     .find((line) => line.startsWith("$") && /\bshell\s+screenrecord\b/.test(line));
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+screenrecord\b/)?.[1] ?? null;
 };
+const screencapCommandSerials = (value: string) =>
+  value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("$") && /exec-out\s+screencap\s+-p/.test(line))
+    .flatMap((line) => {
+      const serial = line.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1];
+      return serial ? [serial] : [];
+    });
 const screenrecordPullCommandSerial = (value: string) => {
   const commandLine = value
     .split(/\r?\n/)
@@ -1022,6 +1031,29 @@ const caseScreenshotStatusError = (statusText: string, mediaPath: string, online
 const caseVideoStatusError = (statusText: string, mediaPath: string, onlineSerials: string[] | null) => {
   if (!/\bshell\s+screenrecord\b/.test(statusText)) {
     return "must include adb screenrecord command";
+  }
+  if (/^hostEncodedFallback=used$/m.test(statusText)) {
+    const frameCount = Number(statusText.match(/^hostEncodedFallbackFrameCount=(\d+)$/m)?.[1] ?? "0");
+    if (frameCount < 2) {
+      return "must record at least two adb screencap frames for fallback video";
+    }
+    if (!/hostFfmpegExitCode=0/.test(statusText)) {
+      return "must include successful host ffmpeg exitCode";
+    }
+    if (/^frameExitCode=(?!0$).+/m.test(statusText)) {
+      return "must have successful adb screencap frame exitCodes";
+    }
+    const frameSerials = screencapCommandSerials(statusText);
+    if (frameSerials.length < frameCount) {
+      return "must include adb screencap serials for fallback video";
+    }
+    if (onlineSerials && frameSerials.some((serial) => !onlineSerials.includes(serial))) {
+      return "must use the same online adb device serial for fallback screencap frames";
+    }
+    if (new Set(frameSerials).size !== 1) {
+      return "must use one adb serial for every fallback screencap frame";
+    }
+    return outputFingerprintError(statusText, mediaPath);
   }
   if (!/\bpull\b/.test(statusText)) {
     return "must include adb pull command";

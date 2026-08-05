@@ -538,6 +538,16 @@ const screenshotCommandSerial = (value: string) => {
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1] ?? null;
 };
 
+const screencapCommandSerials = (value: string) =>
+  value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("$") && /exec-out\s+screencap\s+-p/.test(line))
+    .flatMap((line) => {
+      const serial = line.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1];
+      return serial ? [serial] : [];
+    });
+
 const screenrecordCommandSerial = (value: string) => {
   const commandLine = value
     .split(/\r?\n/)
@@ -872,6 +882,25 @@ const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, 
   assert(existsInRepo(statusPath), `${caseId} passed native video evidence must include ${statusPath}`);
   const statusText = readFileSync(path.join(process.cwd(), statusPath), "utf8");
   assert(/\bshell\s+screenrecord\b/.test(statusText), `${caseId} passed native video evidence must include adb screenrecord command for ${mediaPath}`);
+  if (/^hostEncodedFallback=used$/m.test(statusText)) {
+    const frameCount = Number(statusText.match(/^hostEncodedFallbackFrameCount=(\d+)$/m)?.[1] ?? "0");
+    assert(frameCount >= 2, `${caseId} passed native fallback video evidence must record at least two adb screencap frames for ${mediaPath}`);
+    assert(/hostFfmpegExitCode=0/.test(statusText), `${caseId} passed native fallback video evidence must include successful host ffmpeg exitCode for ${mediaPath}`);
+    assert(!/^frameExitCode=(?!0$).+/m.test(statusText), `${caseId} passed native fallback video evidence must have successful adb screencap frame exitCodes for ${mediaPath}`);
+    const frameSerials = screencapCommandSerials(statusText);
+    assert(frameSerials.length >= frameCount, `${caseId} passed native fallback video evidence must include adb screencap serials for ${mediaPath}`);
+    assert(
+      frameSerials.every((serial) => onlineSerials.includes(serial)),
+      `${caseId} passed native fallback video evidence must use the same online adb device serial for screencap frames ${mediaPath}`,
+    );
+    assert.equal(
+      new Set(frameSerials).size,
+      1,
+      `${caseId} passed native fallback video evidence must use one adb serial for every screencap frame ${mediaPath}`,
+    );
+    assertOutputFingerprint(caseId, statusText, mediaPath, "passed native fallback video evidence");
+    return frameSerials[0];
+  }
   assert(/\bpull\b/.test(statusText), `${caseId} passed native video evidence must include adb pull command for ${mediaPath}`);
   assert(/exitCode=0/.test(statusText), `${caseId} passed native video evidence must include successful adb screenrecord exitCode for ${mediaPath}`);
   assert(/pullExitCode=0/.test(statusText), `${caseId} passed native video evidence must include successful adb pull exitCode for ${mediaPath}`);

@@ -1,0 +1,63 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35923 shell dumpsys gfxinfo com.anonymous.bead_count
+exitCode=0
+signal=null
+
+stdout:
+Applications Graphics Acceleration Info:
+Uptime: 437460824 Realtime: 437460824
+
+** Graphics info for pid 15133 [com.anonymous.bead_count] **
+
+Stats since: 435612900669137ns
+Total frames rendered: 55156
+Janky frames: 60 (0.11%)
+Janky frames (legacy): 408 (0.74%)
+50th percentile: 6ms
+90th percentile: 7ms
+95th percentile: 7ms
+99th percentile: 8ms
+Number Missed Vsync: 22
+Number High input latency: 75261
+Number Slow UI thread: 44
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 35
+Number Frame deadline missed: 60
+Number Frame deadline missed (legacy): 30
+HISTOGRAM: 5ms=3673 6ms=33357 7ms=16519 8ms=1351 9ms=45 10ms=9 11ms=5 12ms=4 13ms=11 14ms=23 15ms=63 16ms=50 17ms=2 18ms=1 19ms=2 20ms=2 21ms=0 22ms=5 23ms=1 24ms=2 25ms=3 26ms=1 27ms=0 28ms=1 29ms=3 30ms=1 31ms=1 32ms=2 34ms=4 36ms=0 38ms=4 40ms=2 42ms=2 44ms=1 46ms=2 48ms=1 53ms=1 57ms=1 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=1 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 2ms
+90th gpu percentile: 3ms
+95th gpu percentile: 3ms
+99th gpu percentile: 4ms
+GPU HISTOGRAM: 1ms=1759 2ms=46658 3ms=5468 4ms=1056 5ms=53 6ms=27 7ms=31 8ms=44 9ms=34 10ms=19 11ms=7 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+
+Pipeline=Skia (OpenGL)
+CPU Caches:
+  Glyph Cache: 946.36 KB (1 entry)
+  Glyph Count: 198
+Total CPU memory usage:
+  969076 bytes, 946.36 KB (0.00 bytes is purgeable)
+GPU Caches:
+  Other:
+    Other: 25.56 KB (1 entry)
+  Image:
+    Texture: 867.73 KB (6 entries)
+  Scratch:
+    Texture: 2.02 MB (2 entries)
+    Buffer Object: 48.00 KB (1 entry)
+Total GPU memory usage:
+  3080636 bytes, 2.94 MB (378.86 KB is purgeable)
+
+Profile data in ms:
+
+	com.anonymous.bead_count/com.anonymous.bead_count.MainActivity/android.view.ViewRootImpl@f49697b (visibility=0)
+View hierarchy:
+
+  com.anonymous.bead_count/com.anonymous.bead_count.MainActivity/android.view.ViewRootImpl@f49697b
+  128 views, 298.66 kB of render nodes
+
+
+Total ViewRootImpl   : 1
+Total attached Views : 128
+Total RenderNode     : 298.66 kB (used) / 958.09 kB (capacity)
+
+stderr:

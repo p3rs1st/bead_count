@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T04:07:22.206Z",
+  "generatedAt": "2026-08-05T05:11:45.610Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "ce4dbb8698d9c8260f1beaa525390bdd7c1ee39e6adf2f9b695a07020caba370"
+      "sha256": "5d405c5c7f40591a214aad003719980c424cb19a96bcaa626b1817a4f27e7b4f"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "8216a4b4fdea805f4ef5ba7966b6f6c9b7b2b9db8ab8d23bbdb070735b98f285"
+      "sha256": "5681b20ba549edcb789cada31bb8ea0d644dac0cae04a9ba4ac4ccec4ae381b6"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "574326ed8870b6186cc0ffddd9147bbdab5aaea9398b29b3cf46106e5e68a642"
+      "sha256": "34c159a37df60d87c502c5db21e14c95e06e9d6031f318bd49c36be089fcefef"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "058635486aced955532363571e2051a31799b8abaeaed7e1ea4562ae416d6039"
+      "sha256": "7905e971e7d3cd8676f0f8fc3818a9b877b9758f738e93303ee3338ed0b3a96d"
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
@@ -43,7 +43,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "20be09e492c83ec14daca93ca7c9a0bba30969e98b882be0ff870c1402828fed"
+      "sha256": "f02e093143576e4e919acb5ab2b8679a4f728fa70db494bd7c276d912654700d"
     }
   ],
   "passed": true,
@@ -89,81 +89,22 @@
   "queue": {
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
-    "missingEvidence": 83,
+    "missingEvidence": 54,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "nextActionCount": 8,
-    "captureManifestReadyCommandCount": 20,
-    "captureManifestNotReadyCommandCount": 11,
+    "captureManifestReadyCommandCount": 27,
+    "captureManifestNotReadyCommandCount": 4,
     "captureManifestExpectedArtifactCount": 220,
-    "captureManifestPresentArtifactCount": 140,
-    "captureManifestMissingArtifactCount": 80,
+    "captureManifestPresentArtifactCount": 192,
+    "captureManifestMissingArtifactCount": 28,
     "queueCaptureManifestComplete": false,
     "currentCaptureArtifactCount": 220,
-    "currentMissingCaptureArtifactCount": 87,
+    "currentMissingCaptureArtifactCount": 28,
     "currentMissingCaptureArtifacts": [
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
-      "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
-      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt",
       "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png",
       "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt",
       "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
@@ -196,15 +137,6 @@
     "queueCurrentCaptureArtifactsComplete": false,
     "queueEvidenceComplete": false,
     "blockedCases": [
-      {
-        "id": "native-export-share-sheets",
-        "missingEvidenceCount": 29,
-        "missingRequiredEvidenceCount": 6,
-        "missingRequiredStepCount": 5,
-        "missingExpectedResultCount": 3,
-        "missingRequiredOutcomeNoteCount": 5,
-        "readyForResultEntry": "missing_evidence_files"
-      },
       {
         "id": "native-runtime-responsiveness",
         "missingEvidenceCount": 25,

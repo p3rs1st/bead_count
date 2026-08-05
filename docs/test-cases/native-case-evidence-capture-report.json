@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T04:48:05.504Z",
+  "generatedAt": "2026-08-05T05:07:30.043Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "a812a1fa671ecaff419d3ad3f93ae75d48790c09a2ced2f9e831c48cc8ab24f6"
+      "sha256": "a2642713e11a5e16136467316b4195f6f256c36a3d748fdc339c6dcc7f635a5f"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -72,8 +72,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-export-share-sheets",
-  "captureLabel": "completion",
+  "selectedCaseId": "native-runtime-responsiveness",
+  "captureLabel": "recognition",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -104,8 +104,8 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "focusArtifacts": [
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
-      "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt"
+      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
+      "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt"
     ]
   },
   "commandExamples": {
@@ -179,46 +179,46 @@
   },
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-    "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
-    "packagePath": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-pm-path.txt",
-    "currentFocus": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
-    "topActivity": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
-    "logcat": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-logcat.txt",
-    "screenshotStatus": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
-    "screenshot": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
-    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt",
-    "uiHierarchy": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
-    "performance": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-gfxinfo.txt",
-    "captureProvenance": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
+    "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
   "status": "captured",
   "screenshot": {
-    "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
+    "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
     "present": true,
-    "bytes": 352224,
+    "bytes": 378024,
     "validPng": true,
     "width": 1240,
     "height": 2772
   },
   "uiHierarchy": {
-    "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
+    "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
     "present": true,
-    "bytes": 27669,
+    "bytes": 26214,
     "validXml": true,
-    "nodeCount": 78,
-    "textLikeAttributeCount": 69
+    "nodeCount": 73,
+    "textLikeAttributeCount": 66
   },
   "performance": {
-    "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-gfxinfo.txt",
+    "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
     "present": true,
-    "bytes": 3150,
+    "bytes": 3159,
     "nonblank": true
   },
   "assessment": {
     "captureReady": true,
     "result": "native_case_evidence_captured_manual_result_still_required",
-    "reason": "Captured current-device evidence for native-export-share-sheets. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
+    "reason": "Captured current-device evidence for native-runtime-responsiveness. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
   }
 }
