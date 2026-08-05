@@ -1,0 +1,20 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-backup-import-incompatible-version-ui.xml
+exitCode=0
+signal=null
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 pull /sdcard/Download/bead-count-test-fixtures/native-backup-import-incompatible-version-ui.xml docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
+pullExitCode=0
+pullSignal=null
+outputBytes=23116
+outputSha256=bf46d6218cdeb2ad32f4731c8cc861501546470cb512682e84ef39403bf772dc
+
+pull stdout:
+
+
+pull stderr:
+/sdcard/Download/bead-count-test-fixtures/native-backup-import-incompatible-version-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (23116 bytes in 0.117s)
+
+stdout:
+UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-backup-import-incompatible-version-ui.xml
+
+stderr:
+
