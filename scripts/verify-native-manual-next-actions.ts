@@ -218,6 +218,7 @@ const assertions = [
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
   "capture provenance checklist is surfaced in the recommended session entrypoint",
   "phase-gated native/manual session helper commands are exposed for connected-device execution",
+  "next recommended capture summary is surfaced in the recommended session entrypoint",
   "result-entry checklist command and artifacts are surfaced before guarded finalization",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
   "default completed result candidate and temporary result artifacts remain absent",
@@ -614,6 +615,36 @@ const cases = queueReport.nextActions.map((action) => {
     applyCommand: action.resultEntry.applyCommand,
   };
 });
+assert(cases.length > 0, "next action report requires at least one native/manual capture case");
+const firstCaptureCase = cases[0];
+const fillCaptureFilterCommand = (command: string, caseId: string, label: string) =>
+  command.replace("<case-id>", caseId).replace("<label>", label);
+const nextRecommendedCapture = {
+  caseId: firstCaptureCase.id,
+  captureLabel: firstCaptureCase.nextCaptureLabel,
+  nextCaptureCommand: firstCaptureCase.nextCaptureCommand,
+  filteredDryRunCommand: fillCaptureFilterCommand(
+    captureFilterConsistency.dryRunCommand,
+    firstCaptureCase.id,
+    firstCaptureCase.nextCaptureLabel,
+  ),
+  filteredPreflightCommand: fillCaptureFilterCommand(
+    captureFilterConsistency.executionPreflightCommand,
+    firstCaptureCase.id,
+    firstCaptureCase.nextCaptureLabel,
+  ),
+  filteredInteractiveCommand: fillCaptureFilterCommand(
+    captureFilterConsistency.interactiveExecutionCommand,
+    firstCaptureCase.id,
+    firstCaptureCase.nextCaptureLabel,
+  ),
+  notesTemplate: firstCaptureCase.notesTemplate,
+  canonicalNotesFile: firstCaptureCase.canonicalNotesFile,
+  suggestedCandidateFile: cleanStateReport.defaultCandidate.path,
+  readyForResultEntry: firstCaptureCase.readyForResultEntry,
+  candidateCheckStatus: firstCaptureCase.candidateCheckStatus,
+  candidateCheckBlockedReason: firstCaptureCase.candidateCheckBlockedReason,
+} as const;
 
 const recommendedSequence = [
   {
@@ -709,6 +740,7 @@ const recommendedSession = {
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",
   captureFilterConsistency,
+  nextRecommendedCapture,
   staleSourceOnlyCapture,
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,

@@ -65,6 +65,20 @@ type NextActionsReport = {
       continuousExecutionCommand: string;
       rule: string;
     };
+    nextRecommendedCapture: {
+      caseId: string;
+      captureLabel: string;
+      nextCaptureCommand: string;
+      filteredDryRunCommand: string;
+      filteredPreflightCommand: string;
+      filteredInteractiveCommand: string;
+      notesTemplate: string;
+      canonicalNotesFile: string;
+      suggestedCandidateFile: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateCheckBlockedReason: string;
+    };
     captureProvenanceChecklist: string[];
     resultEntryChecklist: {
       command: string;
@@ -610,6 +624,11 @@ assert.deepEqual(
     candidateCheckBlockedReason: firstCaptureCase.candidateCheckBlockedReason,
   },
   "session preflight requires the session script next recommended capture summary to mirror next-actions",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.nextRecommendedCapture,
+  sessionScriptReport.script.nextRecommendedCapture,
+  "session preflight requires next-actions and the generated session script to share the same next recommended capture summary",
 );
 assert(
   sessionScriptReport.script.nextRecommendedCapture.filteredDryRunCommand.includes("CAPTURE_CASE_ID=") &&

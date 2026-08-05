@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T22:19:39.561Z",
+  "generatedAt": "2026-08-05T22:35:48.470Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "e52c395705b3d03ede934554f53bd1892c3c8aeacbd00096f5f7f154ddde0395"
+      "sha256": "07bc90124d893035c195fae7d121c7e2e56d61219702daf1ad3bf11c5296eb6e"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,31 +23,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "d712ea377ff8d5e0d7231f767cfbc1f13674801892ecac70b520136432e01f42"
+      "sha256": "e664554c50218fe56510c62e06f6a3dce2803c9b3240116c1fc847a1fba5394c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "746d7de18c92fcd6a249cd7f49afb33da1ba71f5b6aa4cc467b67fcba30b0d91"
+      "sha256": "80295b71c90b758d7c0455c56e65187d7707bb43ec474d4b9e41e173d1d9bef8"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "99dd2d2acef2233bbc8ee54973b55721d09df8242c9c8e2ec579993d3901c4ec"
+      "sha256": "5759b447017955bab37a7044898f161a7df371c2d9584b363e6e3c37b2db35b0"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "a885ca44db63d519573075c7700da106ced6fbd38d76de8bbe9b1ca1a196ebb7"
+      "sha256": "9f579dd61a3861059daa0fd647de9acefb0377d224cfff601175461bdaa2ff4c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "db809fb171dfa18f00312be0fa864e649db7387b0a58a23dc2272af472075430"
+      "sha256": "ee37d1c7ad3176337f559fa32634b7d8e7fa1a28dba8b3fd852f572c004ebb7f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "2ebfa960c6e0ae7e157f60ae68e580435d076ce7be4627bc4f9ddbf4804a340c"
+      "sha256": "1db3262eac7184af262e71a09911e1aadea595d91e7092904f3f76e1f57d85f7"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "113d12f3374a38ee646ced4a8322d9312ee42d0a0b08cf4816405ccde99d35e5"
+      "sha256": "202f2c7410ff41f39efe06f7a2bdccd0a1c848b66e4a03f1bd868ec37a485f3b"
     }
   ],
   "manualPlanReport": {
@@ -182,6 +182,20 @@
       "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+    },
+    "nextRecommendedCapture": {
+      "caseId": "native-pattern-generated-grid",
+      "captureLabel": "busy",
+      "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "filteredDryRunCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy bash docs/test-cases/native-manual-capture-commands.sh",
+      "filteredPreflightCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-pattern-generated-grid CAPTURE_LABEL_FILTER=busy RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+      "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "candidateCheckStatus": "blocked_missing_evidence_files",
+      "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed."
     },
     "staleSourceOnlyCapture": {
       "gate": "STALE_SOURCE_ONLY=1",
@@ -655,6 +669,7 @@
     "capture provenance checklist is surfaced in the capture phase before connected-device execution",
     "capture provenance checklist is surfaced in the recommended session entrypoint",
     "phase-gated native/manual session helper commands are exposed for connected-device execution",
+    "next recommended capture summary is surfaced in the recommended session entrypoint",
     "result-entry checklist command and artifacts are surfaced before guarded finalization",
     "current local native execution remains blocked by the no-device/no-local-unblocker state",
     "default completed result candidate and temporary result artifacts remain absent",

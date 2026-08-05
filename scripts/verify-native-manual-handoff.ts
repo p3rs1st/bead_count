@@ -110,6 +110,20 @@ type RecommendedSession = {
     continuousExecutionCommand: string;
     rule: string;
   };
+  nextRecommendedCapture: {
+    caseId: string;
+    captureLabel: string;
+    nextCaptureCommand: string;
+    filteredDryRunCommand: string;
+    filteredPreflightCommand: string;
+    filteredInteractiveCommand: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    suggestedCandidateFile: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+  };
   staleSourceOnlyCapture: {
     gate: "STALE_SOURCE_ONLY=1";
     source: string;
@@ -2503,6 +2517,41 @@ assert.deepEqual(
   firstBlockedCaseFilteredCaptureRecipeLegacy,
   "native manual handoff first blocked recipe must preserve the legacy recipe shape",
 );
+assert.deepEqual(
+  {
+    caseId: nextActionsReport.recommendedSession.nextRecommendedCapture.caseId,
+    captureLabel: nextActionsReport.recommendedSession.nextRecommendedCapture.captureLabel,
+    nextCaptureCommand: nextActionsReport.recommendedSession.nextRecommendedCapture.nextCaptureCommand,
+    filteredDryRunCommand: nextActionsReport.recommendedSession.nextRecommendedCapture.filteredDryRunCommand,
+    filteredPreflightCommand: nextActionsReport.recommendedSession.nextRecommendedCapture.filteredPreflightCommand,
+    filteredInteractiveCommand: nextActionsReport.recommendedSession.nextRecommendedCapture.filteredInteractiveCommand,
+    notesTemplate: nextActionsReport.recommendedSession.nextRecommendedCapture.notesTemplate,
+    canonicalNotesFile: nextActionsReport.recommendedSession.nextRecommendedCapture.canonicalNotesFile,
+    suggestedCandidateFile: nextActionsReport.recommendedSession.nextRecommendedCapture.suggestedCandidateFile,
+    readyForResultEntry: nextActionsReport.recommendedSession.nextRecommendedCapture.readyForResultEntry,
+    candidateCheckStatus: nextActionsReport.recommendedSession.nextRecommendedCapture.candidateCheckStatus,
+  },
+  {
+    caseId: firstBlockedCaseFilteredCaptureRecipe.caseId,
+    captureLabel: firstBlockedCaseFilteredCaptureRecipe.label,
+    nextCaptureCommand: firstBlockedCaseFilteredCaptureRecipe.firstCaptureCommand,
+    filteredDryRunCommand: firstBlockedCaseFilteredCaptureRecipe.dryRunCommand,
+    filteredPreflightCommand: firstBlockedCaseFilteredCaptureRecipe.executionPreflightCommand,
+    filteredInteractiveCommand: firstBlockedCaseFilteredCaptureRecipe.interactiveExecutionCommand,
+    notesTemplate: firstBlockedCaseFilteredCaptureRecipe.notesTemplate,
+    canonicalNotesFile: firstBlockedCaseFilteredCaptureRecipe.canonicalNotesFile,
+    suggestedCandidateFile: "docs/test-cases/manual-native-results.completed-candidate.json",
+    readyForResultEntry: firstBlockedAction.readyForResultEntry,
+    candidateCheckStatus: firstBlockedAction.candidateCheckStatus,
+  },
+  "native manual handoff recommended next capture must mirror the first blocked filtered capture recipe commands",
+);
+assert(
+  nextActionsReport.recommendedSession.nextRecommendedCapture.candidateCheckBlockedReason.includes(
+    firstBlockedCaseFilteredCaptureRecipe.canonicalNotesFile,
+  ),
+  "native manual handoff recommended next capture blocked reason must name the canonical notes file",
+);
 const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
@@ -2722,6 +2771,22 @@ const handoffMarkdown = [
   "",
   report.connectedDeviceQuickStart.rerunGuard,
   "",
+  "## Next Recommended Capture",
+  "",
+  `- Case: ${report.recommendedSession.nextRecommendedCapture.caseId}`,
+  `- Label: ${report.recommendedSession.nextRecommendedCapture.captureLabel}`,
+  `- Queue command: \`${report.recommendedSession.nextRecommendedCapture.nextCaptureCommand}\``,
+  `- Filtered dry run: \`${report.recommendedSession.nextRecommendedCapture.filteredDryRunCommand}\``,
+  `- Filtered preflight: \`${report.recommendedSession.nextRecommendedCapture.filteredPreflightCommand}\``,
+  `- Filtered interactive capture: \`${report.recommendedSession.nextRecommendedCapture.filteredInteractiveCommand}\``,
+  `- Canonical notes: \`${report.recommendedSession.nextRecommendedCapture.canonicalNotesFile}\``,
+  `- Notes template: \`${report.recommendedSession.nextRecommendedCapture.notesTemplate}\``,
+  `- Completed candidate: \`${report.recommendedSession.nextRecommendedCapture.suggestedCandidateFile}\``,
+  `- Result-entry status: ${report.recommendedSession.nextRecommendedCapture.readyForResultEntry}`,
+  `- Candidate checks: ${report.recommendedSession.nextRecommendedCapture.candidateCheckStatus}`,
+  `- Candidate blocked reason: ${report.recommendedSession.nextRecommendedCapture.candidateCheckBlockedReason}`,
+  "- Keep the same case and label across dry run, preflight, and interactive capture.",
+  "",
   "## Connected-Device Sequence",
   "",
   formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
@@ -2934,6 +2999,7 @@ const handoffMarkdown = [
 assert(
   handoffMarkdown.includes("# Native Manual Handoff") &&
     handoffMarkdown.includes("## Connected-Device Quick Start") &&
+    handoffMarkdown.includes("## Next Recommended Capture") &&
     handoffMarkdown.includes("## Connected-Device Sequence") &&
     handoffMarkdown.includes("## Stale App Source Recapture") &&
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
@@ -2956,6 +3022,24 @@ assert(
     handoffMarkdown.includes("continue only when it reports a native target signal") &&
     handoffMarkdown.includes("then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate"),
   "native manual handoff markdown must include the concise connected-device quick start",
+);
+assert(
+  [
+    report.recommendedSession.nextRecommendedCapture.caseId,
+    report.recommendedSession.nextRecommendedCapture.captureLabel,
+    report.recommendedSession.nextRecommendedCapture.nextCaptureCommand,
+    report.recommendedSession.nextRecommendedCapture.filteredDryRunCommand,
+    report.recommendedSession.nextRecommendedCapture.filteredPreflightCommand,
+    report.recommendedSession.nextRecommendedCapture.filteredInteractiveCommand,
+    report.recommendedSession.nextRecommendedCapture.canonicalNotesFile,
+    report.recommendedSession.nextRecommendedCapture.notesTemplate,
+    report.recommendedSession.nextRecommendedCapture.suggestedCandidateFile,
+    report.recommendedSession.nextRecommendedCapture.readyForResultEntry,
+    report.recommendedSession.nextRecommendedCapture.candidateCheckStatus,
+    report.recommendedSession.nextRecommendedCapture.candidateCheckBlockedReason,
+    "Keep the same case and label across dry run, preflight, and interactive capture.",
+  ].every((value) => handoffMarkdown.includes(value)),
+  "native manual handoff markdown must include the next recommended capture summary",
 );
 assert(
   report.staleAppSourceRecapture.cases.every((item) =>

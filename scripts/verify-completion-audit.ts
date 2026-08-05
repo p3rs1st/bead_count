@@ -137,6 +137,20 @@ type NativeManualRecommendedSession = {
     continuousExecutionCommand: string;
     rule: string;
   };
+  nextRecommendedCapture: {
+    caseId: string;
+    captureLabel: string;
+    nextCaptureCommand: string;
+    filteredDryRunCommand: string;
+    filteredPreflightCommand: string;
+    filteredInteractiveCommand: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    suggestedCandidateFile: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+  };
   captureProvenanceChecklist: string[];
   resultEntryChecklist: {
     command: string;
@@ -400,6 +414,35 @@ const assertArtifactReadyOrGeneratedByCompletionAudit = (relativePath: string, c
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath));
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
+function assertNativeManualNextRecommendedCaptureHandoff(input: {
+  handoffCapture: NativeManualRecommendedSession["nextRecommendedCapture"];
+  nextActionsCapture: NativeManualRecommendedSession["nextRecommendedCapture"];
+  markdown: string;
+}) {
+  assert.deepEqual(
+    input.handoffCapture,
+    input.nextActionsCapture,
+    "native manual handoff must mirror the canonical next recommended capture summary",
+  );
+  assert(
+    [
+      input.handoffCapture.caseId,
+      input.handoffCapture.captureLabel,
+      input.handoffCapture.nextCaptureCommand,
+      input.handoffCapture.filteredDryRunCommand,
+      input.handoffCapture.filteredPreflightCommand,
+      input.handoffCapture.filteredInteractiveCommand,
+      input.handoffCapture.canonicalNotesFile,
+      input.handoffCapture.notesTemplate,
+      input.handoffCapture.suggestedCandidateFile,
+      input.handoffCapture.readyForResultEntry,
+      input.handoffCapture.candidateCheckStatus,
+      input.handoffCapture.candidateCheckBlockedReason,
+      "Keep the same case and label across dry run, preflight, and interactive capture.",
+    ].every((value) => input.markdown.includes(value)),
+    "native manual handoff markdown must include every next recommended capture detail",
+  );
+}
 const listExternalJsonArtifacts = () =>
   readdirSync(ARTIFACT_DIR)
     .filter((entry) => entry.endsWith(".json") && entry !== path.basename(OUTPUT_PATH))
@@ -2128,6 +2171,7 @@ const expectedNativeManualNextActionsAssertions = [
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
   "capture provenance checklist is surfaced in the recommended session entrypoint",
   "phase-gated native/manual session helper commands are exposed for connected-device execution",
+  "next recommended capture summary is surfaced in the recommended session entrypoint",
   "result-entry checklist command and artifacts are surfaced before guarded finalization",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
   "default completed result candidate and temporary result artifacts remain absent",
@@ -18264,6 +18308,11 @@ assert.deepEqual(
   "native manual next-actions recommended session must expose filtered capture command consistency guidance",
 );
 assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.nextRecommendedCapture,
+  nativeManualSessionScriptReport.script.nextRecommendedCapture,
+  "native manual next-actions recommended session must expose the same next capture summary as the generated session script",
+);
+assert.deepEqual(
   nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
   nativeManualCaptureCommandsReport.script.captureProvenanceChecklist,
   "native manual next-actions recommended session must expose capture provenance checklist",
@@ -18975,9 +19024,10 @@ assert.equal(nativeManualHandoffReport.passed, true, "native manual handoff repo
 assert(
   nativeManualHandoffMarkdown.includes("# Native Manual Handoff") &&
     nativeManualHandoffMarkdown.includes("## Connected-Device Quick Start") &&
+    nativeManualHandoffMarkdown.includes("## Next Recommended Capture") &&
     nativeManualHandoffMarkdown.includes("## Connected-Device Sequence") &&
     nativeManualHandoffMarkdown.includes("## Completion Boundary"),
-  "native manual handoff markdown must expose status, connected-device quick start, connected-device sequence, and completion boundary sections",
+  "native manual handoff markdown must expose status, connected-device quick start, next capture, connected-device sequence, and completion boundary sections",
 );
 assert(
   nativeManualHandoffMarkdown.includes(`Native rerun gate: ${nativeUnblockerReport.rerunGate.status}`) &&
@@ -19013,6 +19063,11 @@ assert(
     nativeManualHandoffMarkdown.includes("then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate"),
   "native manual handoff markdown must include every connected-device quick-start line",
 );
+assertNativeManualNextRecommendedCaptureHandoff({
+  handoffCapture: nativeManualHandoffReport.recommendedSession.nextRecommendedCapture,
+  nextActionsCapture: nativeManualNextActionsReport.recommendedSession.nextRecommendedCapture,
+  markdown: nativeManualHandoffMarkdown,
+});
 assert(
   nativeManualHandoffReport.recommendedSession.recommendedConnectedDeviceSequence.every((command) =>
     nativeManualHandoffMarkdown.includes(command),

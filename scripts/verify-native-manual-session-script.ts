@@ -77,6 +77,20 @@ type NextActionsReport = {
         continuousExecutionCommand: string;
         rule: string;
       };
+      nextRecommendedCapture: {
+        caseId: string;
+        captureLabel: string;
+        nextCaptureCommand: string;
+        filteredDryRunCommand: string;
+        filteredPreflightCommand: string;
+        filteredInteractiveCommand: string;
+        notesTemplate: string;
+        canonicalNotesFile: string;
+        suggestedCandidateFile: string;
+        readyForResultEntry: string;
+        candidateCheckStatus: string;
+        candidateCheckBlockedReason: string;
+      };
       captureProvenanceChecklist: string[];
       commandCount: number;
       cases: Array<{
@@ -543,6 +557,11 @@ const nextRecommendedCapture = {
   candidateCheckStatus: nextRecommendedResultEntryCase.candidateCheckStatus,
   candidateCheckBlockedReason: nextRecommendedResultEntryCase.candidateCheckBlockedReason,
 } as const;
+assert.deepEqual(
+  nextActionsReport.recommendedSession.nextRecommendedCapture,
+  nextRecommendedCapture,
+  "session script next recommended capture must mirror the next-actions recommended session summary",
+);
 const notesCompletionGuardrailByCaseId = new Map(
   resultEntryChecklistReport.cases.map((manualCase) => [manualCase.id, manualCase.notesCompletionGuardrail]),
 );
