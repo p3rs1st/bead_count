@@ -17,6 +17,7 @@ import {
   writeNativeManualMissingHumanReviewReviewedWebReportFixture,
   writeNativeManualMissingHumanReviewAccountExportUiStatusFixture,
   writeNativeManualMissingNotesAppSourceFingerprintFixture,
+  writeNativeManualMissingNotesAppSourceFingerprintFilesFixture,
   writeNativeManualFlatScreenshotFixture,
   writeNativeManualInvalidDevicePropsFixture,
   writeNativeManualInvalidGfxinfoFixture,
@@ -353,6 +354,10 @@ const passedWithThinEvidenceReviewSummaryCandidatePath = path.join(
 const passedWithMissingNotesAppSourceFingerprintCandidatePath = path.join(
   TEMP_DIR,
   "passed-with-missing-notes-app-source-fingerprint-candidate.json",
+);
+const passedWithMissingNotesAppSourceFingerprintFilesCandidatePath = path.join(
+  TEMP_DIR,
+  "passed-with-missing-notes-app-source-fingerprint-files-candidate.json",
 );
 const passedWithFlatScreenshotCandidatePath = path.join(TEMP_DIR, "passed-with-flat-screenshot-candidate.json");
 const passedWithInvalidVideoCandidatePath = path.join(TEMP_DIR, "passed-with-invalid-video-candidate.json");
@@ -1718,6 +1723,18 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeQueueCompleteFixture();
       writeNativeManualMissingNotesAppSourceFingerprintFixture(passedWithMissingNotesAppSourceFingerprintCandidatePath);
+    },
+  },
+  {
+    id: "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
+    candidatePath: passedWithMissingNotesAppSourceFingerprintFilesCandidatePath,
+    expectedError:
+      /candidate passed result notes must include current app source fingerprint files: native-pattern-generated-grid docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeNativeManualMissingNotesAppSourceFingerprintFilesFixture(
+        passedWithMissingNotesAppSourceFingerprintFilesCandidatePath,
+      );
     },
   },
   {

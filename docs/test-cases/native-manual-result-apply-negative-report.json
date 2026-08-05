@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-05T21:12:04.073Z",
+  "generatedAt": "2026-08-05T21:24:08.121Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "952195ec9fa8c4859af057deec831cbdd272710c1293ab85ef26782186e47245"
+      "sha256": "c1ed9a03a7bd0689be8ed093a598f073c063f2cc4476a313bd58c7d383fb33b8"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "d535b9488998871dd8ec75d5cf0e9bdf17aa29ce7067ae694284068fbca442e0"
+      "sha256": "1878f225db54b17277f2f62e13f0508d7c11ec4045755e101d5d9fbbfae106f8"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/nativeManualSerialMismatchFixture.ts",
-      "sha256": "d8ebaf7c4563c928d4c4b5f25db2da4bf56954bae7b3edd0c4fed18075b201c0"
+      "sha256": "06458c22b331b8d42d8faacd410cae859c9e0fedc9063ed415a562e98eca1945"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -45,7 +45,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "e5019a8bdcf21e51109b81b7ededec830659ba0797858455b822974037bdccd2",
-  "caseCount": 114,
+  "caseCount": 115,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -2147,6 +2147,29 @@
       "signal": null,
       "expectedError": "candidate passed result notes must include current app source fingerprint: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
       "matchedError": "candidate passed result notes must include current app source fingerprint: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-missing-notes-app-source-fingerprint-files-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate passed result notes must include current app source fingerprint files: native-pattern-generated-grid docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-notes\\.txt",
+      "matchedError": "candidate passed result notes must include current app source fingerprint files: native-pattern-generated-grid docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

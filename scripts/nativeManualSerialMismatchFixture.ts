@@ -79,6 +79,7 @@ type NegativeFixtureOptions = {
   flatPngEvidencePath?: string;
   omittedResultEvidencePath?: string;
   invalidCaptureProvenanceLabel?: boolean;
+  omitNotesAppSourceFingerprintFiles?: boolean;
 };
 type HumanVisualReviewFixtureOptions = {
   omittedReviewedEvidencePath?: string;
@@ -728,6 +729,7 @@ const writeCaseNotes = (
   omitEvidenceReviewedSummary?: boolean,
   thinEvidenceReviewedSummary?: boolean,
   omitNotesAppSourceFingerprint?: boolean,
+  omitNotesAppSourceFingerprintFiles?: boolean,
 ) => {
   const evidence = [
     ...BASE_DEVICE_EVIDENCE,
@@ -746,6 +748,7 @@ const writeCaseNotes = (
     "Tester: negative verifier",
     "Executed at: 2026-07-30T00:00:00Z",
     `Environment: ${environmentDetails}`,
+    ...(omitNotesAppSourceFingerprintFiles ? [] : [`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`]),
     ...(omitEvidenceReviewedSummary
       ? []
       : [
@@ -807,6 +810,7 @@ const writeRuntimeCaseNotes = (result: ManualResult, fingerprint: string) => {
     "Tester: negative verifier",
     "Executed at: 2026-07-30T00:02:00Z",
     `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision invalid-video-negative-fixture, build debug invalid-video-negative-fixture, App source fingerprint: ${fingerprint}`,
+    `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
     "Evidence reviewed: base adb/device screenshots plus responsiveness screenshots, screenrecord, UI hierarchy, and gfxinfo evidence.",
     "Recognition, backup import, and backup export responsiveness were observed. Busy state appeared, conflicting buttons were disabled, completion feedback appeared, and the observed delay duration was under 2 seconds for each action.",
     "Reviewed evidence files:",
@@ -833,6 +837,7 @@ const writeHumanVisualReviewNotes = (
     "Reviewer: negative verifier",
     "Review date: 2026-07-30T00:09:00Z",
     `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision ${options.sourceRevision}, build ${options.build}, App source fingerprint: ${fingerprint}`,
+    `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`,
     options.evidenceReviewSummary,
     options.reviewObservation,
     "Reviewed evidence files:",
@@ -918,6 +923,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     options.omitEvidenceReviewedSummary,
     options.thinEvidenceReviewedSummary,
     options.omitNotesAppSourceFingerprint,
+    options.omitNotesAppSourceFingerprintFiles,
   );
 
   const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
@@ -1308,6 +1314,20 @@ export const writeNativeManualMissingNotesAppSourceFingerprintFixture = (candida
     sourceRevision: "missing-notes-app-source-fingerprint-negative-fixture",
     build: "debug missing-notes-app-source-fingerprint-negative-fixture",
     omitNotesAppSourceFingerprint: true,
+  });
+};
+
+export const writeNativeManualMissingNotesAppSourceFingerprintFilesFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes omit the app source fingerprint file list.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes did not record the app source fingerprint file list.",
+    sourceRevision: "missing-notes-app-source-fingerprint-files-negative-fixture",
+    build: "debug missing-notes-app-source-fingerprint-files-negative-fixture",
+    omitNotesAppSourceFingerprintFiles: true,
   });
 };
 

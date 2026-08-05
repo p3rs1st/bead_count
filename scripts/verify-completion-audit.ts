@@ -1978,6 +1978,7 @@ const expectedAppSourceFreshnessNegativeCaseIds = [
   "reject-passed-summary-missing-app-source-fingerprint",
   "reject-passed-candidate-with-stale-app-source-fingerprint",
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+  "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
 ] as const;
 const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
@@ -15654,6 +15655,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-passed-candidate-with-thin-evidence-review-summary",
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+  "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-wrong-output-video-status-evidence",
@@ -17113,6 +17115,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-passed-candidate-with-thin-evidence-review-summary",
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+  "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-wrong-output-video-status-evidence",
@@ -23682,12 +23685,12 @@ assert.deepEqual(
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
-  113,
+  requiredReadinessNegativeCases.length,
   "native manual candidate gate audit readiness negative case count changed unexpectedly",
 );
 assert.equal(
   nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
-  114,
+  requiredApplyNegativeCases.length,
   "native manual candidate gate audit apply negative case count changed unexpectedly",
 );
 assert.equal(

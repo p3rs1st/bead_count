@@ -167,6 +167,7 @@ const buildAppSourceFingerprint = () => {
   return hash.digest("hex");
 };
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const currentAppSourceFingerprintFilesText = `App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`;
 const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
   snapshots.every(
     (snapshot) =>
@@ -803,6 +804,25 @@ const findPassedResultsMissingNotesAppSourceFingerprint = (candidateResults: Man
     }
     const notesText = readFileSync(absoluteNotesPath, "utf8");
     if (!notesText.includes(`App source fingerprint: ${currentAppSourceFingerprint}`)) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    return [];
+  });
+const findPassedResultsMissingNotesAppSourceFingerprintFiles = (candidateResults: ManualResultCandidate) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const notesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
+    if (!result.evidence.includes(notesPath)) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    const absoluteNotesPath = path.join(process.cwd(), notesPath);
+    if (!existsSync(absoluteNotesPath) || !statSync(absoluteNotesPath).isFile()) {
+      return [{ caseId: result.caseId, notesPath }];
+    }
+    const notesText = readFileSync(absoluteNotesPath, "utf8");
+    if (!notesText.includes(currentAppSourceFingerprintFilesText)) {
       return [{ caseId: result.caseId, notesPath }];
     }
     return [];
@@ -1510,6 +1530,17 @@ if (passedResultsMissingNotesAppSourceFingerprint.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed result notes must include current app source fingerprint: ${firstMissing.caseId} ${firstMissing.notesPath}`,
+  );
+}
+
+const passedResultsMissingNotesAppSourceFingerprintFiles = findPassedResultsMissingNotesAppSourceFingerprintFiles(
+  candidateRecord as ManualResultCandidate,
+);
+if (passedResultsMissingNotesAppSourceFingerprintFiles.length > 0) {
+  const firstMissing = passedResultsMissingNotesAppSourceFingerprintFiles[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result notes must include current app source fingerprint files: ${firstMissing.caseId} ${firstMissing.notesPath}`,
   );
 }
 

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T21:13:48.110Z",
+  "generatedAt": "2026-08-05T21:26:42.488Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "36a2395857383fb7d884ad9110bcc202050b50c2f5e0b2c0641f677c9cbf9dda"
+      "sha256": "64e2d60af34d434d565c1cf57415bd9a588bfccc3cc6375c7cbb0b3abbfcaace"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "eb81e50cd56193822c1157f737cbb1286db0a105635c06a790156cdfca49963d"
+      "sha256": "14852727ff56c02cf9a4dd8aef05e738b952d9c8b61ae84e263126d7ea450e16"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "87d97db0b029e9b13af34b353cd8fdd0aca3efe90e10ffd7f0444f6ba359698c"
+      "sha256": "c898a8fea9c349a410abed1185bc9e904d6885040d09dc6a0891a225aac26bf8"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "08e2147da928109caec16e7a3af9a45731efaf84cec40aae9ec283b352cdbaf5"
+      "sha256": "ce7cabebefca8dae7973993949d6accbdbafcb6fdec164855c96363f7284dec3"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "d535b9488998871dd8ec75d5cf0e9bdf17aa29ce7067ae694284068fbca442e0"
+      "sha256": "1878f225db54b17277f2f62e13f0508d7c11ec4045755e101d5d9fbbfae106f8"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e4d4520a1476e768859eeceafc6088f961fd7366c1a42839b1dd2107a3a6dac2"
+      "sha256": "d1175472effeb0d43538bd8dc7f926d0c417f00c4305613c0eea4276e7322715"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ddcc8e6f907379320067505d606043c461a2494a6a435ae206355acbf5cf59c5"
+      "sha256": "7c55398e920054b28290fb2db1e78df78cb0db01c1e9f43a5575d2a6359374ed"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "c8441fdfb911e6b77fcfa4e4a39ef61305c381eb76868c8870507213d44ce8e1"
+      "sha256": "77b972b14530aa4192529bb5ca5210837bf7285bbb4255c83c3ad82b2268696b"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "de61993dd19caec009677459c221aca8dcc162913b2c2723ac1f2bd6681236d4"
+      "sha256": "44d62eaf7161f9508255411d8f05b51c50f16f823fb484bd16713a9820d41178"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -3244,6 +3244,7 @@
       "reject-passed-candidate-with-missing-evidence-review-summary",
       "reject-passed-candidate-with-thin-evidence-review-summary",
       "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+      "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
       "reject-passed-candidate-with-flat-screenshot-evidence",
       "reject-passed-candidate-with-invalid-video-evidence",
       "reject-passed-candidate-with-wrong-output-video-status-evidence",

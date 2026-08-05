@@ -1843,6 +1843,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-missing-evidence-review-summary",
   "reject-passed-candidate-with-thin-evidence-review-summary",
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
+  "reject-passed-candidate-with-missing-notes-app-source-fingerprint-files",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
   "reject-passed-candidate-with-wrong-output-video-status-evidence",
