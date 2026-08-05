@@ -16,6 +16,10 @@ type CaptureManifestEntry = {
   presentArtifacts: string[];
   missingArtifacts: string[];
   invalidArtifacts?: string[];
+  invalidArtifactDetails?: Array<{
+    artifact: string;
+    reason: string;
+  }>;
   ready: boolean;
 };
 
@@ -661,6 +665,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     presentArtifacts: entry.presentArtifacts,
     missingArtifacts: entry.missingArtifacts,
     invalidArtifacts: entry.invalidArtifacts ?? [],
+    invalidArtifactDetails: entry.invalidArtifactDetails ?? [],
     expectedArtifactCount: entry.expectedArtifacts.length,
     presentArtifactCount: entry.presentArtifacts.length,
     missingArtifactCount: entry.missingArtifacts.length,
@@ -1217,6 +1222,7 @@ const markdownLines = [
       `- ${entry.label}: ready=${String(entry.ready)}, missing=${entry.missingArtifactCount}/${entry.expectedArtifactCount}, invalid=${entry.invalidArtifactCount}, command=\`${entry.command}\``,
       ...entry.missingArtifacts.map((artifact) => `  - missing: ${artifact}`),
       ...entry.invalidArtifacts.map((artifact) => `  - invalid: ${artifact}`),
+      ...entry.invalidArtifactDetails.map((detail) => `  - invalid reason: ${detail.artifact}: ${detail.reason}`),
       ...(entry.presentArtifacts.length > 0
         ? entry.presentArtifacts.map((artifact) => `  - present: ${artifact}`)
         : ["  - present: none"]),

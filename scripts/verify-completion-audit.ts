@@ -18943,6 +18943,7 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
     presentArtifacts: entry.presentArtifacts,
     missingArtifacts: entry.missingArtifacts,
     invalidArtifacts: entry.invalidArtifacts,
+    invalidArtifactDetails: entry.invalidArtifactDetails ?? [],
     expectedArtifactCount: entry.expectedArtifacts.length,
     presentArtifactCount: entry.presentArtifacts.length,
     missingArtifactCount: entry.missingArtifacts.length,
@@ -19035,6 +19036,7 @@ for (const manualCase of nativeManualResultEntryChecklistReport.cases) {
           `- ${entry.label}: ready=${String(entry.ready)}, missing=${entry.missingArtifactCount}/${entry.expectedArtifactCount}, invalid=${entry.invalidArtifactCount ?? 0}, command=\`${entry.command}\``,
           ...entry.missingArtifacts.map((artifact) => `  - missing: ${artifact}`),
           ...(entry.invalidArtifacts ?? []).map((artifact) => `  - invalid: ${artifact}`),
+          ...(entry.invalidArtifactDetails ?? []).map((detail) => `  - invalid reason: ${detail.artifact}: ${detail.reason}`),
         ].every((value) => nativeManualResultEntryChecklistText.includes(value)),
       ) &&
       manualCase.notesReviewGuardrails.every((guardrail) => nativeManualResultEntryChecklistText.includes(guardrail)),
