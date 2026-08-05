@@ -335,8 +335,16 @@ const nativeTargetGateMarkdown = [
   "## Per-Case Command Sources",
   "",
   `- Refresh \`npm run test:native-readiness\`, then use \`${NATIVE_READINESS_REPORT_ARTIFACT}\` field \`nativeManualCaseNextSteps.rows[*].nextCaptureCommand\`.`,
+  `- For stale App source fingerprint recapture, refresh \`npm run test:native-readiness\`, then use \`${NATIVE_READINESS_REPORT_ARTIFACT}\` field \`staleAppSourceRecapture.shortcut\` for \`STALE_SOURCE_ONLY=1\` dry-run, preflight, and capture helper commands.`,
   `- Refresh \`npm run test:native-manual-handoff\`, then use \`${NATIVE_MANUAL_HANDOFF_ARTIFACT}\` section \`Case Next Steps\`.`,
   "- These command sources are execution aids only; they do not collect evidence until run against a real device or stable simulator.",
+  "",
+  "## Stale Source Shortcut Source",
+  "",
+  `- Refresh \`npm run test:native-readiness\` after a new native target signal.`,
+  `- Read \`${NATIVE_READINESS_REPORT_ARTIFACT}\` field \`staleAppSourceRecapture.shortcut.gate\` for the active gate.`,
+  `- Read \`${NATIVE_READINESS_REPORT_ARTIFACT}\` fields \`staleAppSourceRecapture.shortcut.dryRunCommand\`, \`executionPreflightCommand\`, and \`interactiveExecutionCommand\` before adb-backed capture.`,
+  "- Stale-source shortcut commands are still capture aids only; completion requires current native/manual evidence, canonical notes, readiness, apply, and a zero-blocker completion audit.",
   "",
   "## Verification Commands After A New Signal",
   "",
@@ -366,8 +374,9 @@ assert(
   nativeTargetGateMarkdown.includes("# Native Target Gate") &&
     nativeTargetGateMarkdown.includes("## Current Gate") &&
     nativeTargetGateMarkdown.includes("## Per-Case Command Sources") &&
+    nativeTargetGateMarkdown.includes("## Stale Source Shortcut Source") &&
     nativeTargetGateMarkdown.includes("## Completion Boundary"),
-  "native target gate markdown must expose current gate, per-case command sources, and completion boundary sections",
+  "native target gate markdown must expose current gate, command sources, stale-source shortcut source, and completion boundary sections",
 );
 assert(
   nativeTargetGateMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
@@ -382,9 +391,11 @@ assert(
 assert(
   nativeTargetGateMarkdown.includes(NATIVE_READINESS_REPORT_ARTIFACT) &&
     nativeTargetGateMarkdown.includes("nativeManualCaseNextSteps.rows[*].nextCaptureCommand") &&
+    nativeTargetGateMarkdown.includes("staleAppSourceRecapture.shortcut") &&
+    nativeTargetGateMarkdown.includes("STALE_SOURCE_ONLY=1") &&
     nativeTargetGateMarkdown.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) &&
     nativeTargetGateMarkdown.includes("Case Next Steps"),
-  "native target gate markdown must include per-case command source references",
+  "native target gate markdown must include per-case and stale-source command source references",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
