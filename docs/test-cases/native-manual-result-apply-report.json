@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-05T13:45:39.017Z",
+  "generatedAt": "2026-08-05T13:54:52.913Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "28dbe2e9d05d4d5ba2f5102c2a2533846886f023fbf4cfde54e1e0f02aad60fb"
+      "sha256": "d535b9488998871dd8ec75d5cf0e9bdf17aa29ce7067ae694284068fbca442e0"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "05b28c66e15ed1b00a8b8a424097d59e3e385e3cacd99905da1519d110dfc80c"
+      "sha256": "df108f6fadd7ecf23512cb6e12252ca7dc688e1d893e34d3caa1e4e75df1121f"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -116,7 +116,10 @@
         "missingRequiredStepCount": 5,
         "missingExpectedResultCount": 3,
         "missingRequiredOutcomeNoteCount": 4,
-        "readyForResultEntry": "missing_evidence_files"
+        "readyForResultEntry": "missing_evidence_files",
+        "candidateCheckStatus": "blocked_missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "missing_evidence_files",
+        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt are complete."
       }
     ],
     "manualCasesStillRequired": true

@@ -80,6 +80,9 @@ type ExecutionQueueReport = {
     missingExpectedResultCount: number;
     missingRequiredOutcomeNoteCount: number;
     readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
   }>;
   manualCasesStillRequired: boolean;
 };
@@ -235,6 +238,9 @@ const blockedQueueCases = queueReport.caseQueue
     missingExpectedResultCount: queueCase.missingExpectedResultCount,
     missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
     readyForResultEntry: queueCase.readyForResultEntry,
+    candidateCheckStatus: queueCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: queueCase.candidateBlockedWhileCaseReports,
+    candidateCheckBlockedReason: queueCase.candidateCheckBlockedReason,
   }));
 const queueCaptureManifestComplete =
   queueReport.captureEvidenceManifestSummary.allCommandsReady &&

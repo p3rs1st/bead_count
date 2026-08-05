@@ -44,6 +44,9 @@ type NativeManualNextActionReadinessAuditCase = {
   category: string;
   blockedUntil: string;
   readyForResultEntry: string;
+  candidateCheckStatus: string;
+  candidateBlockedWhileCaseReports: string;
+  candidateCheckBlockedReason: string;
   firstMissingCaptureCommand: string;
   captureCommandCount: number;
   readyCaptureCommandCount: number;
@@ -7035,6 +7038,9 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
       missingExpectedResultCount: number;
       missingRequiredOutcomeNoteCount: number;
       readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      candidateCheckBlockedReason: string;
     }>;
     manualCasesStillRequired: boolean;
   };
@@ -7088,6 +7094,9 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
       missingExpectedResultCount: number;
       missingRequiredOutcomeNoteCount: number;
       readyForResultEntry: string;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      candidateCheckBlockedReason: string;
     }>;
     manualCasesStillRequired: boolean;
   };
@@ -15385,8 +15394,11 @@ assert.deepEqual(
       missingExpectedResultCount: queueCase.missingExpectedResultCount,
       missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
       readyForResultEntry: queueCase.readyForResultEntry,
+      candidateCheckStatus: queueCase.candidateCheckStatus,
+      candidateBlockedWhileCaseReports: queueCase.candidateBlockedWhileCaseReports,
+      candidateCheckBlockedReason: queueCase.candidateCheckBlockedReason,
     })),
-  "native manual result readiness blocked queue cases must preserve E/S/R/Q prompt counts",
+  "native manual result readiness blocked queue cases must preserve E/S/R/Q prompt counts and candidate blockers",
 );
 assert.equal(
   nativeManualResultReadinessReport.queue.manualCasesStillRequired,
@@ -21446,6 +21458,9 @@ const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit
     category: action.category,
     blockedUntil: "real_native_manual_capture_artifacts_and_completed_canonical_notes_exist",
     readyForResultEntry: action.readyForResultEntry,
+    candidateCheckStatus: action.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: action.candidateBlockedWhileCaseReports,
+    candidateCheckBlockedReason: action.candidateCheckBlockedReason,
     firstMissingCaptureCommand: action.nextCaptureCommand,
     captureCommandCount: action.allCaptureCommands.length,
     readyCaptureCommandCount: action.captureEvidenceManifestSummary.readyCommandCount,
