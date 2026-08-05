@@ -142,6 +142,7 @@ type NextActionsReport = {
         completionBlockersCoveredWhenPassed: string[];
         readyForResultEntry: string;
         candidateCheckStatus: string;
+        candidateBlockedWhileCaseReports: string;
         candidateCheckBlockedReason: string;
         missingEvidenceCount: number;
         missingRequiredEvidenceCount: number;
@@ -549,6 +550,11 @@ const cases = queueReport.caseQueue.map((manualCase) => {
   const candidateCheckStatus = "blocked_missing_evidence_files";
   const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${manualCase.resultEntry.canonicalNotesFile} is completed.`;
   assert.equal(nextAction.candidateCheckStatus, candidateCheckStatus, `${manualCase.id} next-actions candidate status mismatch`);
+  assert.equal(
+    nextAction.candidateBlockedWhileCaseReports,
+    manualCase.readyForResultEntry,
+    `${manualCase.id} next-actions candidate readiness blocker mismatch`,
+  );
   assert.equal(
     nextAction.candidateCheckBlockedReason,
     candidateCheckBlockedReason,

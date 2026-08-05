@@ -7225,6 +7225,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         completionBlockersCoveredWhenPassed: string[];
         readyForResultEntry: string;
         candidateCheckStatus: string;
+        candidateBlockedWhileCaseReports: string;
         candidateCheckBlockedReason: string;
         missingEvidenceCount: number;
         missingRequiredEvidenceCount: number;
@@ -18128,6 +18129,7 @@ for (const manualCase of nextActionCapturePhase.cases) {
       completionBlockersCoveredWhenPassed: expectedCompletionBlockersCoveredWhenPassed,
       readyForResultEntry: queueAction.readyForResultEntry,
       candidateCheckStatus: "blocked_missing_evidence_files",
+      candidateBlockedWhileCaseReports: queueAction.readyForResultEntry,
       candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueAction.id} until every listed capture artifact exists and ${queueAction.resultEntry.canonicalNotesFile} is completed.`,
       missingEvidenceCount: queueAction.missingEvidenceCount,
       missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,

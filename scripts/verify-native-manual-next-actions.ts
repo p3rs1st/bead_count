@@ -549,6 +549,7 @@ const cases = queueReport.nextActions.map((action) => {
       completionBlockerRequirementsByCaseId[action.id as (typeof requiredCaseIds)[number]] ?? [],
     readyForResultEntry: action.readyForResultEntry,
     candidateCheckStatus,
+    candidateBlockedWhileCaseReports: action.readyForResultEntry,
     candidateCheckBlockedReason,
     missingEvidenceCount: action.missingEvidenceCount,
     missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,

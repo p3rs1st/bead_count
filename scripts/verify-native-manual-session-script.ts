@@ -71,6 +71,7 @@ type NextActionsReport = {
         id: string;
         readyForResultEntry: string;
         candidateCheckStatus: string;
+        candidateBlockedWhileCaseReports: string;
         candidateCheckBlockedReason: string;
         nextCaptureCommand: string;
         allCaptureCommands: string[];
@@ -489,6 +490,7 @@ assert.deepEqual(
     id: manualCase.id,
     readyForResultEntry: manualCase.readyForResultEntry,
     candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: manualCase.readyForResultEntry,
     candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
     canonicalNotesFile: manualCase.canonicalNotesFile,
     initializationCommand: manualCase.initializationCommand,
@@ -499,6 +501,7 @@ assert.deepEqual(
     id: manualCase.id,
     readyForResultEntry: manualCase.readyForResultEntry,
     candidateCheckStatus: manualCase.candidateCheckStatus,
+    candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
     candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
     canonicalNotesFile: manualCase.canonicalNotesFile,
     initializationCommand: manualCase.initializationCommand,
