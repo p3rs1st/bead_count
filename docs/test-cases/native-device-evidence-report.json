@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:56:26.853Z",
+  "generatedAt": "2026-08-05T03:01:11.805Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -15,12 +15,12 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "01da7fc4ebf6b7b19c27997a30905ea13c31ddfd301fb85ccf09c18e166fe558"
+      "sha256": "70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+    "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
     "files": [
       "App.tsx",
       "app.json",
@@ -39,7 +39,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -71,14 +71,14 @@
     ],
     "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
-  "selectedSerial": "10.90.213.85:38431",
+  "selectedSerial": "10.90.213.85:34571",
   "adb": {
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.85:38431",
+        "serial": "10.90.213.85:34571",
         "state": "device",
-        "raw": "10.90.213.85:38431     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:16"
+        "raw": "10.90.213.85:34571     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:19"
       }
     ],
     "onlineDeviceCount": 1,
@@ -90,10 +90,10 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{44df33f u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{8ce7ec6 u0 com.anonymous.bead_count/.MainActivity} t34162}"
+      "mCurrentFocus=Window{1526993 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{be6d65b u0 com.anonymous.bead_count/.MainActivity} t34172}"
     ],
-    "pidof": "848"
+    "pidof": "26294"
   },
   "device": {
     "props": [
@@ -139,7 +139,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 168376,
+    "bytes": 289415,
     "validPng": true,
     "width": 1240,
     "height": 2772
@@ -147,10 +147,10 @@
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 14904,
+    "bytes": 24991,
     "validXml": true,
-    "nodeCount": 43,
-    "textLikeAttributeCount": 27
+    "nodeCount": 70,
+    "textLikeAttributeCount": 66
   },
   "assessment": {
     "deviceEvidenceReady": true,

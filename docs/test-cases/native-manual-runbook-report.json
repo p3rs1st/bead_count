@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T01:32:07.393Z",
+  "generatedAt": "2026-08-05T03:09:57.701Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "aa430ca0ca7b4af6882ca617964dd780055b7c143b38d60c220dd335538b7750"
+      "sha256": "574326ed8870b6186cc0ffddd9147bbdab5aaea9398b29b3cf46106e5e68a642"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "3b74c50c1c3a5b0b757cd6f81013dde339482e0cd6b701572ad9fafb956a3fc1"
+      "sha256": "afe86eef3e558e5188e30e7070667870e19d1ca0a4da4e3232fc3f5867fa96d3"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -37,7 +37,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5",
+      "value": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
       "files": [
         "App.tsx",
         "app.json",
@@ -274,20 +274,20 @@
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-    "fixturesReadyOnDevice": false,
-    "result": "no_adb_device_online_for_native_fixture_staging"
+    "fixturesReadyOnDevice": true,
+    "result": "native_fixtures_staged_to_device"
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "apkPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
-    "status": "blocked",
-    "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch"
+    "status": "launched",
+    "launchReady": true,
+    "result": "native_app_installed_and_foregrounded_manual_cases_still_required"
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "blocked",
-    "result": "no_adb_device_online_for_native_case_capture",
+    "status": "captured",
+    "result": "native_case_evidence_captured_manual_result_still_required",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -358,7 +358,18 @@
       "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
     },
     "capturedArtifacts": {
-      "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+      "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
     }
   },
   "draft": {
@@ -757,7 +768,7 @@
   "evidenceGaps": {
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "missingEvidence": 176,
+    "missingEvidence": 147,
     "caseCount": 8,
     "nextCommands": [
       "npm run test:native-fixture-staging",
@@ -776,16 +787,16 @@
     "manualCasesStillRequired": true
   },
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "apply": {
     "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",

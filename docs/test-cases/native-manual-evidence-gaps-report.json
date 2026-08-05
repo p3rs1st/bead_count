@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:44:45.944Z",
+  "generatedAt": "2026-08-05T03:14:32.639Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1cd8dbade98a83c488a4ec41efbe37a06abc329e511e090def8943924a1046ce"
+      "sha256": "429c1f86d2f2f1e4a5a51d10febb1ef5f28cdeff45685439f4f69d24f1a3a6d3"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "575483da64a40656baffa572d208db9d251a72582a07ed867c2bc13ccaf1e277"
+      "sha256": "171426b2eb8a139ad5469d0f4aec589b57c2aa7774dc9ff86a279b6500684bb7"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "1dc4d19c1b948cc4a0a05c250ed3c1d04009fdc597e7439ce382ffd631fdd03a"
+      "sha256": "9c48a9696fc840b4ed5df552b8f5d6bacbc2fbe3cc27f0b1ceb21a88997e3de9"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8e931e7e9559ca8f04a68f2c91e1e464b232a0ec029e4c27a4d98774a8124644"
+      "sha256": "01962deb9183342af2b1341d6569fbe0b25495cc5d56ef40925821795b21f6d4"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -83,8 +83,8 @@
   "caseCount": 8,
   "totals": {
     "draftEvidence": 278,
-    "presentEvidence": 102,
-    "missingEvidence": 176,
+    "presentEvidence": 131,
+    "missingEvidence": 147,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -199,27 +199,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
@@ -425,27 +425,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
@@ -640,8 +640,8 @@
       "title": "Native inventory Excel import through DocumentPicker",
       "requiredEvidenceCount": 6,
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 29,
+      "presentEvidenceCount": 35,
+      "missingEvidenceCount": 0,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -651,153 +651,222 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
-        }
-      ],
-      "missingEvidence": [
+          "bytes": 24991
+        },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 264673
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 344
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2617
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 21311
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 841
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 285833
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 348
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2657
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 24983
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 861
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 285386
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 351
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2687
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 24983
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 876
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
-          "kind": "screenshot"
+          "kind": "screenshot",
+          "bytes": 290703
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 351
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 2687
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 376
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
-          "kind": "supporting"
+          "kind": "supporting",
+          "bytes": 10919
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
-          "kind": "uiHierarchy"
+          "kind": "uiHierarchy",
+          "bytes": 24991
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
-          "kind": "status"
+          "kind": "status",
+          "bytes": 876
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-          "kind": "notes"
+          "kind": "notes",
+          "bytes": 11298
         }
       ],
+      "missingEvidence": [],
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c",
-        "evidenceWithFingerprintCount": 0,
-        "currentEvidenceCount": 0,
+        "evidenceWithFingerprintCount": 5,
+        "currentEvidenceCount": 5,
         "staleEvidenceCount": 0,
-        "currentEvidence": [],
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+            "kind": "notes",
+            "fingerprints": [
+              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+            ],
+            "current": true
+          }
+        ],
         "staleEvidence": []
       },
       "missingRequiredEvidence": [
@@ -919,7 +988,7 @@
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-backup-import",
@@ -938,27 +1007,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         }
       ],
       "missingEvidence": [
@@ -1453,27 +1522,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         }
       ],
       "missingEvidence": [
@@ -1708,27 +1777,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         }
       ],
       "missingEvidence": [
@@ -1947,27 +2016,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         }
       ],
       "missingEvidence": [
@@ -2198,27 +2267,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 629
+          "bytes": 630
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 299
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 428672
+          "bytes": 289415
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 716
+          "bytes": 610
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 24991
         },
         {
           "path": "docs/test-cases/visual-review-report.json",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:45:27.025Z",
+  "generatedAt": "2026-08-05T03:14:13.358Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "7ead81dce93753ea2d3d433b49e0a57e47e1e9b5c06d248a64d3b89717606f9d"
+      "sha256": "a812a1fa671ecaff419d3ad3f93ae75d48790c09a2ced2f9e831c48cc8ab24f6"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -31,11 +31,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1cd8dbade98a83c488a4ec41efbe37a06abc329e511e090def8943924a1046ce"
+      "sha256": "97fd15585be85232193716a80244f16f03dba38353a30282a95bb14f8072a526"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "fb0a2fbd7b8b7805721e54c90ba269d0c2528888101b063d313c48981fa0f990"
+      "sha256": "171426b2eb8a139ad5469d0f4aec589b57c2aa7774dc9ff86a279b6500684bb7"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
@@ -43,7 +43,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2bc204cc07e3ad7385d704e1831248a31e8251a8f8d023e885da2082a85bbad3"
+      "sha256": "97b1d97a2df57adbbe8698e2941fd19bbc6d89790415bcf7c371a69c124d2e03"
     }
   ],
   "passed": true,
@@ -142,7 +142,7 @@
       "requiredStepCount": 8,
       "expectedResultCount": 6,
       "requiredOutcomeNoteCount": 7,
-      "readyForResultEntry": "missing_evidence_files",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
       "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",

@@ -1,0 +1,34 @@
+Case: native-excel-import
+Capture label: after-main
+Captured at: 2026-08-05T02:56:51.155Z
+Selected adb serial: 10.90.213.85:34571
+Package: com.anonymous.bead_count
+Package installed: yes
+Main activity foreground: yes
+Capture ready: yes
+App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
+App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts
+ADB devices:
+- 10.90.213.85:34571     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:19
+Capture helper source snapshots:
+- scripts/capture-native-case-evidence.ts: 7ead81dce93753ea2d3d433b49e0a57e47e1e9b5c06d248a64d3b89717606f9d
+- scripts/native-manual-prompts.ts: d6351e4a851eb002f34fff963de45617bc7e28ca8efdd61c142c89313dd0bf02
+- scripts/nativeManualCaptureProvenance.ts: 73ad0c81d188c66004be8dbc5ec6b563a5f10cb72ceb0dce1700feb702d4816f
+- scripts/nativeManualMediaEvidence.ts: 8c2e094cf5c352755640d6915b40d9e83335c05e3e8a43f48c474d0e498ef6d6
+- docs/test-cases/manual-native-plan.json: 7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9
+- docs/test-cases/manual-native-results.device-draft.json: 0cad90a8a9ca268e3f2edda3dcb15e99c9fd09b0fad4992017dc71e8bee12ef2
+- docs/test-cases/native-unblocker-report.json: 70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc
+Captured artifact references:
+- adbDevices: docs/test-cases/native-device-evidence/adb-devices.txt
+- notesTemplate: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt
+- packagePath: docs/test-cases/native-device-evidence/native-excel-import-after-main-pm-path.txt
+- currentFocus: docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
+- topActivity: docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
+- logcat: docs/test-cases/native-device-evidence/native-excel-import-after-main-logcat.txt
+- screenshotStatus: docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+- screenshot: docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+- uiHierarchyStatus: docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+- uiHierarchy: docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+- performance: docs/test-cases/native-device-evidence/native-excel-import-after-main-gfxinfo.txt
+
+Boundary: this provenance file records capture context only. It is not manual/native completion evidence by itself.

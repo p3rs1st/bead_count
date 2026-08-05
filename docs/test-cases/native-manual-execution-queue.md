@@ -4,14 +4,14 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 176
+Missing evidence files: 147
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
-Capture manifest ready commands: 7/31
-Capture manifest missing artifacts: 171
+Capture manifest ready commands: 11/31
+Capture manifest missing artifacts: 143
 Native rerun gate: native_target_signal_available
 Repeat blocked native attempts: true
 Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
@@ -122,25 +122,25 @@ Acceptable new native target signals:
      - web-import-deltas: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx (16224 bytes, sha256 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1)
      - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
      - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
-   - Missing evidence: 29
+   - Missing evidence: 0
    - Missing E prompts: 6
    - Missing S prompts: 8
    - Missing R prompts: 6
    - Missing Q prompts: 7
    - First missing capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
-   - Capture manifest: 0/4 ready, 28 missing artifacts
+   - Capture manifest: 4/4 ready, 0 missing artifacts
    - Capture commands:
      - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
      - `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
      - `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
      - `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
    - Capture artifact status:
-     - before: missing (7 missing artifacts)
-     - after-main: missing (7 missing artifacts)
-     - filtered-rows: missing (7 missing artifacts)
-     - empty-failure: missing (7 missing artifacts)
+     - before: ready (0 missing artifacts)
+     - after-main: ready (0 missing artifacts)
+     - filtered-rows: ready (0 missing artifacts)
+     - empty-failure: ready (0 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
-   - Result entry: missing_evidence_files
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
    - Evidence to list in candidate: 35 files including 28 queue artifacts
@@ -1077,7 +1077,7 @@ Each capture command below lists the evidence files the helper should create. Us
 
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
   - Label: before
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-before.png
     - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
@@ -1086,17 +1086,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-excel-import-before.png
-    - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
-    - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
   - Label: after-main
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
@@ -1105,17 +1098,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
   - Label: filtered-rows
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
@@ -1124,17 +1110,10 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+  - Missing artifacts: none
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
   - Label: empty-failure
-  - Ready: no
+  - Ready: yes
   - Expected artifacts:
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
@@ -1143,14 +1122,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
-  - Missing artifacts:
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+  - Missing artifacts: none
 
 ### native-backup-import
 
@@ -1714,9 +1686,9 @@ Fixture staging targets:
 - web-import-deltas: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx (16224 bytes, sha256 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1)
 - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
 - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
-Missing evidence: 29
-Capture manifest ready: 0/4
-Capture manifest missing artifacts: 28
+Missing evidence: 0
+Capture manifest ready: 4/4
+Capture manifest missing artifacts: 0
 First capture command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`

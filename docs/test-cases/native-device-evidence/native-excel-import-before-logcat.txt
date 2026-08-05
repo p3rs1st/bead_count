@@ -1,0 +1,9 @@
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:34571 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+exitCode=0
+signal=null
+
+stdout:
+08-05 10:53:22.267  4039  4039 E PowerMitigationService: onPowerKpiChanged():SettleObj{ what=LO date=08-05 10:53:22.266 duration=330 screenOnRatio=0 screenOffRatio=0 power=0 current=0 networkType=null dataNetworkType=0 signalStrength=0 aodState=0 softAp=false charge=false simCount=0 defaultPhone=0 apssSleepC=0 apssSleepRatio=0 mpssSleepC=0 mpssSleepRatio=0 vminSleepC=0 vminSleepRatio=0 vlowSleepC=0 vlowSleepRatio=0 modemPowermA[]=[84.56,84.56,84.56] sleepRatio=16.63 idleRatio=0.09 rxRatio=83.29 5gRxRatio=0 txSumRatio=0 5gTxSumRatio=0 txRatio[]=[0,0,0,0,0] 5gTxRatio[]=[0,0,0,0,0] techRatio[]=[0,0,58.83,0,16.36,0,0,1.65,0] rrcConn10sC[]=[0, 0] rrcConn20sC[]=[0, 0] rrcConnMore20sC[]=[0, 0] rrcConnC[]=[0, 0] csChangedC[]=[0, 0] psChangedC[]=[0, 0] nwSrchC[]=[0, 0] nwSrchRatio[]=[0,0] lteRrcConnRatio[]=[0,0] psRegRatio[]=[0,0] csRegRatio[]=[0,0] psNoRegRatio[]=[99.83,99.83] csNoRegRatio[]=[99.83,99.83] sigGrid0Ratio[]=[0,0] endcActRatio[]=[0,0] saActRatio[]=[0,0] gpsRatio=0.06 wlanRatio=0 qrtrWakeupC={} allWakeupC={} appInWakeupC={} appOutWakeupC={} appWakeupRatio={} appTrafficC={} regReqFbC=[0, 0] regReqTransAcqDbC=[0, 0] saRrcConn10sC[]=[0, 0] saRrcConn20sC[]=[0, 0] saRrcConnMore20sC[]=[0, 0] saRrcConnC[]=[0, 0] lteHoC[]=[0, 0] saHoC[]=[0, 0] saRrcConnRatio[]=[0,0] lteBandRatiosim0[]=[0,0,0,0,0,0,0,0,0] lteBandRatiosim1[]=[0,0,0,0,0,0,0,0,0] nrBandRatiosim0[]=[0,0,0,0,0,0,0,0] nrBandRatiosim1[]=[0,0,0,0,0,0,0,0] sensorStationaryC=0 sensorStationaryT=0 modemStationaryC=0 modemStationaryT=0 cellUpdateC[]=[0, 0] iRatC[]=[0, 0]}
+
+stderr:
+

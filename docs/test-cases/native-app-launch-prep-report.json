@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:29:00.921Z",
+  "generatedAt": "2026-08-05T02:49:41.596Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -54,13 +54,13 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.85:44357",
+        "serial": "10.90.213.85:34571",
         "state": "device",
-        "raw": "10.90.213.85:44357     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:18"
+        "raw": "10.90.213.85:34571     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:19"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.85:44357",
+    "selectedSerial": "10.90.213.85:34571",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
@@ -70,18 +70,15 @@
     "mainActivityForeground": true,
     "runtimeLoadErrorVisible": false,
     "currentFocus": [
-      "mCurrentFocus=Window{796c724 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{df777a5 u0 com.anonymous.bead_count/.MainActivity} t34170}"
+      "mCurrentFocus=Window{1526993 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{be6d65b u0 com.anonymous.bead_count/.MainActivity} t34172}"
     ],
-    "pidof": "22680"
+    "pidof": "26294"
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
     "uninstallExisting": "docs/test-cases/native-device-evidence/native-app-launch-prep-uninstall-existing.txt",
     "install": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
-    "installConfirmUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-ui.txt",
-    "installConfirmTap": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-tap.txt",
-    "installConfirmAfterUi": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-after-ui.txt",
     "launch": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
     "packagePath": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
     "currentFocus": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
@@ -98,7 +95,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
     "present": true,
-    "bytes": 264691,
+    "bytes": 264518,
     "validPng": true,
     "width": 1240,
     "height": 2772

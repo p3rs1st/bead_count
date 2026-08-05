@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:45:17.916Z",
+  "generatedAt": "2026-08-05T02:58:25.389Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -72,8 +72,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-excel-import",
+  "captureLabel": "empty-failure",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -90,20 +90,23 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.90.213.85:44357",
+        "serial": "10.90.213.85:34571",
         "state": "device",
-        "raw": "10.90.213.85:44357     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:18"
+        "raw": "10.90.213.85:34571     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:19"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.90.213.85:44357",
+    "selectedSerial": "10.90.213.85:34571",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
     "packageName": "com.anonymous.bead_count",
-    "packageInstalled": false,
-    "mainActivityForeground": false,
-    "focusArtifacts": []
+    "packageInstalled": true,
+    "mainActivityForeground": true,
+    "focusArtifacts": [
+      "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
+      "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt"
+    ]
   },
   "commandExamples": {
     "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -175,14 +178,47 @@
     "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
   },
   "capturedArtifacts": {
-    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
+    "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+    "packagePath": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-pm-path.txt",
+    "currentFocus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
+    "topActivity": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
+    "logcat": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-logcat.txt",
+    "screenshotStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
+    "screenshot": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+    "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
+    "uiHierarchy": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
+    "performance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-gfxinfo.txt",
+    "captureProvenance": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "captured",
+  "screenshot": {
+    "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+    "present": true,
+    "bytes": 290703,
+    "validPng": true,
+    "width": 1240,
+    "height": 2772
+  },
+  "uiHierarchy": {
+    "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
+    "present": true,
+    "bytes": 24991,
+    "validXml": true,
+    "nodeCount": 70,
+    "textLikeAttributeCount": 66
+  },
+  "performance": {
+    "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-gfxinfo.txt",
+    "present": true,
+    "bytes": 3132,
+    "nonblank": true
+  },
   "assessment": {
-    "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "captureReady": true,
+    "result": "native_case_evidence_captured_manual_result_still_required",
+    "reason": "Captured current-device evidence for native-excel-import. The tester must still execute the manual steps, write observations, and update manual-native-results.json."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T02:44:45.921Z",
+  "generatedAt": "2026-08-05T03:14:13.393Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -61,7 +61,7 @@
   },
   "totals": {
     "caseCount": 8,
-    "missingEvidence": 176,
+    "missingEvidence": 147,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -223,8 +223,7 @@
           "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-before.png",
           "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
@@ -233,7 +232,8 @@
           "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -247,8 +247,7 @@
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
@@ -257,7 +256,8 @@
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -271,8 +271,7 @@
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
@@ -281,7 +280,8 @@
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
@@ -295,8 +295,7 @@
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
         ],
-        "presentArtifacts": [],
-        "missingArtifacts": [
+        "presentArtifacts": [
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
@@ -305,7 +304,8 @@
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
         ],
-        "ready": false
+        "missingArtifacts": [],
+        "ready": true
       }
     ],
     "native-backup-import": [
@@ -879,11 +879,11 @@
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 7,
-    "notReadyCommandCount": 24,
+    "readyCommandCount": 11,
+    "notReadyCommandCount": 20,
     "expectedArtifactCount": 220,
-    "presentArtifactCount": 49,
-    "missingArtifactCount": 171,
+    "presentArtifactCount": 77,
+    "missingArtifactCount": 143,
     "allCommandsReady": false
   },
   "nextActions": [
@@ -1326,7 +1326,7 @@
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx"
         }
       ],
-      "missingEvidenceCount": 29,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
@@ -1392,8 +1392,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-before.png",
             "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
@@ -1402,7 +1401,8 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -1416,8 +1416,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
@@ -1426,7 +1425,8 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -1440,8 +1440,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
@@ -1450,7 +1449,8 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
@@ -1464,8 +1464,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
@@ -1474,17 +1473,18 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 28,
-        "allCommandsReady": false
+        "presentArtifactCount": 28,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
@@ -1581,7 +1581,7 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-backup-import",
@@ -3217,16 +3217,16 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2127,
+    "lineCount": 2099,
     "caseCount": 8,
-    "missingEvidence": 176,
+    "missingEvidence": 147,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 7,
-    "captureManifestMissingArtifactCount": 171
+    "captureManifestReadyCommandCount": 11,
+    "captureManifestMissingArtifactCount": 143
   },
   "candidateSkeleton": {
     "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -3824,8 +3824,8 @@
         "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
       ],
       "draftEvidenceCount": 35,
-      "presentEvidenceCount": 6,
-      "missingEvidenceCount": 29,
+      "presentEvidenceCount": 35,
+      "missingEvidenceCount": 0,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
@@ -3856,8 +3856,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-before.png",
             "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
@@ -3866,7 +3865,8 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -3880,8 +3880,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
@@ -3890,7 +3889,8 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -3904,8 +3904,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
@@ -3914,7 +3913,8 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
@@ -3928,8 +3928,7 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
-          "presentArtifacts": [],
-          "missingArtifacts": [
+          "presentArtifacts": [
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
@@ -3938,17 +3937,18 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
-          "ready": false
+          "missingArtifacts": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
-        "presentArtifactCount": 0,
-        "missingArtifactCount": 28,
-        "allCommandsReady": false
+        "presentArtifactCount": 28,
+        "missingArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
@@ -4046,7 +4046,7 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "missing_evidence_files"
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply"
     },
     {
       "id": "native-backup-import",

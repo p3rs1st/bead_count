@@ -515,7 +515,7 @@ const parseCaseId = () => {
   );
   return value;
 };
-const parseOptionalBooleanEnv = (name: "CAPTURE_VIDEO" | "CAPTURE_VALIDATE_ONLY") => {
+const parseOptionalBooleanEnv = (name: "CAPTURE_VIDEO" | "CAPTURE_VALIDATE_ONLY" | "CAPTURE_TEMPLATES_ONLY") => {
   const value = process.env[name] ?? "";
   assert(
     value === "" || value === "0" || value === "1",
@@ -887,6 +887,7 @@ mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 const captureLabel = parseCaptureLabel();
 const captureVideo = parseCaptureVideo();
 const validateOnly = parseValidateOnly();
+const templatesOnly = parseOptionalBooleanEnv("CAPTURE_TEMPLATES_ONLY");
 if (selectedCaseId) {
   const validLabels = captureLabelsByCase[selectedCaseId] ?? [];
   assert(
@@ -927,6 +928,10 @@ const captureCommands = Object.fromEntries(
   ]),
 );
 const notesTemplates = Object.fromEntries(plan.cases.map((manualCase) => [manualCase.id, writeNotesTemplate(manualCase)]));
+if (templatesOnly) {
+  console.log(`Native case evidence notes templates refreshed: ${Object.keys(notesTemplates).length} templates.`);
+  process.exit(0);
+}
 
 const adbExists = existsSync(ADB);
 const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
