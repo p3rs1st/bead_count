@@ -273,6 +273,8 @@ assertIncludes(appSource, "const showMorePatternsText = `显示更多 ${Math.min
 assertIncludes(appSource, "const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;", "pattern window collapse label");
 assertIncludes(appSource, "const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;", "pattern window busy action labels");
 assertIncludes(appSource, "const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;", "pattern window busy action labels");
+assertIncludes(appSource, "const showMorePatternsAccessibilityHint = '只展开当前图纸列表显示范围，不会修改图纸或库存。';", "pattern window accessibility hints");
+assertIncludes(appSource, "const collapsePatternsAccessibilityHint = '只收起当前图纸列表显示范围，不会修改图纸或库存。';", "pattern window accessibility hints");
 assertIncludes(appSource, "const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;", "pattern window busy accessibility label");
 assertIncludes(appSource, "const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;", "pattern window busy accessibility label");
 assertIncludes(appSource, "{showMorePatternsActionText}", "pattern window show-more label");
@@ -283,6 +285,8 @@ assertIncludes(appSource, "disabled={isCollapsePatternsDisabled}", "precomputed 
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "accessibilityLabel={showMorePatternsBusyAccessibilityLabel}", "pattern window show-more accessibility label");
 assertIncludes(appSource, "accessibilityLabel={collapsePatternsBusyAccessibilityLabel}", "pattern window collapse accessibility label");
+assertIncludes(appSource, "accessibilityHint={showMorePatternsAccessibilityHint}", "pattern window accessibility hints");
+assertIncludes(appSource, "accessibilityHint={collapsePatternsAccessibilityHint}", "pattern window accessibility hints");
 assertIncludes(appSource, "isShowMorePatternsDisabled && styles.disabledButtonText", "precomputed pattern window disabled states");
 assertIncludes(appSource, "isCollapsePatternsDisabled && styles.disabledButtonText", "precomputed pattern window disabled states");
 assertIncludes(webTestSource, "pattern name input can be cleared before import", "web behavior coverage");
@@ -333,6 +337,8 @@ assertIncludes(appSource, "const collapsePatternDetailText = `收起到 ${patter
 assertIncludes(appSource, "const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;", "windowed selected pattern detail busy action labels");
 assertIncludes(appSource, "const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;", "windowed selected pattern detail accessibility label");
+assertIncludes(appSource, "const showMorePatternDetailAccessibilityHint = '只展开当前图纸明细显示范围，不会修改图纸或库存。';", "windowed selected pattern detail accessibility hints");
+assertIncludes(appSource, "const collapsePatternDetailAccessibilityHint = '只收起当前图纸明细显示范围，不会修改图纸或库存。';", "windowed selected pattern detail accessibility hints");
 assertIncludes(appSource, "const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
 assertIncludes(appSource, "const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
 assertIncludes(appSource, "{selectedPatternDetail && (hasHiddenPatternDetailRows || isPatternDetailListExpanded) ? (", "pattern detail window visibility state");
@@ -350,12 +356,14 @@ assertIncludes(appSource, "pressed && !isShowMorePatternDetailRowsDisabled && st
 assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityLabel={showMorePatternDetailBusyAccessibilityLabel}", "windowed selected pattern detail accessibility label");
+assertIncludes(appSource, "accessibilityHint={showMorePatternDetailAccessibilityHint}", "windowed selected pattern detail accessibility hints");
 assertIncludes(appSource, "{showMorePatternDetailActionText}", "windowed selected pattern detail show-more label");
 assertIncludes(appSource, "isShowMorePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "pressed && !isCollapsePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isCollapsePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityLabel={collapsePatternDetailBusyAccessibilityLabel}", "windowed selected pattern detail accessibility label");
+assertIncludes(appSource, "accessibilityHint={collapsePatternDetailAccessibilityHint}", "windowed selected pattern detail accessibility hints");
 assertIncludes(appSource, "{collapsePatternDetailActionText}", "windowed selected pattern detail collapse label");
 assertIncludes(appSource, "isCollapsePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");

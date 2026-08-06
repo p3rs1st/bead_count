@@ -293,6 +293,8 @@ assertIncludes(appSource, "const collapseInventoryText = `收起到 ${inventoryL
 assertIncludes(appSource, "const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;", "inventory window busy action labels");
 assertIncludes(appSource, "const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;", "inventory window busy action labels");
 assertIncludes(appSource, "const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse accessibility label");
+assertIncludes(appSource, "const showMoreInventoryAccessibilityHint = '只展开当前库存列表显示范围，不会修改库存数量。';", "inventory window accessibility hints");
+assertIncludes(appSource, "const collapseInventoryAccessibilityHint = '只收起当前库存列表显示范围，不会修改库存数量。';", "inventory window accessibility hints");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous inventory window reset");
 assertIncludes(appSource, "const inventoryWindowResetKey = [", "synchronous inventory window reset");
 assertIncludes(appSource, "const [appliedInventoryWindowResetKey, setAppliedInventoryWindowResetKey] = useState(inventoryWindowResetKey);", "synchronous inventory window reset");
@@ -339,6 +341,8 @@ assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseInventoryDi
 assertIncludes(appSource, "const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;", "inventory window busy accessibility label");
 assertIncludes(appSource, "accessibilityLabel={showMoreInventoryBusyAccessibilityLabel}", "inventory window show-more accessibility label");
 assertIncludes(appSource, "accessibilityLabel={collapseInventoryBusyAccessibilityLabel}", "inventory window collapse accessibility label");
+assertIncludes(appSource, "accessibilityHint={showMoreInventoryAccessibilityHint}", "inventory window accessibility hints");
+assertIncludes(appSource, "accessibilityHint={collapseInventoryAccessibilityHint}", "inventory window accessibility hints");
 assertIncludes(appSource, "{collapseInventoryActionText}", "inventory window collapse label");
 assertIncludes(appSource, "isShowMoreInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");
 assertIncludes(appSource, "isCollapseInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");

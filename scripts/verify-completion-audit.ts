@@ -3630,7 +3630,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "windowed-list-busy-action-labels",
     requirement: "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running",
-    sourceCheckCount: 33,
+    sourceCheckCount: 49,
   },
   {
     id: "notice-live-region",
@@ -4310,7 +4310,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "windowed-list-busy-label-feedback",
-    sourceCheckCount: 56,
+    sourceCheckCount: 72,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 1,

@@ -2130,6 +2130,8 @@ function AppContent() {
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
+  const showMoreInventoryAccessibilityHint = '只展开当前库存列表显示范围，不会修改库存数量。';
+  const collapseInventoryAccessibilityHint = '只收起当前库存列表显示范围，不会修改库存数量。';
   const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;
   const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
@@ -2338,6 +2340,8 @@ function AppContent() {
     : `当前已显示全部图纸，共 ${activeData.patterns.length} 张。`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
+  const showMorePatternsAccessibilityHint = '只展开当前图纸列表显示范围，不会修改图纸或库存。';
+  const collapsePatternsAccessibilityHint = '只收起当前图纸列表显示范围，不会修改图纸或库存。';
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;
   const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;
   const filteredPatternCombinedShortage = useMemo(() => {
@@ -2669,6 +2673,8 @@ function AppContent() {
   const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;
+  const showMorePatternDetailAccessibilityHint = '只展开当前图纸明细显示范围，不会修改图纸或库存。';
+  const collapsePatternDetailAccessibilityHint = '只收起当前图纸明细显示范围，不会修改图纸或库存。';
   const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;
   const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;
   const patternDetailUsageText = selectedPatternDetail
@@ -2985,6 +2991,8 @@ function AppContent() {
   const collapseAccountsActionText = isBusy ? '处理中' : collapseAccountsText;
   const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
   const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;
+  const showMoreAccountsAccessibilityHint = '只展开当前账号列表显示范围，不会切换、重命名或删除账号。';
+  const collapseAccountsAccessibilityHint = '只收起当前账号列表显示范围，不会切换、重命名或删除账号。';
   const showMoreAccountsBusyAccessibilityLabel = isBusy ? `${showMoreAccountsAccessibilityLabel}，处理中` : showMoreAccountsAccessibilityLabel;
   const collapseAccountsBusyAccessibilityLabel = isBusy ? `${collapseAccountsAccessibilityLabel}，处理中` : collapseAccountsAccessibilityLabel;
 
@@ -5323,6 +5331,7 @@ function AppContent() {
                         disabled={isShowMoreInventoryDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMoreInventoryBusyAccessibilityLabel}
+                        accessibilityHint={showMoreInventoryAccessibilityHint}
                         accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}
                         onPress={showMoreInventory}
                       >
@@ -5346,6 +5355,7 @@ function AppContent() {
                         disabled={isCollapseInventoryDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={collapseInventoryBusyAccessibilityLabel}
+                        accessibilityHint={collapseInventoryAccessibilityHint}
                         accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}
                         onPress={collapseInventoryList}
                       >
@@ -5930,6 +5940,7 @@ function AppContent() {
                         disabled={isShowMorePatternsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMorePatternsBusyAccessibilityLabel}
+                        accessibilityHint={showMorePatternsAccessibilityHint}
                         accessibilityState={{ disabled: isShowMorePatternsDisabled, busy: isBusy }}
                         onPress={showMorePatterns}
                       >
@@ -5953,6 +5964,7 @@ function AppContent() {
                         disabled={isCollapsePatternsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={collapsePatternsBusyAccessibilityLabel}
+                        accessibilityHint={collapsePatternsAccessibilityHint}
                         accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}
                         onPress={collapsePatternList}
                       >
@@ -6532,6 +6544,7 @@ function AppContent() {
                         disabled={isShowMoreAccountsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMoreAccountsBusyAccessibilityLabel}
+                        accessibilityHint={showMoreAccountsAccessibilityHint}
                         accessibilityState={{ disabled: isShowMoreAccountsDisabled, busy: isBusy }}
                         onPress={showMoreAccounts}
                       >
@@ -6555,6 +6568,7 @@ function AppContent() {
                         disabled={isCollapseAccountsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={collapseAccountsBusyAccessibilityLabel}
+                        accessibilityHint={collapseAccountsAccessibilityHint}
                         accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}
                         onPress={collapseAccountList}
                       >
@@ -6878,6 +6892,7 @@ function AppContent() {
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}
                       accessibilityLabel={showMorePatternDetailBusyAccessibilityLabel}
+                      accessibilityHint={showMorePatternDetailAccessibilityHint}
                       onPress={() =>
                         setVisiblePatternDetailCount((count) =>
                           Math.min(selectedPatternDetail.rows.length, count + patternDetailVisibleBatchSize),
@@ -6905,6 +6920,7 @@ function AppContent() {
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}
                       accessibilityLabel={collapsePatternDetailBusyAccessibilityLabel}
+                      accessibilityHint={collapsePatternDetailAccessibilityHint}
                       onPress={resetPatternDetailWindow}
                     >
                       <Text
