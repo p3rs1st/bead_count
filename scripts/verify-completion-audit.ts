@@ -27581,6 +27581,83 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeReadiness",
 ] as const;
 
+const localEvidenceCoverageAudit = {
+  status: localAuditReport.passed && localAuditRequiredArtifactCount > 0 && localAuditMissingArtifactCount === 0
+    ? "covered_locally"
+    : "blocked",
+  localAudit: {
+    steps: localAuditReport.steps.length,
+    requiredArtifacts: localAuditRequiredArtifactCount,
+    missingArtifacts: localAuditMissingArtifactCount,
+    limitation: localAuditReport.limitation,
+  },
+  coreFunctionEvidence: {
+    inventoryDeltaCases: coreReport.inventoryResults.acceptedDeltaCount,
+    gridRecognitionMethod: coreReport.recognitionResults.grid.method,
+    legendPriorityMethod: coreReport.recognitionResults.legendPriority.method,
+    backupSchema: coreReport.fileResults.backup.schema,
+    downloadedPatternFixture: pixelbeadsPatternMetadata.localImage,
+  },
+  webUiEvidence: {
+    command: webUiRunReport.command,
+    projectCount: webUiRunReport.projectCount,
+    testCount: webUiRunReport.testCount,
+    screenshotCount: uiArtifactReport.screenshots.length,
+    reportCount: uiArtifactReport.reports.length,
+    visualReviewScreenshotCount: visualReviewReport.screenshots.length,
+    webVisualReviewScreenshotCount: webVisualReviewReport.review.screenshotCount,
+  },
+  responsivenessAndFeedbackEvidence: {
+    recognitionResponsivenessChecks: recognitionResponsivenessReport.checks.length,
+    inventorySummaryPerformanceChecks: inventorySummaryPerformanceReport.checks.length,
+    accountSummaryPerformanceChecks: accountSummaryPerformanceReport.checks.length,
+    interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
+    longActionEntryPoints: interactionFeedbackReport.longActionEntryPoints.length,
+    interactionFeedbackCheckedItems: interactionFeedbackReport.summary.checkedItemCount,
+  },
+  usabilityEvidence: {
+    accessibilityCheckedElements: interactiveAccessibilityReport.checkedElementCount,
+    disabledControls: disabledStateConsistencyReport.checkedControlCount,
+    textInputs: textInputDisabledConsistencyReport.checkedInputCount,
+    numericInputs: textInputDisabledConsistencyReport.numericKeyboard.inputCount,
+    colorCodeInputs: textInputDisabledConsistencyReport.checkedColorCodeInputCount,
+  },
+  savedEvidenceIntegrity: {
+    fileCount: testEvidenceIntegrityReport.fileCount,
+    totalBytes: testEvidenceIntegrityReport.totalBytes,
+    downloadedPatternFormat: testEvidenceIntegrityReport.downloadedPatternFixture.format,
+    downloadedPatternTotalBeads: testEvidenceIntegrityReport.downloadedPatternFixture.totalBeads,
+    downloadedPatternColorCount: testEvidenceIntegrityReport.downloadedPatternFixture.colorCount,
+    allowedEmptyFileCount: testEvidenceIntegrityReport.allowedEmptyFiles.length,
+    allowedInvalidSignatureFiles: testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
+  },
+  nativeBoundary: {
+    completionAchieved: false,
+    requiredNativeManualCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+    missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+    rerunGateStatus: nativeManualTargetSignalIntakeAudit.rerunGateStatus,
+    canRepeatBlockedNativeAttempts: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+  limitation:
+    "Local, Web, static, and saved-evidence checks are strong supporting evidence, but they do not execute native picker, share-sheet, gesture, runtime responsiveness, or human visual-review workflows.",
+};
+assert.equal(localEvidenceCoverageAudit.localAudit.missingArtifacts, 0, "local evidence coverage audit must expose zero missing local artifacts");
+assert.equal(localEvidenceCoverageAudit.coreFunctionEvidence.gridRecognitionMethod, "grid-color-count", "local evidence coverage audit must expose grid recognition coverage");
+assert.equal(localEvidenceCoverageAudit.coreFunctionEvidence.legendPriorityMethod, "legend-usage", "local evidence coverage audit must expose legend-priority coverage");
+assert(localEvidenceCoverageAudit.webUiEvidence.testCount > 0, "local evidence coverage audit must expose Web UI test coverage");
+assert(localEvidenceCoverageAudit.webUiEvidence.screenshotCount >= 20, "local evidence coverage audit must expose saved UI screenshot coverage");
+assert(localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.longActionEntryPoints > 0, "local evidence coverage audit must expose long-action feedback coverage");
+assert(localEvidenceCoverageAudit.usabilityEvidence.numericInputs > 0, "local evidence coverage audit must expose numeric input ergonomics coverage");
+assert(localEvidenceCoverageAudit.savedEvidenceIntegrity.fileCount > 0, "local evidence coverage audit must expose saved evidence integrity coverage");
+assert.equal(
+  localEvidenceCoverageAudit.nativeBoundary.completionAchieved,
+  false,
+  "local evidence coverage audit must not claim native/manual completion",
+);
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: auditInputSnapshotFiles.map((relativePath) => ({
@@ -27612,6 +27689,7 @@ const report = {
   nativeManualCompletionBlockerGateMatrix,
   nativeManualAppSourceFreshnessAudit,
   nativeManualFinalizationSequenceAudit,
+  localEvidenceCoverageAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
@@ -28137,6 +28215,49 @@ const completionAuditMarkdown = [
   `- First blocked step: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.id}`,
   `- First blocked command: \`${nativeManualFinalizationSequenceAudit.firstBlockedStep.command}\``,
   `- First blocked detail: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.detail}`,
+  "",
+  "## Local Evidence Coverage",
+  "",
+  `- Status: ${localEvidenceCoverageAudit.status}`,
+  `- Local audit steps: ${localEvidenceCoverageAudit.localAudit.steps}`,
+  `- Local required artifacts: ${localEvidenceCoverageAudit.localAudit.requiredArtifacts}`,
+  `- Local missing artifacts: ${localEvidenceCoverageAudit.localAudit.missingArtifacts}`,
+  "- Core function evidence:",
+  `  - Inventory delta cases: ${localEvidenceCoverageAudit.coreFunctionEvidence.inventoryDeltaCases}`,
+  `  - Grid recognition method: ${localEvidenceCoverageAudit.coreFunctionEvidence.gridRecognitionMethod}`,
+  `  - Legend priority method: ${localEvidenceCoverageAudit.coreFunctionEvidence.legendPriorityMethod}`,
+  `  - Backup schema: ${localEvidenceCoverageAudit.coreFunctionEvidence.backupSchema}`,
+  `  - Downloaded pattern fixture: \`${localEvidenceCoverageAudit.coreFunctionEvidence.downloadedPatternFixture}\``,
+  "- Web and visual evidence:",
+  `  - Command: \`${localEvidenceCoverageAudit.webUiEvidence.command}\``,
+  `  - Projects/tests: ${localEvidenceCoverageAudit.webUiEvidence.projectCount}/${localEvidenceCoverageAudit.webUiEvidence.testCount}`,
+  `  - UI screenshots/reports: ${localEvidenceCoverageAudit.webUiEvidence.screenshotCount}/${localEvidenceCoverageAudit.webUiEvidence.reportCount}`,
+  `  - Visual review screenshots: ${localEvidenceCoverageAudit.webUiEvidence.visualReviewScreenshotCount}`,
+  `  - Web visual review screenshots: ${localEvidenceCoverageAudit.webUiEvidence.webVisualReviewScreenshotCount}`,
+  "- Responsiveness and feedback evidence:",
+  `  - Recognition responsiveness checks: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.recognitionResponsivenessChecks}`,
+  `  - Inventory/account performance checks: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.inventorySummaryPerformanceChecks}/${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.accountSummaryPerformanceChecks}`,
+  `  - Feedback contracts: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.interactionFeedbackContracts}`,
+  `  - Long-action entry points: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.longActionEntryPoints}`,
+  `  - Feedback checked items: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.interactionFeedbackCheckedItems}`,
+  "- Usability evidence:",
+  `  - Accessibility checked elements: ${localEvidenceCoverageAudit.usabilityEvidence.accessibilityCheckedElements}`,
+  `  - Disabled controls: ${localEvidenceCoverageAudit.usabilityEvidence.disabledControls}`,
+  `  - Text inputs: ${localEvidenceCoverageAudit.usabilityEvidence.textInputs}`,
+  `  - Numeric inputs: ${localEvidenceCoverageAudit.usabilityEvidence.numericInputs}`,
+  `  - Color-code inputs: ${localEvidenceCoverageAudit.usabilityEvidence.colorCodeInputs}`,
+  "- Saved evidence integrity:",
+  `  - Files/bytes: ${localEvidenceCoverageAudit.savedEvidenceIntegrity.fileCount}/${localEvidenceCoverageAudit.savedEvidenceIntegrity.totalBytes}`,
+  `  - Downloaded pattern: format=${localEvidenceCoverageAudit.savedEvidenceIntegrity.downloadedPatternFormat}; beads=${localEvidenceCoverageAudit.savedEvidenceIntegrity.downloadedPatternTotalBeads}; colors=${localEvidenceCoverageAudit.savedEvidenceIntegrity.downloadedPatternColorCount}`,
+  `  - Allowed empty files: ${localEvidenceCoverageAudit.savedEvidenceIntegrity.allowedEmptyFileCount}`,
+  `  - Allowed invalid signatures: ${localEvidenceCoverageAudit.savedEvidenceIntegrity.allowedInvalidSignatureFiles.join(", ") || "None"}`,
+  "- Native/manual boundary:",
+  `  - Completion achieved by local evidence: ${localEvidenceCoverageAudit.nativeBoundary.completionAchieved}`,
+  `  - Required native/manual cases: ${localEvidenceCoverageAudit.nativeBoundary.requiredNativeManualCases}`,
+  `  - Missing required evidence/steps/expected/outcome notes: ${localEvidenceCoverageAudit.nativeBoundary.missingRequiredEvidence}/${localEvidenceCoverageAudit.nativeBoundary.missingRequiredSteps}/${localEvidenceCoverageAudit.nativeBoundary.missingExpectedResults}/${localEvidenceCoverageAudit.nativeBoundary.missingRequiredOutcomeNotes}`,
+  `  - Rerun gate status: ${localEvidenceCoverageAudit.nativeBoundary.rerunGateStatus}`,
+  `  - Can repeat blocked native attempts: ${localEvidenceCoverageAudit.nativeBoundary.canRepeatBlockedNativeAttempts}`,
+  `- Limitation: ${localEvidenceCoverageAudit.limitation}`,
   "",
   "## Remaining Blocker Overview",
   "",
@@ -28701,6 +28822,7 @@ const completionAuditMarkdown = [
 assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
+    completionAuditMarkdown.includes("## Local Evidence Coverage") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Objective Traceability Matrix") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
@@ -28717,6 +28839,49 @@ assert(
     completionAuditMarkdown.includes("## Completion Guardrails") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${localEvidenceCoverageAudit.status}`) &&
+    completionAuditMarkdown.includes(`- Local audit steps: ${localEvidenceCoverageAudit.localAudit.steps}`) &&
+    completionAuditMarkdown.includes(
+      `- Local required artifacts: ${localEvidenceCoverageAudit.localAudit.requiredArtifacts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Local missing artifacts: ${localEvidenceCoverageAudit.localAudit.missingArtifacts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Grid recognition method: ${localEvidenceCoverageAudit.coreFunctionEvidence.gridRecognitionMethod}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Legend priority method: ${localEvidenceCoverageAudit.coreFunctionEvidence.legendPriorityMethod}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Downloaded pattern fixture: \`${localEvidenceCoverageAudit.coreFunctionEvidence.downloadedPatternFixture}\``,
+    ) &&
+    completionAuditMarkdown.includes(`  - Command: \`${localEvidenceCoverageAudit.webUiEvidence.command}\``) &&
+    completionAuditMarkdown.includes(
+      `  - Projects/tests: ${localEvidenceCoverageAudit.webUiEvidence.projectCount}/${localEvidenceCoverageAudit.webUiEvidence.testCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - UI screenshots/reports: ${localEvidenceCoverageAudit.webUiEvidence.screenshotCount}/${localEvidenceCoverageAudit.webUiEvidence.reportCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Long-action entry points: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.longActionEntryPoints}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Accessibility checked elements: ${localEvidenceCoverageAudit.usabilityEvidence.accessibilityCheckedElements}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Files/bytes: ${localEvidenceCoverageAudit.savedEvidenceIntegrity.fileCount}/${localEvidenceCoverageAudit.savedEvidenceIntegrity.totalBytes}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion achieved by local evidence: ${localEvidenceCoverageAudit.nativeBoundary.completionAchieved}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Required native/manual cases: ${localEvidenceCoverageAudit.nativeBoundary.requiredNativeManualCases}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Limitation: ${localEvidenceCoverageAudit.limitation}`),
+  "completion audit markdown summary must expose local evidence coverage and its native/manual boundary",
 );
 assert(
   completionAuditMarkdown.includes(`- Source phrases traced: ${objectiveTraceability.length}`) &&

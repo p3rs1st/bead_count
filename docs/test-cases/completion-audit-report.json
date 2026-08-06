@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T05:34:55.678Z",
+  "generatedAt": "2026-08-06T05:37:50.334Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "7c5a38c91e9142091165768ee4f8d669c448c46bd5c34ab47ee32a362362dafe"
+      "sha256": "a75c8887b95170b80179371131ad64ba95dd493467f8072a0142b2f46bb393dc"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "5eafc72906a853dc08bcd34147ae5abd85b2d1d6f75452733b8c9ce7db615723"
+      "sha256": "27aa91d551ea4462813cedcb3d7bd270c30c1bfbfea57d52f4423faf45a78698"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "411ff3bc16aac515be28d0089349d4e53677807a0b600217dad34ae3cc399eef"
+      "sha256": "500ea2919eec17f866427c2a9a27f0b243422126c2bb141799febb09e9be8d64"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "13fe15ba90491a6f47fff044f59b59706c623a39e1e27e11cc6a99a20fcf5497"
+      "sha256": "81cc680653610e59dc8049ede0d2fc23cdf3db71c7f764139b35b4da939e619c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7207,6 +7207,68 @@
         "detail": "9 blocker group(s) remain"
       }
     ]
+  },
+  "localEvidenceCoverageAudit": {
+    "status": "covered_locally",
+    "localAudit": {
+      "steps": 74,
+      "requiredArtifacts": 99,
+      "missingArtifacts": 0,
+      "limitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It records optional QA tooling availability, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit."
+    },
+    "coreFunctionEvidence": {
+      "inventoryDeltaCases": 3,
+      "gridRecognitionMethod": "grid-color-count",
+      "legendPriorityMethod": "legend-usage",
+      "backupSchema": "bead-count-backup",
+      "downloadedPatternFixture": "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
+    },
+    "webUiEvidence": {
+      "command": "npx playwright test --reporter=json",
+      "projectCount": 2,
+      "testCount": 30,
+      "screenshotCount": 20,
+      "reportCount": 28,
+      "visualReviewScreenshotCount": 20,
+      "webVisualReviewScreenshotCount": 20
+    },
+    "responsivenessAndFeedbackEvidence": {
+      "recognitionResponsivenessChecks": 7,
+      "inventorySummaryPerformanceChecks": 7,
+      "accountSummaryPerformanceChecks": 6,
+      "interactionFeedbackContracts": 11,
+      "longActionEntryPoints": 24,
+      "interactionFeedbackCheckedItems": 431
+    },
+    "usabilityEvidence": {
+      "accessibilityCheckedElements": 89,
+      "disabledControls": 69,
+      "textInputs": 12,
+      "numericInputs": 3,
+      "colorCodeInputs": 4
+    },
+    "savedEvidenceIntegrity": {
+      "fileCount": 713,
+      "totalBytes": 31853013,
+      "downloadedPatternFormat": "webp",
+      "downloadedPatternTotalBeads": 680,
+      "downloadedPatternColorCount": 15,
+      "allowedEmptyFileCount": 12,
+      "allowedInvalidSignatureFiles": [
+        "docs/test-cases/ui/web-invalid-backup.zip"
+      ]
+    },
+    "nativeBoundary": {
+      "completionAchieved": false,
+      "requiredNativeManualCases": 8,
+      "missingRequiredEvidence": 54,
+      "missingRequiredSteps": 46,
+      "missingExpectedResults": 38,
+      "missingRequiredOutcomeNotes": 44,
+      "rerunGateStatus": "blocked_until_new_native_target_signal",
+      "canRepeatBlockedNativeAttempts": false
+    },
+    "limitation": "Local, Web, static, and saved-evidence checks are strong supporting evidence, but they do not execute native picker, share-sheet, gesture, runtime responsiveness, or human visual-review workflows."
   },
   "localAuditPassed": true,
   "localAuditSteps": 74,
@@ -26900,7 +26962,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "7c5a38c91e9142091165768ee4f8d669c448c46bd5c34ab47ee32a362362dafe"
+          "sha256": "a75c8887b95170b80179371131ad64ba95dd493467f8072a0142b2f46bb393dc"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27128,7 +27190,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "411ff3bc16aac515be28d0089349d4e53677807a0b600217dad34ae3cc399eef"
+          "sha256": "500ea2919eec17f866427c2a9a27f0b243422126c2bb141799febb09e9be8d64"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29760,7 +29822,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "411ff3bc16aac515be28d0089349d4e53677807a0b600217dad34ae3cc399eef"
+        "handoffReport": "500ea2919eec17f866427c2a9a27f0b243422126c2bb141799febb09e9be8d64"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
