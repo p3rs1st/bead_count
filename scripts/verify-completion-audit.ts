@@ -28173,6 +28173,36 @@ const completionAuditMarkdown = [
     (manualCase) => `    - ${manualCase.caseId}: ${manualCase.readyForResultEntry}; next \`${manualCase.nextCaptureCommand}\`; ${manualCase.reason}`,
   ),
   `  - Shortcut-excluded rule: ${nativeManualBlockerSummary.shortcutExcludedCapture.rule}`,
+  "- Current app-source fingerprint files:",
+  formatMarkdownArtifacts(nativeManualAppSourceFreshnessAudit.fingerprintFiles),
+  "- Synced app-source reports:",
+  ...nativeManualAppSourceFreshnessAudit.syncedReports.map(
+    (report) => `  - ${report.name}: current=${report.current}; \`${report.report}\``,
+  ),
+  "",
+  "## Native Artifact Freshness Matrix",
+  "",
+  `- Artifact coverage status: ${nativeManualArtifactCoverageSummary.status}`,
+  `- Artifact matrix complete: ${nativeManualArtifactCoverageSummary.artifactMatrixComplete}`,
+  `- Capture commands: ${nativeManualArtifactCoverageSummary.captureCommandCount}`,
+  `- Expected capture artifacts: ${nativeManualArtifactCoverageSummary.expectedCaptureArtifactCount}`,
+  `- Present capture artifacts: ${nativeManualArtifactCoverageSummary.presentCaptureArtifactCount}`,
+  `- Missing capture artifacts: ${nativeManualArtifactCoverageSummary.missingCaptureArtifactCount}`,
+  `- Invalid capture artifacts: ${nativeManualArtifactCoverageSummary.invalidCaptureArtifactCount}`,
+  `- Queue artifact evidence: ${nativeManualArtifactCoverageSummary.queueArtifactEvidenceCount}`,
+  `- Candidate evidence: ${nativeManualArtifactCoverageSummary.candidateEvidenceCount}`,
+  `- Canonical notes files: ${nativeManualArtifactCoverageSummary.canonicalNotesFileCount}`,
+  `- Synced app-source reports: ${nativeManualAppSourceFreshnessAudit.syncedReportCount}`,
+  `- Stale app-source reports: ${nativeManualAppSourceFreshnessAudit.staleReportCount}`,
+  `- Candidate environment requirement: ${nativeManualAppSourceFreshnessAudit.candidateEnvironmentRequirement}`,
+  `- Candidate notes requirement: ${nativeManualAppSourceFreshnessAudit.candidateNotesRequirement}`,
+  `- Capture provenance requirement: ${nativeManualAppSourceFreshnessAudit.captureProvenanceRequirement}`,
+  "- Artifact rows:",
+  ...nativeManualArtifactCoverageAudit.cases.map(
+    (manualCase) =>
+      `  - ${manualCase.caseId}: status=${manualCase.status}; captures=${manualCase.captureCommandCount}; expected=${manualCase.expectedCaptureArtifactCount}; present=${manualCase.presentCaptureArtifactCount}; missing=${manualCase.missingCaptureArtifactCount}; invalid=${manualCase.invalidCaptureArtifactCount}; candidateEvidence=${manualCase.candidateEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; ready=${manualCase.allCaptureArtifactsReady}`,
+  ),
+  "",
   "- Native manual result entry finalization:",
   `  - Result-entry checklist: \`${nativeManualBlockerSummary.resultEntryFinalization.resultEntryChecklist.command}\``,
   `  - Candidate init: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateInitialization.command}\``,
@@ -28363,6 +28393,7 @@ assert(
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
+    completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
     completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Guardrails") &&
@@ -28631,6 +28662,42 @@ assert(
     completionAuditMarkdown.includes(`  - ${evidence.caseId}: \`${evidence.path}\` (${evidence.kind})`),
   ),
   "completion audit markdown summary must expose every missing native/manual evidence file",
+);
+assert(
+  completionAuditMarkdown.includes(`- Artifact coverage status: ${nativeManualArtifactCoverageSummary.status}`) &&
+    completionAuditMarkdown.includes(
+      `- Artifact matrix complete: ${nativeManualArtifactCoverageSummary.artifactMatrixComplete}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Expected capture artifacts: ${nativeManualArtifactCoverageSummary.expectedCaptureArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Present capture artifacts: ${nativeManualArtifactCoverageSummary.presentCaptureArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Invalid capture artifacts: ${nativeManualArtifactCoverageSummary.invalidCaptureArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Synced app-source reports: ${nativeManualAppSourceFreshnessAudit.syncedReportCount}`) &&
+    completionAuditMarkdown.includes(`- Stale app-source reports: ${nativeManualAppSourceFreshnessAudit.staleReportCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Capture provenance requirement: ${nativeManualAppSourceFreshnessAudit.captureProvenanceRequirement}`,
+    ),
+  "completion audit markdown summary must expose artifact freshness counts and requirements",
+);
+assert(
+  nativeManualAppSourceFreshnessAudit.fingerprintFiles.every((file) => completionAuditMarkdown.includes(`  - \`${file}\``)) &&
+    nativeManualAppSourceFreshnessAudit.syncedReports.every((report) =>
+      completionAuditMarkdown.includes(`  - ${report.name}: current=${report.current}; \`${report.report}\``),
+    ),
+  "completion audit markdown summary must expose app-source fingerprint files and synced reports",
+);
+assert(
+  nativeManualArtifactCoverageAudit.cases.every((manualCase) =>
+    completionAuditMarkdown.includes(
+      `  - ${manualCase.caseId}: status=${manualCase.status}; captures=${manualCase.captureCommandCount}; expected=${manualCase.expectedCaptureArtifactCount}; present=${manualCase.presentCaptureArtifactCount}; missing=${manualCase.missingCaptureArtifactCount}; invalid=${manualCase.invalidCaptureArtifactCount}; candidateEvidence=${manualCase.candidateEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; ready=${manualCase.allCaptureArtifactsReady}`,
+    ),
+  ),
+  "completion audit markdown summary must expose every native/manual artifact freshness row",
 );
 assert(
   nativeManualBlockerSummary.missingEvidenceRecoveryInstructions.every(
