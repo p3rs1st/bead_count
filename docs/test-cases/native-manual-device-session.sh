@@ -152,6 +152,20 @@ require_all_phase_finalization_confirmation() {
   fi
 }
 
+require_native_rerun_gate_open() {
+  local gate_status='blocked_until_new_native_target_signal'
+  local should_repeat='false'
+  if [[ "${RUN_NATIVE_SESSION:-0}" == "1" && "$should_repeat" != "true" ]]; then
+    echo "Native rerun gate is closed: $gate_status" >&2
+    echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.' >&2
+    echo "Acceptable new native target signals:" >&2
+    echo '- An adb device reports state=device and can launch the app UI.' >&2
+    echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.' >&2
+    echo '- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.' >&2
+    return 1
+  fi
+}
+
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 0"
@@ -454,6 +468,7 @@ print_plan() {
 }
 
 run_prepare() {
+  require_native_rerun_gate_open
   echo "Preparing connected native target."
   run_command 'npm run test:native-device-evidence'
   run_command 'npm run test:native-fixture-staging'
@@ -471,10 +486,12 @@ run_capture_preflight() {
 }
 
 run_capture_interactive() {
+  require_native_rerun_gate_open
   run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh'
 }
 
 run_capture_continuous() {
+  require_native_rerun_gate_open
   run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh'
 }
 
@@ -518,6 +535,7 @@ case "$PHASE" in
     ;;
   all)
     require_all_phase_finalization_confirmation
+    require_native_rerun_gate_open
     run_prepare
     run_command 'npm run test:native-manual-session-preflight'
     run_capture_interactive

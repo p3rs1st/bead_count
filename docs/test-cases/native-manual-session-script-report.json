@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T01:21:07.566Z",
+  "generatedAt": "2026-08-06T01:36:05.288Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "8258d3946a6f9cb7715108a4d24ab11472a3eae3992d8fa678d41a845697f79a"
+      "sha256": "a004ef942f06b7ec1016b3713b6e251c39798d043507e360d6acf56eedb9f2c5"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4eb1170dac024a2a8d1c29fa9277701a0f679e6f7160d2edca3707fc7a16ce44"
+      "sha256": "4a0fa9a9bb6c10e74fc988f5488d58d395e713e544a3d66bbe17dd0a957e743d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c23cb86e6e3b4ca48186b838ebbf9268585e44dc943674f7ab7c797c8b588f26"
+      "sha256": "8d13f30bf5a1af0883d18960c5b51d1e802c76fd9d34871e8c44193a14f9d78b"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "9f34ac5afa0b55ca4124efed17fdbfece8dc0203736a8e55dad77b0659e02703"
+      "sha256": "34ff271eec711a7308de335c89ecc663712d08604fdcf156d207caaa86cc78f7"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "abdc16d5dd31cc8524abd64e607677574e9f0208cb4a2135a45190e23a47c292"
+      "sha256": "f371e1d38679435c5777d33f526e17237cff5838d2524ff2ee792da65cc457a7"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "62ed81f15b46dcc5f48f12738151e395da454921eded81c230f1b36f7ed7c8aa",
-    "lineCount": 531,
+    "sha256": "a2802feec13506d64520d8b65d7cf5a5457bfdb6a1eeb9b7febeae1df998199a",
+    "lineCount": 549,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -274,6 +274,24 @@
       ],
       "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     }
+  },
+  "rerunGateExecutionBlockCheck": {
+    "name": "prepare-rerun-gate-closed",
+    "skipped": false,
+    "exitCode": 1,
+    "signal": null,
+    "stdoutTail": [],
+    "stderrTail": [
+      "Native rerun gate is closed: blocked_until_new_native_target_signal",
+      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Acceptable new native target signals:",
+      "- An adb device reports state=device and can launch the app UI.",
+      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "stderrIncludesClosedGateReason": true,
+    "stoppedBeforePrepareMessage": true,
+    "acceptableNewSignalsPrinted": true
   },
   "resultEntrySummary": {
     "status": "missing_native_manual_evidence",
@@ -1013,11 +1031,9 @@
     {
       "name": "unsupported-command",
       "exitCode": 1,
-      "stdoutTail": [
-        "Preparing connected native target."
-      ],
+      "stdoutTail": [],
       "stderrTail": [
-        "Unsupported session command body: node scripts/not-supported-by-session-parser.js"
+        "Unsupported session command body: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 node scripts/not-supported-by-session-parser.js"
       ]
     },
     {
@@ -1050,6 +1066,7 @@
     "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
     "generated session shell executes parsed session commands directly without bash -lc",
     "generated session shell rejects unsupported or duplicated parsed commands before execution",
+    "generated session shell blocks adb-backed execution while the native rerun gate is closed",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell rejects malformed session gate values before phase execution",

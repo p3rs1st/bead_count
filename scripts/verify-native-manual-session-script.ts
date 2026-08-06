@@ -344,6 +344,7 @@ const assertions = [
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
+  "generated session shell blocks adb-backed execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
@@ -912,6 +913,18 @@ const sessionLines = [
   "  fi",
   "}",
   "",
+  "require_native_rerun_gate_open() {",
+  `  local gate_status=${shellQuote(deviceReadinessSummary.rerunGate.status)}`,
+  `  local should_repeat=${shellQuote(String(deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts))}`,
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" && \"$should_repeat\" != \"true\" ]]; then",
+  "    echo \"Native rerun gate is closed: $gate_status\" >&2",
+  `    echo ${shellQuote(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`)} >&2`,
+  "    echo \"Acceptable new native target signals:\" >&2",
+  ...deviceReadinessSummary.rerunGate.acceptableNewSignals.map((signal) => `    echo ${shellQuote(`- ${signal}`)} >&2`),
+  "    return 1",
+  "  fi",
+  "}",
+  "",
   "print_plan() {",
   `  echo "Native/manual status: ${nextActionsReport.status}"`,
   `  echo "Current online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}"`,
@@ -1079,6 +1092,7 @@ const sessionLines = [
   "}",
   "",
   "run_prepare() {",
+  "  require_native_rerun_gate_open",
   "  echo \"Preparing connected native target.\"",
   ...prepareCommands.map((command) => `  run_command ${shellQuote(command)}`),
   "}",
@@ -1092,10 +1106,12 @@ const sessionLines = [
   "}",
   "",
   "run_capture_interactive() {",
+  "  require_native_rerun_gate_open",
   `  run_command ${shellQuote(`RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash ${captureCommandsReport.script.file}`)}`,
   "}",
   "",
   "run_capture_continuous() {",
+  "  require_native_rerun_gate_open",
   `  run_command ${shellQuote(`RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${captureCommandsReport.script.file}`)}`,
   "}",
   "",
@@ -1135,6 +1151,7 @@ const sessionLines = [
   "    ;;",
   "  all)",
   "    require_all_phase_finalization_confirmation",
+  "    require_native_rerun_gate_open",
   "    run_prepare",
   "    run_command 'npm run test:native-manual-session-preflight'",
   "    run_capture_interactive",
@@ -1400,6 +1417,68 @@ assert(
   "session script all execution must fail with a finalization confirmation message",
 );
 
+const rerunGateExecutionBlockCheck = deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts
+  ? {
+      name: "prepare-rerun-gate-open",
+      skipped: true,
+      exitCode: null,
+      signal: null,
+      stdoutTail: [] as string[],
+      stderrTail: [] as string[],
+      stderrIncludesClosedGateReason: false,
+      stoppedBeforePrepareMessage: true,
+      acceptableNewSignalsPrinted: false,
+    }
+  : (() => {
+      const result = spawnSync("bash", [SESSION_SCRIPT_PATH], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        timeout: 30000,
+        env: {
+          ...process.env,
+          NATIVE_SESSION_PHASE: "prepare",
+          RUN_NATIVE_SESSION: "1",
+        },
+      });
+      return {
+        name: "prepare-rerun-gate-closed",
+        skipped: false,
+        exitCode: result.status,
+        signal: result.signal,
+        stdoutTail: outputTail(result.stdout),
+        stderrTail: outputTail(result.stderr),
+        stderrIncludesClosedGateReason:
+          result.stderr.includes("Native rerun gate is closed") &&
+          result.stderr.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`),
+        stoppedBeforePrepareMessage: !result.stdout.includes("Preparing connected native target."),
+        acceptableNewSignalsPrinted: deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
+          result.stderr.includes(`- ${signal}`),
+        ),
+      };
+    })();
+if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert.equal(
+    rerunGateExecutionBlockCheck.exitCode,
+    1,
+    "session script prepare execution must fail fast while native rerun gate is closed",
+  );
+  assert.equal(
+    rerunGateExecutionBlockCheck.stderrIncludesClosedGateReason,
+    true,
+    "session script prepare execution must print the closed native rerun gate reason",
+  );
+  assert.equal(
+    rerunGateExecutionBlockCheck.stoppedBeforePrepareMessage,
+    true,
+    "session script prepare execution must stop before printing the adb-backed prepare message",
+  );
+  assert.equal(
+    rerunGateExecutionBlockCheck.acceptableNewSignalsPrinted,
+    true,
+    "session script prepare execution must print acceptable native target signals when blocked",
+  );
+}
+
 const unknownPhase = runSessionScript({ NATIVE_SESSION_PHASE: "unknown" });
 assert.notEqual(unknownPhase.status, 0, "session script must reject unknown phases");
 assert(unknownPhase.stderr.includes("Unknown NATIVE_SESSION_PHASE"), "session script unknown phase error changed");
@@ -1449,11 +1528,11 @@ const unsupportedCommand = runMutatedSessionScript(
   "unsupported-command",
   (script) =>
     script.replace(
-      "  run_command 'npm run test:native-device-evidence'",
-      "  run_command 'node scripts/not-supported-by-session-parser.js'",
+      "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'",
+      "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 node scripts/not-supported-by-session-parser.js'",
     ),
   {
-    NATIVE_SESSION_PHASE: "prepare",
+    NATIVE_SESSION_PHASE: "capture-preflight",
     RUN_NATIVE_SESSION: "1",
   },
 );
@@ -1513,6 +1592,7 @@ const report = {
     nextRecommendedCapture,
   },
   deviceReadinessSummary,
+  rerunGateExecutionBlockCheck,
   resultEntrySummary,
   resultEntryCompletionBoundary: resultEntryChecklistReport.completionBoundary,
   resultEntryCaseSummaries,

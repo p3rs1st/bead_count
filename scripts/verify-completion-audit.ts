@@ -1967,6 +1967,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
+  "generated session shell blocks adb-backed execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
@@ -6657,6 +6658,17 @@ const nativeManualSessionScriptReport = JSON.parse(
     captureDeviceEvidenceReadyCheck: string;
     rerunGate: NativeRerunGate;
   };
+  rerunGateExecutionBlockCheck: {
+    name: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePrepareMessage: boolean;
+    acceptableNewSignalsPrinted: boolean;
+  };
   resultEntrySummary: {
     status: string;
     caseCount: number;
@@ -6939,6 +6951,17 @@ const nativeManualSessionPreflightReport = JSON.parse(
         captureManifestMissingArtifactCount: number;
         captureManifestInvalidArtifactCount: number;
         defaultCandidateExists: boolean;
+      };
+      rerunGateExecutionBlockCheck: {
+        name: string;
+        skipped: boolean;
+        exitCode: number | null;
+        signal: NodeJS.Signals | null;
+        stdoutTail: string[];
+        stderrTail: string[];
+        stderrIncludesClosedGateReason: boolean;
+        stoppedBeforePrepareMessage: boolean;
+        acceptableNewSignalsPrinted: boolean;
       };
       parserNegativeChecks: Array<{
         name: string;
@@ -14549,6 +14572,38 @@ assert(
     ?.stderrTail.some((line) => line.includes("Unknown NATIVE_SESSION_PHASE")),
   "native manual session script unknown phase check must reject invalid phases",
 );
+assert.equal(
+  nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.skipped,
+  nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "native manual session script rerun gate execution block check must follow native rerun gate status",
+);
+if (!nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert.equal(
+    nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.name,
+    "prepare-rerun-gate-closed",
+    "native manual session script must check prepare execution while the native rerun gate is closed",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.exitCode,
+    1,
+    "native manual session script prepare execution must fail while the native rerun gate is closed",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.stderrIncludesClosedGateReason,
+    true,
+    "native manual session script prepare execution must print the native rerun gate reason",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.stoppedBeforePrepareMessage,
+    true,
+    "native manual session script prepare execution must stop before adb-backed prepare output",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.acceptableNewSignalsPrinted,
+    true,
+    "native manual session script prepare execution block must print acceptable target signals",
+  );
+}
 assert.deepEqual(
   nativeManualSessionScriptReport.parserNegativeChecks.map((check) => check.name),
   ["unsupported-command", "duplicate-env-assignment", "invalid-session-gate", "invalid-finalize-gate"],
@@ -14592,6 +14647,8 @@ assert(
     nativeManualSessionScript.includes("validate_optional_session_gate RUN_NATIVE_SESSION") &&
     nativeManualSessionScript.includes("validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     nativeManualSessionScript.includes("Native/manual session gate must be unset, 0, or 1") &&
+    nativeManualSessionScript.includes("require_native_rerun_gate_open") &&
+    nativeManualSessionScript.includes("Native rerun gate is closed") &&
     nativeManualSessionScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
     nativeManualSessionScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualSessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
@@ -14636,6 +14693,15 @@ assert(
     nativeManualSessionScript.includes("run_candidate_command") &&
     nativeManualSessionScript.includes("require_finalization_candidate") &&
     nativeManualSessionScript.includes("require_all_phase_finalization_confirmation") &&
+    /run_prepare\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*Preparing connected native target/.test(
+      nativeManualSessionScript,
+    ) &&
+    /run_capture_interactive\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1/.test(
+      nativeManualSessionScript,
+    ) &&
+    /run_capture_continuous\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*RUN_NATIVE_CAPTURE_COMMANDS=1 bash/.test(
+      nativeManualSessionScript,
+    ) &&
     nativeManualSessionScript.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     nativeManualSessionScript.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate>") &&
     nativeManualSessionScript.includes(
@@ -14651,7 +14717,7 @@ assert(
     /run_candidate_command 'npm run test:native-result-readiness'/.test(nativeManualSessionFinalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-apply'/.test(nativeManualSessionFinalizeFunction) &&
     /require_all_phase_finalization_confirmation/.test(nativeManualSessionAllPhase) &&
-    /run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_interactive/.test(
+    /require_native_rerun_gate_open[\s\S]*run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_interactive/.test(
       nativeManualSessionAllPhase,
     ) &&
     /run_capture_interactive/.test(nativeManualSessionAllPhase) &&
@@ -14991,6 +15057,7 @@ assert.deepEqual(
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
     rerunGate: nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate,
+    rerunGateExecutionBlockCheck: nativeManualSessionScriptReport.rerunGateExecutionBlockCheck,
     resultEntrySummary: nativeManualSessionScriptReport.resultEntrySummary,
     parserNegativeChecks: nativeManualSessionScriptReport.parserNegativeChecks.map((check) => ({
       name: check.name,

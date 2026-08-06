@@ -206,6 +206,17 @@ type SessionScriptReport = {
   deviceReadinessSummary: {
     rerunGate: NativeRerunGate;
   };
+  rerunGateExecutionBlockCheck: {
+    name: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePrepareMessage: boolean;
+    acceptableNewSignalsPrinted: boolean;
+  };
   parserNegativeChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -911,6 +922,38 @@ assert(
 for (const check of sessionScriptReport.parserNegativeChecks) {
   assert.notEqual(check.exitCode, 0, `session preflight parser negative check must fail: ${check.name}`);
 }
+assert.equal(
+  sessionScriptReport.rerunGateExecutionBlockCheck.skipped,
+  sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts,
+  "session preflight requires rerun gate execution block check to follow native rerun gate status",
+);
+if (!sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert.equal(
+    sessionScriptReport.rerunGateExecutionBlockCheck.name,
+    "prepare-rerun-gate-closed",
+    "session preflight requires prepare execution to check the closed native rerun gate",
+  );
+  assert.equal(
+    sessionScriptReport.rerunGateExecutionBlockCheck.exitCode,
+    1,
+    "session preflight requires prepare execution to fail while native rerun gate is closed",
+  );
+  assert.equal(
+    sessionScriptReport.rerunGateExecutionBlockCheck.stderrIncludesClosedGateReason,
+    true,
+    "session preflight requires prepare execution to print the closed native rerun gate reason",
+  );
+  assert.equal(
+    sessionScriptReport.rerunGateExecutionBlockCheck.stoppedBeforePrepareMessage,
+    true,
+    "session preflight requires prepare execution to stop before adb-backed prepare output",
+  );
+  assert.equal(
+    sessionScriptReport.rerunGateExecutionBlockCheck.acceptableNewSignalsPrinted,
+    true,
+    "session preflight requires prepare execution block to print acceptable target signals",
+  );
+}
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
 assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1");
 assert.equal(captureCommandsReport.script.executionPreflightOnlyGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1");
@@ -1130,6 +1173,7 @@ const report = {
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
       rerunGate: sessionScriptReport.deviceReadinessSummary.rerunGate,
+      rerunGateExecutionBlockCheck: sessionScriptReport.rerunGateExecutionBlockCheck,
       resultEntrySummary: sessionScriptReport.resultEntrySummary,
       parserNegativeChecks: sessionScriptReport.parserNegativeChecks.map((check) => ({
         name: check.name,
