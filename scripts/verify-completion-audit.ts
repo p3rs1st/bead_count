@@ -3737,7 +3737,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 26,
+    sourceCheckCount: 28,
     reportCount: 2,
   },
   {
@@ -4338,7 +4338,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 161,
+    sourceCheckCount: 163,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,

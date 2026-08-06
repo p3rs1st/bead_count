@@ -275,6 +275,7 @@ assertExcludes(appSource, "const canResetLowStockTarget = lowStockTargetText.tri
 assertExcludes(appSource, "const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "raw low stock target reset state");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
+assertIncludes(appSource, "const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget\n    ? `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`\n    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;", "low stock target reset accessibility hint");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory search action labels");
 assertIncludes(appSource, "const hasHiddenInventoryRows = hiddenFilteredInventoryCount > 0;", "precomputed inventory window visibility state");
@@ -326,6 +327,7 @@ assertIncludes(appSource, "{batchApplyActionText}", "empty inventory action labe
 assertIncludes(appSource, "{batchResetActionText}", "empty inventory action labels");
 assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{lowStockTargetResetActionText}", "empty low stock target action labels");
+assertIncludes(appSource, "accessibilityHint={lowStockTargetResetAccessibilityHint}", "low stock target reset accessibility hint");
 assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{inventorySearchClearActionText}", "empty inventory search action labels");
 assertIncludes(appSource, "{hasHiddenInventoryRows ? (", "inventory window visibility state");

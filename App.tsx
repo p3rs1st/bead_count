@@ -3289,6 +3289,9 @@ function AppContent() {
   const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
   const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;
   const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
+  const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget
+    ? `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`
+    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
@@ -5087,6 +5090,7 @@ function AppContent() {
                     disabled={isLowStockTargetResetDisabled}
                     accessibilityRole="button"
                     accessibilityLabel={lowStockTargetResetAccessibilityLabel}
+                    accessibilityHint={lowStockTargetResetAccessibilityHint}
                     accessibilityState={{ disabled: isLowStockTargetResetDisabled, busy: isBusy }}
                     onPress={resetLowStockTargetInput}
                   >
