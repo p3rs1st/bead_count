@@ -268,6 +268,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');",
       "busyRef.current = '保存库存';\n      setBusy('保存库存');",
       "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
+      "const excelImportAccessibilityHint = `会把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；导入前不会修改其他账号。`;",
+      "accessibilityHint={excelImportAccessibilityHint}",
     ],
     reportEvidence: [
       {
@@ -294,6 +296,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "busyRef.current = '准备图纸';\n        setBusy('准备图纸');",
       "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
       "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
+      "const patternImportAccessibilityHint = '会新增一张图纸并在后台识别用量，不会立即扣减库存。';",
+      "accessibilityHint={patternImportAccessibilityHint}",
     ],
     reportEvidence: [
       {

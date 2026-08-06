@@ -3403,7 +3403,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 42,
+    sourceCheckCount: 44,
   },
   {
     id: "pattern-import",
@@ -3411,7 +3411,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 35,
+    sourceCheckCount: 37,
   },
   {
     id: "inventory-export",
@@ -4302,7 +4302,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 232,
+    sourceCheckCount: 236,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4418,8 +4418,8 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 3,
   },
-  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 9, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
-  { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 9, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 11, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 11, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
   {
     id: "filtered-pattern-shortage-fill",
     label: "填入当前筛选图纸合并缺口到批量输入",

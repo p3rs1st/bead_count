@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T19:22:50.378Z",
+  "generatedAt": "2026-08-06T19:33:48.514Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "457574392dcee7fc92cacef99e5ac2b2485e2d9a6c0d51a0ceab3eceeffeb37e"
+      "sha256": "b511bade791c341fd50a7e17194dfda6986dd2d038b884fa37bca069c2667503"
     },
     {
       "file": "App.tsx",
-      "sha256": "7a206b66eaf17c92c3cd42930b9ed17700b78e0f55d75e4eaca786b7eb85f568"
+      "sha256": "f85a6e94bd8ee4c4ef60f1c7fcb43e3e2c69222912ba17955d9516df4f9d543f"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1218,
+    "sourceCheckCount": 1226,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 232,
+      "sourceCheckCount": 236,
       "reportEvidence": [
         {
           "reports": [
@@ -758,7 +758,7 @@
     {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -786,7 +786,7 @@
     {
       "id": "pattern-import",
       "label": "选择图纸图片并识别",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
