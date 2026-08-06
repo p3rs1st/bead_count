@@ -1893,8 +1893,9 @@ const busyProtectedActionCoverage = [
       "accessibilityLabel={accountDeleteAccessibilityLabel}",
       "{accountRenameActionText}",
       "{accountDeleteActionText}",
-      "const isAccountCreateDisabled = !trimmedAccountName || isBusy;",
-      "const accountCreateActionText = isBusy ? '保存中' : trimmedAccountName ? '创建并切换' : '待名称';",
+      "const hasAccountNameInput = Boolean(trimmedAccountName);",
+      "const isAccountCreateDisabled = !hasAccountNameInput || isBusy;",
+      "const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';",
       "pressed && !isAccountCreateDisabled && styles.primaryButtonPressed",
       "const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;",
       "const isAccountSearchRestoreDisabled = !hasAccountSearch || isBusy;",
@@ -1908,8 +1909,9 @@ const busyProtectedActionCoverage = [
       "accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}",
       "onPress={restoreAccountSearch}",
       "notify('账号搜索已恢复', '已显示全部账号。', 'info');",
-      "const trimmedAccountName = accountName.trim();\n  const trimmedEditingAccountName = editingAccountName.trim();\n  const isAccountNameClearDisabled = !trimmedAccountName || isBusy;",
-      "const accountNameClearActionText = trimmedAccountName ? isBusy ? '处理中' : '清空' : '无内容';",
+      "const trimmedAccountName = accountName.trim();\n  const trimmedEditingAccountName = editingAccountName.trim();\n  const hasAccountNameInput = Boolean(trimmedAccountName);",
+      "const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;",
+      "const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';",
       "disabled={isAccountNameClearDisabled}",
       "accessibilityState={{ disabled: isAccountNameClearDisabled, busy: isBusy }}",
       "{accountNameClearActionText}",
@@ -1918,7 +1920,7 @@ const busyProtectedActionCoverage = [
       "{accountCreateActionText}",
       "const nextName = trimmedAccountName;",
       "const clearAccountNameInput = () => {",
-      "const accountNameClearAccessibilityLabel = trimmedAccountName ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
+      "const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
       "accessibilityLabel={accountNameClearAccessibilityLabel}",
       "notify('新账号名称已清空', '已清空待创建账号名称。', 'info');",
       "const clearRenameAccountInput = () => {",
@@ -1968,7 +1970,7 @@ const busyProtectedActionCoverage = [
       "已切换到 ${nextActiveAccount.name}。",
       "const account = createAccount(nextName);",
       "notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}`);",
-      "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : trimmedAccountName\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
+      "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : hasAccountNameInput\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
       "accessibilityLabel={accountCreateAccessibilityLabel}",
       'accessibilityLabel="删除账号确认对话框"',
       "const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';",
@@ -3614,6 +3616,14 @@ assert(!appSource.includes("  Alert,"), "Alert import should stay out of the def
 assert(
   !appSource.includes("const accountNameExists = (name: string, excludeAccountId = '') =>"),
   "account duplicate-name checks must use the responsive helper inside the save-account busy state",
+);
+assert(
+  !appSource.includes("const isAccountCreateDisabled = isAccountNameClearDisabled;"),
+  "account create disabled state must stay independent from the clear action disabled state",
+);
+assert(
+  !appSource.includes("const isAccountCreateDisabled = !trimmedAccountName || isBusy;"),
+  "account create disabled state must use the named account-name input state",
 );
 assert(
   !appSource.includes("const isRenameSaveDisabled = isRenameClearDisabled;"),

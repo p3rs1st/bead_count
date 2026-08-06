@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T14:51:43.832Z",
+  "generatedAt": "2026-08-06T15:04:03.373Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "d0fdc95d5a7709abc13c30248d453caf00722348912c0b6d21f99b22ee238e91"
+      "sha256": "e1214c01c71c84f6a75997164b13e6f5bbc8306f2fc26d8eefcca27a1aa8be1a"
     },
     {
       "file": "index.ts",
@@ -98,7 +98,7 @@
         "bytes": 136872173,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "d119ce0f371d7666d838ac2bb1dc298d2b5303a7bc2d58f959330207ce4b44e1",
+          "value": "9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,14 +151,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Thu, 06 Aug 2026 14:51:22 GMT",
+            "Date: Thu, 06 Aug 2026 15:03:41 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a26edbf75a36490e-LAX"
+            "CF-RAY: a26eee065b69053e-SJC"
           ],
           "stderrTail": []
         },
@@ -171,7 +171,7 @@
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "remote_ip=104.16.73.101",
-            "time_total=11.543412"
+            "time_total=11.449237"
           ],
           "stderrTail": [
             "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
@@ -183,7 +183,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
@@ -209,7 +209,7 @@
         "bytes": 70830594,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "d119ce0f371d7666d838ac2bb1dc298d2b5303a7bc2d58f959330207ce4b44e1",
+          "value": "9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
           "files": [
             "App.tsx",
             "app.json",

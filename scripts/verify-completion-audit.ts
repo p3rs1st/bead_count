@@ -3464,7 +3464,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 155,
+    sourceCheckCount: 157,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4299,7 +4299,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 204,
+    sourceCheckCount: 206,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4362,7 +4362,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 262,
+    sourceCheckCount: 264,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 127,
@@ -4436,7 +4436,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
-  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },

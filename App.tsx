@@ -2749,18 +2749,19 @@ function AppContent() {
   const isAccountSearchRestoreDisabled = !hasAccountSearch || isBusy;
   const trimmedAccountName = accountName.trim();
   const trimmedEditingAccountName = editingAccountName.trim();
-  const isAccountNameClearDisabled = !trimmedAccountName || isBusy;
+  const hasAccountNameInput = Boolean(trimmedAccountName);
+  const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;
   const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const accountNameClearActionText = trimmedAccountName ? isBusy ? '处理中' : '清空' : '无内容';
+  const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
-  const accountNameClearAccessibilityLabel = trimmedAccountName ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
-  const isAccountCreateDisabled = !trimmedAccountName || isBusy;
-  const accountCreateActionText = isBusy ? '保存中' : trimmedAccountName ? '创建并切换' : '待名称';
+  const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
+  const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
+  const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy
     ? '创建账号并切换，保存中'
-    : trimmedAccountName
+    : hasAccountNameInput
       ? '创建账号并切换'
       : '创建账号并切换，待名称';
   const filteredAccounts = useMemo(

@@ -125,7 +125,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空新账号名称",
     disabledReasonLabel: "新账号名称暂无内容可清空",
     variableName: "accountNameClearAccessibilityLabel",
-    conditionSnippet: "const accountNameClearAccessibilityLabel = trimmedAccountName ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
+    conditionSnippet: "const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={accountNameClearAccessibilityLabel}",
   },
   {
