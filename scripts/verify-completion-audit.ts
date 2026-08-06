@@ -28086,6 +28086,26 @@ const completionAuditMarkdown = [
     `    - Detail: ${plan.detail}`,
   ]),
   "",
+  "## Exit Criteria Coverage Matrix",
+  "",
+  `- Deliverables blocked by exit criteria: ${deliverableExitCriteriaCoverageSummary.blockedDeliverableCount}/${deliverableExitCriteriaCoverageSummary.deliverableCount}`,
+  `- Prompt items blocked by exit criteria: ${promptExitCriteriaCoverageSummary.blockedPromptCount}/${promptExitCriteriaCoverageSummary.promptCount}`,
+  `- Covered prompt items without blocked exit criteria: ${
+    promptExitCriteriaCoverageSummary.promptCount - promptExitCriteriaCoverageSummary.blockedPromptCount
+  }`,
+  "- Deliverable rows:",
+  ...deliverableExitCriteriaCoverageSummary.rows.map(
+    (row) =>
+      `  - ${row.deliverableId}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.length ? row.blockedExitCriteriaIds.join(", ") : "None"}`,
+  ),
+  "- Blocked prompt rows:",
+  ...promptExitCriteriaCoverageSummary.rows
+    .filter((row) => row.blockedExitCriteriaCount > 0)
+    .map(
+      (row) =>
+        `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
+    ),
+  "",
   "## Native Manual Evidence Gap",
   "",
   `- Status: ${nativeManualBlockerSummary.status}`,
@@ -28273,6 +28293,7 @@ assert(
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
+    completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
@@ -28335,6 +28356,38 @@ assert(
       completionAuditMarkdown.includes(`    - Detail: ${plan.detail}`),
   ),
   "completion audit markdown summary must expose every ordered exit criterion unblock step",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Deliverables blocked by exit criteria: ${deliverableExitCriteriaCoverageSummary.blockedDeliverableCount}/${deliverableExitCriteriaCoverageSummary.deliverableCount}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Prompt items blocked by exit criteria: ${promptExitCriteriaCoverageSummary.blockedPromptCount}/${promptExitCriteriaCoverageSummary.promptCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Covered prompt items without blocked exit criteria: ${
+        promptExitCriteriaCoverageSummary.promptCount - promptExitCriteriaCoverageSummary.blockedPromptCount
+      }`,
+    ),
+  "completion audit markdown summary must expose exit criteria coverage matrix counts",
+);
+assert(
+  deliverableExitCriteriaCoverageSummary.rows.every((row) =>
+    completionAuditMarkdown.includes(
+      `  - ${row.deliverableId}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.length ? row.blockedExitCriteriaIds.join(", ") : "None"}`,
+    ),
+  ),
+  "completion audit markdown summary must expose every deliverable exit criteria coverage row",
+);
+assert(
+  promptExitCriteriaCoverageSummary.rows
+    .filter((row) => row.blockedExitCriteriaCount > 0)
+    .every((row) =>
+      completionAuditMarkdown.includes(
+        `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
+      ),
+    ),
+  "completion audit markdown summary must expose every blocked prompt exit criteria coverage row",
 );
 assert(
   completionAuditMarkdown.includes(
