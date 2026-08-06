@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T04:44:24.783Z",
+  "generatedAt": "2026-08-06T04:46:56.684Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "86ada7be48ec5275078bc3eb541b77a187991de3662c4369107b51a6fce76685"
+      "sha256": "f0af258afb2922495f347f73669cccb5440453f1d372c1521677ee476d844bda"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "c84c130abff1b61685581fbb9b2bc8a66da67aadad0dec9bd85c64cfa7c965b5"
+      "sha256": "6e2ad9dc23a9887b1d10598e1c16de5c6d6660a2e2571eae8ff08a52e50a7bcf"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "63e1f39e5dcb631b2342bb5ffadaf604e771bbdb2e1504833056d91f21d50d72"
+      "sha256": "b1fe57405961c446a03bb2e1f6d4bcb4293cf263cb07c751f336f244940119d9"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "b851efe3624f4fd9e94dabea5df84c8bdd4835fab0017e802d6325df439cbba8"
+      "sha256": "a0708752e5a4b1fb2cca369943becc96adf3f1214c157ec8d68bb4255eb9bd92"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -2518,6 +2518,50 @@
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    },
+    "resultEntryFinalization": {
+      "captureProvenanceChecklist": [
+        "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
+        "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
+        "3. Confirm the capture label matches the current manual step and expected artifact list before pressing Enter.",
+        "4. After capture, copy concrete observations into the canonical case notes file, not the notes template.",
+        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "6. Run native result readiness before apply; capture output alone is not completion evidence."
+      ],
+      "resultEntryChecklist": {
+        "command": "npm run test:native-manual-result-entry-checklist",
+        "markdown": "docs/test-cases/native-manual-result-entry-checklist.md",
+        "report": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+        "purpose": "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply."
+      },
+      "candidateInitialization": {
+        "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+        "report": "docs/test-cases/native-manual-result-candidate-init-report.json",
+        "purpose": "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply."
+      },
+      "candidateReadiness": {
+        "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+        "report": "docs/test-cases/native-manual-result-readiness-report.json",
+        "purpose": "Verify the completed candidate is ready before applying it to the live manual-native-results.json file."
+      },
+      "candidateApply": {
+        "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+        "report": "docs/test-cases/native-manual-result-apply-report.json",
+        "purpose": "Apply the readiness-accepted completed candidate to the live manual-native-results.json file."
+      },
+      "completionBoundary": {
+        "isCompletionEvidence": false,
+        "resultEntryAidOnly": true,
+        "connectsToDevice": false,
+        "collectsNativeEvidence": false,
+        "createsOrAppliesCompletedCandidate": false,
+        "editsLiveManualResults": false,
+        "requiresRealNativeManualEvidence": true,
+        "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      }
     },
     "nextActions": [
       {
@@ -26722,7 +26766,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "86ada7be48ec5275078bc3eb541b77a187991de3662c4369107b51a6fce76685"
+          "sha256": "f0af258afb2922495f347f73669cccb5440453f1d372c1521677ee476d844bda"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -26950,7 +26994,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "63e1f39e5dcb631b2342bb5ffadaf604e771bbdb2e1504833056d91f21d50d72"
+          "sha256": "b1fe57405961c446a03bb2e1f6d4bcb4293cf263cb07c751f336f244940119d9"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29582,7 +29626,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "63e1f39e5dcb631b2342bb5ffadaf604e771bbdb2e1504833056d91f21d50d72"
+        "handoffReport": "b1fe57405961c446a03bb2e1f6d4bcb4293cf263cb07c751f336f244940119d9"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

@@ -21982,6 +21982,14 @@ const nativeManualBlockerSummary = {
   rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   recommendedSession: nativeManualNextActionsReport.recommendedSession,
   resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
+  resultEntryFinalization: {
+    captureProvenanceChecklist: nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
+    resultEntryChecklist: nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
+    candidateInitialization: nativeManualNextActionsReport.recommendedSession.candidateInitialization,
+    candidateReadiness: nativeManualNextActionsReport.recommendedSession.candidateReadiness,
+    candidateApply: nativeManualNextActionsReport.recommendedSession.candidateApply,
+    completionBoundary: nativeManualNextActionsReport.recommendedSession.resultEntryCompletionBoundary,
+  },
   nextActions: nativeManualExecutionQueueReport.nextActions.map((action) => {
     const evidenceAction = nativeManualActionByCaseId.get(action.id);
     assert(evidenceAction, `${action.id} native manual blocker summary action must match the evidence gap action`);
@@ -22050,6 +22058,14 @@ assert.deepEqual(
     rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
     recommendedSession: nativeManualNextActionsReport.recommendedSession,
     resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
+    resultEntryFinalization: {
+      captureProvenanceChecklist: nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
+      resultEntryChecklist: nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
+      candidateInitialization: nativeManualNextActionsReport.recommendedSession.candidateInitialization,
+      candidateReadiness: nativeManualNextActionsReport.recommendedSession.candidateReadiness,
+      candidateApply: nativeManualNextActionsReport.recommendedSession.candidateApply,
+      completionBoundary: nativeManualNextActionsReport.recommendedSession.resultEntryCompletionBoundary,
+    },
     nextActions: nativeManualNextCaseActions.map((action) => {
       const queueAction = nativeManualExecutionQueueActionByCaseId.get(action.id);
       assert(queueAction, `${action.id} native manual blocker summary action must match the execution queue`);
@@ -28013,6 +28029,18 @@ const completionAuditMarkdown = [
     (manualCase) => `    - ${manualCase.caseId}: ${manualCase.readyForResultEntry}; next \`${manualCase.nextCaptureCommand}\`; ${manualCase.reason}`,
   ),
   `  - Shortcut-excluded rule: ${nativeManualBlockerSummary.shortcutExcludedCapture.rule}`,
+  "- Native manual result entry finalization:",
+  `  - Result-entry checklist: \`${nativeManualBlockerSummary.resultEntryFinalization.resultEntryChecklist.command}\``,
+  `  - Candidate init: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateInitialization.command}\``,
+  `  - Candidate readiness: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateReadiness.command}\``,
+  `  - Candidate apply: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateApply.command}\``,
+  `  - Candidate file: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateInitialization.candidate}\``,
+  `  - Completion evidence: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.isCompletionEvidence}`,
+  `  - Result-entry aid only: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.resultEntryAidOnly}`,
+  `  - Edits live manual results: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.editsLiveManualResults}`,
+  `  - Blocked until: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.blockedUntil}`,
+  "- Capture provenance checklist:",
+  ...nativeManualBlockerSummary.resultEntryFinalization.captureProvenanceChecklist.map((item) => `  - ${item}`),
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",
@@ -28212,6 +28240,36 @@ assert(
     ) &&
     completionAuditMarkdown.includes(`  - Shortcut-excluded rule: ${nativeManualBlockerSummary.shortcutExcludedCapture.rule}`),
   "completion audit markdown summary must expose stale app-source recapture shortcut and excluded cases",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `  - Result-entry checklist: \`${nativeManualBlockerSummary.resultEntryFinalization.resultEntryChecklist.command}\``,
+  ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate init: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateInitialization.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate readiness: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateReadiness.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate apply: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateApply.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.isCompletionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Result-entry aid only: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.resultEntryAidOnly}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Edits live manual results: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.editsLiveManualResults}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Blocked until: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.blockedUntil}`,
+    ) &&
+    nativeManualBlockerSummary.resultEntryFinalization.captureProvenanceChecklist.every((item) =>
+      completionAuditMarkdown.includes(`  - ${item}`),
+    ),
+  "completion audit markdown summary must expose native/manual result-entry finalization commands and boundaries",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),
