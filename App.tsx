@@ -18,7 +18,7 @@ import {
   type ImageStyle,
   type KeyboardTypeOptions,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltasResponsive, sortPatternBeadsByMard } from './src/lib/inventory';
 import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState } from './src/lib/storage';
@@ -1742,7 +1742,7 @@ function ZoomableImage({
   );
 }
 
-export default function App() {
+function AppContent() {
   const windowSize = useWindowDimensions();
   const [state, setState] = useState<AppState | null>(null);
   const stateRef = useRef<AppState | null>(null);
@@ -7009,7 +7009,18 @@ export default function App() {
   );
 }
 
+export default function App() {
+  return (
+    <SafeAreaProvider style={styles.safeAreaProvider}>
+      <AppContent />
+    </SafeAreaProvider>
+  );
+}
+
 const styles = StyleSheet.create({
+  safeAreaProvider: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: '#F7F8FA',
