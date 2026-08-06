@@ -13057,6 +13057,18 @@ assert.equal(
   sha256File(nativeManualExecutionQueueReport.candidateSkeleton.file),
   "native manual execution queue candidate skeleton hash is stale",
 );
+assert(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  ) &&
+    nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.includes(
+      "docs/test-cases/manual-native-results.completed-candidate.json",
+    ) &&
+    !nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.includes(
+      "copied to the suggested candidate file",
+    ),
+  "native manual execution queue candidate skeleton completion boundary must route through candidate-init instead of manual copying",
+);
 assert.equal(nativeManualCandidateSkeleton.schemaVersion, 1, "native manual candidate skeleton schema version mismatch");
 assert.equal(nativeManualCandidateSkeleton.summary.overallStatus, "pending", "native manual candidate skeleton summary must stay pending");
 assert(
