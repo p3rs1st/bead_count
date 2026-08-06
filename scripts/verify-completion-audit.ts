@@ -1102,6 +1102,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
   "all TextInput controls expose accessibility labels and state",
   "all pattern images expose image roles and pattern-specific accessibility labels",
+  "pattern detail modal exposes status, usage, and stock summary through its accessibility hint",
   "fullscreen pattern modal exposes pinch and drag affordance in its accessibility hint",
   "busy tabs expose processing state in their accessibility labels",
   "busy notice close button exposes processing state in its accessibility label",
@@ -3458,7 +3459,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 287,
+    sourceCheckCount: 289,
   },
   {
     id: "account-mutating-actions",
@@ -4364,7 +4365,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 273,
+    sourceCheckCount: 275,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 127,

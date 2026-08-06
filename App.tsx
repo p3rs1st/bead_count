@@ -2638,6 +2638,13 @@ function AppContent() {
     ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
     : '';
   const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
+  const selectedPatternDialogAccessibilityHint = [
+    selectedPatternName,
+    selectedPatternStatusText,
+    patternDetailUsageText,
+    patternDetailStockStatusText,
+    patternDetailAfterRefillText,
+  ].filter(Boolean).join('，');
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
   const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;
@@ -6535,7 +6542,12 @@ function AppContent() {
       </View>
 
       <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
-        <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框" accessibilityViewIsModal>
+        <SafeAreaView
+          style={styles.modal}
+          accessibilityLabel="图纸明细对话框"
+          accessibilityHint={selectedPatternDialogAccessibilityHint}
+          accessibilityViewIsModal
+        >
           <View style={styles.header}>
             <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{selectedPatternName}</Text>
             <Pressable

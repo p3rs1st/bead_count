@@ -255,6 +255,11 @@ assert(appSource.includes('accessibilityLabel={`${pattern.name} 图纸预览图�
 assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}'), "pattern detail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
 assert(
+  appSource.includes("const selectedPatternDialogAccessibilityHint = [") &&
+    appSource.includes("accessibilityHint={selectedPatternDialogAccessibilityHint}"),
+  "pattern detail modal must expose status, usage, and stock summary through its accessibility hint",
+);
+assert(
   appSource.includes("const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';") &&
     appSource.includes("accessibilityHint={zoomedPatternModalAccessibilityHint}"),
   "fullscreen pattern modal must expose pinch and drag affordance in its accessibility hint",
@@ -420,6 +425,7 @@ const report = {
     "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
+    "pattern detail modal exposes status, usage, and stock summary through its accessibility hint",
     "fullscreen pattern modal exposes pinch and drag affordance in its accessibility hint",
     "busy tabs expose processing state in their accessibility labels",
     "busy notice close button exposes processing state in its accessibility label",
