@@ -281,7 +281,12 @@ assert(
     "const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';",
     "const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';",
     "const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';",
+    "const patternActionCancelAccessibilityHint = '只会关闭扣减确认，不会修改库存。';",
+    "const patternRollbackCancelAccessibilityHint = '只会关闭回退确认，不会恢复库存。';",
+    "const patternDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除图纸。';",
+    "const accountDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除账号或账号数据。';",
     "const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';",
+    "const renameCancelAccessibilityHint = '只会退出重命名编辑，不会保存账号名称。';",
     "accessibilityLabel={selectedPatternCloseAccessibilityLabel}",
     "accessibilityLabel={zoomedPatternCloseAccessibilityLabel}",
     "accessibilityLabel={patternActionCancelAccessibilityLabel}",
@@ -289,8 +294,13 @@ assert(
     "accessibilityLabel={patternDeleteCancelAccessibilityLabel}",
     "accessibilityLabel={accountDeleteCancelAccessibilityLabel}",
     "accessibilityLabel={renameCancelAccessibilityLabel}",
+    "accessibilityHint={patternActionCancelAccessibilityHint}",
+    "accessibilityHint={patternRollbackCancelAccessibilityHint}",
+    "accessibilityHint={patternDeleteCancelAccessibilityHint}",
+    "accessibilityHint={accountDeleteCancelAccessibilityHint}",
+    "accessibilityHint={renameCancelAccessibilityHint}",
   ].every((snippet) => appSource.includes(snippet)),
-  "busy modal close and cancel buttons must expose the processing reason in their accessibility labels",
+  "busy modal close and cancel buttons must expose the processing reason and non-mutating cancel impact in their accessibility metadata",
 );
 assert(
   [

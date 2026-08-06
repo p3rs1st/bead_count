@@ -2712,6 +2712,10 @@ function AppContent() {
   const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';
   const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';
   const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
+  const patternActionCancelAccessibilityHint = '只会关闭扣减确认，不会修改库存。';
+  const patternRollbackCancelAccessibilityHint = '只会关闭回退确认，不会恢复库存。';
+  const patternDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除图纸。';
+  const accountDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除账号或账号数据。';
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
@@ -6186,6 +6190,7 @@ function AppContent() {
               const renameClearAccessibilityHint = hasEditingAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的重命名账号名称输入。';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
+              const renameCancelAccessibilityHint = '只会退出重命名编辑，不会保存账号名称。';
               const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
                 ? '保存重命名账号，保存中'
@@ -6250,6 +6255,7 @@ function AppContent() {
                           disabled={isBusy}
                           accessibilityRole="button"
                           accessibilityLabel={renameCancelAccessibilityLabel}
+                          accessibilityHint={renameCancelAccessibilityHint}
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={cancelRenameAccount}
                         >
@@ -6903,6 +6909,7 @@ function AppContent() {
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel={patternActionCancelAccessibilityLabel}
+                accessibilityHint={patternActionCancelAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closePatternActionDialog}
               >
@@ -7016,6 +7023,7 @@ function AppContent() {
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel={patternRollbackCancelAccessibilityLabel}
+                accessibilityHint={patternRollbackCancelAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeRollbackPatternDialog}
               >
@@ -7079,6 +7087,7 @@ function AppContent() {
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel={patternDeleteCancelAccessibilityLabel}
+                accessibilityHint={patternDeleteCancelAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeletePatternDialog}
               >
@@ -7142,6 +7151,7 @@ function AppContent() {
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel={accountDeleteCancelAccessibilityLabel}
+                accessibilityHint={accountDeleteCancelAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeleteAccountDialog}
               >
