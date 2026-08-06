@@ -28061,6 +28061,20 @@ const completionAuditMarkdown = [
   formatMarkdownList(nativeManualBlockerClosureAudit.blockingSignals),
   "- Blocker group requirements:",
   formatMarkdownList(blockerGroups.map((blocker) => `${blocker.requirement} (${blocker.status})`)),
+  "- Blocker categories:",
+  ...blockerCategories.flatMap((category) => [
+    `  - ${category.id}: kind=${category.kind}; blockers=${category.blockerCount}`,
+    `    - Label: ${category.label}`,
+    `    - Requirements: ${category.requirements.join("; ")}`,
+  ]),
+  "- Native/manual closed blocker category breakdown:",
+  ...nativeManualClosedBlockerCategoryBreakdown.flatMap((category) => [
+    `  - ${category.id}: closed=${category.closedBlockerCount}/${category.blockerCount}; uniqueNativeCases=${category.uniqueNativeCaseCount}; caseReferences=${category.caseReferenceCount}`,
+    `    - Requirements: ${category.closedBlockerRequirements.join("; ")}`,
+    `    - Native cases: ${category.uniqueNativeCaseIds.join(", ")}`,
+    `    - Missing refs: capture=${category.missingCaptureArtifactReferences}; invalid=${category.invalidCaptureArtifactReferences}; evidence=${category.missingRequiredEvidenceReferences}; steps=${category.missingRequiredStepReferences}; expected=${category.missingExpectedResultReferences}; outcome=${category.missingRequiredOutcomeNoteReferences}`,
+    `    - Blocking signals: ${category.blockingSignals.join(", ")}`,
+  ]),
   "",
   "## Exit Criteria Unblock Plan",
   "",
@@ -28602,6 +28616,30 @@ assert(
   nativeManualBlockerClosureAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)) &&
     blockerGroups.every((blocker) => completionAuditMarkdown.includes(`  - ${blocker.requirement} (${blocker.status})`)),
   "completion audit markdown summary must expose closure signals and blocker group requirements in the overview",
+);
+assert(
+  blockerCategories.every(
+    (category) =>
+      completionAuditMarkdown.includes(`  - ${category.id}: kind=${category.kind}; blockers=${category.blockerCount}`) &&
+      completionAuditMarkdown.includes(`    - Label: ${category.label}`) &&
+      completionAuditMarkdown.includes(`    - Requirements: ${category.requirements.join("; ")}`),
+  ),
+  "completion audit markdown summary must expose blocker category breakdown",
+);
+assert(
+  nativeManualClosedBlockerCategoryBreakdown.every(
+    (category) =>
+      completionAuditMarkdown.includes(
+        `  - ${category.id}: closed=${category.closedBlockerCount}/${category.blockerCount}; uniqueNativeCases=${category.uniqueNativeCaseCount}; caseReferences=${category.caseReferenceCount}`,
+      ) &&
+      completionAuditMarkdown.includes(`    - Requirements: ${category.closedBlockerRequirements.join("; ")}`) &&
+      completionAuditMarkdown.includes(`    - Native cases: ${category.uniqueNativeCaseIds.join(", ")}`) &&
+      completionAuditMarkdown.includes(
+        `    - Missing refs: capture=${category.missingCaptureArtifactReferences}; invalid=${category.invalidCaptureArtifactReferences}; evidence=${category.missingRequiredEvidenceReferences}; steps=${category.missingRequiredStepReferences}; expected=${category.missingExpectedResultReferences}; outcome=${category.missingRequiredOutcomeNoteReferences}`,
+      ) &&
+      completionAuditMarkdown.includes(`    - Blocking signals: ${category.blockingSignals.join(", ")}`),
+  ),
+  "completion audit markdown summary must expose native/manual closed blocker category breakdown",
 );
 assert(
   completionAuditMarkdown.includes(`- Total criteria: ${exitCriteriaUnblockPlanSummary.total}`) &&
