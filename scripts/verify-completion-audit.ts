@@ -28008,6 +28008,8 @@ const completionAuditMarkdown = [
   "- Completion requires real device or stable simulator capture artifacts for every native/manual case, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
   "- Current completion-blocking signals:",
   formatMarkdownList(completionEvidenceBoundaryAudit.blockingSignals),
+  "- Blocked exit criteria:",
+  formatMarkdownList(completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedIds),
   `- Canonical JSON report: \`${COMPLETION_AUDIT_REPORT_ARTIFACT}\``,
   `- Generated Markdown summary: \`${COMPLETION_AUDIT_SUMMARY_ARTIFACT}\``,
   "",
@@ -28021,6 +28023,12 @@ assert(
 assert(
   completionEvidenceBoundaryAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)),
   "completion audit markdown summary must expose every current completion-blocking signal",
+);
+assert(
+  completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedIds.every((id) =>
+    completionAuditMarkdown.includes(`  - ${id}`),
+  ),
+  "completion audit markdown summary must expose every blocked completion exit criterion",
 );
 assert(
   completionAuditMarkdown.includes("Completion achieved: false") &&
