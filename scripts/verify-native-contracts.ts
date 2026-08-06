@@ -80,7 +80,8 @@ const checks = [
     name: "native pattern import uses ImagePicker",
     file: "App.tsx",
     assertion: "Pattern import lazy-loads ImagePicker for native devices and validates the returned image asset before copying",
-    pass: /const ImagePicker = await loadImagePicker\(\)[\s\S]*?ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?const asset = firstPickedAsset\(result\.assets, '图纸导入'\)[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
+    pass: /const ImagePicker = await loadImagePicker\(\)[\s\S]*?ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: 'images'[\s\S]*?const asset = firstPickedAsset\(result\.assets, '图纸导入'\)[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource) &&
+      !/ImagePicker\.MediaTypeOptions/.test(appSource),
   },
   {
     name: "native JPEG recognition preserves original bytes",

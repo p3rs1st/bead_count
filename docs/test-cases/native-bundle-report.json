@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T06:48:25.342Z",
+  "generatedAt": "2026-08-06T07:10:31.157Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a680f751cc4114b4d09a3ab219070364a35557030b18844183d391e872fc4844"
+      "sha256": "a9da7013794e53a02920998c311c6c6111fadc92b0ec9505c359f55cbfa72766"
     },
     {
       "file": "index.ts",
@@ -20,11 +20,11 @@
     },
     {
       "file": "package.json",
-      "sha256": "e8254a22ada2bb3d45648eb29af031dc7427ef0b646d0562d21c97ebba385cf4"
+      "sha256": "e0e21b0a561eca39594bf4063513aeaac0c5ded0f1188ad4d6269caebd9cb7ba"
     },
     {
       "file": "package-lock.json",
-      "sha256": "259325c216fc8dc293aed2b8aed9df79c14a9c0a7ca4ce9840cf8d6046117f69"
+      "sha256": "257809908e71df2068221cb7ac13252b825821e47a814921a534be9280682c74"
     },
     {
       "file": "tsconfig.json",
@@ -58,61 +58,71 @@
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-FdboX3",
-      "startedAt": "2026-08-06T06:48:10.608Z",
-      "finishedAt": "2026-08-06T06:48:17.835Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-NNi2aD",
+      "startedAt": "2026-08-06T07:10:13.895Z",
+      "finishedAt": "2026-08-06T07:10:22.459Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-FdboX3",
+      "outputDir": "/tmp/bead-count-native-android-bundle-NNi2aD",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-c732ebf37469cf834815d6617b698ab5.hbc",
+        "bundle": "_expo/static/js/android/index-b46384ccff85123601c0c731852ee4a6.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-c732ebf37469cf834815d6617b698ab5.hbc",
-        "bytes": 3369381
+        "file": "_expo/static/js/android/index-b46384ccff85123601c0c731852ee4a6.hbc",
+        "bytes": 3378232
       },
       "stdoutTail": [
-        "Starting Metro Bundler",
-        "Android Bundled 6127ms index.ts (620 modules)",
+        "| (node:1128241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:1128241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:1128241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "Android Bundled 7459ms index.ts (629 modules)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-c732ebf37469cf834815d6617b698ab5.hbc (3.4MB)",
+        "_expo/static/js/android/index-b46384ccff85123601c0c731852ee4a6.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-FdboX3"
+        "Exported: /tmp/bead-count-native-android-bundle-NNi2aD"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-v1z3Vb",
-      "startedAt": "2026-08-06T06:48:17.837Z",
-      "finishedAt": "2026-08-06T06:48:25.341Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-REz4u0",
+      "startedAt": "2026-08-06T07:10:22.461Z",
+      "finishedAt": "2026-08-06T07:10:31.156Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-v1z3Vb",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-REz4u0",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-e7fc09aebb8c9bc29b99a89f2e15b5e2.hbc",
+        "bundle": "_expo/static/js/ios/index-81c9513da9d91703d16c85983261ca64.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-e7fc09aebb8c9bc29b99a89f2e15b5e2.hbc",
-        "bytes": 3363629
+        "file": "_expo/static/js/ios/index-81c9513da9d91703d16c85983261ca64.hbc",
+        "bytes": 3372509
       },
       "stdoutTail": [
-        "Starting Metro Bundler",
-        "iOS Bundled 6389ms index.ts (622 modules)",
+        "| (node:1128707) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:1128707) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:1128707) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "iOS Bundled 7592ms index.ts (631 modules)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-e7fc09aebb8c9bc29b99a89f2e15b5e2.hbc (3.4MB)",
+        "_expo/static/js/ios/index-81c9513da9d91703d16c85983261ca64.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-v1z3Vb"
+        "Exported: /tmp/bead-count-native-ios-bundle-REz4u0"
       ],
       "stderrTail": []
     }

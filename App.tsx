@@ -7,7 +7,6 @@ import {
   PanResponder,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   StatusBar as NativeStatusBar,
@@ -19,6 +18,7 @@ import {
   type ImageStyle,
   type KeyboardTypeOptions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltasResponsive, sortPatternBeadsByMard } from './src/lib/inventory';
 import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState } from './src/lib/storage';
@@ -3356,7 +3356,7 @@ export default function App() {
       } else {
         const ImagePicker = await loadImagePicker();
         const result = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          mediaTypes: 'images',
           allowsEditing: false,
           base64: true,
           quality: 1,
