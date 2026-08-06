@@ -172,8 +172,10 @@ assertIncludes(appSource, "setVisibleAccountCount(accountListInitialVisibleCount
 assertIncludes(appSource, "const visibleAccounts = useMemo(", "account list windowing");
 assertIncludes(appSource, "() => filteredAccounts.slice(0, effectiveVisibleAccountCount)", "account list windowing");
 assertIncludes(appSource, "const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);", "account list windowing");
-assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCount > 0;", "account list windowing");
-assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
+assertIncludes(appSource, "const hasHiddenAccountRows = hiddenFilteredAccountCount > 0;", "account list windowing");
+assertIncludes(appSource, "const isAccountListExpanded = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
+assertExcludes(appSource, "canShowMoreAccounts", "account list window state naming");
+assertExcludes(appSource, "canCollapseAccounts", "account list window state naming");
 assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
@@ -206,8 +208,10 @@ assertIncludes(appSource, "const collapseAccountsAccessibilityLabel = `收起账
 assertIncludes(appSource, "const showMoreAccountsBusyAccessibilityLabel = isBusy ? `${showMoreAccountsAccessibilityLabel}，处理中` : showMoreAccountsAccessibilityLabel;", "account list busy accessibility label");
 assertIncludes(appSource, "const collapseAccountsBusyAccessibilityLabel = isBusy ? `${collapseAccountsAccessibilityLabel}，处理中` : collapseAccountsAccessibilityLabel;", "account list busy accessibility label");
 assertIncludes(appSource, "{accountWindowSummaryText}", "account list windowing");
+assertIncludes(appSource, "{hasHiddenAccountRows ? (", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel={showMoreAccountsBusyAccessibilityLabel}", "account list windowing");
 assertIncludes(appSource, "{showMoreAccountsActionText}", "account list show-more label");
+assertIncludes(appSource, "{isAccountListExpanded ? (", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel={collapseAccountsBusyAccessibilityLabel}", "account list windowing");
 assertIncludes(appSource, "{collapseAccountsActionText}", "account list collapse label");
 assertIncludes(appSource, "pressed && !isShowMoreAccountsDisabled && styles.compactSecondaryButtonPressed", "account list windowing disabled states");

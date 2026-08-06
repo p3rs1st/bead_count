@@ -2798,8 +2798,8 @@ function AppContent() {
     [filteredAccounts, effectiveVisibleAccountCount],
   );
   const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);
-  const canShowMoreAccounts = hiddenFilteredAccountCount > 0;
-  const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;
+  const hasHiddenAccountRows = hiddenFilteredAccountCount > 0;
+  const isAccountListExpanded = visibleAccounts.length > accountListInitialVisibleCount;
   const isShowMoreAccountsDisabled = isBusy;
   const isCollapseAccountsDisabled = isBusy;
   const visibleAccountCards = useMemo(() => {
@@ -6367,7 +6367,7 @@ function AppContent() {
                     {accountWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
-                    {canShowMoreAccounts ? (
+                    {hasHiddenAccountRows ? (
                       <Pressable
                         style={({ pressed }) => [
                           styles.compactSecondaryButton,
@@ -6390,7 +6390,7 @@ function AppContent() {
                         </Text>
                       </Pressable>
                     ) : null}
-                    {canCollapseAccounts ? (
+                    {isAccountListExpanded ? (
                       <Pressable
                         style={({ pressed }) => [
                           styles.compactSecondaryButton,
