@@ -28201,6 +28201,33 @@ const completionAuditMarkdown = [
       `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; first=\`${manualCase.firstMissingCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
   ),
   "",
+  "## Native Manual Completion Gate Matrix",
+  "",
+  `- Status: ${nativeManualCompletionBlockerGateMatrix.status}`,
+  `- Blocker rows: ${nativeManualCompletionBlockerGateMatrix.blockerCount}`,
+  `- Gate names: ${nativeManualCompletionBlockerGateMatrix.gateNames.join(", ")}`,
+  `- Closed gate references: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}`,
+  `- Open gate references: ${nativeManualCompletionBlockerGateMatrix.openGateCount}`,
+  `- All blockers closed: ${nativeManualCompletionBlockerGateMatrix.allBlockersClosed}`,
+  "- Gate matrix rows:",
+  ...nativeManualCompletionBlockerGateMatrix.rows.flatMap((row) => [
+    `  - ${row.requirement}: status=${row.status}; gateClosed=${row.gateClosed}`,
+    `    - Closed gates: ${row.closedGates.length ? row.closedGates.join(", ") : "None"}`,
+    `    - Open gates: ${row.openGates.length ? row.openGates.join(", ") : "None"}`,
+    `    - Blocking signals: ${row.blockingSignals.length ? row.blockingSignals.join(", ") : "None"}`,
+    `    - Native cases: ${row.nativeCaseIds.length ? row.nativeCaseIds.join(", ") : "None"}`,
+    `    - Case readiness blockers: ${
+      row.caseReadinessBlockers.length
+        ? row.caseReadinessBlockers
+            .map(
+              (manualCase) =>
+                `${manualCase.id}:${manualCase.readyForResultEntry}/${manualCase.candidateCheckStatus}/${manualCase.candidateBlockedWhileCaseReports}`,
+            )
+            .join(", ")
+        : "None"
+    }`,
+  ]),
+  "",
   "## Native Manual Evidence Gap",
   "",
   `- Status: ${nativeManualBlockerSummary.status}`,
@@ -28461,6 +28488,7 @@ assert(
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
     completionAuditMarkdown.includes("## Native Manual Next Action Readiness") &&
+    completionAuditMarkdown.includes("## Native Manual Completion Gate Matrix") &&
     completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
     completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
@@ -28719,6 +28747,52 @@ assert(
     ),
   ),
   "completion audit markdown summary must expose every native/manual next-action readiness row",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${nativeManualCompletionBlockerGateMatrix.status}`) &&
+    completionAuditMarkdown.includes(`- Blocker rows: ${nativeManualCompletionBlockerGateMatrix.blockerCount}`) &&
+    completionAuditMarkdown.includes(`- Gate names: ${nativeManualCompletionBlockerGateMatrix.gateNames.join(", ")}`) &&
+    completionAuditMarkdown.includes(
+      `- Closed gate references: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Open gate references: ${nativeManualCompletionBlockerGateMatrix.openGateCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- All blockers closed: ${nativeManualCompletionBlockerGateMatrix.allBlockersClosed}`,
+    ),
+  "completion audit markdown summary must expose native/manual completion gate matrix totals",
+);
+assert(
+  nativeManualCompletionBlockerGateMatrix.rows.every(
+    (row) =>
+      completionAuditMarkdown.includes(`  - ${row.requirement}: status=${row.status}; gateClosed=${row.gateClosed}`) &&
+      completionAuditMarkdown.includes(
+        `    - Closed gates: ${row.closedGates.length ? row.closedGates.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Open gates: ${row.openGates.length ? row.openGates.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Blocking signals: ${row.blockingSignals.length ? row.blockingSignals.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Native cases: ${row.nativeCaseIds.length ? row.nativeCaseIds.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Case readiness blockers: ${
+          row.caseReadinessBlockers.length
+            ? row.caseReadinessBlockers
+                .map(
+                  (manualCase) =>
+                    `${manualCase.id}:${manualCase.readyForResultEntry}/${manualCase.candidateCheckStatus}/${manualCase.candidateBlockedWhileCaseReports}`,
+                )
+                .join(", ")
+            : "None"
+        }`,
+      ),
+  ),
+  "completion audit markdown summary must expose every native/manual completion gate matrix row",
 );
 assert(
   completionAuditMarkdown.includes(`- Blocker command rows: ${completionEvidenceBoundaryAudit.blockerCommandSummary.blockerCount}`) &&
