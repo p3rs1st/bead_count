@@ -3436,7 +3436,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 28,
+    sourceCheckCount: 31,
   },
   {
     id: "pattern-export",
@@ -4349,7 +4349,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 51,
+    sourceCheckCount: 54,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 33,

@@ -108,6 +108,9 @@ const patternDetailInitialVisibleCount = 24;
 const patternDetailVisibleBatchSize = 24;
 const accountListInitialVisibleCount = 12;
 const accountListVisibleBatchSize = 12;
+const inventoryExportBusyLabels = new Set(['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件']);
+const backupExportBusyLabels = new Set(['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份']);
+const backupImportProgressBusyLabels = new Set(['解析备份', '整理备份', '还原图纸', '保存数据']);
 const dropdownPanelShadow =
   Platform.OS === 'web'
     ? { boxShadow: '0px 8px 14px rgba(0, 0, 0, 0.18)' }
@@ -2675,9 +2678,9 @@ function AppContent() {
   const isBackupImportDisabled = isBusy;
   const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : isBusy ? '处理中' : '从 Excel 导入增删记录';
   const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : isBusy ? '处理中' : '选择图片并识别';
-  const inventoryExportActionText = ['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出库存 Excel';
-  const backupExportActionText = ['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
-  const backupImportActionText = busy === '选择备份' ? '选择中' : ['解析备份', '整理备份', '还原图纸', '保存数据'].includes(busy) ? '导入中' : isBusy ? '处理中' : '导入完整数据到当前账号';
+  const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : isBusy ? '处理中' : '导出库存 Excel';
+  const backupExportActionText = backupExportBusyLabels.has(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
+  const backupImportActionText = busy === '选择备份' ? '选择中' : backupImportProgressBusyLabels.has(busy) ? '导入中' : isBusy ? '处理中' : '导入完整数据到当前账号';
   const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';
   const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';
   const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
