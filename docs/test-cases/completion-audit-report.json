@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T04:07:38.748Z",
+  "generatedAt": "2026-08-06T04:10:35.902Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "91a1471c150a8c865c507f0d7884a3ee8d197b03ba01c9eb38482f240b8e5309"
+      "sha256": "71efee80c32579c145aa869b7d87aaa4f118ba5f5872295702e2d9d54df580b0"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -295,7 +295,7 @@
     },
     {
       "file": "docs/test-cases/text-input-disabled-consistency-report.json",
-      "sha256": "1fa121d1e554be5f2d1875486450261d5765c639b9fd52df51a49cf997bf4f76"
+      "sha256": "6dda231b3e0e1fedaed090365946fcc68cb86960274a3c13f0f6f88dba47d723"
     },
     {
       "file": "docs/test-cases/design-system-report.json",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "99521c24b42e4c029cae21721f8642e8709fa3a5fb0989f3950a39caae249276"
+      "sha256": "695e34b8161ad5c076a2213168c3234abf2fd330f37dd61a57a6d8e3ec62e4e4"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "2b26ec26d253d305a1de25b757b049c997ca86e6960378970d265e56873920d6"
+      "sha256": "8789987487a13f26d019926e66a940ff3abd224530c800a4b9e73a945dbe8691"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "ff7158de6179d6ba8861f368ed5c63b95746edf8b84f6320b536ed5b4c48eba1"
+      "sha256": "e1ff4c8f077bb3c7fa8d3a8025e1d26ababe5d4a98dbf5414d4016061dbd3995"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -26609,7 +26609,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "91a1471c150a8c865c507f0d7884a3ee8d197b03ba01c9eb38482f240b8e5309"
+          "sha256": "71efee80c32579c145aa869b7d87aaa4f118ba5f5872295702e2d9d54df580b0"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -26837,7 +26837,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "2b26ec26d253d305a1de25b757b049c997ca86e6960378970d265e56873920d6"
+          "sha256": "8789987487a13f26d019926e66a940ff3abd224530c800a4b9e73a945dbe8691"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -28886,6 +28886,82 @@
           ]
         }
       },
+      "batchCodeInputErgonomics": {
+        "label": "批量增删颜色列表",
+        "autoCapitalize": "characters",
+        "autoCorrect": false,
+        "multiline": true,
+        "returnKeyType": "done"
+      },
+      "numericInputErgonomics": {
+        "inputLabels": [
+          "单色增删数量",
+          "批量同增删数量",
+          "低库存补货目标"
+        ],
+        "selectTextOnFocus": true
+      },
+      "nameInputErgonomics": {
+        "inputLabels": [
+          "图纸名称",
+          "重命名账号名称",
+          "新账号名称"
+        ],
+        "autoCapitalize": "none",
+        "autoCorrect": false,
+        "selectTextOnFocus": true
+      },
+      "submitShortcuts": [
+        {
+          "label": "单色增删数量",
+          "onSubmitEditing": "onSingleApply"
+        },
+        {
+          "label": "批量同增删数量",
+          "onSubmitEditing": "onBatchApply"
+        },
+        {
+          "label": "重命名账号名称",
+          "onSubmitEditing": "saveRenameAccount"
+        },
+        {
+          "label": "新账号名称",
+          "onSubmitEditing": "addAccount"
+        }
+      ],
+      "searchSubmitBehavior": {
+        "colorCodeInputAction": "closeSuggestions",
+        "listSearchAction": "dismissKeyboard",
+        "listSearchInputLabels": [
+          "搜索库存色号",
+          "搜索图纸或色号",
+          "搜索账号、库存或图纸"
+        ]
+      },
+      "searchInputErgonomics": {
+        "codeOnlyInputLabels": [
+          "搜索库存色号"
+        ],
+        "mixedNameAndCodeInputLabels": [
+          "搜索图纸或色号",
+          "搜索账号、库存或图纸"
+        ],
+        "codeOnlyAutoCapitalize": "characters",
+        "mixedNameAndCodeAutoCapitalize": "none",
+        "autoCorrect": false
+      },
+      "placeholderErgonomics": {
+        "color": "#7A8794",
+        "inputCount": 12,
+        "lowStockTargetPlaceholder": "目标"
+      },
+      "passiveDoneDismiss": {
+        "inputLabels": [
+          "低库存补货目标",
+          "图纸名称"
+        ],
+        "action": "dismissKeyboard"
+      },
       "assertions": [
         "busy-disabled TextInput controls share the same visual disabled style",
         "busy-disabled TextInput controls become non-editable with the same condition",
@@ -29373,7 +29449,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "dc58303d27f435426fd2277c265a95b958b071ade658f311422b815fc65d4369",
         "evidenceGapsReport": "208b8687ebbc0ef0f5208dee55b9ec16941d1e39aa7c16fe932d1333b87105ae",
-        "handoffReport": "2b26ec26d253d305a1de25b757b049c997ca86e6960378970d265e56873920d6"
+        "handoffReport": "8789987487a13f26d019926e66a940ff3abd224530c800a4b9e73a945dbe8691"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
