@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T03:53:15.209Z",
+  "generatedAt": "2026-08-06T04:04:50.867Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "a4e71cf62c71a4298906e73713f0f65b3eb34b5424829adf5e0ca76dad5fc5c5"
+      "sha256": "f063ccd67c493e04b7390104009f901fe06d8a1bb6d40feacbf940aa8337087d"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "66715e071b8021433271298334afff3c2a3d9d0d839aac2056d46275ef7ff2c3"
+      "sha256": "dc58303d27f435426fd2277c265a95b958b071ade658f311422b815fc65d4369"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "6fdb977e3895ab3d18a89968e0c9977910029e9047287f98f7e059efe4b740f0"
+      "sha256": "208b8687ebbc0ef0f5208dee55b9ec16941d1e39aa7c16fe932d1333b87105ae"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "4a892d4d5efe440dc83647bcc77fd7782ae0972928cd04812ac42327ea99ecac"
+      "sha256": "6fa7aa801772ebf587a7fca58eb7767b7ffb3575085a61a64072b850216cba90"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "3cfa69a6d3f5435dfa27bbc9560880446eb0a3b77f81920c32b5f07f70f52646"
+      "sha256": "8fdd7a13a0af654b1627c04901ba698e3c7712b51cb61eb7b64e58b339100596"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -79,7 +79,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:600:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:560:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1341:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1347:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -148,7 +148,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:600:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:560:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1341:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1347:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14) {",
       "  generatedMessage: false,",
       "  code: 'ERR_ASSERTION',",
@@ -160,12 +160,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "3cfa69a6d3f5435dfa27bbc9560880446eb0a3b77f81920c32b5f07f70f52646",
+    "queueReport": "8fdd7a13a0af654b1627c04901ba698e3c7712b51cb61eb7b64e58b339100596",
     "queueChecklist": "74eefd9f5a6e559657a8f33b12cab13199a66856f7d2283630cef29107c31683",
     "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
-    "draftReport": "66715e071b8021433271298334afff3c2a3d9d0d839aac2056d46275ef7ff2c3",
-    "evidenceGapsReport": "6fdb977e3895ab3d18a89968e0c9977910029e9047287f98f7e059efe4b740f0",
-    "handoffReport": "4a892d4d5efe440dc83647bcc77fd7782ae0972928cd04812ac42327ea99ecac"
+    "draftReport": "dc58303d27f435426fd2277c265a95b958b071ade658f311422b815fc65d4369",
+    "evidenceGapsReport": "208b8687ebbc0ef0f5208dee55b9ec16941d1e39aa7c16fe932d1333b87105ae",
+    "handoffReport": "6fa7aa801772ebf587a7fca58eb7767b7ffb3575085a61a64072b850216cba90"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

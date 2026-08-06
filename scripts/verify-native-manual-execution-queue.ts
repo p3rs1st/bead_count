@@ -1274,7 +1274,7 @@ const report = {
     ),
     sha256: createHash("sha256").update(candidateSkeletonText).digest("hex"),
     completionBoundary:
-      "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed.",
+      `This skeleton keeps every case pending with TODO placeholders. Initialize ${SUGGESTED_CANDIDATE_FILE} with ${CANDIDATE_INIT_COMMAND}, then complete that candidate with real native/manual evidence before readiness or apply can succeed.`,
   },
   caseQueue,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
@@ -1306,6 +1306,12 @@ assert(
     !checklistText.includes("before editing `manual-native-results.json`") &&
     checklistText.includes("written to `manual-native-results.json` by the apply helper"),
   "native/manual execution queue checklist must route result entry through the completed candidate and apply helper",
+);
+assert(
+  report.candidateSkeleton.completionBoundary.includes(CANDIDATE_INIT_COMMAND) &&
+    report.candidateSkeleton.completionBoundary.includes(SUGGESTED_CANDIDATE_FILE) &&
+    !report.candidateSkeleton.completionBoundary.includes("copied to the suggested candidate file"),
+  "native/manual execution queue report must route candidate skeleton handoff through candidate-init instead of manual copying",
 );
 for (const signal of report.rerunGate.acceptableNewSignals) {
   assert(

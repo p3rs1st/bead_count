@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T03:50:07.768Z",
+  "generatedAt": "2026-08-06T04:03:18.978Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "a4e71cf62c71a4298906e73713f0f65b3eb34b5424829adf5e0ca76dad5fc5c5"
+      "sha256": "f063ccd67c493e04b7390104009f901fe06d8a1bb6d40feacbf940aa8337087d"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a45bfa750ab2e30f139ef29e1bdc29037659af8979c945ef528f8c03fd182c81"
+      "sha256": "4dedb95ed9d80dc63f5e93136669abe3c7087b4386c8f04228a81a863339c03e"
     }
   ],
   "passed": true,
@@ -3875,7 +3875,7 @@
       "human-visual-review": 6
     },
     "sha256": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
-    "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
+    "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. Initialize docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init, then complete that candidate with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
     {
