@@ -1106,7 +1106,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "fullscreen pattern modal exposes pinch and drag affordance in its accessibility hint",
   "busy tabs expose processing state in their accessibility labels",
   "bottom tabs explain navigation impact and selected or busy state through accessibility hints",
-  "busy notice close button exposes processing state in its accessibility label",
+  "busy notice close button exposes processing state and non-canceling impact in its accessibility metadata",
   "busy modal close and cancel buttons expose processing state in their accessibility labels",
   "busy save and confirm buttons expose save state in their accessibility labels",
   "destructive confirmation modals expose visible impact text through accessibility hints",
@@ -3635,7 +3635,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceCheckCount: 11,
+    sourceCheckCount: 13,
   },
   {
     id: "color-suggestion-menu",
@@ -4317,7 +4317,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "notice-dismiss-feedback",
-    sourceCheckCount: 18,
+    sourceCheckCount: 20,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 3,

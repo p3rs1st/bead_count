@@ -1898,6 +1898,9 @@ function AppContent() {
   const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
+  const noticeCloseAccessibilityHint = isBusy
+    ? '当前操作还在处理中，关闭通知不会取消操作；完成后会提示结果。'
+    : '只会关闭当前提示，不会修改库存、图纸或账号数据。';
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {
     setVisiblePatternDetailCount(patternDetailInitialVisibleCount);
@@ -4538,6 +4541,7 @@ function AppContent() {
               isBusy && styles.disabledButton,
             ]}
             accessibilityLabel={noticeCloseAccessibilityLabel}
+            accessibilityHint={noticeCloseAccessibilityHint}
             disabled={isBusy}
             accessibilityState={{ disabled: isBusy, busy: isBusy }}
             onPress={dismissNotice}

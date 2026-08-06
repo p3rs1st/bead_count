@@ -277,8 +277,10 @@ assert(
 );
 assert(
   appSource.includes("const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';") &&
-    appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}"),
-  "busy notice close button must expose the processing reason in its accessibility label",
+    appSource.includes("const noticeCloseAccessibilityHint = isBusy\n    ? '当前操作还在处理中，关闭通知不会取消操作；完成后会提示结果。'\n    : '只会关闭当前提示，不会修改库存、图纸或账号数据。';") &&
+    appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}") &&
+    appSource.includes("accessibilityHint={noticeCloseAccessibilityHint}"),
+  "busy notice close button must expose the processing reason and non-canceling impact in its accessibility metadata",
 );
 assert(
   [
@@ -523,7 +525,7 @@ const report = {
     "fullscreen pattern modal exposes pinch and drag affordance in its accessibility hint",
     "busy tabs expose processing state in their accessibility labels",
     "bottom tabs explain navigation impact and selected or busy state through accessibility hints",
-    "busy notice close button exposes processing state in its accessibility label",
+    "busy notice close button exposes processing state and non-canceling impact in its accessibility metadata",
     "busy modal close and cancel buttons expose processing state in their accessibility labels",
     "busy save and confirm buttons expose save state in their accessibility labels",
     "destructive confirmation modals expose visible impact text through accessibility hints",
