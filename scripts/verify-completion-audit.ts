@@ -1226,7 +1226,26 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "apply-rejection-guardrails",
-    snippet: "rejects the template, generated draft, candidate skeleton, live result file, symlink or directory candidates",
+    snippet: "while rejecting the template, generated draft, candidate skeleton, live result file, symlink or directory candidates",
+  },
+  {
+    id: "manual-live-result-no-direct-edit",
+    snippet: "Do not edit that live result file directly after device execution.",
+  },
+  {
+    id: "manual-completed-candidate-init-command",
+    snippet:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  },
+  {
+    id: "manual-completed-candidate-readiness-command",
+    snippet:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  },
+  {
+    id: "manual-completed-candidate-apply-command",
+    snippet:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   {
     id: "initializer-overwrite-guardrails",
@@ -27220,6 +27239,14 @@ for (const { id, snippet } of expectedVerificationDocCommandSequences) {
 assert(
   !verificationDoc.includes("CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=snapshot npm run test:native-case-evidence"),
   "verification doc must not publish the rejected snapshot capture label as a representative command",
+);
+assert(
+  !verificationDoc.includes("After device execution, update that same results file"),
+  "verification doc must not instruct testers to directly update the live manual-native-results.json file after device execution",
+);
+assert(
+  !verificationDoc.includes("then execute the manual cases and update `docs/test-cases/manual-native-results.json`"),
+  "verification doc must route post-device result entry through completed-candidate readiness/apply instead of direct live-result edits",
 );
 assert(
   verificationDoc.includes(
