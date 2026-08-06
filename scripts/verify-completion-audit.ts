@@ -5759,10 +5759,28 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   mirrorsNativeUnblocker: boolean;
   rerunGate: NativeRerunGate;
+  nativeUnblockerConsistency: {
+    statusMatches: boolean;
+    repeatGateMatches: boolean;
+    adbSignalMatches: boolean;
+    emulatorSignalMatches: boolean;
+    refreshRequired: boolean;
+    refreshGuidance: string;
+  };
   observedSignals: {
+    adbCommand: string;
+    adbExitCode: number | null;
+    adbSignal: string | null;
     onlineAdbDeviceCount: number;
+    adbDevices: Array<Record<string, unknown>>;
+    adbStdoutTail: string[];
+    adbStderrTail: string[];
     devKvmExists: boolean;
+    emulatorAccelCommand: string;
     emulatorAccelExitCode: number | null;
+    emulatorAccelSignal: string | null;
+    emulatorAccelStdoutTail: string[];
+    emulatorAccelStderrTail: string[];
     localTargetSignalAvailable: boolean;
   };
   nextCommands: string[];
@@ -21980,6 +21998,15 @@ const nativeManualBlockerSummary = {
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
   rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
+  nativeTargetDiagnostics: {
+    status: nativeTargetSignalReport.status,
+    mirrorsNativeUnblocker: nativeTargetSignalReport.mirrorsNativeUnblocker,
+    nativeUnblockerConsistency: nativeTargetSignalReport.nativeUnblockerConsistency,
+    observedSignals: nativeTargetSignalReport.observedSignals,
+    nextCommands: nativeTargetSignalReport.nextCommands,
+    completionBoundary: nativeTargetSignalReport.completionBoundary,
+    limitation: nativeTargetSignalReport.limitation,
+  },
   recommendedSession: nativeManualNextActionsReport.recommendedSession,
   deviceSessionExecution: {
     helper: nativeManualNextActionsReport.recommendedSession.helper,
@@ -22063,6 +22090,15 @@ assert.deepEqual(
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
     rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
+    nativeTargetDiagnostics: {
+      status: nativeTargetSignalReport.status,
+      mirrorsNativeUnblocker: nativeTargetSignalReport.mirrorsNativeUnblocker,
+      nativeUnblockerConsistency: nativeTargetSignalReport.nativeUnblockerConsistency,
+      observedSignals: nativeTargetSignalReport.observedSignals,
+      nextCommands: nativeTargetSignalReport.nextCommands,
+      completionBoundary: nativeTargetSignalReport.completionBoundary,
+      limitation: nativeTargetSignalReport.limitation,
+    },
     recommendedSession: nativeManualNextActionsReport.recommendedSession,
     deviceSessionExecution: {
       helper: nativeManualNextActionsReport.recommendedSession.helper,
@@ -28066,6 +28102,23 @@ const completionAuditMarkdown = [
   `    - Execution preflight: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.executionPreflightCommand}\``,
   `    - Interactive execution: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.interactiveExecutionCommand}\``,
   `    - Rule: ${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.rule}`,
+  "- Native target diagnostics:",
+  `  - Status: ${nativeManualBlockerSummary.nativeTargetDiagnostics.status}`,
+  `  - Mirrors native unblocker: ${nativeManualBlockerSummary.nativeTargetDiagnostics.mirrorsNativeUnblocker}`,
+  `  - Refresh required: ${nativeManualBlockerSummary.nativeTargetDiagnostics.nativeUnblockerConsistency.refreshRequired}`,
+  `  - Refresh guidance: ${nativeManualBlockerSummary.nativeTargetDiagnostics.nativeUnblockerConsistency.refreshGuidance}`,
+  `  - ADB command: \`${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbCommand}\``,
+  `  - ADB exit code: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbExitCode}`,
+  `  - Online adb devices: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.onlineAdbDeviceCount}`,
+  `  - ADB stdout tail: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbStdoutTail.join(" | ")}`,
+  `  - /dev/kvm exists: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.devKvmExists}`,
+  `  - Emulator accel command: \`${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelCommand}\``,
+  `  - Emulator accel exit code: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelExitCode}`,
+  `  - Emulator accel stdout tail: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelStdoutTail.join(" | ")}`,
+  `  - Local target signal available: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.localTargetSignalAvailable}`,
+  `  - Completion evidence: ${nativeManualBlockerSummary.nativeTargetDiagnostics.completionBoundary.isCompletionEvidence}`,
+  "  - Next target commands:",
+  ...nativeManualBlockerSummary.nativeTargetDiagnostics.nextCommands.map((command) => `    - ${command}`),
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",
@@ -28318,6 +28371,40 @@ assert(
       `    - Rule: ${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.rule}`,
     ),
   "completion audit markdown summary must expose native/manual device session sequence and capture filter consistency",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${nativeManualBlockerSummary.nativeTargetDiagnostics.status}`) &&
+    completionAuditMarkdown.includes(
+      `  - Mirrors native unblocker: ${nativeManualBlockerSummary.nativeTargetDiagnostics.mirrorsNativeUnblocker}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Refresh required: ${nativeManualBlockerSummary.nativeTargetDiagnostics.nativeUnblockerConsistency.refreshRequired}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - ADB command: \`${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Online adb devices: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.onlineAdbDeviceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - /dev/kvm exists: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.devKvmExists}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Emulator accel command: \`${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Emulator accel exit code: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelExitCode}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Local target signal available: ${nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.localTargetSignalAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence: ${nativeManualBlockerSummary.nativeTargetDiagnostics.completionBoundary.isCompletionEvidence}`,
+    ) &&
+    nativeManualBlockerSummary.nativeTargetDiagnostics.nextCommands.every((command) =>
+      completionAuditMarkdown.includes(`    - ${command}`),
+    ),
+  "completion audit markdown summary must expose native target diagnostics and next commands",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),
