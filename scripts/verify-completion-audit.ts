@@ -28134,6 +28134,73 @@ const completionAuditMarkdown = [
     `    - Detail: ${step.detail}`,
   ]),
   "",
+  "## Native Manual Next Action Readiness",
+  "",
+  `- Status: ${nativeManualNextActionReadinessAudit.status}`,
+  `- Gate closed: ${nativeManualNextActionReadinessAudit.gateClosed}`,
+  `- First executable phase: ${nativeManualNextActionReadinessAudit.firstExecutablePhase}`,
+  `- Connect target status: ${nativeManualNextActionReadinessAudit.connectTargetStatus}`,
+  `- Rerun gate status: ${nativeManualNextActionReadinessAudit.rerunGateStatus}`,
+  `- Cases blocked: ${nativeManualNextActionReadinessAudit.blockedCaseCount}/${nativeManualNextActionReadinessAudit.caseCount}`,
+  `- Cases ready: ${nativeManualNextActionReadinessAudit.readyCaseCount}`,
+  `- Capture commands ready: ${nativeManualNextActionReadinessAudit.readyCaptureCommandCount}/${nativeManualNextActionReadinessAudit.captureCommandCount}`,
+  `- Missing capture artifacts: ${nativeManualNextActionReadinessAudit.missingCaptureArtifactCount}`,
+  `- Invalid capture artifacts: ${nativeManualNextActionReadinessAudit.invalidCaptureArtifactCount}`,
+  `- Missing required evidence/steps/expected/outcome notes: ${nativeManualNextActionReadinessAudit.missingRequiredEvidenceCount}/${nativeManualNextActionReadinessAudit.missingRequiredStepCount}/${nativeManualNextActionReadinessAudit.missingExpectedResultCount}/${nativeManualNextActionReadinessAudit.missingRequiredOutcomeNoteCount}`,
+  `- Session preflight command: \`${nativeManualNextActionReadinessAudit.sessionPreflightCommand}\``,
+  `- Result-entry checklist command: \`${nativeManualNextActionReadinessAudit.resultEntryChecklistCommand}\``,
+  `- Candidate initialization command: \`${nativeManualNextActionReadinessAudit.candidateInitializationCommand}\``,
+  `- Candidate readiness command: \`${nativeManualNextActionReadinessAudit.candidateReadinessCommand}\``,
+  `- Candidate apply command: \`${nativeManualNextActionReadinessAudit.candidateApplyCommand}\``,
+  "- Candidate gate:",
+  `  - Status: ${nativeManualCandidateGateAudit.status}`,
+  `  - Default candidate: \`${nativeManualCandidateGateAudit.defaultCandidate.path}\`; exists=${nativeManualCandidateGateAudit.defaultCandidate.exists}`,
+  `  - Default init blocked: ${nativeManualCandidateGateAudit.candidateInit.defaultSuggestedCandidateBlocked}`,
+  `  - Init rejection: ${nativeManualCandidateGateAudit.candidateInit.rejectionReason}`,
+  `  - Skeleton pending cases/TODOs: ${nativeManualCandidateGateAudit.candidateInit.skeletonPendingCaseCount}/${nativeManualCandidateGateAudit.candidateInit.skeletonTodoCount}`,
+  `  - Requires real native execution: ${nativeManualCandidateGateAudit.candidateInit.requiresRealNativeExecution}`,
+  `  - Requires TODO replacement: ${nativeManualCandidateGateAudit.candidateInit.requiresTodoReplacement}`,
+  `  - Requires readiness before apply: ${nativeManualCandidateGateAudit.candidateInit.requiresReadinessBeforeApply}`,
+  `  - Readiness: status=${nativeManualCandidateGateAudit.readiness.status}; readyForApply=${nativeManualCandidateGateAudit.readiness.readyForApply}; missingEvidence=${nativeManualCandidateGateAudit.readiness.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.readiness.invalidCaptureArtifacts}`,
+  `  - Apply: status=${nativeManualCandidateGateAudit.apply.status}; applied=${nativeManualCandidateGateAudit.apply.applied}; missingEvidence=${nativeManualCandidateGateAudit.apply.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.apply.invalidCaptureArtifacts}`,
+  `  - Clean state: passed=${nativeManualCandidateGateAudit.cleanState.passed}; residualTempEntries=${nativeManualCandidateGateAudit.cleanState.residualTempEntryCount}; knownTempEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.knownTempEntriesAbsent}`,
+  "- Session preflight gate:",
+  `  - Status: ${nativeManualSessionPreflightGateAudit.status}`,
+  `  - Gate closed: ${nativeManualSessionPreflightGateAudit.gateClosed}`,
+  `  - Online adb devices: ${nativeManualSessionPreflightGateAudit.onlineDeviceCount}`,
+  `  - Rerun gate status: ${nativeManualSessionPreflightGateAudit.rerunGateStatus}`,
+  `  - Session gate: ${nativeManualSessionPreflightGateAudit.sessionExecutionGate}`,
+  `  - Session phase variable: ${nativeManualSessionPreflightGateAudit.sessionPhaseVariable}`,
+  `  - Connected-device phases: ${nativeManualSessionPreflightGateAudit.connectedDevicePhases.join(", ")}`,
+  `  - All connected-device phases require device: ${nativeManualSessionPreflightGateAudit.allConnectedDevicePhasesRequireDevice}`,
+  `  - Local fixtures ready: ${nativeManualSessionPreflightGateAudit.localFixtureReadyCount}/${nativeManualSessionPreflightGateAudit.localFixtureCount}`,
+  `  - Guarded all-in-one: \`${nativeManualSessionPreflightGateAudit.guardedAllInOneCommand}\``,
+  `  - Negative guardrails: passed=${nativeManualSessionPreflightGateAudit.negativeGuardrails.passed}; cases=${nativeManualSessionPreflightGateAudit.negativeGuardrails.caseCount}; restored=${nativeManualSessionPreflightGateAudit.negativeGuardrails.restored}`,
+  "  - Blocking signals:",
+  ...nativeManualSessionPreflightGateAudit.blockingSignals.map((signal) => `    - ${signal}`),
+  "  - Candidate readiness blockers:",
+  ...nativeManualSessionPreflightGateAudit.resultCandidateSafety.caseReadinessBlockers.map(
+    (manualCase) => `    - ${manualCase.id}: ${manualCase.candidateBlockedWhileCaseReports}`,
+  ),
+  "- Rerun target gate:",
+  `  - Status: ${nativeManualRerunTargetGateAudit.status}`,
+  `  - Gate closed: ${nativeManualRerunTargetGateAudit.gateClosed}`,
+  `  - Should repeat blocked native attempts: ${nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts}`,
+  `  - Online adb device: ${nativeManualRerunTargetGateAudit.hasOnlineAdbDevice}`,
+  `  - Hardware accelerated emulator: ${nativeManualRerunTargetGateAudit.hasHardwareAcceleratedEmulator}`,
+  `  - Local unblocker available: ${nativeManualRerunTargetGateAudit.localUnblockerAvailable}`,
+  `  - Mirrors native unblocker: ${nativeManualRerunTargetGateAudit.mirrorsNativeUnblocker}`,
+  `  - Output files scanned: ${nativeManualRerunTargetGateAudit.outputFileCount}`,
+  `  - Rerun mismatch counts: stdout=${nativeManualRerunTargetGateAudit.stdoutTailGapCount}; acceptable=${nativeManualRerunTargetGateAudit.acceptableSignalMismatchCount}; gate=${nativeManualRerunTargetGateAudit.rerunGateMismatchCount}`,
+  `  - Reason: ${nativeManualRerunTargetGateAudit.reason}`,
+  "  - Required new target signals:",
+  ...nativeManualRerunTargetGateAudit.newTargetSignalsRequired.map((signal) => `    - ${signal}`),
+  "- Case readiness rows:",
+  ...nativeManualNextActionReadinessAudit.cases.map(
+    (manualCase) =>
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; first=\`${manualCase.firstMissingCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
+  ),
+  "",
   "## Native Manual Evidence Gap",
   "",
   `- Status: ${nativeManualBlockerSummary.status}`,
@@ -28393,6 +28460,7 @@ assert(
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
+    completionAuditMarkdown.includes("## Native Manual Next Action Readiness") &&
     completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
     completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
@@ -28522,6 +28590,135 @@ assert(
       completionAuditMarkdown.includes(`    - Detail: ${step.detail}`),
   ),
   "completion audit markdown summary must expose every native/manual finalization step",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${nativeManualNextActionReadinessAudit.status}`) &&
+    completionAuditMarkdown.includes(`- Gate closed: ${nativeManualNextActionReadinessAudit.gateClosed}`) &&
+    completionAuditMarkdown.includes(
+      `- First executable phase: ${nativeManualNextActionReadinessAudit.firstExecutablePhase}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Connect target status: ${nativeManualNextActionReadinessAudit.connectTargetStatus}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Rerun gate status: ${nativeManualNextActionReadinessAudit.rerunGateStatus}`) &&
+    completionAuditMarkdown.includes(
+      `- Cases blocked: ${nativeManualNextActionReadinessAudit.blockedCaseCount}/${nativeManualNextActionReadinessAudit.caseCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Cases ready: ${nativeManualNextActionReadinessAudit.readyCaseCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Capture commands ready: ${nativeManualNextActionReadinessAudit.readyCaptureCommandCount}/${nativeManualNextActionReadinessAudit.captureCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Missing required evidence/steps/expected/outcome notes: ${nativeManualNextActionReadinessAudit.missingRequiredEvidenceCount}/${nativeManualNextActionReadinessAudit.missingRequiredStepCount}/${nativeManualNextActionReadinessAudit.missingExpectedResultCount}/${nativeManualNextActionReadinessAudit.missingRequiredOutcomeNoteCount}`,
+    ),
+  "completion audit markdown summary must expose native/manual next-action readiness counts",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Session preflight command: \`${nativeManualNextActionReadinessAudit.sessionPreflightCommand}\``,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Result-entry checklist command: \`${nativeManualNextActionReadinessAudit.resultEntryChecklistCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Candidate initialization command: \`${nativeManualNextActionReadinessAudit.candidateInitializationCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Candidate readiness command: \`${nativeManualNextActionReadinessAudit.candidateReadinessCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Candidate apply command: \`${nativeManualNextActionReadinessAudit.candidateApplyCommand}\``,
+    ),
+  "completion audit markdown summary must expose native/manual next-action command handoff",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${nativeManualCandidateGateAudit.status}`) &&
+    completionAuditMarkdown.includes(
+      `  - Default candidate: \`${nativeManualCandidateGateAudit.defaultCandidate.path}\`; exists=${nativeManualCandidateGateAudit.defaultCandidate.exists}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Default init blocked: ${nativeManualCandidateGateAudit.candidateInit.defaultSuggestedCandidateBlocked}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Skeleton pending cases/TODOs: ${nativeManualCandidateGateAudit.candidateInit.skeletonPendingCaseCount}/${nativeManualCandidateGateAudit.candidateInit.skeletonTodoCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires real native execution: ${nativeManualCandidateGateAudit.candidateInit.requiresRealNativeExecution}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires readiness before apply: ${nativeManualCandidateGateAudit.candidateInit.requiresReadinessBeforeApply}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Readiness: status=${nativeManualCandidateGateAudit.readiness.status}; readyForApply=${nativeManualCandidateGateAudit.readiness.readyForApply}; missingEvidence=${nativeManualCandidateGateAudit.readiness.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.readiness.invalidCaptureArtifacts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Apply: status=${nativeManualCandidateGateAudit.apply.status}; applied=${nativeManualCandidateGateAudit.apply.applied}; missingEvidence=${nativeManualCandidateGateAudit.apply.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.apply.invalidCaptureArtifacts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Clean state: passed=${nativeManualCandidateGateAudit.cleanState.passed}; residualTempEntries=${nativeManualCandidateGateAudit.cleanState.residualTempEntryCount}; knownTempEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.knownTempEntriesAbsent}`,
+    ),
+  "completion audit markdown summary must expose native/manual candidate gate state",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${nativeManualSessionPreflightGateAudit.status}`) &&
+    completionAuditMarkdown.includes(`  - Gate closed: ${nativeManualSessionPreflightGateAudit.gateClosed}`) &&
+    completionAuditMarkdown.includes(
+      `  - Online adb devices: ${nativeManualSessionPreflightGateAudit.onlineDeviceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Session gate: ${nativeManualSessionPreflightGateAudit.sessionExecutionGate}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Connected-device phases: ${nativeManualSessionPreflightGateAudit.connectedDevicePhases.join(", ")}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Local fixtures ready: ${nativeManualSessionPreflightGateAudit.localFixtureReadyCount}/${nativeManualSessionPreflightGateAudit.localFixtureCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Guarded all-in-one: \`${nativeManualSessionPreflightGateAudit.guardedAllInOneCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Negative guardrails: passed=${nativeManualSessionPreflightGateAudit.negativeGuardrails.passed}; cases=${nativeManualSessionPreflightGateAudit.negativeGuardrails.caseCount}; restored=${nativeManualSessionPreflightGateAudit.negativeGuardrails.restored}`,
+    ) &&
+    nativeManualSessionPreflightGateAudit.blockingSignals.every((signal) =>
+      completionAuditMarkdown.includes(`    - ${signal}`),
+    ) &&
+    nativeManualSessionPreflightGateAudit.resultCandidateSafety.caseReadinessBlockers.every((manualCase) =>
+      completionAuditMarkdown.includes(`    - ${manualCase.id}: ${manualCase.candidateBlockedWhileCaseReports}`),
+    ),
+  "completion audit markdown summary must expose native/manual session preflight gate state",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${nativeManualRerunTargetGateAudit.status}`) &&
+    completionAuditMarkdown.includes(`  - Gate closed: ${nativeManualRerunTargetGateAudit.gateClosed}`) &&
+    completionAuditMarkdown.includes(
+      `  - Should repeat blocked native attempts: ${nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Local unblocker available: ${nativeManualRerunTargetGateAudit.localUnblockerAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Mirrors native unblocker: ${nativeManualRerunTargetGateAudit.mirrorsNativeUnblocker}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Output files scanned: ${nativeManualRerunTargetGateAudit.outputFileCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Rerun mismatch counts: stdout=${nativeManualRerunTargetGateAudit.stdoutTailGapCount}; acceptable=${nativeManualRerunTargetGateAudit.acceptableSignalMismatchCount}; gate=${nativeManualRerunTargetGateAudit.rerunGateMismatchCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`  - Reason: ${nativeManualRerunTargetGateAudit.reason}`) &&
+    nativeManualRerunTargetGateAudit.newTargetSignalsRequired.every((signal) =>
+      completionAuditMarkdown.includes(`    - ${signal}`),
+    ),
+  "completion audit markdown summary must expose native/manual rerun target gate state",
+);
+assert(
+  nativeManualNextActionReadinessAudit.cases.every((manualCase) =>
+    completionAuditMarkdown.includes(
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; first=\`${manualCase.firstMissingCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
+    ),
+  ),
+  "completion audit markdown summary must expose every native/manual next-action readiness row",
 );
 assert(
   completionAuditMarkdown.includes(`- Blocker command rows: ${completionEvidenceBoundaryAudit.blockerCommandSummary.blockerCount}`) &&
