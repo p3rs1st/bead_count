@@ -93,6 +93,16 @@ type ResultEntrySummary = {
   applyCommand: string;
 };
 
+type MissingEvidenceRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "wait_for_real_native_execution";
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type NativeRerunGate = {
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   shouldRepeatBlockedNativeAttempts: boolean;
@@ -281,6 +291,7 @@ const evidenceGapsReport = readJson<{
     draftEvidenceCount: number;
     presentEvidenceCount: number;
     missingEvidenceCount: number;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
     appSourceFingerprintEvidence: {
       currentFingerprint: string;
       evidenceWithFingerprintCount: number;
@@ -648,6 +659,27 @@ const caseQueue = requiredCases.map((manualCase) => {
     `${manualCase.id} missing outcome-note prompt count mismatch`,
   );
   assert.equal(caseGap.notesTemplate, handoffCase.notesTemplate, `${manualCase.id} notes template mismatch`);
+  assert.equal(
+    caseGap.missingEvidenceRecoveryInstructions.length,
+    caseGap.missingEvidenceCount,
+    `${manualCase.id} missing evidence recovery instruction count mismatch`,
+  );
+  for (const instruction of caseGap.missingEvidenceRecoveryInstructions) {
+    assert.equal(instruction.action, "wait_for_real_native_execution", `${manualCase.id} missing evidence recovery must wait for real execution`);
+    assert.equal(instruction.notesTemplate, caseGap.notesTemplate, `${manualCase.id} missing evidence recovery template mismatch`);
+    assert.equal(
+      instruction.canonicalNotesFile,
+      canonicalNotesFileForTemplate(caseGap.notesTemplate),
+      `${manualCase.id} missing evidence recovery canonical notes mismatch`,
+    );
+    assert(
+      instruction.rule.includes("Do not pre-create") &&
+        instruction.rule.includes("real device or stable simulator") &&
+        instruction.rule.includes("replace every TODO") &&
+        instruction.rule.includes("canonical notes file"),
+      `${manualCase.id} missing evidence recovery rule must prevent placeholder notes`,
+    );
+  }
   for (const command of allCaptureCommands) {
     assert(command.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} capture command must include CASE_ID`);
     assert(command.includes("npm run test:native-case-evidence"), `${manualCase.id} capture command must use native case evidence helper`);
@@ -683,6 +715,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     draftEvidenceCount: caseGap.draftEvidenceCount,
     presentEvidenceCount: caseGap.presentEvidenceCount,
     missingEvidenceCount: caseGap.missingEvidenceCount,
+    missingEvidenceRecoveryInstructions: caseGap.missingEvidenceRecoveryInstructions,
     missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
     missingRequiredStepCount: caseGap.missingRequiredSteps.length,
     missingExpectedResultCount: caseGap.missingExpectedResults.length,
@@ -730,6 +763,7 @@ const nextActions = caseQueue.map((manualCase) => ({
   fixtureDetails: manualCase.fixtureDetails,
   fixtureStagingDetails: manualCase.fixtureStagingDetails,
   missingEvidenceCount: manualCase.missingEvidenceCount,
+  missingEvidenceRecoveryInstructions: manualCase.missingEvidenceRecoveryInstructions,
   missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
   missingRequiredStepCount: manualCase.missingRequiredStepCount,
   missingExpectedResultCount: manualCase.missingExpectedResultCount,
@@ -976,6 +1010,12 @@ const checklistLines = [
         ]
       : []),
     `   - Missing evidence: ${action.missingEvidenceCount}`,
+    ...(action.missingEvidenceRecoveryInstructions.length
+      ? [
+          "   - Missing evidence recovery:",
+          ...action.missingEvidenceRecoveryInstructions.map((instruction) => `     - ${instruction.path}: ${instruction.rule}`),
+        ]
+      : ["   - Missing evidence recovery: none"]),
     `   - Missing E prompts: ${action.missingRequiredEvidenceCount}`,
     `   - Missing S prompts: ${action.missingRequiredStepCount}`,
     `   - Missing R prompts: ${action.missingExpectedResultCount}`,
@@ -1127,6 +1167,12 @@ const checklistLines = [
         ]
       : []),
     `Missing evidence: ${manualCase.missingEvidenceCount}`,
+    ...(manualCase.missingEvidenceRecoveryInstructions.length
+      ? [
+          "Missing evidence recovery:",
+          ...manualCase.missingEvidenceRecoveryInstructions.map((instruction) => `- ${instruction.path}: ${instruction.rule}`),
+        ]
+      : ["Missing evidence recovery: none"]),
     `Capture manifest ready: ${manualCase.captureEvidenceManifestSummary.readyCommandCount}/${manualCase.captureEvidenceManifestSummary.commandCount}`,
     `Capture manifest missing artifacts: ${manualCase.captureEvidenceManifestSummary.missingArtifactCount}`,
     `Capture manifest invalid artifacts: ${manualCase.captureEvidenceManifestSummary.invalidArtifactCount}`,
@@ -1184,6 +1230,10 @@ const report = {
   totals: {
     caseCount: caseQueue.length,
     missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    missingEvidenceRecoveryInstructionCount: caseQueue.reduce(
+      (sum, manualCase) => sum + manualCase.missingEvidenceRecoveryInstructions.length,
+      0,
+    ),
     missingRequiredEvidence: evidenceGapsReport.totals.missingRequiredEvidence,
     missingRequiredSteps: evidenceGapsReport.totals.missingRequiredSteps,
     missingExpectedResults: evidenceGapsReport.totals.missingExpectedResults,

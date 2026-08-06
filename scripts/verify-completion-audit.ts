@@ -34,10 +34,21 @@ type NativeManualNextCaseAction = {
   };
   nextCaptureCommand: string;
   notesTemplate: string;
+  missingEvidenceRecoveryInstructions?: MissingEvidenceRecoveryInstruction[];
   readyForResultEntry: string;
   candidateCheckStatus: string;
   candidateBlockedWhileCaseReports: string;
   candidateCheckBlockedReason: string;
+};
+
+type MissingEvidenceRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "wait_for_real_native_execution";
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
 };
 
 type NativeManualNextActionReadinessAuditCase = {
@@ -2711,6 +2722,7 @@ const expectedNativeManualExecutionQueueTotals = Object.values(expectedNativeMan
   (totals, matrix) => ({
     caseCount: totals.caseCount + 1,
     missingEvidence: totals.missingEvidence + matrix.missingEvidenceCount,
+    missingEvidenceRecoveryInstructionCount: totals.missingEvidenceRecoveryInstructionCount + matrix.missingEvidenceCount,
     missingRequiredEvidence: totals.missingRequiredEvidence + matrix.missingRequiredEvidenceCount,
     missingRequiredSteps: totals.missingRequiredSteps + matrix.missingRequiredStepCount,
     missingExpectedResults: totals.missingExpectedResults + matrix.missingExpectedResultCount,
@@ -2728,6 +2740,7 @@ const expectedNativeManualExecutionQueueTotals = Object.values(expectedNativeMan
   {
     caseCount: 0,
     missingEvidence: 0,
+    missingEvidenceRecoveryInstructionCount: 0,
     missingRequiredEvidence: 0,
     missingRequiredSteps: 0,
     missingExpectedResults: 0,
@@ -6180,6 +6193,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     draftEvidenceCount: number;
     presentEvidenceCount: number;
     missingEvidenceCount: number;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
     appSourceFingerprintEvidence: {
       currentFingerprint: string;
       evidenceWithFingerprintCount: number;
@@ -6220,6 +6234,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   totals: {
     caseCount: number;
     missingEvidence: number;
+    missingEvidenceRecoveryInstructionCount: number;
     missingEvidenceFiles: Array<{
       caseId: string;
       path: string;
@@ -6282,6 +6297,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       devicePath: string;
     }>;
     missingEvidenceCount: number;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
@@ -6388,6 +6404,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     draftEvidenceCount: number;
     presentEvidenceCount: number;
     missingEvidenceCount: number;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
@@ -7181,6 +7198,7 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     status: string;
     caseCount: number;
     missingEvidence: number;
+    missingEvidenceRecoveryInstructionCount: number;
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
@@ -12364,6 +12382,27 @@ for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
     expectedCaseMatrix.missingEvidenceCount,
     `${caseGap.id} evidence gap missing evidence count changed unexpectedly`,
   );
+  assert.equal(
+    caseGap.missingEvidenceRecoveryInstructions.length,
+    caseGap.missingEvidenceCount,
+    `${caseGap.id} evidence gap recovery instruction count must match missing evidence count`,
+  );
+  for (const instruction of caseGap.missingEvidenceRecoveryInstructions) {
+    assert.equal(instruction.action, "wait_for_real_native_execution", `${caseGap.id} recovery must wait for real native execution`);
+    assert.equal(instruction.notesTemplate, caseGap.notesTemplate, `${caseGap.id} recovery notes template mismatch`);
+    assert.equal(
+      instruction.canonicalNotesFile,
+      caseGap.notesTemplate.replace("-notes.template.txt", "-notes.txt"),
+      `${caseGap.id} recovery canonical notes mismatch`,
+    );
+    assert(
+      instruction.rule.includes("Do not pre-create") &&
+        instruction.rule.includes("real device or stable simulator") &&
+        instruction.rule.includes("replace every TODO") &&
+        instruction.rule.includes("canonical notes file"),
+      `${caseGap.id} recovery rule must prevent placeholder notes`,
+    );
+  }
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} evidence gap draft status must remain pending`);
   assert.equal(
     caseGap.candidateCheckStatus,
@@ -12462,6 +12501,7 @@ const nativeManualNextCaseActions = nativeManualEvidenceGapsReport.caseGaps.map(
   id: caseGap.id,
   category: caseGap.category,
   missingEvidenceCount: caseGap.missingEvidenceCount,
+  missingEvidenceRecoveryInstructions: caseGap.missingEvidenceRecoveryInstructions,
   missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
   missingRequiredStepCount: caseGap.missingRequiredSteps.length,
   missingExpectedResultCount: caseGap.missingExpectedResults.length,
@@ -12487,6 +12527,11 @@ for (const action of nativeManualNextCaseActions) {
   const caseGap = nativeManualEvidenceGapsReport.caseGaps.find((gap) => gap.id === action.id);
   assert(caseGap, `${action.id} next-case action must match an evidence gap`);
   assert.equal(action.missingEvidenceCount, caseGap.missingEvidenceCount, `${action.id} next-case missing evidence mismatch`);
+  assert.deepEqual(
+    action.missingEvidenceRecoveryInstructions,
+    caseGap.missingEvidenceRecoveryInstructions,
+    `${action.id} next-case missing evidence recovery mismatch`,
+  );
   assert.equal(
     action.missingRequiredEvidenceCount,
     caseGap.missingRequiredEvidence.length,
@@ -12576,6 +12621,7 @@ assert.deepEqual(
   {
     caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
     missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingEvidenceRecoveryInstructionCount: expectedNativeManualExecutionQueueTotals.missingEvidenceRecoveryInstructionCount,
     missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
     missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
     missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
@@ -12594,6 +12640,11 @@ assert.equal(
   nativeManualExecutionQueueReport.totals.missingEvidence,
   nativeManualEvidenceGapsReport.totals.missingEvidence,
   "native manual execution queue missing evidence total must match gap report",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.totals.missingEvidenceRecoveryInstructionCount,
+  nativeManualEvidenceGapsReport.caseGaps.reduce((sum, caseGap) => sum + caseGap.missingEvidenceRecoveryInstructions.length, 0),
+  "native manual execution queue recovery instruction total must match gap report",
 );
 assert.equal(
   nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
@@ -13143,6 +13194,22 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   assert.equal(queueCase.draftEvidenceCount, caseGap.draftEvidenceCount, `${queueCase.id} execution queue draft evidence mismatch`);
   assert.equal(queueCase.presentEvidenceCount, caseGap.presentEvidenceCount, `${queueCase.id} execution queue present evidence mismatch`);
   assert.equal(queueCase.missingEvidenceCount, caseGap.missingEvidenceCount, `${queueCase.id} execution queue missing evidence mismatch`);
+  assert.deepEqual(
+    queueCase.missingEvidenceRecoveryInstructions,
+    caseGap.missingEvidenceRecoveryInstructions,
+    `${queueCase.id} execution queue recovery instructions must match evidence gap`,
+  );
+  assert.deepEqual(
+    nextAction.missingEvidenceRecoveryInstructions,
+    queueCase.missingEvidenceRecoveryInstructions,
+    `${queueCase.id} next action recovery instructions must match queue case`,
+  );
+  for (const instruction of queueCase.missingEvidenceRecoveryInstructions) {
+    assert(
+      nativeManualExecutionQueueChecklist.includes(`${instruction.path}: ${instruction.rule}`),
+      `${queueCase.id} execution queue checklist must print missing evidence recovery rule for ${instruction.path}`,
+    );
+  }
   assert.equal(
     queueCase.missingRequiredEvidenceCount,
     caseGap.missingRequiredEvidence.length,

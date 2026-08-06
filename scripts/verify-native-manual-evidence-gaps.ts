@@ -47,6 +47,16 @@ type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
 };
 
+type MissingEvidenceRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "wait_for_real_native_execution";
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type ManualPlanReport = {
   appSourceFingerprint: {
     algorithm: "sha256";
@@ -283,6 +293,19 @@ const caseGaps = requiredCases.map((manualCase) => {
   const nextCaptureCommand = firstMissingCaptureCommand(draftResult);
   const notesTemplate = caseEvidenceCaptureReport.notesTemplates[manualCase.id];
   assert(nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} next capture command must target the case`);
+  const canonicalNotesFile = notesTemplate.replace("-notes.template.txt", "-notes.txt");
+  const missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[] = missingEvidence.map((evidence) => ({
+    path: evidence.path,
+    kind: evidence.kind,
+    action: "wait_for_real_native_execution",
+    notesTemplate,
+    canonicalNotesFile,
+    nextCaptureCommand,
+    rule:
+      `Do not pre-create ${evidence.path}. After the native case runs on a real device or stable simulator, ` +
+      `copy ${notesTemplate} to ${canonicalNotesFile}, replace every TODO with observed results, and list only ` +
+      `the canonical notes file in completed-candidate evidence.`,
+  }));
 
   return {
     id: manualCase.id,
@@ -294,6 +317,7 @@ const caseGaps = requiredCases.map((manualCase) => {
     missingEvidenceCount: missingEvidence.length,
     presentEvidence,
     missingEvidence,
+    missingEvidenceRecoveryInstructions,
     appSourceFingerprintEvidence: {
       currentFingerprint: currentAppSourceFingerprint,
       evidenceWithFingerprintCount: appSourceFingerprintEvidenceFiles.length,
@@ -333,6 +357,29 @@ assert.equal(caseGaps.length, requiredCases.length, "gap report must include eve
 assert(totalDraftEvidence > 0, "gap report must inspect generated draft evidence paths");
 assert(totalMissingEvidence > 0, "native/manual gap report must keep missing evidence explicit until device execution completes");
 assert(executableCaptureCommands.every((command) => command.includes("npm run test:native-case-evidence")), "gap report must expose capture commands");
+assert.equal(
+  caseGaps.reduce((sum, manualCase) => sum + manualCase.missingEvidenceRecoveryInstructions.length, 0),
+  totalMissingEvidence,
+  "native/manual gap report must include one recovery instruction per missing evidence file",
+);
+for (const manualCase of caseGaps) {
+  for (const instruction of manualCase.missingEvidenceRecoveryInstructions) {
+    assert.equal(instruction.action, "wait_for_real_native_execution", `${manualCase.id} missing evidence recovery must wait for real execution`);
+    assert.equal(instruction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} missing evidence recovery template mismatch`);
+    assert.equal(
+      instruction.canonicalNotesFile,
+      manualCase.notesTemplate.replace("-notes.template.txt", "-notes.txt"),
+      `${manualCase.id} missing evidence recovery canonical notes mismatch`,
+    );
+    assert(
+      instruction.rule.includes("Do not pre-create") &&
+        instruction.rule.includes("real device or stable simulator") &&
+        instruction.rule.includes("replace every TODO") &&
+        instruction.rule.includes("canonical notes file"),
+      `${manualCase.id} missing evidence recovery rule must prevent placeholder notes`,
+    );
+  }
+}
 
 const report = {
   generatedAt: new Date().toISOString(),

@@ -30,6 +30,7 @@ Acceptable new native target signals:
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 4
    - Missing S prompts: 4
    - Missing R prompts: 4
@@ -81,6 +82,7 @@ Acceptable new native target signals:
    - Device fixture targets:
      - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 5
    - Missing S prompts: 4
    - Missing R prompts: 3
@@ -136,6 +138,7 @@ Acceptable new native target signals:
      - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
      - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 6
    - Missing S prompts: 8
    - Missing R prompts: 6
@@ -218,6 +221,7 @@ Acceptable new native target signals:
      - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 fa6038cb20c4ae4486c91e13550a44b721281386c1da085a5228fe20e8a7055c)
      - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 009c6e35595e491f89bc1c3ebe6d906d5be8e0db921b1d63f7eaac46ab5b647a)
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 11
    - Missing S prompts: 12
    - Missing R prompts: 12
@@ -320,6 +324,7 @@ Acceptable new native target signals:
    - Category: native-export
    - Fixtures: none
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
@@ -382,6 +387,7 @@ Acceptable new native target signals:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
      - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ed8b1d0aa0618ecb618f1bc8bceded0267116776e83f91961423ab248f536513)
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 4
@@ -439,6 +445,8 @@ Acceptable new native target signals:
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
    - Missing evidence: 1
+   - Missing evidence recovery:
+     - docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt: Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence.
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
@@ -496,6 +504,7 @@ Acceptable new native target signals:
    - Fixtures:
      - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
    - Missing evidence: 0
+   - Missing evidence recovery: none
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
@@ -1612,6 +1621,7 @@ Fixture files:
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/2
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 2
@@ -1670,6 +1680,7 @@ Fixture files:
 Fixture staging targets:
 - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/2
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 2
@@ -1733,6 +1744,7 @@ Fixture staging targets:
 - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
 - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/4
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 4
@@ -1819,6 +1831,7 @@ Fixture staging targets:
 - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 fa6038cb20c4ae4486c91e13550a44b721281386c1da085a5228fe20e8a7055c)
 - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 009c6e35595e491f89bc1c3ebe6d906d5be8e0db921b1d63f7eaac46ab5b647a)
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/9
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 9
@@ -1914,6 +1927,7 @@ Title: Native inventory, backup, and pattern export share sheets
 Category: native-export
 Fixtures: none
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/4
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 4
@@ -1980,6 +1994,7 @@ Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ed8b1d0aa0618ecb618f1bc8bceded0267116776e83f91961423ab248f536513)
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/3
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 3
@@ -2042,6 +2057,8 @@ Fixture files:
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 Missing evidence: 1
+Missing evidence recovery:
+- docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt: Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence.
 Capture manifest ready: 0/4
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 4
@@ -2101,6 +2118,7 @@ Fixtures: saved-web-screenshots
 Fixture files:
 - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
 Missing evidence: 0
+Missing evidence recovery: none
 Capture manifest ready: 0/3
 Capture manifest missing artifacts: 0
 Capture manifest invalid artifacts: 3

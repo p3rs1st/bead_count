@@ -76,7 +76,17 @@ type EvidenceGapsReport = {
       path: string;
       kind: string;
     }>;
+    missingEvidenceRecoveryInstructions: Array<{
+      path: string;
+      kind: string;
+      action: "wait_for_real_native_execution";
+      notesTemplate: string;
+      canonicalNotesFile: string;
+      nextCaptureCommand: string;
+      rule: string;
+    }>;
     nextCaptureCommand: string;
+    notesTemplate: string;
     readyForResultEntry: string;
     candidateCheckStatus: string;
     candidateBlockedWhileCaseReports: string;
@@ -178,6 +188,19 @@ assert(caseGap, `${selectedCase.id} evidence gap is missing`);
 caseGap.draftEvidenceCount += 1;
 caseGap.missingEvidenceCount += 1;
 caseGap.missingEvidence.push({ path: emptyArtifact, kind: "status" });
+const canonicalNotesFile = caseGap.notesTemplate.replace("-notes.template.txt", "-notes.txt");
+caseGap.missingEvidenceRecoveryInstructions.push({
+  path: emptyArtifact,
+  kind: "status",
+  action: "wait_for_real_native_execution",
+  notesTemplate: caseGap.notesTemplate,
+  canonicalNotesFile,
+  nextCaptureCommand: caseGap.nextCaptureCommand,
+  rule:
+    `Do not pre-create ${emptyArtifact}. After the native case runs on a real device or stable simulator, ` +
+    `copy ${caseGap.notesTemplate} to ${canonicalNotesFile}, replace every TODO with observed results, and list only ` +
+    `the canonical notes file in completed-candidate evidence.`,
+});
 caseGap.readyForResultEntry = "missing_evidence_files";
 caseGap.candidateBlockedWhileCaseReports = caseGap.readyForResultEntry;
 evidenceGapsReport.totals.draftEvidence += 1;
@@ -280,6 +303,8 @@ const removedMissingEvidence = missingManifestCaseGap.missingEvidence.filter((ev
 const removedMissingEvidenceCount = missingManifestCaseGap.missingEvidence.length - removedMissingEvidence.length;
 if (removedMissingEvidenceCount > 0) {
   missingManifestCaseGap.missingEvidence = removedMissingEvidence;
+  missingManifestCaseGap.missingEvidenceRecoveryInstructions =
+    missingManifestCaseGap.missingEvidenceRecoveryInstructions.filter((instruction) => instruction.path !== uiHierarchyStatusArtifact);
   missingManifestCaseGap.missingEvidenceCount -= removedMissingEvidenceCount;
   missingManifestEvidenceGapsReport.totals.missingEvidence -= removedMissingEvidenceCount;
 }
