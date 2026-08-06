@@ -2811,11 +2811,11 @@ function AppContent() {
   const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
   const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
   const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
-  const excelImportAccessibilityHint = `会把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；导入前不会修改其他账号。`;
-  const patternImportAccessibilityHint = '会新增一张图纸并在后台识别用量，不会立即扣减库存。';
-  const inventoryExportAccessibilityHint = '库存 Excel 适合补货核对。';
-  const backupExportAccessibilityHint = '完整备份用于换机或迁移，并包含图纸记录和图片。';
-  const backupImportAccessibilityHint = `备份会合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖。同色库存按数量累加，图纸会新增到列表顶部。`;
+  const excelImportAccessibilityHint = `会把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；导入前不会修改其他账号，完成或失败都会提示。`;
+  const patternImportAccessibilityHint = '会新增一张图纸并在后台识别用量，不会立即扣减库存；完成或失败都会提示。';
+  const inventoryExportAccessibilityHint = '库存 Excel 适合补货核对；导出完成或失败都会提示。';
+  const backupExportAccessibilityHint = '完整备份用于换机或迁移，并包含图纸记录和图片；导出完成或失败都会提示。';
+  const backupImportAccessibilityHint = `备份会合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖。同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;
   const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';
   const dataLowStockFillAccessibilityLabel = isBusy
     ? '从数据概览填入低库存补货到批量输入，处理中'
