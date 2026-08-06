@@ -28002,6 +28002,20 @@ const completionAuditMarkdown = [
   "",
   formatMarkdownCommands(nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence),
   "",
+  "## Next Native Capture",
+  "",
+  `- Case: ${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.caseId}`,
+  `- Capture label: ${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.captureLabel}`,
+  `- Ready for result entry: ${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.readyForResultEntry}`,
+  `- Candidate check status: ${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.candidateCheckStatus}`,
+  `- Next capture command: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.nextCaptureCommand}\``,
+  `- Filtered dry run: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.filteredDryRunCommand}\``,
+  `- Filtered preflight: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.filteredPreflightCommand}\``,
+  `- Filtered interactive capture: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.filteredInteractiveCommand}\``,
+  `- Notes template: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.notesTemplate}\``,
+  `- Canonical notes file: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.canonicalNotesFile}\``,
+  `- Artifact status: ready=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.ready}, expected=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.expectedArtifactCount}, present=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.presentArtifactCount}, missing=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifactCount}, invalid=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount}`,
+  "",
   "## Completion Boundary",
   "",
   "- This summary, the JSON report, native/manual plans, result-entry checklist, and candidate skeleton are not completion evidence.",
@@ -28027,8 +28041,30 @@ const completionAuditMarkdown = [
 assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
+    completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Case: ${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.caseId}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Capture label: ${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.captureLabel}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Next capture command: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.nextCaptureCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Filtered preflight: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.filteredPreflightCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Canonical notes file: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.canonicalNotesFile}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `invalid=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount}`,
+    ),
+  "completion audit markdown summary must expose the next native capture case, commands, notes file, and artifact status",
 );
 assert(
   completionEvidenceBoundaryAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)),
