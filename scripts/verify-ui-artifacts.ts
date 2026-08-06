@@ -1926,7 +1926,7 @@ const busyProtectedActionCoverage = [
       "accessibilityLabel={renameClearAccessibilityLabel}",
       "notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');",
       "const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;",
-      "const isRenameSaveDisabled = isRenameClearDisabled;",
+      "const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;",
       "const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';",
       "const renameCancelActionText = isBusy ? '处理中' : '取消';",
       "const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';",
@@ -3614,6 +3614,10 @@ assert(!appSource.includes("  Alert,"), "Alert import should stay out of the def
 assert(
   !appSource.includes("const accountNameExists = (name: string, excludeAccountId = '') =>"),
   "account duplicate-name checks must use the responsive helper inside the save-account busy state",
+);
+assert(
+  !appSource.includes("const isRenameSaveDisabled = isRenameClearDisabled;"),
+  "account rename save disabled state must stay independent from the clear action disabled state",
 );
 assert(
   !appSource.includes("if (accountNameExists(nextName"),

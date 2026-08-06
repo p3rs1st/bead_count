@@ -704,6 +704,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
+      "const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;",
       "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : trimmedEditingAccountName\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
     ],
     reportEvidence: [
@@ -1710,6 +1711,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "pressed && !isBusy && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "{renameCancelActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel={renameCancelAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;" },
       { file: "App.tsx", snippet: "const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';" },
       { file: "App.tsx", snippet: "pressed && !isRenameSaveDisabled && styles.primaryButtonPressed" },
       { file: "App.tsx", snippet: "{renameSaveActionText}" },

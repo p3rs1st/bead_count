@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T14:40:49.949Z",
+  "generatedAt": "2026-08-06T14:50:59.731Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "315217fec5a192968b1a3d532b8d78f621ee5e46bd64d4e91a65234183a1f464"
+      "sha256": "669391e7c42518c619c7e5bae046dc1cc5a6a99b3c2c17d6a37f2b8fee889e0d"
     },
     {
       "file": "App.tsx",
-      "sha256": "b7b505e7d066848d86bdc24c4c8780c1601b2dc377ffb838e70aa859e6513fad"
+      "sha256": "d0fdc95d5a7709abc13c30248d453caf00722348912c0b6d21f99b22ee238e91"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1090,
+    "sourceCheckCount": 1093,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 203,
+      "sourceCheckCount": 204,
       "reportEvidence": [
         {
           "reports": [
@@ -453,7 +453,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 261,
+      "sourceCheckCount": 262,
       "reportEvidence": [
         {
           "reports": [
@@ -1135,7 +1135,7 @@
     {
       "id": "account-rename-save",
       "label": "保存重命名账号",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [

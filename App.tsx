@@ -6112,7 +6112,7 @@ function AppContent() {
             }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;
-              const isRenameSaveDisabled = isRenameClearDisabled;
+              const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;
               const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';
               const renameClearAccessibilityLabel = trimmedEditingAccountName ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
