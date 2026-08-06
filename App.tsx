@@ -3042,8 +3042,10 @@ function AppContent() {
     notify('单色编辑已清空', '已清空 MARD、COCO 和数量。', 'info');
   };
 
+  const trimmedBatchCodes = batchCodes.trim();
+  const trimmedBatchDelta = batchDelta.trim();
   const batchPreview = useMemo(() => {
-    const preview = buildBatchPreview(batchCodes, batchDelta);
+    const preview = buildBatchPreview(batchCodes, trimmedBatchDelta);
     const mergedDeltas = preview.deltas.reduce<Map<string, BeadDelta>>((rows, delta) => {
       const key = `${delta.mard}::${delta.coco}`;
       const existing = rows.get(key);
@@ -3096,10 +3098,10 @@ function AppContent() {
     const hiddenImpactSummaryText = hiddenImpactDelta
       ? `还有 ${Math.max(0, count - impactPreviewRows.length)} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}`
       : '';
-    const batchParseSummaryText = batchDelta.trim()
+    const batchParseSummaryText = trimmedBatchDelta
       ? preview.invalidSharedAmount
-        ? `解析方式：共享数量 ${batchDelta.trim()} 需为非 0 整数。`
-        : `解析方式：共享数量 ${batchDelta.trim()} 会应用到每一行；行内数量会被忽略。`
+        ? `解析方式：共享数量 ${trimmedBatchDelta} 需为非 0 整数。`
+        : `解析方式：共享数量 ${trimmedBatchDelta} 会应用到每一行；行内数量会被忽略。`
       : '解析方式：使用每行数量；未填写数量的行会被忽略。';
     return {
       ...preview,
@@ -3116,8 +3118,8 @@ function AppContent() {
       nextTotal: previousTotal + actualTotalDelta,
       batchParseSummaryText,
     };
-  }, [activeInventoryCountMap, batchCodes, batchDelta, totalBeads]);
-  const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
+  }, [activeInventoryCountMap, batchCodes, trimmedBatchDelta, totalBeads]);
+  const hasBatchInput = Boolean(trimmedBatchCodes || trimmedBatchDelta);
   const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;
   const isQueryEditDisabled = !queryColor || isBusy;
   const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
@@ -4768,7 +4770,7 @@ function AppContent() {
               returnKeyType="done"
               scrollEnabled
             />
-            {batchCodes.trim() || batchDelta.trim() ? (
+            {hasBatchInput ? (
               <View style={styles.batchPreviewCard} accessibilityLabel="批量预览" accessibilityLiveRegion="polite">
                 <Text style={styles.batchPreviewLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   批量预览

@@ -109,6 +109,7 @@ const checks: Check[] = [
     evidence: [
       "query color input state reuses trimmed MARD and COCO values for empty-state checks and unmatched-input copy",
       "single edit state reuses trimmed MARD, COCO, and delta values for preview, empty-state checks, saving, and reuse copy",
+      "batch input state reuses trimmed code and shared-delta values for preview copy, empty-state checks, and preview visibility",
       "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
       "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
       "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
@@ -228,6 +229,19 @@ assertIncludes(appSource, "const { previewLines, lineCount } = collectBatchPrevi
 assertIncludes(appSource, "const truncatedLineCount = Math.max(0, lineCount - previewLines.length);", "windowed batch preview parsing");
 assertExcludes(appSource, "const lines = codes.split(/\\n+/).map((line) => line.trim()).filter(Boolean);\n  const previewLines = lines.slice(0, batchPreviewLineLimit);", "batch preview full line materialization");
 assertIncludes(appSource, "预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。", "windowed batch preview UI");
+assertIncludes(appSource, "const trimmedBatchCodes = batchCodes.trim();", "precomputed batch input");
+assertIncludes(appSource, "const trimmedBatchDelta = batchDelta.trim();", "precomputed batch input");
+assertIncludes(appSource, "const preview = buildBatchPreview(batchCodes, trimmedBatchDelta);", "precomputed batch input");
+assertIncludes(appSource, "const batchParseSummaryText = trimmedBatchDelta", "precomputed batch input");
+assertIncludes(appSource, "共享数量 ${trimmedBatchDelta} 需为非 0 整数", "precomputed batch input");
+assertIncludes(appSource, "共享数量 ${trimmedBatchDelta} 会应用到每一行", "precomputed batch input");
+assertIncludes(appSource, "const hasBatchInput = Boolean(trimmedBatchCodes || trimmedBatchDelta);", "precomputed batch input");
+assertIncludes(appSource, "{hasBatchInput ? (", "precomputed batch input");
+assertExcludes(appSource, "const batchParseSummaryText = batchDelta.trim()", "repeated batch input trim");
+assertExcludes(appSource, "共享数量 ${batchDelta.trim()} 需为非 0 整数", "repeated batch input trim");
+assertExcludes(appSource, "共享数量 ${batchDelta.trim()} 会应用到每一行", "repeated batch input trim");
+assertExcludes(appSource, "const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());", "repeated batch input trim");
+assertExcludes(appSource, "{batchCodes.trim() || batchDelta.trim() ? (", "repeated batch input trim");
 assertIncludes(appSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryEditDisabled = !queryColor || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;", "precomputed inventory disabled states");

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-06T13:01:11.552Z",
+  "generatedAt": "2026-08-06T13:11:12.661Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "f4b06573111e6178d31ce14ec07ea0c736ed2a6e1a7cd7183c6bff411a811c2d"
+      "sha256": "1dfc852dc2989ed16fb6b7c1c8b3906eced3abe48fff30e693ab76972396c7fc"
     },
     {
       "file": "App.tsx",
-      "sha256": "3a0726925d6690a6ce4b8288ceea579f1e0e406aba97f8fcb26dfde3c0d4a96c"
+      "sha256": "081b1ee1495fee835019db2bd7ea7eb070fa4fde91729af904b0edd371bf96cb"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e384c6a1377c8a70862235dee0361a0e4859474db61eba324498f2b78d72e481"
+      "sha256": "67e9ede9adf68abf144344866da2977e9d66bac3c6c3469e743d1ba14f65723f"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -85,6 +85,7 @@
       "evidence": [
         "query color input state reuses trimmed MARD and COCO values for empty-state checks and unmatched-input copy",
         "single edit state reuses trimmed MARD, COCO, and delta values for preview, empty-state checks, saving, and reuse copy",
+        "batch input state reuses trimmed code and shared-delta values for preview copy, empty-state checks, and preview visibility",
         "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
         "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
         "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
