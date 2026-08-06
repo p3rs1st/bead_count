@@ -2240,6 +2240,11 @@ function AppContent() {
         ? '会打开回退确认并预览恢复库存，确认前不会修改库存。'
         : '当前图纸未扣减库存，无需回退。';
       const patternDeleteAccessibilityHint = '会先打开删除确认，确认前不会删除图纸或修改库存。';
+      const patternDeductAccessibilityHint = canDeduct
+        ? '会先打开扣减预览，确认前不会修改库存。'
+        : pattern.status === 'deducted'
+          ? '该图纸已扣减库存，需先回退后才能再次扣减。'
+          : '识别成功且有用量明细后才能扣减库存。';
       return {
         pattern,
         cardSummary,
@@ -2265,6 +2270,7 @@ function AppContent() {
         patternExportAccessibilityHint,
         patternRollbackAccessibilityHint,
         patternDeleteAccessibilityHint,
+        patternDeductAccessibilityHint,
         patternUnavailableReasonText,
         patternMissingImageReasonText,
         patternFailedRecoveryText,
@@ -2718,9 +2724,13 @@ function AppContent() {
     : patternActionShortageCount
       ? '确认扣减图纸库存，先补缺口'
       : '确认扣减图纸库存';
+  const patternDeductConfirmAccessibilityHint = patternActionShortageCount
+    ? '库存不足时普通扣减不可用，可先补齐缺口或使用强制扣减。'
+    : '会按该图纸用量扣减当前账号库存，并把图纸标记为已扣减。';
   const patternForceDeductAccessibilityLabel = isBusy
     ? '强制扣减图纸库存到零，保存中'
     : '强制扣减图纸库存到零，数量强制扣减';
+  const patternForceDeductAccessibilityHint = '库存不足时也会扣减该图纸用量，缺货颜色会扣到零，并把图纸标记为已扣减。';
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const dialogCancelActionText = isBusy ? '处理中' : '取消';
@@ -5615,6 +5625,7 @@ function AppContent() {
                     patternExportAccessibilityHint,
                     patternRollbackAccessibilityHint,
                     patternDeleteAccessibilityHint,
+                    patternDeductAccessibilityHint,
                     patternUnavailableReasonText,
                     patternMissingImageReasonText,
                     patternFailedRecoveryText,
@@ -5787,6 +5798,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isDeductDisabled, busy: isBusy }}
                             accessibilityLabel={patternDeductAccessibilityLabel}
+                            accessibilityHint={patternDeductAccessibilityHint}
                             onPress={() => onPatternUsePress(pattern)}
                           >
                             <Text
@@ -6993,6 +7005,7 @@ function AppContent() {
                 disabled={isPatternDeductConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={patternDeductConfirmAccessibilityLabel}
+                accessibilityHint={patternDeductConfirmAccessibilityHint}
                 accessibilityState={{ disabled: isPatternDeductConfirmDisabled, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
@@ -7016,6 +7029,7 @@ function AppContent() {
                   disabled={isPatternForceDeductDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={patternForceDeductAccessibilityLabel}
+                  accessibilityHint={patternForceDeductAccessibilityHint}
                   accessibilityState={{ disabled: isPatternForceDeductDisabled, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >
