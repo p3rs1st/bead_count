@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T18:16:32.174Z",
+  "generatedAt": "2026-08-06T18:30:19.758Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,11 +15,11 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ff6a36f7d278d70e5fba323611b3d27bdb7c82646938edc3a9ccb5a9a8797a44"
+      "sha256": "6028b1d7b481e0e22a78c54c487f9402ebcbf78d1e133d87f1a2fe3a7d788903"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "dde3108ef541e743f46efc4a5e1f22b7c268cc11880a863d32a9b4e3a24d34a4"
+      "sha256": "93743e2be454d1825baed6aea369bc02a893d84a918a73c7444c432264de53f6"
     },
     {
       "file": "scripts/verify-test-evidence-integrity.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "6db151c419f7645787abc6ce496e5cf8bc460fcf5b2e182d836bb4f3a1c9028e"
+      "sha256": "d19d066e35cc99d9684507d46f916b64e3509db76583aaa34d591f30d3acc29d"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,19 +99,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b54e60710c70627b0e826fe4a09e74ae3cfdb09c4bf32ffeb8a50f9f59e88e7e"
+      "sha256": "a7fb4096faf11a33804c3f902e22a8353f6e7becbd751adcdd6625d77bac03ce"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "cf33926acd1826dddb69ca34cd5ea0433ea2e91ce9c44e1f011085def8d5dc56"
+      "sha256": "8832279b488963a4af0b89c64921d085948e720c9880edc75b0da86d5dbfd37a"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "baafa653979f22d358b29dca4fb410a1bd1e56c5095899009a529ef340e6a004"
+      "sha256": "e7b7e4e5e68566bd24d9424d4fe43eef4c8596e391bf0b4668dbda0e66388927"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "a2a95045e90a585619ad681f36e4fc80ff6ff43af51cd6897b9480d717d44596"
+      "sha256": "54b6f78c6db4431b28111daedea8a3e52a875bb0796eb9fb5c08c3edfcd94d9a"
     }
   ],
   "passed": true,
@@ -163,7 +163,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+      "value": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
       "files": [
         "App.tsx",
         "app.json",
@@ -363,7 +363,7 @@
         "invalidArtifactDetails": [
           {
             "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a"
+            "reason": "capture provenance must include current App source fingerprint 8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3"
           }
         ]
       }
@@ -403,25 +403,25 @@
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
               "label": "viewer-open",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a"
+              "reason": "capture provenance must include current App source fingerprint 8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
               "label": "pinch-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a"
+              "reason": "capture provenance must include current App source fingerprint 8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
               "label": "dragged-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a"
+              "reason": "capture provenance must include current App source fingerprint 8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
               "label": "viewer-closed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a"
+              "reason": "capture provenance must include current App source fingerprint 8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3"
             }
           ],
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -2249,7 +2249,7 @@
   },
   "staleAppSourceRecapture": {
     "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
-    "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+    "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
     "caseCount": 8,
     "staleSourceOnlyCaseCount": 7,
     "nonShortcutCaseCount": 1,
@@ -2278,7 +2278,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2323,7 +2323,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2368,7 +2368,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2431,7 +2431,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 10,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2539,7 +2539,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2602,7 +2602,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2656,7 +2656,7 @@
         "readyForResultEntry": "missing_evidence_files",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidence": [
@@ -2711,7 +2711,7 @@
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-        "currentFingerprint": "e0c0c0742ed2e9b4be31fb93effd370d54678610fdc8b3cf28b0aef7d001bb9a",
+        "currentFingerprint": "8d0baab336026d0b197fd6fccab11c4fb58ca6ef8a43cb264ae0371af79b4cd3",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidence": [

@@ -1110,7 +1110,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "busy save and confirm buttons expose save state in their accessibility labels",
   "destructive confirmation modals expose visible impact text through accessibility hints",
   "busy file import and export buttons expose current phase and data impact in accessibility metadata",
-  "busy windowed list controls expose processing state in their accessibility labels",
+  "busy windowed list controls expose processing state and reset impact in accessibility metadata",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3467,7 +3467,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 159,
+    sourceCheckCount: 161,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3649,12 +3649,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 12,
+    sourceCheckCount: 14,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 13,
+    sourceCheckCount: 15,
   },
   {
     id: "query-result-live-region",
@@ -4337,7 +4337,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 137,
+    sourceCheckCount: 139,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -4351,7 +4351,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 47,
+    sourceCheckCount: 49,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -4365,7 +4365,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 275,
+    sourceCheckCount: 277,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 127,

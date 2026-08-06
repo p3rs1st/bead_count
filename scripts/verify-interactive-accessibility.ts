@@ -345,6 +345,12 @@ assert(
 );
 assert(
   [
+    "const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView\n    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存。`\n    : `当前已显示全部库存，共 ${activeData.inventory.length} 色。`;",
+    "const patternListViewResetAccessibilityHint = hasCustomPatternListView\n    ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸。`\n    : `当前已显示全部图纸，共 ${activeData.patterns.length} 张。`;",
+    "const accountSearchRestoreAccessibilityHint = hasAccountSearch\n    ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号。`\n    : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个。`;",
+    "accessibilityHint={inventoryListViewResetAccessibilityHint}",
+    "accessibilityHint={patternListViewResetAccessibilityHint}",
+    "accessibilityHint={accountSearchRestoreAccessibilityHint}",
     "const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;",
     "const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;",
     "const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;",
@@ -358,7 +364,7 @@ assert(
     "accessibilityLabel={showMoreAccountsBusyAccessibilityLabel}",
     "accessibilityLabel={collapseAccountsBusyAccessibilityLabel}",
   ].every((snippet) => appSource.includes(snippet)),
-  "busy windowed list controls must expose their processing state in accessibility labels",
+  "busy windowed list controls must expose their processing state and reset impact in accessibility metadata",
 );
 assert.equal(
   (appSource.match(/keyboardShouldPersistTaps="handled"/gu) ?? []).length,
@@ -439,7 +445,7 @@ const report = {
     "busy save and confirm buttons expose save state in their accessibility labels",
     "destructive confirmation modals expose visible impact text through accessibility hints",
     "busy file import and export buttons expose current phase and data impact in accessibility metadata",
-    "busy windowed list controls expose processing state in their accessibility labels",
+    "busy windowed list controls expose processing state and reset impact in accessibility metadata",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
     "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",

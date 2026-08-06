@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T18:11:19.309Z",
+  "generatedAt": "2026-08-06T18:23:07.055Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0b29ab4f4810721d53f8f124f68a035daecabfb9cd7cb8413961bf42176b3628"
+      "sha256": "6e0af4d53cc0bb19b631a988622e5ca26eca210e7195902606d68d1ad416d41f"
     },
     {
       "file": "App.tsx",
-      "sha256": "68aea30a3ba55fb96fe70dc8944c3c9fa68b852ade3e2e560d69ec04bce013b3"
+      "sha256": "f8d113da2b991046748a3fd0e9e11cc85ffeb0684eb76053dded7897d9d859c1"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1141,
+    "sourceCheckCount": 1147,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -194,7 +194,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 137,
+      "sourceCheckCount": 139,
       "reportEvidence": [
         {
           "reports": [
@@ -316,7 +316,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 47,
+      "sourceCheckCount": 49,
       "reportEvidence": [
         {
           "reports": [
@@ -453,7 +453,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 275,
+      "sourceCheckCount": 277,
       "reportEvidence": [
         {
           "reports": [

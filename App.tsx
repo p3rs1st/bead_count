@@ -2110,6 +2110,9 @@ function AppContent() {
   const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;
   const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
+  const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView
+    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存。`
+    : `当前已显示全部库存，共 ${activeData.inventory.length} 色。`;
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
@@ -2286,6 +2289,9 @@ function AppContent() {
   const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;
   const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
+  const patternListViewResetAccessibilityHint = hasCustomPatternListView
+    ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸。`
+    : `当前已显示全部图纸，共 ${activeData.patterns.length} 张。`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;
@@ -2774,6 +2780,9 @@ function AppContent() {
   const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
+  const accountSearchRestoreAccessibilityHint = hasAccountSearch
+    ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号。`
+    : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个。`;
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';
@@ -5150,6 +5159,7 @@ function AppContent() {
                   disabled={isInventoryListViewResetDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={inventoryListViewResetAccessibilityLabel}
+                  accessibilityHint={inventoryListViewResetAccessibilityHint}
                   accessibilityState={{ disabled: isInventoryListViewResetDisabled, busy: isBusy }}
                   onPress={resetInventoryListView}
                 >
@@ -5476,6 +5486,7 @@ function AppContent() {
                   disabled={isPatternListViewResetDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={patternListViewResetAccessibilityLabel}
+                  accessibilityHint={patternListViewResetAccessibilityHint}
                   accessibilityState={{ disabled: isPatternListViewResetDisabled, busy: isBusy }}
                   onPress={resetPatternListView}
                 >
@@ -6093,6 +6104,7 @@ function AppContent() {
                 disabled={isAccountSearchRestoreDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={accountSearchRestoreAccessibilityLabel}
+                accessibilityHint={accountSearchRestoreAccessibilityHint}
                 accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}
                 onPress={restoreAccountSearch}
               >
