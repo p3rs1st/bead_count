@@ -268,12 +268,13 @@ assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? isBusy ?
 assertIncludes(appSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "precomputed low stock target input");
 assertIncludes(appSource, "const parsedLowStockTarget = Number(trimmedLowStockTargetText);", "precomputed low stock target input");
 assertIncludes(appSource, "const hasLowStockTargetInput = Boolean(trimmedLowStockTargetText);", "precomputed low stock target input");
-assertIncludes(appSource, "const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "precomputed low stock target input");
+assertIncludes(appSource, "const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "precomputed low stock target input");
 assertExcludes(appSource, "const parsedLowStockTarget = Number(lowStockTargetText);", "repeated low stock target parsing");
 assertExcludes(appSource, "const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());", "repeated low stock target trim");
 assertExcludes(appSource, "const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);", "repeated low stock target trim");
-assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "precomputed inventory disabled states");
-assertIncludes(appSource, "const lowStockTargetResetActionText = canResetLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
+assertExcludes(appSource, "const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "raw low stock target reset state");
+assertIncludes(appSource, "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory search action labels");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
@@ -429,7 +430,7 @@ assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMa
 assertIncludes(uiArtifactSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "UI artifact verifier optimized low stock target snippet");
-assertIncludes(uiArtifactSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "UI artifact verifier precomputed disabled state snippet");
+assertIncludes(uiArtifactSource, "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
 

@@ -2393,12 +2393,12 @@ const lowStockTargetValidationCoverage = {
     "const integerLowStockTarget = Math.trunc(parsedLowStockTarget);",
     "const hasLowStockTargetInput = Boolean(trimmedLowStockTargetText);",
     "const lowStockTargetInputInvalid =",
-    "const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);",
-    "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;",
-    "const lowStockTargetResetActionText = canResetLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';",
+    "const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);",
+    "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;",
+    "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';",
     "const resetLowStockTargetInput = () => {",
     "notify('补货目标已重置', `已恢复默认 ${defaultLowStockTarget} 个。`, 'info');",
-    "const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';",
+    "const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';",
     "accessibilityLabel={lowStockTargetResetAccessibilityLabel}",
     "disabled={isLowStockTargetResetDisabled}",
     "{lowStockTargetResetActionText}",
@@ -3672,6 +3672,14 @@ assert(
 assert(
   !appSource.includes("const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';"),
   "data low-stock fill action text must use the named low-stock replenishment state",
+);
+assert(
+  !appSource.includes("const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);"),
+  "low-stock target reset state must use the named custom-target state",
+);
+assert(
+  !appSource.includes("const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;"),
+  "low-stock target reset disabled state must use the named custom-target state",
 );
 assert(
   !appSource.includes("if (accountNameExists(nextName"),

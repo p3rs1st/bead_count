@@ -1965,8 +1965,8 @@ function AppContent() {
     !lowStockTargetInputInvalid && hasLowStockTargetInput
       ? integerLowStockTarget
       : defaultLowStockTarget;
-  const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);
-  const lowStockTargetResetActionText = canResetLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
+  const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);
+  const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),
     [activeData.inventory, lowStockTarget],
@@ -3172,8 +3172,8 @@ function AppContent() {
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
   const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
-  const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
-  const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
+  const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;
+  const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';

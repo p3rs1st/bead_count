@@ -61,7 +61,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "重置补货目标",
     disabledReasonLabel: "补货目标已是默认值",
     variableName: "lowStockTargetResetAccessibilityLabel",
-    conditionSnippet: "const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';",
+    conditionSnippet: "const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';",
     bindingSnippet: "accessibilityLabel={lowStockTargetResetAccessibilityLabel}",
   },
   {
