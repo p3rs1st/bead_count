@@ -101,7 +101,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "恢复全部图纸筛选和搜索",
     disabledReasonLabel: "图纸已显示全部筛选和搜索",
     variableName: "patternListViewResetAccessibilityLabel",
-    conditionSnippet: "const patternListViewResetAccessibilityLabel = canResetPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
+    conditionSnippet: "const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
     bindingSnippet: "accessibilityLabel={patternListViewResetAccessibilityLabel}",
   },
   {

@@ -2281,10 +2281,10 @@ function AppContent() {
   const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;
   const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;
   const patternFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
-  const canResetPatternListView = patternFilter !== 'all' || hasPatternSearch;
-  const isPatternListViewResetDisabled = !canResetPatternListView || isBusy;
-  const patternListViewResetActionText = canResetPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const patternListViewResetAccessibilityLabel = canResetPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
+  const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;
+  const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;
+  const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
+  const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;

@@ -2188,9 +2188,9 @@ const accessibilityStateCoverage = [
       "accessibilityLabel={filter.accessibilityLabel}",
       "const patternFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;",
       "{patternFilterActionText(filter.label, patternFilterCounts[filter.key])}",
-      "const canResetPatternListView = patternFilter !== 'all' || hasPatternSearch;",
-      "const patternListViewResetActionText = canResetPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';",
-      "const patternListViewResetAccessibilityLabel = canResetPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
+      "const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;",
+      "const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';",
+      "const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';",
       "accessibilityLabel={patternListViewResetAccessibilityLabel}",
       "notify('图纸筛选已恢复', '已显示全部图纸并清空搜索。', 'info');",
     ],
@@ -3688,6 +3688,14 @@ assert(
 assert(
   !appSource.includes("const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;"),
   "inventory list reset disabled state must use the named custom-list-view state",
+);
+assert(
+  !appSource.includes("const canResetPatternListView = patternFilter !== 'all' || hasPatternSearch;"),
+  "pattern list reset state must use the named custom-list-view state",
+);
+assert(
+  !appSource.includes("const isPatternListViewResetDisabled = !canResetPatternListView || isBusy;"),
+  "pattern list reset disabled state must use the named custom-list-view state",
 );
 assert(
   !appSource.includes("if (accountNameExists(nextName"),
