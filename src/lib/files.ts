@@ -303,9 +303,12 @@ export const createBackupZipBase64 = async (
     data,
     patternImages,
   };
+  await waitForFileTaskYield();
   zip.file("bead-count-backup.json", JSON.stringify(payload, null, 2));
   await waitForFileTaskYield();
-  return zip.generateAsync({ type: "base64" });
+  const base64 = await zip.generateAsync({ type: "base64" });
+  await waitForFileTaskYield();
+  return base64;
 };
 
 export const buildBackupZip = async (account: Account, data: AccountData, onProgress?: FileProgress) => {
@@ -341,7 +344,9 @@ export const parseBackupZipBase64 = async (base64: string) => {
   }
   let manifest: BackupFile;
   try {
+    await waitForFileTaskYield();
     manifest = JSON.parse(manifestRaw) as BackupFile;
+    await waitForFileTaskYield();
   } catch {
     throw new Error("备份文件清单无法解析，请重新导出完整备份后再导入。");
   }
