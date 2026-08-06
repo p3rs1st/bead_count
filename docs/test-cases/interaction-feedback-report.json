@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T10:42:38.476Z",
+  "generatedAt": "2026-08-06T11:02:53.605Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "58d07e1fdfcbc86609affdfea2d869701e12333aff14973f57ad7c0ba7d83904"
+      "sha256": "cfb8cd7e4a23fa10125b467e4e66f1b619a623b241138fd917fe5c7c5de70ae4"
     },
     {
       "file": "App.tsx",
-      "sha256": "2353af744a020f7cb8d1c19febb938b019ea0f0bba6736e2dd541df2794b9236"
+      "sha256": "2025171e0c932bc3f07627dbc3ffb1c56436b58fdf91256316da0dc040d4125f"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1076,
+    "sourceCheckCount": 1082,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 201,
+      "sourceCheckCount": 203,
       "reportEvidence": [
         {
           "reports": [
@@ -194,7 +194,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 125,
+      "sourceCheckCount": 127,
       "reportEvidence": [
         {
           "reports": [
@@ -625,7 +625,7 @@
     {
       "id": "single-inventory-apply",
       "label": "应用单色库存",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [

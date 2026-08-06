@@ -251,13 +251,6 @@ const codeMatchesSearch = (code: string, search: string, normalize: (value: stri
 const describeDeltaImpact = (deltas: BeadDelta[]) =>
   `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
 
-const describeInventoryDeltaRecordCount = (deltas: BeadDelta[]) => {
-  const colorCount = new Set(deltas.map((delta) =>
-    `${normalizeMardCode(delta.mard)}::${normalizeCocoCode(delta.coco)}`,
-  )).size;
-  return `${colorCount} 种拼豆${colorCount === deltas.length ? '' : `（${deltas.length} 条记录）`}`;
-};
-
 const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
   if (!deltas.length) {
     return '没有记录扣减明细';
@@ -1359,6 +1352,19 @@ const accountNameExistsResponsive = async (accounts: AppState['accounts'], name:
   }
   await waitForBackupImportMergeYield();
   return false;
+};
+const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) => {
+  const colorKeys = new Set<string>();
+  for (let index = 0; index < deltas.length; index += 1) {
+    if (index > 0 && index % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    const delta = deltas[index];
+    colorKeys.add(`${normalizeMardCode(delta.mard)}::${normalizeCocoCode(delta.coco)}`);
+  }
+  await waitForBackupImportMergeYield();
+  const colorCount = colorKeys.size;
+  return `${colorCount} 种拼豆${colorCount === deltas.length ? '' : `（${deltas.length} 条记录）`}`;
 };
 const describeDeltaImpactResponsive = async (deltas: BeadDelta[]) => {
   let total = 0;
@@ -2962,7 +2968,8 @@ function AppContent() {
       };
     });
     const totalDelta = nextTotal - previousTotal;
-    notify(title, `已处理 ${describeInventoryDeltaRecordCount(deltas)}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
+    const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);
+    notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
   };
 
   const onSingleApply = async () => {

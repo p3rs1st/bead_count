@@ -99,6 +99,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const onSingleApply = async () => {\n    if (isActionBlockedByBusy())",
       "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
+      "const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) =>",
+      "const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);",
       "const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';",
     ],
     reportEvidence: [
@@ -1092,7 +1094,9 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "detail ? `请填写 MARD 或 COCO，并填写非 0 整数数量。${detail}` : '请填写 MARD 或 COCO，并填写非 0 整数数量。'" },
       { file: "App.tsx", snippet: "const totalInventoryBeads = (inventory: AccountData['inventory']) =>" },
       { file: "App.tsx", snippet: "const formatSignedCount = (value: number) =>" },
-      { file: "App.tsx", snippet: "notify(title, `已处理 ${describeInventoryDeltaRecordCount(deltas)}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);" },
+      { file: "App.tsx", snippet: "const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) =>" },
+      { file: "App.tsx", snippet: "const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);" },
+      { file: "App.tsx", snippet: "notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);" },
       { file: "App.tsx", snippet: "const buildCollectionBatchInputResponsive = async (colors: typeof COLOR_COLLECTIONS[number]['colors']) =>" },
       { file: "App.tsx", snippet: "await runBusy('填入色卡', async () =>" },
       { file: "App.tsx", snippet: "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);" },
