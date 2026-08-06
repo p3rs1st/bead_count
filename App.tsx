@@ -2910,11 +2910,15 @@ function AppContent() {
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
       const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
       const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
+      const accountRenameAccessibilityHint = '会进入账号名称编辑，不会立即修改库存、图纸或账号名称。';
       const accountDeleteAccessibilityLabel = isBusy
         ? `${account.name} 删除，保存中`
         : isOnlyAccount
           ? `${account.name} 删除，需保留`
           : `${account.name} 删除`;
+      const accountDeleteAccessibilityHint = isOnlyAccount
+        ? '至少保留一个账号，当前账号不能删除。'
+        : '会先打开删除确认，确认前不会删除账号或账号数据。';
       return {
         account,
         accountData,
@@ -2939,7 +2943,9 @@ function AppContent() {
         accountRenameActionText,
         accountDeleteActionText,
         accountRenameAccessibilityLabel,
+        accountRenameAccessibilityHint,
         accountDeleteAccessibilityLabel,
+        accountDeleteAccessibilityHint,
       };
     });
   }, [state, visibleAccounts, lowStockTarget, isBusy]);
@@ -6226,7 +6232,9 @@ function AppContent() {
               accountRenameActionText,
               accountDeleteActionText,
               accountRenameAccessibilityLabel,
+              accountRenameAccessibilityHint,
               accountDeleteAccessibilityLabel,
+              accountDeleteAccessibilityHint,
             }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !hasEditingAccountNameInput || isBusy;
@@ -6443,6 +6451,7 @@ function AppContent() {
                             isAccountRenameDisabled && styles.disabledButton,
                           ]}
                           accessibilityLabel={accountRenameAccessibilityLabel}
+                          accessibilityHint={accountRenameAccessibilityHint}
                           disabled={isAccountRenameDisabled}
                           accessibilityRole="button"
                           accessibilityState={{ disabled: isAccountRenameDisabled, busy: isBusy }}
@@ -6464,6 +6473,7 @@ function AppContent() {
                             isAccountDeleteDisabled && styles.disabledButton,
                           ]}
                           accessibilityLabel={accountDeleteAccessibilityLabel}
+                          accessibilityHint={accountDeleteAccessibilityHint}
                           disabled={isAccountDeleteDisabled}
                           accessibilityRole="button"
                           accessibilityState={{ disabled: isAccountDeleteDisabled, busy: isBusy }}

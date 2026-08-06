@@ -133,7 +133,9 @@ assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.leng
 assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "memoized account card rows");
 assertIncludes(appSource, "const accountLowStockText = accountLowStock.count", "memoized account card rows");
 assertIncludes(appSource, "const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;", "memoized account card rows");
+assertIncludes(appSource, "const accountRenameAccessibilityHint = '会进入账号名称编辑，不会立即修改库存、图纸或账号名称。';", "memoized account card rows");
 assertIncludes(appSource, "const accountDeleteAccessibilityLabel = isBusy\n        ? `${account.name} 删除，保存中`\n        : isOnlyAccount\n          ? `${account.name} 删除，需保留`\n          : `${account.name} 删除`;", "memoized account card rows");
+assertIncludes(appSource, "const accountDeleteAccessibilityHint = isOnlyAccount\n        ? '至少保留一个账号，当前账号不能删除。'\n        : '会先打开删除确认，确认前不会删除账号或账号数据。';", "memoized account card rows");
 assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
 assertIncludes(appSource, "accountMainAccessibilityLabel,", "memoized account card rows");
 assertIncludes(appSource, "accountMetaText,", "memoized account card rows");
@@ -146,7 +148,9 @@ assertIncludes(appSource, "isAccountLowStockFillDisabled,", "memoized account ca
 assertIncludes(appSource, "isAccountRenameDisabled,", "memoized account card rows");
 assertIncludes(appSource, "isAccountDeleteDisabled,", "memoized account card rows");
 assertIncludes(appSource, "accountRenameAccessibilityLabel,", "memoized account card rows");
+assertIncludes(appSource, "accountRenameAccessibilityHint,", "memoized account card rows");
 assertIncludes(appSource, "accountDeleteAccessibilityLabel,", "memoized account card rows");
+assertIncludes(appSource, "accountDeleteAccessibilityHint,", "memoized account card rows");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "memoized account card rows");
 assertIncludes(appSource, "const accountById = useMemo(", "memoized account id map");
 assertIncludes(appSource, "const buildAccountById = (accounts: AppState['accounts'] = []) =>", "memoized account id map");
@@ -244,6 +248,8 @@ assertIncludes(appSource, "isAccountLowStockFillDisabled,", "account row summary
 assertIncludes(appSource, "isAccountRenameDisabled,", "account row summary reuse");
 assertIncludes(appSource, "isAccountDeleteDisabled,", "account row summary reuse");
 assertIncludes(appSource, "accessibilityLabel={accountMainAccessibilityLabel}", "account row summary reuse");
+assertIncludes(appSource, "accessibilityHint={accountRenameAccessibilityHint}", "account row summary reuse");
+assertIncludes(appSource, "accessibilityHint={accountDeleteAccessibilityHint}", "account row summary reuse");
 assertIncludes(appSource, "{accountMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountPatternMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountLowStockText}", "account row summary reuse");
