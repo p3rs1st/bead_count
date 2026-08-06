@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T05:37:50.334Z",
+  "generatedAt": "2026-08-06T05:42:59.212Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "a75c8887b95170b80179371131ad64ba95dd493467f8072a0142b2f46bb393dc"
+      "sha256": "9f21f48859e520187d3007910ef91825d141bc6507ad9f99fe8f7794e2b9ba86"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "27aa91d551ea4462813cedcb3d7bd270c30c1bfbfea57d52f4423faf45a78698"
+      "sha256": "7b4bbbaed9472b4cbecb000ffa8ee63ae9fad1599a8597ee13e6655d58596927"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "500ea2919eec17f866427c2a9a27f0b243422126c2bb141799febb09e9be8d64"
+      "sha256": "6ad1a4315cd5f2f03a6daf73644b27476f0f39cefb9bddb6e180cbc1284545b2"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "81cc680653610e59dc8049ede0d2fc23cdf3db71c7f764139b35b4da939e619c"
+      "sha256": "900ca47327b5620a28575234efe32b1978e5b4efebf3d36fe547ed534a2a4684"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -3946,6 +3946,64 @@
     "captureCommandCount": 31,
     "captureManifestReadyCommandCount": 0,
     "captureManifestMissingArtifactCount": 0
+  },
+  "nativeManualExecutionBucketAudit": {
+    "status": "missing_native_manual_evidence",
+    "caseCount": 8,
+    "bucketCount": 2,
+    "connectTargetFirst": true,
+    "allCasesAssigned": true,
+    "firstCommand": "npm run test:native-target-signal",
+    "buckets": [
+      {
+        "id": "stale-source-recapture",
+        "label": "Recapture cases whose only current capture blocker is stale app-source provenance.",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "human-visual-review"
+        ],
+        "caseCount": 7,
+        "commandCount": 27,
+        "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "preflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "interactiveCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+      },
+      {
+        "id": "non-shortcut-cases",
+        "label": "Handle cases excluded from the stale-source shortcut because they still have stronger missing-evidence blockers.",
+        "caseIds": [
+          "native-zoom-gesture"
+        ],
+        "caseCount": 1,
+        "commandCount": 4,
+        "dryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+        "preflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "interactiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
+      }
+    ],
+    "finalization": {
+      "resultEntryChecklistCommand": "npm run test:native-manual-result-entry-checklist",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "completionBoundary": {
+        "isCompletionEvidence": false,
+        "resultEntryAidOnly": true,
+        "connectsToDevice": false,
+        "collectsNativeEvidence": false,
+        "createsOrAppliesCompletedCandidate": false,
+        "editsLiveManualResults": false,
+        "requiresRealNativeManualEvidence": true,
+        "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      }
+    }
   },
   "nativeManualCommandCoverageAudit": {
     "status": "missing_native_manual_evidence",
@@ -26962,7 +27020,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "a75c8887b95170b80179371131ad64ba95dd493467f8072a0142b2f46bb393dc"
+          "sha256": "9f21f48859e520187d3007910ef91825d141bc6507ad9f99fe8f7794e2b9ba86"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27190,7 +27248,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "500ea2919eec17f866427c2a9a27f0b243422126c2bb141799febb09e9be8d64"
+          "sha256": "6ad1a4315cd5f2f03a6daf73644b27476f0f39cefb9bddb6e180cbc1284545b2"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29822,7 +29880,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "500ea2919eec17f866427c2a9a27f0b243422126c2bb141799febb09e9be8d64"
+        "handoffReport": "6ad1a4315cd5f2f03a6daf73644b27476f0f39cefb9bddb6e180cbc1284545b2"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

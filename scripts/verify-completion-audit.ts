@@ -100,6 +100,33 @@ type NativeManualNextActionReadinessAudit = {
   cases: NativeManualNextActionReadinessAuditCase[];
 };
 
+type NativeManualExecutionBucketAudit = {
+  status: string;
+  caseCount: number;
+  bucketCount: number;
+  connectTargetFirst: boolean;
+  allCasesAssigned: boolean;
+  firstCommand: string;
+  buckets: Array<{
+    id: string;
+    label: string;
+    caseIds: string[];
+    caseCount: number;
+    commandCount: number;
+    dryRunCommand: string;
+    preflightCommand: string;
+    interactiveCommand: string;
+    rule: string;
+  }>;
+  finalization: {
+    resultEntryChecklistCommand: string;
+    candidateInitializationCommand: string;
+    candidateReadinessCommand: string;
+    candidateApplyCommand: string;
+    completionBoundary: CompletionBoundary;
+  };
+};
+
 type CaseNextStepSummary = {
   caseCount: number;
   blockedCaseCount: number;
@@ -23622,6 +23649,84 @@ assert.deepEqual(
   },
   "native manual case coverage summary must add up to execution queue totals",
 );
+const nativeManualExecutionBucketAudit: NativeManualExecutionBucketAudit = {
+  status: nativeManualExecutionQueueReport.status,
+  caseCount: nativeManualExecutionQueueReport.totals.caseCount,
+  bucketCount: 2,
+  connectTargetFirst: nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts === false,
+  allCasesAssigned: true,
+  firstCommand: "npm run test:native-target-signal",
+  buckets: [
+    {
+      id: "stale-source-recapture",
+      label: "Recapture cases whose only current capture blocker is stale app-source provenance.",
+      caseIds: nativeManualBlockerSummary.staleSourceOnlyCapture.caseIds,
+      caseCount: nativeManualBlockerSummary.staleSourceOnlyCapture.caseCount,
+      commandCount: nativeManualBlockerSummary.staleSourceOnlyCapture.commandCount,
+      dryRunCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.dryRunCommand,
+      preflightCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.executionPreflightCommand,
+      interactiveCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.interactiveExecutionCommand,
+      rule: nativeManualBlockerSummary.staleSourceOnlyCapture.rule,
+    },
+    {
+      id: "non-shortcut-cases",
+      label: "Handle cases excluded from the stale-source shortcut because they still have stronger missing-evidence blockers.",
+      caseIds: nativeManualBlockerSummary.shortcutExcludedCapture.cases.map((manualCase) => manualCase.caseId),
+      caseCount: nativeManualBlockerSummary.shortcutExcludedCapture.caseCount,
+      commandCount: nativeManualBlockerSummary.shortcutExcludedCapture.commandCount,
+      dryRunCommand: nativeManualBlockerSummary.shortcutExcludedCapture.cases[0]?.filteredDryRunCommand ?? "None",
+      preflightCommand: nativeManualBlockerSummary.shortcutExcludedCapture.cases[0]?.filteredPreflightCommand ?? "None",
+      interactiveCommand: nativeManualBlockerSummary.shortcutExcludedCapture.cases[0]?.filteredInteractiveCommand ?? "None",
+      rule: nativeManualBlockerSummary.shortcutExcludedCapture.rule,
+    },
+  ],
+  finalization: {
+    resultEntryChecklistCommand: nativeManualNextActionReadinessAudit.resultEntryChecklistCommand,
+    candidateInitializationCommand: nativeManualNextActionReadinessAudit.candidateInitializationCommand,
+    candidateReadinessCommand: nativeManualNextActionReadinessAudit.candidateReadinessCommand,
+    candidateApplyCommand: nativeManualNextActionReadinessAudit.candidateApplyCommand,
+    completionBoundary: nativeManualBlockerSummary.resultEntryFinalization.completionBoundary,
+  },
+};
+const nativeManualBucketAssignedCases = uniqueStrings(nativeManualExecutionBucketAudit.buckets.flatMap((bucket) => bucket.caseIds));
+const nativeManualBucketAssignedCasesInCanonicalOrder = nativeManualBlockerSummary.caseIds.filter((caseId) =>
+  nativeManualBucketAssignedCases.includes(caseId),
+);
+assert.deepEqual(
+  nativeManualBucketAssignedCasesInCanonicalOrder,
+  nativeManualBlockerSummary.caseIds,
+  "native manual execution bucket audit must assign every required native/manual case",
+);
+assert.equal(
+  nativeManualBucketAssignedCases.length,
+  nativeManualExecutionBucketAudit.caseCount,
+  "native manual execution bucket audit must assign each required native/manual case exactly once",
+);
+assert.equal(
+  nativeManualExecutionBucketAudit.buckets.reduce((total, bucket) => total + bucket.caseCount, 0),
+  nativeManualExecutionBucketAudit.caseCount,
+  "native manual execution bucket audit bucket case counts must sum to the required case count",
+);
+assert.equal(
+  nativeManualExecutionBucketAudit.buckets.reduce((total, bucket) => total + bucket.commandCount, 0),
+  nativeManualBlockerSummary.captureCommandCount,
+  "native manual execution bucket audit bucket command counts must sum to all capture commands",
+);
+assert.equal(
+  nativeManualExecutionBucketAudit.buckets[0].caseCount,
+  7,
+  "native manual execution bucket audit must keep stale-source recapture bucket explicit",
+);
+assert.equal(
+  nativeManualExecutionBucketAudit.buckets[1].caseIds.includes("native-zoom-gesture"),
+  true,
+  "native manual execution bucket audit must keep native-zoom-gesture outside stale-source shortcut",
+);
+assert.equal(
+  nativeManualExecutionBucketAudit.finalization.completionBoundary.isCompletionEvidence,
+  false,
+  "native manual execution bucket audit finalization must not claim completion evidence before apply",
+);
 const nativeManualCommandCoverageAuditCases: NativeManualCommandCoverageAuditCase[] =
   nativeManualExecutionQueueReport.caseQueue.map((queueCase) => {
     const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === queueCase.id);
@@ -27674,6 +27779,7 @@ const report = {
   nativeManualBlockerCoverageAudit,
   nativeManualCaseCoverageAudit,
   nativeManualCaseCoverageSummary,
+  nativeManualExecutionBucketAudit,
   nativeManualCommandCoverageAudit,
   nativeManualCommandCoverageSummary,
   nativeManualResultEntryCoverageAudit,
@@ -28596,6 +28702,29 @@ const completionAuditMarkdown = [
     (manualCase) =>
       `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; deliverables=${manualCase.deliverableIds.join(", ")}; prompts=${manualCase.promptChecklistIds.join(", ")}; blockers=${manualCase.blockerCount}; missing=${manualCase.missingEvidenceCount}/${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureManifestReadyCommandCount}/${manualCase.captureCommandCount}; invalidArtifacts=${manualCase.captureManifestInvalidArtifactCount}; next=\`${manualCase.nextCaptureCommand}\``,
   ),
+  "- Execution bucket summary:",
+  `  - Status: ${nativeManualExecutionBucketAudit.status}`,
+  `  - Cases assigned: ${nativeManualExecutionBucketAudit.caseCount}`,
+  `  - Buckets: ${nativeManualExecutionBucketAudit.bucketCount}`,
+  `  - Connect target first: ${nativeManualExecutionBucketAudit.connectTargetFirst}`,
+  `  - All cases assigned: ${nativeManualExecutionBucketAudit.allCasesAssigned}`,
+  `  - First command: \`${nativeManualExecutionBucketAudit.firstCommand}\``,
+  "- Execution buckets:",
+  ...nativeManualExecutionBucketAudit.buckets.flatMap((bucket) => [
+    `  - ${bucket.id}: ${bucket.label}`,
+    `    - Cases: ${bucket.caseIds.join(", ")}`,
+    `    - Case/command count: ${bucket.caseCount}/${bucket.commandCount}`,
+    `    - Dry run: \`${bucket.dryRunCommand}\``,
+    `    - Preflight: \`${bucket.preflightCommand}\``,
+    `    - Interactive: \`${bucket.interactiveCommand}\``,
+    `    - Rule: ${bucket.rule}`,
+  ]),
+  "- Execution finalization:",
+  `  - Result-entry checklist: \`${nativeManualExecutionBucketAudit.finalization.resultEntryChecklistCommand}\``,
+  `  - Candidate init: \`${nativeManualExecutionBucketAudit.finalization.candidateInitializationCommand}\``,
+  `  - Candidate readiness: \`${nativeManualExecutionBucketAudit.finalization.candidateReadinessCommand}\``,
+  `  - Candidate apply: \`${nativeManualExecutionBucketAudit.finalization.candidateApplyCommand}\``,
+  `  - Completion evidence: ${nativeManualExecutionBucketAudit.finalization.completionBoundary.isCompletionEvidence}`,
   "- Command coverage summary:",
   `  - Cases: ${nativeManualCommandCoverageSummary.caseCount}`,
   `  - Preparation commands: ${nativeManualCommandCoverageSummary.preparationCommandCount}`,
@@ -29503,6 +29632,40 @@ assert(
     ),
   ),
   "completion audit markdown summary must expose every native/manual case coverage row",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${nativeManualExecutionBucketAudit.status}`) &&
+    completionAuditMarkdown.includes(`  - Cases assigned: ${nativeManualExecutionBucketAudit.caseCount}`) &&
+    completionAuditMarkdown.includes(`  - Buckets: ${nativeManualExecutionBucketAudit.bucketCount}`) &&
+    completionAuditMarkdown.includes(`  - Connect target first: ${nativeManualExecutionBucketAudit.connectTargetFirst}`) &&
+    completionAuditMarkdown.includes(`  - All cases assigned: ${nativeManualExecutionBucketAudit.allCasesAssigned}`) &&
+    completionAuditMarkdown.includes(`  - First command: \`${nativeManualExecutionBucketAudit.firstCommand}\``) &&
+    nativeManualExecutionBucketAudit.buckets.every(
+      (bucket) =>
+        completionAuditMarkdown.includes(`  - ${bucket.id}: ${bucket.label}`) &&
+        completionAuditMarkdown.includes(`    - Cases: ${bucket.caseIds.join(", ")}`) &&
+        completionAuditMarkdown.includes(`    - Case/command count: ${bucket.caseCount}/${bucket.commandCount}`) &&
+        completionAuditMarkdown.includes(`    - Dry run: \`${bucket.dryRunCommand}\``) &&
+        completionAuditMarkdown.includes(`    - Preflight: \`${bucket.preflightCommand}\``) &&
+        completionAuditMarkdown.includes(`    - Interactive: \`${bucket.interactiveCommand}\``) &&
+        completionAuditMarkdown.includes(`    - Rule: ${bucket.rule}`),
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Result-entry checklist: \`${nativeManualExecutionBucketAudit.finalization.resultEntryChecklistCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate init: \`${nativeManualExecutionBucketAudit.finalization.candidateInitializationCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate readiness: \`${nativeManualExecutionBucketAudit.finalization.candidateReadinessCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate apply: \`${nativeManualExecutionBucketAudit.finalization.candidateApplyCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence: ${nativeManualExecutionBucketAudit.finalization.completionBoundary.isCompletionEvidence}`,
+    ),
+  "completion audit markdown summary must expose native/manual execution buckets and finalization gates",
 );
 assert(
   completionAuditMarkdown.includes(
