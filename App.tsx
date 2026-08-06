@@ -1013,15 +1013,26 @@ const parseBatchLine = (line: string, sharedAmount: number | null) => {
   return buildBeadDelta(first, second, Number(third));
 };
 
+const iterateBatchInputLines = function* (codes: string) {
+  let start = 0;
+  while (start <= codes.length) {
+    const lineEnd = codes.indexOf('\n', start);
+    const end = lineEnd === -1 ? codes.length : lineEnd;
+    const line = codes.slice(start, end).trim();
+    if (line) {
+      yield line;
+    }
+    if (lineEnd === -1) {
+      break;
+    }
+    start = lineEnd + 1;
+  }
+};
 const batchPreviewLineLimit = 300;
 const collectBatchPreviewLines = (codes: string) => {
   const previewLines: string[] = [];
   let lineCount = 0;
-  for (const rawLine of codes.split(/\n+/)) {
-    const line = rawLine.trim();
-    if (!line) {
-      continue;
-    }
+  for (const line of iterateBatchInputLines(codes)) {
     lineCount += 1;
     if (previewLines.length < batchPreviewLineLimit) {
       previewLines.push(line);
@@ -1070,16 +1081,26 @@ const waitForBatchApplyParseYield = () => new Promise<void>((resolve) => setTime
 const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: string): Promise<BatchPreview> => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
-  const lines = codes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
   if (
     sharedAmount !== null &&
     (!Number.isFinite(sharedAmount) || !Number.isInteger(sharedAmount) || sharedAmount === 0)
   ) {
+    let ignored = 0;
+    let firstIgnoredLine = '';
+    for (const line of iterateBatchInputLines(codes)) {
+      if (ignored > 0 && ignored % batchApplyParseYieldInterval === 0) {
+        await waitForBatchApplyParseYield();
+      }
+      ignored += 1;
+      if (!firstIgnoredLine) {
+        firstIgnoredLine = line;
+      }
+    }
     await waitForBatchApplyParseYield();
     return {
       deltas: [],
-      ignored: lines.length,
-      firstIgnoredLine: lines[0] ?? '',
+      ignored,
+      firstIgnoredLine,
       invalidSharedAmount: true,
       truncatedLineCount: 0,
     };
@@ -1091,11 +1112,11 @@ const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: stri
     invalidSharedAmount: false,
     truncatedLineCount: 0,
   };
-  for (let index = 0; index < lines.length; index += 1) {
-    if (index > 0 && index % batchApplyParseYieldInterval === 0) {
+  let processedLineCount = 0;
+  for (const line of iterateBatchInputLines(codes)) {
+    if (processedLineCount > 0 && processedLineCount % batchApplyParseYieldInterval === 0) {
       await waitForBatchApplyParseYield();
     }
-    const line = lines[index];
     const delta = parseBatchLine(line, sharedAmount);
     if (delta) {
       preview.deltas.push(delta);
@@ -1105,6 +1126,7 @@ const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: stri
         preview.firstIgnoredLine = line;
       }
     }
+    processedLineCount += 1;
   }
   await waitForBatchApplyParseYield();
   return preview;

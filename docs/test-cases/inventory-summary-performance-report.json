@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-06T10:18:32.893Z",
+  "generatedAt": "2026-08-06T10:42:36.153Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "48c2e4a7198189718e3f50cecd228d3e7b4884f4a351760076d687d10cccebfe"
+      "sha256": "1f08e53b660d485e43405ce567614b9e0c65129aaee6c6171ff98df7e912190b"
     },
     {
       "file": "App.tsx",
-      "sha256": "bacbc3d8a9ae1e2638497c1390bfd139cd25a8c4ae60a639296c7d158853c8d6"
+      "sha256": "2353af744a020f7cb8d1c19febb938b019ea0f0bba6736e2dd541df2794b9236"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "444cba0bcf33ead1d7fd74bf5ce9a65468280d6ed9bdde5549a532ac47628fc2"
+      "sha256": "4dc6599bfaf6f1a6fe47841e2a17923add92cd3bd9deda4a2cee2fc764a19d07"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -45,7 +45,7 @@
         "singlePreview precomputes its impact text before rendering",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
         "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
-        "batchPreview collects preview lines and the non-empty line count in one scan instead of materializing all trimmed lines before slicing",
+        "batchPreview and full batch apply share a streaming non-empty line iterator instead of materializing all trimmed lines before parsing",
         "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
         "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
         "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
@@ -99,6 +99,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 205,
+  "checkedSnippetCount": 211,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

@@ -1466,7 +1466,7 @@ const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
 ] as const;
 const expectedInventorySummaryPerformanceMatrix = {
-  checkedSnippetCount: 205,
+  checkedSnippetCount: 211,
   checks: {
     "single-inventory-summary-pass": {
       requirement: "Always-visible inventory totals, low-stock totals, low-stock rows, filter counts, and filtered inventory summary use memoized single-pass helpers.",
@@ -3420,7 +3420,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 156,
+    sourceCheckCount: 161,
   },
   {
     id: "backup-export",
