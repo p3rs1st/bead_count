@@ -21949,6 +21949,7 @@ const nativeManualBlockerSummary = {
   captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
   captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
+  staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -21983,7 +21984,7 @@ function nativeReadinessQueueSummaryVerificationDocSnippet(): string {
 }
 function nativeManualBlockerSummaryVerificationDocSnippet(): string {
   const missingEvidenceLabel = nativeManualBlockerSummary.missingEvidence === 1 ? "missing evidence entry" : "missing evidence entries";
-  return `Exposes a top-level native manual blocker summary with ${nativeManualBlockerSummary.requiredCaseCount} required cases, ${nativeManualBlockerSummary.missingEvidence} ${missingEvidenceLabel}, including ${nativeManualBlockerSummary.missingRequiredEvidence} required evidence items, ${nativeManualBlockerSummary.missingRequiredSteps} required steps, ${nativeManualBlockerSummary.missingExpectedResults} expected results, and ${nativeManualBlockerSummary.missingRequiredOutcomeNotes} required outcome notes still missing, plus ${nativeManualBlockerSummary.captureCommandCount} capture commands, ${nativeManualBlockerSummary.captureManifestReadyCommandCount} ready capture commands, ${nativeManualBlockerSummary.captureManifestMissingArtifactCount} missing capture artifacts, and ${nativeManualBlockerSummary.captureManifestInvalidArtifactCount} invalid capture artifacts.`;
+  return `Exposes a top-level native manual blocker summary with ${nativeManualBlockerSummary.requiredCaseCount} required cases, ${nativeManualBlockerSummary.missingEvidence} ${missingEvidenceLabel}, including ${nativeManualBlockerSummary.missingRequiredEvidence} required evidence items, ${nativeManualBlockerSummary.missingRequiredSteps} required steps, ${nativeManualBlockerSummary.missingExpectedResults} expected results, and ${nativeManualBlockerSummary.missingRequiredOutcomeNotes} required outcome notes still missing, plus ${nativeManualBlockerSummary.captureCommandCount} capture commands, ${nativeManualBlockerSummary.captureManifestReadyCommandCount} ready capture commands, ${nativeManualBlockerSummary.captureManifestMissingArtifactCount} missing capture artifacts, ${nativeManualBlockerSummary.captureManifestInvalidArtifactCount} invalid capture artifacts, and ${nativeManualBlockerSummary.staleAppSourceFingerprintEvidence} stale app-source fingerprint evidence files that cannot count toward completion.`;
 }
 assert.deepEqual(
   nativeManualBlockerSummary,
@@ -22001,6 +22002,7 @@ assert.deepEqual(
     captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
     captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
     captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
+    staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
     manualCasesStillRequired: true,
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -27695,6 +27697,7 @@ const report = {
       status: nativeManualEvidenceGapsReport.status,
       caseCount: nativeManualEvidenceGapsReport.caseCount,
       missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
+      staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
       manualCasesStillRequired: nativeManualEvidenceGapsReport.manualCasesStillRequired,
     },
     nativeManualNextCaseActions,
@@ -27940,6 +27943,7 @@ const completionAuditMarkdown = [
   `- Capture commands ready: ${nativeManualBlockerSummary.captureManifestReadyCommandCount}/${nativeManualBlockerSummary.captureCommandCount}`,
   `- Missing capture artifacts: ${nativeManualBlockerSummary.captureManifestMissingArtifactCount}`,
   `- Invalid capture artifacts: ${nativeManualBlockerSummary.captureManifestInvalidArtifactCount}`,
+  `- Stale app-source fingerprint evidence: ${nativeManualBlockerSummary.staleAppSourceFingerprintEvidence}`,
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",
@@ -28015,6 +28019,9 @@ assert(
 assert(
   completionAuditMarkdown.includes("Completion achieved: false") &&
     completionAuditMarkdown.includes(`Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`) &&
+    completionAuditMarkdown.includes(
+      `Stale app-source fingerprint evidence: ${nativeManualBlockerSummary.staleAppSourceFingerprintEvidence}`,
+    ) &&
     completionAuditMarkdown.includes(
       `Repeat blocked native attempts: ${String(nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ),
