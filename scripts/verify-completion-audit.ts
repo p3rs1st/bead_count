@@ -3631,7 +3631,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceCheckCount: 9,
+    sourceCheckCount: 11,
   },
   {
     id: "color-suggestion-menu",
@@ -4313,7 +4313,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "notice-dismiss-feedback",
-    sourceCheckCount: 16,
+    sourceCheckCount: 18,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 3,

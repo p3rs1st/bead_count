@@ -940,7 +940,9 @@ const contracts: FeedbackContract[] = [
     id: "notice-dismiss-feedback",
     requirement: "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
     sourceChecks: [
+      { file: "App.tsx", snippet: "const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';" },
       { file: "App.tsx", snippet: 'accessibilityLabel="操作通知"' },
+      { file: "App.tsx", snippet: "accessibilityHint={noticeAccessibilityHint}" },
       { file: "App.tsx", snippet: 'accessibilityRole="alert"' },
       { file: "App.tsx", snippet: "const noticeCloseActionText = isBusy ? '处理中' : '关闭';" },
       { file: "App.tsx", snippet: "const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';" },

@@ -1893,6 +1893,7 @@ function AppContent() {
   const busyStatusText = busy ? `正在处理：${busy}` : '';
   const busyCompletionHintText = busy ? '完成后会提示结果' : '';
   const busyProgressAccessibilityLabel = busyStatusText;
+  const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
   const isActionBusy = () => Boolean(busyRef.current || busy);
@@ -4399,6 +4400,7 @@ function AppContent() {
             notice.kind === 'error' ? styles.noticeBarError : notice.kind === 'info' ? styles.noticeBarInfo : styles.noticeBarSuccess,
           ]}
           accessibilityLabel="操作通知"
+          accessibilityHint={noticeAccessibilityHint}
           accessibilityRole="alert"
           accessibilityLiveRegion="polite"
         >

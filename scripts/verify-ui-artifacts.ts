@@ -2081,7 +2081,9 @@ const accessibilityStateCoverage = [
     requirement: "operation notices are announced and dismissible",
     sourceChecks: [
       "setNotice({ kind, title, message });",
+      "const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';",
       'accessibilityLabel="操作通知"',
+      "accessibilityHint={noticeAccessibilityHint}",
       'accessibilityRole="alert"',
       'accessibilityLiveRegion="polite"',
       'accessibilityRole="button"',

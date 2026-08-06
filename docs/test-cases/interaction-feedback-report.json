@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T16:57:11.186Z",
+  "generatedAt": "2026-08-06T17:11:06.078Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9caeb54863f7359c0836ff3b4d2ca55330def71153f55daba5d6746d00123cca"
+      "sha256": "9819e1755795a5b359b6228358b43af5caee6f0c6d834185ca364ddd1cddcdbf"
     },
     {
       "file": "App.tsx",
-      "sha256": "d7b8b786fc6a1a197e61c1ad39d56e1f758ddd9a2160a15dc3eb73bf10e9f3c3"
+      "sha256": "92d793639d7fa48db6d89c0fd594855ff6c6384dc5e1a15ac66a29a722d245fd"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1116,
+    "sourceCheckCount": 1118,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -98,7 +98,7 @@
     {
       "id": "notice-dismiss-feedback",
       "requirement": "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
