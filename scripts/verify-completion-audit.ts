@@ -28006,6 +28006,8 @@ const completionAuditMarkdown = [
   "",
   "- This summary, the JSON report, native/manual plans, result-entry checklist, and candidate skeleton are not completion evidence.",
   "- Completion requires real device or stable simulator capture artifacts for every native/manual case, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+  "- Current completion-blocking signals:",
+  formatMarkdownList(completionEvidenceBoundaryAudit.blockingSignals),
   `- Canonical JSON report: \`${COMPLETION_AUDIT_REPORT_ARTIFACT}\``,
   `- Generated Markdown summary: \`${COMPLETION_AUDIT_SUMMARY_ARTIFACT}\``,
   "",
@@ -28015,6 +28017,10 @@ assert(
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionEvidenceBoundaryAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)),
+  "completion audit markdown summary must expose every current completion-blocking signal",
 );
 assert(
   completionAuditMarkdown.includes("Completion achieved: false") &&

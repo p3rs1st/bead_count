@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T04:20:38.969Z",
+  "generatedAt": "2026-08-06T04:23:17.222Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "fe70cce1063a327da85d32b11a7dc9c7089e60e0cc39fde66fcb4096eb328d7a"
+      "sha256": "4246784dd05905ae4e51e931177382cbbd682df75f60e21208ebd8a81d7662c1"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "f378dba250096fe76e3cad4bcefb17643e320d3f36e10031cd93f1eb852fba24"
+      "sha256": "79ad6c026a3040ddeb0f27e2d2ab40709fffc29925bc528c3d4a781088f0bd97"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "5e894a70772d3bb97437d6f2f07b162d19e0171612d252ef48865417b90048d8"
+      "sha256": "9b4eb029aee96b368d72eff1193cd9a66a08a1f47adfe108f365905e5426ef80"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "5b6af0040ac1cf2d85a33c0e1f0a067f8e61e65e60dce9ca1d519f3a26bd70f1"
+      "sha256": "1d73939e9ee6db2b751456d170adb6d68d57ddfd8088fcdb439e07e265702768"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -26610,7 +26610,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "fe70cce1063a327da85d32b11a7dc9c7089e60e0cc39fde66fcb4096eb328d7a"
+          "sha256": "4246784dd05905ae4e51e931177382cbbd682df75f60e21208ebd8a81d7662c1"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -26838,7 +26838,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "5e894a70772d3bb97437d6f2f07b162d19e0171612d252ef48865417b90048d8"
+          "sha256": "9b4eb029aee96b368d72eff1193cd9a66a08a1f47adfe108f365905e5426ef80"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29451,7 +29451,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "5e894a70772d3bb97437d6f2f07b162d19e0171612d252ef48865417b90048d8"
+        "handoffReport": "9b4eb029aee96b368d72eff1193cd9a66a08a1f47adfe108f365905e5426ef80"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
