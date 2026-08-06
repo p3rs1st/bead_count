@@ -28086,6 +28086,22 @@ const completionAuditMarkdown = [
     `    - Detail: ${plan.detail}`,
   ]),
   "",
+  "## Exit Criteria Closure Trace",
+  "",
+  `- Total criteria: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.total}`,
+  `- Global gates: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.globalGateCount}`,
+  `- Phase-linked gates: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.closurePhaseLinkedCount}`,
+  `- Traced phase references: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.tracedPhaseReferenceCount}`,
+  "- Trace rows:",
+  ...completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.traces.flatMap((trace) => [
+    `  - ${trace.id}: signal=${trace.blockingSignal}; closurePhase=${trace.closurePhase ?? "None"}; closureSignal=${trace.closureBlockingSignal ?? "None"}; global=${trace.globalGate}; references=${trace.matchingPhaseReferenceCount}`,
+    `    - Referenced requirements: ${
+      trace.matchingPhaseReferences.length
+        ? trace.matchingPhaseReferences.map((reference) => reference.requirement).join("; ")
+        : "None"
+    }`,
+  ]),
+  "",
   "## Exit Criteria Coverage Matrix",
   "",
   `- Deliverables blocked by exit criteria: ${deliverableExitCriteriaCoverageSummary.blockedDeliverableCount}/${deliverableExitCriteriaCoverageSummary.deliverableCount}`,
@@ -28485,6 +28501,7 @@ assert(
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
+    completionAuditMarkdown.includes("## Exit Criteria Closure Trace") &&
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
     completionAuditMarkdown.includes("## Native Manual Next Action Readiness") &&
@@ -28554,6 +28571,37 @@ assert(
       completionAuditMarkdown.includes(`    - Detail: ${plan.detail}`),
   ),
   "completion audit markdown summary must expose every ordered exit criterion unblock step",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Total criteria: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.total}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Global gates: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.globalGateCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Phase-linked gates: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.closurePhaseLinkedCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Traced phase references: ${completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.tracedPhaseReferenceCount}`,
+    ),
+  "completion audit markdown summary must expose exit criteria closure trace totals",
+);
+assert(
+  completionEvidenceBoundaryAudit.exitCriteriaClosureTraceSummary.traces.every(
+    (trace) =>
+      completionAuditMarkdown.includes(
+        `  - ${trace.id}: signal=${trace.blockingSignal}; closurePhase=${trace.closurePhase ?? "None"}; closureSignal=${trace.closureBlockingSignal ?? "None"}; global=${trace.globalGate}; references=${trace.matchingPhaseReferenceCount}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Referenced requirements: ${
+          trace.matchingPhaseReferences.length
+            ? trace.matchingPhaseReferences.map((reference) => reference.requirement).join("; ")
+            : "None"
+        }`,
+      ),
+  ),
+  "completion audit markdown summary must expose every exit criteria closure trace row",
 );
 assert(
   completionAuditMarkdown.includes(
