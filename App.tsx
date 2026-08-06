@@ -629,15 +629,26 @@ const buildPatternDetailDataResponsive = async (
   };
 };
 
+const summarizePatternTotalsFromMap = (pattern: Pattern, inventoryMap: Map<string, number>) => {
+  let beadTotal = 0;
+  let hasShortage = false;
+  for (const bead of pattern.beads) {
+    beadTotal += bead.count;
+    hasShortage ||= getMappedInventoryCount(inventoryMap, bead) < bead.count;
+  }
+  return { beadTotal, hasShortage };
+};
+
 const summarizePatternsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>
   patterns.reduce(
     (summary, pattern) => {
-      summary.beadTotal += totalPatternBeads(pattern);
+      const patternTotals = summarizePatternTotalsFromMap(pattern, inventoryMap);
+      summary.beadTotal += patternTotals.beadTotal;
       if (pattern.status === 'deducted') {
         summary.deducted += 1;
       }
       if (canDeductPattern(pattern)) {
-        if (hasPatternShortageFromMap(inventoryMap, pattern)) {
+        if (patternTotals.hasShortage) {
           summary.shortage += 1;
         } else {
           summary.ready += 1;

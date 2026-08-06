@@ -42,6 +42,10 @@ const assertExcludes = (source: string, snippet: string, label: string) => {
 };
 const patternDetailContentRenderSource = appSource.slice(appSource.indexOf("accessibilityLabel=\"图纸明细内容\""));
 const patternDetailSummaryRenderSource = appSource.slice(appSource.indexOf("<View style={styles.patternDetailSummaryPanel}"));
+const summarizePatternsFromMapSource = appSource.slice(
+  appSource.indexOf("const summarizePatternsFromMap ="),
+  appSource.indexOf("const summarizePatterns ="),
+);
 
 const checks: Check[] = [
   {
@@ -55,12 +59,14 @@ const checks: Check[] = [
   },
   {
     id: "single-pattern-summary-pass",
-    requirement: "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
+    requirement: "Ready, shortage, deducted, and bead-total counts derive each pattern's total and shortage state in one bead pass.",
     evidence: [
       "summarizePatternsFromMap receives a shared inventory map",
       "summarizePatterns wraps the helper for non-render account summaries",
-      "summarizePatternsFromMap uses patterns.reduce",
+      "summarizePatternTotalsFromMap accumulates bead total and shortage state in one bead loop",
+      "summarizePatternsFromMap uses the per-pattern totals helper inside its pattern reduce",
       "summarizePatterns increments ready, shortage, deducted, and beadTotal together",
+      "old totalPatternBeads plus hasPatternShortageFromMap double-scan summary path is absent",
     ],
   },
   {
@@ -145,14 +151,25 @@ assertIncludes(appSource, "if (!map.has(key))", "inventory count map keeps first
 assertIncludes(appSource, "const getMappedInventoryCount = (inventoryMap: Map<string, number>", "mapped inventory lookup");
 assertIncludes(appSource, "const hasPatternShortageFromMap = (inventoryMap: Map<string, number>, pattern: Pattern) =>", "mapped shortage check");
 assertIncludes(appSource, "const getPatternShortageFromMap = (inventoryMap: Map<string, number>, beads: Pattern['beads']) =>", "mapped shortage rows");
+assertIncludes(appSource, "const summarizePatternTotalsFromMap = (pattern: Pattern, inventoryMap: Map<string, number>) =>", "single-pass pattern totals helper");
+assertIncludes(appSource, "let beadTotal = 0;", "single-pass pattern totals helper");
+assertIncludes(appSource, "let hasShortage = false;", "single-pass pattern totals helper");
+assertIncludes(appSource, "for (const bead of pattern.beads) {", "single-pass pattern totals helper");
+assertIncludes(appSource, "beadTotal += bead.count;", "single-pass pattern totals helper");
+assertIncludes(appSource, "hasShortage ||= getMappedInventoryCount(inventoryMap, bead) < bead.count;", "single-pass pattern totals helper");
+assertIncludes(appSource, "return { beadTotal, hasShortage };", "single-pass pattern totals helper");
 assertIncludes(appSource, "const summarizePatternsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>", "pattern summary helper");
 assertIncludes(appSource, "const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventory']) =>", "pattern summary helper");
 assertIncludes(appSource, "summarizePatternsFromMap(patterns, buildInventoryCountMap(inventory));", "pattern summary helper");
 assertIncludes(appSource, "patterns.reduce(", "pattern summary helper");
-assertIncludes(appSource, "summary.beadTotal += totalPatternBeads(pattern);", "pattern summary helper");
+assertIncludes(appSource, "const patternTotals = summarizePatternTotalsFromMap(pattern, inventoryMap);", "pattern summary helper");
+assertIncludes(appSource, "summary.beadTotal += patternTotals.beadTotal;", "pattern summary helper");
+assertIncludes(appSource, "if (patternTotals.hasShortage)", "pattern summary helper");
 assertIncludes(appSource, "summary.deducted += 1;", "pattern summary helper");
 assertIncludes(appSource, "summary.shortage += 1;", "pattern summary helper");
 assertIncludes(appSource, "summary.ready += 1;", "pattern summary helper");
+assertExcludes(summarizePatternsFromMapSource, "summary.beadTotal += totalPatternBeads(pattern);", "pattern summary double scan");
+assertExcludes(summarizePatternsFromMapSource, "if (hasPatternShortageFromMap(inventoryMap, pattern))", "pattern summary double scan");
 assertIncludes(appSource, "const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) =>", "mapped pattern filter");
 assertIncludes(appSource, "const hasShortage = hasPatternShortageFromMap(inventoryMap, pattern);", "mapped pattern filter");
 assertIncludes(appSource, "const summarizePatternFilterCountsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>", "pattern filter counts helper");

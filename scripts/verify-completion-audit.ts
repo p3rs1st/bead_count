@@ -1430,8 +1430,8 @@ const expectedPatternSummaryPerformanceMatrix = {
       evidenceCount: 3,
     },
     "single-pattern-summary-pass": {
-      requirement: "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
-      evidenceCount: 4,
+      requirement: "Ready, shortage, deducted, and bead-total counts derive each pattern's total and shortage state in one bead pass.",
+      evidenceCount: 6,
     },
     "active-account-summary-reuse": {
       requirement: "The always-visible header uses summarizePatterns instead of repeated patternMatchesFilter passes.",

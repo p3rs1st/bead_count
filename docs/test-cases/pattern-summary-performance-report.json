@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-06T08:52:20.427Z",
+  "generatedAt": "2026-08-06T09:13:13.886Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "9956d9c2de2ecc786cb959445df0c8ae0279cb02275387ee1b7627a7b39132e3"
+      "sha256": "544faecbba37f478209fc6e59e92e371cb42fd6a8923b8403fe15eb9ee8717d4"
     },
     {
       "file": "App.tsx",
-      "sha256": "dfe9d4708b9e40faf9721f347dd85741a9d6ff730ef7785ae6fc48fc0611c254"
+      "sha256": "bd7a562eb7c3d42867d6a491eab98446c4a822fbd29ebf7b89516e1e9842d427"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -27,12 +27,14 @@
     },
     {
       "id": "single-pattern-summary-pass",
-      "requirement": "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
+      "requirement": "Ready, shortage, deducted, and bead-total counts derive each pattern's total and shortage state in one bead pass.",
       "evidence": [
         "summarizePatternsFromMap receives a shared inventory map",
         "summarizePatterns wraps the helper for non-render account summaries",
-        "summarizePatternsFromMap uses patterns.reduce",
-        "summarizePatterns increments ready, shortage, deducted, and beadTotal together"
+        "summarizePatternTotalsFromMap accumulates bead total and shortage state in one bead loop",
+        "summarizePatternsFromMap uses the per-pattern totals helper inside its pattern reduce",
+        "summarizePatterns increments ready, shortage, deducted, and beadTotal together",
+        "old totalPatternBeads plus hasPatternShortageFromMap double-scan summary path is absent"
       ]
     },
     {
