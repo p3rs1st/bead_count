@@ -222,9 +222,9 @@ assertIncludes(appSource, "await runBusy('生成筛选缺口', async () =>", "re
 assertIncludes(appSource, "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);", "responsive combined shortage action");
 assertIncludes(appSource, "setBatchCodes(shortageBatch.batchCodes);", "responsive combined shortage action");
 assertIncludes(appSource, "已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆", "responsive combined shortage action");
-assertIncludes(appSource, "const isPatternNameClearDisabled = !patternName.trim() || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "const trimmedPatternName = patternName.trim();\n  const isPatternNameClearDisabled = !trimmedPatternName || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;", "precomputed pattern disabled states");
-assertIncludes(appSource, "const patternNameClearActionText = patternName.trim() ? isBusy ? '处理中' : '清空' : '无内容';", "empty pattern clear action labels");
+assertIncludes(appSource, "const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';", "empty pattern clear action labels");
 assertIncludes(appSource, "const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty pattern clear action labels");
 assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomputed pattern window disabled states");

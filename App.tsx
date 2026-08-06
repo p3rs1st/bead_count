@@ -2612,7 +2612,8 @@ function AppContent() {
   const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount
     ? `补齐后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个`
     : '';
-  const isPatternNameClearDisabled = !patternName.trim() || isBusy;
+  const trimmedPatternName = patternName.trim();
+  const isPatternNameClearDisabled = !trimmedPatternName || isBusy;
   const selectedPatternName = selectedPattern?.name ?? '';
   const selectedPatternStatusText = selectedPattern
     ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
@@ -2675,9 +2676,9 @@ function AppContent() {
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
   const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
-  const patternNameClearActionText = patternName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
+  const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
-  const patternNameClearAccessibilityLabel = patternName.trim() ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
+  const patternNameClearAccessibilityLabel = trimmedPatternName ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
@@ -2732,18 +2733,19 @@ function AppContent() {
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
   const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
   const isAccountSearchRestoreDisabled = !hasAccountSearch || isBusy;
-  const isAccountNameClearDisabled = !accountName.trim() || isBusy;
+  const trimmedAccountName = accountName.trim();
+  const isAccountNameClearDisabled = !trimmedAccountName || isBusy;
   const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const accountNameClearActionText = accountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
+  const accountNameClearActionText = trimmedAccountName ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
-  const accountNameClearAccessibilityLabel = accountName.trim() ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
-  const isAccountCreateDisabled = !accountName.trim() || isBusy;
-  const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
+  const accountNameClearAccessibilityLabel = trimmedAccountName ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
+  const isAccountCreateDisabled = !trimmedAccountName || isBusy;
+  const accountCreateActionText = isBusy ? '保存中' : trimmedAccountName ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy
     ? '创建账号并切换，保存中'
-    : accountName.trim()
+    : trimmedAccountName
       ? '创建账号并切换'
       : '创建账号并切换，待名称';
   const filteredAccounts = useMemo(
@@ -3492,7 +3494,7 @@ function AppContent() {
       importedPatternAccountId = accountId;
       const patternId = createEntityId('pattern');
       importedPatternId = patternId;
-      const patternDisplayName = patternName.trim() || assetFileName || `图纸 ${activeData.patterns.length + 1}`;
+      const patternDisplayName = trimmedPatternName || assetFileName || `图纸 ${activeData.patterns.length + 1}`;
       const pendingPattern: Pattern = {
         id: patternId,
         name: patternDisplayName,
@@ -4121,7 +4123,7 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const nextName = accountName.trim();
+    const nextName = trimmedAccountName;
     if (!nextName) {
       notify('无法创建账号', '账号名称不能为空。', 'error');
       return;

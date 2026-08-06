@@ -85,7 +85,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空图纸名称",
     disabledReasonLabel: "图纸名称暂无内容可清空",
     variableName: "patternNameClearAccessibilityLabel",
-    conditionSnippet: "const patternNameClearAccessibilityLabel = patternName.trim() ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
+    conditionSnippet: "const patternNameClearAccessibilityLabel = trimmedPatternName ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={patternNameClearAccessibilityLabel}",
   },
   {
@@ -125,7 +125,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空新账号名称",
     disabledReasonLabel: "新账号名称暂无内容可清空",
     variableName: "accountNameClearAccessibilityLabel",
-    conditionSnippet: "const accountNameClearAccessibilityLabel = accountName.trim() ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
+    conditionSnippet: "const accountNameClearAccessibilityLabel = trimmedAccountName ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={accountNameClearAccessibilityLabel}",
   },
   {
