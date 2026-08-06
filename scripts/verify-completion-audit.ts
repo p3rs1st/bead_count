@@ -3733,7 +3733,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 23,
+    sourceCheckCount: 24,
     reportCount: 2,
   },
   {
@@ -3741,7 +3741,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
-    sourceCheckCount: 30,
+    sourceCheckCount: 31,
     reportCount: 2,
   },
   {
@@ -3763,7 +3763,7 @@ const expectedLowStockTargetValidationEvidence = [
     ],
     checkedItem:
       "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-    sourceCheckCount: 22,
+    sourceCheckCount: 23,
     absentSourceCheckCount: 5,
     reportCount: 4,
   },
@@ -4299,7 +4299,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 206,
+    sourceCheckCount: 208,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4334,7 +4334,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 132,
+    sourceCheckCount: 133,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -4398,11 +4398,11 @@ const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 9, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
-  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   {
     id: "data-overview-low-stock-fill",
     label: "从数据概览填入低库存补货到批量输入",
-    sourceCheckCount: 9,
+    sourceCheckCount: 10,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 4,

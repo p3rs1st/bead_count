@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T15:15:10.618Z",
+  "generatedAt": "2026-08-06T15:27:44.044Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ba8110bca1b8f029216db8905c33b8b2e265942cae5052413c25df1d628452d6"
+      "sha256": "68a81e4c2f7cb490e455af32a43e2aceaad8a16c0f60c3b23e342b6011b33e15"
     },
     {
       "file": "App.tsx",
-      "sha256": "4e1606a1e0c6c72b49ccd4a06d6b170e995e18e3e0a322672c602650d4741b54"
+      "sha256": "d09cc90b14d22e8c82f70ad05848cc8c751162325018e3c9562a3ae07d3927be"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1100,
+    "sourceCheckCount": 1105,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 206,
+      "sourceCheckCount": 208,
       "reportEvidence": [
         {
           "reports": [
@@ -194,7 +194,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 132,
+      "sourceCheckCount": 133,
       "reportEvidence": [
         {
           "reports": [
@@ -690,7 +690,7 @@
     {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -710,7 +710,7 @@
     {
       "id": "data-overview-low-stock-fill",
       "label": "从数据概览填入低库存补货到批量输入",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [

@@ -1977,14 +1977,15 @@ function AppContent() {
   const hiddenLowStockCount = activeInventorySummary.hiddenLowStockCount;
   const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;
   const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;
+  const hasLowStockReplenishment = lowStockReplenishTotal > 0;
   const lowStockSummaryText = activeInventorySummary.lowStockSummaryText;
   const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
-  const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';
+  const lowStockReplenishmentActionText = hasLowStockReplenishment ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';
   const lowStockReplenishmentAccessibilityLabel = isBusy
     ? '填入低库存补货到批量输入，处理中'
-    : lowStockReplenishTotal > 0
+    : hasLowStockReplenishment
       ? '填入低库存补货到批量输入'
       : '填入低库存补货到批量输入，无需补货';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
@@ -2704,7 +2705,7 @@ function AppContent() {
     : filteredPatternCombinedShortage.colorCount
       ? '填入当前筛选图纸合并缺口到批量输入'
       : '填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货';
-  const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
+  const isDataLowStockFillDisabled = !hasLowStockReplenishment || isBusy;
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
   const isBackupImportDisabled = isBusy;
@@ -2718,10 +2719,10 @@ function AppContent() {
   const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
   const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
   const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
-  const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';
+  const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';
   const dataLowStockFillAccessibilityLabel = isBusy
     ? '从数据概览填入低库存补货到批量输入，处理中'
-    : lowStockReplenishTotal > 0
+    : hasLowStockReplenishment
       ? '从数据概览填入低库存补货到批量输入'
       : '从数据概览填入低库存补货到批量输入，无需补货';
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
@@ -3169,7 +3170,7 @@ function AppContent() {
   const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
-  const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
+  const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
   const lowStockTargetResetAccessibilityLabel = canResetLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;

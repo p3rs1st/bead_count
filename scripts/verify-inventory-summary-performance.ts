@@ -160,6 +160,7 @@ assertIncludes(appSource, "const lowStockTotal = activeInventorySummary.lowStock
 assertIncludes(appSource, "const hiddenLowStockCount = activeInventorySummary.hiddenLowStockCount;", "active inventory summary");
 assertIncludes(appSource, "const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;", "active inventory summary");
 assertIncludes(appSource, "const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;", "active inventory summary");
+assertIncludes(appSource, "const hasLowStockReplenishment = lowStockReplenishTotal > 0;", "active inventory summary");
 assertIncludes(appSource, "const lowStockSummaryText = activeInventorySummary.lowStockSummaryText;", "low stock panel display text");
 assertIncludes(appSource, "const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;", "low stock panel display text");
 assertIncludes(appSource, "const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;", "low stock panel display text");
@@ -391,6 +392,10 @@ assertExcludes(appSource, "还有 {hiddenLowStockCount} 色低库存未展开，
 assertExcludes(appSource, "暂无 {lowStockTarget} 个及以下的颜色。", "render-time low stock empty text");
 assertExcludes(appSource, "const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);", "synchronous low-stock refill total");
 assertExcludes(appSource, "setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\\n'));", "synchronous low-stock batch generation");
+assertExcludes(appSource, "const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;", "raw low-stock disabled state");
+assertExcludes(appSource, "const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;", "raw data low-stock disabled state");
+assertExcludes(appSource, "const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';", "raw low-stock action state");
+assertExcludes(appSource, "const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';", "raw data low-stock action state");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "batch preview inventory scan");
 assertExcludes(appSource, "return lines.reduce<BatchPreview>((preview, line) => {", "unbounded synchronous batch preview parsing");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco })", "selected color inventory scan");

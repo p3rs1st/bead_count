@@ -2402,9 +2402,10 @@ const lowStockTargetValidationCoverage = {
     "accessibilityLabel={lowStockTargetResetAccessibilityLabel}",
     "disabled={isLowStockTargetResetDisabled}",
     "{lowStockTargetResetActionText}",
-    "const lowStockReplenishmentAccessibilityLabel = isBusy\n    ? '填入低库存补货到批量输入，处理中'\n    : lowStockReplenishTotal > 0\n      ? '填入低库存补货到批量输入'\n      : '填入低库存补货到批量输入，无需补货';",
+    "const hasLowStockReplenishment = lowStockReplenishTotal > 0;",
+    "const lowStockReplenishmentAccessibilityLabel = isBusy\n    ? '填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '填入低库存补货到批量输入'\n      : '填入低库存补货到批量输入，无需补货';",
     "accessibilityLabel={lowStockReplenishmentAccessibilityLabel}",
-    "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : lowStockReplenishTotal > 0\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
+    "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
     "accessibilityLabel={dataLowStockFillAccessibilityLabel}",
     "!Number.isInteger(parsedLowStockTarget)",
     "integerLowStockTarget <= 0",
@@ -2421,9 +2422,10 @@ const lowStockThresholdCopyCoverage = {
   checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
   sourceChecks: [
     "阈值内颜色均已达到补货目标。",
-    "const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;",
-    "const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';",
-    "const lowStockReplenishmentAccessibilityLabel = isBusy\n    ? '填入低库存补货到批量输入，处理中'\n    : lowStockReplenishTotal > 0\n      ? '填入低库存补货到批量输入'\n      : '填入低库存补货到批量输入，无需补货';",
+    "const hasLowStockReplenishment = lowStockReplenishTotal > 0;",
+    "const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;",
+    "const lowStockReplenishmentActionText = hasLowStockReplenishment ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';",
+    "const lowStockReplenishmentAccessibilityLabel = isBusy\n    ? '填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '填入低库存补货到批量输入'\n      : '填入低库存补货到批量输入，无需补货';",
     "accessibilityLabel={lowStockReplenishmentAccessibilityLabel}",
     "disabled={isLowStockReplenishmentDisabled}",
     "accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}",
@@ -2445,8 +2447,8 @@ const lowStockThresholdCopyCoverage = {
     "style={styles.lowStockOkText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
     "{lowStockEmptyText}",
     "当前 ${item.count} · 已达目标",
-    "const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';",
-    "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : lowStockReplenishTotal > 0\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
+    "const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';",
+    "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
     "disabled={isDataLowStockFillDisabled}",
     "accessibilityLabel={dataLowStockFillAccessibilityLabel}",
     "{dataLowStockFillActionText}",
@@ -2509,8 +2511,9 @@ const dataSummaryCopyCoverage = {
     "const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;",
     "const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;",
     "const dataImportTargetText = `导入目标：${activeAccountName}`;",
-    "const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;",
-    "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : lowStockReplenishTotal > 0\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
+    "const hasLowStockReplenishment = lowStockReplenishTotal > 0;",
+    "const isDataLowStockFillDisabled = !hasLowStockReplenishment || isBusy;",
+    "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
     "const isInventoryExportDisabled = isBusy;",
     "const isBackupExportDisabled = isBusy;",
     "const isBackupImportDisabled = isBusy;",
@@ -3637,6 +3640,22 @@ assert(
 assert(
   !appSource.includes("const isRenameSaveDisabled = isRenameClearDisabled;"),
   "account rename save disabled state must stay independent from the clear action disabled state",
+);
+assert(
+  !appSource.includes("const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;"),
+  "low-stock replenishment disabled state must use the named low-stock replenishment state",
+);
+assert(
+  !appSource.includes("const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;"),
+  "data low-stock fill disabled state must use the named low-stock replenishment state",
+);
+assert(
+  !appSource.includes("const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';"),
+  "low-stock replenishment action text must use the named low-stock replenishment state",
+);
+assert(
+  !appSource.includes("const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';"),
+  "data low-stock fill action text must use the named low-stock replenishment state",
 );
 assert(
   !appSource.includes("if (accountNameExists(nextName"),

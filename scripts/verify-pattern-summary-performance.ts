@@ -277,8 +277,10 @@ assertIncludes(appSource, "isCollapsePatternsDisabled && styles.disabledButtonTe
 assertIncludes(webTestSource, "pattern name input can be cleared before import", "web behavior coverage");
 assertIncludes(webTestSource, "pattern list search narrows cards by pattern name", "web behavior coverage");
 assertIncludes(webTestSource, "combined pattern shortage can be copied into batch inventory input", "web behavior coverage");
-assertIncludes(appSource, "const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;", "precomputed data disabled states");
+assertIncludes(appSource, "const hasLowStockReplenishment = lowStockReplenishTotal > 0;", "precomputed data low-stock state");
+assertIncludes(appSource, "const isDataLowStockFillDisabled = !hasLowStockReplenishment || isBusy;", "precomputed data disabled states");
 assertIncludes(appSource, "disabled={isDataLowStockFillDisabled}", "precomputed data disabled states");
+assertExcludes(appSource, "const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;", "raw data low-stock disabled state");
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive selected pattern detail helper");
 assertIncludes(appSource, "stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "editAccessibilityLabel: `${label} 编辑库存`,", "precomputed selected pattern detail row copy");
