@@ -1110,7 +1110,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "busy save and confirm buttons expose save state in their accessibility labels",
   "destructive confirmation modals expose visible impact text through accessibility hints",
   "busy file import and export buttons expose current phase and data impact in accessibility metadata",
-  "busy windowed list controls expose processing state and reset impact in accessibility metadata",
+  "busy batch-fill and windowed list controls expose processing state and action impact in accessibility metadata",
   "all visible progress indicators expose accessibility labels",
   "startup and busy progress containers expose progressbar roles and polite live regions",
   "editable and horizontal quick-action scroll containers keep tap handling while the keyboard is open",
@@ -3736,7 +3736,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 24,
+    sourceCheckCount: 26,
     reportCount: 2,
   },
   {
@@ -3744,7 +3744,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
-    sourceCheckCount: 31,
+    sourceCheckCount: 35,
     reportCount: 2,
   },
   {
@@ -3752,7 +3752,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account cards show target-reached low-stock summaries without zero-replenishment copy",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account list shows target-reached low-stock accounts without zero replenishment copy",
-    sourceCheckCount: 11,
+    sourceCheckCount: 13,
     reportCount: 2,
   },
   {
@@ -4302,7 +4302,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 216,
+    sourceCheckCount: 222,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4401,11 +4401,11 @@ const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 9, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
-  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   {
     id: "data-overview-low-stock-fill",
     label: "从数据概览填入低库存补货到批量输入",
-    sourceCheckCount: 10,
+    sourceCheckCount: 12,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 4,
@@ -4413,7 +4413,7 @@ const expectedLongActionEntryPointEvidence = [
   {
     id: "account-card-low-stock-fill",
     label: "从账号卡片填入低库存补货到批量输入",
-    sourceCheckCount: 13,
+    sourceCheckCount: 15,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 3,

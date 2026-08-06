@@ -1989,6 +1989,9 @@ function AppContent() {
     : hasLowStockReplenishment
       ? '填入低库存补货到批量输入'
       : '填入低库存补货到批量输入，无需补货';
+  const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment
+    ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'
+    : '当前没有需要填入批量输入的补货数量。';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -5039,6 +5042,7 @@ function AppContent() {
                       disabled={isLowStockReplenishmentDisabled}
                       accessibilityRole="button"
                       accessibilityLabel={lowStockReplenishmentAccessibilityLabel}
+                      accessibilityHint={lowStockBatchFillAccessibilityHint}
                       accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}
                       onPress={fillLowStockToBatch}
                     >
@@ -5928,6 +5932,7 @@ function AppContent() {
                     disabled={isDataLowStockFillDisabled}
                     accessibilityRole="button"
                     accessibilityLabel={dataLowStockFillAccessibilityLabel}
+                    accessibilityHint={lowStockBatchFillAccessibilityHint}
                     accessibilityState={{ disabled: isDataLowStockFillDisabled, busy: isBusy }}
                     onPress={fillLowStockToBatch}
                   >
@@ -6331,6 +6336,7 @@ function AppContent() {
                               isAccountLowStockFillDisabled && styles.disabledButton,
                             ]}
                             accessibilityLabel={accountLowStockFillAccessibilityLabel}
+                            accessibilityHint={lowStockBatchFillAccessibilityHint}
                             disabled={isAccountLowStockFillDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}

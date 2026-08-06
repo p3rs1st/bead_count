@@ -175,6 +175,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
       "const hasLowStockReplenishment = lowStockReplenishTotal > 0;",
       "const lowStockReplenishmentAccessibilityLabel = isBusy\n    ? '填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '填入低库存补货到批量输入'\n      : '填入低库存补货到批量输入，无需补货';",
+      "const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment\n    ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'\n    : '当前没有需要填入批量输入的补货数量。';",
+      "accessibilityHint={lowStockBatchFillAccessibilityHint}",
       "const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';",
       "{dataLowStockFillActionText}",
       "await runBusy('生成补库存', async () =>",
@@ -205,6 +207,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "notify('已生成补库存记录', appendBatchReplacementNotice(",
       "const hasLowStockReplenishment = lowStockReplenishTotal > 0;",
       "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
+      "const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment\n    ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'\n    : '当前没有需要填入批量输入的补货数量。';",
+      "accessibilityHint={lowStockBatchFillAccessibilityHint}",
     ],
     reportEvidence: [
       {
@@ -230,6 +234,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
       "const accountLowStockFillAccessibilityLabel = isBusy\n        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`\n        : accountLowStock.replenish > 0\n          ? `${account.name} 从账号卡片填入低库存补货到批量输入`\n          : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;",
+      "const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment\n    ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'\n    : '当前没有需要填入批量输入的补货数量。';",
+      "accessibilityHint={lowStockBatchFillAccessibilityHint}",
       "isActiveAccount && accountLowStock.count",
       "{accountLowStockFillText}",
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",

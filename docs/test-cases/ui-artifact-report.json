@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-06T18:23:05.281Z",
+  "generatedAt": "2026-08-06T18:34:19.776Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "52136e18d269332c760daa1a7de4575e50a6360c7d3b8cf6e91b5edc159f6003"
+      "sha256": "0e8cd30caf078cbbd06f64764b8042af28de8768ce329c6e21fccfac329b8c2f"
     },
     {
       "file": "App.tsx",
-      "sha256": "f8d113da2b991046748a3fd0e9e11cc85ffeb0684eb76053dded7897d9d859c1"
+      "sha256": "aefac60ad17201cda8da13d7742e8aaa8c872fee477f9eee68168f8979081b59"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -1468,7 +1468,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "fractional low stock replenishment target shows default-value hint",
-        "sourceCheckCount": 24,
+        "sourceCheckCount": 26,
         "reportCount": 2
       },
       {
@@ -1479,7 +1479,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
-        "sourceCheckCount": 31,
+        "sourceCheckCount": 35,
         "reportCount": 2
       },
       {
@@ -1490,7 +1490,7 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "account list shows target-reached low-stock accounts without zero replenishment copy",
-        "sourceCheckCount": 11,
+        "sourceCheckCount": 13,
         "reportCount": 2
       },
       {

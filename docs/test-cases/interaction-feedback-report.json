@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T18:23:07.055Z",
+  "generatedAt": "2026-08-06T18:34:21.528Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6e0af4d53cc0bb19b631a988622e5ca26eca210e7195902606d68d1ad416d41f"
+      "sha256": "8e5a5ef0bd5f67e065b8f6b81b4db34ce2a55f482d259130ec3504f1300019b8"
     },
     {
       "file": "App.tsx",
-      "sha256": "f8d113da2b991046748a3fd0e9e11cc85ffeb0684eb76053dded7897d9d859c1"
+      "sha256": "aefac60ad17201cda8da13d7742e8aaa8c872fee477f9eee68168f8979081b59"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1147,
+    "sourceCheckCount": 1159,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 216,
+      "sourceCheckCount": 222,
       "reportEvidence": [
         {
           "reports": [
@@ -690,7 +690,7 @@
     {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
-      "sourceCheckCount": 12,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [
@@ -710,7 +710,7 @@
     {
       "id": "data-overview-low-stock-fill",
       "label": "从数据概览填入低库存补货到批量输入",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -739,7 +739,7 @@
     {
       "id": "account-card-low-stock-fill",
       "label": "从账号卡片填入低库存补货到批量输入",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
