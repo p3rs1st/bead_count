@@ -1092,7 +1092,9 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setBatchCodes('');\n        setBatchDelta('');" },
       { file: "App.tsx", snippet: "notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');" },
       { file: "App.tsx", snippet: "detail ? `请填写 MARD 或 COCO，并填写非 0 整数数量。${detail}` : '请填写 MARD 或 COCO，并填写非 0 整数数量。'" },
-      { file: "App.tsx", snippet: "const totalInventoryBeads = (inventory: AccountData['inventory']) =>" },
+      { file: "App.tsx", snippet: "const totalInventoryBeadsResponsive = async (inventory: AccountData['inventory']) =>" },
+      { file: "App.tsx", snippet: "const previousTotal = await totalInventoryBeadsResponsive(currentData.inventory);" },
+      { file: "App.tsx", snippet: "const nextTotal = await totalInventoryBeadsResponsive(nextInventory);" },
       { file: "App.tsx", snippet: "const formatSignedCount = (value: number) =>" },
       { file: "App.tsx", snippet: "const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) =>" },
       { file: "App.tsx", snippet: "const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);" },
@@ -1980,6 +1982,14 @@ assert(
 assert(
   !appSource.includes("const preview = buildBatchPreview(batchCodes, batchDelta);\n    const invalidSharedAmountDetail"),
   "batch inventory apply must parse large input inside the save-inventory busy state",
+);
+assert(
+  !appSource.includes("previousTotal = totalInventoryBeads(data.inventory);"),
+  "inventory save completion totals must use the responsive inventory total helper",
+);
+assert(
+  !appSource.includes("nextTotal = totalInventoryBeads(nextInventory);"),
+  "inventory save completion totals must use the responsive inventory total helper",
 );
 
 const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {

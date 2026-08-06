@@ -2955,18 +2955,14 @@ function AppContent() {
       );
       return;
     }
-    let previousTotal = 0;
-    let nextTotal = 0;
     const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
     const nextInventory = await applyDeltasResponsive(currentData.inventory, deltas);
-    await updateActiveData((data) => {
-      previousTotal = totalInventoryBeads(data.inventory);
-      nextTotal = totalInventoryBeads(nextInventory);
-      return {
-        ...data,
-        inventory: nextInventory,
-      };
-    });
+    const previousTotal = await totalInventoryBeadsResponsive(currentData.inventory);
+    const nextTotal = await totalInventoryBeadsResponsive(nextInventory);
+    await updateActiveData((data) => ({
+      ...data,
+      inventory: nextInventory,
+    }));
     const totalDelta = nextTotal - previousTotal;
     const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);
     notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
