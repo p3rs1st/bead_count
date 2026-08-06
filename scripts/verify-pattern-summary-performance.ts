@@ -414,7 +414,7 @@ assertIncludes(appSource, "const previewRows: BeadDelta[] = [];", "windowed dedu
 assertIncludes(appSource, "const insertIndex = previewRows.findIndex((item) => compareInventoryByMard(delta, item) < 0);", "windowed deducted summary rows");
 assertIncludes(appSource, "if (previewRows.length > 2)", "windowed deducted summary rows");
 assertIncludes(appSource, "const topRows = previewRows.map((delta) =>", "windowed deducted summary rows");
-assertIncludes(appSource, "deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),", "memoized pattern card rows");
+assertIncludes(appSource, "deductedSummaryText: canRollback ? describeDeductedDeltas(pattern.deductedDeltas) : '',", "memoized pattern card rows");
 assertIncludes(appSource, "const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}", "memoized pattern card rows");
 assertIncludes(appSource, "const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage", "memoized pattern card rows");
 assertIncludes(appSource, "statusMetaText,", "memoized pattern card rows");

@@ -1625,7 +1625,7 @@ const busyProtectedActionCoverage = [
       "const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);",
       "const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}",
       "const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage",
-      "deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),",
+      "deductedSummaryText: canRollback ? describeDeductedDeltas(pattern.deductedDeltas) : '',",
       "statusMetaText,",
       "stockStatusText,",
       "{visiblePatternCards.map(({",

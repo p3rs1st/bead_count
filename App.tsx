@@ -2248,7 +2248,7 @@ function AppContent() {
         isRollbackDisabled: !canRollback || isBusy,
         isPatternExportDisabled: !canInspect || isBusy,
         isPatternDeleteDisabled: isBusy,
-        deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),
+        deductedSummaryText: canRollback ? describeDeductedDeltas(pattern.deductedDeltas) : '',
         patternSearchMatchText,
         statusMetaText,
         stockStatusText,
