@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T23:09:28.967Z",
+  "generatedAt": "2026-08-06T23:20:07.628Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,421 +8,421 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "c3fb8e8abf2ee88bf374063c2b8384bc9d19dd6b4edb6d9ad63b3af560730e1a"
+      "sha256": "cede264190241719fd83191a85d365aa7fc16dc962a64f3511a5f614884d1181"
     }
   ],
   "checkedControlCount": 69,
   "checkedControls": [
     {
-      "line": 4538,
+      "line": 4542,
       "label": "noticeCloseAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4617,
+      "line": 4623,
       "label": "singleApplyAccessibilityLabel",
       "disabledCondition": "isSingleEditActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 4638,
+      "line": 4644,
       "label": "singleClearAccessibilityLabel",
       "disabledCondition": "isSingleEditActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 4733,
+      "line": 4741,
       "label": "queryEditAccessibilityLabel",
       "disabledCondition": "isQueryEditDisabled",
       "kind": "complex"
     },
     {
-      "line": 4755,
+      "line": 4763,
       "label": "queryReplenishAccessibilityLabel",
       "disabledCondition": "isQueryReplenishDisabled",
       "kind": "complex"
     },
     {
-      "line": 4777,
+      "line": 4785,
       "label": "queryPatternDemandFillAccessibilityLabel",
       "disabledCondition": "isQueryPatternDemandFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 4799,
+      "line": 4807,
       "label": "queryClearAccessibilityLabel",
       "disabledCondition": "isQueryClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 4872,
+      "line": 4880,
       "label": "collectionFillAccessibilityLabel(collection.label)",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 4988,
+      "line": 4996,
       "label": "batchApplyAccessibilityLabel",
       "disabledCondition": "isBatchActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 5009,
+      "line": 5017,
       "label": "batchResetAccessibilityLabel",
       "disabledCondition": "isBatchActionDisabled",
       "kind": "complex"
     },
     {
-      "line": 5032,
+      "line": 5040,
       "label": "excelImportAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5093,
+      "line": 5101,
       "label": "lowStockTargetResetAccessibilityLabel",
       "disabledCondition": "isLowStockTargetResetDisabled",
       "kind": "complex"
     },
     {
-      "line": 5145,
+      "line": 5153,
       "label": "lowStockReplenishmentAccessibilityLabel",
       "disabledCondition": "isLowStockReplenishmentDisabled",
       "kind": "complex"
     },
     {
-      "line": 5188,
+      "line": 5196,
       "label": "filter.accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5233,
+      "line": 5241,
       "label": "inventorySearchClearAccessibilityLabel",
       "disabledCondition": "isInventorySearchClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 5268,
+      "line": 5276,
       "label": "inventoryListViewResetAccessibilityLabel",
       "disabledCondition": "isInventoryListViewResetDisabled",
       "kind": "complex"
     },
     {
-      "line": 5296,
+      "line": 5304,
       "label": "accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5344,
+      "line": 5352,
       "label": "showMoreInventoryBusyAccessibilityLabel",
       "disabledCondition": "isShowMoreInventoryDisabled",
       "kind": "complex"
     },
     {
-      "line": 5368,
+      "line": 5376,
       "label": "collapseInventoryBusyAccessibilityLabel",
       "disabledCondition": "isCollapseInventoryDisabled",
       "kind": "complex"
     },
     {
-      "line": 5429,
+      "line": 5437,
       "label": "patternNameClearAccessibilityLabel",
       "disabledCondition": "isPatternNameClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 5464,
+      "line": 5472,
       "label": "patternImportAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5522,
+      "line": 5530,
       "label": "filter.accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 5567,
+      "line": 5575,
       "label": "patternSearchClearAccessibilityLabel",
       "disabledCondition": "isPatternSearchClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 5602,
+      "line": 5610,
       "label": "patternListViewResetAccessibilityLabel",
       "disabledCondition": "isPatternListViewResetDisabled",
       "kind": "complex"
     },
     {
-      "line": 5627,
+      "line": 5635,
       "label": "filteredPatternShortageFillAccessibilityLabel",
       "disabledCondition": "isFilteredPatternShortageFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 5782,
+      "line": 5790,
       "label": "patternInspectAccessibilityLabel",
       "disabledCondition": "isInspectDisabled",
       "kind": "complex"
     },
     {
-      "line": 5805,
+      "line": 5813,
       "label": "patternZoomAccessibilityLabel",
       "disabledCondition": "isZoomDisabled",
       "kind": "complex"
     },
     {
-      "line": 5828,
+      "line": 5836,
       "label": "patternRerunAccessibilityLabel",
       "disabledCondition": "isRerunRecognitionDisabled",
       "kind": "complex"
     },
     {
-      "line": 5851,
+      "line": 5859,
       "label": "patternDeductAccessibilityLabel",
       "disabledCondition": "isDeductDisabled",
       "kind": "complex"
     },
     {
-      "line": 5874,
+      "line": 5882,
       "label": "patternRollbackAccessibilityLabel",
       "disabledCondition": "isRollbackDisabled",
       "kind": "complex"
     },
     {
-      "line": 5897,
+      "line": 5905,
       "label": "patternExportAccessibilityLabel",
       "disabledCondition": "isPatternExportDisabled",
       "kind": "complex"
     },
     {
-      "line": 5920,
+      "line": 5928,
       "label": "patternDeleteAccessibilityLabel",
       "disabledCondition": "isPatternDeleteDisabled",
       "kind": "complex"
     },
     {
-      "line": 5954,
+      "line": 5962,
       "label": "showMorePatternsBusyAccessibilityLabel",
       "disabledCondition": "isShowMorePatternsDisabled",
       "kind": "complex"
     },
     {
-      "line": 5978,
+      "line": 5986,
       "label": "collapsePatternsBusyAccessibilityLabel",
       "disabledCondition": "isCollapsePatternsDisabled",
       "kind": "complex"
     },
     {
-      "line": 6061,
+      "line": 6069,
       "label": "dataLowStockFillAccessibilityLabel",
       "disabledCondition": "isDataLowStockFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 6113,
+      "line": 6121,
       "label": "inventoryExportAccessibilityLabel",
       "disabledCondition": "isInventoryExportDisabled",
       "kind": "busy-only"
     },
     {
-      "line": 6135,
+      "line": 6143,
       "label": "backupExportAccessibilityLabel",
       "disabledCondition": "isBackupExportDisabled",
       "kind": "busy-only"
     },
     {
-      "line": 6157,
+      "line": 6165,
       "label": "backupImportAccessibilityLabel",
       "disabledCondition": "isBackupImportDisabled",
       "kind": "busy-only"
     },
     {
-      "line": 6206,
+      "line": 6214,
       "label": "accountSearchClearAccessibilityLabel",
       "disabledCondition": "isAccountSearchClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 6239,
+      "line": 6247,
       "label": "accountSearchRestoreAccessibilityLabel",
       "disabledCondition": "isAccountSearchRestoreDisabled",
       "kind": "complex"
     },
     {
-      "line": 6336,
+      "line": 6344,
       "label": "renameClearAccessibilityLabel",
       "disabledCondition": "isRenameClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 6360,
+      "line": 6368,
       "label": "renameCancelAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6382,
+      "line": 6390,
       "label": "renameSaveAccessibilityLabel",
       "disabledCondition": "isRenameSaveDisabled",
       "kind": "complex"
     },
     {
-      "line": 6408,
+      "line": 6416,
       "label": "accountMainAccessibilityLabel",
       "disabledCondition": "isAccountMainDisabled",
       "kind": "complex"
     },
     {
-      "line": 6478,
+      "line": 6486,
       "label": "accountLowStockFillAccessibilityLabel",
       "disabledCondition": "isAccountLowStockFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 6501,
+      "line": 6509,
       "label": "accountRenameAccessibilityLabel",
       "disabledCondition": "isAccountRenameDisabled",
       "kind": "complex"
     },
     {
-      "line": 6523,
+      "line": 6531,
       "label": "accountDeleteAccessibilityLabel",
       "disabledCondition": "isAccountDeleteDisabled",
       "kind": "complex"
     },
     {
-      "line": 6558,
+      "line": 6566,
       "label": "showMoreAccountsBusyAccessibilityLabel",
       "disabledCondition": "isShowMoreAccountsDisabled",
       "kind": "complex"
     },
     {
-      "line": 6582,
+      "line": 6590,
       "label": "collapseAccountsBusyAccessibilityLabel",
       "disabledCondition": "isCollapseAccountsDisabled",
       "kind": "complex"
     },
     {
-      "line": 6635,
+      "line": 6643,
       "label": "accountNameClearAccessibilityLabel",
       "disabledCondition": "isAccountNameClearDisabled",
       "kind": "complex"
     },
     {
-      "line": 6658,
+      "line": 6666,
       "label": "accountCreateAccessibilityLabel",
       "disabledCondition": "isAccountCreateDisabled",
       "kind": "complex"
     },
     {
-      "line": 6686,
+      "line": 6694,
       "label": "item.accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6730,
+      "line": 6738,
       "label": "selectedPatternCloseAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6795,
+      "line": 6803,
       "label": "selectedPatternShortageFillAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6831,
+      "line": 6839,
       "label": "selectedPatternZoomAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6873,
+      "line": 6881,
       "label": "isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 6905,
+      "line": 6913,
       "label": "showMorePatternDetailBusyAccessibilityLabel",
       "disabledCondition": "isShowMorePatternDetailRowsDisabled",
       "kind": "complex"
     },
     {
-      "line": 6933,
+      "line": 6941,
       "label": "collapsePatternDetailBusyAccessibilityLabel",
       "disabledCondition": "isCollapsePatternDetailRowsDisabled",
       "kind": "complex"
     },
     {
-      "line": 7024,
+      "line": 7032,
       "label": "patternActionCancelAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 7048,
+      "line": 7056,
       "label": "patternShortageFillAccessibilityLabel",
       "disabledCondition": "isPatternShortageFillDisabled",
       "kind": "complex"
     },
     {
-      "line": 7072,
+      "line": 7080,
       "label": "patternDeductConfirmAccessibilityLabel",
       "disabledCondition": "isPatternDeductConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 7096,
+      "line": 7104,
       "label": "patternForceDeductAccessibilityLabel",
       "disabledCondition": "isPatternForceDeductDisabled",
       "kind": "complex"
     },
     {
-      "line": 7141,
+      "line": 7149,
       "label": "patternRollbackCancelAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 7163,
+      "line": 7171,
       "label": "patternRollbackConfirmAccessibilityLabel",
       "disabledCondition": "isPatternRollbackConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 7206,
+      "line": 7214,
       "label": "patternDeleteCancelAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 7228,
+      "line": 7236,
       "label": "patternDeleteConfirmAccessibilityLabel",
       "disabledCondition": "isPatternDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 7271,
+      "line": 7279,
       "label": "accountDeleteCancelAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
     },
     {
-      "line": 7293,
+      "line": 7301,
       "label": "accountDeleteConfirmAccessibilityLabel",
       "disabledCondition": "isAccountDeleteConfirmDisabled",
       "kind": "complex"
     },
     {
-      "line": 7336,
+      "line": 7344,
       "label": "zoomedPatternCloseAccessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"
@@ -435,7 +435,7 @@
   },
   "dynamicTextColorExceptions": [
     {
-      "line": 5296,
+      "line": 5304,
       "label": "accessibilityLabel",
       "disabledCondition": "isBusy",
       "kind": "busy-only"

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T23:14:54.157Z",
+  "generatedAt": "2026-08-06T23:25:40.434Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "24002b2b1bbf44315b24f971a36058fe65af44cf21a98a9964e426733d954634"
+      "sha256": "6c04c07bc148072d7ae6def3371229042c85f0ccad867f2a24d54cc94406bc4c"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "1407cefcc4cc6870a9b4ded5f01e9ed779101172da9c433be10f3965df5cb497"
+      "sha256": "5b56826ff01e23a1fe282532ba86525804e120affe46af6189f7fce95ab5313a"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "d2668b941f8653e9045e32915042b5bc8eaaf313d200d3286786b994986fdf6a"
+      "sha256": "1e940c910f076d2ea3329bddfcf7af99cfd24af0f3b8ee19988c73815620121f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d9e728b955b27bac21d47d3c2cc362dca8132b52d146140b392a6bcb1bcedac1"
+      "sha256": "32200813d463972b60aa1f77c8b52e933c07a179aecf4247c4486dd1cf0e78bc"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "c4d65d006f928c904e20edd75f12ff8ed26a3542174fc1095d8ee6aa82b9e99e"
+      "sha256": "3abf4647bcd0c8673c5c64dc56df04c232b2e56b555734f05c7198bd1ddf6991"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "e7ed2a30f3ec013e713ab9a2e625835d32a9ecc3aa5360103d94319009bf9db9"
+      "sha256": "1ef54b772783d8d3e02a4d5205b01325abb86340da7bc90209111831d25f2b83"
     }
   ],
   "automatedNativeReady": false,
@@ -737,7 +737,7 @@
   "staleAppSourceRecapture": {
     "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
-    "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+    "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
     "caseCount": 8,
     "staleEvidenceCount": 38,
     "completionEvidence": false,
@@ -767,7 +767,7 @@
         "id": "native-pattern-generated-grid",
         "category": "native-pattern-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -785,7 +785,7 @@
         "id": "native-pattern-downloaded-webp",
         "category": "native-pattern-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -803,7 +803,7 @@
         "id": "native-excel-import",
         "category": "native-inventory-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -823,7 +823,7 @@
         "id": "native-backup-import",
         "category": "native-backup",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 10,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -848,7 +848,7 @@
         "id": "native-export-share-sheets",
         "category": "native-export",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -868,7 +868,7 @@
         "id": "native-runtime-responsiveness",
         "category": "native-responsiveness",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -887,7 +887,7 @@
         "id": "native-zoom-gesture",
         "category": "native-gesture",
         "readyForResultEntry": "missing_evidence_files",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [
@@ -906,7 +906,7 @@
         "id": "human-visual-review",
         "category": "manual-visual-review",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "5adb0bff2736b44c7801b349f1aed8cf4c606152637de45764e29db38b543303",
+        "currentFingerprint": "fb4dee141de126b1cc2bda5ccfd0f0cf665c86e9f00ee7f5cf969d96da2af21e",
         "staleEvidenceCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidencePaths": [

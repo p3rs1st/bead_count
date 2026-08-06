@@ -70,6 +70,12 @@ type InventoryEditInputHints = {
   hint: string;
 };
 
+type ColorCodeInputHints = {
+  inventoryEditInputLabels: string[];
+  queryInputLabels: string[];
+  queryHint: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -93,10 +99,13 @@ const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色
 const expectedCodeOnlySearchInputLabels = ["搜索库存色号"] as const;
 const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜索账号、库存或图纸"] as const;
 const expectedInventoryEditInputHintLabels = ["单色增删数量", "批量增删颜色列表", "批量同增删数量"] as const;
+const expectedColorCodeInventoryEditInputHintLabels = ["单色 MARD 色号", "单色 COCO 色号"] as const;
+const expectedColorCodeQueryInputHintLabels = ["查询 MARD 色号", "查询 COCO 色号"] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
 const expectedPlaceholderColor = "#7A8794";
 const expectedInventoryEditInputHint = "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。";
+const expectedColorQueryInputHint = "输入内容只会查询当前库存和图纸需求，不会修改库存数量。";
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -222,10 +231,20 @@ assert.equal(
   expectedColorCodeInputCount,
   "ColorCodeInput busy-disabled call count changed unexpectedly",
 );
-assert(appSource.includes("function ColorCodeInput({ label, codeKind, accessibilityLabel, value, options, focused, disabled = false"), "ColorCodeInput must keep an explicit disabled prop default");
+assert(appSource.includes("accessibilityHint?: string;"), "ColorCodeInput must accept an optional accessibility hint");
+assert(appSource.includes("function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint, value, options, focused, disabled = false"), "ColorCodeInput must keep an explicit disabled prop default and hint prop");
 assert(appSource.includes("style={[styles.input, disabled && styles.disabledInput]}"), "ColorCodeInput main input must use disabledInput style");
 assert(appSource.includes("style={[styles.dropdownInput, disabled && styles.disabledInput]}"), "ColorCodeInput dropdown input must use disabledInput style");
 assert(appSource.includes("editable={!disabled}"), "ColorCodeInput inputs must become non-editable when disabled");
+const colorCodeInputFunctionSource = appSource.slice(
+  appSource.indexOf("function ColorCodeInput("),
+  appSource.indexOf("function ZoomableImage("),
+);
+assert.equal(
+  (colorCodeInputFunctionSource.match(/accessibilityHint=\{accessibilityHint\}/gu) ?? []).length,
+  2,
+  "ColorCodeInput main and dropdown inputs must expose the forwarded accessibility hint",
+);
 assert(appSource.includes("accessibilityState={{ disabled: disabled, busy: disabled }}"), "ColorCodeInput inputs must expose disabled accessibility state");
 assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCodeInput must suppress focus-open behavior while disabled");
 assert(appSource.includes("const isSuggestionOpen = focused && !disabled;"), "ColorCodeInput dropdown must reuse one focused-and-enabled state");
@@ -246,6 +265,7 @@ assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbe
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
 assert(appSource.includes(`const inputPlaceholderColor = '${expectedPlaceholderColor}';`), "TextInputs must share a readable placeholder color token");
 assert(appSource.includes(`const inventoryEditInputAccessibilityHint = '${expectedInventoryEditInputHint}';`), "inventory edit inputs must share a non-mutating preview accessibility hint");
+assert(appSource.includes(`const colorQueryInputAccessibilityHint = '${expectedColorQueryInputHint}';`), "color query inputs must share a non-mutating query accessibility hint");
 assert(appSource.includes("  Keyboard,\n  Modal,"), "search inputs must import Keyboard so search submit can dismiss the keyboard");
 assert.equal(
   (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
@@ -336,6 +356,22 @@ for (const label of expectedInventoryEditInputHintLabels) {
     `${label} must explain that typing only updates the preview until apply`,
   );
 }
+for (const label of expectedColorCodeInventoryEditInputHintLabels) {
+  const editInputBlock = colorCodeInputBlocks.find(({ block }) => block.includes(`accessibilityLabel="${label}"`))?.block;
+  assert(editInputBlock, `missing ColorCodeInput with accessibilityLabel="${label}"`);
+  assert(
+    editInputBlock.includes("accessibilityHint={inventoryEditInputAccessibilityHint}"),
+    `${label} must explain that selecting a color only updates the preview until apply`,
+  );
+}
+for (const label of expectedColorCodeQueryInputHintLabels) {
+  const queryInputBlock = colorCodeInputBlocks.find(({ block }) => block.includes(`accessibilityLabel="${label}"`))?.block;
+  assert(queryInputBlock, `missing ColorCodeInput with accessibilityLabel="${label}"`);
+  assert(
+    queryInputBlock.includes("accessibilityHint={colorQueryInputAccessibilityHint}"),
+    `${label} must explain that querying does not modify inventory`,
+  );
+}
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
@@ -381,6 +417,11 @@ const inventoryEditInputHints: InventoryEditInputHints = {
   inputLabels: [...expectedInventoryEditInputHintLabels],
   hint: expectedInventoryEditInputHint,
 };
+const colorCodeInputHints: ColorCodeInputHints = {
+  inventoryEditInputLabels: [...expectedColorCodeInventoryEditInputHintLabels],
+  queryInputLabels: [...expectedColorCodeQueryInputHintLabels],
+  queryHint: expectedColorQueryInputHint,
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -418,6 +459,7 @@ const report = {
   placeholderErgonomics,
   passiveDoneDismiss,
   inventoryEditInputHints,
+  colorCodeInputHints,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -441,6 +483,7 @@ const report = {
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
     "inventory edit inputs explain that typing updates previews and does not save until apply",
+    "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

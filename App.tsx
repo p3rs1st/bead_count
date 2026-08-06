@@ -1620,6 +1620,7 @@ type ColorCodeInputProps = {
   label: 'mard' | 'coco';
   codeKind: 'mard' | 'coco';
   accessibilityLabel: string;
+  accessibilityHint?: string;
   value: string;
   options: Array<{ value: string; searchValue: string }>;
   focused: boolean;
@@ -1629,7 +1630,7 @@ type ColorCodeInputProps = {
   onBlur: () => void;
 };
 
-function ColorCodeInput({ label, codeKind, accessibilityLabel, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
+function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
   const isSuggestionOpen = focused && !disabled;
   const suggestions = isSuggestionOpen
     ? (() => {
@@ -1654,6 +1655,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, value, options, f
         onChangeText={onChangeText}
         editable={!disabled}
         accessibilityLabel={accessibilityLabel}
+        accessibilityHint={accessibilityHint}
         accessibilityState={{ disabled: disabled, busy: disabled }}
         onFocus={disabled ? undefined : onFocus}
         onBlur={onBlur}
@@ -1676,6 +1678,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, value, options, f
             onChangeText={onChangeText}
             editable={!disabled}
             accessibilityLabel={`${accessibilityLabel}搜索`}
+            accessibilityHint={accessibilityHint}
             accessibilityState={{ disabled: disabled, busy: disabled }}
             autoCorrect={false}
             autoCapitalize="characters"
@@ -2001,6 +2004,7 @@ function AppContent() {
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改已保存库存。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
+  const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -4576,6 +4580,7 @@ function AppContent() {
                 label="mard"
                 codeKind="mard"
                 accessibilityLabel="单色 MARD 色号"
+                accessibilityHint={inventoryEditInputAccessibilityHint}
                 value={singleMard}
                 options={mardOptions}
                 focused={focusedColorField === 'mard'}
@@ -4588,6 +4593,7 @@ function AppContent() {
                 label="coco"
                 codeKind="coco"
                 accessibilityLabel="单色 COCO 色号"
+                accessibilityHint={inventoryEditInputAccessibilityHint}
                 value={singleCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'coco'}
@@ -4680,6 +4686,7 @@ function AppContent() {
                 label="mard"
                 codeKind="mard"
                 accessibilityLabel="查询 MARD 色号"
+                accessibilityHint={colorQueryInputAccessibilityHint}
                 value={queryMard}
                 options={mardOptions}
                 focused={focusedColorField === 'queryMard'}
@@ -4692,6 +4699,7 @@ function AppContent() {
                 label="coco"
                 codeKind="coco"
                 accessibilityLabel="查询 COCO 色号"
+                accessibilityHint={colorQueryInputAccessibilityHint}
                 value={queryCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'queryCoco'}

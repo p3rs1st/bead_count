@@ -1185,6 +1185,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
   "inventory edit inputs explain that typing updates previews and does not save until apply",
+  "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -5155,6 +5156,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
   inventoryEditInputHints: {
     inputLabels: string[];
     hint: string;
+  };
+  colorCodeInputHints: {
+    inventoryEditInputLabels: string[];
+    queryInputLabels: string[];
+    queryHint: string;
   };
   assertions: string[];
   limitation: string;
@@ -9649,6 +9655,15 @@ assert.deepEqual(
     hint: "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。",
   },
   "TextInput disabled-state consistency report must pin non-mutating inventory edit input hints",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.colorCodeInputHints,
+  {
+    inventoryEditInputLabels: ["单色 MARD 色号", "单色 COCO 色号"],
+    queryInputLabels: ["查询 MARD 色号", "查询 COCO 色号"],
+    queryHint: "输入内容只会查询当前库存和图纸需求，不会修改库存数量。",
+  },
+  "TextInput disabled-state consistency report must pin ColorCodeInput hint semantics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
@@ -28252,6 +28267,7 @@ const report = {
       placeholderErgonomics: textInputDisabledConsistencyReport.placeholderErgonomics,
       passiveDoneDismiss: textInputDisabledConsistencyReport.passiveDoneDismiss,
       inventoryEditInputHints: textInputDisabledConsistencyReport.inventoryEditInputHints,
+      colorCodeInputHints: textInputDisabledConsistencyReport.colorCodeInputHints,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },
