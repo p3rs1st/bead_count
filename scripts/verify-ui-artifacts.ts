@@ -7,6 +7,7 @@ type Report = {
   project?: string;
   checked?: string[];
   consoleErrors?: string[];
+  consoleWarnings?: string[];
   dialogMessages?: string[];
   issues?: unknown[];
 };
@@ -751,7 +752,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "visible interactive touch target sizes",
     "interactive element overlap",
     "visible text contrast against rendered backgrounds",
-    "console errors during layout audit",
+    "console errors and warnings during layout audit",
   ],
 };
 
@@ -3052,6 +3053,9 @@ const validateReport = (filePath: string, expectedProject: string, expectedKind:
   if (report.consoleErrors) {
     assert.deepEqual(report.consoleErrors, [], `${filePath} has console errors`);
   }
+  if (report.consoleWarnings) {
+    assert.deepEqual(report.consoleWarnings, [], `${filePath} has console warnings`);
+  }
   if (report.dialogMessages) {
     assert.deepEqual(report.dialogMessages, [], `${filePath} has unexpected dialogs`);
   }
@@ -3061,6 +3065,7 @@ const validateReport = (filePath: string, expectedProject: string, expectedKind:
   return {
     checkedCount: report.checked.length,
     hasConsoleErrorsField: Array.isArray(report.consoleErrors),
+    hasConsoleWarningsField: Array.isArray(report.consoleWarnings),
     hasDialogMessagesField: Array.isArray(report.dialogMessages),
     hasIssuesField: Array.isArray(report.issues),
   };
@@ -3179,6 +3184,7 @@ const summary = {
     kind: string;
     checkedCount: number;
     hasConsoleErrorsField: boolean;
+    hasConsoleWarningsField: boolean;
     hasDialogMessagesField: boolean;
     hasIssuesField: boolean;
   }>,
@@ -3255,7 +3261,7 @@ const summary = {
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
     "all expected JSON reports exist and contain the exact required checked coverage lists",
-    "reports with consoleErrors have no errors",
+    "reports with console diagnostics have no errors or warnings",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",

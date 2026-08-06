@@ -65,6 +65,23 @@ const realWebpPatternMetadata = JSON.parse(readFileSync(REAL_WEBP_PATTERN_METADA
   };
 };
 
+const collectConsoleDiagnostics = (page: Page) => {
+  const consoleErrors: string[] = [];
+  const consoleWarnings: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+    }
+    if (message.type() === "warning") {
+      consoleWarnings.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    consoleErrors.push(error.message);
+  });
+  return { consoleErrors, consoleWarnings };
+};
+
 const seededState = {
   activeAccountId: "acct_a",
   accounts: [
@@ -1001,15 +1018,7 @@ test.beforeAll(async () => {
 
 test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
   await seedPageState(page, seededState);
-  const consoleErrors: string[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error") {
-      consoleErrors.push(message.text());
-    }
-  });
-  page.on("pageerror", (error) => {
-    consoleErrors.push(error.message);
-  });
+  const { consoleErrors, consoleWarnings } = collectConsoleDiagnostics(page);
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
@@ -1271,6 +1280,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "account switch resets inventory filter to all",
       ],
       consoleErrors,
+      consoleWarnings,
       downloadContent: {
         inventoryWorkbook: {
           fileName: inventoryDownload.suggestedFilename(),
@@ -1296,6 +1306,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
     }, null, 2)}\n`,
   );
   expect(consoleErrors).toEqual([]);
+  expect(consoleWarnings).toEqual([]);
 });
 
 test("long inventory and pattern lists render in expandable windows", async ({ page }) => {
@@ -4217,16 +4228,8 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
 
 test("key screens pass automated layout quality checks", async ({ page }, testInfo) => {
   await seedPageState(page, patternActionState);
-  const consoleErrors: string[] = [];
+  const { consoleErrors, consoleWarnings } = collectConsoleDiagnostics(page);
   const issues: LayoutAuditIssue[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error") {
-      consoleErrors.push(message.text());
-    }
-  });
-  page.on("pageerror", (error) => {
-    consoleErrors.push(error.message);
-  });
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
@@ -4273,9 +4276,10 @@ test("key screens pass automated layout quality checks", async ({ page }, testIn
       "visible interactive touch target sizes",
       "interactive element overlap",
       "visible text contrast against rendered backgrounds",
-      "console errors during layout audit",
+      "console errors and warnings during layout audit",
     ],
     consoleErrors,
+    consoleWarnings,
     issues,
   };
   writeFileSync(
@@ -4283,6 +4287,7 @@ test("key screens pass automated layout quality checks", async ({ page }, testIn
     `${JSON.stringify(report, null, 2)}\n`,
   );
   expect(consoleErrors).toEqual([]);
+  expect(consoleWarnings).toEqual([]);
   expect(issues).toEqual([]);
 });
 

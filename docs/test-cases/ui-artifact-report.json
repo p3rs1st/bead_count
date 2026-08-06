@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T07:58:05.785Z",
+  "generatedAt": "2026-08-06T08:15:18.386Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "70f37f117489c6cb184def5d979b905ff646cb909dc20796e9a7d023c3f6bcb4"
+      "sha256": "ccbf9b0eca49f9ac66bb6ac2327d6d3adcf59ab2f34cfc290771d9f7bfd10aef"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6880f9d0fea1e2d12f7704770b1978acc0e9e498ac4ee9e43a1979778a8c5c65"
+      "sha256": "7d62d565315a6391ef2e41f1ffea6de75778d818eca66ae05372ea7fd2b046d0"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33670,
+      "bytes": 32817,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 34144,
+      "bytes": 33289,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35343,
+      "bytes": 35863,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 32263,
+      "bytes": 31756,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 36107,
+      "bytes": 36103,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 65081,
+      "bytes": 61984,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 85864,
+      "bytes": 82611,
       "width": 1081,
       "height": 1999
     },
@@ -199,6 +199,7 @@
       "kind": "report",
       "checkedCount": 47,
       "hasConsoleErrorsField": true,
+      "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
     },
@@ -208,6 +209,7 @@
       "kind": "direct-actions-report",
       "checkedCount": 151,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -217,6 +219,7 @@
       "kind": "account-management-report",
       "checkedCount": 67,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -226,6 +229,7 @@
       "kind": "excel-import-report",
       "checkedCount": 16,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -235,6 +239,7 @@
       "kind": "pattern-actions-report",
       "checkedCount": 140,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -244,6 +249,7 @@
       "kind": "pattern-import-report",
       "checkedCount": 24,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -253,6 +259,7 @@
       "kind": "pattern-rerun-report",
       "checkedCount": 14,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -262,6 +269,7 @@
       "kind": "failed-pattern-rerun-report",
       "checkedCount": 13,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -271,6 +279,7 @@
       "kind": "empty-success-pattern-report",
       "checkedCount": 7,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
     },
@@ -280,6 +289,7 @@
       "kind": "real-pattern-import-report",
       "checkedCount": 11,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -289,6 +299,7 @@
       "kind": "backup-import-report",
       "checkedCount": 30,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -298,6 +309,7 @@
       "kind": "busy-interactions-report",
       "checkedCount": 89,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -307,6 +319,7 @@
       "kind": "persistence-report",
       "checkedCount": 12,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -316,6 +329,7 @@
       "kind": "layout-audit-report",
       "checkedCount": 10,
       "hasConsoleErrorsField": true,
+      "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": true
     },
@@ -325,6 +339,7 @@
       "kind": "report",
       "checkedCount": 47,
       "hasConsoleErrorsField": true,
+      "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
     },
@@ -334,6 +349,7 @@
       "kind": "direct-actions-report",
       "checkedCount": 151,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -343,6 +359,7 @@
       "kind": "account-management-report",
       "checkedCount": 67,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -352,6 +369,7 @@
       "kind": "excel-import-report",
       "checkedCount": 16,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -361,6 +379,7 @@
       "kind": "pattern-actions-report",
       "checkedCount": 140,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -370,6 +389,7 @@
       "kind": "pattern-import-report",
       "checkedCount": 24,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -379,6 +399,7 @@
       "kind": "pattern-rerun-report",
       "checkedCount": 14,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -388,6 +409,7 @@
       "kind": "failed-pattern-rerun-report",
       "checkedCount": 13,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -397,6 +419,7 @@
       "kind": "empty-success-pattern-report",
       "checkedCount": 7,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
     },
@@ -406,6 +429,7 @@
       "kind": "real-pattern-import-report",
       "checkedCount": 11,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -415,6 +439,7 @@
       "kind": "backup-import-report",
       "checkedCount": 30,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -424,6 +449,7 @@
       "kind": "busy-interactions-report",
       "checkedCount": 89,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -433,6 +459,7 @@
       "kind": "persistence-report",
       "checkedCount": 12,
       "hasConsoleErrorsField": false,
+      "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
     },
@@ -442,6 +469,7 @@
       "kind": "layout-audit-report",
       "checkedCount": 10,
       "hasConsoleErrorsField": true,
+      "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": true
     }
@@ -2048,7 +2076,7 @@
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
     "all expected JSON reports exist and contain the exact required checked coverage lists",
-    "reports with consoleErrors have no errors",
+    "reports with console diagnostics have no errors or warnings",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",

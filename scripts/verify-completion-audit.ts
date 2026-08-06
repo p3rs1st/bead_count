@@ -1034,7 +1034,7 @@ const expectedUiArtifactAssertions = [
   "all expected desktop and mobile screenshots exist",
   "all screenshots are valid non-empty PNG files",
   "all expected JSON reports exist and contain the exact required checked coverage lists",
-  "reports with consoleErrors have no errors",
+  "reports with console diagnostics have no errors or warnings",
   "reports with dialogMessages have no unexpected dialogs",
   "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
   "completion notice coverage is pinned for mutating and long-running Web UI actions",
