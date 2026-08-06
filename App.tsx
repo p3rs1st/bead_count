@@ -108,6 +108,26 @@ const patternDetailInitialVisibleCount = 24;
 const patternDetailVisibleBatchSize = 24;
 const accountListInitialVisibleCount = 12;
 const accountListVisibleBatchSize = 12;
+const dropdownPanelShadow =
+  Platform.OS === 'web'
+    ? { boxShadow: '0px 8px 14px rgba(0, 0, 0, 0.18)' }
+    : {
+        shadowColor: '#000000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.18,
+        shadowRadius: 14,
+        elevation: 10,
+      };
+const dialogPanelShadow =
+  Platform.OS === 'web'
+    ? { boxShadow: '0px 10px 18px rgba(0, 0, 0, 0.20)' }
+    : {
+        shadowColor: '#000000',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.2,
+        shadowRadius: 18,
+        elevation: 12,
+      };
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -7181,6 +7201,7 @@ const styles = StyleSheet.create({
     zIndex: 40,
   },
   dropdownPanel: {
+    ...dropdownPanelShadow,
     maxHeight: 420,
     marginTop: 6,
     borderRadius: 8,
@@ -7188,11 +7209,6 @@ const styles = StyleSheet.create({
     borderColor: '#B9C2CC',
     backgroundColor: '#FFFFFF',
     padding: 12,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.18,
-    shadowRadius: 14,
-    elevation: 10,
     zIndex: 41,
   },
   dropdownTitle: {
@@ -8041,17 +8057,13 @@ const styles = StyleSheet.create({
     padding: 18,
   },
   dialogPanel: {
+    ...dialogPanelShadow,
     gap: 12,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#B9C2CC',
     backgroundColor: '#FFFFFF',
     padding: 16,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.2,
-    shadowRadius: 18,
-    elevation: 12,
   },
   patternActionDialogPanel: {
     gap: 8,
