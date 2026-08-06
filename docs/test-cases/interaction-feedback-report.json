@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T18:58:47.657Z",
+  "generatedAt": "2026-08-06T19:10:59.631Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "73be1bbca32ae79051e2c40d7d001a2b1be8c0c03debe646a45854160c4f2cb9"
+      "sha256": "07440ba22bb35f3d7cafb97654f4397b219e6653e80d019b1c5605fe82c9b965"
     },
     {
       "file": "App.tsx",
-      "sha256": "04c5b206f4227856aa2bf9c9ee76e61dbae052af85f6212eb367f05dfc326dfc"
+      "sha256": "103efa72fc5432b0d8023ba5e24377ac47263017b167b935dda176f3e334be3d"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1196,
+    "sourceCheckCount": 1206,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -316,7 +316,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 49,
+      "sourceCheckCount": 53,
       "reportEvidence": [
         {
           "reports": [
@@ -453,7 +453,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 281,
+      "sourceCheckCount": 287,
       "reportEvidence": [
         {
           "reports": [

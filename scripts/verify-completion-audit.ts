@@ -3411,7 +3411,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 33,
+    sourceCheckCount: 35,
   },
   {
     id: "inventory-export",
@@ -3467,7 +3467,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 161,
+    sourceCheckCount: 165,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3800,7 +3800,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
     checkedItem: "pattern search result cards show the matched pattern name or color source",
-    sourceCheckCount: 13,
+    sourceCheckCount: 15,
     absentSourceCheckCount: 4,
     reportCount: 2,
   },
@@ -4351,7 +4351,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 49,
+    sourceCheckCount: 53,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -4365,7 +4365,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 281,
+    sourceCheckCount: 287,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 127,

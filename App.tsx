@@ -2721,6 +2721,8 @@ function AppContent() {
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
+  const patternNameClearAccessibilityHint = hasPatternNameInput ? inputClearAccessibilityHint : '当前没有可清空的图纸名称输入。';
+  const patternSearchClearAccessibilityHint = hasPatternSearch ? inputClearAccessibilityHint : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
     ? isBusy ? '处理中' : '补齐当前筛选缺口'
@@ -2788,11 +2790,13 @@ function AppContent() {
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
+  const accountSearchClearAccessibilityHint = hasAccountSearch ? inputClearAccessibilityHint : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
     ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号。`
     : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个。`;
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
+  const accountNameClearAccessibilityHint = hasAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的新账号名称输入。';
   const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy
@@ -5339,6 +5343,7 @@ function AppContent() {
                 disabled={isPatternNameClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={patternNameClearAccessibilityLabel}
+                accessibilityHint={patternNameClearAccessibilityHint}
                 accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}
                 onPress={clearPatternNameInput}
               >
@@ -5474,6 +5479,7 @@ function AppContent() {
                   disabled={isPatternSearchClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={patternSearchClearAccessibilityLabel}
+                  accessibilityHint={patternSearchClearAccessibilityHint}
                   accessibilityState={{ disabled: isPatternSearchClearDisabled, busy: isBusy }}
                   onPress={clearPatternSearch}
                 >
@@ -6096,6 +6102,7 @@ function AppContent() {
                 disabled={isAccountSearchClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={accountSearchClearAccessibilityLabel}
+                accessibilityHint={accountSearchClearAccessibilityHint}
                 accessibilityState={{ disabled: isAccountSearchClearDisabled, busy: isBusy }}
                 onPress={clearAccountSearch}
               >
@@ -6176,6 +6183,7 @@ function AppContent() {
               const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;
               const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
               const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
+              const renameClearAccessibilityHint = hasEditingAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的重命名账号名称输入。';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';
@@ -6218,6 +6226,7 @@ function AppContent() {
                           disabled={isRenameClearDisabled}
                           accessibilityRole="button"
                           accessibilityLabel={renameClearAccessibilityLabel}
+                          accessibilityHint={renameClearAccessibilityHint}
                           accessibilityState={{ disabled: isRenameClearDisabled, busy: isBusy }}
                           onPress={clearRenameAccountInput}
                         >
@@ -6510,6 +6519,7 @@ function AppContent() {
                 disabled={isAccountNameClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={accountNameClearAccessibilityLabel}
+                accessibilityHint={accountNameClearAccessibilityHint}
                 accessibilityState={{ disabled: isAccountNameClearDisabled, busy: isBusy }}
                 onPress={clearAccountNameInput}
               >
