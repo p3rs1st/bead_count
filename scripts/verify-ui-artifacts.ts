@@ -2531,7 +2531,11 @@ const accountSearchMatchCoverage = {
     "matches.push(`图纸 ${matchedPattern.name}`);",
     "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
     "const buildFilteredAccountRows = (",
+    "const rows: Array<{ account: AppState['accounts'][number]; searchMatchText: string }> = [];",
+    "for (const account of state.accounts) {",
     "const searchMatchText = hasSearch",
+    "rows.push({ account, searchMatchText });",
+    "return rows;",
     "const visibleAccountCards = useMemo(() => {",
     "searchMatchText,",
     "searchMatchText: accountSearchMatchText,",
@@ -2540,6 +2544,8 @@ const accountSearchMatchCoverage = {
   absentSourceChecks: [
     "searchTerm: string,\n  normalizedNameSearch: string,\n  normalizedMardSearch: string,\n  normalizedCocoSearch: string,\n) => {\n  if (!searchTerm.trim())",
     "buildFilteredAccountRows(\n      state,\n      accountSearchTerm,",
+    "return state.accounts\n    .map((account) => {",
+    ".filter((item): item is { account: AppState['accounts'][number]; searchMatchText: string } => Boolean(item));",
   ],
 } as const;
 

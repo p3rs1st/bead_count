@@ -933,24 +933,24 @@ const buildFilteredAccountRows = (
     return [];
   }
   const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);
-  return state.accounts
-    .map((account) => {
-      const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
-      const searchMatchText = hasSearch
-        ? describeAccountSearchMatch(
-          account.name,
-          accountData,
-          normalizedNameSearch,
-          normalizedMardSearch,
-          normalizedCocoSearch,
-        )
-        : '';
-      if (hasSearch && !searchMatchText) {
-        return null;
-      }
-      return { account, searchMatchText };
-    })
-    .filter((item): item is { account: AppState['accounts'][number]; searchMatchText: string } => Boolean(item));
+  const rows: Array<{ account: AppState['accounts'][number]; searchMatchText: string }> = [];
+  for (const account of state.accounts) {
+    const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
+    const searchMatchText = hasSearch
+      ? describeAccountSearchMatch(
+        account.name,
+        accountData,
+        normalizedNameSearch,
+        normalizedMardSearch,
+        normalizedCocoSearch,
+      )
+      : '';
+    if (hasSearch && !searchMatchText) {
+      continue;
+    }
+    rows.push({ account, searchMatchText });
+  }
+  return rows;
 };
 
 const describePatternSearchMatch = (

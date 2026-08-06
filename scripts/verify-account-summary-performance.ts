@@ -217,6 +217,10 @@ assertIncludes(appSource, "isCollapseAccountsDisabled && styles.disabledButtonTe
 assertIncludes(appSource, "{accountSearchClearActionText}", "empty account clear action labels");
 assertIncludes(appSource, "{accountNameClearActionText}", "empty account clear action labels");
 assertIncludes(appSource, "searchMatchText: accountSearchMatchText,", "precomputed account search rows");
+assertIncludes(appSource, "const rows: Array<{ account: AppState['accounts'][number]; searchMatchText: string }> = [];", "single-pass account filter rows");
+assertIncludes(appSource, "for (const account of state.accounts) {", "single-pass account filter rows");
+assertIncludes(appSource, "rows.push({ account, searchMatchText });", "single-pass account filter rows");
+assertIncludes(appSource, "return rows;", "single-pass account filter rows");
 assertIncludes(appSource, "const describeAccountSearchMatch = (\n  accountName: string,\n  accountData: AccountData,\n  normalizedNameSearch: string,", "normalized account search match input");
 assertIncludes(appSource, "const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);\n  if (!hasSearch) {\n    return '';\n  }", "normalized account search match guard");
 assertIncludes(appSource, "accountTotalBeads,", "account row summary reuse");
@@ -257,6 +261,8 @@ assertExcludes(appSource, "const activeAccount = state?.accounts.find((account) 
 assertExcludes(appSource, "const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;", "old delete account lookup");
 assertExcludes(appSource, "state.accounts.forEach((account) => {\n      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));\n    });", "all account summary precompute");
 assertExcludes(appSource, "const filteredAccounts = useMemo(\n    () => state?.accounts.filter((account) => {", "old account filter scan");
+assertExcludes(appSource, "return state.accounts\n    .map((account) => {", "account filter intermediate map");
+assertExcludes(appSource, ".filter((item): item is { account: AppState['accounts'][number]; searchMatchText: string } => Boolean(item));", "account filter intermediate null rows");
 assertExcludes(appSource, "const accountSearchMatchText = hasAccountSearch\n                ? describeAccountSearchMatch(", "account render search scan");
 assertExcludes(appSource, "searchTerm: string,\n  normalizedNameSearch: string,\n  normalizedMardSearch: string,\n  normalizedCocoSearch: string,\n) => {\n  if (!searchTerm.trim())", "repeated account search trim");
 assertExcludes(appSource, "buildFilteredAccountRows(\n      state,\n      accountSearchTerm,", "raw account search hot-path parameter");
