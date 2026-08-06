@@ -1505,7 +1505,7 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedAccountSummaryPerformanceMatrix = {
-  checkedSnippetCount: 124,
+  checkedSnippetCount: 125,
   checks: {
     "single-account-card-summary-helper": {
       requirement: "Account card inventory totals, low-stock totals, inventory count map, and pattern readiness are computed by one shared summary helper with one inventory pass.",
@@ -1513,7 +1513,7 @@ const expectedAccountSummaryPerformanceMatrix = {
     },
     "memoized-account-card-summaries": {
       requirement: "Visible account list rows reuse memoized per-account card rows and precomputed search matches instead of scanning hidden accounts or rebuilding summaries during JSX rendering.",
-      evidenceCount: 6,
+      evidenceCount: 7,
     },
     "render-scan-regression-removed": {
       requirement: "The account card render path no longer performs inventory reduce, summarizePatterns, or summarizeLowStock work inline.",
@@ -1819,10 +1819,10 @@ const expectedLocalAuditSteps = [
   { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
   { id: "native-fixture-staging", command: "npm run test:native-fixture-staging" },
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
-  { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
-  { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
   { id: "manual-plan-post-draft", command: "npm run test:manual-plan" },
+  { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
+  { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-manual-evidence-gaps", command: "npm run test:native-manual-evidence-gaps" },
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-handoff-bootstrap", command: "npm run test:native-manual-handoff" },
@@ -8252,6 +8252,13 @@ assert(
   localAuditReport.steps.findIndex((step) => step.id === "manual-plan") <
     localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence"),
   "local audit must refresh manual-native-plan-report fingerprint before native device evidence depends on it",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-result-draft") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence") &&
+    localAuditReport.steps.findIndex((step) => step.id === "manual-plan-post-draft") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence"),
+  "local audit must refresh the manual/native draft and post-draft plan before native case capture snapshots them",
 );
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),

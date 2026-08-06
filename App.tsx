@@ -887,15 +887,17 @@ const describeAccountSearchMatch = (
   if (matchedInventory) {
     matches.push(`库存 ${displayCode(matchedInventory.mard, matchedInventory.coco)}`);
   }
-  const matchedPattern = accountData.patterns.find((pattern) => (
-    (normalizedNameSearch && pattern.name.toLowerCase().includes(normalizedNameSearch)) ||
-    ((normalizedMardSearch || normalizedCocoSearch) && pattern.beads.some((bead) => (
-      codeMatchesSearch(bead.mard, normalizedMardSearch, normalizeMardCode) ||
-      codeMatchesSearch(bead.coco, normalizedCocoSearch, normalizeCocoCode)
-    )))
-  ));
-  if (matchedPattern) {
-    matches.push(`图纸 ${matchedPattern.name}`);
+  if (matches.length < 2) {
+    const matchedPattern = accountData.patterns.find((pattern) => (
+      (normalizedNameSearch && pattern.name.toLowerCase().includes(normalizedNameSearch)) ||
+      ((normalizedMardSearch || normalizedCocoSearch) && pattern.beads.some((bead) => (
+        codeMatchesSearch(bead.mard, normalizedMardSearch, normalizeMardCode) ||
+        codeMatchesSearch(bead.coco, normalizedCocoSearch, normalizeCocoCode)
+      )))
+    ));
+    if (matchedPattern) {
+      matches.push(`图纸 ${matchedPattern.name}`);
+    }
   }
   return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
 };

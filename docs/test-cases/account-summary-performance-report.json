@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-06T09:34:22.539Z",
+  "generatedAt": "2026-08-06T10:00:34.862Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "8285d32c5779ee014536e431c412e1d393764d12f1d5cc91e3627e3db2e1aff0"
+      "sha256": "405aa0f456ce98bf8450e15aa08cb968abeeb64b1edeb2f48a3525770c1ae422"
     },
     {
       "file": "App.tsx",
-      "sha256": "f814844c1e1e3725c43556433bf408dd8c34af72336ba33053f24dde932ef358"
+      "sha256": "28f2d3c67540c0126a6a220ee95042c1ca5e742fe5e977daed20a16c86c4385c"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
@@ -40,6 +40,7 @@
         "active and delete account targets reuse accountById instead of repeated account array scans",
         "account rows read totalBeads, patternSummary, lowStock, and accountSummaryHint from precomputed visible account card rows",
         "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
+        "account search stops before scanning pattern beads once account name and inventory matches fill the visible match summary",
         "account rows read searchMatchText from the precomputed account row"
       ]
     },
@@ -84,6 +85,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 124,
+  "checkedSnippetCount": 125,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }

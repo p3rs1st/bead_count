@@ -65,6 +65,7 @@ const checks: Check[] = [
       "active and delete account targets reuse accountById instead of repeated account array scans",
       "account rows read totalBeads, patternSummary, lowStock, and accountSummaryHint from precomputed visible account card rows",
       "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
+      "account search stops before scanning pattern beads once account name and inventory matches fill the visible match summary",
       "account rows read searchMatchText from the precomputed account row",
     ],
   },
@@ -160,6 +161,7 @@ assertIncludes(appSource, "const [visibleAccountCount, setVisibleAccountCount] =
 assertIncludes(appSource, "const buildFilteredAccountRows = (", "precomputed account search rows");
 assertIncludes(appSource, "const searchMatchText = hasSearch", "precomputed account search rows");
 assertIncludes(appSource, "if (hasSearch && !searchMatchText) {", "precomputed account search rows");
+assertIncludes(appSource, "if (matches.length < 2) {\n    const matchedPattern = accountData.patterns.find((pattern) => (", "bounded account search scan");
 assertIncludes(appSource, "const filteredAccounts = useMemo(", "precomputed account search rows");
 assertIncludes(appSource, "() => buildFilteredAccountRows(", "precomputed account search rows");
 assertIncludes(appSource, "setVisibleAccountCount(accountListInitialVisibleCount);", "account list windowing");
@@ -265,7 +267,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 124,
+  checkedSnippetCount: 125,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

@@ -308,25 +308,6 @@ const steps: Step[] = [
     timeoutMs: 260000,
   },
   {
-    id: "native-case-evidence",
-    command: "npm run test:native-case-evidence",
-    purpose:
-      "Attempt representative per-case native evidence capture, or record the current no-device blocker.",
-    env: {
-      CASE_ID: "native-pattern-generated-grid",
-      CAPTURE_LABEL: "busy",
-    },
-    requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
-    restoreDeletedNativeEvidenceBeforeRun: true,
-  },
-  {
-    id: "native-case-evidence-negative",
-    command: "npm run test:native-case-evidence-negative",
-    purpose:
-      "Confirm invalid native case capture parameters are rejected before adb capture and do not rewrite the current capture report.",
-    requiredArtifacts: ["docs/test-cases/native-case-evidence-negative-report.json"],
-  },
-  {
     id: "native-result-draft",
     command: "npm run test:native-result-draft",
     purpose: "Generate the pending real-device manual result draft from the manual/native plan.",
@@ -344,6 +325,25 @@ const steps: Step[] = [
       "docs/test-cases/manual-native-plan-report.json",
       "docs/test-cases/manual-native-results.json",
     ],
+  },
+  {
+    id: "native-case-evidence",
+    command: "npm run test:native-case-evidence",
+    purpose:
+      "Attempt representative per-case native evidence capture after the generated draft and refreshed manual plan are current, or record the current no-device blocker.",
+    env: {
+      CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL: "busy",
+    },
+    requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
+    restoreDeletedNativeEvidenceBeforeRun: true,
+  },
+  {
+    id: "native-case-evidence-negative",
+    command: "npm run test:native-case-evidence-negative",
+    purpose:
+      "Confirm invalid native case capture parameters are rejected before adb capture and do not rewrite the current capture report.",
+    requiredArtifacts: ["docs/test-cases/native-case-evidence-negative-report.json"],
   },
   {
     id: "native-manual-evidence-gaps",
