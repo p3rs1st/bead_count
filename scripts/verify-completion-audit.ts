@@ -28309,6 +28309,31 @@ const completionAuditMarkdown = [
     (detail) => `  - \`${detail.artifact}\`: ${detail.reason}`,
   ),
   "",
+  "## Completion Guardrails",
+  "",
+  `- Evidence boundary is completion evidence: ${completionEvidenceBoundaryAudit.evidenceBoundary.isCompletionEvidence}`,
+  `- Evidence boundary result-entry aid only: ${completionEvidenceBoundaryAudit.evidenceBoundary.resultEntryAidOnly}`,
+  `- Evidence boundary requires real native/manual evidence: ${completionEvidenceBoundaryAudit.evidenceBoundary.requiresRealNativeManualEvidence}`,
+  `- Evidence boundary blocked until: ${completionEvidenceBoundaryAudit.evidenceBoundary.blockedUntil}`,
+  `- Clean state passed: ${completionEvidenceBoundaryAudit.cleanState.passed}`,
+  `- Residual temp entries: ${completionEvidenceBoundaryAudit.cleanState.residualTempEntryCount}`,
+  `- Known temp entries absent: ${completionEvidenceBoundaryAudit.cleanState.knownTempEntriesAbsent}`,
+  `- Default completed candidate path: \`${completionEvidenceBoundaryAudit.defaultCompletedCandidate.path}\``,
+  `- Default completed candidate exists: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.exists}`,
+  `- Default completed candidate blocked: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.defaultSuggestedCandidateBlocked}`,
+  `- Default candidate blocked reason: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.defaultSuggestedCandidateBlockedReason}`,
+  `- Readiness status: ${completionEvidenceBoundaryAudit.readiness.status}; readyForApply=${completionEvidenceBoundaryAudit.readiness.readyForApply}; missingEvidence=${completionEvidenceBoundaryAudit.readiness.missingEvidence}; invalidCaptureArtifacts=${completionEvidenceBoundaryAudit.readiness.captureManifestInvalidArtifactCount}`,
+  `- Apply status: ${completionEvidenceBoundaryAudit.apply.status}; applied=${completionEvidenceBoundaryAudit.apply.applied}; missingEvidence=${completionEvidenceBoundaryAudit.apply.missingEvidence}; invalidCaptureArtifacts=${completionEvidenceBoundaryAudit.apply.captureManifestInvalidArtifactCount}`,
+  `- Readiness negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessCaseCount}`,
+  `- Apply negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.applyPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.applyCaseCount}`,
+  `- Session preflight negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightCaseCount}; restored=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightRestored}`,
+  `- App-source freshness readiness guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessCaseCount}`,
+  `- App-source freshness apply guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessApplyPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessApplyCaseCount}`,
+  "- Session preflight negative cases:",
+  formatMarkdownList(completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightCaseIds),
+  "- App-source freshness negative cases:",
+  formatMarkdownList(completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessCaseIds),
+  "",
   "## Completion Boundary",
   "",
   "- This summary, the JSON report, native/manual plans, result-entry checklist, and candidate skeleton are not completion evidence.",
@@ -28340,6 +28365,7 @@ assert(
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
     completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
+    completionAuditMarkdown.includes("## Completion Guardrails") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
 );
@@ -28492,6 +28518,53 @@ assert(
     ),
   ),
   "completion audit markdown summary must expose every native blocker command closure row",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Evidence boundary is completion evidence: ${completionEvidenceBoundaryAudit.evidenceBoundary.isCompletionEvidence}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Evidence boundary result-entry aid only: ${completionEvidenceBoundaryAudit.evidenceBoundary.resultEntryAidOnly}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Evidence boundary requires real native/manual evidence: ${completionEvidenceBoundaryAudit.evidenceBoundary.requiresRealNativeManualEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Clean state passed: ${completionEvidenceBoundaryAudit.cleanState.passed}`) &&
+    completionAuditMarkdown.includes(`- Residual temp entries: ${completionEvidenceBoundaryAudit.cleanState.residualTempEntryCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Default completed candidate path: \`${completionEvidenceBoundaryAudit.defaultCompletedCandidate.path}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Default completed candidate exists: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.exists}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Default completed candidate blocked: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.defaultSuggestedCandidateBlocked}`,
+    ),
+  "completion audit markdown summary must expose completion guardrail boundary and clean-state fields",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Readiness negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessCaseCount}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Apply negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.applyPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.applyCaseCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Session preflight negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightCaseCount}; restored=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightRestored}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- App-source freshness readiness guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessCaseCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- App-source freshness apply guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessApplyPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessApplyCaseCount}`,
+    ) &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightCaseIds.every((caseId) =>
+      completionAuditMarkdown.includes(`  - ${caseId}`),
+    ) &&
+    completionEvidenceBoundaryAudit.negativeGuardrails.appSourceFreshnessReadinessCaseIds.every((caseId) =>
+      completionAuditMarkdown.includes(`  - ${caseId}`),
+    ),
+  "completion audit markdown summary must expose completion negative guardrail counts and case ids",
 );
 assert(
   completionAuditMarkdown.includes(
