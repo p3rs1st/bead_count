@@ -455,7 +455,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);",
       "replaceAccountPatternsLocally(accountId, restoredPatterns);",
       "recognitionStatus: 'recognizing'",
-      "const patternRerunAccessibilityHint = canRerunRecognition\n        ? '会重新识别图纸用量并替换当前识别结果，不会立即扣减库存。'\n        : pattern.status === 'deducted'\n          ? '已扣减图纸需先回退库存后才能重新识别。'\n          : '需要保留图纸图片后才能重新识别。';",
+      "const patternRerunAccessibilityHint = canRerunRecognition\n        ? '会重新识别图纸用量并替换当前识别结果，不会立即扣减库存；完成或失败都会提示。'\n        : pattern.status === 'deducted'\n          ? '已扣减图纸需先回退库存后才能重新识别。'\n          : '需要保留图纸图片后才能重新识别。';",
       "accessibilityHint={patternRerunAccessibilityHint}",
       "notify(`${pattern.name} 重新识别成功`",
     ],
@@ -540,7 +540,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "await runBusy(\n      '导出图纸',",
       "await exportPatternExcel(pattern, async (label) =>",
       "await waitForFileStageDelayForTesting();",
-      "const patternExportAccessibilityHint = canInspect\n        ? '会导出该图纸的用量明细，不会修改库存或图纸。'\n        : '识别成功且有用量明细后才能导出。';",
+      "const patternExportAccessibilityHint = canInspect\n        ? '会导出该图纸的用量明细，不会修改库存或图纸；完成或失败都会提示。'\n        : '识别成功且有用量明细后才能导出。';",
       "accessibilityHint={patternExportAccessibilityHint}",
     ],
     reportEvidence: [

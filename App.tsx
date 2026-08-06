@@ -2253,12 +2253,12 @@ function AppContent() {
         ? '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。'
         : '需要保留图纸图片后才能打开全屏查看。';
       const patternRerunAccessibilityHint = canRerunRecognition
-        ? '会重新识别图纸用量并替换当前识别结果，不会立即扣减库存。'
+        ? '会重新识别图纸用量并替换当前识别结果，不会立即扣减库存；完成或失败都会提示。'
         : pattern.status === 'deducted'
           ? '已扣减图纸需先回退库存后才能重新识别。'
           : '需要保留图纸图片后才能重新识别。';
       const patternExportAccessibilityHint = canInspect
-        ? '会导出该图纸的用量明细，不会修改库存或图纸。'
+        ? '会导出该图纸的用量明细，不会修改库存或图纸；完成或失败都会提示。'
         : '识别成功且有用量明细后才能导出。';
       const patternRollbackAccessibilityHint = canRollback
         ? '会打开回退确认并预览恢复库存，确认前不会修改库存。'
