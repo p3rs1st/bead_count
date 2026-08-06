@@ -21961,6 +21961,19 @@ const nativeManualBlockerSummary = {
   captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  staleAppSourceRecapture: {
+    sourceReport: nativeManualHandoffReport.staleAppSourceRecapture.sourceReport,
+    currentFingerprint: nativeManualHandoffReport.staleAppSourceRecapture.currentFingerprint,
+    caseCount: nativeManualHandoffReport.staleAppSourceRecapture.caseCount,
+    staleSourceOnlyCaseCount: nativeManualHandoffReport.staleAppSourceRecapture.staleSourceOnlyCaseCount,
+    nonShortcutCaseCount: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCaseCount,
+    staleEvidenceCount: nativeManualHandoffReport.staleAppSourceRecapture.staleEvidenceCount,
+    staleSourceOnlyCaseIds: nativeManualHandoffReport.staleAppSourceRecapture.staleSourceOnlyCaseIds,
+    nonShortcutCases: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCases,
+    instruction: nativeManualHandoffReport.staleAppSourceRecapture.instruction,
+  },
+  staleSourceOnlyCapture: nativeManualNextActionsReport.recommendedSession.staleSourceOnlyCapture,
+  shortcutExcludedCapture: nativeManualNextActionsReport.recommendedSession.shortcutExcludedCapture,
   missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
   missingEvidenceRecoveryInstructions: expectedNativeManualMissingEvidenceRecoveryInstructions,
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
@@ -22016,6 +22029,19 @@ assert.deepEqual(
     captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
     captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
     staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+    staleAppSourceRecapture: {
+      sourceReport: nativeManualHandoffReport.staleAppSourceRecapture.sourceReport,
+      currentFingerprint: nativeManualHandoffReport.staleAppSourceRecapture.currentFingerprint,
+      caseCount: nativeManualHandoffReport.staleAppSourceRecapture.caseCount,
+      staleSourceOnlyCaseCount: nativeManualHandoffReport.staleAppSourceRecapture.staleSourceOnlyCaseCount,
+      nonShortcutCaseCount: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCaseCount,
+      staleEvidenceCount: nativeManualHandoffReport.staleAppSourceRecapture.staleEvidenceCount,
+      staleSourceOnlyCaseIds: nativeManualHandoffReport.staleAppSourceRecapture.staleSourceOnlyCaseIds,
+      nonShortcutCases: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCases,
+      instruction: nativeManualHandoffReport.staleAppSourceRecapture.instruction,
+    },
+    staleSourceOnlyCapture: nativeManualNextActionsReport.recommendedSession.staleSourceOnlyCapture,
+    shortcutExcludedCapture: nativeManualNextActionsReport.recommendedSession.shortcutExcludedCapture,
     missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
     missingEvidenceRecoveryInstructions: expectedNativeManualMissingEvidenceRecoveryInstructions,
     manualCasesStillRequired: true,
@@ -27973,6 +27999,20 @@ const completionAuditMarkdown = [
   `- Missing capture artifacts: ${nativeManualBlockerSummary.captureManifestMissingArtifactCount}`,
   `- Invalid capture artifacts: ${nativeManualBlockerSummary.captureManifestInvalidArtifactCount}`,
   `- Stale app-source fingerprint evidence: ${nativeManualBlockerSummary.staleAppSourceFingerprintEvidence}`,
+  "- Stale app-source recapture:",
+  `  - Current fingerprint: ${nativeManualBlockerSummary.staleAppSourceRecapture.currentFingerprint}`,
+  `  - Cases needing recapture: ${nativeManualBlockerSummary.staleAppSourceRecapture.caseCount}`,
+  `  - Stale evidence files: ${nativeManualBlockerSummary.staleAppSourceRecapture.staleEvidenceCount}`,
+  `  - Shortcut dry run: \`${nativeManualBlockerSummary.staleSourceOnlyCapture.dryRunCommand}\``,
+  `  - Shortcut preflight: \`${nativeManualBlockerSummary.staleSourceOnlyCapture.executionPreflightCommand}\``,
+  `  - Shortcut interactive: \`${nativeManualBlockerSummary.staleSourceOnlyCapture.interactiveExecutionCommand}\``,
+  `  - Shortcut covers ${nativeManualBlockerSummary.staleSourceOnlyCapture.caseCount} case(s): ${nativeManualBlockerSummary.staleSourceOnlyCapture.caseIds.join(", ")}`,
+  `  - Shortcut rule: ${nativeManualBlockerSummary.staleSourceOnlyCapture.rule}`,
+  `  - Shortcut-excluded cases: ${nativeManualBlockerSummary.shortcutExcludedCapture.caseCount}`,
+  ...nativeManualBlockerSummary.shortcutExcludedCapture.cases.map(
+    (manualCase) => `    - ${manualCase.caseId}: ${manualCase.readyForResultEntry}; next \`${manualCase.nextCaptureCommand}\`; ${manualCase.reason}`,
+  ),
+  `  - Shortcut-excluded rule: ${nativeManualBlockerSummary.shortcutExcludedCapture.rule}`,
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",
@@ -28152,6 +28192,26 @@ assert(
       completionAuditMarkdown.includes(`    - Rule: ${instruction.rule}`),
   ),
   "completion audit markdown summary must expose every missing native/manual evidence recovery instruction",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `  - Shortcut dry run: \`${nativeManualBlockerSummary.staleSourceOnlyCapture.dryRunCommand}\``,
+  ) &&
+    completionAuditMarkdown.includes(
+      `  - Shortcut preflight: \`${nativeManualBlockerSummary.staleSourceOnlyCapture.executionPreflightCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Shortcut interactive: \`${nativeManualBlockerSummary.staleSourceOnlyCapture.interactiveExecutionCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(`  - Shortcut rule: ${nativeManualBlockerSummary.staleSourceOnlyCapture.rule}`) &&
+    completionAuditMarkdown.includes(`  - Shortcut-excluded cases: ${nativeManualBlockerSummary.shortcutExcludedCapture.caseCount}`) &&
+    nativeManualBlockerSummary.shortcutExcludedCapture.cases.every((manualCase) =>
+      completionAuditMarkdown.includes(
+        `    - ${manualCase.caseId}: ${manualCase.readyForResultEntry}; next \`${manualCase.nextCaptureCommand}\`; ${manualCase.reason}`,
+      ),
+    ) &&
+    completionAuditMarkdown.includes(`  - Shortcut-excluded rule: ${nativeManualBlockerSummary.shortcutExcludedCapture.rule}`),
+  "completion audit markdown summary must expose stale app-source recapture shortcut and excluded cases",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),
