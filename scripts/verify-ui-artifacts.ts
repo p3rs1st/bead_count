@@ -2107,6 +2107,9 @@ const accessibilityStateCoverage = [
       "closeColorFieldIfFocused('coco');",
       "closeColorFieldIfFocused('queryMard');",
       "closeColorFieldIfFocused('queryCoco');",
+      "const trimmedValue = value.trim();\n    if (!trimmedValue) {\n      setSingleMard('');",
+      "const matchedColor = findPaletteColorByMard(trimmedValue);",
+      "const matchedColor = findPaletteColorByCoco(trimmedValue);",
       "onPress={() => switchTab(item.key)}",
       "onPress={() => switchInventoryFilter(filter.key)}",
       "onPress={() => switchPatternFilter(filter.key)}",
@@ -2114,7 +2117,12 @@ const accessibilityStateCoverage = [
       "onPress={resetPatternListView}",
       "onFocus={closeColorSuggestionMenu}",
     ],
-    absentSourceChecks: ["<Modal visible={focused && !disabled}"],
+    absentSourceChecks: [
+      "<Modal visible={focused && !disabled}",
+      "if (!value.trim()) {\n      setSingleMard('');",
+      "const matchedColor = findPaletteColorByMard(value);",
+      "const matchedColor = findPaletteColorByCoco(value);",
+    ],
   },
   {
     id: "input-purpose-labels",

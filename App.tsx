@@ -2442,12 +2442,13 @@ function AppContent() {
 
   const onSingleMardChange = (value: string) => {
     clearErrorNoticeOnInputChange();
-    if (!value.trim()) {
+    const trimmedValue = value.trim();
+    if (!trimmedValue) {
       setSingleMard('');
       setSingleCoco('');
       return;
     }
-    const matchedColor = findPaletteColorByMard(value);
+    const matchedColor = findPaletteColorByMard(trimmedValue);
     setSingleMard(matchedColor?.mard ?? value);
     setSingleCoco(matchedColor?.coco ?? '');
     if (matchedColor) {
@@ -2457,12 +2458,13 @@ function AppContent() {
 
   const onSingleCocoChange = (value: string) => {
     clearErrorNoticeOnInputChange();
-    if (!value.trim()) {
+    const trimmedValue = value.trim();
+    if (!trimmedValue) {
       setSingleCoco('');
       setSingleMard('');
       return;
     }
-    const matchedColor = findPaletteColorByCoco(value);
+    const matchedColor = findPaletteColorByCoco(trimmedValue);
     setSingleCoco(matchedColor?.coco ?? value);
     setSingleMard(matchedColor?.mard ?? '');
     if (matchedColor) {
@@ -2472,12 +2474,13 @@ function AppContent() {
 
   const onQueryMardChange = (value: string) => {
     clearErrorNoticeOnInputChange();
-    if (!value.trim()) {
+    const trimmedValue = value.trim();
+    if (!trimmedValue) {
       setQueryMard('');
       setQueryCoco('');
       return;
     }
-    const matchedColor = findPaletteColorByMard(value);
+    const matchedColor = findPaletteColorByMard(trimmedValue);
     setQueryMard(matchedColor?.mard ?? value);
     setQueryCoco(matchedColor?.coco ?? '');
     if (matchedColor) {
@@ -2487,12 +2490,13 @@ function AppContent() {
 
   const onQueryCocoChange = (value: string) => {
     clearErrorNoticeOnInputChange();
-    if (!value.trim()) {
+    const trimmedValue = value.trim();
+    if (!trimmedValue) {
       setQueryCoco('');
       setQueryMard('');
       return;
     }
-    const matchedColor = findPaletteColorByCoco(value);
+    const matchedColor = findPaletteColorByCoco(trimmedValue);
     setQueryCoco(matchedColor?.coco ?? value);
     setQueryMard(matchedColor?.mard ?? '');
     if (matchedColor) {
