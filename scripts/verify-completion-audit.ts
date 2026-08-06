@@ -27686,6 +27686,61 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeReadiness",
 ] as const;
 
+const evidenceIntegrityGuardrailAudit = {
+  status:
+    sourceSnapshotAuditMismatches.length === 0 &&
+    nativeCompletionClaimMismatches.length === 0 &&
+    nativeManualCleanStateReport.passed &&
+    !nativeManualCleanStateReport.defaultCandidate.exists
+      ? "passed"
+      : "blocked",
+  sourceSnapshots: {
+    reportSets: sourceSnapshotAuditArrays.length,
+    snapshots: sourceSnapshotAuditArrays.reduce((total, item) => total + item.count, 0),
+    mismatches: sourceSnapshotAuditMismatches.length,
+    exportedSets: requiredExportedSourceSnapshotKeys.length,
+  },
+  completionClaims: {
+    mismatchCount: nativeCompletionClaimMismatches.length,
+    manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
+    completionAchieved: blockerCount === 0,
+  },
+  cleanState: {
+    passed: nativeManualCleanStateReport.passed,
+    defaultCandidateExists: nativeManualCleanStateReport.defaultCandidate.exists,
+    knownTempEntryCount: nativeManualCleanStateReport.knownTempEntries.length,
+    residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+    readinessStatus: nativeManualCleanStateReport.guardrailReports.readiness.status,
+    applyStatus: nativeManualCleanStateReport.guardrailReports.apply.status,
+    applied: nativeManualCleanStateReport.guardrailReports.apply.applied,
+  },
+  qaToolingBoundary: {
+    status: qaToolingReport.status,
+    bytedcliAvailable: qaToolingReport.bytedcli.available,
+    aitestAvailable: qaToolingReport.aitest.available,
+    substitutesForManualNativeEvidence: qaToolingReport.completionBoundary.substitutesForManualNativeEvidence,
+    isCompletionEvidence: qaToolingReport.completionBoundary.isCompletionEvidence,
+  },
+  nativeEvidenceBoundary: {
+    nativeUnblockerResult: nativeUnblockerReport.assessment.result,
+    nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
+    nativeCaseEvidenceCaptureResult: nativeCaseEvidenceCaptureReport.assessment.result,
+    rerunGateStatus: nativeUnblockerReport.rerunGate.status,
+    shouldRepeatBlockedNativeAttempts: nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  },
+  limitation:
+    "These guardrails prove report freshness, clean local result state, and no known false completion claims. They do not execute or replace native/manual evidence.",
+};
+assert.equal(evidenceIntegrityGuardrailAudit.sourceSnapshots.mismatches, 0, "evidence integrity guardrail audit must expose zero source snapshot mismatches");
+assert.equal(evidenceIntegrityGuardrailAudit.completionClaims.mismatchCount, 0, "evidence integrity guardrail audit must expose zero completion claim mismatches");
+assert.equal(evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists, false, "evidence integrity guardrail audit must keep default completed candidate absent");
+assert.equal(evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence, false, "evidence integrity guardrail audit must not treat QA tooling discovery as completion evidence");
+assert.equal(
+  evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence,
+  false,
+  "evidence integrity guardrail audit must not let QA tooling substitute for manual native evidence",
+);
+
 const localEvidenceCoverageAudit = {
   status: localAuditReport.passed && localAuditRequiredArtifactCount > 0 && localAuditMissingArtifactCount === 0
     ? "covered_locally"
@@ -27795,6 +27850,7 @@ const report = {
   nativeManualCompletionBlockerGateMatrix,
   nativeManualAppSourceFreshnessAudit,
   nativeManualFinalizationSequenceAudit,
+  evidenceIntegrityGuardrailAudit,
   localEvidenceCoverageAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
@@ -28916,6 +28972,17 @@ const completionAuditMarkdown = [
   `- Default candidate blocked reason: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.defaultSuggestedCandidateBlockedReason}`,
   `- Readiness status: ${completionEvidenceBoundaryAudit.readiness.status}; readyForApply=${completionEvidenceBoundaryAudit.readiness.readyForApply}; missingEvidence=${completionEvidenceBoundaryAudit.readiness.missingEvidence}; invalidCaptureArtifacts=${completionEvidenceBoundaryAudit.readiness.captureManifestInvalidArtifactCount}`,
   `- Apply status: ${completionEvidenceBoundaryAudit.apply.status}; applied=${completionEvidenceBoundaryAudit.apply.applied}; missingEvidence=${completionEvidenceBoundaryAudit.apply.missingEvidence}; invalidCaptureArtifacts=${completionEvidenceBoundaryAudit.apply.captureManifestInvalidArtifactCount}`,
+  "- Evidence integrity guardrails:",
+  `  - Status: ${evidenceIntegrityGuardrailAudit.status}`,
+  `  - Source snapshot sets/snapshots/mismatches: ${evidenceIntegrityGuardrailAudit.sourceSnapshots.reportSets}/${evidenceIntegrityGuardrailAudit.sourceSnapshots.snapshots}/${evidenceIntegrityGuardrailAudit.sourceSnapshots.mismatches}`,
+  `  - Exported source snapshot sets: ${evidenceIntegrityGuardrailAudit.sourceSnapshots.exportedSets}`,
+  `  - Completion claim mismatches: ${evidenceIntegrityGuardrailAudit.completionClaims.mismatchCount}`,
+  `  - Manual completion achieved: ${evidenceIntegrityGuardrailAudit.completionClaims.manualCompletionAchieved}`,
+  `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}`,
+  `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,
+  `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
+  `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,
+  `  - Limitation: ${evidenceIntegrityGuardrailAudit.limitation}`,
   `- Readiness negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessCaseCount}`,
   `- Apply negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.applyPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.applyCaseCount}`,
   `- Session preflight negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightCaseCount}; restored=${completionEvidenceBoundaryAudit.negativeGuardrails.sessionPreflightRestored}`,
@@ -29482,6 +29549,35 @@ assert(
       `- Default completed candidate blocked: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.defaultSuggestedCandidateBlocked}`,
     ),
   "completion audit markdown summary must expose completion guardrail boundary and clean-state fields",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${evidenceIntegrityGuardrailAudit.status}`) &&
+    completionAuditMarkdown.includes(
+      `  - Source snapshot sets/snapshots/mismatches: ${evidenceIntegrityGuardrailAudit.sourceSnapshots.reportSets}/${evidenceIntegrityGuardrailAudit.sourceSnapshots.snapshots}/${evidenceIntegrityGuardrailAudit.sourceSnapshots.mismatches}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Exported source snapshot sets: ${evidenceIntegrityGuardrailAudit.sourceSnapshots.exportedSets}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion claim mismatches: ${evidenceIntegrityGuardrailAudit.completionClaims.mismatchCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Manual completion achieved: ${evidenceIntegrityGuardrailAudit.completionClaims.manualCompletionAchieved}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,
+    ) &&
+    completionAuditMarkdown.includes(`  - Limitation: ${evidenceIntegrityGuardrailAudit.limitation}`),
+  "completion audit markdown summary must expose evidence integrity guardrail freshness and non-substitution fields",
 );
 assert(
   completionAuditMarkdown.includes(
