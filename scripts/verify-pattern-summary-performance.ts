@@ -230,6 +230,10 @@ assertIncludes(appSource, "const patternSearchClearActionText = hasPatternSearch
 assertExcludes(appSource, "const isPatternNameClearDisabled = !trimmedPatternName || isBusy;", "raw pattern name clear disabled state");
 assertExcludes(appSource, "const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';", "raw pattern name clear action label");
 assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "const hasHiddenPatternRows = hiddenFilteredPatternCount > 0;", "precomputed pattern window visibility state");
+assertIncludes(appSource, "const isPatternListExpanded = visiblePatterns.length > patternListInitialVisibleCount;", "precomputed pattern window visibility state");
+assertExcludes(appSource, "const canShowMorePatterns = hiddenFilteredPatternCount > 0;", "raw pattern window visibility state");
+assertExcludes(appSource, "const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;", "raw pattern window visibility state");
 assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const isCollapsePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;", "precomputed pattern window reset state");
@@ -260,6 +264,8 @@ assertIncludes(appSource, "{patternSearchClearActionText}", "empty pattern clear
 assertIncludes(appSource, "pressed && !isFilteredPatternShortageFillDisabled && styles.compactSecondaryButtonPressed", "precomputed pattern disabled states");
 assertIncludes(appSource, "disabled={isFilteredPatternShortageFillDisabled}", "precomputed pattern disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}", "precomputed pattern disabled states");
+assertIncludes(appSource, "{hasHiddenPatternRows ? (", "pattern window visibility state");
+assertIncludes(appSource, "{isPatternListExpanded ? (", "pattern window visibility state");
 assertIncludes(appSource, "pressed && !isShowMorePatternsDisabled && styles.compactSecondaryButtonPressed", "precomputed pattern window disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternsDisabled}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternsDisabled, busy: isBusy }}", "precomputed pattern window disabled states");

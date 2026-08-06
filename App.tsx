@@ -2266,8 +2266,8 @@ function AppContent() {
     visiblePatterns,
   ]);
   const hiddenFilteredPatternCount = Math.max(0, filteredPatterns.length - visiblePatterns.length);
-  const canShowMorePatterns = hiddenFilteredPatternCount > 0;
-  const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
+  const hasHiddenPatternRows = hiddenFilteredPatternCount > 0;
+  const isPatternListExpanded = visiblePatterns.length > patternListInitialVisibleCount;
   const isShowMorePatternsDisabled = isBusy;
   const isCollapsePatternsDisabled = isBusy;
   const patternWindowSummaryText = formatWindowedListSummaryText(
@@ -5784,7 +5784,7 @@ function AppContent() {
                     {patternWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
-                    {canShowMorePatterns ? (
+                    {hasHiddenPatternRows ? (
                       <Pressable
                         style={({ pressed }) => [
                           styles.compactSecondaryButton,
@@ -5807,7 +5807,7 @@ function AppContent() {
                         </Text>
                       </Pressable>
                     ) : null}
-                    {canCollapsePatterns ? (
+                    {isPatternListExpanded ? (
                       <Pressable
                         style={({ pressed }) => [
                           styles.compactSecondaryButton,
