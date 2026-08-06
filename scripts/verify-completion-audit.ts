@@ -1167,6 +1167,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
   "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
   "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
+  "ColorCodeInput suggestion filtering only runs while the dropdown is open",
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
   "Color-code and search inputs expose a search return key on mobile keyboards",
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
@@ -3634,7 +3635,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 31,
+    sourceCheckCount: 33,
   },
   {
     id: "input-purpose-labels",

@@ -2090,7 +2090,9 @@ const accessibilityStateCoverage = [
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
     sourceChecks: [
-      "{focused && !disabled ? (",
+      "const isSuggestionOpen = focused && !disabled;",
+      "const suggestions = isSuggestionOpen\n    ? (() => {",
+      "{isSuggestionOpen ? (",
       "<View style={styles.dropdownPanel}>",
       "placeholder={`输入或搜索 ${label}`}",
       "keyboardShouldPersistTaps=\"handled\"",
@@ -2124,6 +2126,7 @@ const accessibilityStateCoverage = [
     ],
     absentSourceChecks: [
       "<Modal visible={focused && !disabled}",
+      "{focused && !disabled ? (",
       "if (!value.trim()) {\n      setSingleMard('');",
       "const matchedColor = findPaletteColorByMard(value);",
       "const matchedColor = findPaletteColorByCoco(value);",

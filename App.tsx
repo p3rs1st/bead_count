@@ -1627,14 +1627,19 @@ type ColorCodeInputProps = {
 };
 
 function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
-  const trimmedValue = value.trim();
-  const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();
-  const rawSearchValue = trimmedValue.toLowerCase();
-  const suggestions = options
-    .filter((option) => {
-      return !rawSearchValue || option.searchValue.includes(rawSearchValue) || option.searchValue.includes(searchValue);
-    })
-    .slice(0, 80);
+  const isSuggestionOpen = focused && !disabled;
+  const suggestions = isSuggestionOpen
+    ? (() => {
+      const trimmedValue = value.trim();
+      const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();
+      const rawSearchValue = trimmedValue.toLowerCase();
+      return options
+        .filter((option) => {
+          return !rawSearchValue || option.searchValue.includes(rawSearchValue) || option.searchValue.includes(searchValue);
+        })
+        .slice(0, 80);
+    })()
+    : [];
 
   return (
     <View style={styles.comboBox}>
@@ -1655,7 +1660,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
         returnKeyType="search"
         onSubmitEditing={onBlur}
       />
-      {focused && !disabled ? (
+      {isSuggestionOpen ? (
         <View style={styles.dropdownPanel}>
           <Text style={styles.dropdownTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
             {label} 色号

@@ -221,7 +221,9 @@ assert(appSource.includes("style={[styles.dropdownInput, disabled && styles.disa
 assert(appSource.includes("editable={!disabled}"), "ColorCodeInput inputs must become non-editable when disabled");
 assert(appSource.includes("accessibilityState={{ disabled: disabled, busy: disabled }}"), "ColorCodeInput inputs must expose disabled accessibility state");
 assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCodeInput must suppress focus-open behavior while disabled");
-assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown must stay closed while disabled");
+assert(appSource.includes("const isSuggestionOpen = focused && !disabled;"), "ColorCodeInput dropdown must reuse one focused-and-enabled state");
+assert(appSource.includes("{isSuggestionOpen ? ("), "ColorCodeInput dropdown must stay closed while disabled");
+assert(appSource.includes("const suggestions = isSuggestionOpen\n    ? (() => {"), "ColorCodeInput suggestions must only filter while the dropdown is open");
 assert(appSource.includes("const trimmedValue = value.trim();"), "ColorCodeInput search must reuse one trimmed input value");
 assert(appSource.includes("const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();"), "ColorCodeInput MARD search must reuse trimmed input");
 assert(appSource.includes("const rawSearchValue = trimmedValue.toLowerCase();"), "ColorCodeInput raw search must reuse trimmed input");
@@ -403,6 +405,7 @@ const report = {
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
     "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
+    "ColorCodeInput suggestion filtering only runs while the dropdown is open",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",

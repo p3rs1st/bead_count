@@ -151,7 +151,8 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
       block.includes("style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}") &&
       block.includes('accessibilityLabel={`${label} 色号 ${option.value}`}') &&
       block.includes("onChangeText(option.value);") &&
-      appSource.includes("{focused && !disabled ? (");
+      appSource.includes("const isSuggestionOpen = focused && !disabled;") &&
+      appSource.includes("{isSuggestionOpen ? (");
     if (isColorSuggestionOption) {
       checkedEnabledPressableExceptions.push({
         line,
