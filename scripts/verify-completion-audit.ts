@@ -28010,6 +28010,16 @@ const completionAuditMarkdown = [
   formatMarkdownList(completionEvidenceBoundaryAudit.blockingSignals),
   "- Blocked exit criteria:",
   formatMarkdownList(completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedIds),
+  "- Blocked exit criterion details:",
+  ...completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria
+    .filter((criterion) => !criterion.satisfied)
+    .flatMap((criterion) => [
+      `  - ${criterion.id}:`,
+      `    - Blocking signal: ${criterion.blockingSignal}`,
+      `    - Command: \`${criterion.command}\``,
+      `    - Evidence: \`${criterion.evidence}\``,
+      `    - Detail: ${criterion.detail}`,
+    ]),
   `- Canonical JSON report: \`${COMPLETION_AUDIT_REPORT_ARTIFACT}\``,
   `- Generated Markdown summary: \`${COMPLETION_AUDIT_SUMMARY_ARTIFACT}\``,
   "",
@@ -28029,6 +28039,18 @@ assert(
     completionAuditMarkdown.includes(`  - ${id}`),
   ),
   "completion audit markdown summary must expose every blocked completion exit criterion",
+);
+assert(
+  completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria
+    .filter((criterion) => !criterion.satisfied)
+    .every(
+      (criterion) =>
+        completionAuditMarkdown.includes(`  - ${criterion.id}:`) &&
+        completionAuditMarkdown.includes(`    - Blocking signal: ${criterion.blockingSignal}`) &&
+        completionAuditMarkdown.includes(`    - Command: \`${criterion.command}\``) &&
+        completionAuditMarkdown.includes(`    - Evidence: \`${criterion.evidence}\``),
+    ),
+  "completion audit markdown summary must expose command and evidence details for every blocked exit criterion",
 );
 assert(
   completionAuditMarkdown.includes("Completion achieved: false") &&
