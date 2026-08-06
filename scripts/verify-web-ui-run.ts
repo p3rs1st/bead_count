@@ -275,6 +275,23 @@ const objectiveCoverageSummary = {
   limitation:
     "This Web objective coverage matrix maps passed desktop/mobile Playwright tests to user requirements. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence.",
 };
+const consoleDiagnosticsGate = {
+  source: "tests/web-ui.spec.ts auto fixture",
+  checkedMessageTypes: ["console.error", "console.warning", "pageerror"],
+  expectedProjects: [...expectedProjects],
+  expectedTitleCount: expectedTitles.length,
+  expectedProjectCount: expectedProjects.length,
+  expectedTestCount: expectedTestKeys.length,
+  passedTestCount: tests.length,
+  status: "passed" as const,
+  assertion:
+    "Every Web UI Playwright test automatically fails on browser console errors, console warnings, or page errors.",
+};
+assert.equal(
+  consoleDiagnosticsGate.passedTestCount,
+  consoleDiagnosticsGate.expectedTestCount,
+  "Console diagnostics gate must cover every expected Web UI test execution",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -291,6 +308,7 @@ const report = {
   tests,
   objectiveCoverageSummary,
   objectiveCoverage,
+  consoleDiagnosticsGate,
   stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-12),
   stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-12),
   limitation:

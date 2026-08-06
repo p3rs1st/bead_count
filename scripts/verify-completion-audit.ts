@@ -4862,6 +4862,17 @@ const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.js
   expectedProjects: string[];
   expectedTitles: string[];
   tests: Array<{ project: string; title: string; status: string; durationMs: number }>;
+  consoleDiagnosticsGate: {
+    source: string;
+    checkedMessageTypes: string[];
+    expectedProjects: string[];
+    expectedTitleCount: number;
+    expectedProjectCount: number;
+    expectedTestCount: number;
+    passedTestCount: number;
+    status: string;
+    assertion: string;
+  };
   limitation: string;
 };
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
@@ -9084,6 +9095,47 @@ assert(
   "Web UI run report contains an unexpected project",
 );
 assert(webUiRunReport.tests.every((test) => test.durationMs > 0), "Web UI run report must include positive durations");
+assert.equal(
+  webUiRunReport.consoleDiagnosticsGate.source,
+  "tests/web-ui.spec.ts auto fixture",
+  "Web UI console diagnostics gate source changed unexpectedly",
+);
+assert.deepEqual(
+  webUiRunReport.consoleDiagnosticsGate.checkedMessageTypes,
+  ["console.error", "console.warning", "pageerror"],
+  "Web UI console diagnostics checked message types changed unexpectedly",
+);
+assert.deepEqual(
+  webUiRunReport.consoleDiagnosticsGate.expectedProjects.sort(),
+  [...expectedUiProjects].sort(),
+  "Web UI console diagnostics gate project list changed unexpectedly",
+);
+assert.equal(
+  webUiRunReport.consoleDiagnosticsGate.expectedTitleCount,
+  expectedWebUiRunTitles.length,
+  "Web UI console diagnostics gate title count changed unexpectedly",
+);
+assert.equal(
+  webUiRunReport.consoleDiagnosticsGate.expectedProjectCount,
+  expectedUiProjects.length,
+  "Web UI console diagnostics gate project count changed unexpectedly",
+);
+assert.equal(
+  webUiRunReport.consoleDiagnosticsGate.expectedTestCount,
+  expectedUiProjects.length * expectedWebUiRunTitles.length,
+  "Web UI console diagnostics gate expected test count changed unexpectedly",
+);
+assert.equal(
+  webUiRunReport.consoleDiagnosticsGate.passedTestCount,
+  webUiRunReport.testCount,
+  "Web UI console diagnostics gate passed count must match the Web UI run test count",
+);
+assert.equal(webUiRunReport.consoleDiagnosticsGate.status, "passed", "Web UI console diagnostics gate must pass");
+assert.match(
+  webUiRunReport.consoleDiagnosticsGate.assertion,
+  /Every Web UI Playwright test automatically fails on browser console errors, console warnings, or page errors/,
+  "Web UI console diagnostics gate assertion changed unexpectedly",
+);
 assert(
   /does not execute native picker, share-sheet, gesture, or real-device visual review cases/.test(webUiRunReport.limitation),
   "Web UI run limitation must keep native/manual gap explicit",

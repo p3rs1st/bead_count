@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, test as base } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
@@ -65,6 +65,11 @@ const realWebpPatternMetadata = JSON.parse(readFileSync(REAL_WEBP_PATTERN_METADA
   };
 };
 
+type ConsoleDiagnostics = {
+  consoleErrors: string[];
+  consoleWarnings: string[];
+};
+
 const collectConsoleDiagnostics = (page: Page) => {
   const consoleErrors: string[] = [];
   const consoleWarnings: string[] = [];
@@ -81,6 +86,18 @@ const collectConsoleDiagnostics = (page: Page) => {
   });
   return { consoleErrors, consoleWarnings };
 };
+
+const test = base.extend<{ consoleDiagnostics: ConsoleDiagnostics }>({
+  consoleDiagnostics: [
+    async ({ page }, use) => {
+      const diagnostics = collectConsoleDiagnostics(page);
+      await use(diagnostics);
+      expect(diagnostics.consoleErrors).toEqual([]);
+      expect(diagnostics.consoleWarnings).toEqual([]);
+    },
+    { auto: true },
+  ],
+});
 
 const seededState = {
   activeAccountId: "acct_a",
@@ -1016,9 +1033,9 @@ test.beforeAll(async () => {
   writeFileSync(WEB_INCOMPLETE_BACKUP_PATH, Buffer.from(incompleteBackupBase64, "base64"));
 });
 
-test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
+test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page, consoleDiagnostics }, testInfo) => {
   await seedPageState(page, seededState);
-  const { consoleErrors, consoleWarnings } = collectConsoleDiagnostics(page);
+  const { consoleErrors, consoleWarnings } = consoleDiagnostics;
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
@@ -4226,9 +4243,9 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   );
 });
 
-test("key screens pass automated layout quality checks", async ({ page }, testInfo) => {
+test("key screens pass automated layout quality checks", async ({ page, consoleDiagnostics }, testInfo) => {
   await seedPageState(page, patternActionState);
-  const { consoleErrors, consoleWarnings } = collectConsoleDiagnostics(page);
+  const { consoleErrors, consoleWarnings } = consoleDiagnostics;
   const issues: LayoutAuditIssue[] = [];
 
   await page.goto("/");
