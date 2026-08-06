@@ -1182,6 +1182,7 @@ const sessionLines = [
   "    require_native_rerun_gate_open",
   "    run_prepare",
   "    run_command 'npm run test:native-manual-session-preflight'",
+  "    run_capture_preflight",
   "    run_capture_interactive",
   "    run_finalize",
   "    ;;",
@@ -1457,10 +1458,11 @@ assert.equal(allDryRun.status, 0, `session script all dry-run must pass: ${allDr
 assert(
   allDryRun.stdout.includes("[dry-run] npm run test:native-device-evidence") &&
     allDryRun.stdout.includes("[dry-run] npm run test:native-manual-session-preflight") &&
+    allDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
     allDryRun.stdout.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
     allDryRun.stdout.includes("[dry-run] npm run test:native-manual-result-entry-checklist") &&
     allDryRun.stdout.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
-  "session script all dry-run must show prepare, post-prepare preflight, capture, result-entry checklist, and finalization commands without execution",
+  "session script all dry-run must show prepare, post-prepare preflight, capture preflight, interactive capture, result-entry checklist, and finalization commands without execution",
 );
 
 const allMissingFinalizeConfirmation = spawnSync(

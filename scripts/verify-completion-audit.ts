@@ -14647,14 +14647,17 @@ assert(
 assert(
   nativeManualSessionScriptReport.dryRunChecks
     .find((check) => check.name === "all-dry-run")
-    ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1")) &&
+    ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1")) &&
+    nativeManualSessionScriptReport.dryRunChecks
+      .find((check) => check.name === "all-dry-run")
+      ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1")) &&
     nativeManualSessionScriptReport.dryRunChecks
       .find((check) => check.name === "all-dry-run")
       ?.stdoutTail.some((line) => line.includes("[dry-run] npm run test:native-manual-result-entry-checklist")) &&
     nativeManualSessionScriptReport.dryRunChecks
       .find((check) => check.name === "all-dry-run")
       ?.stdoutTail.some((line) => line.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply")),
-  "native manual session script all dry-run must show capture, result-entry checklist, and finalization commands without execution",
+  "native manual session script all dry-run must show capture preflight, interactive capture, result-entry checklist, and finalization commands without execution",
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
@@ -14813,9 +14816,10 @@ assert(
     /run_candidate_command 'npm run test:native-result-readiness'/.test(nativeManualSessionFinalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-apply'/.test(nativeManualSessionFinalizeFunction) &&
     /require_all_phase_finalization_confirmation/.test(nativeManualSessionAllPhase) &&
-    /require_native_rerun_gate_open[\s\S]*run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_interactive/.test(
+    /require_native_rerun_gate_open[\s\S]*run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_preflight[\s\S]*run_capture_interactive/.test(
       nativeManualSessionAllPhase,
     ) &&
+    /run_capture_preflight/.test(nativeManualSessionAllPhase) &&
     /run_capture_interactive/.test(nativeManualSessionAllPhase) &&
     /run_finalize/.test(nativeManualSessionAllPhase),
   "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",

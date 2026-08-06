@@ -547,6 +547,7 @@ case "$PHASE" in
     require_native_rerun_gate_open
     run_prepare
     run_command 'npm run test:native-manual-session-preflight'
+    run_capture_preflight
     run_capture_interactive
     run_finalize
     ;;

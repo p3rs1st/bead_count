@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T02:38:06.183Z",
+  "generatedAt": "2026-08-06T02:47:53.970Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "b0979aa3bfb4cf5d5411b8b612a9070e333506836caa5b9ee763e075880057f9"
+      "sha256": "4295dd7ebe341fb5ceaecd9e1858051e5704bd52515a4a18a31219fe4ec29ad3"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "01399f2c37e0f10b2eab87309f52d2946f1791513945bc5b73ee1e3844b8138f"
+      "sha256": "4919e8c2caaf72e9667726c9020bdabbdcdff796e125b160ecfe08edcc58cd09"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7df2e4b1338a93326f0ba31ae034a8dc3920008692daafd75951ae73c42ae908"
+      "sha256": "c73640a37dd7c30290465eafc2d15353489af95d2bf8cd882858d9412e0e52cf"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "dcb844a8f1f4192de6c96154467e8a043a994398152397951c487cc9df22adf4"
+      "sha256": "fb6b4f19b45cfc92c6cbfb6034e55a46ac8012dee36fd1f3ad89095213423bc9"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "c522460675318af3309e2dbda1ff8249b74392dc9fb59ebbd8aa2752dbfa9eb2"
+      "sha256": "45866dacc65c5c1100757ff050aa2ef8e1025d0b1d05d9964f6f85f6a4904c8d"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "d246286ec02196c03f5447f7c0da6f06865a9947319946a191f5565c7ec14f64",
-    "lineCount": 558,
+    "sha256": "57e8e596ecbdd4a8eb00c791664e78defa46a11a3bca3af38ceaf44096c229be",
+    "lineCount": 559,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -1090,6 +1090,7 @@
         "[dry-run] npm run test:native-result-draft",
         "[dry-run] npm run test:native-manual-evidence-gaps",
         "[dry-run] npm run test:native-manual-session-preflight",
+        "[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "Refreshing native/manual reports and applying only a validated completed candidate.",
         "[dry-run] npm run test:native-manual-evidence-gaps",
