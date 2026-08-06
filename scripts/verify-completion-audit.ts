@@ -28015,6 +28015,10 @@ const completionAuditMarkdown = [
   `- Notes template: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.notesTemplate}\``,
   `- Canonical notes file: \`${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.canonicalNotesFile}\``,
   `- Artifact status: ready=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.ready}, expected=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.expectedArtifactCount}, present=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.presentArtifactCount}, missing=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.missingArtifactCount}, invalid=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount}`,
+  "- Invalid artifact details:",
+  ...nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactDetails.map(
+    (detail) => `  - \`${detail.artifact}\`: ${detail.reason}`,
+  ),
   "",
   "## Completion Boundary",
   "",
@@ -28065,6 +28069,12 @@ assert(
       `invalid=${nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount}`,
     ),
   "completion audit markdown summary must expose the next native capture case, commands, notes file, and artifact status",
+);
+assert(
+  nativeManualBlockerSummary.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactDetails.every(
+    (detail) => completionAuditMarkdown.includes(`  - \`${detail.artifact}\`: ${detail.reason}`),
+  ),
+  "completion audit markdown summary must expose every invalid artifact detail for the next native capture",
 );
 assert(
   completionEvidenceBoundaryAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)),
