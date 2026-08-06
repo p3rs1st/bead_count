@@ -28224,6 +28224,21 @@ const completionAuditMarkdown = [
   "Acceptable new native target signals:",
   formatMarkdownList(nativeManualBlockerSummary.rerunGate.acceptableNewSignals),
   "",
+  "## Native Blocker Command Closure Summary",
+  "",
+  `- Blocker command rows: ${completionEvidenceBoundaryAudit.blockerCommandSummary.blockerCount}`,
+  `- Capture command references: ${completionEvidenceBoundaryAudit.blockerCommandSummary.captureCommandReferenceCount}`,
+  `- Readiness command references: ${completionEvidenceBoundaryAudit.blockerCommandSummary.candidateReadinessCommandReferenceCount}`,
+  `- Apply command references: ${completionEvidenceBoundaryAudit.blockerCommandSummary.candidateApplyCommandReferenceCount}`,
+  `- Closure phase order: ${completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.phaseOrder.join(" -> ")}`,
+  `- Closure phase rows: ${completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.rowCount}`,
+  `- Blocked closure phase references: ${completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.blockedPhaseReferenceCount}`,
+  "- Command closure rows:",
+  ...completionEvidenceBoundaryAudit.blockerCommandSummary.rows.map(
+    (row) =>
+      `  - ${row.requirement}: status=${row.status}; gateClosed=${row.gateClosed}; native cases=${row.nativeCaseIds.length}; capture commands=${row.nextCaptureCommands.length}; readiness commands=${row.candidateReadinessCommands.length}; apply commands=${row.candidateApplyCommands.length}; command references=${row.commandReferenceCount}`,
+  ),
+  "",
   "## Concrete Deliverables",
   "",
   ...objectiveDeliverables.flatMap((deliverable) => [
@@ -28323,6 +28338,7 @@ assert(
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
+    completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
@@ -28449,6 +28465,33 @@ assert(
       completionAuditMarkdown.includes(`    - Detail: ${step.detail}`),
   ),
   "completion audit markdown summary must expose every native/manual finalization step",
+);
+assert(
+  completionAuditMarkdown.includes(`- Blocker command rows: ${completionEvidenceBoundaryAudit.blockerCommandSummary.blockerCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Capture command references: ${completionEvidenceBoundaryAudit.blockerCommandSummary.captureCommandReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Readiness command references: ${completionEvidenceBoundaryAudit.blockerCommandSummary.candidateReadinessCommandReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Apply command references: ${completionEvidenceBoundaryAudit.blockerCommandSummary.candidateApplyCommandReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Closure phase order: ${completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.phaseOrder.join(" -> ")}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Blocked closure phase references: ${completionEvidenceBoundaryAudit.blockerClosureSequenceSummary.blockedPhaseReferenceCount}`,
+    ),
+  "completion audit markdown summary must expose native blocker command and closure counts",
+);
+assert(
+  completionEvidenceBoundaryAudit.blockerCommandSummary.rows.every((row) =>
+    completionAuditMarkdown.includes(
+      `  - ${row.requirement}: status=${row.status}; gateClosed=${row.gateClosed}; native cases=${row.nativeCaseIds.length}; capture commands=${row.nextCaptureCommands.length}; readiness commands=${row.candidateReadinessCommands.length}; apply commands=${row.candidateApplyCommands.length}; command references=${row.commandReferenceCount}`,
+    ),
+  ),
+  "completion audit markdown summary must expose every native blocker command closure row",
 );
 assert(
   completionAuditMarkdown.includes(
