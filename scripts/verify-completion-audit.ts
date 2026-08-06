@@ -4299,7 +4299,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 208,
+    sourceCheckCount: 209,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4362,7 +4362,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 264,
+    sourceCheckCount: 265,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 127,
@@ -4438,7 +4438,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
-  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
 ] as const;
 

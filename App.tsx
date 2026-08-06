@@ -2752,6 +2752,7 @@ function AppContent() {
   const trimmedAccountName = accountName.trim();
   const trimmedEditingAccountName = editingAccountName.trim();
   const hasAccountNameInput = Boolean(trimmedAccountName);
+  const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);
   const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;
   const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
@@ -6114,16 +6115,16 @@ function AppContent() {
               accountDeleteAccessibilityLabel,
             }) => {
               const isEditing = editingAccountId === account.id;
-              const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;
-              const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;
-              const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';
-              const renameClearAccessibilityLabel = trimmedEditingAccountName ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
+              const isRenameClearDisabled = !hasEditingAccountNameInput || isBusy;
+              const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;
+              const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
+              const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
-              const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';
+              const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
                 ? '保存重命名账号，保存中'
-                : trimmedEditingAccountName
+                : hasEditingAccountNameInput
                   ? '保存重命名账号'
                   : '保存重命名账号，待名称';
               return (

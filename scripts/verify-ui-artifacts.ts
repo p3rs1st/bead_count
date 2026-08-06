@@ -1910,7 +1910,7 @@ const busyProtectedActionCoverage = [
       "accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}",
       "onPress={restoreAccountSearch}",
       "notify('账号搜索已恢复', '已显示全部账号。', 'info');",
-      "const trimmedAccountName = accountName.trim();\n  const trimmedEditingAccountName = editingAccountName.trim();\n  const hasAccountNameInput = Boolean(trimmedAccountName);",
+      "const trimmedAccountName = accountName.trim();\n  const trimmedEditingAccountName = editingAccountName.trim();\n  const hasAccountNameInput = Boolean(trimmedAccountName);\n  const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);",
       "const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;",
       "const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';",
       "disabled={isAccountNameClearDisabled}",
@@ -1925,14 +1925,14 @@ const busyProtectedActionCoverage = [
       "accessibilityLabel={accountNameClearAccessibilityLabel}",
       "notify('新账号名称已清空', '已清空待创建账号名称。', 'info');",
       "const clearRenameAccountInput = () => {",
-      "const renameClearAccessibilityLabel = trimmedEditingAccountName ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
+      "const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
       "accessibilityLabel={renameClearAccessibilityLabel}",
       "notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');",
-      "const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;",
-      "const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;",
-      "const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';",
+      "const isRenameClearDisabled = !hasEditingAccountNameInput || isBusy;",
+      "const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;",
+      "const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';",
       "const renameCancelActionText = isBusy ? '处理中' : '取消';",
-      "const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';",
+      "const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';",
       "disabled={isRenameClearDisabled}",
       "accessibilityState={{ disabled: isRenameClearDisabled, busy: isBusy }}",
       "{renameClearActionText}",
@@ -1941,7 +1941,7 @@ const busyProtectedActionCoverage = [
       "{renameSaveActionText}",
       "const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';",
       "accessibilityLabel={renameCancelAccessibilityLabel}",
-      "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : trimmedEditingAccountName\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
+      "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : hasEditingAccountNameInput\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
       "accessibilityLabel={renameSaveAccessibilityLabel}",
       "notify('无法创建账号', '账号名称不能为空。', 'error');",
       "const accountNameExistsResponsive = async (accounts: AppState['accounts'], name: string, excludeAccountId = '') =>",
@@ -3640,6 +3640,22 @@ assert(
 assert(
   !appSource.includes("const isRenameSaveDisabled = isRenameClearDisabled;"),
   "account rename save disabled state must stay independent from the clear action disabled state",
+);
+assert(
+  !appSource.includes("const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;"),
+  "account rename clear disabled state must use the named rename input state",
+);
+assert(
+  !appSource.includes("const isRenameSaveDisabled = !trimmedEditingAccountName || isBusy;"),
+  "account rename save disabled state must use the named rename input state",
+);
+assert(
+  !appSource.includes("const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';"),
+  "account rename clear action label must use the named rename input state",
+);
+assert(
+  !appSource.includes("const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';"),
+  "account rename save action label must use the named rename input state",
 );
 assert(
   !appSource.includes("const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;"),
