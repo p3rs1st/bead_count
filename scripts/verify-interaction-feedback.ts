@@ -688,6 +688,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const hasAccountNameInput = Boolean(trimmedAccountName);",
       "const isAccountCreateDisabled = !hasAccountNameInput || isBusy;",
       "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : hasAccountNameInput\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
+      "const accountCreateAccessibilityHint = hasAccountNameInput\n    ? '会新增一个空账号并立即切换到该账号，现有账号库存和图纸不会被修改。'\n    : '输入账号名称后才能创建并切换。';",
+      "accessibilityHint={accountCreateAccessibilityHint}",
     ],
     reportEvidence: [
       {
@@ -740,6 +742,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);",
       "const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;",
       "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : hasEditingAccountNameInput\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
+      "const renameSaveAccessibilityHint = hasEditingAccountNameInput\n                ? '只会保存当前账号名称，库存数量和图纸不会被修改。'\n                : '输入新的账号名称后才能保存。';",
+      "accessibilityHint={renameSaveAccessibilityHint}",
     ],
     reportEvidence: [
       {
