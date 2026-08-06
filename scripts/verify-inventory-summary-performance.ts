@@ -368,10 +368,12 @@ assertIncludes(appSource, "const codeLabel = displayCode(item.mard, item.coco);"
 assertIncludes(appSource, "const mardLabel = normalizeMardCode(item.mard) || '-';", "visible inventory cell memo");
 assertIncludes(appSource, "const cocoLabel = normalizeCocoCode(item.coco) || '-';", "visible inventory cell memo");
 assertIncludes(appSource, "const accessibilityLabel = `${codeLabel} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`;", "visible inventory cell memo");
-assertIncludes(appSource, "return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel };", "visible inventory cell memo");
+assertIncludes(appSource, "const accessibilityHint = '会把该颜色填入单色编辑，不会立即修改库存；检查数量后点应用保存。';", "visible inventory cell memo");
+assertIncludes(appSource, "return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel, accessibilityHint };", "visible inventory cell memo");
 assertIncludes(appSource, "}, [hasInventorySearch, normalizedInventoryCocoSearch, normalizedInventoryMardSearch, visibleInventory]);", "visible inventory cell memo");
-assertIncludes(appSource, "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel }) => (", "visible inventory cell render");
+assertIncludes(appSource, "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel, accessibilityHint }) => (", "visible inventory cell render");
 assertIncludes(appSource, "accessibilityLabel={accessibilityLabel}", "visible inventory cell render");
+assertIncludes(appSource, "accessibilityHint={accessibilityHint}", "visible inventory cell render");
 assertIncludes(appSource, "{mardLabel}", "visible inventory cell render");
 assertIncludes(appSource, "{cocoLabel}", "visible inventory cell render");
 assertIncludes(appSource, "const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';", "mapped selected color notice");
