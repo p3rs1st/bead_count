@@ -28019,6 +28019,9 @@ const markdownGateLines = (gates: PromptArtifactGate[]) =>
   gates
     .map((gate) => `  - ${gate.name}: ${gate.status} via \`${gate.command}\` -> \`${gate.artifact}\`; ${gate.detail}`)
     .join("\n");
+const firstBlockedExitCriterion = completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria.find(
+  (criterion) => !criterion.satisfied,
+);
 const completionAuditMarkdown = [
   "# Completion Audit Summary",
   "",
@@ -28039,6 +28042,25 @@ const completionAuditMarkdown = [
   `- First blocked step: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.id}`,
   `- First blocked command: \`${nativeManualFinalizationSequenceAudit.firstBlockedStep.command}\``,
   `- First blocked detail: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.detail}`,
+  "",
+  "## Remaining Blocker Overview",
+  "",
+  `- App/feature/UX/runtime blocker groups: ${blockerCategorySummary.appFeatureUxRuntime}`,
+  `- Testing/coverage blocker groups: ${blockerCategorySummary.testingCoverage}`,
+  `- Native/manual blocker groups gated closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
+  `- Native/manual blocker groups ready: ${nativeManualBlockerClosureAudit.readyBlockerCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
+  `- Completion gate matrix closed gates: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}/${nativeManualCompletionBlockerGateMatrix.closedGateCount + nativeManualCompletionBlockerGateMatrix.openGateCount}`,
+  `- Blocked exit criteria: ${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount}/${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total}`,
+  `- Blocked deliverables: ${deliverableExitCriteriaCoverageSummary.blockedDeliverableCount}/${deliverableExitCriteriaCoverageSummary.deliverableCount}`,
+  `- Blocked prompt checklist items: ${promptExitCriteriaCoverageSummary.blockedPromptCount}/${promptExitCriteriaCoverageSummary.promptCount}`,
+  `- Native/manual-dependent blocked exit criteria: ${exitCriteriaUnblockPlanSummary.nativeManualDependentCount}`,
+  `- First blocked exit criterion: ${firstBlockedExitCriterion?.id ?? "None"}`,
+  `- First blocked exit command: ${firstBlockedExitCriterion ? `\`${firstBlockedExitCriterion.command}\`` : "None"}`,
+  `- First blocked exit evidence: ${firstBlockedExitCriterion ? `\`${firstBlockedExitCriterion.evidence}\`` : "None"}`,
+  "- Current closure blocking signals:",
+  formatMarkdownList(nativeManualBlockerClosureAudit.blockingSignals),
+  "- Blocker group requirements:",
+  formatMarkdownList(blockerGroups.map((blocker) => `${blocker.requirement} (${blocker.status})`)),
   "",
   "## Native Manual Evidence Gap",
   "",
@@ -28225,9 +28247,46 @@ const completionAuditMarkdown = [
 assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
+    completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(`- App/feature/UX/runtime blocker groups: ${blockerCategorySummary.appFeatureUxRuntime}`) &&
+    completionAuditMarkdown.includes(`- Testing/coverage blocker groups: ${blockerCategorySummary.testingCoverage}`) &&
+    completionAuditMarkdown.includes(
+      `- Native/manual blocker groups gated closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Native/manual blocker groups ready: ${nativeManualBlockerClosureAudit.readyBlockerCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Completion gate matrix closed gates: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}/${nativeManualCompletionBlockerGateMatrix.closedGateCount + nativeManualCompletionBlockerGateMatrix.openGateCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Blocked exit criteria: ${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount}/${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Blocked deliverables: ${deliverableExitCriteriaCoverageSummary.blockedDeliverableCount}/${deliverableExitCriteriaCoverageSummary.deliverableCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Blocked prompt checklist items: ${promptExitCriteriaCoverageSummary.blockedPromptCount}/${promptExitCriteriaCoverageSummary.promptCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Native/manual-dependent blocked exit criteria: ${exitCriteriaUnblockPlanSummary.nativeManualDependentCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- First blocked exit criterion: ${firstBlockedExitCriterion?.id ?? "None"}`),
+  "completion audit markdown summary must expose the top-level blocker overview",
+);
+assert(
+  !completionAuditMarkdown.includes("undefined"),
+  "completion audit markdown summary must not expose undefined values",
+);
+assert(
+  nativeManualBlockerClosureAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)) &&
+    blockerGroups.every((blocker) => completionAuditMarkdown.includes(`  - ${blocker.requirement} (${blocker.status})`)),
+  "completion audit markdown summary must expose closure signals and blocker group requirements in the overview",
 );
 assert(
   completionAuditMarkdown.includes(
