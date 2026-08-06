@@ -308,6 +308,17 @@ assert(
 );
 assert(
   [
+    "const rollbackPatternDialogAccessibilityHint = [rollbackPatternConfirmText, rollbackPatternImpactText].filter(Boolean).join(' ');",
+    "accessibilityHint={rollbackPatternDialogAccessibilityHint}",
+    "const deletePatternDialogAccessibilityHint = [deletePatternConfirmText, deletePatternImpactText].filter(Boolean).join(' ');",
+    "accessibilityHint={deletePatternDialogAccessibilityHint}",
+    "const deleteAccountDialogAccessibilityHint = [deleteAccountConfirmText, deleteAccountImpactText].filter(Boolean).join(' ');",
+    "accessibilityHint={deleteAccountDialogAccessibilityHint}",
+  ].every((snippet) => appSource.includes(snippet)),
+  "destructive confirmation modals must expose visible impact text through accessibility hints",
+);
+assert(
+  [
     "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
     "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
     "const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';",
@@ -414,6 +425,7 @@ const report = {
     "busy notice close button exposes processing state in its accessibility label",
     "busy modal close and cancel buttons expose processing state in their accessibility labels",
     "busy save and confirm buttons expose save state in their accessibility labels",
+    "destructive confirmation modals expose visible impact text through accessibility hints",
     "busy file import and export buttons expose current phase in their accessibility labels",
     "busy windowed list controls expose processing state in their accessibility labels",
     "all visible progress indicators expose accessibility labels",

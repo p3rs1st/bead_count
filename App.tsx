@@ -2581,6 +2581,7 @@ function AppContent() {
   const rollbackPatternConfirmText = rollbackPatternTarget
     ? `确认回退「${rollbackPatternTarget.name}」？`
     : '';
+  const rollbackPatternDialogAccessibilityHint = [rollbackPatternConfirmText, rollbackPatternImpactText].filter(Boolean).join(' ');
   const deletePatternTarget = deletePatternId ? activePatternById.get(deletePatternId) ?? null : null;
   const deletePatternImpactText = useMemo(() => {
     if (!deletePatternTarget) {
@@ -2591,6 +2592,7 @@ function AppContent() {
   const deletePatternConfirmText = deletePatternTarget
     ? `确认删除「${deletePatternTarget.name}」？`
     : '';
+  const deletePatternDialogAccessibilityHint = [deletePatternConfirmText, deletePatternImpactText].filter(Boolean).join(' ');
   const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;
   const visibleSelectedPatternRows = useMemo(
     () => selectedPatternDetail ? selectedPatternDetail.rows.slice(0, visiblePatternDetailCount) : [],
@@ -2744,6 +2746,7 @@ function AppContent() {
   const deleteAccountConfirmText = deleteAccountTarget
     ? `确认删除「${deleteAccountTarget.name}」？该账号的库存和图纸记录会一并删除。`
     : '';
+  const deleteAccountDialogAccessibilityHint = [deleteAccountConfirmText, deleteAccountImpactText].filter(Boolean).join(' ');
   const accountSearchTerm = accountSearch.trim();
   const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
@@ -6923,7 +6926,12 @@ function AppContent() {
 
       <Modal visible={Boolean(rollbackPatternTarget)} transparent animationType="fade" onRequestClose={closeRollbackPatternDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框" accessibilityViewIsModal>
+          <View
+            style={styles.dialogPanel}
+            accessibilityLabel="回退图纸确认对话框"
+            accessibilityHint={rollbackPatternDialogAccessibilityHint}
+            accessibilityViewIsModal
+          >
             <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>回退图纸库存</Text>
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{rollbackPatternConfirmText}</Text>
             {rollbackPatternImpactText ? (
@@ -6981,7 +6989,12 @@ function AppContent() {
 
       <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框" accessibilityViewIsModal>
+          <View
+            style={styles.dialogPanel}
+            accessibilityLabel="删除图纸确认对话框"
+            accessibilityHint={deletePatternDialogAccessibilityHint}
+            accessibilityViewIsModal
+          >
             <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>删除图纸</Text>
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{deletePatternConfirmText}</Text>
             {deletePatternImpactText ? (
@@ -7039,7 +7052,12 @@ function AppContent() {
 
       <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框" accessibilityViewIsModal>
+          <View
+            style={styles.dialogPanel}
+            accessibilityLabel="删除账号确认对话框"
+            accessibilityHint={deleteAccountDialogAccessibilityHint}
+            accessibilityViewIsModal
+          >
             <Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>删除账号</Text>
             <Text style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>{deleteAccountConfirmText}</Text>
             {deleteAccountImpactText ? (
