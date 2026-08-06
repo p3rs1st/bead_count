@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T17:11:06.078Z",
+  "generatedAt": "2026-08-06T17:19:26.661Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9819e1755795a5b359b6228358b43af5caee6f0c6d834185ca364ddd1cddcdbf"
+      "sha256": "88b82777425d80d98b1fe8153fcfab560ce6e9f431d65eeca778801ae3a2ed59"
     },
     {
       "file": "App.tsx",
-      "sha256": "92d793639d7fa48db6d89c0fd594855ff6c6384dc5e1a15ac66a29a722d245fd"
+      "sha256": "fed7d0a45bd7850d8b3aa63d291fc42277d292395c9a2b191481357536e7d3fb"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1118,
+    "sourceCheckCount": 1119,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -34,7 +34,7 @@
     {
       "id": "startup-load-failure-feedback",
       "requirement": "Startup storage load failure or corrupt saved state shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
-      "sourceCheckCount": 22,
+      "sourceCheckCount": 23,
       "reportEvidence": [
         {
           "reports": [

@@ -4350,6 +4350,7 @@ function AppContent() {
       <SafeAreaView
         style={styles.loading}
         accessibilityLabel="正在加载本地库存"
+        accessibilityHint="加载完成后进入库存工作台"
         accessibilityRole="progressbar"
         accessibilityLiveRegion="polite"
       >

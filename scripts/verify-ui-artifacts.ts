@@ -2013,6 +2013,7 @@ const accessibilityStateCoverage = [
     requirement: "startup loading state is announced as progress feedback before local inventory is ready",
     sourceChecks: [
       'accessibilityLabel="正在加载本地库存"',
+      'accessibilityHint="加载完成后进入库存工作台"',
       'accessibilityRole="progressbar"',
       'accessibilityLiveRegion="polite"',
       '<ActivityIndicator size="large" color="#0F766E" accessibilityLabel="启动加载进度指示器" />',

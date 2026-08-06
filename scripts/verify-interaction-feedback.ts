@@ -770,6 +770,7 @@ const contracts: FeedbackContract[] = [
       { file: "src/lib/storage.ts", snippet: "export const normalizeAppStateResponsive = async" },
       { file: "src/lib/storage.ts", snippet: "const normalized = await normalizeAppStateResponsive(parsed);" },
       { file: "App.tsx", snippet: 'accessibilityLabel="正在加载本地库存"' },
+      { file: "App.tsx", snippet: 'accessibilityHint="加载完成后进入库存工作台"' },
       { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
       { file: "App.tsx", snippet: '<ActivityIndicator size="large" color="#0F766E" accessibilityLabel="启动加载进度指示器" />' },

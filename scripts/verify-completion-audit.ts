@@ -3616,7 +3616,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "startup-loading-live-region",
     requirement: "startup loading state is announced as progress feedback before local inventory is ready",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "busy-live-region",
@@ -4292,7 +4292,7 @@ const expectedInteractionFeedbackContractIds = [
 const expectedInteractionFeedbackContractEvidence = [
   {
     id: "startup-load-failure-feedback",
-    sourceCheckCount: 22,
+    sourceCheckCount: 23,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 7,
