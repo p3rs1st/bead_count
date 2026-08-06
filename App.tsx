@@ -2105,10 +2105,10 @@ function AppContent() {
   const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;
   const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;
   const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
-  const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
-  const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;
-  const inventoryListViewResetActionText = canResetInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
+  const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
+  const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;
+  const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
+  const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;

@@ -2169,9 +2169,9 @@ const accessibilityStateCoverage = [
       "accessibilityLabel={filter.accessibilityLabel}",
       "const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;",
       "{inventoryFilterActionText(filter.label, inventoryFilterCounts[filter.key])}",
-      "const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;",
-      "const inventoryListViewResetActionText = canResetInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';",
-      "const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
+      "const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;",
+      "const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';",
+      "const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
       "accessibilityLabel={inventoryListViewResetAccessibilityLabel}",
       "notify('库存筛选已恢复', '已显示全部库存并清空搜索。', 'info');",
     ],
@@ -3680,6 +3680,14 @@ assert(
 assert(
   !appSource.includes("const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;"),
   "low-stock target reset disabled state must use the named custom-target state",
+);
+assert(
+  !appSource.includes("const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;"),
+  "inventory list reset state must use the named custom-list-view state",
+);
+assert(
+  !appSource.includes("const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;"),
+  "inventory list reset disabled state must use the named custom-list-view state",
 );
 assert(
   !appSource.includes("if (accountNameExists(nextName"),

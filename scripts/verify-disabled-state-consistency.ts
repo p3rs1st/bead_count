@@ -77,7 +77,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "恢复全部库存筛选和搜索",
     disabledReasonLabel: "库存已显示全部筛选和搜索",
     variableName: "inventoryListViewResetAccessibilityLabel",
-    conditionSnippet: "const inventoryListViewResetAccessibilityLabel = canResetInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
+    conditionSnippet: "const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';",
     bindingSnippet: "accessibilityLabel={inventoryListViewResetAccessibilityLabel}",
   },
   {

@@ -279,6 +279,11 @@ assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventoryS
 assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory search action labels");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
+assertIncludes(appSource, "const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;", "precomputed inventory window reset state");
+assertIncludes(appSource, "const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;", "precomputed inventory window reset state");
+assertIncludes(appSource, "const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';", "inventory window reset action labels");
+assertExcludes(appSource, "const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;", "raw inventory window reset state");
+assertExcludes(appSource, "const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;", "raw inventory window reset state");
 assertIncludes(appSource, "const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;", "inventory window show-more label");
 assertIncludes(appSource, "const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse label");
 assertIncludes(appSource, "const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;", "inventory window busy action labels");

@@ -18,10 +18,13 @@ type VerifiedReportEvidence = ReportEvidence & {
 type FeedbackContract = {
   id: string;
   requirement: string;
-  sourceChecks: Array<{
+  sourceChecks: Array<({
     file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "tests/web-ui.spec.ts";
     snippet: string;
-  }>;
+  } | {
+    file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "tests/web-ui.spec.ts";
+    absentSnippet: string;
+  })>;
   reportEvidence: ReportEvidence[];
 };
 type LongActionEntryPoint = {
@@ -1164,8 +1167,11 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "disabled={isLowStockReplenishmentDisabled}" },
       { file: "App.tsx", snippet: "accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}" },
       { file: "App.tsx", snippet: "pressed && !isLowStockReplenishmentDisabled && styles.compactSecondaryButtonPressed" },
+      { file: "App.tsx", snippet: "const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;" },
+      { file: "App.tsx", snippet: "const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';" },
       { file: "App.tsx", snippet: "pressed && !isInventorySearchClearDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "pressed && !isInventoryListViewResetDisabled && styles.compactSecondaryButtonPressed" },
+      { file: "App.tsx", absentSnippet: "const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;" },
       { file: "App.tsx", snippet: "{lowStockReplenishmentActionText}" },
       { file: "App.tsx", snippet: "const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';" },
       { file: "App.tsx", snippet: "{dataLowStockFillActionText}" },
@@ -1965,7 +1971,11 @@ const contracts: FeedbackContract[] = [
 ];
 
 const verifiedContracts = contracts.map((contract) => {
-  const missingSourceChecks = contract.sourceChecks.filter(({ file, snippet }) => !sourceByFile[file].includes(snippet));
+  const missingSourceChecks = contract.sourceChecks.filter((check) =>
+    "snippet" in check
+      ? !sourceByFile[check.file].includes(check.snippet)
+      : sourceByFile[check.file].includes(check.absentSnippet),
+  );
   assert.deepEqual(
     missingSourceChecks,
     [],
