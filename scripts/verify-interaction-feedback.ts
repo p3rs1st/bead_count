@@ -1593,6 +1593,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';" },
       { file: "App.tsx", snippet: "const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';" },
       { file: "App.tsx", snippet: "const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';" },
+      { file: "App.tsx", snippet: "const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';" },
+      { file: "App.tsx", snippet: "accessibilityHint={zoomedPatternModalAccessibilityHint}" },
       { file: "App.tsx", snippet: "const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';" },
       { file: "App.tsx", snippet: "const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';" },
       { file: "App.tsx", snippet: "? isBusy ? '处理中' : '补齐当前筛选缺口'" },

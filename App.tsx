@@ -2656,6 +2656,7 @@ function AppContent() {
       : '',
     [zoomedPattern, zoomedPatternBeadTotal],
   );
+  const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';
   const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
   const patternActionShortage = patternActionData?.shortage ?? [];
@@ -7095,7 +7096,12 @@ function AppContent() {
       </Modal>
 
       <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={closeZoomedPattern}>
-        <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框" accessibilityViewIsModal>
+        <SafeAreaView
+          style={styles.zoomModal}
+          accessibilityLabel="全屏图纸对话框"
+          accessibilityHint={zoomedPatternModalAccessibilityHint}
+          accessibilityViewIsModal
+        >
           <View style={styles.zoomHeader}>
             <View style={styles.zoomTitleGroup}>
               <Text style={styles.zoomTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{zoomedPatternTitleText}</Text>
