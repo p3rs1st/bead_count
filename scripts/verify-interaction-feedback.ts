@@ -349,6 +349,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={patternInspectAccessibilityLabel}",
     onPressSnippet: "onPress={() => openSelectedPattern(pattern)}",
     handlerSnippets: [
+      "accessibilityHint={patternInspectAccessibilityHint}",
       "const openSelectedPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "const opened = await runBusy('准备明细', async () =>",
       "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);",
@@ -1708,6 +1709,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternExportActionText = canInspect ? isBusy ? '处理中' : '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';" },
       { file: "App.tsx", snippet: "const patternDeleteActionText = isBusy ? '处理中' : '删除';" },
       { file: "App.tsx", snippet: "const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;" },
+      { file: "App.tsx", snippet: "const patternInspectAccessibilityHint = canInspect\n        ? '会打开图纸明细查看用量、库存状态和缺口，不会扣减或修改库存。'\n        : '识别成功且有用量明细后才能查看图纸明细。';" },
       { file: "App.tsx", snippet: "const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;" },
       { file: "App.tsx", snippet: "const patternZoomAccessibilityHint = pattern.imageUri\n        ? '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。'\n        : '需要保留图纸图片后才能打开全屏查看。';" },
       { file: "App.tsx", snippet: "const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;" },
@@ -1760,6 +1762,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{patternExportActionText}" },
       { file: "App.tsx", snippet: "{patternDeleteActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternInspectAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityHint={patternInspectAccessibilityHint}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternZoomAccessibilityLabel}" },
       { file: "App.tsx", snippet: "accessibilityHint={patternZoomAccessibilityHint}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternRerunAccessibilityLabel}" },

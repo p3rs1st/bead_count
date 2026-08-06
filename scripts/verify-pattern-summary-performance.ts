@@ -404,6 +404,7 @@ assertIncludes(appSource, "const patternRollbackActionText = pattern.status === 
 assertIncludes(appSource, "const patternExportActionText = canInspect ? isBusy ? '处理中' : '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternDeleteActionText = isBusy ? '处理中' : '删除';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;", "memoized pattern card accessibility labels");
+assertIncludes(appSource, "const patternInspectAccessibilityHint = canInspect\n        ? '会打开图纸明细查看用量、库存状态和缺口，不会扣减或修改库存。'\n        : '识别成功且有用量明细后才能查看图纸明细。';", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternZoomAccessibilityHint = pattern.imageUri\n        ? '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。'\n        : '需要保留图纸图片后才能打开全屏查看。';", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;", "memoized pattern card accessibility labels");
@@ -423,6 +424,7 @@ assertIncludes(appSource, "patternRollbackActionText,", "memoized pattern card a
 assertIncludes(appSource, "patternExportActionText,", "memoized pattern card action labels");
 assertIncludes(appSource, "patternDeleteActionText,", "memoized pattern card action labels");
 assertIncludes(appSource, "patternInspectAccessibilityLabel,", "memoized pattern card accessibility labels");
+assertIncludes(appSource, "patternInspectAccessibilityHint,", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "patternZoomAccessibilityLabel,", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "patternZoomAccessibilityHint,", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "patternRerunAccessibilityLabel,", "memoized pattern card accessibility labels");
@@ -467,6 +469,7 @@ assertIncludes(appSource, "patternRollbackActionText,", "memoized pattern card a
 assertIncludes(appSource, "patternExportActionText,", "memoized pattern card action render");
 assertIncludes(appSource, "patternDeleteActionText,", "memoized pattern card action render");
 assertIncludes(appSource, "patternInspectAccessibilityLabel,", "memoized pattern card accessibility render");
+assertIncludes(appSource, "patternInspectAccessibilityHint,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternZoomAccessibilityLabel,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternZoomAccessibilityHint,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternRerunAccessibilityLabel,", "memoized pattern card accessibility render");
@@ -487,6 +490,7 @@ assertIncludes(appSource, "{patternRollbackActionText}", "memoized pattern card 
 assertIncludes(appSource, "{patternExportActionText}", "memoized pattern card action render");
 assertIncludes(appSource, "{patternDeleteActionText}", "memoized pattern card action render");
 assertIncludes(appSource, "accessibilityLabel={patternInspectAccessibilityLabel}", "memoized pattern card accessibility render");
+assertIncludes(appSource, "accessibilityHint={patternInspectAccessibilityHint}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityLabel={patternZoomAccessibilityLabel}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityHint={patternZoomAccessibilityHint}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityLabel={patternRerunAccessibilityLabel}", "memoized pattern card accessibility render");

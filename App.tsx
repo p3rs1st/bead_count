@@ -2236,6 +2236,9 @@ function AppContent() {
       const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
       const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
       const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;
+      const patternInspectAccessibilityHint = canInspect
+        ? '会打开图纸明细查看用量、库存状态和缺口，不会扣减或修改库存。'
+        : '识别成功且有用量明细后才能查看图纸明细。';
       const patternZoomAccessibilityHint = pattern.imageUri
         ? '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。'
         : '需要保留图纸图片后才能打开全屏查看。';
@@ -2277,6 +2280,7 @@ function AppContent() {
         patternRollbackAccessibilityLabel,
         patternExportAccessibilityLabel,
         patternDeleteAccessibilityLabel,
+        patternInspectAccessibilityHint,
         patternZoomAccessibilityHint,
         patternRerunAccessibilityHint,
         patternExportAccessibilityHint,
@@ -5644,6 +5648,7 @@ function AppContent() {
                     patternRollbackAccessibilityLabel,
                     patternExportAccessibilityLabel,
                     patternDeleteAccessibilityLabel,
+                    patternInspectAccessibilityHint,
                     patternZoomAccessibilityHint,
                     patternRerunAccessibilityHint,
                     patternExportAccessibilityHint,
@@ -5755,6 +5760,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isInspectDisabled, busy: isBusy }}
                             accessibilityLabel={patternInspectAccessibilityLabel}
+                            accessibilityHint={patternInspectAccessibilityHint}
                             onPress={() => openSelectedPattern(pattern)}
                           >
                             <Text
