@@ -277,6 +277,10 @@ assertIncludes(appSource, "const isLowStockTargetResetDisabled = !hasCustomLowSt
 assertIncludes(appSource, "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory search action labels");
+assertIncludes(appSource, "const hasHiddenInventoryRows = hiddenFilteredInventoryCount > 0;", "precomputed inventory window visibility state");
+assertIncludes(appSource, "const isInventoryListExpanded = visibleInventory.length > inventoryListInitialVisibleCount;", "precomputed inventory window visibility state");
+assertExcludes(appSource, "const canShowMoreInventory = hiddenFilteredInventoryCount > 0;", "raw inventory window visibility state");
+assertExcludes(appSource, "const canCollapseInventory = visibleInventory.length > inventoryListInitialVisibleCount;", "raw inventory window visibility state");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;", "precomputed inventory window reset state");
@@ -322,6 +326,8 @@ assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomput
 assertIncludes(appSource, "{lowStockTargetResetActionText}", "empty low stock target action labels");
 assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{inventorySearchClearActionText}", "empty inventory search action labels");
+assertIncludes(appSource, "{hasHiddenInventoryRows ? (", "inventory window visibility state");
+assertIncludes(appSource, "{isInventoryListExpanded ? (", "inventory window visibility state");
 assertIncludes(appSource, "pressed && !isShowMoreInventoryDisabled && styles.compactSecondaryButtonPressed", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isShowMoreInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");

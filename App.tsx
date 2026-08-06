@@ -2090,8 +2090,8 @@ function AppContent() {
     });
   }, [hasInventorySearch, normalizedInventoryCocoSearch, normalizedInventoryMardSearch, visibleInventory]);
   const hiddenFilteredInventoryCount = Math.max(0, filteredInventory.length - visibleInventory.length);
-  const canShowMoreInventory = hiddenFilteredInventoryCount > 0;
-  const canCollapseInventory = visibleInventory.length > inventoryListInitialVisibleCount;
+  const hasHiddenInventoryRows = hiddenFilteredInventoryCount > 0;
+  const isInventoryListExpanded = visibleInventory.length > inventoryListInitialVisibleCount;
   const isShowMoreInventoryDisabled = isBusy;
   const isCollapseInventoryDisabled = isBusy;
   const inventoryWindowSummaryText = formatWindowedListSummaryText(
@@ -5196,7 +5196,7 @@ function AppContent() {
                     {inventoryWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
-                    {canShowMoreInventory ? (
+                    {hasHiddenInventoryRows ? (
                       <Pressable
                         style={({ pressed }) => [
                           styles.compactSecondaryButton,
@@ -5219,7 +5219,7 @@ function AppContent() {
                         </Text>
                       </Pressable>
                     ) : null}
-                    {canCollapseInventory ? (
+                    {isInventoryListExpanded ? (
                       <Pressable
                         style={({ pressed }) => [
                           styles.compactSecondaryButton,
