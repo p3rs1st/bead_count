@@ -1992,6 +1992,8 @@ function AppContent() {
   const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment
     ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'
     : '当前没有需要填入批量输入的补货数量。';
+  const batchInputOnlyAccessibilityHint = '只会把数量填入批量输入，不会立即修改库存；检查后点批量应用保存。';
+  const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2657,6 +2659,7 @@ function AppContent() {
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
   const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;
+  const selectedPatternShortageFillAccessibilityHint = selectedPatternDetail?.shortageCount ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
   const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
@@ -2690,6 +2693,7 @@ function AppContent() {
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';
   const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，生成中' : '填入图纸缺口到批量输入';
+  const patternShortageFillAccessibilityHint = patternActionShortageCount ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
   const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';
   const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
   const patternDeductConfirmAccessibilityLabel = isBusy
@@ -2725,6 +2729,7 @@ function AppContent() {
     : filteredPatternCombinedShortage.colorCount
       ? '填入当前筛选图纸合并缺口到批量输入'
       : '填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货';
+  const filteredPatternShortageFillAccessibilityHint = filteredPatternCombinedShortage.colorCount ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
   const isDataLowStockFillDisabled = !hasLowStockReplenishment || isBusy;
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
@@ -3169,6 +3174,8 @@ function AppContent() {
   const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';
   const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? '补齐查询颜色，处理中' : '补齐查询颜色';
   const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? '填入查询颜色图纸缺口到批量输入，处理中' : '填入查询颜色图纸缺口到批量输入';
+  const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0 ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
+  const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
   const queryActionHintText = !queryColor
     ? hasQueryInput
       ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO。'
@@ -3181,6 +3188,7 @@ function AppContent() {
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
+  const collectionFillAccessibilityHint = batchInputOnlyAccessibilityHint;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
@@ -4661,6 +4669,7 @@ function AppContent() {
                   disabled={isQueryReplenishDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={queryReplenishAccessibilityLabel}
+                  accessibilityHint={queryReplenishAccessibilityHint}
                   accessibilityState={{ disabled: isQueryReplenishDisabled, busy: isBusy }}
                   onPress={fillQueryColorToBatch}
                 >
@@ -4682,6 +4691,7 @@ function AppContent() {
                   disabled={isQueryPatternDemandFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={queryPatternDemandFillAccessibilityLabel}
+                  accessibilityHint={queryPatternDemandFillAccessibilityHint}
                   accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}
                   onPress={fillQueryPatternDemandToBatch}
                 >
@@ -4776,6 +4786,7 @@ function AppContent() {
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}
+                  accessibilityHint={collectionFillAccessibilityHint}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >
@@ -5515,6 +5526,7 @@ function AppContent() {
                 disabled={isFilteredPatternShortageFillDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={filteredPatternShortageFillAccessibilityLabel}
+                accessibilityHint={filteredPatternShortageFillAccessibilityHint}
                 accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}
                 onPress={fillFilteredPatternShortageToBatch}
               >
@@ -6649,6 +6661,7 @@ function AppContent() {
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     accessibilityLabel={selectedPatternShortageFillAccessibilityLabel}
+                    accessibilityHint={selectedPatternShortageFillAccessibilityHint}
                     onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
                     <Text
@@ -6896,6 +6909,7 @@ function AppContent() {
                   disabled={isPatternShortageFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={patternShortageFillAccessibilityLabel}
+                  accessibilityHint={patternShortageFillAccessibilityHint}
                   accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}
                 >
