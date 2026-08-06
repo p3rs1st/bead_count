@@ -2784,6 +2784,7 @@ function AppContent() {
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
+  const patternNameInputAccessibilityHint = '输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。';
   const patternNameClearAccessibilityHint = hasPatternNameInput ? inputClearAccessibilityHint : '当前没有可清空的图纸名称输入。';
   const patternSearchClearAccessibilityHint = hasPatternSearch ? inputClearAccessibilityHint : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
@@ -2861,6 +2862,7 @@ function AppContent() {
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
     ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号。`
     : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个。`;
+  const accountNameInputAccessibilityHint = '输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。';
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const accountNameClearAccessibilityHint = hasAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的新账号名称输入。';
   const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
@@ -5427,6 +5429,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="图纸名称"
+                accessibilityHint={patternNameInputAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -6304,6 +6307,7 @@ function AppContent() {
               const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
               const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameClearAccessibilityHint = hasEditingAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的重命名账号名称输入。';
+              const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameCancelAccessibilityHint = '只会退出重命名编辑，不会保存账号名称。';
@@ -6333,6 +6337,7 @@ function AppContent() {
                           editable={!isBusy}
                           onFocus={closeColorSuggestionMenu}
                           accessibilityLabel="重命名账号名称"
+                          accessibilityHint={renameInputAccessibilityHint}
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -6633,6 +6638,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="新账号名称"
+                accessibilityHint={accountNameInputAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}

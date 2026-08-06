@@ -35,6 +35,12 @@ type NameInputErgonomics = {
   selectTextOnFocus: true;
 };
 
+type NameInputHints = {
+  patternNameHint: string;
+  accountNameHint: string;
+  renameInputHint: string;
+};
+
 type SubmitShortcut = {
   label: string;
   onSubmitEditing: string;
@@ -106,6 +112,9 @@ const expectedDoneReturnKeyCount = 7;
 const expectedPlaceholderColor = "#7A8794";
 const expectedInventoryEditInputHint = "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。";
 const expectedColorQueryInputHint = "输入内容只会查询当前库存和图纸需求，不会修改库存数量。";
+const expectedPatternNameInputHint = "输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。";
+const expectedAccountNameInputHint = "输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。";
+const expectedRenameInputHint = "输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。";
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -342,6 +351,21 @@ for (const label of expectedNameInputLabels) {
   assert(nameInputBlock.includes("autoCorrect={false}"), `${label} must disable autocorrect for user-provided names`);
   assert(nameInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus for quick replacement`);
 }
+assert(appSource.includes(`const patternNameInputAccessibilityHint = '${expectedPatternNameInputHint}';`), "pattern name input must keep a deferred-create hint");
+assert(appSource.includes(`const accountNameInputAccessibilityHint = '${expectedAccountNameInputHint}';`), "new account name input must keep a deferred-create hint");
+assert(appSource.includes(`const renameInputAccessibilityHint = '${expectedRenameInputHint}';`), "rename account input must keep a deferred-save hint");
+assert(
+  findTextInputBlockByLabel("图纸名称").block.includes("accessibilityHint={patternNameInputAccessibilityHint}"),
+  "pattern name input must expose its deferred-create hint",
+);
+assert(
+  findTextInputBlockByLabel("新账号名称").block.includes("accessibilityHint={accountNameInputAccessibilityHint}"),
+  "new account name input must expose its deferred-create hint",
+);
+assert(
+  findTextInputBlockByLabel("重命名账号名称").block.includes("accessibilityHint={renameInputAccessibilityHint}"),
+  "rename account input must expose its deferred-save hint",
+);
 for (const { label, onSubmitEditing } of expectedSubmitShortcuts) {
   const shortcutInputBlock = findTextInputBlockByLabel(label).block;
   assert(
@@ -390,6 +414,11 @@ const nameInputErgonomics: NameInputErgonomics = {
   autoCapitalize: "none",
   autoCorrect: false,
   selectTextOnFocus: true,
+};
+const nameInputHints: NameInputHints = {
+  patternNameHint: expectedPatternNameInputHint,
+  accountNameHint: expectedAccountNameInputHint,
+  renameInputHint: expectedRenameInputHint,
 };
 const submitShortcuts: SubmitShortcut[] = expectedSubmitShortcuts.map((shortcut) => ({ ...shortcut }));
 const searchSubmitBehavior: SearchSubmitBehavior = {
@@ -453,6 +482,7 @@ const report = {
   batchCodeInputErgonomics,
   numericInputErgonomics,
   nameInputErgonomics,
+  nameInputHints,
   submitShortcuts,
   searchSubmitBehavior,
   searchInputErgonomics,
@@ -477,6 +507,7 @@ const report = {
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
     "numeric count inputs select existing text on focus for quick replacement",
     "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
+    "name inputs explain that typed names are pending until import, create, or save actions run",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",

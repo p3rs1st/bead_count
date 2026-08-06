@@ -1179,6 +1179,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "batch color-list input auto-capitalizes bead codes and disables autocorrect",
   "numeric count inputs select existing text on focus for quick replacement",
   "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
+  "name inputs explain that typed names are pending until import, create, or save actions run",
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
@@ -5127,6 +5128,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     autoCapitalize: string;
     autoCorrect: boolean;
     selectTextOnFocus: boolean;
+  };
+  nameInputHints: {
+    patternNameHint: string;
+    accountNameHint: string;
+    renameInputHint: string;
   };
   submitShortcuts: Array<{
     label: string;
@@ -9600,6 +9606,15 @@ assert.deepEqual(
     selectTextOnFocus: true,
   },
   "TextInput disabled-state consistency report must pin user-provided name keyboard ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.nameInputHints,
+  {
+    patternNameHint: "输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。",
+    accountNameHint: "输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。",
+    renameInputHint: "输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。",
+  },
+  "TextInput disabled-state consistency report must pin deferred name input hints",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.submitShortcuts,
@@ -28261,6 +28276,7 @@ const report = {
       batchCodeInputErgonomics: textInputDisabledConsistencyReport.batchCodeInputErgonomics,
       numericInputErgonomics: textInputDisabledConsistencyReport.numericInputErgonomics,
       nameInputErgonomics: textInputDisabledConsistencyReport.nameInputErgonomics,
+      nameInputHints: textInputDisabledConsistencyReport.nameInputHints,
       submitShortcuts: textInputDisabledConsistencyReport.submitShortcuts,
       searchSubmitBehavior: textInputDisabledConsistencyReport.searchSubmitBehavior,
       searchInputErgonomics: textInputDisabledConsistencyReport.searchInputErgonomics,

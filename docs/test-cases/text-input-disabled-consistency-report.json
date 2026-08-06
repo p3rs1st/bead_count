@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T23:20:07.924Z",
+  "generatedAt": "2026-08-06T23:30:03.484Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "97c6b32a40c3bb21ed6720046eed26c516b5afd11d1b590ba8bb0914e5e7b1cb"
+      "sha256": "574a0971d2e45f2af7d8c52d6b9ff0aeefb32eaecfa1d9df2529f58921175be2"
     },
     {
       "file": "App.tsx",
-      "sha256": "cede264190241719fd83191a85d365aa7fc16dc962a64f3511a5f614884d1181"
+      "sha256": "0cc1945b6415c7a9c1d5ab28b892659259eac022d91f27bb60a7bac29113e839"
     }
   ],
   "checkedInputCount": 12,
@@ -24,52 +24,52 @@
       "disabledCondition": "disabled"
     },
     {
-      "line": 4607,
+      "line": 4609,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4914,
+      "line": 4916,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4980,
+      "line": 4982,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5086,
+      "line": 5088,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5226,
+      "line": 5228,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5421,
+      "line": 5423,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5560,
+      "line": 5563,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6199,
+      "line": 6202,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6327,
+      "line": 6331,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6627,
+      "line": 6632,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -77,22 +77,22 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 4579,
+      "line": 4581,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4592,
+      "line": 4594,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4685,
+      "line": 4687,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4698,
+      "line": 4700,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
@@ -157,6 +157,11 @@
     "autoCapitalize": "none",
     "autoCorrect": false,
     "selectTextOnFocus": true
+  },
+  "nameInputHints": {
+    "patternNameHint": "输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。",
+    "accountNameHint": "输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。",
+    "renameInputHint": "输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。"
   },
   "submitShortcuts": [
     {
@@ -245,6 +250,7 @@
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
     "numeric count inputs select existing text on focus for quick replacement",
     "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
+    "name inputs explain that typed names are pending until import, create, or save actions run",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
