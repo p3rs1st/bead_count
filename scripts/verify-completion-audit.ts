@@ -3427,7 +3427,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 187,
+    sourceCheckCount: 194,
   },
   {
     id: "backup-export",
@@ -4337,7 +4337,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 145,
+    sourceCheckCount: 152,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,

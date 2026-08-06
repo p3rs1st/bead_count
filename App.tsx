@@ -1994,6 +1994,7 @@ function AppContent() {
     : '当前没有需要填入批量输入的补货数量。';
   const batchInputOnlyAccessibilityHint = '只会把数量填入批量输入，不会立即修改库存；检查后点批量应用保存。';
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
+  const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改已保存库存。';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -3186,6 +3187,7 @@ function AppContent() {
     ].filter(Boolean).join(' ');
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
+  const queryClearAccessibilityHint = hasQueryInput ? inputClearAccessibilityHint : '当前没有可清空的查询输入。';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = batchInputOnlyAccessibilityHint;
@@ -3196,6 +3198,7 @@ function AppContent() {
   const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
+  const singleClearAccessibilityHint = hasSingleEditInput ? inputClearAccessibilityHint : '当前没有可清空的单色编辑输入。';
   const batchApplyActionText = hasBatchInput
     ? isBusy
       ? '处理中'
@@ -3206,6 +3209,7 @@ function AppContent() {
   const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
+  const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';
   const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
   const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;
   const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
@@ -4554,6 +4558,7 @@ function AppContent() {
                 disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={singleClearAccessibilityLabel}
+                accessibilityHint={singleClearAccessibilityHint}
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={clearSingleEditInput}
               >
@@ -4713,6 +4718,7 @@ function AppContent() {
                   disabled={isQueryClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={queryClearAccessibilityLabel}
+                  accessibilityHint={queryClearAccessibilityHint}
                   accessibilityState={{ disabled: isQueryClearDisabled, busy: isBusy }}
                   onPress={clearQueryColor}
                 >
@@ -4920,6 +4926,7 @@ function AppContent() {
                 disabled={isBatchActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={batchResetAccessibilityLabel}
+                accessibilityHint={batchResetAccessibilityHint}
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={resetBatchInput}
               >
