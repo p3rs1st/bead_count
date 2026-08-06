@@ -2536,9 +2536,12 @@ function AppContent() {
     }
     return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);
   }, [activeData.patterns, queryColor, queryInventoryCount]);
+  const trimmedSingleMard = singleMard.trim();
+  const trimmedSingleCoco = singleCoco.trim();
+  const trimmedSingleDelta = singleDelta.trim();
   const singlePreview = useMemo(() => {
-    const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
-    if (!delta || !String(singleDelta).trim()) {
+    const delta = buildBeadDelta(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta);
+    if (!delta || !trimmedSingleDelta) {
       return null;
     }
     const current = getMappedInventoryCount(activeInventoryCountMap, delta);
@@ -2553,8 +2556,8 @@ function AppContent() {
       previousTotal,
       nextTotal: previousTotal + next - current,
     };
-  }, [activeInventoryCountMap, singleMard, singleCoco, singleDelta, totalBeads]);
-  const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
+  }, [activeInventoryCountMap, trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta, totalBeads]);
+  const hasSingleEditInput = Boolean(trimmedSingleMard || trimmedSingleCoco || trimmedSingleDelta);
   const patternAction = patternActionId ? activePatternById.get(patternActionId) ?? null : null;
   const patternActionData = patternActionDialogData?.patternId === patternActionId ? patternActionDialogData : null;
   const rollbackPatternTarget = rollbackPatternId ? activePatternById.get(rollbackPatternId) ?? null : null;
@@ -3013,11 +3016,11 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    if (!singleDelta.trim()) {
+    if (!trimmedSingleDelta) {
       notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');
       return;
     }
-    const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
+    const delta = buildBeadDelta(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta);
     if (!delta) {
       notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');
       return;
@@ -3288,7 +3291,7 @@ function AppContent() {
     setSingleCoco(normalizedCoco);
     setQueryMard(normalizedMard);
     setQueryCoco(normalizedCoco);
-    const singleDeltaReuseText = singleDelta.trim() ? `将沿用当前数量 ${singleDelta.trim()}。` : '';
+    const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';
     notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。${singleDeltaReuseText}`, 'info');
   };
 

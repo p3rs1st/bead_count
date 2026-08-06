@@ -108,6 +108,7 @@ const checks: Check[] = [
     requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
     evidence: [
       "query color input state reuses trimmed MARD and COCO values for empty-state checks and unmatched-input copy",
+      "single edit state reuses trimmed MARD, COCO, and delta values for preview, empty-state checks, saving, and reuse copy",
       "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
       "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
       "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
@@ -202,6 +203,19 @@ assertIncludes(appSource, "const current = getMappedInventoryCount(activeInvento
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
 assertIncludes(appSource, "impactText: describePreviewImpact(delta.delta, current, next),", "single preview impact text");
 assertIncludes(appSource, "{singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}", "single preview impact UI");
+assertIncludes(appSource, "const trimmedSingleMard = singleMard.trim();", "precomputed single edit input");
+assertIncludes(appSource, "const trimmedSingleCoco = singleCoco.trim();", "precomputed single edit input");
+assertIncludes(appSource, "const trimmedSingleDelta = singleDelta.trim();", "precomputed single edit input");
+assertIncludes(appSource, "const delta = buildBeadDelta(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta);", "precomputed single edit input");
+assertIncludes(appSource, "if (!delta || !trimmedSingleDelta)", "precomputed single edit input");
+assertIncludes(appSource, "const hasSingleEditInput = Boolean(trimmedSingleMard || trimmedSingleCoco || trimmedSingleDelta);", "precomputed single edit input");
+assertIncludes(appSource, "if (!trimmedSingleDelta)", "precomputed single edit input");
+assertIncludes(appSource, "const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';", "precomputed single edit input");
+assertExcludes(appSource, "const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);", "repeated single edit trim");
+assertExcludes(appSource, "if (!delta || !String(singleDelta).trim())", "repeated single edit trim");
+assertExcludes(appSource, "const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());", "repeated single edit trim");
+assertExcludes(appSource, "if (!singleDelta.trim())", "repeated single edit trim");
+assertExcludes(appSource, "const singleDeltaReuseText = singleDelta.trim() ? `将沿用当前数量 ${singleDelta.trim()}。` : '';", "repeated single edit trim");
 assertIncludes(appSource, "const batchPreviewLineLimit = 300;", "windowed batch preview parsing");
 assertIncludes(appSource, "const iterateBatchInputLines = function* (codes: string) {", "streaming batch input line parsing");
 assertIncludes(appSource, "const lineEnd = codes.indexOf('\\n', start);", "streaming batch input line parsing");
@@ -333,7 +347,7 @@ assertIncludes(appSource, "{visibleInventoryCells.map(({ item, backgroundColor, 
 assertIncludes(appSource, "accessibilityLabel={accessibilityLabel}", "visible inventory cell render");
 assertIncludes(appSource, "{mardLabel}", "visible inventory cell render");
 assertIncludes(appSource, "{cocoLabel}", "visible inventory cell render");
-assertIncludes(appSource, "const singleDeltaReuseText = singleDelta.trim() ? `将沿用当前数量 ${singleDelta.trim()}。` : '';", "mapped selected color notice");
+assertIncludes(appSource, "const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';", "mapped selected color notice");
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。${singleDeltaReuseText}`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
 assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>", "low stock responsive batch helper");
