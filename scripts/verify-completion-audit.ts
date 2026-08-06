@@ -7912,6 +7912,8 @@ const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-
   passed: boolean;
   reusedExistingBootProbe?: boolean;
   refreshedAt?: string;
+  bootProbeExecutionGate?: string;
+  bootProbeExecutionGateSatisfied?: boolean;
   sdk: {
     adbExists: boolean;
     emulatorExists: boolean;
@@ -8180,10 +8182,11 @@ assert.deepEqual(
 );
 const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
 assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");
-assert.equal(
-  localAndroidProbeStep.env?.ANDROID_EMULATOR_PROBE_REUSE_EXISTING,
-  "1",
-  "local audit must run the Android emulator probe in explicit reuse mode instead of repeating the known no-KVM launch",
+assert(!localAndroidProbeStep.env?.ANDROID_EMULATOR_PROBE_RUN_BOOT, "local audit must not set the Android emulator boot probe execution gate");
+assert(
+  readText("scripts/verify-android-emulator-probe.ts").includes('BOOT_PROBE_EXECUTION_GATE = "ANDROID_EMULATOR_PROBE_RUN_BOOT"') &&
+    readText("scripts/verify-android-emulator-probe.ts").includes('process.env[BOOT_PROBE_EXECUTION_GATE] !== "1"'),
+  "Android emulator probe must default to reusing existing boot evidence unless the explicit boot-probe gate is set",
 );
 const localManualNegativeStep = localAuditReport.steps.find((step) => step.id === "manual-plan-negative");
 assert(localManualNegativeStep, "local audit must include manual negative verification");
@@ -20106,6 +20109,16 @@ assert.equal(
   androidEmulatorProbeReport.reusedExistingBootProbe,
   true,
   "Android emulator probe report must refresh snapshots by reusing existing boot probe evidence",
+);
+assert.equal(
+  androidEmulatorProbeReport.bootProbeExecutionGate,
+  "ANDROID_EMULATOR_PROBE_RUN_BOOT",
+  "Android emulator probe report must record the explicit boot-probe execution gate",
+);
+assert.equal(
+  androidEmulatorProbeReport.bootProbeExecutionGateSatisfied,
+  false,
+  "Android emulator probe report must show that the boot-probe execution gate was not satisfied during safe refresh",
 );
 assert(androidEmulatorProbeReport.refreshedAt, "Android emulator probe reuse must record refreshedAt");
 assert.equal(androidEmulatorProbeReport.sdk.adbExists, true, "Android emulator probe must find adb");

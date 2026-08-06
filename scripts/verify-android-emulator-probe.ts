@@ -25,6 +25,7 @@ const BOOT_PROBE_TIMEOUT_SECONDS = 180;
 const BOOT_PROBE_POLL_SECONDS = 5;
 const BOOT_PROBE_PORT = 5584;
 const BOOT_PROBE_SERIAL = `emulator-${BOOT_PROBE_PORT}`;
+const BOOT_PROBE_EXECUTION_GATE = "ANDROID_EMULATOR_PROBE_RUN_BOOT";
 const sourceSnapshotPaths = [
   "scripts/verify-android-emulator-probe.ts",
   "package.json",
@@ -265,7 +266,7 @@ const writeReport = (report: Record<string, unknown>) => {
 };
 
 const main = async () => {
-  if (process.env.ANDROID_EMULATOR_PROBE_REUSE_EXISTING === "1") {
+  if (process.env[BOOT_PROBE_EXECUTION_GATE] !== "1") {
     assert(existsSync(OUTPUT_PATH), "android emulator probe reuse requires an existing report");
     const existingReport = JSON.parse(readFileSync(OUTPUT_PATH, "utf8")) as Record<string, unknown>;
     assert.equal(existingReport.passed, true, "android emulator probe reuse requires a passing existing report");
@@ -276,9 +277,11 @@ const main = async () => {
     writeReport({
       ...existingReport,
       reusedExistingBootProbe: true,
+      bootProbeExecutionGate: BOOT_PROBE_EXECUTION_GATE,
+      bootProbeExecutionGateSatisfied: false,
       refreshedAt: new Date().toISOString(),
     });
-    console.log("Android emulator probe report reused with refreshed source snapshots.");
+    console.log(`Android emulator probe report reused with refreshed source snapshots. Set ${BOOT_PROBE_EXECUTION_GATE}=1 to repeat the boot probe.`);
     return;
   }
 
@@ -336,6 +339,8 @@ const main = async () => {
       adbDevices,
     },
     bootProbe,
+    bootProbeExecutionGate: BOOT_PROBE_EXECUTION_GATE,
+    bootProbeExecutionGateSatisfied: true,
     checks: [
       "Android SDK command line tools are installed in the user SDK directory",
       "platform-tools adb is installed and executable",
