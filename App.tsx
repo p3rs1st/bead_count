@@ -2730,6 +2730,9 @@ function AppContent() {
   const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
   const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
   const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
+  const inventoryExportAccessibilityHint = '库存 Excel 适合补货核对。';
+  const backupExportAccessibilityHint = '完整备份用于换机或迁移，并包含图纸记录和图片。';
+  const backupImportAccessibilityHint = `备份会合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖。同色库存按数量累加，图纸会新增到列表顶部。`;
   const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';
   const dataLowStockFillAccessibilityLabel = isBusy
     ? '从数据概览填入低库存补货到批量输入，处理中'
@@ -5965,6 +5968,7 @@ function AppContent() {
               disabled={isInventoryExportDisabled}
               accessibilityRole="button"
               accessibilityLabel={inventoryExportAccessibilityLabel}
+              accessibilityHint={inventoryExportAccessibilityHint}
               accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}
               onPress={onExportInventory}
             >
@@ -5986,6 +5990,7 @@ function AppContent() {
               disabled={isBackupExportDisabled}
               accessibilityRole="button"
               accessibilityLabel={backupExportAccessibilityLabel}
+              accessibilityHint={backupExportAccessibilityHint}
               accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}
               onPress={onExportBackup}
             >
@@ -6007,6 +6012,7 @@ function AppContent() {
               disabled={isBackupImportDisabled}
               accessibilityRole="button"
               accessibilityLabel={backupImportAccessibilityLabel}
+              accessibilityHint={backupImportAccessibilityHint}
               accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}
               onPress={onImportBackup}
             >

@@ -583,6 +583,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isInventoryExportDisabled}",
       "accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}",
       "const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';",
+      "const inventoryExportAccessibilityHint = '库存 Excel 适合补货核对。';",
+      "accessibilityHint={inventoryExportAccessibilityHint}",
     ],
     reportEvidence: [
       {
@@ -609,6 +611,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isBackupExportDisabled}",
       "accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}",
       "const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';",
+      "const backupExportAccessibilityHint = '完整备份用于换机或迁移，并包含图纸记录和图片。';",
+      "accessibilityHint={backupExportAccessibilityHint}",
     ],
     reportEvidence: [
       {
@@ -635,6 +639,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isBackupImportDisabled}",
       "accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}",
       "const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';",
+      "const backupImportAccessibilityHint = `备份会合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖。同色库存按数量累加，图纸会新增到列表顶部。`;",
+      "accessibilityHint={backupImportAccessibilityHint}",
     ],
     reportEvidence: [
       {
