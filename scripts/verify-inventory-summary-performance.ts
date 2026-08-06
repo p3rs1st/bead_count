@@ -107,6 +107,7 @@ const checks: Check[] = [
     id: "precomputed-inventory-disabled-states",
     requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
     evidence: [
+      "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
       "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
       "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
       "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions",
@@ -226,6 +227,13 @@ assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? is
 assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory action labels");
 assertIncludes(appSource, "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';", "empty inventory action labels");
+assertIncludes(appSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "precomputed low stock target input");
+assertIncludes(appSource, "const parsedLowStockTarget = Number(trimmedLowStockTargetText);", "precomputed low stock target input");
+assertIncludes(appSource, "const hasLowStockTargetInput = Boolean(trimmedLowStockTargetText);", "precomputed low stock target input");
+assertIncludes(appSource, "const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "precomputed low stock target input");
+assertExcludes(appSource, "const parsedLowStockTarget = Number(lowStockTargetText);", "repeated low stock target parsing");
+assertExcludes(appSource, "const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());", "repeated low stock target trim");
+assertExcludes(appSource, "const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);", "repeated low stock target trim");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const lowStockTargetResetActionText = canResetLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
@@ -378,6 +386,7 @@ assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifa
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
+assertIncludes(uiArtifactSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "UI artifact verifier optimized low stock target snippet");
 assertIncludes(uiArtifactSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");

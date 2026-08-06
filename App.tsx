@@ -1951,16 +1951,17 @@ function AppContent() {
     () => buildInventoryCountMap(activeData.inventory),
     [activeData.inventory],
   );
-  const parsedLowStockTarget = Number(lowStockTargetText);
+  const trimmedLowStockTargetText = lowStockTargetText.trim();
+  const parsedLowStockTarget = Number(trimmedLowStockTargetText);
   const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
-  const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
+  const hasLowStockTargetInput = Boolean(trimmedLowStockTargetText);
   const lowStockTargetInputInvalid =
     hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || !Number.isInteger(parsedLowStockTarget) || integerLowStockTarget <= 0);
   const lowStockTarget =
     !lowStockTargetInputInvalid && hasLowStockTargetInput
       ? integerLowStockTarget
       : defaultLowStockTarget;
-  const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);
+  const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);
   const lowStockTargetResetActionText = canResetLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),

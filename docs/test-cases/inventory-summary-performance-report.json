@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-06T12:05:26.285Z",
+  "generatedAt": "2026-08-06T12:23:53.596Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "1f08e53b660d485e43405ce567614b9e0c65129aaee6c6171ff98df7e912190b"
+      "sha256": "ae96be619c70bbc46fb7a3017ffb8f9d39732767f8cb448951af62c702f5d29d"
     },
     {
       "file": "App.tsx",
-      "sha256": "9b927936fd4b1a2e0079a8ca20714a0431ee1b770656d009990a14b084055fbd"
+      "sha256": "2c4ea62961cc6b991f4b19e4fd93c7db808d29f9b81ad1dc4f3f2f45fd17593b"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ab48131ad69695b1b361d92707da2b1177e91f01a7e01e08fddc58bd3f23ed1e"
+      "sha256": "f23149528c220c7d72a4aa1b4b03661254118aeab204c03c976987b2b6578921"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -83,6 +83,7 @@
       "id": "precomputed-inventory-disabled-states",
       "requirement": "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
       "evidence": [
+        "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
         "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
         "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
         "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions"

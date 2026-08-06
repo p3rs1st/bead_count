@@ -1490,7 +1490,7 @@ const expectedInventorySummaryPerformanceMatrix = {
     },
     "precomputed-inventory-disabled-states": {
       requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
-      evidenceCount: 3,
+      evidenceCount: 4,
     },
     "synchronous-inventory-window-reset": {
       requirement: "Inventory filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded list.",
@@ -3729,7 +3729,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 21,
+    sourceCheckCount: 23,
     reportCount: 2,
   },
   {
