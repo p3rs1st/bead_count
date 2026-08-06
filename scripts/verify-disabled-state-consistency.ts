@@ -85,7 +85,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空图纸名称",
     disabledReasonLabel: "图纸名称暂无内容可清空",
     variableName: "patternNameClearAccessibilityLabel",
-    conditionSnippet: "const patternNameClearAccessibilityLabel = trimmedPatternName ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
+    conditionSnippet: "const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={patternNameClearAccessibilityLabel}",
   },
   {

@@ -222,10 +222,13 @@ assertIncludes(appSource, "await runBusy('生成筛选缺口', async () =>", "re
 assertIncludes(appSource, "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);", "responsive combined shortage action");
 assertIncludes(appSource, "setBatchCodes(shortageBatch.batchCodes);", "responsive combined shortage action");
 assertIncludes(appSource, "已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆", "responsive combined shortage action");
-assertIncludes(appSource, "const trimmedPatternName = patternName.trim();\n  const isPatternNameClearDisabled = !trimmedPatternName || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "const trimmedPatternName = patternName.trim();\n  const hasPatternNameInput = Boolean(trimmedPatternName);", "precomputed pattern input");
+assertIncludes(appSource, "const isPatternNameClearDisabled = !hasPatternNameInput || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;", "precomputed pattern disabled states");
-assertIncludes(appSource, "const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';", "empty pattern clear action labels");
+assertIncludes(appSource, "const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty pattern clear action labels");
 assertIncludes(appSource, "const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty pattern clear action labels");
+assertExcludes(appSource, "const isPatternNameClearDisabled = !trimmedPatternName || isBusy;", "raw pattern name clear disabled state");
+assertExcludes(appSource, "const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';", "raw pattern name clear action label");
 assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const isCollapsePatternsDisabled = isBusy;", "precomputed pattern window disabled states");

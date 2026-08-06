@@ -2627,7 +2627,8 @@ function AppContent() {
     ? `补齐后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个`
     : '';
   const trimmedPatternName = patternName.trim();
-  const isPatternNameClearDisabled = !trimmedPatternName || isBusy;
+  const hasPatternNameInput = Boolean(trimmedPatternName);
+  const isPatternNameClearDisabled = !hasPatternNameInput || isBusy;
   const selectedPatternName = selectedPattern?.name ?? '';
   const selectedPatternStatusText = selectedPattern
     ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
@@ -2690,9 +2691,9 @@ function AppContent() {
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
   const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
-  const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';
+  const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
-  const patternNameClearAccessibilityLabel = trimmedPatternName ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
+  const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount

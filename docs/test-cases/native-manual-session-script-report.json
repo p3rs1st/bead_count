@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T15:08:46.666Z",
+  "generatedAt": "2026-08-06T15:20:36.298Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ed6efcee79dea61382c8cbf2839b549e69caf6cfcdda37221cf48be57e59c49b"
+      "sha256": "b2965126c47693a774acbb26b3d343666b54d3b45cc42445db24a6e643c0fab6"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "3a09821b6fb30cdfddaa4d43ba072f4445833c2c523673def942b92725768733"
+      "sha256": "5a7df416113b7f1762e3b007c2f8274d5a0b4add9fdc3178596bb49673cfca18"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "cf26bd9e93f26219bb6b6de58d22479136c1c2c997a64a459e90a538f5f1ab6e"
+      "sha256": "2c42a6af6602d64de5231bc3304a3395797e5b21d6c84fed4f1830f2b0a0211e"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "b5445aad6f92330f76f2f7731a15d61bc9fe49eb3baa0e4e9688fc46616898f2"
+      "sha256": "60f51a39692196fe2c44769dcc08a4acfe29fd38d5a1d1265dd761841fe28b5e"
     }
   ],
   "passed": true,
@@ -52,7 +52,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
+      "value": "4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
       "files": [
         "App.tsx",
         "app.json",
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "95635ba9736264d6529507338dd32358253b1b294a021df523cdf15a01b894be",
+    "sha256": "da12769639c51aa2d3133d25c99bebd8737ceba26b0c95f63313960abd0460a9",
     "lineCount": 582,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -98,7 +98,7 @@
     ],
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
+      "value": "4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
       "files": [
         "App.tsx",
         "app.json",
@@ -171,25 +171,25 @@
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
               "label": "viewer-open",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e"
+              "reason": "capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
               "label": "pinch-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e"
+              "reason": "capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
               "label": "dragged-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e"
+              "reason": "capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
               "label": "viewer-closed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e"
+              "reason": "capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460"
             }
           ],
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -247,7 +247,7 @@
         "invalidArtifactDetails": [
           {
             "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e"
+            "reason": "capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460"
           }
         ]
       }
@@ -557,7 +557,7 @@
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
-    "Current app source fingerprint (sha256): 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
+    "Current app source fingerprint (sha256): 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
     "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
     "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked",
     "Native rerun gate: blocked_until_new_native_target_signal",
@@ -614,7 +614,7 @@
     "  Invalid artifact paths:",
     "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
     "  Invalid artifact reasons:",
-    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
+    "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
     "  Keep the same case and label across dry run, preflight, and interactive capture.",
     "Phases:",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -842,10 +842,10 @@
     "    Command count: 4",
     "    Invalid capture artifacts: 4",
     "    Invalid artifact reasons:",
-    "      - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
-    "      - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
-    "      - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
-    "      - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
+    "      - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
+    "      - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
+    "      - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
+    "      - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
     "    Next capture: CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
     "    Filtered dry run: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
     "    Filtered preflight: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
@@ -915,10 +915,10 @@
         "    Command count: 4",
         "    Invalid capture artifacts: 4",
         "    Invalid artifact reasons:",
-        "      - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
-        "      - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
-        "      - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
-        "      - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 9e821dfb3c6813633f3c86a39556bff25b359b45fa441716f8c90f3275d54d2e",
+        "      - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
+        "      - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
+        "      - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
+        "      - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 4bb6e808817e62c7361d851c1775e1522180b36d1124a47d794f77fa995a0460",
         "    Next capture: CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "    Filtered dry run: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
         "    Filtered preflight: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",

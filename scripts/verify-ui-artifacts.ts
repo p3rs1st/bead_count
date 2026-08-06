@@ -1207,9 +1207,10 @@ const busyProtectedActionCoverage = [
       "可留空，导入后默认使用图片文件名。",
       'accessibilityLabel="图纸导入流程说明"',
       "选择图片后会先加入图纸列表并显示识别中，识别在后台继续；完成或失败都会提示。",
-      "const patternNameClearAccessibilityLabel = trimmedPatternName ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
+      "const hasPatternNameInput = Boolean(trimmedPatternName);",
+      "const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
       "accessibilityLabel={patternNameClearAccessibilityLabel}",
-      "const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';",
+      "const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';",
       "{patternNameClearActionText}",
       "notify('图纸名称已清空', '已清空待导入图纸名称。', 'info');",
       "notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');",
@@ -3624,6 +3625,14 @@ assert(
 assert(
   !appSource.includes("const isAccountCreateDisabled = !trimmedAccountName || isBusy;"),
   "account create disabled state must use the named account-name input state",
+);
+assert(
+  !appSource.includes("const isPatternNameClearDisabled = !trimmedPatternName || isBusy;"),
+  "pattern name clear disabled state must use the named pattern-name input state",
+);
+assert(
+  !appSource.includes("const patternNameClearActionText = trimmedPatternName ? isBusy ? '处理中' : '清空' : '无内容';"),
+  "pattern name clear action label must use the named pattern-name input state",
 );
 assert(
   !appSource.includes("const isRenameSaveDisabled = isRenameClearDisabled;"),
