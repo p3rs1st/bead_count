@@ -43,6 +43,16 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type MissingEvidenceRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "wait_for_real_native_execution";
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type StaleSourceOnlyCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   source: string;
@@ -65,6 +75,7 @@ type QueueCase = {
   expectedResultChecklist: string[];
   requiredOutcomeNotes: string[];
   missingEvidenceCount: number;
+  missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
   missingRequiredEvidenceCount: number;
   missingRequiredStepCount: number;
   missingExpectedResultCount: number;
@@ -165,6 +176,7 @@ type NextActionsReport = {
         candidateBlockedWhileCaseReports: string;
         candidateCheckBlockedReason: string;
         missingEvidenceCount: number;
+        missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
         missingRequiredEvidenceCount: number;
         missingRequiredStepCount: number;
         missingExpectedResultCount: number;
@@ -590,6 +602,32 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     manualCase.resultEntry.canonicalNotesFile,
     `${manualCase.id} next-actions canonical notes mismatch`,
   );
+  assert.deepEqual(
+    manualCase.missingEvidenceRecoveryInstructions,
+    nextAction.missingEvidenceRecoveryInstructions,
+    `${manualCase.id} next-actions recovery instructions must match queue case`,
+  );
+  assert.equal(
+    manualCase.missingEvidenceRecoveryInstructions.length,
+    manualCase.missingEvidenceCount,
+    `${manualCase.id} recovery instruction count must match missing evidence count`,
+  );
+  for (const instruction of manualCase.missingEvidenceRecoveryInstructions) {
+    assert.equal(instruction.action, "wait_for_real_native_execution", `${manualCase.id} recovery instruction must wait for real execution`);
+    assert.equal(instruction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} recovery instruction notes template mismatch`);
+    assert.equal(
+      instruction.canonicalNotesFile,
+      manualCase.resultEntry.canonicalNotesFile,
+      `${manualCase.id} recovery instruction canonical notes mismatch`,
+    );
+    assert(
+      instruction.rule.includes("Do not pre-create") &&
+        instruction.rule.includes("real device or stable simulator") &&
+        instruction.rule.includes("replace every TODO") &&
+        instruction.rule.includes("canonical notes file"),
+      `${manualCase.id} recovery instruction rule must prevent placeholder notes`,
+    );
+  }
   assertPackageScripts(`${manualCase.id} capture`, manualCase.allCaptureCommands, packageJson);
   assertPackageScripts(
     `${manualCase.id} candidate`,
@@ -706,6 +744,7 @@ const cases = queueReport.caseQueue.map((manualCase) => {
     candidateStatus: skeletonResult.status,
     readyForResultEntry: manualCase.readyForResultEntry,
     missingEvidenceCount: manualCase.missingEvidenceCount,
+    missingEvidenceRecoveryInstructions: manualCase.missingEvidenceRecoveryInstructions,
     missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
     missingRequiredStepCount: manualCase.missingRequiredStepCount,
     missingExpectedResultCount: manualCase.missingExpectedResultCount,
@@ -1188,6 +1227,12 @@ const markdownLines = [
     `Candidate checks now: \`${manualCase.candidateCheckStatus}\``,
     `Candidate checks blocked while case reports: \`${manualCase.candidateBlockedWhileCaseReports}\``,
     `Candidate checks blocked reason: ${manualCase.candidateCheckBlockedReason}`,
+    ...(manualCase.missingEvidenceRecoveryInstructions.length
+      ? [
+          "Missing evidence recovery:",
+          ...manualCase.missingEvidenceRecoveryInstructions.map((instruction) => `- ${instruction.path}: ${instruction.rule}`),
+        ]
+      : ["Missing evidence recovery: none"]),
     `Completion blockers covered when passed: ${manualCase.completionBlockersCoveredWhenPassed.map((requirement) => `\`${requirement}\``).join(", ")}`,
     `Evidence entries to keep: ${manualCase.evidenceToListCount}`,
     `Queue artifact evidence entries: ${manualCase.queueArtifactEvidenceCount}`,

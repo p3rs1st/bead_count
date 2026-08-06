@@ -25,6 +25,16 @@ type NextRecommendedCaptureArtifactStatus = {
   }>;
 };
 
+type MissingEvidenceRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "wait_for_real_native_execution";
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type ShortcutExcludedCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   caseCount: number;
@@ -164,6 +174,7 @@ type NextActionsReport = {
         candidateCheckStatus: string;
         candidateBlockedWhileCaseReports: string;
         candidateCheckBlockedReason: string;
+        missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
         nextCaptureCommand: string;
         allCaptureCommands: string[];
         notesTemplate: string;
@@ -267,6 +278,7 @@ type ResultEntryChecklistReport = {
       candidateEvidenceUsesTemplate: boolean;
       rule: string;
     };
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
     nextCaptureCommand: string;
     candidateCheckStatus: string;
     candidateBlockedWhileCaseReports: string;
@@ -594,6 +606,7 @@ const resultEntryCaseSummaries = resultEntryChecklistReport.cases.map((manualCas
   candidateCheckStatus: manualCase.candidateCheckStatus,
   candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
   candidateCheckBlockedReason: manualCase.candidateCheckBlockedReason,
+  missingEvidenceRecoveryInstructions: manualCase.missingEvidenceRecoveryInstructions,
   evidenceToListCount: manualCase.evidenceToListCount,
   queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
   captureManifestMissingArtifactCount: manualCase.captureManifestMissingArtifactCount,
@@ -657,7 +670,14 @@ assert(
         guardrail.templateFile === manualCase.notesTemplate &&
         guardrail.canonicalNotesFile === manualCase.canonicalNotesFile &&
         guardrail.candidateEvidenceUsesCanonicalNotes === true &&
-        guardrail.candidateEvidenceUsesTemplate === false
+        guardrail.candidateEvidenceUsesTemplate === false &&
+        manualCase.missingEvidenceRecoveryInstructions.every(
+          (instruction) =>
+            instruction.action === "wait_for_real_native_execution" &&
+            instruction.notesTemplate === manualCase.notesTemplate &&
+            instruction.canonicalNotesFile === manualCase.canonicalNotesFile &&
+            instruction.rule.includes("Do not pre-create"),
+        )
       );
     },
   ),
@@ -1045,6 +1065,14 @@ const sessionLines = [
       `  echo ${shellQuote(`    Candidate checks: ${manualCase.candidateCheckStatus}`)}`,
       `  echo ${shellQuote(`    Candidate checks blocked while case reports: ${manualCase.candidateBlockedWhileCaseReports}`)}`,
       `  echo ${shellQuote(`    Candidate blocked reason: ${manualCase.candidateCheckBlockedReason}`)}`,
+      ...(manualCase.missingEvidenceRecoveryInstructions.length
+        ? [
+            `  echo ${shellQuote("    Missing evidence recovery:")}`,
+            ...manualCase.missingEvidenceRecoveryInstructions.map(
+              (instruction) => `  echo ${shellQuote(`      - ${instruction.path}: ${instruction.rule}`)}`,
+            ),
+          ]
+        : [`  echo ${shellQuote("    Missing evidence recovery: none")}`]),
       `  echo ${shellQuote(`    Evidence paths to list: ${manualCase.evidenceToListCount}`)}`,
       `  echo ${shellQuote(`    Queue artifact paths expected: ${manualCase.queueArtifactEvidenceCount}`)}`,
       `  echo ${shellQuote(`    Missing capture artifacts: ${manualCase.captureManifestMissingArtifactCount}`)}`,
@@ -1283,6 +1311,10 @@ assert(
           dryRun.stdout.includes(`    Notes template: ${manualCase.notesTemplate}`) &&
           dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
           dryRun.stdout.includes(`    Notes replacement rule: ${guardrail.rule}`) &&
+          (manualCase.missingEvidenceRecoveryInstructions.length === 0 ||
+            manualCase.missingEvidenceRecoveryInstructions.every(
+              (instruction) => dryRun.stdout.includes(`      - ${instruction.path}: ${instruction.rule}`),
+            )) &&
           dryRun.stdout.includes(
             `    Candidate evidence uses canonical notes: ${guardrail.candidateEvidenceUsesCanonicalNotes ? "yes" : "no"}`,
           ) &&

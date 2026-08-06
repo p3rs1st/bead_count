@@ -6707,6 +6707,7 @@ const nativeManualSessionScriptReport = JSON.parse(
   resultEntryCompletionBoundary: CompletionBoundary;
   resultEntryCaseSummaries: Array<{
     id: string;
+    missingEvidenceRecoveryInstructions?: MissingEvidenceRecoveryInstruction[];
     nextCaptureCommand: string;
     notesTemplate: string;
     canonicalNotesFile: string;
@@ -14338,6 +14339,7 @@ assert.deepEqual(
   nativeManualResultEntryChecklistReport.cases.map((manualCase) => ({
     id: manualCase.id,
     completionBlockersCoveredWhenPassed: manualCase.completionBlockersCoveredWhenPassed,
+    missingEvidenceRecoveryInstructions: manualCase.missingEvidenceRecoveryInstructions,
     nextCaptureCommand: manualCase.nextCaptureCommand,
     notesTemplate: manualCase.notesTemplate,
     canonicalNotesFile: manualCase.canonicalNotesFile,
@@ -18721,6 +18723,7 @@ for (const manualCase of nextActionCapturePhase.cases) {
       candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueAction.id} until every listed capture artifact exists and ${queueAction.resultEntry.canonicalNotesFile} is completed.`,
       missingEvidenceCount: queueAction.missingEvidenceCount,
       missingEvidence: evidenceGap.missingEvidence,
+      missingEvidenceRecoveryInstructions: queueAction.missingEvidenceRecoveryInstructions,
       missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,
       missingRequiredStepCount: queueAction.missingRequiredStepCount,
       missingExpectedResultCount: queueAction.missingExpectedResultCount,

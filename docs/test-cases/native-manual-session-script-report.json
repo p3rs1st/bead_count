@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T01:56:38.078Z",
+  "generatedAt": "2026-08-06T02:20:58.074Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "a004ef942f06b7ec1016b3713b6e251c39798d043507e360d6acf56eedb9f2c5"
+      "sha256": "5eee31cee7560c5f5f3b62db894ad347eb9a684b7a68bff8b01d5a0f647e8497"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "88bce76dcb8476a64a0a0a29f1edf71bcabe7a418d8bac5d8efb4ae0c5d242f3"
+      "sha256": "3e517993c44c47457efb09ec833109d44ea7be7147fcc9904c9ab4a7e50d1a42"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "444dc54d522e114803ce66afe1f73abf55d59ca5c5cacccbf7246394eb59aa72"
+      "sha256": "65f18c87a36c4a0694a377d6886fa47690aca02498aee34dcbad04a10b467c25"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0ad8afa375496609cd61b9350dbe4606ad379b828ec93a47fbda9871b69dac80"
+      "sha256": "7994f1d5ed2a2d414a5cd132f8fb61dd00f25b18f485724d82e04f60b7c263ef"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "adee06bda8cfc8cc61014762b0ad11a620312ac7b42c0681bad9f10801492bb3"
+      "sha256": "820e4c2ed6de116e14584057bd2b86ad2c7955ef03dafaece7f988c34fc50fc3"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "a2802feec13506d64520d8b65d7cf5a5457bfdb6a1eeb9b7febeae1df998199a",
-    "lineCount": 549,
+    "sha256": "d246286ec02196c03f5447f7c0da6f06865a9947319946a191f5565c7ec14f64",
+    "lineCount": 558,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -340,6 +340,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
       "captureManifestMissingArtifactCount": 0,
@@ -366,6 +367,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 21,
       "queueArtifactEvidenceCount": 14,
       "captureManifestMissingArtifactCount": 0,
@@ -391,6 +393,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
       "captureManifestMissingArtifactCount": 0,
@@ -417,6 +420,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 70,
       "queueArtifactEvidenceCount": 63,
       "captureManifestMissingArtifactCount": 0,
@@ -443,6 +447,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
       "captureManifestMissingArtifactCount": 0,
@@ -469,6 +474,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 31,
       "queueArtifactEvidenceCount": 24,
       "captureManifestMissingArtifactCount": 0,
@@ -495,6 +501,17 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "kind": "notes",
+          "action": "wait_for_real_native_execution",
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "rule": "Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence."
+        }
+      ],
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28,
       "captureManifestMissingArtifactCount": 0,
@@ -521,6 +538,7 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+      "missingEvidenceRecoveryInstructions": [],
       "evidenceToListCount": 30,
       "queueArtifactEvidenceCount": 21,
       "captureManifestMissingArtifactCount": 0,
@@ -638,6 +656,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 21",
     "    Queue artifact paths expected: 14",
     "    Missing capture artifacts: 0",
@@ -658,6 +677,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 21",
     "    Queue artifact paths expected: 14",
     "    Missing capture artifacts: 0",
@@ -678,6 +698,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
     "    Missing capture artifacts: 0",
@@ -698,6 +719,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 70",
     "    Queue artifact paths expected: 63",
     "    Missing capture artifacts: 0",
@@ -718,6 +740,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
     "    Missing capture artifacts: 0",
@@ -738,6 +761,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 31",
     "    Queue artifact paths expected: 24",
     "    Missing capture artifacts: 0",
@@ -758,6 +782,8 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: missing_evidence_files",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
+    "    Missing evidence recovery:",
+    "      - docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt: Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence.",
     "    Evidence paths to list: 35",
     "    Queue artifact paths expected: 28",
     "    Missing capture artifacts: 0",
@@ -778,6 +804,7 @@
     "    Candidate checks: blocked_missing_evidence_files",
     "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
     "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+    "    Missing evidence recovery: none",
     "    Evidence paths to list: 30",
     "    Queue artifact paths expected: 21",
     "    Missing capture artifacts: 0",
@@ -836,9 +863,9 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "    Candidate checks: blocked_missing_evidence_files",
         "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
         "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "    Missing evidence recovery: none",
         "    Evidence paths to list: 30",
         "    Queue artifact paths expected: 21",
         "    Missing capture artifacts: 0",

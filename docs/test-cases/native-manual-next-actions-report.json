@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T01:56:37.395Z",
+  "generatedAt": "2026-08-06T02:20:57.388Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "37e11730c05b0ce1295dd738ad5040fc1f9c960e8a0badd882d56c6076b84837"
+      "sha256": "360900b7546de221b128f8f82f67751ca859f6c0aeab86f4aa053d4045e8960d"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,35 +23,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "ae42bca5b36f6074b8184f7d878fc1b28573497247d351ee503427a5bb4a636e"
+      "sha256": "f4a976a5636de2f4ee549c1b704abfd052b6cfaac7f012087807787b1a0b2d93"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "bca6448e9dc1e9f04bb85d81eba57e97c21abb371afea19a3f614ca4b00ac5bc"
+      "sha256": "1f546bb7916417e120b554707faec3ae57dcefffcdcb8140eda27115ab451bda"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0ad8afa375496609cd61b9350dbe4606ad379b828ec93a47fbda9871b69dac80"
+      "sha256": "7994f1d5ed2a2d414a5cd132f8fb61dd00f25b18f485724d82e04f60b7c263ef"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "b5c1b64581efdbc822d259c57e4b525cd1af6ef2668f7724e031b2568d0c1fdf"
+      "sha256": "2c31daf18b06c4a110610718954177401a151b1c0298550ae7ca7e8e479ba34c"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "edc1d912336222828c47fa3923b1f6b484ae7b8de6c39e7f041463e5ec0d55f7"
+      "sha256": "65ea1becce580949df64cb754d10ae00d8862d0b0fbe76e7d8fb03da9b790d07"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "8c7e924f93f3ef59b4299819b2c21c007c7014f708956b84010fed47bf33f28f"
+      "sha256": "fe07ba2de77e0cd88b24270f37da86b6385ccbb9db6e3153374be72b66511351"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "7b9d7eb2032a48f4fddce0ab34a10a4a272a547f35399dfa793682859dd57a14"
+      "sha256": "aba5a05781929713b01282c8f1450e6cf5e0b38e76a65934c4aecb8dd1ce4f6e"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "94ba266e5a2f412cfa9ddb9671536df8ab489c4b160ed2c4d6f3bc45c509dcd9"
+      "sha256": "90bb5bf77009124cf369cdbe70aa3f0b02e7e80059162aa4186e6a51c69a243c"
     }
   ],
   "manualPlanReport": {
@@ -490,6 +490,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 4,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 4,
@@ -525,6 +526,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 5,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,
@@ -559,6 +561,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 8,
           "missingExpectedResultCount": 6,
@@ -596,6 +599,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 11,
           "missingRequiredStepCount": 12,
           "missingExpectedResultCount": 12,
@@ -638,6 +642,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 5,
           "missingExpectedResultCount": 3,
@@ -675,6 +680,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 8,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 4,
@@ -716,6 +722,17 @@
               "kind": "notes"
             }
           ],
+          "missingEvidenceRecoveryInstructions": [
+            {
+              "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+              "kind": "notes",
+              "action": "wait_for_real_native_execution",
+              "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+              "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+              "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+              "rule": "Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence."
+            }
+          ],
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 5,
           "missingExpectedResultCount": 3,
@@ -753,6 +770,7 @@
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
+          "missingEvidenceRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 8,
           "missingRequiredStepCount": 4,
           "missingExpectedResultCount": 3,

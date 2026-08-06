@@ -281,6 +281,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 21
 Queue artifact evidence entries: 14
@@ -405,6 +406,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 21
 Queue artifact evidence entries: 14
@@ -529,6 +531,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 35
 Queue artifact evidence entries: 28
@@ -700,6 +703,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `支持导入导出账号内容`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 70
 Queue artifact evidence entries: 63
@@ -983,6 +987,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `支持导入导出账号内容`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 35
 Queue artifact evidence entries: 28
@@ -1146,6 +1151,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `使用功能按钮时不能无提示卡住，长操作完成时提示`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 31
 Queue artifact evidence entries: 24
@@ -1297,6 +1303,8 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `missing_evidence_files`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.
+Missing evidence recovery:
+- docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt: Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence.
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 35
 Queue artifact evidence entries: 28
@@ -1459,6 +1467,7 @@ Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
 Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.
+Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `UI 符合现代审美且可读`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
 Evidence entries to keep: 30
 Queue artifact evidence entries: 21

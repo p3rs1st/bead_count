@@ -9,6 +9,16 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type MissingEvidenceRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "wait_for_real_native_execution";
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type QueueReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -38,6 +48,7 @@ type QueueReport = {
     id: string;
     category: string;
     missingEvidenceCount: number;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
@@ -95,6 +106,7 @@ type EvidenceGapsReport = {
       path: string;
       kind: string;
     }>;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
   }>;
 };
 
@@ -628,6 +640,16 @@ const cases = queueReport.nextActions.map((action) => {
     action.missingEvidenceCount,
     `${action.id} missing evidence count must match evidence gaps report`,
   );
+  assert.deepEqual(
+    evidenceGap.missingEvidenceRecoveryInstructions,
+    action.missingEvidenceRecoveryInstructions,
+    `${action.id} missing evidence recovery instructions must match execution queue`,
+  );
+  assert.equal(
+    action.missingEvidenceRecoveryInstructions.length,
+    action.missingEvidenceCount,
+    `${action.id} missing evidence recovery instruction count must match missing evidence count`,
+  );
   assert(action.allCaptureCommands.length > 0, `${action.id} must expose capture commands`);
   assert(captureCommandSet.has(action.nextCaptureCommand), `${action.id} next capture command must come from queue commands`);
   const candidateCheckStatus = "blocked_missing_evidence_files";
@@ -651,6 +673,7 @@ const cases = queueReport.nextActions.map((action) => {
     candidateCheckBlockedReason,
     missingEvidenceCount: action.missingEvidenceCount,
     missingEvidence: evidenceGap.missingEvidence,
+    missingEvidenceRecoveryInstructions: action.missingEvidenceRecoveryInstructions,
     missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
     missingRequiredStepCount: action.missingRequiredStepCount,
     missingExpectedResultCount: action.missingExpectedResultCount,
