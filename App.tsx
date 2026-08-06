@@ -2746,6 +2746,8 @@ function AppContent() {
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
   const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
+  const patternRollbackConfirmAccessibilityHint = rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。';
+  const patternDeleteConfirmAccessibilityHint = deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退。';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
@@ -2806,6 +2808,7 @@ function AppContent() {
     ? `确认删除「${deleteAccountTarget.name}」？该账号的库存和图纸记录会一并删除。`
     : '';
   const deleteAccountDialogAccessibilityHint = [deleteAccountConfirmText, deleteAccountImpactText].filter(Boolean).join(' ');
+  const accountDeleteConfirmAccessibilityHint = deleteAccountImpactText || '会删除该账号的库存和图纸记录。';
   const accountSearchTerm = accountSearch.trim();
   const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
@@ -7093,6 +7096,7 @@ function AppContent() {
                   isPatternRollbackConfirmDisabled && styles.disabledButton,
                 ]}
                 accessibilityLabel={patternRollbackConfirmAccessibilityLabel}
+                accessibilityHint={patternRollbackConfirmAccessibilityHint}
                 disabled={isPatternRollbackConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: isPatternRollbackConfirmDisabled, busy: isBusy }}
@@ -7157,6 +7161,7 @@ function AppContent() {
                   isPatternDeleteConfirmDisabled && styles.disabledButton,
                 ]}
                 accessibilityLabel={patternDeleteConfirmAccessibilityLabel}
+                accessibilityHint={patternDeleteConfirmAccessibilityHint}
                 disabled={isPatternDeleteConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: isPatternDeleteConfirmDisabled, busy: isBusy }}
@@ -7221,6 +7226,7 @@ function AppContent() {
                   isAccountDeleteConfirmDisabled && styles.disabledButton,
                 ]}
                 accessibilityLabel={accountDeleteConfirmAccessibilityLabel}
+                accessibilityHint={accountDeleteConfirmAccessibilityHint}
                 disabled={isAccountDeleteConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: isAccountDeleteConfirmDisabled, busy: isBusy }}
