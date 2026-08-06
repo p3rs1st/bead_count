@@ -269,6 +269,13 @@ assert(
   "busy tabs must expose the processing reason in their accessibility labels",
 );
 assert(
+  appSource.includes("accessibilityHint: isBusy\n        ? '当前正在处理操作，完成前不能切换页面。'") &&
+    appSource.includes("? `${item.label}页当前已打开；切换页面不会修改库存、图纸或账号数据。`") &&
+    appSource.includes(": `会打开${item.label}页，只切换工作区，不会修改库存、图纸或账号数据。`") &&
+    appSource.includes("accessibilityHint={item.accessibilityHint}"),
+  "bottom tabs must explain navigation impact and selected or busy state through accessibility hints",
+);
+assert(
   appSource.includes("const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';") &&
     appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}"),
   "busy notice close button must expose the processing reason in its accessibility label",
@@ -515,6 +522,7 @@ const report = {
     "pattern detail modal exposes status, usage, and stock summary through its accessibility hint",
     "fullscreen pattern modal exposes pinch and drag affordance in its accessibility hint",
     "busy tabs expose processing state in their accessibility labels",
+    "bottom tabs explain navigation impact and selected or busy state through accessibility hints",
     "busy notice close button exposes processing state in its accessibility label",
     "busy modal close and cancel buttons expose processing state in their accessibility labels",
     "busy save and confirm buttons expose save state in their accessibility labels",

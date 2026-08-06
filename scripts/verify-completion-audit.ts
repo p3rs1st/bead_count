@@ -1105,6 +1105,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "pattern detail modal exposes status, usage, and stock summary through its accessibility hint",
   "fullscreen pattern modal exposes pinch and drag affordance in its accessibility hint",
   "busy tabs expose processing state in their accessibility labels",
+  "bottom tabs explain navigation impact and selected or busy state through accessibility hints",
   "busy notice close button exposes processing state in its accessibility label",
   "busy modal close and cancel buttons expose processing state in their accessibility labels",
   "busy save and confirm buttons expose save state in their accessibility labels",
@@ -3403,7 +3404,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 44,
+    sourceCheckCount: 48,
   },
   {
     id: "pattern-import",
@@ -4302,7 +4303,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 254,
+    sourceCheckCount: 258,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,

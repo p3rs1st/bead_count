@@ -2040,6 +2040,11 @@ function AppContent() {
       accessibilityLabel: isBusy
         ? `切换到${item.label}页，${summary.accessibilityLabel}，处理中`
         : `切换到${item.label}页，${summary.accessibilityLabel}`,
+      accessibilityHint: isBusy
+        ? '当前正在处理操作，完成前不能切换页面。'
+        : selected
+          ? `${item.label}页当前已打开；切换页面不会修改库存、图纸或账号数据。`
+          : `会打开${item.label}页，只切换工作区，不会修改库存、图纸或账号数据。`,
     };
   });
   const inventorySearchTerm = inventorySearch.trim();
@@ -6640,6 +6645,7 @@ function AppContent() {
             disabled={isBusy}
             accessibilityRole="button"
             accessibilityLabel={item.accessibilityLabel}
+            accessibilityHint={item.accessibilityHint}
             accessibilityState={{ selected: item.selected, disabled: isBusy, busy: isBusy }}
             onPress={() => switchTab(item.key)}
           >
