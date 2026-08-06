@@ -71,18 +71,18 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'data', label: '数据' },
   { key: 'accounts', label: '账号' },
 ];
-const PATTERN_FILTERS: { key: PatternFilter; label: string; accessibilityLabel: string }[] = [
-  { key: 'all', label: '全部', accessibilityLabel: '显示全部图纸' },
-  { key: 'ready', label: '可开工', accessibilityLabel: '显示可开工图纸' },
-  { key: 'shortage', label: '需补货', accessibilityLabel: '显示需补货图纸' },
-  { key: 'deducted', label: '已扣减', accessibilityLabel: '显示已扣减图纸' },
-  { key: 'attention', label: '识别异常', accessibilityLabel: '显示识别异常图纸' },
+const PATTERN_FILTERS: { key: PatternFilter; label: string; accessibilityLabel: string; accessibilityHint: string }[] = [
+  { key: 'all', label: '全部', accessibilityLabel: '显示全部图纸', accessibilityHint: '只切换图纸列表筛选，不会修改图纸或库存。' },
+  { key: 'ready', label: '可开工', accessibilityLabel: '显示可开工图纸', accessibilityHint: '只显示当前库存足够制作的图纸，不会扣减库存。' },
+  { key: 'shortage', label: '需补货', accessibilityLabel: '显示需补货图纸', accessibilityHint: '只显示当前库存不足的图纸，不会填入补货或修改库存。' },
+  { key: 'deducted', label: '已扣减', accessibilityLabel: '显示已扣减图纸', accessibilityHint: '只显示已扣减记录，不会回退或再次扣减库存。' },
+  { key: 'attention', label: '识别异常', accessibilityLabel: '显示识别异常图纸', accessibilityHint: '只显示需要处理的识别状态，不会重新识别或删除图纸。' },
 ];
-const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLabel: string }[] = [
-  { key: 'all', label: '全部', accessibilityLabel: '显示全部库存' },
-  { key: 'empty', label: '缺货', accessibilityLabel: '显示缺货颜色' },
-  { key: 'low', label: '低库存', accessibilityLabel: '显示低库存颜色' },
-  { key: 'enough', label: '充足', accessibilityLabel: '显示库存充足颜色' },
+const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLabel: string; accessibilityHint: string }[] = [
+  { key: 'all', label: '全部', accessibilityLabel: '显示全部库存', accessibilityHint: '只切换库存列表筛选，不会修改库存数量。' },
+  { key: 'empty', label: '缺货', accessibilityLabel: '显示缺货颜色', accessibilityHint: '只显示数量为 0 的颜色，不会修改库存数量。' },
+  { key: 'low', label: '低库存', accessibilityLabel: '显示低库存颜色', accessibilityHint: '只显示低于补货目标的颜色，不会填入补货或修改库存。' },
+  { key: 'enough', label: '充足', accessibilityLabel: '显示库存充足颜色', accessibilityHint: '只显示达到补货目标的颜色，不会修改库存数量。' },
 ];
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
@@ -5179,6 +5179,7 @@ function AppContent() {
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
+                      accessibilityHint={filter.accessibilityHint}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => switchInventoryFilter(filter.key)}
                     >
@@ -5511,6 +5512,7 @@ function AppContent() {
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
+                      accessibilityHint={filter.accessibilityHint}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => switchPatternFilter(filter.key)}
                     >
