@@ -401,6 +401,10 @@ assertIncludes(appSource, "isDeductDisabled: !canDeduct || isBusy,", "memoized p
 assertIncludes(appSource, "isRollbackDisabled: !canRollback || isBusy,", "memoized pattern card rows");
 assertIncludes(appSource, "isPatternExportDisabled: !canInspect || isBusy,", "memoized pattern card rows");
 assertIncludes(appSource, "isPatternDeleteDisabled: isBusy,", "memoized pattern card rows");
+assertIncludes(appSource, "const previewRows: BeadDelta[] = [];", "windowed deducted summary rows");
+assertIncludes(appSource, "const insertIndex = previewRows.findIndex((item) => compareInventoryByMard(delta, item) < 0);", "windowed deducted summary rows");
+assertIncludes(appSource, "if (previewRows.length > 2)", "windowed deducted summary rows");
+assertIncludes(appSource, "const topRows = previewRows.map((delta) =>", "windowed deducted summary rows");
 assertIncludes(appSource, "deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),", "memoized pattern card rows");
 assertIncludes(appSource, "const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}", "memoized pattern card rows");
 assertIncludes(appSource, "const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage", "memoized pattern card rows");
@@ -452,6 +456,7 @@ assertIncludes(appSource, "accessibilityLabel={patternExportAccessibilityLabel}"
 assertIncludes(appSource, "accessibilityLabel={patternDeleteAccessibilityLabel}", "memoized pattern card accessibility render");
 assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "old pattern card summary map lookup");
 assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
+assertExcludes(appSource, "deltas\n    .slice()\n    .sort(compareInventoryByMard)", "full deducted summary sort");
 assertExcludes(appSource, "{describeDeductedDeltas(pattern.deductedDeltas)}", "inline deducted summary render");
 assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\\n'));", "synchronous combined shortage action");
 assertExcludes(appSource, "const rows: Array<{ mard: string; coco: string; required: number; available: number; missing: number }> = [];\n  let missingTotal = 0;", "combined shortage render rows");
@@ -564,7 +569,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 250,
+  checkedSnippetCount: 255,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

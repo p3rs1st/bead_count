@@ -255,12 +255,21 @@ const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
   if (!deltas.length) {
     return '没有记录扣减明细';
   }
-  const total = deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0);
-  const topRows = deltas
-    .slice()
-    .sort(compareInventoryByMard)
-    .slice(0, 2)
-    .map((delta) => `${displayCode(delta.mard, delta.coco)} 扣 ${Math.abs(delta.delta)}`);
+  const previewRows: BeadDelta[] = [];
+  let total = 0;
+  for (const delta of deltas) {
+    total += Math.abs(delta.delta);
+    const insertIndex = previewRows.findIndex((item) => compareInventoryByMard(delta, item) < 0);
+    if (insertIndex === -1) {
+      previewRows.push(delta);
+    } else {
+      previewRows.splice(insertIndex, 0, delta);
+    }
+    if (previewRows.length > 2) {
+      previewRows.pop();
+    }
+  }
+  const topRows = previewRows.map((delta) => `${displayCode(delta.mard, delta.coco)} 扣 ${Math.abs(delta.delta)}`);
   const hiddenCount = Math.max(0, deltas.length - topRows.length);
   const more = hiddenCount ? `，另有 ${hiddenCount} 色已扣` : '';
   return `已扣 ${total} 个 · ${topRows.join('、')}${more}`;

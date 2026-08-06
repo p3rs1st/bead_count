@@ -1423,7 +1423,7 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedPatternSummaryPerformanceMatrix = {
-  checkedSnippetCount: 250,
+  checkedSnippetCount: 255,
   checks: {
     "inventory-count-map": {
       requirement: "Pattern availability summaries build one inventory count map instead of scanning inventory for every bead.",
