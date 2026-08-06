@@ -28015,6 +28015,7 @@ const formatMarkdownArtifacts = (artifacts: string[], empty = "None") =>
   uniqueStrings(artifacts)
     .map((artifact) => `  - \`${artifact}\``)
     .join("\n") || `  - ${empty}`;
+const formatInlineList = (items: string[], empty = "None") => (items.length ? items.join(", ") : empty);
 const markdownGateLines = (gates: PromptArtifactGate[]) =>
   gates
     .map((gate) => `  - ${gate.name}: ${gate.status} via \`${gate.command}\` -> \`${gate.artifact}\`; ${gate.detail}`)
@@ -28074,6 +28075,20 @@ const completionAuditMarkdown = [
     `    - Native cases: ${category.uniqueNativeCaseIds.join(", ")}`,
     `    - Missing refs: capture=${category.missingCaptureArtifactReferences}; invalid=${category.invalidCaptureArtifactReferences}; evidence=${category.missingRequiredEvidenceReferences}; steps=${category.missingRequiredStepReferences}; expected=${category.missingExpectedResultReferences}; outcome=${category.missingRequiredOutcomeNoteReferences}`,
     `    - Blocking signals: ${category.blockingSignals.join(", ")}`,
+  ]),
+  "",
+  "## Objective Traceability Matrix",
+  "",
+  `- Source phrases traced: ${objectiveTraceability.length}`,
+  `- Covered source phrases: ${objectiveTraceability.filter((item) => item.status === "covered").length}`,
+  `- Blocked source phrases: ${objectiveTraceability.filter((item) => item.status !== "covered").length}`,
+  "- Trace rows:",
+  ...objectiveTraceability.flatMap((item, index) => [
+    `  - ${index + 1}. ${item.sourceText}: status=${item.status}; requirements=${item.mappedRequirements.length}; artifacts=${item.artifacts.length}; commands=${item.commands.length}; gaps=${item.gaps.length}; nativeCases=${item.nativeCaseIds?.length ?? 0}; nextActions=${item.nextActions?.length ?? 0}`,
+    `    - Mapped requirements: ${item.mappedRequirements.join("; ")}`,
+    `    - Gaps: ${formatInlineList(item.gaps, "None")}`,
+    `    - Native/manual cases: ${formatInlineList(item.nativeCaseIds ?? [], "None")}`,
+    `    - First next action: ${item.nextActions?.[0] ? `${item.nextActions[0].id} via \`${item.nextActions[0].nextCaptureCommand}\`` : "None"}`,
   ]),
   "",
   "## Exit Criteria Unblock Plan",
@@ -28567,6 +28582,7 @@ assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
+    completionAuditMarkdown.includes("## Objective Traceability Matrix") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Exit Criteria Closure Trace") &&
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
@@ -28580,6 +28596,31 @@ assert(
     completionAuditMarkdown.includes("## Completion Guardrails") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(`- Source phrases traced: ${objectiveTraceability.length}`) &&
+    completionAuditMarkdown.includes(
+      `- Covered source phrases: ${objectiveTraceability.filter((item) => item.status === "covered").length}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Blocked source phrases: ${objectiveTraceability.filter((item) => item.status !== "covered").length}`,
+    ),
+  "completion audit markdown summary must expose objective traceability totals",
+);
+assert(
+  objectiveTraceability.every(
+    (item, index) =>
+      completionAuditMarkdown.includes(
+        `  - ${index + 1}. ${item.sourceText}: status=${item.status}; requirements=${item.mappedRequirements.length}; artifacts=${item.artifacts.length}; commands=${item.commands.length}; gaps=${item.gaps.length}; nativeCases=${item.nativeCaseIds?.length ?? 0}; nextActions=${item.nextActions?.length ?? 0}`,
+      ) &&
+      completionAuditMarkdown.includes(`    - Mapped requirements: ${item.mappedRequirements.join("; ")}`) &&
+      completionAuditMarkdown.includes(`    - Gaps: ${formatInlineList(item.gaps, "None")}`) &&
+      completionAuditMarkdown.includes(`    - Native/manual cases: ${formatInlineList(item.nativeCaseIds ?? [], "None")}`) &&
+      completionAuditMarkdown.includes(
+        `    - First next action: ${item.nextActions?.[0] ? `${item.nextActions[0].id} via \`${item.nextActions[0].nextCaptureCommand}\`` : "None"}`,
+      ),
+  ),
+  "completion audit markdown summary must expose every objective traceability matrix row",
 );
 assert(
   completionAuditMarkdown.includes(`- App/feature/UX/runtime blocker groups: ${blockerCategorySummary.appFeatureUxRuntime}`) &&
