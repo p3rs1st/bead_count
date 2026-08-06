@@ -215,7 +215,7 @@ assert.equal(
   expectedColorCodeInputCount,
   "ColorCodeInput busy-disabled call count changed unexpectedly",
 );
-assert(appSource.includes("function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false"), "ColorCodeInput must keep an explicit disabled prop default");
+assert(appSource.includes("function ColorCodeInput({ label, codeKind, accessibilityLabel, value, options, focused, disabled = false"), "ColorCodeInput must keep an explicit disabled prop default");
 assert(appSource.includes("style={[styles.input, disabled && styles.disabledInput]}"), "ColorCodeInput main input must use disabledInput style");
 assert(appSource.includes("style={[styles.dropdownInput, disabled && styles.disabledInput]}"), "ColorCodeInput dropdown input must use disabledInput style");
 assert(appSource.includes("editable={!disabled}"), "ColorCodeInput inputs must become non-editable when disabled");
@@ -225,12 +225,14 @@ assert(appSource.includes("const isSuggestionOpen = focused && !disabled;"), "Co
 assert(appSource.includes("{isSuggestionOpen ? ("), "ColorCodeInput dropdown must stay closed while disabled");
 assert(appSource.includes("const suggestions = isSuggestionOpen\n    ? (() => {"), "ColorCodeInput suggestions must only filter while the dropdown is open");
 assert(appSource.includes("const trimmedValue = value.trim();"), "ColorCodeInput search must reuse one trimmed input value");
-assert(appSource.includes("const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();"), "ColorCodeInput MARD search must reuse trimmed input");
+assert(appSource.includes("codeKind: 'mard' | 'coco';"), "ColorCodeInput must receive an explicit code kind for suggestion normalization");
+assert(appSource.includes("const searchValue = (codeKind === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();"), "ColorCodeInput MARD search must reuse trimmed input");
 assert(appSource.includes("const rawSearchValue = trimmedValue.toLowerCase();"), "ColorCodeInput raw search must reuse trimmed input");
 assert(appSource.includes("options: Array<{ value: string; searchValue: string }>;"), "ColorCodeInput suggestions must receive precomputed searchable option text");
 assert(appSource.includes("option.searchValue.includes(rawSearchValue) || option.searchValue.includes(searchValue)"), "ColorCodeInput suggestions must filter against precomputed searchable option text");
 assert(appSource.includes(".map((value) => ({ value, searchValue: value.toLowerCase() }))"), "ColorCodeInput call sites must precompute lowercase searchable option text");
-assert(!appSource.includes("const searchValue = (label === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();"), "ColorCodeInput MARD search must not trim the same input again");
+assert(!appSource.includes("const searchValue = (label === 'coco'"), "ColorCodeInput suggestion normalization must not depend on the display label");
+assert(!appSource.includes("const searchValue = (codeKind === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();"), "ColorCodeInput MARD search must not trim the same input again");
 assert(!appSource.includes("const rawSearchValue = value.trim().toLowerCase();"), "ColorCodeInput raw search must not trim the same input again");
 assert(!appSource.includes("const optionValue = option.toLowerCase();"), "ColorCodeInput suggestion filtering must not lowercase every option on each keystroke");
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
@@ -403,6 +405,7 @@ const report = {
     "ColorCodeInput call sites pass busy state through the disabled prop",
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+    "ColorCodeInput suggestion normalization uses an explicit code kind instead of display labels",
     "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
     "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
     "ColorCodeInput suggestion filtering only runs while the dropdown is open",

@@ -1165,6 +1165,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput call sites pass busy state through the disabled prop",
   "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
   "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+  "ColorCodeInput suggestion normalization uses an explicit code kind instead of display labels",
   "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
   "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
   "ColorCodeInput suggestion filtering only runs while the dropdown is open",
@@ -3635,7 +3636,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 33,
+    sourceCheckCount: 35,
   },
   {
     id: "input-purpose-labels",

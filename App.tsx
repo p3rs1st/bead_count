@@ -1616,6 +1616,7 @@ const extractBase64DataUri = (uri: string) => {
 
 type ColorCodeInputProps = {
   label: 'mard' | 'coco';
+  codeKind: 'mard' | 'coco';
   accessibilityLabel: string;
   value: string;
   options: Array<{ value: string; searchValue: string }>;
@@ -1626,12 +1627,12 @@ type ColorCodeInputProps = {
   onBlur: () => void;
 };
 
-function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
+function ColorCodeInput({ label, codeKind, accessibilityLabel, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
   const isSuggestionOpen = focused && !disabled;
   const suggestions = isSuggestionOpen
     ? (() => {
       const trimmedValue = value.trim();
-      const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();
+      const searchValue = (codeKind === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();
       const rawSearchValue = trimmedValue.toLowerCase();
       return options
         .filter((option) => {
@@ -4442,6 +4443,7 @@ function AppContent() {
             <View style={[styles.row, styles.comboRow]}>
               <ColorCodeInput
                 label="mard"
+                codeKind="mard"
                 accessibilityLabel="单色 MARD 色号"
                 value={singleMard}
                 options={mardOptions}
@@ -4453,6 +4455,7 @@ function AppContent() {
               />
               <ColorCodeInput
                 label="coco"
+                codeKind="coco"
                 accessibilityLabel="单色 COCO 色号"
                 value={singleCoco}
                 options={cocoOptions}
@@ -4542,6 +4545,7 @@ function AppContent() {
             <View style={[styles.row, styles.comboRow]}>
               <ColorCodeInput
                 label="mard"
+                codeKind="mard"
                 accessibilityLabel="查询 MARD 色号"
                 value={queryMard}
                 options={mardOptions}
@@ -4553,6 +4557,7 @@ function AppContent() {
               />
               <ColorCodeInput
                 label="coco"
+                codeKind="coco"
                 accessibilityLabel="查询 COCO 色号"
                 value={queryCoco}
                 options={cocoOptions}
