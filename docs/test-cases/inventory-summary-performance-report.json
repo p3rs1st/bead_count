@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-06T12:30:25.550Z",
+  "generatedAt": "2026-08-06T12:49:26.239Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "ae96be619c70bbc46fb7a3017ffb8f9d39732767f8cb448951af62c702f5d29d"
+      "sha256": "c0c92af165276d569665dfa0e6bb96ce7f0b7fe2bb334c988f4c4ca3d46c1702"
     },
     {
       "file": "App.tsx",
-      "sha256": "06cb07748e315fb25ac07a9e6078df0ab4da91b12f4556826a1ae2bb3705402e"
+      "sha256": "48631522a7b99a5438b1187d34ae99a69f306994df6d91403e68e41b95b68e10"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8e559511e57082036f119f8b4c7b0992897c53cab4619b7393d4206f09e23c78"
+      "sha256": "8b70cf554216bdeda9d39aabe23a885da9d5e8a9d23c0ee55b168ff0914ad693"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -83,6 +83,7 @@
       "id": "precomputed-inventory-disabled-states",
       "requirement": "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
       "evidence": [
+        "query color input state reuses trimmed MARD and COCO values for empty-state checks and unmatched-input copy",
         "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
         "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
         "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",

@@ -2500,7 +2500,9 @@ function AppContent() {
   };
 
   const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);
-  const hasQueryInput = Boolean(queryMard.trim() || queryCoco.trim());
+  const trimmedQueryMard = queryMard.trim();
+  const trimmedQueryCoco = queryCoco.trim();
+  const hasQueryInput = Boolean(trimmedQueryMard || trimmedQueryCoco);
   const activePatternById = useMemo(
     () => buildPatternById(activeData.patterns),
     [activeData.patterns],
@@ -2512,8 +2514,8 @@ function AppContent() {
       : '请选择或输入 MARD/COCO 色号';
   const queryInputSummary = !queryColor && hasQueryInput
     ? `输入：${[
-      queryMard.trim() ? `MARD ${queryMard.trim()}` : '',
-      queryCoco.trim() ? `COCO ${queryCoco.trim()}` : '',
+      trimmedQueryMard ? `MARD ${trimmedQueryMard}` : '',
+      trimmedQueryCoco ? `COCO ${trimmedQueryCoco}` : '',
     ].filter(Boolean).join(' · ')}`
     : '';
   const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;

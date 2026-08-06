@@ -1490,7 +1490,7 @@ const expectedInventorySummaryPerformanceMatrix = {
     },
     "precomputed-inventory-disabled-states": {
       requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
-      evidenceCount: 4,
+      evidenceCount: 5,
     },
     "synchronous-inventory-window-reset": {
       requirement: "Inventory filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded list.",
@@ -3420,7 +3420,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 165,
+    sourceCheckCount: 168,
   },
   {
     id: "backup-export",

@@ -107,6 +107,7 @@ const checks: Check[] = [
     id: "precomputed-inventory-disabled-states",
     requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
     evidence: [
+      "query color input state reuses trimmed MARD and COCO values for empty-state checks and unmatched-input copy",
       "low-stock target parsing reuses one trimmed input value for numeric parsing, empty-state validation, and reset availability",
       "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
       "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
@@ -217,6 +218,14 @@ assertIncludes(appSource, "const isSingleEditActionDisabled = !hasSingleEditInpu
 assertIncludes(appSource, "const isQueryEditDisabled = !queryColor || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const trimmedQueryMard = queryMard.trim();", "precomputed query input");
+assertIncludes(appSource, "const trimmedQueryCoco = queryCoco.trim();", "precomputed query input");
+assertIncludes(appSource, "const hasQueryInput = Boolean(trimmedQueryMard || trimmedQueryCoco);", "precomputed query input");
+assertIncludes(appSource, "trimmedQueryMard ? `MARD ${trimmedQueryMard}` : '',", "precomputed query input");
+assertIncludes(appSource, "trimmedQueryCoco ? `COCO ${trimmedQueryCoco}` : '',", "precomputed query input");
+assertExcludes(appSource, "const hasQueryInput = Boolean(queryMard.trim() || queryCoco.trim());", "repeated query input trim");
+assertExcludes(appSource, "queryMard.trim() ? `MARD ${queryMard.trim()}` : '',", "repeated query input trim");
+assertExcludes(appSource, "queryCoco.trim() ? `COCO ${queryCoco.trim()}` : '',", "repeated query input trim");
 assertIncludes(appSource, "const isQueryClearDisabled = !hasQueryInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const queryEditActionText = queryColor ? isBusy ? '处理中' : '编辑' : '待查询';", "empty query action labels");
 assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';", "empty query action labels");
