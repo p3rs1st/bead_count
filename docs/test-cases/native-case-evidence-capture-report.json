@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T01:03:55.958Z",
+  "generatedAt": "2026-08-06T01:17:14.618Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "f13c37f4077356d13035582ecfb5706c305467e1f13651c90e27f900011ccad5"
+      "sha256": "6213691857564b5b93973cf4bf0a33cb0dbf91ce56a215e117a9f428d7274929"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "5becd0187405b4d279595e2c3ebc69dc57d88c92a183489c845dc51c8baf82e2"
+      "sha256": "3e9be20ba98f65ccbb5ca8e1b9645e23c6d47f84387a19c24b5e0f0f9ee7b6ea"
     }
   ],
   "appSourceFingerprint": {
@@ -176,7 +176,7 @@
   "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_adb_device_online_for_native_case_capture",
-    "reason": "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation."
+    "result": "native_rerun_gate_closed_for_case_capture",
+    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   }
 }

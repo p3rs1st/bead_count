@@ -287,6 +287,19 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Stale source recapture command count: 27"
 fi
 
+require_native_rerun_gate_open() {
+  if [[ 'false' != "true" ]]; then
+    echo "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available." >&2
+    echo 'Native rerun gate: blocked_until_new_native_target_signal' >&2
+    echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.' >&2
+    echo "Acceptable new native target signals:" >&2
+    echo '- An adb device reports state=device and can launch the app UI.' >&2
+    echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.' >&2
+    echo '- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.' >&2
+    return 1
+  fi
+}
+
 echo "Native/manual capture commands from the generated queue: 31"
 echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all} STALE_SOURCE_ONLY=${STALE_SOURCE_ONLY:-0}"
 
@@ -608,6 +621,7 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" == "1" ]]; then
     echo "Native/manual capture preflight finished without executing adb capture."
     exit 0
   fi
+  require_native_rerun_gate_open
   ensure_device_evidence_ready
   execute_matched_commands
 fi

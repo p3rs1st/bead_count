@@ -6566,6 +6566,16 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     stdoutTail: string[];
     stderrTail: string[];
   }>;
+  rerunGateExecutionBlockCheck: {
+    env: Record<string, string>;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforeDeviceEvidenceRefresh: boolean;
+    stoppedBeforeCompletionMessage: boolean;
+    stdoutTail: string[];
+    stderrTail: string[];
+  } | null;
   invalidCommandChecks: Array<{
     name: string;
     expectedError: string;
@@ -11100,8 +11110,11 @@ assert(
     nativeCaseEvidenceCaptureSource.includes("process.exit(0)") &&
     nativeCaseEvidenceCaptureSource.includes("Native rerun gate:") &&
     nativeCaseEvidenceCaptureSource.includes("Repeat blocked native attempts:") &&
-    nativeCaseEvidenceCaptureSource.includes("Native rerun gate reason:"),
-  "native case evidence capture helper must reject capture labels outside the generated manual execution queue, require video capture for screenrecord labels, support adb-free parameter preflight, and print the native rerun gate",
+    nativeCaseEvidenceCaptureSource.includes("Native rerun gate reason:") &&
+    nativeCaseEvidenceCaptureSource.includes("native_rerun_gate_closed_for_case_capture") &&
+    nativeCaseEvidenceCaptureSource.includes("skippedCommandResult(ADB") &&
+    nativeCaseEvidenceCaptureSource.includes("adb-backed native case capture is blocked until a new native target signal is available"),
+  "native case evidence capture helper must reject capture labels outside the generated manual execution queue, require video capture for screenrecord labels, support adb-free parameter preflight, print the native rerun gate, and block adb-backed capture while the rerun gate is closed",
 );
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
@@ -11527,6 +11540,7 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
   assert(
     [
       "no_case_selected_for_native_case_capture",
+      "native_rerun_gate_closed_for_case_capture",
       "no_adb_device_online_for_native_case_capture",
       "adb_device_online_but_app_package_not_installed_for_case_capture",
       "adb_device_online_but_app_not_foreground_for_case_capture",
@@ -11534,6 +11548,19 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
     ].includes(nativeCaseEvidenceCaptureReport.assessment.result),
     "uncaptured native case evidence result changed unexpectedly",
   );
+  if (nativeCaseEvidenceCaptureReport.assessment.result === "native_rerun_gate_closed_for_case_capture") {
+    assert.equal(
+      nativeCaseEvidenceCaptureReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+      false,
+      "native case evidence may report a closed rerun gate only when blocked attempts must not repeat",
+    );
+    assert(
+      nativeCaseEvidenceCaptureReport.assessment.reason.includes(
+        "adb-backed native case capture is blocked until a new native target signal is available",
+      ),
+      "native case evidence closed-gate block must explain that adb-backed capture did not run",
+    );
+  }
 }
 const assertNativeCaseEvidenceNegativeReport = () => {
   assertSourceSnapshotsCurrent(
@@ -13978,6 +14005,8 @@ assert(
     nativeManualCaptureCommandScript.includes("CAPTURE_VALIDATE_ONLY=1") &&
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     nativeManualCaptureCommandScript.includes("ensure_device_evidence_ready") &&
+    nativeManualCaptureCommandScript.includes("require_native_rerun_gate_open") &&
+    nativeManualCaptureCommandScript.includes("adb-backed native/manual capture is blocked until a new native target signal is available") &&
     nativeManualCaptureCommandScript.includes("npm run test:native-device-evidence") &&
     nativeManualCaptureCommandScript.includes("deviceEvidenceReady") &&
     nativeManualCaptureCommandScript.includes(`Native rerun gate: ${nativeManualNextActionsReport.recommendedSequence[0].rerunGate.status}`) &&
@@ -14030,6 +14059,23 @@ assert(
     nativeManualCaptureCommandScript.includes("must not be treated as completion evidence"),
   "native manual capture command script must be dry-run gated, filterable, preflighted, zero-match guarded, and keep completion boundary explicit",
 );
+if (!nativeManualNextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert(
+    nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck &&
+      nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck.exitCode !== 0 &&
+      nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck.signal === null &&
+      nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck.stderrIncludesClosedGateReason &&
+      nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck.stoppedBeforeDeviceEvidenceRefresh &&
+      nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck.stoppedBeforeCompletionMessage,
+    "native manual capture command report must prove closed rerun gate blocks adb-backed execution before device evidence refresh",
+  );
+} else {
+  assert.equal(
+    nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck,
+    null,
+    "native manual capture command report must skip closed-gate execution-block evidence when a native target signal is available",
+  );
+}
 for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
   assert(nativeManualCaptureCommandScript.includes(command), `native manual capture command script is missing queue command: ${command}`);
 }

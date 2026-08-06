@@ -161,6 +161,7 @@ type NativeCaseEvidenceCaptureReport = {
     captureReady: boolean;
     result:
       | "no_case_selected_for_native_case_capture"
+      | "native_rerun_gate_closed_for_case_capture"
       | "no_adb_device_online_for_native_case_capture"
       | "adb_device_online_but_app_package_not_installed_for_case_capture"
       | "adb_device_online_but_app_not_foreground_for_case_capture"
@@ -567,6 +568,16 @@ const runCommand = (command: string, args: string[], timeout = 15000): RunResult
     stderrTail: tail(result.stderr),
   };
 };
+
+const skippedCommandResult = (command: string, args: string[], reason: string): RunResult => ({
+  command: `${commandString(command, args)} # skipped: ${reason}`,
+  exitCode: null,
+  signal: null,
+  stdout: "",
+  stderr: reason,
+  stdoutTail: [],
+  stderrTail: [reason],
+});
 
 const filteredLogcatResult = (args: string[], timeout = 15000): RunResult => {
   const result = runCommand(ADB, args, timeout);
@@ -978,8 +989,13 @@ if (templatesOnly) {
   process.exit(0);
 }
 
+const nativeCaptureRerunGateOpen = nativeRerunGate.shouldRepeatBlockedNativeAttempts;
+const nativeCaptureRerunGateClosedReason =
+  "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available.";
 const adbExists = existsSync(ADB);
-const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const adbDevicesResult = nativeCaptureRerunGateOpen
+  ? runCommand(ADB, ["devices", "-l"])
+  : skippedCommandResult(ADB, ["devices", "-l"], nativeCaptureRerunGateClosedReason);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdout);
 const onlineDevices = adbDevices.filter((device) => device.state === "device");
 const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial || "";
@@ -1031,6 +1047,16 @@ if (!selectedCaseId) {
       result: "no_case_selected_for_native_case_capture",
       reason:
         "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence.",
+    },
+  };
+} else if (!nativeCaptureRerunGateOpen) {
+  report = {
+    ...baseReport,
+    status: "blocked",
+    assessment: {
+      captureReady: false,
+      result: "native_rerun_gate_closed_for_case_capture",
+      reason: `${nativeCaptureRerunGateClosedReason} ${nativeRerunGate.reason}`,
     },
   };
 } else if (!selectedSerial) {

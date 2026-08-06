@@ -531,6 +531,17 @@ const scriptLines = [
   `  echo "Stale source recapture command count: ${countStaleSourceCommands()}"`,
   "fi",
   "",
+  "require_native_rerun_gate_open() {",
+  `  if [[ ${shellSingleQuote(String(nativeRerunGate.shouldRepeatBlockedNativeAttempts))} != "true" ]]; then`,
+  '    echo "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available." >&2',
+  `    echo ${shellSingleQuote(`Native rerun gate: ${nativeRerunGate.status}`)} >&2`,
+  `    echo ${shellSingleQuote(`Native rerun gate reason: ${nativeRerunGate.reason}`)} >&2`,
+  '    echo "Acceptable new native target signals:" >&2',
+  ...nativeRerunGate.acceptableNewSignals.map((signal) => `    echo ${shellSingleQuote(`- ${signal}`)} >&2`),
+  "    return 1",
+  "  fi",
+  "}",
+  "",
   `echo "Native/manual capture commands from the generated queue: ${queueReport.allCaptureCommands.length}"`,
   'echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all} STALE_SOURCE_ONLY=${STALE_SOURCE_ONLY:-0}"',
   ...queueReport.caseQueue.flatMap((manualCase) => {
@@ -580,6 +591,7 @@ const scriptLines = [
   '    echo "Native/manual capture preflight finished without executing adb capture."',
   "    exit 0",
   "  fi",
+  "  require_native_rerun_gate_open",
   "  ensure_device_evidence_ready",
   "  execute_matched_commands",
   "fi",
@@ -610,6 +622,8 @@ assert(
     scriptText.includes("CAPTURE_VALIDATE_ONLY=1") &&
     scriptText.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     scriptText.includes("ensure_device_evidence_ready") &&
+    scriptText.includes("require_native_rerun_gate_open") &&
+    scriptText.includes("adb-backed native/manual capture is blocked until a new native target signal is available") &&
     scriptText.includes("npm run test:native-device-evidence") &&
     scriptText.includes("deviceEvidenceReady") &&
     scriptText.includes(`Native rerun gate: ${nativeRerunGate.status}`) &&
@@ -929,6 +943,32 @@ assert(
   "stale source execution preflight must validate matched commands and stop before adb capture",
 );
 assert.equal(staleSourceExecutionPreflightOnly.stderr.trim(), "", "stale source execution preflight must not write stderr");
+const rerunGateExecutionBlockCheck = nativeRerunGate.shouldRepeatBlockedNativeAttempts
+  ? null
+  : runDryRun({
+      RUN_NATIVE_CAPTURE_COMMANDS: "1",
+      CAPTURE_CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL_FILTER: "busy",
+    });
+if (rerunGateExecutionBlockCheck) {
+  assert.notEqual(
+    rerunGateExecutionBlockCheck.status,
+    0,
+    "closed native rerun gate must block adb-backed capture execution",
+  );
+  assert(
+    rerunGateExecutionBlockCheck.stderr.includes(
+      "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
+    ),
+    "closed native rerun gate block must explain why capture execution stopped",
+  );
+  assert(
+    !rerunGateExecutionBlockCheck.stdout.includes("Refreshing base native device evidence before capture.") &&
+      !rerunGateExecutionBlockCheck.stdout.includes("Native device evidence ready before capture") &&
+      !rerunGateExecutionBlockCheck.stdout.includes("Native/manual capture command list finished"),
+    "closed native rerun gate block must stop before device evidence refresh and adb capture",
+  );
+}
 const runMutatedScriptPreflight = (mutate: (value: string) => string) => {
   const originalScriptText = readFileSync(COMMAND_SCRIPT_PATH, "utf8");
   const mutatedScriptText = mutate(originalScriptText);
@@ -1066,6 +1106,28 @@ const report = {
       stderrTail: outputTail(invalidStaleSourceGate.stderr),
     },
   },
+  rerunGateExecutionBlockCheck: rerunGateExecutionBlockCheck
+    ? {
+        env: {
+          RUN_NATIVE_CAPTURE_COMMANDS: "1",
+          CAPTURE_CASE_ID: "native-pattern-generated-grid",
+          CAPTURE_LABEL_FILTER: "busy",
+        },
+        exitCode: rerunGateExecutionBlockCheck.status,
+        signal: rerunGateExecutionBlockCheck.signal,
+        stderrIncludesClosedGateReason: rerunGateExecutionBlockCheck.stderr.includes(
+          "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
+        ),
+        stoppedBeforeDeviceEvidenceRefresh: !rerunGateExecutionBlockCheck.stdout.includes(
+          "Refreshing base native device evidence before capture.",
+        ),
+        stoppedBeforeCompletionMessage: !rerunGateExecutionBlockCheck.stdout.includes(
+          "Native/manual capture command list finished",
+        ),
+        stdoutTail: outputTail(rerunGateExecutionBlockCheck.stdout),
+        stderrTail: outputTail(rerunGateExecutionBlockCheck.stderr),
+      }
+    : null,
   dryRunChecks,
   executionPreflightOnlyChecks,
   zeroMatchDryRun: {
