@@ -307,6 +307,7 @@ assertIncludes(appSource, "const selectedPatternShortageFillLabel = `${selectedP
 assertIncludes(appSource, "const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "{patternDetailUsageText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailStockStatusText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailAfterRefillText}", "selected pattern detail summary UI");
@@ -315,6 +316,7 @@ assertIncludes(appSource, "{selectedPatternStatusText}", "selected pattern detai
 assertIncludes(appSource, "{selectedPatternNoteText}", "selected pattern detail header UI");
 assertIncludes(appSource, "accessibilityLabel={selectedPatternShortageFillAccessibilityLabel}", "selected pattern detail action UI");
 assertIncludes(appSource, "accessibilityLabel={selectedPatternZoomAccessibilityLabel}", "selected pattern detail action UI");
+assertIncludes(appSource, "accessibilityHint={selectedPatternZoomAccessibilityHint}", "selected pattern detail action UI");
 assertIncludes(appSource, "const patternDetailInitialVisibleCount = 24;", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const visibleSelectedPatternRows = useMemo(", "windowed selected pattern detail rows");
@@ -403,6 +405,7 @@ assertIncludes(appSource, "const patternExportActionText = canInspect ? isBusy ?
 assertIncludes(appSource, "const patternDeleteActionText = isBusy ? '处理中' : '删除';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;", "memoized pattern card accessibility labels");
+assertIncludes(appSource, "const patternZoomAccessibilityHint = pattern.imageUri\n        ? '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。'\n        : '需要保留图纸图片后才能打开全屏查看。';", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;", "memoized pattern card accessibility labels");
@@ -421,6 +424,7 @@ assertIncludes(appSource, "patternExportActionText,", "memoized pattern card act
 assertIncludes(appSource, "patternDeleteActionText,", "memoized pattern card action labels");
 assertIncludes(appSource, "patternInspectAccessibilityLabel,", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "patternZoomAccessibilityLabel,", "memoized pattern card accessibility labels");
+assertIncludes(appSource, "patternZoomAccessibilityHint,", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "patternRerunAccessibilityLabel,", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "patternDeductAccessibilityLabel,", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "patternRollbackAccessibilityLabel,", "memoized pattern card accessibility labels");
@@ -464,6 +468,7 @@ assertIncludes(appSource, "patternExportActionText,", "memoized pattern card act
 assertIncludes(appSource, "patternDeleteActionText,", "memoized pattern card action render");
 assertIncludes(appSource, "patternInspectAccessibilityLabel,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternZoomAccessibilityLabel,", "memoized pattern card accessibility render");
+assertIncludes(appSource, "patternZoomAccessibilityHint,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternRerunAccessibilityLabel,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternDeductAccessibilityLabel,", "memoized pattern card accessibility render");
 assertIncludes(appSource, "patternRollbackAccessibilityLabel,", "memoized pattern card accessibility render");
@@ -483,6 +488,7 @@ assertIncludes(appSource, "{patternExportActionText}", "memoized pattern card ac
 assertIncludes(appSource, "{patternDeleteActionText}", "memoized pattern card action render");
 assertIncludes(appSource, "accessibilityLabel={patternInspectAccessibilityLabel}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityLabel={patternZoomAccessibilityLabel}", "memoized pattern card accessibility render");
+assertIncludes(appSource, "accessibilityHint={patternZoomAccessibilityHint}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityLabel={patternRerunAccessibilityLabel}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityLabel={patternDeductAccessibilityLabel}", "memoized pattern card accessibility render");
 assertIncludes(appSource, "accessibilityLabel={patternRollbackAccessibilityLabel}", "memoized pattern card accessibility render");

@@ -3460,7 +3460,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 323,
+    sourceCheckCount: 328,
   },
   {
     id: "account-mutating-actions",
@@ -4366,7 +4366,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 311,
+    sourceCheckCount: 315,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 127,

@@ -2236,6 +2236,9 @@ function AppContent() {
       const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
       const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
       const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;
+      const patternZoomAccessibilityHint = pattern.imageUri
+        ? '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。'
+        : '需要保留图纸图片后才能打开全屏查看。';
       const patternRerunAccessibilityHint = canRerunRecognition
         ? '会重新识别图纸用量并替换当前识别结果，不会立即扣减库存。'
         : pattern.status === 'deducted'
@@ -2274,6 +2277,7 @@ function AppContent() {
         patternRollbackAccessibilityLabel,
         patternExportAccessibilityLabel,
         patternDeleteAccessibilityLabel,
+        patternZoomAccessibilityHint,
         patternRerunAccessibilityHint,
         patternExportAccessibilityHint,
         patternRollbackAccessibilityHint,
@@ -2692,6 +2696,7 @@ function AppContent() {
   const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;
   const selectedPatternShortageFillAccessibilityHint = selectedPatternDetail?.shortageCount ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
   const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;
+  const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
@@ -5639,6 +5644,7 @@ function AppContent() {
                     patternRollbackAccessibilityLabel,
                     patternExportAccessibilityLabel,
                     patternDeleteAccessibilityLabel,
+                    patternZoomAccessibilityHint,
                     patternRerunAccessibilityHint,
                     patternExportAccessibilityHint,
                     patternRollbackAccessibilityHint,
@@ -5771,6 +5777,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isZoomDisabled, busy: isBusy }}
                             accessibilityLabel={patternZoomAccessibilityLabel}
+                            accessibilityHint={patternZoomAccessibilityHint}
                             onPress={() => openZoomedPattern(pattern)}
                           >
                             <Text
@@ -6791,6 +6798,7 @@ function AppContent() {
                   accessibilityRole="button"
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   accessibilityLabel={selectedPatternZoomAccessibilityLabel}
+                  accessibilityHint={selectedPatternZoomAccessibilityHint}
                   onPress={() => openZoomedPattern(selectedPattern)}
                 >
                   <Text
