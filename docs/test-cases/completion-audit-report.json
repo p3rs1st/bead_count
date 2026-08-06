@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T05:47:04.464Z",
+  "generatedAt": "2026-08-06T05:51:02.182Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "376f2a2faae708e8d5352a154aebbf21ef77f3ac4cd6f2c462ddb6d89f386eaa"
+      "sha256": "15b594c1f19c2a63607c1100387077d4b11fe4d52ed1e0327e944c7546a2ffde"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "6fc89396d3781e0d8fcc21136b0f31de5ebb076d413f65ae7fcb9a4cfc0ba71a"
+      "sha256": "d2749ccece29eb618a934befda3bcbf4221988471457386c14379410e9cf372a"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "a6eac8d66a9115ddac9daeb64c29fb4e96f218e4ee2eb5510d36bcb972e3c990"
+      "sha256": "10ba44ebbfe3af81e2079895f97f6d0fb9bb1f754879efac670246ba7c13506b"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "e4cff0a5b30bd11aa57c45243600cbe926aff6f7d7f566e360102fd1ec88129c"
+      "sha256": "3cd70a3c57d1408c5036960b31f0266bd0c47340876c8cfe0973332e1b176f50"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7365,6 +7365,92 @@
       "canRepeatBlockedNativeAttempts": false
     },
     "limitation": "Local, Web, static, and saved-evidence checks are strong supporting evidence, but they do not execute native picker, share-sheet, gesture, runtime responsiveness, or human visual-review workflows."
+  },
+  "finalCompletionDecisionAudit": {
+    "status": "not_achieved",
+    "objectiveRestatement": {
+      "deliverableCount": 4,
+      "successCriteria": [
+        "Inventory, color query, pattern import, bead-count recognition, recognition-method display, sufficiency summary, account switching, and account import/export work through user-facing flows.",
+        "Common workflows are easy to complete, state is clear, and every long or mutating operation gives visible progress and completion feedback without silent freezes.",
+        "The app uses a modern readable visual system with checked layout, touch targets, text contrast, palette variety, and native visual/touch review before final completion.",
+        "Generated, downloaded, automated, manual, and negative test cases plus commands and result artifacts are saved, broad, and mapped to every objective requirement."
+      ],
+      "promptChecklistItems": 24,
+      "requiredChecklistRequirements": 18
+    },
+    "inspectedEvidence": {
+      "promptItems": 24,
+      "deliverables": 4,
+      "localAuditSteps": 74,
+      "localRequiredArtifacts": 99,
+      "localMissingArtifacts": 0,
+      "sourceSnapshotSets": 54,
+      "sourceSnapshotMismatches": 0,
+      "nativeManualRequiredCases": 8,
+      "nativeManualReadyCases": 0,
+      "nativeManualBlockedCases": 8
+    },
+    "proxySignalsRejected": [
+      {
+        "signal": "local-audit-passed",
+        "value": true,
+        "reason": "Local, Web, static, and saved-evidence checks are strong supporting evidence, but they do not execute native picker, share-sheet, gesture, runtime responsiveness, or human visual-review workflows.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "completion-report-generated",
+        "value": true,
+        "reason": "Generated audit reports summarize evidence and blockers but do not execute native/manual workflows.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-manual-handoff-synchronized",
+        "value": false,
+        "reason": "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "result-entry-checklist-ready",
+        "value": false,
+        "reason": "The result-entry checklist is a handoff aid only; completion requires real capture artifacts, completed notes, readiness, apply, and zero blockers.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "qa-tooling-discovery",
+        "value": false,
+        "reason": "QA tooling availability discovery does not execute or replace native/manual evidence.",
+        "completionEvidence": false
+      }
+    ],
+    "blockers": {
+      "blockerGroups": 9,
+      "appFeatureUxRuntime": 5,
+      "testingCoverage": 4,
+      "blockedDeliverables": 4,
+      "deliverableCount": 4,
+      "blockedPromptItems": 14,
+      "promptItemCount": 24,
+      "blockedExitCriteria": 7,
+      "exitCriteriaCount": 7,
+      "blockingSignals": [
+        "default_completed_candidate_absent",
+        "readiness_not_ready_for_apply",
+        "manual_native_results_not_applied",
+        "result_entry_checklist_not_completion_evidence",
+        "manual_cases_still_required",
+        "native_capture_artifacts_invalid",
+        "native_rerun_gate_blocked",
+        "session_preflight_gate_closed"
+      ]
+    },
+    "nextRequiredGate": {
+      "id": "native-target-signal",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    },
+    "decision": "Completion is not achieved because native/manual evidence, completed result entry, applied results, and a zero-blocker completion audit are still missing."
   },
   "localAuditPassed": true,
   "localAuditSteps": 74,
@@ -27058,7 +27144,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "376f2a2faae708e8d5352a154aebbf21ef77f3ac4cd6f2c462ddb6d89f386eaa"
+          "sha256": "15b594c1f19c2a63607c1100387077d4b11fe4d52ed1e0327e944c7546a2ffde"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27286,7 +27372,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "a6eac8d66a9115ddac9daeb64c29fb4e96f218e4ee2eb5510d36bcb972e3c990"
+          "sha256": "10ba44ebbfe3af81e2079895f97f6d0fb9bb1f754879efac670246ba7c13506b"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29918,7 +30004,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "a6eac8d66a9115ddac9daeb64c29fb4e96f218e4ee2eb5510d36bcb972e3c990"
+        "handoffReport": "10ba44ebbfe3af81e2079895f97f6d0fb9bb1f754879efac670246ba7c13506b"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

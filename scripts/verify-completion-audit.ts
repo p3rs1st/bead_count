@@ -27818,6 +27818,99 @@ assert.equal(
   "local evidence coverage audit must not claim native/manual completion",
 );
 
+const firstBlockedExitCriterion = completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria.find(
+  (criterion) => !criterion.satisfied,
+);
+const finalCompletionDecisionAudit = {
+  status: blockerCount === 0 ? "achieved" : "not_achieved",
+  objectiveRestatement: {
+    deliverableCount: objectiveDeliverables.length,
+    successCriteria: concreteDeliverables,
+    promptChecklistItems: promptToArtifactChecklist.length,
+    requiredChecklistRequirements: requiredChecklistRequirements.length,
+  },
+  inspectedEvidence: {
+    promptItems: promptToArtifactChecklist.length,
+    deliverables: objectiveDeliverables.length,
+    localAuditSteps: localAuditReport.steps.length,
+    localRequiredArtifacts: localAuditRequiredArtifactCount,
+    localMissingArtifacts: localAuditMissingArtifactCount,
+    sourceSnapshotSets: sourceSnapshotAuditArrays.length,
+    sourceSnapshotMismatches: sourceSnapshotAuditMismatches.length,
+    nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
+    nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
+    nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
+  },
+  proxySignalsRejected: [
+    {
+      signal: "local-audit-passed",
+      value: localAuditReport.passed,
+      reason: localEvidenceCoverageAudit.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "completion-report-generated",
+      value: true,
+      reason: "Generated audit reports summarize evidence and blockers but do not execute native/manual workflows.",
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-handoff-synchronized",
+      value: nativeManualHandoffReport.resultEntryChecklist.completionBoundary.isCompletionEvidence,
+      reason: nativeManualHandoffReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "result-entry-checklist-ready",
+      value: nativeManualResultEntryChecklistReport.completionBoundary.isCompletionEvidence,
+      reason: "The result-entry checklist is a handoff aid only; completion requires real capture artifacts, completed notes, readiness, apply, and zero blockers.",
+      completionEvidence: false,
+    },
+    {
+      signal: "qa-tooling-discovery",
+      value: qaToolingReport.completionBoundary.isCompletionEvidence,
+      reason: "QA tooling availability discovery does not execute or replace native/manual evidence.",
+      completionEvidence: false,
+    },
+  ],
+  blockers: {
+    blockerGroups: blockerCount,
+    appFeatureUxRuntime: blockerCategorySummary.appFeatureUxRuntime,
+    testingCoverage: blockerCategorySummary.testingCoverage,
+    blockedDeliverables: deliverableExitCriteriaCoverageSummary.blockedDeliverableCount,
+    deliverableCount: deliverableExitCriteriaCoverageSummary.deliverableCount,
+    blockedPromptItems: promptExitCriteriaCoverageSummary.blockedPromptCount,
+    promptItemCount: promptExitCriteriaCoverageSummary.promptCount,
+    blockedExitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
+    exitCriteriaCount: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total,
+    blockingSignals: completionEvidenceBoundaryAudit.blockingSignals,
+  },
+  nextRequiredGate: {
+    id: firstBlockedExitCriterion?.id ?? "none",
+    command: firstBlockedExitCriterion?.command ?? "none",
+    evidence: firstBlockedExitCriterion?.evidence ?? "none",
+    detail: firstBlockedExitCriterion?.detail ?? "none",
+  },
+  decision:
+    blockerCount === 0
+      ? "All objective deliverables and prompt checklist items are covered by current evidence."
+      : "Completion is not achieved because native/manual evidence, completed result entry, applied results, and a zero-blocker completion audit are still missing.",
+};
+assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount, 4, "final completion decision audit must restate the concrete deliverables");
+assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
+assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
+assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 5, "final completion decision audit must list rejected proxy signals");
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
+  "final completion decision audit must reject proxy signals as completion evidence",
+);
+if (blockerCount > 0) {
+  assert.equal(finalCompletionDecisionAudit.status, "not_achieved", "final completion decision audit must remain not achieved while blockers exist");
+  assert(finalCompletionDecisionAudit.blockers.blockerGroups > 0, "final completion decision audit must expose remaining blocker groups");
+  assert.notEqual(finalCompletionDecisionAudit.nextRequiredGate.id, "none", "final completion decision audit must expose the next required gate");
+}
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: auditInputSnapshotFiles.map((relativePath) => ({
@@ -27852,6 +27945,7 @@ const report = {
   nativeManualFinalizationSequenceAudit,
   evidenceIntegrityGuardrailAudit,
   localEvidenceCoverageAudit,
+  finalCompletionDecisionAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
@@ -28354,9 +28448,6 @@ const markdownGateLines = (gates: PromptArtifactGate[]) =>
   gates
     .map((gate) => `  - ${gate.name}: ${gate.status} via \`${gate.command}\` -> \`${gate.artifact}\`; ${gate.detail}`)
     .join("\n");
-const firstBlockedExitCriterion = completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria.find(
-  (criterion) => !criterion.satisfied,
-);
 const completionAuditMarkdown = [
   "# Completion Audit Summary",
   "",
@@ -28377,6 +28468,39 @@ const completionAuditMarkdown = [
   `- First blocked step: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.id}`,
   `- First blocked command: \`${nativeManualFinalizationSequenceAudit.firstBlockedStep.command}\``,
   `- First blocked detail: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.detail}`,
+  "",
+  "## Final Completion Decision Audit",
+  "",
+  `- Status: ${finalCompletionDecisionAudit.status}`,
+  `- Deliverables inspected: ${finalCompletionDecisionAudit.objectiveRestatement.deliverableCount}`,
+  `- Prompt checklist items inspected: ${finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems}`,
+  `- Required checklist requirements: ${finalCompletionDecisionAudit.objectiveRestatement.requiredChecklistRequirements}`,
+  "- Success criteria:",
+  formatMarkdownList(finalCompletionDecisionAudit.objectiveRestatement.successCriteria),
+  "- Evidence inspected:",
+  `  - Prompt items/deliverables: ${finalCompletionDecisionAudit.inspectedEvidence.promptItems}/${finalCompletionDecisionAudit.inspectedEvidence.deliverables}`,
+  `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
+  `  - Source snapshot sets/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
+  `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+  "- Proxy signals rejected as completion evidence:",
+  ...finalCompletionDecisionAudit.proxySignalsRejected.flatMap((signal) => [
+    `  - ${signal.signal}: value=${signal.value}; completionEvidence=${signal.completionEvidence}`,
+    `    - Reason: ${signal.reason}`,
+  ]),
+  "- Remaining blockers:",
+  `  - Blocker groups: ${finalCompletionDecisionAudit.blockers.blockerGroups}`,
+  `  - App feature/UX/runtime vs testing coverage: ${finalCompletionDecisionAudit.blockers.appFeatureUxRuntime}/${finalCompletionDecisionAudit.blockers.testingCoverage}`,
+  `  - Blocked deliverables: ${finalCompletionDecisionAudit.blockers.blockedDeliverables}/${finalCompletionDecisionAudit.blockers.deliverableCount}`,
+  `  - Blocked prompt items: ${finalCompletionDecisionAudit.blockers.blockedPromptItems}/${finalCompletionDecisionAudit.blockers.promptItemCount}`,
+  `  - Blocked exit criteria: ${finalCompletionDecisionAudit.blockers.blockedExitCriteria}/${finalCompletionDecisionAudit.blockers.exitCriteriaCount}`,
+  "- Blocking signals:",
+  formatMarkdownList(finalCompletionDecisionAudit.blockers.blockingSignals),
+  "- Next required gate:",
+  `  - Id: ${finalCompletionDecisionAudit.nextRequiredGate.id}`,
+  `  - Command: \`${finalCompletionDecisionAudit.nextRequiredGate.command}\``,
+  `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
+  `  - Detail: ${finalCompletionDecisionAudit.nextRequiredGate.detail}`,
+  `- Decision: ${finalCompletionDecisionAudit.decision}`,
   "",
   "## Local Evidence Coverage",
   "",
@@ -29018,6 +29142,7 @@ const completionAuditMarkdown = [
 assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
+    completionAuditMarkdown.includes("## Final Completion Decision Audit") &&
     completionAuditMarkdown.includes("## Local Evidence Coverage") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Objective Traceability Matrix") &&
@@ -29035,6 +29160,42 @@ assert(
     completionAuditMarkdown.includes("## Completion Guardrails") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${finalCompletionDecisionAudit.status}`) &&
+    completionAuditMarkdown.includes(
+      `- Deliverables inspected: ${finalCompletionDecisionAudit.objectiveRestatement.deliverableCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Prompt checklist items inspected: ${finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    finalCompletionDecisionAudit.objectiveRestatement.successCriteria.every((criterion) =>
+      completionAuditMarkdown.includes(`  - ${criterion}`),
+    ) &&
+    finalCompletionDecisionAudit.proxySignalsRejected.every(
+      (signal) =>
+        completionAuditMarkdown.includes(
+          `  - ${signal.signal}: value=${signal.value}; completionEvidence=${signal.completionEvidence}`,
+        ) && completionAuditMarkdown.includes(`    - Reason: ${signal.reason}`),
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Blocked deliverables: ${finalCompletionDecisionAudit.blockers.blockedDeliverables}/${finalCompletionDecisionAudit.blockers.deliverableCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Blocked exit criteria: ${finalCompletionDecisionAudit.blockers.blockedExitCriteria}/${finalCompletionDecisionAudit.blockers.exitCriteriaCount}`,
+    ) &&
+    finalCompletionDecisionAudit.blockers.blockingSignals.every((signal) =>
+      completionAuditMarkdown.includes(`  - ${signal}`),
+    ) &&
+    completionAuditMarkdown.includes(`  - Id: ${finalCompletionDecisionAudit.nextRequiredGate.id}`) &&
+    completionAuditMarkdown.includes(`- Decision: ${finalCompletionDecisionAudit.decision}`),
+  "completion audit markdown summary must expose the final completion decision audit and proxy-signal rejection",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${localEvidenceCoverageAudit.status}`) &&
