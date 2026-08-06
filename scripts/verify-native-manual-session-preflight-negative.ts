@@ -54,6 +54,7 @@ const assertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
   "session preflight negative verifier rejects an ungated generated session shell",
   "session preflight negative verifier rejects a generated session shell without finalization candidate gating",
+  "session preflight negative verifier rejects a generated session shell without forbidden finalization candidate path gating",
   "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects a stale session app source fingerprint",
   "session preflight negative verifier rejects a stale direct-build APK app source fingerprint",
@@ -206,6 +207,30 @@ try {
         const mutatedScript = script
           .replace(/  require_finalization_candidate\n/, "")
           .replace(/  if \[\[ -z "\$\{MANUAL_NATIVE_RESULTS_PATH:-\}" \]\]; then\n    echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native\/manual result candidate before finalization\." >&2\n    return 1\n  fi\n/g, "");
+        writeFileSync(SESSION_SCRIPT, mutatedScript);
+        const report = readJson<any>(SESSION_SCRIPT_REPORT);
+        report.script.sha256 = createHash("sha256").update(mutatedScript).digest("hex");
+        report.script.lineCount = mutatedScript.split(/\r?\n/).length;
+        writeJson(SESSION_SCRIPT_REPORT, report);
+      },
+    ),
+  );
+
+  negativeCases.push(
+    runNegativeCase(
+      "reject-session-shell-without-forbidden-finalization-candidate-gate",
+      "docs/test-cases/native-manual-device-session.sh",
+      "session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
+      () => {
+        const script = readFileSync(SESSION_SCRIPT, "utf8");
+        assert(
+          script.includes("reject_forbidden_finalization_candidate") &&
+            script.includes("MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate"),
+          "session shell must contain forbidden finalization candidate path gate before mutation",
+        );
+        const mutatedScript = script
+          .replace(/  reject_forbidden_finalization_candidate "\$MANUAL_NATIVE_RESULTS_PATH"\n/g, "")
+          .replace(/reject_forbidden_finalization_candidate\(\) \{\n[\s\S]*?\n\}\n\n/, "");
         writeFileSync(SESSION_SCRIPT, mutatedScript);
         const report = readJson<any>(SESSION_SCRIPT_REPORT);
         report.script.sha256 = createHash("sha256").update(mutatedScript).digest("hex");

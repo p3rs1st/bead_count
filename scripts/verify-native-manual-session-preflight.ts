@@ -841,6 +841,9 @@ assert(
   "bootstrapped adb version probe must report Android Debug Bridge version",
 );
 const finalizeFunction = sessionShell.match(/run_finalize\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
+const requireFinalizationCandidateFunction =
+  sessionShell.match(/require_finalization_candidate\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
+const runCandidateCommandFunction = sessionShell.match(/run_candidate_command\(\) \{\n(?<body>[\s\S]*?)\n\}/)?.groups?.body ?? "";
 const allPhase = sessionShell.match(/\n  all\)\n(?<body>[\s\S]*?)\n    ;;/)?.groups?.body ?? "";
 assert(
   sessionShell.includes("RUN_NATIVE_SESSION:-0") &&
@@ -854,14 +857,18 @@ assert(
     sessionShell.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     sessionShell.includes("run_candidate_command") &&
     sessionShell.includes("require_finalization_candidate") &&
+    sessionShell.includes("reject_forbidden_finalization_candidate") &&
     sessionShell.includes("require_all_phase_finalization_confirmation") &&
     sessionShell.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     sessionShell.includes("Set MANUAL_NATIVE_RESULTS_PATH") &&
+    sessionShell.includes("MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate") &&
     sessionShell.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate>") &&
     sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1") &&
     sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1") &&
     sessionShell.includes("run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 bash") &&
     /require_finalization_candidate/.test(finalizeFunction) &&
+    /reject_forbidden_finalization_candidate "\$MANUAL_NATIVE_RESULTS_PATH"/.test(requireFinalizationCandidateFunction) &&
+    /reject_forbidden_finalization_candidate "\$MANUAL_NATIVE_RESULTS_PATH"/.test(runCandidateCommandFunction) &&
     /run_candidate_command 'npm run test:native-result-readiness'/.test(finalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-apply'/.test(finalizeFunction) &&
     /require_all_phase_finalization_confirmation/.test(allPhase) &&

@@ -135,13 +135,27 @@ run_candidate_command() {
     echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization." >&2
     return 1
   fi
+  reject_forbidden_finalization_candidate "$MANUAL_NATIVE_RESULTS_PATH"
   run_command "$command" "MANUAL_NATIVE_RESULTS_PATH=$MANUAL_NATIVE_RESULTS_PATH"
+}
+
+reject_forbidden_finalization_candidate() {
+  local candidate="$1"
+  case "$candidate" in
+    docs/test-cases/manual-native-results.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-execution-queue-report.json)
+      echo "MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate." >&2
+      return 1
+      ;;
+  esac
 }
 
 require_finalization_candidate() {
   if [[ "${RUN_NATIVE_SESSION:-0}" == "1" && -z "${MANUAL_NATIVE_RESULTS_PATH:-}" ]]; then
     echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization." >&2
     return 1
+  fi
+  if [[ "${RUN_NATIVE_SESSION:-0}" == "1" ]]; then
+    reject_forbidden_finalization_candidate "$MANUAL_NATIVE_RESULTS_PATH"
   fi
 }
 

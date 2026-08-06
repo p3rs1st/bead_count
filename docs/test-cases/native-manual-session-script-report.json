@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T02:47:53.970Z",
+  "generatedAt": "2026-08-06T03:18:06.112Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "4295dd7ebe341fb5ceaecd9e1858051e5704bd52515a4a18a31219fe4ec29ad3"
+      "sha256": "fcefe1922b220bcd079d06bf9f19d8a258d827d4c15e36276838539dec76de63"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4919e8c2caaf72e9667726c9020bdabbdcdff796e125b160ecfe08edcc58cd09"
+      "sha256": "b733d251dbb02c49230ffc83501f01166d204600840e3780c1e014256b194014"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c73640a37dd7c30290465eafc2d15353489af95d2bf8cd882858d9412e0e52cf"
+      "sha256": "a568144444f0f4c2cd388719047379b32b0a7bd7face22f86bb4a5c682324568"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "fb6b4f19b45cfc92c6cbfb6034e55a46ac8012dee36fd1f3ad89095213423bc9"
+      "sha256": "f44f30dcc1d8c72d6dd6b651476d541e9d10c7ab5aa1b7ec8b40f6cde7684118"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "45866dacc65c5c1100757ff050aa2ef8e1025d0b1d05d9964f6f85f6a4904c8d"
+      "sha256": "5bfa2cd6f68610924bfeb585204d923282228b1801bcfc9d6717f3eff676fff1"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "57e8e596ecbdd4a8eb00c791664e78defa46a11a3bca3af38ceaf44096c229be",
-    "lineCount": 559,
+    "sha256": "4d683a686cd576b6e0cde4883cca3b1bbb57aaa2368b0df83e327c84c8a981ea",
+    "lineCount": 573,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -1080,6 +1080,16 @@
       ]
     },
     {
+      "name": "finalize-forbidden-candidate",
+      "exitCode": 1,
+      "stdoutTail": [
+        "Refreshing native/manual reports and applying only a validated completed candidate."
+      ],
+      "stderrTail": [
+        "MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not docs/test-cases/manual-native-results.json."
+      ]
+    },
+    {
       "name": "all-dry-run",
       "exitCode": 0,
       "stdoutTail": [
@@ -1163,6 +1173,7 @@
     "generated session shell rejects unsupported or duplicated parsed commands before execution",
     "generated session shell blocks adb-backed execution while the native rerun gate is closed",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
+    "generated session shell rejects live, template, draft, skeleton, and report paths before finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell rejects malformed session gate values before phase execution",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",

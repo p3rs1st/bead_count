@@ -358,6 +358,7 @@ const assertions = [
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell blocks adb-backed execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
+  "generated session shell rejects live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
@@ -916,13 +917,27 @@ const sessionLines = [
   "    echo \"Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization.\" >&2",
   "    return 1",
   "  fi",
+  "  reject_forbidden_finalization_candidate \"$MANUAL_NATIVE_RESULTS_PATH\"",
   "  run_command \"$command\" \"MANUAL_NATIVE_RESULTS_PATH=$MANUAL_NATIVE_RESULTS_PATH\"",
+  "}",
+  "",
+  "reject_forbidden_finalization_candidate() {",
+  "  local candidate=\"$1\"",
+  "  case \"$candidate\" in",
+  "    docs/test-cases/manual-native-results.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-execution-queue-report.json)",
+  "      echo \"MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate.\" >&2",
+  "      return 1",
+  "      ;;",
+  "  esac",
   "}",
   "",
   "require_finalization_candidate() {",
   "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" && -z \"${MANUAL_NATIVE_RESULTS_PATH:-}\" ]]; then",
   "    echo \"Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization.\" >&2",
   "    return 1",
+  "  fi",
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" ]]; then",
+  "    reject_forbidden_finalization_candidate \"$MANUAL_NATIVE_RESULTS_PATH\"",
   "  fi",
   "}",
   "",
@@ -1453,6 +1468,28 @@ assert(
   "session script finalize execution must fail with a candidate-path message",
 );
 
+const finalizeForbiddenCandidate = spawnSync(
+  "bash",
+  [SESSION_SCRIPT_PATH],
+  {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "finalize",
+      RUN_NATIVE_SESSION: "1",
+      MANUAL_NATIVE_RESULTS_PATH: "docs/test-cases/manual-native-results.json",
+    },
+  },
+);
+assert.notEqual(finalizeForbiddenCandidate.status, 0, "session script finalize execution must reject the live result path");
+assert(
+  finalizeForbiddenCandidate.stderr.includes("MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate") &&
+    finalizeForbiddenCandidate.stderr.includes("docs/test-cases/manual-native-results.json"),
+  "session script finalize execution must fail early with a forbidden-candidate-path message",
+);
+
 const allDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "all" });
 assert.equal(allDryRun.status, 0, `session script all dry-run must pass: ${allDryRun.stderr}`);
 assert(
@@ -1715,6 +1752,12 @@ const report = {
       exitCode: finalizeMissingCandidate.status,
       stdoutTail: outputTail(finalizeMissingCandidate.stdout),
       stderrTail: outputTail(finalizeMissingCandidate.stderr),
+    },
+    {
+      name: "finalize-forbidden-candidate",
+      exitCode: finalizeForbiddenCandidate.status,
+      stdoutTail: outputTail(finalizeForbiddenCandidate.stdout),
+      stderrTail: outputTail(finalizeForbiddenCandidate.stderr),
     },
     {
       name: "all-dry-run",
