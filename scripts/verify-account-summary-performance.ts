@@ -149,9 +149,13 @@ assertIncludes(appSource, "accountRenameAccessibilityLabel,", "memoized account 
 assertIncludes(appSource, "accountDeleteAccessibilityLabel,", "memoized account card rows");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "memoized account card rows");
 assertIncludes(appSource, "const accountById = useMemo(", "memoized account id map");
-assertIncludes(appSource, "() => new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "memoized account id map");
+assertIncludes(appSource, "const buildAccountById = (accounts: AppState['accounts'] = []) =>", "memoized account id map");
+assertIncludes(appSource, "const map = new Map<string, AppState['accounts'][number]>();", "memoized account id map");
+assertIncludes(appSource, "for (const account of accounts) {", "memoized account id map");
+assertIncludes(appSource, "() => buildAccountById(state?.accounts)", "memoized account id map");
 assertIncludes(appSource, "const activeAccount = accountById.get(activeAccountId);", "memoized account id map");
 assertIncludes(appSource, "const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;", "memoized account id map");
+assertExcludes(appSource, "new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "account id map intermediate array");
 assertIncludes(appSource, "const deleteAccountSummary = useMemo(", "delete account target summary");
 assertIncludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary");
 assertIncludes(appSource, "[deleteAccountData, lowStockTarget],", "delete account target summary");
@@ -267,7 +271,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 125,
+  checkedSnippetCount: 128,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

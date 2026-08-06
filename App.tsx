@@ -290,6 +290,22 @@ const describeAccountData = (data: AccountData) =>
 const totalInventoryBeads = (inventory: AccountData['inventory']) =>
   inventory.reduce((sum, item) => sum + item.count, 0);
 
+const buildAccountById = (accounts: AppState['accounts'] = []) => {
+  const map = new Map<string, AppState['accounts'][number]>();
+  for (const account of accounts) {
+    map.set(account.id, account);
+  }
+  return map;
+};
+
+const buildPatternById = (patterns: Pattern[]) => {
+  const map = new Map<string, Pattern>();
+  for (const pattern of patterns) {
+    map.set(pattern.id, pattern);
+  }
+  return map;
+};
+
 const buildInventoryCountMap = (inventory: AccountData['inventory']) =>
   inventory.reduce<Map<string, number>>((map, item) => {
     const key = `${normalizeMardCode(item.mard)}::${normalizeCocoCode(item.coco)}`;
@@ -1926,7 +1942,7 @@ function AppContent() {
 
   const activeAccountId = state?.activeAccountId ?? '';
   const accountById = useMemo(
-    () => new Map((state?.accounts ?? []).map((account) => [account.id, account])),
+    () => buildAccountById(state?.accounts),
     [state?.accounts],
   );
   const activeAccount = accountById.get(activeAccountId);
@@ -2485,7 +2501,7 @@ function AppContent() {
   const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);
   const hasQueryInput = Boolean(queryMard.trim() || queryCoco.trim());
   const activePatternById = useMemo(
-    () => new Map(activeData.patterns.map((pattern) => [pattern.id, pattern])),
+    () => buildPatternById(activeData.patterns),
     [activeData.patterns],
   );
   const queryResultLabel = queryColor

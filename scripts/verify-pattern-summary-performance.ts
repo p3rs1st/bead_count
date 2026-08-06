@@ -187,10 +187,14 @@ assertIncludes(appSource, "const activeReadyPatternCount = activePatternSummary.
 assertIncludes(appSource, "const activeShortagePatternCount = activePatternSummary.shortage;", "active pattern summary");
 assertIncludes(appSource, "const activeDeductedPatternCount = activePatternSummary.deducted;", "active pattern summary");
 assertIncludes(appSource, "const activePatternById = useMemo(", "active pattern id map");
-assertIncludes(appSource, "() => new Map(activeData.patterns.map((pattern) => [pattern.id, pattern]))", "active pattern id map");
+assertIncludes(appSource, "const buildPatternById = (patterns: Pattern[]) =>", "active pattern id map");
+assertIncludes(appSource, "const map = new Map<string, Pattern>();", "active pattern id map");
+assertIncludes(appSource, "for (const pattern of patterns) {", "active pattern id map");
+assertIncludes(appSource, "() => buildPatternById(activeData.patterns)", "active pattern id map");
 assertIncludes(appSource, "const patternAction = patternActionId ? activePatternById.get(patternActionId) ?? null : null;", "active pattern id map");
 assertIncludes(appSource, "const rollbackPatternTarget = rollbackPatternId ? activePatternById.get(rollbackPatternId) ?? null : null;", "active pattern id map");
 assertIncludes(appSource, "const deletePatternTarget = deletePatternId ? activePatternById.get(deletePatternId) ?? null : null;", "active pattern id map");
+assertExcludes(appSource, "new Map(activeData.patterns.map((pattern) => [pattern.id, pattern]))", "pattern id map intermediate array");
 assertExcludes(appSource, "const activeReadyPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready'", "active pattern summary");
 assertExcludes(appSource, "const activeShortagePatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage'", "active pattern summary");
 assertExcludes(appSource, "const activeDeductedPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted'", "active pattern summary");
@@ -573,7 +577,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 259,
+  checkedSnippetCount: 262,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

@@ -1423,7 +1423,7 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedPatternSummaryPerformanceMatrix = {
-  checkedSnippetCount: 259,
+  checkedSnippetCount: 262,
   checks: {
     "inventory-count-map": {
       requirement: "Pattern availability summaries build one inventory count map instead of scanning inventory for every bead.",
@@ -1505,7 +1505,7 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedAccountSummaryPerformanceMatrix = {
-  checkedSnippetCount: 125,
+  checkedSnippetCount: 128,
   checks: {
     "single-account-card-summary-helper": {
       requirement: "Account card inventory totals, low-stock totals, inventory count map, and pattern readiness are computed by one shared summary helper with one inventory pass.",
