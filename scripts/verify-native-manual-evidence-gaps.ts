@@ -411,4 +411,5 @@ console.log("Acceptable new native target signals:");
 for (const signal of report.rerunGate.acceptableNewSignals) {
   console.log(`- ${signal}`);
 }
-console.log(`Native manual evidence gap report generated: ${totalMissingEvidence} missing evidence entries.`);
+const missingEvidenceLabel = totalMissingEvidence === 1 ? "missing evidence entry" : "missing evidence entries";
+console.log(`Native manual evidence gap report generated: ${totalMissingEvidence} ${missingEvidenceLabel}.`);

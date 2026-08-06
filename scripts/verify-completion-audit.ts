@@ -1220,8 +1220,7 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "native-readiness-queue-summary",
-    snippet:
-      "Mirrors the current native/manual execution queue status: 8 required cases, 270 missing evidence entries, 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
+    snippet: () => nativeReadinessQueueSummaryVerificationDocSnippet(),
   },
   {
     id: "native-readiness-recommended-session",
@@ -1759,6 +1758,8 @@ const expectedLocalAuditSteps = [
   { id: "native-result-candidate-init-final-verify", command: "npm run test:native-result-candidate-init-verify" },
   { id: "native-result-readiness-final-noop", command: "npm run test:native-result-readiness" },
   { id: "native-result-apply-post-queue-noop", command: "npm run test:native-result-apply" },
+  { id: "native-result-apply-negative-post-queue", command: "npm run test:native-result-apply-negative" },
+  { id: "native-manual-evidence-gaps-post-queue-negative", command: "npm run test:native-manual-evidence-gaps" },
   { id: "native-manual-clean-state-final", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-next-actions-clean-state-final", command: "npm run test:native-manual-next-actions" },
   { id: "native-manual-result-entry-checklist-final", command: "npm run test:native-manual-result-entry-checklist" },
@@ -21602,6 +21603,7 @@ const nativeManualBlockerSummary = {
   captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
   captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
   captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -21629,6 +21631,15 @@ const nativeManualBlockerSummary = {
     };
   }),
 };
+function nativeReadinessQueueSummaryVerificationDocSnippet(): string {
+  const missingEvidenceLabel =
+    nativeManualExecutionQueueReport.totals.missingEvidence === 1 ? "missing evidence entry" : "missing evidence entries";
+  return `Mirrors the current native/manual execution queue status: ${nativeManualExecutionQueueReport.plan.requiredCaseCount} required cases, ${nativeManualExecutionQueueReport.totals.missingEvidence} ${missingEvidenceLabel}, ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount} capture commands, ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount} ready capture commands, ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount} missing capture artifacts, and ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0} invalid capture artifacts.`;
+}
+function nativeManualBlockerSummaryVerificationDocSnippet(): string {
+  const missingEvidenceLabel = nativeManualBlockerSummary.missingEvidence === 1 ? "missing evidence entry" : "missing evidence entries";
+  return `Exposes a top-level native manual blocker summary with ${nativeManualBlockerSummary.requiredCaseCount} required cases, ${nativeManualBlockerSummary.missingEvidence} ${missingEvidenceLabel}, including ${nativeManualBlockerSummary.missingRequiredEvidence} required evidence items, ${nativeManualBlockerSummary.missingRequiredSteps} required steps, ${nativeManualBlockerSummary.missingExpectedResults} expected results, and ${nativeManualBlockerSummary.missingRequiredOutcomeNotes} required outcome notes still missing, plus ${nativeManualBlockerSummary.captureCommandCount} capture commands, ${nativeManualBlockerSummary.captureManifestReadyCommandCount} ready capture commands, ${nativeManualBlockerSummary.captureManifestMissingArtifactCount} missing capture artifacts, and ${nativeManualBlockerSummary.captureManifestInvalidArtifactCount} invalid capture artifacts.`;
+}
 assert.deepEqual(
   nativeManualBlockerSummary,
   {
@@ -21644,6 +21655,7 @@ assert.deepEqual(
     captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
     captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
     captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
     manualCasesStillRequired: true,
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -26883,7 +26895,8 @@ assert.equal(localAuditReport.passed, true, "completion report local audit summa
 assert.equal(localAuditReport.steps.length, expectedLocalAuditSteps.length, "completion report local audit step count must stay complete");
 
 for (const { id, snippet } of expectedVerificationDocSnippets) {
-  assert(verificationDoc.includes(snippet), `verification doc is missing required snippet ${id}: ${snippet}`);
+  const expectedSnippet = typeof snippet === "function" ? snippet() : snippet;
+  assert(verificationDoc.includes(expectedSnippet), `verification doc is missing required snippet ${id}: ${expectedSnippet}`);
 }
 for (const { id, snippet } of expectedVerificationDocCommandSequences) {
   assert(verificationDoc.includes(snippet), `verification doc is missing required command sequence ${id}`);
@@ -26905,9 +26918,7 @@ assert(
   "verification doc must describe the current completion blocker grouping",
 );
 assert(
-  verificationDoc.includes(
-    "Exposes a top-level native manual blocker summary with 8 required cases, 270 missing evidence entries, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, and 222 missing capture artifacts.",
-  ),
+  verificationDoc.includes(nativeManualBlockerSummaryVerificationDocSnippet()),
   "verification doc must describe the current native manual blocker summary",
 );
 assert(
@@ -27565,6 +27576,7 @@ const completionAuditMarkdown = [
   `- Missing required outcome notes: ${nativeManualBlockerSummary.missingRequiredOutcomeNotes}`,
   `- Capture commands ready: ${nativeManualBlockerSummary.captureManifestReadyCommandCount}/${nativeManualBlockerSummary.captureCommandCount}`,
   `- Missing capture artifacts: ${nativeManualBlockerSummary.captureManifestMissingArtifactCount}`,
+  `- Invalid capture artifacts: ${nativeManualBlockerSummary.captureManifestInvalidArtifactCount}`,
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",

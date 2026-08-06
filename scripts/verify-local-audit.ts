@@ -571,6 +571,24 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
   },
   {
+    id: "native-result-apply-negative-post-queue",
+    command: "npm run test:native-result-apply-negative",
+    purpose:
+      "Refresh invalid-apply-candidate rejection snapshots after the final execution queue updates the completed-candidate skeleton.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-result-apply-negative-report.json",
+      "docs/test-cases/native-manual-result-apply-report.json",
+    ],
+  },
+  {
+    id: "native-manual-evidence-gaps-post-queue-negative",
+    command: "npm run test:native-manual-evidence-gaps",
+    purpose:
+      "Refresh evidence-gap source snapshots after final negative apply validation rewrites the manual/native plan report.",
+    requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
+    restoreDeletedNativeEvidenceBeforeRun: true,
+  },
+  {
     id: "native-manual-clean-state-final",
     command: "npm run test:native-manual-clean-state",
     purpose:
