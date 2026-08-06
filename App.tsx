@@ -2236,6 +2236,10 @@ function AppContent() {
       const patternExportAccessibilityHint = canInspect
         ? '会导出该图纸的用量明细，不会修改库存或图纸。'
         : '识别成功且有用量明细后才能导出。';
+      const patternRollbackAccessibilityHint = canRollback
+        ? '会打开回退确认并预览恢复库存，确认前不会修改库存。'
+        : '当前图纸未扣减库存，无需回退。';
+      const patternDeleteAccessibilityHint = '会先打开删除确认，确认前不会删除图纸或修改库存。';
       return {
         pattern,
         cardSummary,
@@ -2259,6 +2263,8 @@ function AppContent() {
         patternDeleteAccessibilityLabel,
         patternRerunAccessibilityHint,
         patternExportAccessibilityHint,
+        patternRollbackAccessibilityHint,
+        patternDeleteAccessibilityHint,
         patternUnavailableReasonText,
         patternMissingImageReasonText,
         patternFailedRecoveryText,
@@ -5607,6 +5613,8 @@ function AppContent() {
                     patternDeleteAccessibilityLabel,
                     patternRerunAccessibilityHint,
                     patternExportAccessibilityHint,
+                    patternRollbackAccessibilityHint,
+                    patternDeleteAccessibilityHint,
                     patternUnavailableReasonText,
                     patternMissingImageReasonText,
                     patternFailedRecoveryText,
@@ -5801,6 +5809,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRollbackDisabled, busy: isBusy }}
                             accessibilityLabel={patternRollbackAccessibilityLabel}
+                            accessibilityHint={patternRollbackAccessibilityHint}
                             onPress={() => requestRollbackPattern(pattern)}
                           >
                             <Text
@@ -5846,6 +5855,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternDeleteDisabled, busy: isBusy }}
                             accessibilityLabel={patternDeleteAccessibilityLabel}
+                            accessibilityHint={patternDeleteAccessibilityHint}
                             onPress={() => requestDeletePattern(pattern)}
                           >
                             <Text

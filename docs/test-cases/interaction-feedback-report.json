@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T20:01:29.767Z",
+  "generatedAt": "2026-08-06T20:11:46.407Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f8013b4a500b6981204ead6719e9c860915be250b9c700109530a8df6b73e5cc"
+      "sha256": "df5c7bb2937956e1bc8dfdbbf8dede9d5b8a1c2e13f281b05a0cce4645d87f49"
     },
     {
       "file": "App.tsx",
-      "sha256": "f77490de1c7bd4efdb00a2240a9b5effa9b8ee5c06afe9d97a1eed4e442d0422"
+      "sha256": "289d8900b0ce6bd06a8b80e574c7f9e0c05c03e45ff9e72b428a09abba666222"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1242,
+    "sourceCheckCount": 1250,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 244,
+      "sourceCheckCount": 248,
       "reportEvidence": [
         {
           "reports": [
@@ -943,7 +943,7 @@
     {
       "id": "pattern-rollback",
       "label": "图纸回退",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
@@ -987,7 +987,7 @@
     {
       "id": "pattern-delete-entry",
       "label": "图纸删除入口",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [

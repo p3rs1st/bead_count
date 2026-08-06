@@ -500,6 +500,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';",
       "{patternRollbackConfirmActionText}",
       "accessibilityLabel={patternRollbackConfirmAccessibilityLabel}",
+      "const patternRollbackAccessibilityHint = canRollback\n        ? '会打开回退确认并预览恢复库存，确认前不会修改库存。'\n        : '当前图纸未扣减库存，无需回退。';",
+      "accessibilityHint={patternRollbackAccessibilityHint}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
@@ -554,6 +556,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "setDeletePatternId(pattern.id);",
+      "const patternDeleteAccessibilityHint = '会先打开删除确认，确认前不会删除图纸或修改库存。';",
+      "accessibilityHint={patternDeleteAccessibilityHint}",
     ],
     reportEvidence: [
       {
