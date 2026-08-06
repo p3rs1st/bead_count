@@ -1165,6 +1165,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput call sites pass busy state through the disabled prop",
   "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
   "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+  "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
   "Color-code and search inputs expose a search return key on mobile keyboards",
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",

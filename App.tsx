@@ -1629,8 +1629,9 @@ type ColorCodeInputProps = {
 };
 
 function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
-  const searchValue = (label === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();
-  const rawSearchValue = value.trim().toLowerCase();
+  const trimmedValue = value.trim();
+  const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();
+  const rawSearchValue = trimmedValue.toLowerCase();
   const suggestions = options
     .filter((option) => {
       const optionValue = option.toLowerCase();
