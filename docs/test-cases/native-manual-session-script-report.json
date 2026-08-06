@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T00:37:49.020Z",
+  "generatedAt": "2026-08-06T00:57:15.741Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "2a32fd113482701627b7294b09688d7429564185c3a32f625a04724ab838a617"
+      "sha256": "8258d3946a6f9cb7715108a4d24ab11472a3eae3992d8fa678d41a845697f79a"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "dff3dd31eb3b64eb3c738eb7199315ac46e0bd92614864d45a4a7c919cddd330"
+      "sha256": "547505438aa55b98e36d12d80d78f3ad4d86a58781dcb151b41b72584eace9c4"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9d272cef51abe68d3542d4a22ebf8bef0ca367640db9fdaa5a6a961f6ac61ac7"
+      "sha256": "d969f436b5444342a65971366c8ef03cdff1a8187a02ecffd25be96144ec545d"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "2d1db7991f9889f2526dfa4ff11e9f444b0f2f81aac7382bfdbf07e3279a5fd2"
+      "sha256": "9d33972fc03e72ea3d91cf7cd11ec85b20f5c8a19be6e76ef1d3fc44f3a1f301"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "8fe49e7ce304b9bd555ac39fe0f9f6bf5166419bace92008835c93d9698ed5e4"
+      "sha256": "67bb701b90d537be1a0e74210fa6b4f281a92567fa34b938f8255661976b319b"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "1b6d4835d0aa441469de6b3dd4b132b408151a6547adf6e5d4b803a0deeb24fb",
-    "lineCount": 529,
+    "sha256": "62ed81f15b46dcc5f48f12738151e395da454921eded81c230f1b36f7ed7c8aa",
+    "lineCount": 531,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -516,6 +516,8 @@
     "Native/manual status: missing_native_manual_evidence",
     "Current online adb devices: 0",
     "Missing evidence files: 1",
+    "Missing evidence file paths:",
+    "  - docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt (native-zoom-gesture, notes)",
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
@@ -808,7 +810,8 @@
     "prepareCommandCount": 5,
     "captureCommandCount": 31,
     "finalizationCommandCount": 9,
-    "caseCount": 8
+    "caseCount": 8,
+    "missingEvidenceFileCount": 1
   },
   "dryRunChecks": [
     {

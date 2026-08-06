@@ -67,6 +67,11 @@ type NextActionsReport = {
     caseCount: number;
     captureCommandCount: number;
     missingEvidence: number;
+    missingEvidenceFiles: Array<{
+      caseId: string;
+      path: string;
+      kind: string;
+    }>;
   };
   recommendedSession: {
     preflightCommand: string;
@@ -499,6 +504,17 @@ assert.equal(captureCommandsReport.commandCount, nextActionsReport.totals.captur
 assert.equal(captureCommandsReport.caseCount, nextActionsReport.totals.caseCount, "capture helper case count mismatch");
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run", "capture helper must stay dry-run by default");
 assert.deepEqual(captureCommandsReport.script.filters, ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"], "capture helper filters changed");
+assert.equal(
+  nextActionsReport.totals.missingEvidenceFiles.length,
+  nextActionsReport.totals.missingEvidence,
+  "session script missing evidence file list must match next-actions missing evidence total",
+);
+assert(
+  nextActionsReport.totals.missingEvidenceFiles.every(
+    (evidence) => evidence.caseId.length > 0 && evidence.path.length > 0 && evidence.kind.length > 0,
+  ),
+  "session script missing evidence file entries must include case id, path, and kind",
+);
 assert.equal(resultEntryChecklistReport.passed, true, "session script requires a passing result-entry checklist report");
 assert.equal(
   resultEntryChecklistReport.status,
@@ -900,6 +916,12 @@ const sessionLines = [
   `  echo "Native/manual status: ${nextActionsReport.status}"`,
   `  echo "Current online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}"`,
   `  echo "Missing evidence files: ${nextActionsReport.totals.missingEvidence}"`,
+  '  echo "Missing evidence file paths:"',
+  ...(nextActionsReport.totals.missingEvidenceFiles.length
+    ? nextActionsReport.totals.missingEvidenceFiles.map(
+      (evidence) => `  echo ${shellQuote(`  - ${evidence.path} (${evidence.caseId}, ${evidence.kind})`)}`,
+    )
+    : ['  echo "  - None"']),
   `  echo "Required cases: ${nextActionsReport.totals.caseCount}"`,
   `  echo "Capture commands: ${nextActionsReport.totals.captureCommandCount}"`,
   '  echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"',
@@ -1152,6 +1174,10 @@ assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.
 const planSummaryLines = outputLines(dryRun.stdout);
 assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
+    dryRun.stdout.includes("Missing evidence file paths:") &&
+    nextActionsReport.totals.missingEvidenceFiles.every((evidence) =>
+      dryRun.stdout.includes(`  - ${evidence.path} (${evidence.caseId}, ${evidence.kind})`),
+    ) &&
     dryRun.stdout.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
@@ -1496,6 +1522,7 @@ const report = {
     captureCommandCount: captureCommandsReport.commandCount,
     finalizationCommandCount: finalizationCommands.length,
     caseCount: nextActionsReport.totals.caseCount,
+    missingEvidenceFileCount: nextActionsReport.totals.missingEvidenceFiles.length,
   },
   dryRunChecks: [
     {

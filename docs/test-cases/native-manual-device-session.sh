@@ -156,6 +156,8 @@ print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
   echo "Current online adb devices: 0"
   echo "Missing evidence files: 1"
+  echo "Missing evidence file paths:"
+  echo '  - docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt (native-zoom-gesture, notes)'
   echo "Required cases: 8"
   echo "Capture commands: 31"
   echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"

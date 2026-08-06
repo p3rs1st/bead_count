@@ -2182,6 +2182,7 @@ const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-unblocker-report.json",
@@ -6190,6 +6191,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
     missingRequiredOutcomeNotes: Array<{ checklistItem: string; status: string }>;
+    missingEvidence: Array<{ path: string; kind: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -6217,6 +6219,11 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   totals: {
     caseCount: number;
     missingEvidence: number;
+    missingEvidenceFiles: Array<{
+      caseId: string;
+      path: string;
+      kind: string;
+    }>;
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
@@ -6627,6 +6634,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     captureCommandCount: number;
     finalizationCommandCount: number;
     caseCount: number;
+    missingEvidenceFileCount: number;
   };
   deviceReadinessSummary: {
     localUnblockerAvailable: boolean;
@@ -14119,6 +14127,7 @@ assert.deepEqual(
     captureCommandCount: nativeManualCaptureCommandsReport.commandCount,
     finalizationCommandCount: nativeManualNextActionsReport.recommendedSequence[3].finalizationCommands.length,
     caseCount: nativeManualNextActionsReport.totals.caseCount,
+    missingEvidenceFileCount: nativeManualNextActionsReport.totals.missingEvidenceFiles.length,
   },
   "native manual session script command summary must mirror next-actions and capture-helper reports",
 );
@@ -18233,11 +18242,23 @@ assert.deepEqual(
   },
   "native manual next-actions blocker summary must mirror current native blocker reports",
 );
+const expectedNativeManualMissingEvidenceFiles = nativeManualEvidenceGapsReport.caseGaps.flatMap((caseGap) =>
+  caseGap.missingEvidence.map((evidence) => ({
+    caseId: caseGap.id,
+    ...evidence,
+  })),
+);
+assert.equal(
+  expectedNativeManualMissingEvidenceFiles.length,
+  nativeManualEvidenceGapsReport.totals.missingEvidence,
+  "native manual evidence gap missing evidence file list must match missing evidence total",
+);
 assert.deepEqual(
   nativeManualNextActionsReport.totals,
   {
     caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
     missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
     missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
     missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
     missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
@@ -18502,6 +18523,8 @@ const expectedCompletionBlockersCoveredWhenPassedForCase = (caseId: string) =>
 for (const manualCase of nextActionCapturePhase.cases) {
   const queueAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === manualCase.id);
   assert(queueAction, `${manualCase.id} next action must match an execution queue action`);
+  const evidenceGap = nativeManualEvidenceGapsReport.caseGaps.find((caseGap) => caseGap.id === manualCase.id);
+  assert(evidenceGap, `${manualCase.id} next action must match an evidence gap case`);
   const expectedCompletionBlockersCoveredWhenPassed = expectedCompletionBlockersCoveredWhenPassedForCase(manualCase.id);
   assert.deepEqual(
     manualCase,
@@ -18514,6 +18537,7 @@ for (const manualCase of nextActionCapturePhase.cases) {
       candidateBlockedWhileCaseReports: queueAction.readyForResultEntry,
       candidateCheckBlockedReason: `Candidate init, readiness, and apply are blocked for ${queueAction.id} until every listed capture artifact exists and ${queueAction.resultEntry.canonicalNotesFile} is completed.`,
       missingEvidenceCount: queueAction.missingEvidenceCount,
+      missingEvidence: evidenceGap.missingEvidence,
       missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,
       missingRequiredStepCount: queueAction.missingRequiredStepCount,
       missingExpectedResultCount: queueAction.missingExpectedResultCount,

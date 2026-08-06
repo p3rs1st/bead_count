@@ -98,6 +98,12 @@ type FingerprintEvidence = {
   current: boolean;
 };
 
+type MissingEvidenceFile = {
+  caseId: string;
+  path: string;
+  kind: string;
+};
+
 type ShortcutExcludedCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   caseCount: number;
@@ -679,6 +685,10 @@ const runbookReport = readJson<{
 }>("docs/test-cases/native-manual-runbook-report.json");
 const nextActionsReport = readJson<{
   passed: boolean;
+  totals: {
+    missingEvidence: number;
+    missingEvidenceFiles: MissingEvidenceFile[];
+  };
   recommendedSession: RecommendedSession;
   recommendedSequence: [
     {
@@ -838,6 +848,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
     missingRequiredOutcomeNotes: Array<{ checklistItem: string; status: string }>;
+    missingEvidence: Array<{ path: string; kind: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -1559,6 +1570,27 @@ assert(evidenceGapsReport.totals.missingRequiredEvidence > 0, "evidence gap repo
 assert(evidenceGapsReport.totals.missingRequiredSteps > 0, "evidence gap report must expose missing S prompts before native execution");
 assert(evidenceGapsReport.totals.missingExpectedResults > 0, "evidence gap report must expose missing R prompts before native execution");
 assert(evidenceGapsReport.totals.missingRequiredOutcomeNotes > 0, "evidence gap report must expose missing Q prompts before native execution");
+const missingEvidenceFiles = evidenceGapsReport.caseGaps.flatMap((caseGap) =>
+  caseGap.missingEvidence.map((evidence) => ({
+    caseId: caseGap.id,
+    ...evidence,
+  })),
+);
+assert.equal(
+  missingEvidenceFiles.length,
+  evidenceGapsReport.totals.missingEvidence,
+  "evidence gap report missing evidence file list must match missing evidence total",
+);
+assert.deepEqual(
+  nextActionsReport.totals.missingEvidenceFiles,
+  missingEvidenceFiles,
+  "next-actions report must carry the concrete missing evidence file list from the evidence-gap report",
+);
+assert.equal(
+  nextActionsReport.totals.missingEvidence,
+  evidenceGapsReport.totals.missingEvidence,
+  "next-actions report missing evidence total must match evidence-gap report",
+);
 assert.equal(
   evidenceGapsReport.fixtureStaging.result,
   fixtureStagingReport.assessment.result,
@@ -2703,6 +2735,7 @@ const report = {
     file: "docs/test-cases/native-manual-evidence-gaps-report.json",
     status: evidenceGapsReport.status,
     missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    missingEvidenceFiles: nextActionsReport.totals.missingEvidenceFiles,
     staleAppSourceFingerprintEvidence: evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
     caseCount: evidenceGapsReport.caseCount,
     nextCommands: evidenceGapsReport.nextCommands,
@@ -2809,6 +2842,8 @@ const handoffMarkdown = [
   `- Native/manual status: ${report.evidenceGaps.status}`,
   `- Required cases: ${report.plan.requiredCaseCount}`,
   `- Missing evidence files: ${report.evidenceGaps.missingEvidence}`,
+  "- Missing evidence file paths:",
+  formatMarkdownList(report.evidenceGaps.missingEvidenceFiles.map((evidence) => `\`${evidence.path}\` (${evidence.caseId}, ${evidence.kind})`)),
   `- Stale App source fingerprint evidence: ${report.evidenceGaps.staleAppSourceFingerprintEvidence}`,
   `- Stale-source recapture cases: ${report.staleAppSourceRecapture.caseCount}`,
   `- Stale-source shortcut cases: ${report.staleAppSourceRecapture.staleSourceOnlyCaseCount}`,
@@ -3098,6 +3133,15 @@ assert(
     handoffMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`) &&
     handoffMarkdown.includes(report.connectedDeviceQuickStart.rerunGuard),
   "native manual handoff markdown must preserve the current native rerun gate",
+);
+assert(
+  report.evidenceGaps.missingEvidenceFiles.every(
+    (evidence) =>
+      handoffMarkdown.includes(evidence.path) &&
+      handoffMarkdown.includes(evidence.caseId) &&
+      handoffMarkdown.includes(evidence.kind),
+  ),
+  "native manual handoff markdown must list every concrete missing evidence file path",
 );
 assert(
   report.connectedDeviceQuickStart.steps.every((step) => handoffMarkdown.includes(step)) &&

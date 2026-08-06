@@ -82,6 +82,22 @@ type QueueReport = {
   limitation: string;
 };
 
+type EvidenceGapsReport = {
+  passed: boolean;
+  status: string;
+  totals: {
+    missingEvidence: number;
+  };
+  caseGaps: Array<{
+    id: string;
+    missingEvidenceCount: number;
+    missingEvidence: Array<{
+      path: string;
+      kind: string;
+    }>;
+  }>;
+};
+
 type CaptureCommandsReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -214,6 +230,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-unblocker-report.json",
@@ -377,6 +394,7 @@ const captureLabelFromCommand = (command: string) => {
 };
 
 const packageJson = readJson<PackageJson>("package.json");
+const evidenceGapsReport = readJson<EvidenceGapsReport>("docs/test-cases/native-manual-evidence-gaps-report.json");
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
@@ -425,6 +443,17 @@ const nativeAppLaunchPrepReport = readJson<BlockedNativeReport>("docs/test-cases
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 
 assert.equal(queueReport.passed, true, "next action report requires a passing execution queue report");
+assert.equal(evidenceGapsReport.passed, true, "next action report requires a passing evidence gaps report");
+assert.equal(
+  evidenceGapsReport.status,
+  queueReport.status,
+  "next action report evidence gaps status must match execution queue status",
+);
+assert.equal(
+  evidenceGapsReport.totals.missingEvidence,
+  queueReport.totals.missingEvidence,
+  "next action report evidence gaps missing evidence total must match execution queue total",
+);
 assert.equal(
   nativeManualResultEntryCompletionBoundary.isCompletionEvidence,
   false,
@@ -590,7 +619,15 @@ assert(
 );
 
 const captureCommandSet = new Set(queueReport.allCaptureCommands);
+const evidenceGapByCaseId = new Map(evidenceGapsReport.caseGaps.map((caseGap) => [caseGap.id, caseGap]));
 const cases = queueReport.nextActions.map((action) => {
+  const evidenceGap = evidenceGapByCaseId.get(action.id);
+  assert(evidenceGap, `${action.id} must exist in evidence gaps report`);
+  assert.equal(
+    evidenceGap.missingEvidenceCount,
+    action.missingEvidenceCount,
+    `${action.id} missing evidence count must match evidence gaps report`,
+  );
   assert(action.allCaptureCommands.length > 0, `${action.id} must expose capture commands`);
   assert(captureCommandSet.has(action.nextCaptureCommand), `${action.id} next capture command must come from queue commands`);
   const candidateCheckStatus = "blocked_missing_evidence_files";
@@ -613,6 +650,7 @@ const cases = queueReport.nextActions.map((action) => {
     candidateBlockedWhileCaseReports: action.readyForResultEntry,
     candidateCheckBlockedReason,
     missingEvidenceCount: action.missingEvidenceCount,
+    missingEvidence: evidenceGap.missingEvidence,
     missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
     missingRequiredStepCount: action.missingRequiredStepCount,
     missingExpectedResultCount: action.missingExpectedResultCount,
@@ -630,6 +668,21 @@ const cases = queueReport.nextActions.map((action) => {
   };
 });
 assert(cases.length > 0, "next action report requires at least one native/manual capture case");
+const missingEvidenceFiles = cases.flatMap((manualCase) =>
+  manualCase.missingEvidence.map((evidence) => ({
+    caseId: manualCase.id,
+    ...evidence,
+  })),
+);
+assert.equal(
+  missingEvidenceFiles.length,
+  queueReport.totals.missingEvidence,
+  "next action report missing evidence file list must match queue total",
+);
+assert(
+  missingEvidenceFiles.every((evidence) => isRepoRelativePath(evidence.path) && evidence.kind.length > 0),
+  "next action report missing evidence file entries must use repo-relative paths and non-empty kinds",
+);
 const firstCaptureCase = cases[0];
 const fillCaptureFilterCommand = (command: string, caseId: string, label: string) =>
   command.replace("<case-id>", caseId).replace("<label>", label);
@@ -878,6 +931,7 @@ const report = {
   totals: {
     caseCount: queueReport.totals.caseCount,
     missingEvidence: queueReport.totals.missingEvidence,
+    missingEvidenceFiles,
     missingRequiredEvidence: queueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: queueReport.totals.missingRequiredSteps,
     missingExpectedResults: queueReport.totals.missingExpectedResults,

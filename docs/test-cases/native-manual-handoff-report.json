@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T00:37:53.516Z",
+  "generatedAt": "2026-08-06T00:59:06.928Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "b52396a3109e4b5c708003836be131c31851553da513e1cc78bfbf7ccd4f0313"
+      "sha256": "85b83ee8c849078503a3239f8f2aa8a18a0026b2d9f64987612ae25edacdddea"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "d59ea8d0818aa1ab2ebe87e6cbaa5fc7ead62aaedf669c8ed2d0b6db3e88286d"
+      "sha256": "ae3b82c781e68dbf2b2922989832c552f94384cca39981dbb14639ec18bee72f"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "dff3dd31eb3b64eb3c738eb7199315ac46e0bd92614864d45a4a7c919cddd330"
+      "sha256": "547505438aa55b98e36d12d80d78f3ad4d86a58781dcb151b41b72584eace9c4"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9d272cef51abe68d3542d4a22ebf8bef0ca367640db9fdaa5a6a961f6ac61ac7"
+      "sha256": "d969f436b5444342a65971366c8ef03cdff1a8187a02ecffd25be96144ec545d"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "ead0252b91dbe6450c3fe11aca685f78c431976e0ca4c524a25c93e679569584"
+      "sha256": "2f4d97b1292e1b5ac264080537b04dd89de45ed61254b0a31ddfed36ccabf343"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "04d39d753b192b426e04fece7ce8fd2a8bbacc5abbc00f29517a3cb8bfe6fde7"
+      "sha256": "40bb56a9351195024bcd43f258f4be939eb7fb3574f1239315faf4d671c2e62f"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2205,6 +2205,13 @@
     "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
     "missingEvidence": 1,
+    "missingEvidenceFiles": [
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "kind": "notes"
+      }
+    ],
     "staleAppSourceFingerprintEvidence": 38,
     "caseCount": 8,
     "nextCommands": [
