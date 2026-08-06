@@ -200,6 +200,18 @@ type NextActionsReport = {
         report: string;
         purpose: string;
       };
+      candidateReadiness: {
+        command: string;
+        candidate: string;
+        report: string;
+        purpose: string;
+      };
+      candidateApply: {
+        command: string;
+        candidate: string;
+        report: string;
+        purpose: string;
+      };
       finalizationCommands: string[];
     },
   ];
@@ -564,6 +576,8 @@ const capturePhase = nextActionsReport.recommendedSequence[2];
 const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
 const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
 const candidateInitialization = nextActionsReport.recommendedSequence[3].candidateInitialization;
+const candidateReadiness = nextActionsReport.recommendedSequence[3].candidateReadiness;
+const candidateApply = nextActionsReport.recommendedSequence[3].candidateApply;
 const captureFilterConsistency = capturePhase.filterConsistency;
 const staleSourceOnlyCapture = capturePhase.staleSourceOnlyCapture;
 const shortcutExcludedCapture = capturePhase.shortcutExcludedCapture;
@@ -993,7 +1007,10 @@ const sessionLines = [
   "  echo \"  5. Rerun npm run test:native-manual-session-preflight after prepare.\"",
   "  echo \"  6. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
-  `  echo ${shellQuote(`  8. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`)}`,
+  `  echo ${shellQuote(`  8. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`)}`,
+  `  echo ${shellQuote(`  9. Run ${candidateReadiness.command}.`)}`,
+  `  echo ${shellQuote(`  10. Run ${candidateApply.command}.`)}`,
+  "  echo \"  11. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.\"",
   "  echo \"  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.\"",
   "  echo",
   "  echo \"Next recommended capture:\"",
@@ -1049,6 +1066,12 @@ const sessionLines = [
   `  echo "Completed-candidate initialization: ${candidateInitialization.command}"`,
   `  echo "Completed-candidate initialization report: ${candidateInitialization.report}"`,
   `  echo "Completed-candidate initialization note: ${candidateInitialization.purpose}"`,
+  `  echo "Completed-candidate readiness: ${candidateReadiness.command}"`,
+  `  echo "Completed-candidate readiness report: ${candidateReadiness.report}"`,
+  `  echo "Completed-candidate readiness note: ${candidateReadiness.purpose}"`,
+  `  echo "Completed-candidate apply: ${candidateApply.command}"`,
+  `  echo "Completed-candidate apply report: ${candidateApply.report}"`,
+  `  echo "Completed-candidate apply note: ${candidateApply.purpose}"`,
   `  echo "Result-entry pending skeleton cases: ${resultEntrySummary.pendingSkeletonCaseCount}"`,
   `  echo "Result-entry blocked cases: ${resultEntrySummary.blockedResultEntryCaseCount}"`,
   `  echo "Result-entry required fields to update: ${resultEntrySummary.requiredFieldCount}"`,
@@ -1273,7 +1296,12 @@ assert(
       "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     ) &&
     dryRun.stdout.includes(
-      `  8. Fill ${resultEntryChecklist.markdown}, initialize ${candidateInitialization.candidate}, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.`,
+      `  8. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`,
+    ) &&
+    dryRun.stdout.includes(`  9. Run ${candidateReadiness.command}.`) &&
+    dryRun.stdout.includes(`  10. Run ${candidateApply.command}.`) &&
+    dryRun.stdout.includes(
+      "  11. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.",
     ) &&
     dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     dryRun.stdout.includes("Next recommended capture:") &&

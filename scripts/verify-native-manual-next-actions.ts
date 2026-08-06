@@ -281,6 +281,18 @@ const candidateInitialization = {
   purpose:
     "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply.",
 } as const;
+const candidateReadiness = {
+  command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  candidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  report: "docs/test-cases/native-manual-result-readiness-report.json",
+  purpose: "Verify the completed candidate is ready before applying it to the live manual-native-results.json file.",
+} as const;
+const candidateApply = {
+  command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  candidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  report: "docs/test-cases/native-manual-result-apply-report.json",
+  purpose: "Apply the readiness-accepted completed candidate to the live manual-native-results.json file.",
+} as const;
 const requiredCaseIds = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -862,6 +874,8 @@ const recommendedSequence = [
     defaultCandidateExists: cleanStateReport.defaultCandidate.exists,
     resultEntryChecklist,
     candidateInitialization,
+    candidateReadiness,
+    candidateApply,
     resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
     finalizationCommands: queueReport.finalizationCommands,
   },
@@ -915,6 +929,8 @@ const recommendedSession = {
     sessionCommands[3].command,
     resultEntryChecklist.command,
     candidateInitialization.command,
+    candidateReadiness.command,
+    candidateApply.command,
     sessionCommands[4].command,
   ],
   guardedAllInOneCommand: sessionCommands[5].command,
@@ -927,6 +943,8 @@ const recommendedSession = {
   captureProvenanceChecklist: captureCommandsReport.script.captureProvenanceChecklist,
   resultEntryChecklist,
   candidateInitialization,
+  candidateReadiness,
+  candidateApply,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
     "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",

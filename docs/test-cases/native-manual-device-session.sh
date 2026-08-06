@@ -211,7 +211,10 @@ print_plan() {
   echo "  5. Rerun npm run test:native-manual-session-preflight after prepare."
   echo "  6. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo '  8. Fill docs/test-cases/native-manual-result-entry-checklist.md, initialize docs/test-cases/manual-native-results.completed-candidate.json, then run finalize with MANUAL_NATIVE_RESULTS_PATH pointing at the completed candidate.'
+  echo '  8. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.'
+  echo '  9. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.'
+  echo '  10. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.'
+  echo "  11. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check."
   echo "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
   echo
   echo "Next recommended capture:"
@@ -265,6 +268,12 @@ print_plan() {
   echo "Completed-candidate initialization: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init"
   echo "Completed-candidate initialization report: docs/test-cases/native-manual-result-candidate-init-report.json"
   echo "Completed-candidate initialization note: Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply."
+  echo "Completed-candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"
+  echo "Completed-candidate readiness report: docs/test-cases/native-manual-result-readiness-report.json"
+  echo "Completed-candidate readiness note: Verify the completed candidate is ready before applying it to the live manual-native-results.json file."
+  echo "Completed-candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+  echo "Completed-candidate apply report: docs/test-cases/native-manual-result-apply-report.json"
+  echo "Completed-candidate apply note: Apply the readiness-accepted completed candidate to the live manual-native-results.json file."
   echo "Result-entry pending skeleton cases: 8"
   echo "Result-entry blocked cases: 8"
   echo "Result-entry required fields to update: 12"

@@ -191,6 +191,18 @@ type NativeManualRecommendedSession = {
     report: string;
     purpose: string;
   };
+  candidateReadiness: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
+  candidateApply: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
   resultEntryCompletionBoundary: CompletionBoundary;
   limitation: string;
 };
@@ -7500,6 +7512,18 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         purpose: string;
       };
       candidateInitialization: {
+        command: string;
+        candidate: string;
+        report: string;
+        purpose: string;
+      };
+      candidateReadiness: {
+        command: string;
+        candidate: string;
+        report: string;
+        purpose: string;
+      };
+      candidateApply: {
         command: string;
         candidate: string;
         report: string;
@@ -15034,6 +15058,8 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "native manual session preflight must expose the phase-by-phase connected-device and candidate initialization sequence",
@@ -18553,6 +18579,8 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "native manual next-actions session sequence must provide copy-pasteable phase-by-phase and candidate initialization commands",
@@ -19368,7 +19396,10 @@ assert.deepEqual(
       "Rerun `npm run test:native-manual-session-preflight` after prepare.",
       "Run `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
       "Run `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
-      "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, initialize `docs/test-cases/manual-native-results.completed-candidate.json`, then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate.",
+      "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, then initialize `docs/test-cases/manual-native-results.completed-candidate.json`.",
+      "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`.",
+      "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`.",
+      "Optionally run `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh` as the session-wrapper finalization check.",
     ],
     rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
   },
@@ -19378,7 +19409,9 @@ assert(
   nativeManualHandoffReport.connectedDeviceQuickStart.steps.every((step) => nativeManualHandoffMarkdown.includes(step)) &&
     nativeManualHandoffMarkdown.includes(nativeManualHandoffReport.connectedDeviceQuickStart.title) &&
     nativeManualHandoffMarkdown.includes("continue only when it reports a native target signal") &&
-    nativeManualHandoffMarkdown.includes("then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate"),
+    nativeManualHandoffMarkdown.includes("npm run test:native-result-readiness") &&
+    nativeManualHandoffMarkdown.includes("npm run test:native-result-apply") &&
+    nativeManualHandoffMarkdown.includes("session-wrapper finalization check"),
   "native manual handoff markdown must include every connected-device quick-start line",
 );
 assertNativeManualNextRecommendedCaptureHandoff({
@@ -22155,6 +22188,8 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "native manual blocker summary must keep the two-step session preflight and candidate initialization sequence visible",

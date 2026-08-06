@@ -192,6 +192,24 @@ type RecommendedSession = {
     report: string;
     purpose: string;
   };
+  candidateInitialization: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
+  candidateReadiness: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
+  candidateApply: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
   limitation: string;
 };
 
@@ -1165,6 +1183,8 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "native manual handoff must consume the two-step session preflight and candidate initialization sequence from next-actions",
@@ -2659,7 +2679,10 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
     "Rerun `npm run test:native-manual-session-preflight` after prepare.",
     "Run `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
     "Run `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
-    "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, initialize `docs/test-cases/manual-native-results.completed-candidate.json`, then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate.",
+    "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, then initialize `docs/test-cases/manual-native-results.completed-candidate.json`.",
+    "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`.",
+    "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`.",
+    "Optionally run `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh` as the session-wrapper finalization check.",
   ],
   rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
 };
@@ -3147,7 +3170,9 @@ assert(
   report.connectedDeviceQuickStart.steps.every((step) => handoffMarkdown.includes(step)) &&
     handoffMarkdown.includes(report.connectedDeviceQuickStart.title) &&
     handoffMarkdown.includes("continue only when it reports a native target signal") &&
-    handoffMarkdown.includes("then run finalize with `MANUAL_NATIVE_RESULTS_PATH` pointing at the completed candidate"),
+    handoffMarkdown.includes("npm run test:native-result-readiness") &&
+    handoffMarkdown.includes("npm run test:native-result-apply") &&
+    handoffMarkdown.includes("session-wrapper finalization check"),
   "native manual handoff markdown must include the concise connected-device quick start",
 );
 assert(

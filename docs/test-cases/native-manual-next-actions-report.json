@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T03:29:02.448Z",
+  "generatedAt": "2026-08-06T03:41:24.041Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "360900b7546de221b128f8f82f67751ca859f6c0aeab86f4aa053d4045e8960d"
+      "sha256": "5bb519aeed6f59badb703eed31d92b7ae2c9ff04f178bd0be3dc241972105332"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,35 +23,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "2af25c75961adffa4d57ccf77b674fa2d7ec124dcd44c36bd6141937ffd8056f"
+      "sha256": "0da04eafb42baa16e5b8e0ae4144af8e85d5558d93604b1e287b8a899c8a3d13"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "bf70634dcdc27c23f6ae4c1a43fd68fbdb35cce5b1874201b2d7d514f42abd81"
+      "sha256": "3e66995cec633c646be93b9cb01416131a93f581b5d4f0e46dc006cdd8f7cfdf"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "d71d2f4c294344df00c8e4c3bbb8fd304ee956e6f61e8f6f761b46e02023ae53"
+      "sha256": "8bdd45f4ec75ae47c54ba5d3a080b993fd600092a181223ccb15735c59dc1547"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "15c1b9d52fb08acf6734d6982ad0de8da5ec4916d2a0711fa209aaf4af6d841a"
+      "sha256": "4c20465c1d2c864a47bd225744ad33c06e0d5973af20534e86ecb2b62a6ba2cd"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "27b29ab30154baf567f7579e04d82bd14710fa1f3e7440347985487fe9c41292"
+      "sha256": "c3030db199c27cfa6914ad255e3daed88f289b0e828b7b7d70f7eaf9151705cc"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "9e79ebf51e8ed2350571d098345de323d1a3879b7aad8e41901cd3f974c3b649"
+      "sha256": "ec8887084d97b4a493934235212a79ae1dfa95f2b79f687149ee93666370b178"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "31976dae34b44bdaf2273f834da00c93ab98a1c9f635d1684aff2172c7d7179c"
+      "sha256": "4b665511d3f80aee6d724384bd8e9c40d9c07ce962a1536ceac607e4c6ac09e3"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "a5a1e1432764482044ab8ed21d220afe67bc8700aaf270f2b8b81b4bcbf20d8f"
+      "sha256": "2d8aa748a6747dbd98ef79fe10ec860e2c8f5f8037462b18a77f434f2adae1c2"
     }
   ],
   "manualPlanReport": {
@@ -175,6 +175,8 @@
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-result-entry-checklist",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
     ],
     "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -329,6 +331,18 @@
       "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
       "report": "docs/test-cases/native-manual-result-candidate-init-report.json",
       "purpose": "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply."
+    },
+    "candidateReadiness": {
+      "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "report": "docs/test-cases/native-manual-result-readiness-report.json",
+      "purpose": "Verify the completed candidate is ready before applying it to the live manual-native-results.json file."
+    },
+    "candidateApply": {
+      "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "report": "docs/test-cases/native-manual-result-apply-report.json",
+      "purpose": "Apply the readiness-accepted completed candidate to the live manual-native-results.json file."
     },
     "resultEntryCompletionBoundary": {
       "isCompletionEvidence": false,
@@ -807,6 +821,18 @@
         "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
         "report": "docs/test-cases/native-manual-result-candidate-init-report.json",
         "purpose": "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply."
+      },
+      "candidateReadiness": {
+        "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+        "report": "docs/test-cases/native-manual-result-readiness-report.json",
+        "purpose": "Verify the completed candidate is ready before applying it to the live manual-native-results.json file."
+      },
+      "candidateApply": {
+        "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+        "report": "docs/test-cases/native-manual-result-apply-report.json",
+        "purpose": "Apply the readiness-accepted completed candidate to the live manual-native-results.json file."
       },
       "resultEntryCompletionBoundary": {
         "isCompletionEvidence": false,

@@ -103,6 +103,24 @@ type NextActionsReport = {
       report: string;
       purpose: string;
     };
+    candidateInitialization: {
+      command: string;
+      candidate: string;
+      report: string;
+      purpose: string;
+    };
+    candidateReadiness: {
+      command: string;
+      candidate: string;
+      report: string;
+      purpose: string;
+    };
+    candidateApply: {
+      command: string;
+      candidate: string;
+      report: string;
+      purpose: string;
+    };
     limitation: string;
   };
   recommendedSequence: [
@@ -737,6 +755,8 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "session preflight requires next-actions to expose the phase-by-phase connected-device and candidate initialization sequence",
