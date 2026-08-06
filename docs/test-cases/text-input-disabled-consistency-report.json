@@ -1,75 +1,75 @@
 {
-  "generatedAt": "2026-08-06T13:55:35.442Z",
+  "generatedAt": "2026-08-06T14:11:25.715Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "7ff051da1d2521ff525908b86a5efce718285598c244809897be0ae022b2efc9"
+      "sha256": "7431771af4ac4f5573c6a95afb19b73881a21ca9baeaa813cc5d4a5bf607b4a9"
     },
     {
       "file": "App.tsx",
-      "sha256": "238a695eb62071aec49d38161d1d10a319b92bb8288071bfe890551e7df3917c"
+      "sha256": "c16f6c1f7f3a338126c416b9704d045cfd8f5c9344527aa50c74b0f0242056eb"
     }
   ],
   "checkedInputCount": 12,
   "checkedInputs": [
     {
-      "line": 1642,
+      "line": 1641,
       "label": "accessibilityLabel",
       "disabledCondition": "disabled"
     },
     {
-      "line": 1664,
+      "line": 1663,
       "label": "`${accessibilityLabel}搜索`",
       "disabledCondition": "disabled"
     },
     {
-      "line": 4461,
+      "line": 4462,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4757,
+      "line": 4758,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4822,
+      "line": 4823,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4925,
+      "line": 4926,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5062,
+      "line": 5063,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5252,
+      "line": 5253,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5388,
+      "line": 5389,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6004,
+      "line": 6005,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6123,
+      "line": 6124,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6415,
+      "line": 6416,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -77,22 +77,22 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 4437,
+      "line": 4438,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4448,
+      "line": 4449,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4537,
+      "line": 4538,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4548,
+      "line": 4549,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
@@ -217,6 +217,7 @@
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
+    "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",

@@ -1618,7 +1618,7 @@ type ColorCodeInputProps = {
   label: 'mard' | 'coco';
   accessibilityLabel: string;
   value: string;
-  options: string[];
+  options: Array<{ value: string; searchValue: string }>;
   focused: boolean;
   disabled?: boolean;
   onChangeText: (value: string) => void;
@@ -1632,8 +1632,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
   const rawSearchValue = trimmedValue.toLowerCase();
   const suggestions = options
     .filter((option) => {
-      const optionValue = option.toLowerCase();
-      return !rawSearchValue || optionValue.includes(rawSearchValue) || optionValue.includes(searchValue);
+      return !rawSearchValue || option.searchValue.includes(rawSearchValue) || option.searchValue.includes(searchValue);
     })
     .slice(0, 80);
 
@@ -1679,17 +1678,17 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
             {suggestions.length ? suggestions.map((option) => (
               <Pressable
-                key={option}
+                key={option.value}
                 style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}
                 accessibilityRole="button"
-                accessibilityLabel={`${label} 色号 ${option}`}
+                accessibilityLabel={`${label} 色号 ${option.value}`}
                 onPress={() => {
-                  onChangeText(option);
+                  onChangeText(option.value);
                   onBlur();
                 }}
               >
                 <Text style={styles.suggestionText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-                  {option}
+                  {option.value}
                 </Text>
               </Pressable>
             )) : (
@@ -2310,11 +2309,13 @@ function AppContent() {
       : '可切回全部图纸，或先导入新的图纸。'
     : '可选择图片导入，识别完成后会显示用量和缺口。';
   const mardOptions = useMemo(
-    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode),
+    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode)
+      .map((value) => ({ value, searchValue: value.toLowerCase() })),
     [],
   );
   const cocoOptions = useMemo(
-    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.coco)),
+    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.coco))
+      .map((value) => ({ value, searchValue: value.toLowerCase() })),
     [],
   );
 

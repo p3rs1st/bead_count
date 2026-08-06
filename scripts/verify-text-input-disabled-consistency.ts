@@ -225,8 +225,12 @@ assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown
 assert(appSource.includes("const trimmedValue = value.trim();"), "ColorCodeInput search must reuse one trimmed input value");
 assert(appSource.includes("const searchValue = (label === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();"), "ColorCodeInput MARD search must reuse trimmed input");
 assert(appSource.includes("const rawSearchValue = trimmedValue.toLowerCase();"), "ColorCodeInput raw search must reuse trimmed input");
+assert(appSource.includes("options: Array<{ value: string; searchValue: string }>;"), "ColorCodeInput suggestions must receive precomputed searchable option text");
+assert(appSource.includes("option.searchValue.includes(rawSearchValue) || option.searchValue.includes(searchValue)"), "ColorCodeInput suggestions must filter against precomputed searchable option text");
+assert(appSource.includes(".map((value) => ({ value, searchValue: value.toLowerCase() }))"), "ColorCodeInput call sites must precompute lowercase searchable option text");
 assert(!appSource.includes("const searchValue = (label === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();"), "ColorCodeInput MARD search must not trim the same input again");
 assert(!appSource.includes("const rawSearchValue = value.trim().toLowerCase();"), "ColorCodeInput raw search must not trim the same input again");
+assert(!appSource.includes("const optionValue = option.toLowerCase();"), "ColorCodeInput suggestion filtering must not lowercase every option on each keystroke");
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
 assert(appSource.includes(`const inputPlaceholderColor = '${expectedPlaceholderColor}';`), "TextInputs must share a readable placeholder color token");
@@ -398,6 +402,7 @@ const report = {
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     "ColorCodeInput search reuses one trimmed input value for raw and normalized suggestion matching",
+    "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
