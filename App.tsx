@@ -3298,6 +3298,7 @@ function AppContent() {
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
+  const inventorySearchClearAccessibilityHint = hasInventorySearch ? inputClearAccessibilityHint : '当前没有可清空的库存搜索输入。';
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -5234,6 +5235,7 @@ function AppContent() {
                   disabled={isInventorySearchClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={inventorySearchClearAccessibilityLabel}
+                  accessibilityHint={inventorySearchClearAccessibilityHint}
                   accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}
                   onPress={clearInventorySearch}
                 >

@@ -1261,6 +1261,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';" },
       { file: "App.tsx", snippet: "const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView\n    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存。`\n    : `当前已显示全部库存，共 ${activeData.inventory.length} 色。`;" },
       { file: "App.tsx", snippet: "accessibilityHint={inventoryListViewResetAccessibilityHint}" },
+      { file: "App.tsx", snippet: "const inventorySearchClearAccessibilityHint = hasInventorySearch ? inputClearAccessibilityHint : '当前没有可清空的库存搜索输入。';" },
+      { file: "App.tsx", snippet: "accessibilityHint={inventorySearchClearAccessibilityHint}" },
       { file: "App.tsx", snippet: "pressed && !isInventorySearchClearDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "pressed && !isInventoryListViewResetDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", absentSnippet: "const canResetInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;" },

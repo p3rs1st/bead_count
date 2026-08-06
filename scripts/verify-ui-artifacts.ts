@@ -2755,6 +2755,8 @@ const inventorySearchMatchCoverage = {
     "const inventorySearchMatchText = hasInventorySearch",
     "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;",
     "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';",
+    "const inventorySearchClearAccessibilityHint = hasInventorySearch ? inputClearAccessibilityHint : '当前没有可清空的库存搜索输入。';",
+    "accessibilityHint={inventorySearchClearAccessibilityHint}",
     "return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel, accessibilityHint };",
     "const inventoryCellStatusText = isBusy ? '处理中' : '';",
     "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel, accessibilityHint }) => (",
