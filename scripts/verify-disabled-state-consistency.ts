@@ -133,7 +133,7 @@ const expectedDynamicDisabledReasonLabels: DynamicDisabledReasonLabel[] = [
     actionLabel: "清空重命名账号名称",
     disabledReasonLabel: "重命名账号名称暂无内容可清空",
     variableName: "renameClearAccessibilityLabel",
-    conditionSnippet: "const renameClearAccessibilityLabel = editingAccountName.trim() ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
+    conditionSnippet: "const renameClearAccessibilityLabel = trimmedEditingAccountName ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';",
     bindingSnippet: "accessibilityLabel={renameClearAccessibilityLabel}",
   },
 ];

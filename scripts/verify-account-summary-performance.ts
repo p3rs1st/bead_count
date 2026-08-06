@@ -233,7 +233,15 @@ assertIncludes(appSource, "accessibilityLabel={accountMainAccessibilityLabel}", 
 assertIncludes(appSource, "{accountMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountPatternMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountLowStockText}", "account row summary reuse");
-assertIncludes(appSource, "const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const trimmedEditingAccountName = editingAccountName.trim();", "precomputed rename account input");
+assertIncludes(appSource, "const nextName = trimmedEditingAccountName;", "precomputed rename account input");
+assertIncludes(appSource, "const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;", "precomputed rename account input");
+assertIncludes(appSource, "const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';", "empty account clear action labels");
+assertExcludes(appSource, "const nextName = editingAccountName.trim();", "repeated rename account trim");
+assertExcludes(appSource, "const isRenameClearDisabled = !editingAccountName.trim() || isBusy;", "repeated rename account trim");
+assertExcludes(appSource, "const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';", "repeated rename account trim");
+assertExcludes(appSource, "const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';", "repeated rename account trim");
 assertIncludes(appSource, "{renameClearActionText}", "empty account clear action labels");
 assertExcludes(appSource, "const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number)", "old low-stock helper");
 assertExcludes(appSource, "const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);", "account render inventory total scan");

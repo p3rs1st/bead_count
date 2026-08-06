@@ -2735,6 +2735,7 @@ function AppContent() {
   const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
   const isAccountSearchRestoreDisabled = !hasAccountSearch || isBusy;
   const trimmedAccountName = accountName.trim();
+  const trimmedEditingAccountName = editingAccountName.trim();
   const isAccountNameClearDisabled = !trimmedAccountName || isBusy;
   const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
@@ -4220,7 +4221,7 @@ function AppContent() {
     }
     const current = stateRef.current;
     const accountId = editingAccountId;
-    const nextName = editingAccountName.trim();
+    const nextName = trimmedEditingAccountName;
     if (!current || !accountId) {
       notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');
       return;
@@ -6092,16 +6093,16 @@ function AppContent() {
               accountDeleteAccessibilityLabel,
             }) => {
               const isEditing = editingAccountId === account.id;
-              const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
+              const isRenameClearDisabled = !trimmedEditingAccountName || isBusy;
               const isRenameSaveDisabled = isRenameClearDisabled;
-              const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
-              const renameClearAccessibilityLabel = editingAccountName.trim() ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
+              const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';
+              const renameClearAccessibilityLabel = trimmedEditingAccountName ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
-              const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
+              const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
                 ? '保存重命名账号，保存中'
-                : editingAccountName.trim()
+                : trimmedEditingAccountName
                   ? '保存重命名账号'
                   : '保存重命名账号，待名称';
               return (

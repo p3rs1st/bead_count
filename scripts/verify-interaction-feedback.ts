@@ -704,7 +704,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
-      "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : editingAccountName.trim()\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
+      "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : trimmedEditingAccountName\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
     ],
     reportEvidence: [
       {
@@ -1699,7 +1699,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('账号已切换', `${account.name} · ${accountSummary.message}`);" },
       { file: "App.tsx", snippet: "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
       { file: "App.tsx", snippet: "notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');" },
-      { file: "App.tsx", snippet: "const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';" },
+      { file: "App.tsx", snippet: "const renameClearActionText = trimmedEditingAccountName ? isBusy ? '处理中' : '清空' : '无内容';" },
       { file: "App.tsx", snippet: "pressed && !isRenameClearDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "{renameClearActionText}" },
       { file: "App.tsx", snippet: "const renameCancelActionText = isBusy ? '处理中' : '取消';" },
@@ -1707,7 +1707,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "pressed && !isBusy && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "{renameCancelActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel={renameCancelAccessibilityLabel}" },
-      { file: "App.tsx", snippet: "const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';" },
+      { file: "App.tsx", snippet: "const renameSaveActionText = isBusy ? '保存中' : trimmedEditingAccountName ? '保存' : '待名称';" },
       { file: "App.tsx", snippet: "pressed && !isRenameSaveDisabled && styles.primaryButtonPressed" },
       { file: "App.tsx", snippet: "{renameSaveActionText}" },
       { file: "App.tsx", snippet: "notify('账号已重命名', `${account.name} → ${nextName}`);" },

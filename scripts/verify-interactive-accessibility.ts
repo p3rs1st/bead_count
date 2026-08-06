@@ -289,7 +289,7 @@ assert(
     "const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';",
     "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",
     "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : trimmedAccountName\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
-    "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : editingAccountName.trim()\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
+    "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : trimmedEditingAccountName\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
     "accessibilityLabel={patternDeductConfirmAccessibilityLabel}",
     "accessibilityLabel={patternForceDeductAccessibilityLabel}",
     "accessibilityLabel={patternRollbackConfirmAccessibilityLabel}",
