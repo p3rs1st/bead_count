@@ -21950,6 +21950,7 @@ const nativeManualBlockerSummary = {
   captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -22003,6 +22004,7 @@ assert.deepEqual(
     captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
     captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
     staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+    missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
     manualCasesStillRequired: true,
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -27697,6 +27699,7 @@ const report = {
       status: nativeManualEvidenceGapsReport.status,
       caseCount: nativeManualEvidenceGapsReport.caseCount,
       missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
+      missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
       staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
       manualCasesStillRequired: nativeManualEvidenceGapsReport.manualCasesStillRequired,
     },
@@ -27936,6 +27939,10 @@ const completionAuditMarkdown = [
   `- Status: ${nativeManualBlockerSummary.status}`,
   `- Required cases: ${nativeManualBlockerSummary.requiredCaseCount}`,
   `- Missing evidence entries: ${nativeManualBlockerSummary.missingEvidence}`,
+  "- Missing evidence files:",
+  ...nativeManualBlockerSummary.missingEvidenceFiles.map(
+    (evidence) => `  - ${evidence.caseId}: \`${evidence.path}\` (${evidence.kind})`,
+  ),
   `- Missing required evidence: ${nativeManualBlockerSummary.missingRequiredEvidence}`,
   `- Missing required steps: ${nativeManualBlockerSummary.missingRequiredSteps}`,
   `- Missing expected results: ${nativeManualBlockerSummary.missingExpectedResults}`,
@@ -28108,6 +28115,12 @@ assert(
       `Repeat blocked native attempts: ${String(nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts)}`,
     ),
   "unfinished completion audit markdown summary must expose the current native target state",
+);
+assert(
+  nativeManualBlockerSummary.missingEvidenceFiles.every((evidence) =>
+    completionAuditMarkdown.includes(`  - ${evidence.caseId}: \`${evidence.path}\` (${evidence.kind})`),
+  ),
+  "completion audit markdown summary must expose every missing native/manual evidence file",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),

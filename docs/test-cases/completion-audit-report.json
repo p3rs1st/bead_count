@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T04:32:40.558Z",
+  "generatedAt": "2026-08-06T04:37:18.379Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "2005205b9b27bd41e479c3e5a6c7a00fa755ecff3da24e48806ce74e269b6f52"
+      "sha256": "b427f9d3140fab6c23ba62fdd7aebcc79beab720423bd7d4f5444baa81df436e"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "8b750440e3ba65d7f156e395733dcb5a2081df54ecaec5b86e63854b6f206fcd"
+      "sha256": "09b2f5c56a23e333ccb0fe26eb4b2fbf5fa360d593dabc23356b37a6baef4d4a"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "6978398e46767c3f04a5a396887083884b9a0b71362e86b34eb334570959f027"
+      "sha256": "155e0ea0f9d05a4f8082c82479400c3507ba1f2e889028da1487cbb4f954d9f3"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "8e271e3a613eb2c3d8b81a17b1ac0c7d4dd116a73f0c7b13b5e84ff384e8b6cd"
+      "sha256": "6abdb61c8ba072eb890d830647afa69e2b861e63374b3d0f73db1a0ed1a9e347"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -2121,6 +2121,13 @@
     "captureManifestMissingArtifactCount": 0,
     "captureManifestInvalidArtifactCount": 31,
     "staleAppSourceFingerprintEvidence": 38,
+    "missingEvidenceFiles": [
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "kind": "notes"
+      }
+    ],
     "manualCasesStillRequired": true,
     "caseIds": [
       "native-pattern-generated-grid",
@@ -26610,7 +26617,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "2005205b9b27bd41e479c3e5a6c7a00fa755ecff3da24e48806ce74e269b6f52"
+          "sha256": "b427f9d3140fab6c23ba62fdd7aebcc79beab720423bd7d4f5444baa81df436e"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -26838,7 +26845,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "6978398e46767c3f04a5a396887083884b9a0b71362e86b34eb334570959f027"
+          "sha256": "155e0ea0f9d05a4f8082c82479400c3507ba1f2e889028da1487cbb4f954d9f3"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29188,6 +29195,13 @@
       "status": "missing_native_manual_evidence",
       "caseCount": 8,
       "missingEvidence": 1,
+      "missingEvidenceFiles": [
+        {
+          "caseId": "native-zoom-gesture",
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "kind": "notes"
+        }
+      ],
       "staleAppSourceFingerprintEvidence": 38,
       "manualCasesStillRequired": true
     },
@@ -29451,7 +29465,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "6978398e46767c3f04a5a396887083884b9a0b71362e86b34eb334570959f027"
+        "handoffReport": "155e0ea0f9d05a4f8082c82479400c3507ba1f2e889028da1487cbb4f954d9f3"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
