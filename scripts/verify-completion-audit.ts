@@ -28062,6 +28062,30 @@ const completionAuditMarkdown = [
   "- Blocker group requirements:",
   formatMarkdownList(blockerGroups.map((blocker) => `${blocker.requirement} (${blocker.status})`)),
   "",
+  "## Exit Criteria Unblock Plan",
+  "",
+  `- Total criteria: ${exitCriteriaUnblockPlanSummary.total}`,
+  `- Blocked criteria: ${exitCriteriaUnblockPlanSummary.blockedCount}`,
+  `- Satisfied criteria: ${exitCriteriaUnblockPlanSummary.satisfiedCount}`,
+  `- Native/manual-dependent blocked criteria: ${exitCriteriaUnblockPlanSummary.nativeManualDependentCount}`,
+  `- Global target gates: ${exitCriteriaUnblockPlanSummary.globalTargetGateCount}`,
+  `- Max prerequisite depth: ${exitCriteriaUnblockPlanSummary.maxPrerequisiteDepth}`,
+  `- Required native/manual cases: ${exitCriteriaUnblockPlanSummary.requiredNativeCaseCount}`,
+  `- Missing capture artifacts: ${exitCriteriaUnblockPlanSummary.missingCaptureArtifactCount}`,
+  "- Ordered unblock steps:",
+  ...exitCriteriaUnblockPlanSummary.plans.flatMap((plan, index) => [
+    `  - ${index + 1}. ${plan.id}: ${plan.status}`,
+    `    - Current blocking signal: ${plan.currentBlockingSignal}`,
+    `    - Scope: ${plan.unblockScope}`,
+    `    - Next gate: ${plan.nextGate}`,
+    `    - Command: \`${plan.primaryCommand}\``,
+    `    - Evidence: \`${plan.evidenceArtifact}\``,
+    `    - Prerequisites: ${plan.prerequisiteCriteria.length ? plan.prerequisiteCriteria.join(", ") : "None"}`,
+    `    - Native/manual dependent: ${plan.dependsOnNativeManualEvidence}`,
+    `    - Related blocker requirements: ${plan.relatedBlockerRequirementCount}`,
+    `    - Detail: ${plan.detail}`,
+  ]),
+  "",
   "## Native Manual Evidence Gap",
   "",
   `- Status: ${nativeManualBlockerSummary.status}`,
@@ -28248,6 +28272,7 @@ assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
+    completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
@@ -28287,6 +28312,29 @@ assert(
   nativeManualBlockerClosureAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)) &&
     blockerGroups.every((blocker) => completionAuditMarkdown.includes(`  - ${blocker.requirement} (${blocker.status})`)),
   "completion audit markdown summary must expose closure signals and blocker group requirements in the overview",
+);
+assert(
+  completionAuditMarkdown.includes(`- Total criteria: ${exitCriteriaUnblockPlanSummary.total}`) &&
+    completionAuditMarkdown.includes(`- Blocked criteria: ${exitCriteriaUnblockPlanSummary.blockedCount}`) &&
+    completionAuditMarkdown.includes(`- Satisfied criteria: ${exitCriteriaUnblockPlanSummary.satisfiedCount}`) &&
+    completionAuditMarkdown.includes(`- Global target gates: ${exitCriteriaUnblockPlanSummary.globalTargetGateCount}`) &&
+    completionAuditMarkdown.includes(`- Max prerequisite depth: ${exitCriteriaUnblockPlanSummary.maxPrerequisiteDepth}`) &&
+    completionAuditMarkdown.includes(`- Required native/manual cases: ${exitCriteriaUnblockPlanSummary.requiredNativeCaseCount}`),
+  "completion audit markdown summary must expose exit criteria unblock plan counts",
+);
+assert(
+  exitCriteriaUnblockPlanSummary.plans.every(
+    (plan, index) =>
+      completionAuditMarkdown.includes(`  - ${index + 1}. ${plan.id}: ${plan.status}`) &&
+      completionAuditMarkdown.includes(`    - Current blocking signal: ${plan.currentBlockingSignal}`) &&
+      completionAuditMarkdown.includes(`    - Command: \`${plan.primaryCommand}\``) &&
+      completionAuditMarkdown.includes(`    - Evidence: \`${plan.evidenceArtifact}\``) &&
+      completionAuditMarkdown.includes(
+        `    - Prerequisites: ${plan.prerequisiteCriteria.length ? plan.prerequisiteCriteria.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(`    - Detail: ${plan.detail}`),
+  ),
+  "completion audit markdown summary must expose every ordered exit criterion unblock step",
 );
 assert(
   completionAuditMarkdown.includes(
