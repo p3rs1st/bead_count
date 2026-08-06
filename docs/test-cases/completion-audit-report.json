@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T05:28:56.024Z",
+  "generatedAt": "2026-08-06T05:34:55.678Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "3092051e242ab411ad49afad7aa74eac5fe97f0c801d347b7725cc9f970cc767"
+      "sha256": "7c5a38c91e9142091165768ee4f8d669c448c46bd5c34ab47ee32a362362dafe"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "96f7761b259e2b4f9f069b559eaea4d49b3f5aa678b9282a298675ad5ee6679d"
+      "sha256": "5eafc72906a853dc08bcd34147ae5abd85b2d1d6f75452733b8c9ce7db615723"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "49845bbd6804f1cebaa9a4f77891462b6ec3dddd4a7f4ed09721ff4eec87cd6a"
+      "sha256": "411ff3bc16aac515be28d0089349d4e53677807a0b600217dad34ae3cc399eef"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "7e0876783264779a01eb0013175ecd13c31307c3aec1241683b94cc7d5ab2115"
+      "sha256": "13fe15ba90491a6f47fff044f59b59706c623a39e1e27e11cc6a99a20fcf5497"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -4886,6 +4886,51 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ]
+  },
+  "nativeManualTargetSignalIntakeAudit": {
+    "status": "blocked",
+    "rerunGateStatus": "blocked_until_new_native_target_signal",
+    "gateClosed": true,
+    "canRepeatBlockedNativeAttempts": false,
+    "firstCommand": "npm run test:native-target-signal",
+    "verificationCommands": [
+      "npm run test:native-target-signal",
+      "npm run test:native-unblocker",
+      "npm run test:native-target-signal"
+    ],
+    "evidenceArtifacts": [
+      "docs/test-cases/native-target-signal-report.json",
+      "docs/test-cases/native-unblocker-report.json"
+    ],
+    "acceptableNewSignals": [
+      "An adb device reports state=device and can launch the app UI.",
+      "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+    ],
+    "observedSignals": {
+      "onlineAdbDeviceCount": 0,
+      "adbSignal": null,
+      "devKvmExists": false,
+      "emulatorAccelSignal": null,
+      "localTargetSignalAvailable": false,
+      "stableSimulatorSignalRequired": true
+    },
+    "blockingSignals": [
+      "no_online_adb_device",
+      "hardware_accelerated_emulator_unavailable",
+      "local_native_unblocker_unavailable",
+      "native_rerun_gate_blocked"
+    ],
+    "unblockRequirement": "Wait for one acceptable native target signal, then refresh native-target-signal and native-unblocker before running native/manual capture.",
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "launchesApp": false,
+      "runsPicker": false,
+      "runsShareSheet": false,
+      "recordsManualCaseEvidence": false,
+      "requiresRealNativeManualEvidence": true
+    },
+    "limitation": "This target-signal check only reads adb and emulator acceleration signals. It does not install or launch the app, run OS pickers, run share sheets, test gestures, or replace native/manual validation."
   },
   "nativeManualSessionPreflightGateAudit": {
     "status": "blocked_no_adb_device",
@@ -26855,7 +26900,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "3092051e242ab411ad49afad7aa74eac5fe97f0c801d347b7725cc9f970cc767"
+          "sha256": "7c5a38c91e9142091165768ee4f8d669c448c46bd5c34ab47ee32a362362dafe"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27083,7 +27128,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "49845bbd6804f1cebaa9a4f77891462b6ec3dddd4a7f4ed09721ff4eec87cd6a"
+          "sha256": "411ff3bc16aac515be28d0089349d4e53677807a0b600217dad34ae3cc399eef"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29715,7 +29760,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "49845bbd6804f1cebaa9a4f77891462b6ec3dddd4a7f4ed09721ff4eec87cd6a"
+        "handoffReport": "411ff3bc16aac515be28d0089349d4e53677807a0b600217dad34ae3cc399eef"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

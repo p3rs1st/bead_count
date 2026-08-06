@@ -254,6 +254,29 @@ type PromptToArtifactChecklistItem = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type NativeManualTargetSignalIntakeAudit = {
+  status: "blocked" | "ready";
+  rerunGateStatus: string;
+  gateClosed: boolean;
+  canRepeatBlockedNativeAttempts: boolean;
+  firstCommand: string;
+  verificationCommands: string[];
+  evidenceArtifacts: string[];
+  acceptableNewSignals: string[];
+  observedSignals: {
+    onlineAdbDeviceCount: number;
+    adbSignal: string | null;
+    devKvmExists: boolean;
+    emulatorAccelSignal: string | null;
+    localTargetSignalAvailable: boolean;
+    stableSimulatorSignalRequired: boolean;
+  };
+  blockingSignals: string[];
+  unblockRequirement: string;
+  completionBoundary: CompletionBoundary;
+  limitation: string;
+};
+
 type ExitCriterionUnblockPlan = {
   id: string;
   status: "blocked" | "satisfied";
@@ -24561,6 +24584,76 @@ assert.equal(
   0,
   "native manual target signal summary must expose zero rerun gate mismatches",
 );
+const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit = {
+  status: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts ? "ready" : "blocked",
+  rerunGateStatus: nativeManualRerunTargetGateAudit.status,
+  gateClosed: nativeManualRerunTargetGateAudit.gateClosed,
+  canRepeatBlockedNativeAttempts: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
+  firstCommand: "npm run test:native-target-signal",
+  verificationCommands: [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-target-signal",
+  ],
+  evidenceArtifacts: ["docs/test-cases/native-target-signal-report.json", "docs/test-cases/native-unblocker-report.json"],
+  acceptableNewSignals: nativeManualRerunTargetGateAudit.acceptableNewSignals,
+  observedSignals: {
+    onlineAdbDeviceCount: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.onlineAdbDeviceCount,
+    adbSignal: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbSignal,
+    devKvmExists: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.devKvmExists,
+    emulatorAccelSignal: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelSignal,
+    localTargetSignalAvailable: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.localTargetSignalAvailable,
+    stableSimulatorSignalRequired: nativeManualRerunTargetGateAudit.acceptableNewSignals.some((signal) =>
+      /stable simulator/.test(signal),
+    ),
+  },
+  blockingSignals: [
+    ...(nativeManualRerunTargetGateAudit.hasOnlineAdbDevice ? [] : ["no_online_adb_device"]),
+    ...(nativeManualRerunTargetGateAudit.hasHardwareAcceleratedEmulator ? [] : ["hardware_accelerated_emulator_unavailable"]),
+    ...(nativeManualRerunTargetGateAudit.localUnblockerAvailable ? [] : ["local_native_unblocker_unavailable"]),
+    ...(nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts ? [] : ["native_rerun_gate_blocked"]),
+  ],
+  unblockRequirement:
+    "Wait for one acceptable native target signal, then refresh native-target-signal and native-unblocker before running native/manual capture.",
+  completionBoundary: nativeManualBlockerSummary.nativeTargetDiagnostics.completionBoundary,
+  limitation: nativeManualBlockerSummary.nativeTargetDiagnostics.limitation,
+};
+assert.deepEqual(
+  nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
+  nativeManualRerunTargetGateAudit.acceptableNewSignals,
+  "native manual target signal intake audit must expose canonical acceptable target signals",
+);
+assert.deepEqual(
+  nativeManualTargetSignalIntakeAudit.verificationCommands,
+  ["npm run test:native-target-signal", "npm run test:native-unblocker", "npm run test:native-target-signal"],
+  "native manual target signal intake audit must expose the target signal refresh chain",
+);
+assert.equal(
+  nativeManualTargetSignalIntakeAudit.firstCommand,
+  "npm run test:native-target-signal",
+  "native manual target signal intake audit first command must be the target signal check",
+);
+assert.equal(
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
+  "native manual target signal intake audit must mirror the rerun permission",
+);
+assert.equal(
+  nativeManualTargetSignalIntakeAudit.status,
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts ? "ready" : "blocked",
+  "native manual target signal intake audit status must derive from rerun permission",
+);
+assert.equal(
+  nativeManualTargetSignalIntakeAudit.completionBoundary.isCompletionEvidence,
+  false,
+  "native manual target signal intake audit must not claim completion evidence",
+);
+for (const command of nativeManualTargetSignalIntakeAudit.verificationCommands) {
+  assertKnownUnblockCommand(command, "native manual target signal intake audit");
+}
+for (const artifact of nativeManualTargetSignalIntakeAudit.evidenceArtifacts) {
+  assertArtifactReadyOrGeneratedByCompletionAudit(artifact, "native manual target signal intake audit");
+}
 const nativeManualSessionPreflightReady =
   nativeManualSessionPreflightReport.status === "ready_for_native_manual_capture" &&
   nativeManualSessionPreflightReport.adb.onlineDeviceCount > 0 &&
@@ -27512,6 +27605,7 @@ const report = {
   nativeManualArtifactCoverageSummary,
   nativeManualCandidateGateAudit,
   nativeManualRerunTargetGateAudit,
+  nativeManualTargetSignalIntakeAudit,
   nativeManualSessionPreflightGateAudit,
   nativeManualNextActionReadinessAudit,
   nativeManualBlockerClosureAudit,
@@ -28246,6 +28340,32 @@ const completionAuditMarkdown = [
       `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; first=\`${manualCase.firstMissingCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
   ),
   "",
+  "## Native Target Signal Intake",
+  "",
+  `- Status: ${nativeManualTargetSignalIntakeAudit.status}`,
+  `- Rerun gate status: ${nativeManualTargetSignalIntakeAudit.rerunGateStatus}`,
+  `- Gate closed: ${nativeManualTargetSignalIntakeAudit.gateClosed}`,
+  `- Can repeat blocked native attempts: ${nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts}`,
+  `- First command: \`${nativeManualTargetSignalIntakeAudit.firstCommand}\``,
+  `- Unblock requirement: ${nativeManualTargetSignalIntakeAudit.unblockRequirement}`,
+  "- Verification commands:",
+  nativeManualTargetSignalIntakeAudit.verificationCommands.map((command) => `  - \`${command}\``).join("\n"),
+  "- Evidence artifacts:",
+  formatMarkdownArtifacts(nativeManualTargetSignalIntakeAudit.evidenceArtifacts),
+  "- Acceptable new native target signals:",
+  formatMarkdownList(nativeManualTargetSignalIntakeAudit.acceptableNewSignals),
+  "- Observed target signals:",
+  `  - Online adb devices: ${nativeManualTargetSignalIntakeAudit.observedSignals.onlineAdbDeviceCount}`,
+  `  - ADB signal: ${nativeManualTargetSignalIntakeAudit.observedSignals.adbSignal ?? "None"}`,
+  `  - /dev/kvm exists: ${nativeManualTargetSignalIntakeAudit.observedSignals.devKvmExists}`,
+  `  - Emulator acceleration signal: ${nativeManualTargetSignalIntakeAudit.observedSignals.emulatorAccelSignal ?? "None"}`,
+  `  - Local target signal available: ${nativeManualTargetSignalIntakeAudit.observedSignals.localTargetSignalAvailable}`,
+  `  - Stable simulator signal required: ${nativeManualTargetSignalIntakeAudit.observedSignals.stableSimulatorSignalRequired}`,
+  "- Blocking signals:",
+  formatMarkdownList(nativeManualTargetSignalIntakeAudit.blockingSignals),
+  `- Completion evidence: ${nativeManualTargetSignalIntakeAudit.completionBoundary.isCompletionEvidence}`,
+  `- Limitation: ${nativeManualTargetSignalIntakeAudit.limitation}`,
+  "",
   "## Native Manual Completion Gate Matrix",
   "",
   `- Status: ${nativeManualCompletionBlockerGateMatrix.status}`,
@@ -28588,6 +28708,7 @@ assert(
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
     completionAuditMarkdown.includes("## Native Manual Next Action Readiness") &&
+    completionAuditMarkdown.includes("## Native Target Signal Intake") &&
     completionAuditMarkdown.includes("## Native Manual Completion Gate Matrix") &&
     completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Coverage Matrices") &&
@@ -28928,6 +29049,49 @@ assert(
     ),
   ),
   "completion audit markdown summary must expose every native/manual next-action readiness row",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${nativeManualTargetSignalIntakeAudit.status}`) &&
+    completionAuditMarkdown.includes(`- Rerun gate status: ${nativeManualTargetSignalIntakeAudit.rerunGateStatus}`) &&
+    completionAuditMarkdown.includes(`- Gate closed: ${nativeManualTargetSignalIntakeAudit.gateClosed}`) &&
+    completionAuditMarkdown.includes(
+      `- Can repeat blocked native attempts: ${nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts}`,
+    ) &&
+    completionAuditMarkdown.includes(`- First command: \`${nativeManualTargetSignalIntakeAudit.firstCommand}\``) &&
+    completionAuditMarkdown.includes(`- Unblock requirement: ${nativeManualTargetSignalIntakeAudit.unblockRequirement}`) &&
+    completionAuditMarkdown.includes(
+      `  - Online adb devices: ${nativeManualTargetSignalIntakeAudit.observedSignals.onlineAdbDeviceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - ADB signal: ${nativeManualTargetSignalIntakeAudit.observedSignals.adbSignal ?? "None"}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - /dev/kvm exists: ${nativeManualTargetSignalIntakeAudit.observedSignals.devKvmExists}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Emulator acceleration signal: ${nativeManualTargetSignalIntakeAudit.observedSignals.emulatorAccelSignal ?? "None"}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Local target signal available: ${nativeManualTargetSignalIntakeAudit.observedSignals.localTargetSignalAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Stable simulator signal required: ${nativeManualTargetSignalIntakeAudit.observedSignals.stableSimulatorSignalRequired}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Completion evidence: ${nativeManualTargetSignalIntakeAudit.completionBoundary.isCompletionEvidence}`),
+  "completion audit markdown summary must expose native target signal intake status and observed signals",
+);
+assert(
+  nativeManualTargetSignalIntakeAudit.verificationCommands.every((command) =>
+    completionAuditMarkdown.includes(`  - \`${command}\``),
+  ) &&
+    nativeManualTargetSignalIntakeAudit.evidenceArtifacts.every((artifact) =>
+      completionAuditMarkdown.includes(`  - \`${artifact}\``),
+    ) &&
+    nativeManualTargetSignalIntakeAudit.acceptableNewSignals.every((signal) =>
+      completionAuditMarkdown.includes(`  - ${signal}`),
+    ) &&
+    nativeManualTargetSignalIntakeAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)),
+  "completion audit markdown summary must expose native target signal intake commands, artifacts, target signals, and blockers",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${nativeManualCompletionBlockerGateMatrix.status}`) &&
