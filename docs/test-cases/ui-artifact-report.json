@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-06T16:48:18.488Z",
+  "generatedAt": "2026-08-06T16:57:09.395Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "14cbc260238f9d3b477bcf660d55efee39d32e64a74be095629a31231d748016"
+      "sha256": "21d11e3de45051252e6c1567f09719848ca51f7909d00bc9fbded663b4b00b80"
     },
     {
       "file": "App.tsx",
-      "sha256": "10dba0883ff7a1c6e876fa5313de085b6d1ed0a254372f98a2db274799a3da53"
+      "sha256": "d7b8b786fc6a1a197e61c1ad39d56e1f758ddd9a2160a15dc3eb73bf10e9f3c3"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -1075,7 +1075,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 41
+        "sourceCheckCount": 42
       },
       {
         "id": "pattern-import",
@@ -1353,7 +1353,7 @@
       {
         "id": "busy-live-region",
         "requirement": "busy state is announced with visible progress feedback while long actions are running",
-        "sourceCheckCount": 11
+        "sourceCheckCount": 12
       },
       {
         "id": "windowed-list-busy-action-labels",

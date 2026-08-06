@@ -4375,6 +4375,7 @@ function AppContent() {
         {busy ? (
           <View
             accessibilityLabel={busyProgressAccessibilityLabel}
+            accessibilityHint={busyCompletionHintText}
             accessibilityLiveRegion="polite"
             accessibilityRole="progressbar"
             style={styles.busyPill}

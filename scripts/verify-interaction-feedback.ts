@@ -827,6 +827,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const busyCompletionHintText = busy ? '完成后会提示结果' : '';" },
       { file: "App.tsx", snippet: "const busyProgressAccessibilityLabel = busyStatusText;" },
       { file: "App.tsx", snippet: "accessibilityLabel={busyProgressAccessibilityLabel}" },
+      { file: "App.tsx", snippet: "accessibilityHint={busyCompletionHintText}" },
       { file: "App.tsx", snippet: "{busyStatusText}" },
       { file: "App.tsx", snippet: "{busyCompletionHintText}" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByText(\"完成后会提示结果\")).toBeVisible();" },

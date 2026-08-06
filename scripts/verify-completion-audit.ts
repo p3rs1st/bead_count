@@ -3400,7 +3400,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 41,
+    sourceCheckCount: 42,
   },
   {
     id: "pattern-import",
@@ -3621,7 +3621,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "busy-live-region",
     requirement: "busy state is announced with visible progress feedback while long actions are running",
-    sourceCheckCount: 11,
+    sourceCheckCount: 12,
   },
   {
     id: "windowed-list-busy-action-labels",
@@ -4299,7 +4299,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 209,
+    sourceCheckCount: 210,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
