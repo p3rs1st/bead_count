@@ -18551,10 +18551,21 @@ const expectedNativeManualMissingEvidenceFiles = nativeManualEvidenceGapsReport.
     ...evidence,
   })),
 );
+const expectedNativeManualMissingEvidenceRecoveryInstructions = nativeManualEvidenceGapsReport.caseGaps.flatMap((caseGap) =>
+  caseGap.missingEvidenceRecoveryInstructions.map((instruction) => ({
+    caseId: caseGap.id,
+    ...instruction,
+  })),
+);
 assert.equal(
   expectedNativeManualMissingEvidenceFiles.length,
   nativeManualEvidenceGapsReport.totals.missingEvidence,
   "native manual evidence gap missing evidence file list must match missing evidence total",
+);
+assert.equal(
+  expectedNativeManualMissingEvidenceRecoveryInstructions.length,
+  expectedNativeManualMissingEvidenceFiles.length,
+  "native manual evidence gap recovery instructions must cover every missing evidence file",
 );
 assert.deepEqual(
   nativeManualNextActionsReport.totals,
@@ -21951,6 +21962,7 @@ const nativeManualBlockerSummary = {
   captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
   missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
+  missingEvidenceRecoveryInstructions: expectedNativeManualMissingEvidenceRecoveryInstructions,
   manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
   caseIds: nativeManualExecutionQueueReport.plan.caseIds,
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -22005,6 +22017,7 @@ assert.deepEqual(
     captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
     staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
     missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
+    missingEvidenceRecoveryInstructions: expectedNativeManualMissingEvidenceRecoveryInstructions,
     manualCasesStillRequired: true,
     caseIds: [...expectedNativeDeviceCaseIds],
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
@@ -27700,6 +27713,7 @@ const report = {
       caseCount: nativeManualEvidenceGapsReport.caseCount,
       missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
       missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
+      missingEvidenceRecoveryInstructions: expectedNativeManualMissingEvidenceRecoveryInstructions,
       staleAppSourceFingerprintEvidence: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
       manualCasesStillRequired: nativeManualEvidenceGapsReport.manualCasesStillRequired,
     },
@@ -27943,6 +27957,14 @@ const completionAuditMarkdown = [
   ...nativeManualBlockerSummary.missingEvidenceFiles.map(
     (evidence) => `  - ${evidence.caseId}: \`${evidence.path}\` (${evidence.kind})`,
   ),
+  "- Missing evidence recovery:",
+  ...nativeManualBlockerSummary.missingEvidenceRecoveryInstructions.map((instruction) =>
+    [
+      `  - ${instruction.caseId}: ${instruction.action}`,
+      `    - Next capture: \`${instruction.nextCaptureCommand}\``,
+      `    - Rule: ${instruction.rule}`,
+    ].join("\n"),
+  ),
   `- Missing required evidence: ${nativeManualBlockerSummary.missingRequiredEvidence}`,
   `- Missing required steps: ${nativeManualBlockerSummary.missingRequiredSteps}`,
   `- Missing expected results: ${nativeManualBlockerSummary.missingExpectedResults}`,
@@ -28121,6 +28143,15 @@ assert(
     completionAuditMarkdown.includes(`  - ${evidence.caseId}: \`${evidence.path}\` (${evidence.kind})`),
   ),
   "completion audit markdown summary must expose every missing native/manual evidence file",
+);
+assert(
+  nativeManualBlockerSummary.missingEvidenceRecoveryInstructions.every(
+    (instruction) =>
+      completionAuditMarkdown.includes(`  - ${instruction.caseId}: ${instruction.action}`) &&
+      completionAuditMarkdown.includes(`    - Next capture: \`${instruction.nextCaptureCommand}\``) &&
+      completionAuditMarkdown.includes(`    - Rule: ${instruction.rule}`),
+  ),
+  "completion audit markdown summary must expose every missing native/manual evidence recovery instruction",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),

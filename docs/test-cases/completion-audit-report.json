@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T04:37:18.379Z",
+  "generatedAt": "2026-08-06T04:40:25.476Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "b427f9d3140fab6c23ba62fdd7aebcc79beab720423bd7d4f5444baa81df436e"
+      "sha256": "c682d2fd984ad24db384785546007a731bd70f59837590929235fac5387c62cc"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "09b2f5c56a23e333ccb0fe26eb4b2fbf5fa360d593dabc23356b37a6baef4d4a"
+      "sha256": "c9703ef3b58ed828959206332c277e2e980d02b9023cc9fe802c69ae75eab026"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "155e0ea0f9d05a4f8082c82479400c3507ba1f2e889028da1487cbb4f954d9f3"
+      "sha256": "92499867e7dcf7e74c1f04626bc41d70791b4e80fc8660a8feac3104e9248548"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "6abdb61c8ba072eb890d830647afa69e2b861e63374b3d0f73db1a0ed1a9e347"
+      "sha256": "f973fbc32997fdbb55b1e88f0b1088fd1511250c0387b85556f4914c4697d429"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -2126,6 +2126,18 @@
         "caseId": "native-zoom-gesture",
         "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
         "kind": "notes"
+      }
+    ],
+    "missingEvidenceRecoveryInstructions": [
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "kind": "notes",
+        "action": "wait_for_real_native_execution",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "rule": "Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence."
       }
     ],
     "manualCasesStillRequired": true,
@@ -26617,7 +26629,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "b427f9d3140fab6c23ba62fdd7aebcc79beab720423bd7d4f5444baa81df436e"
+          "sha256": "c682d2fd984ad24db384785546007a731bd70f59837590929235fac5387c62cc"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -26845,7 +26857,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "155e0ea0f9d05a4f8082c82479400c3507ba1f2e889028da1487cbb4f954d9f3"
+          "sha256": "92499867e7dcf7e74c1f04626bc41d70791b4e80fc8660a8feac3104e9248548"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29202,6 +29214,18 @@
           "kind": "notes"
         }
       ],
+      "missingEvidenceRecoveryInstructions": [
+        {
+          "caseId": "native-zoom-gesture",
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "kind": "notes",
+          "action": "wait_for_real_native_execution",
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "rule": "Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence."
+        }
+      ],
       "staleAppSourceFingerprintEvidence": 38,
       "manualCasesStillRequired": true
     },
@@ -29465,7 +29489,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "155e0ea0f9d05a4f8082c82479400c3507ba1f2e889028da1487cbb4f954d9f3"
+        "handoffReport": "92499867e7dcf7e74c1f04626bc41d70791b4e80fc8660a8feac3104e9248548"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
