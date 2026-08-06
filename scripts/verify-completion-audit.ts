@@ -21981,6 +21981,13 @@ const nativeManualBlockerSummary = {
   nextCommands: nativeManualEvidenceGapsReport.nextCommands,
   rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
   recommendedSession: nativeManualNextActionsReport.recommendedSession,
+  deviceSessionExecution: {
+    helper: nativeManualNextActionsReport.recommendedSession.helper,
+    recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+    guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+    captureFilterConsistency: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency,
+  },
   resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   resultEntryFinalization: {
     captureProvenanceChecklist: nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
@@ -22057,6 +22064,13 @@ assert.deepEqual(
     nextCommands: nativeManualEvidenceGapsReport.nextCommands,
     rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
     recommendedSession: nativeManualNextActionsReport.recommendedSession,
+    deviceSessionExecution: {
+      helper: nativeManualNextActionsReport.recommendedSession.helper,
+      recommendedConnectedDeviceSequence: nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+      guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+      preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
+      captureFilterConsistency: nativeManualNextActionsReport.recommendedSession.captureFilterConsistency,
+    },
     resultEntryCompletionBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
     resultEntryFinalization: {
       captureProvenanceChecklist: nativeManualNextActionsReport.recommendedSession.captureProvenanceChecklist,
@@ -28041,6 +28055,17 @@ const completionAuditMarkdown = [
   `  - Blocked until: ${nativeManualBlockerSummary.resultEntryFinalization.completionBoundary.blockedUntil}`,
   "- Capture provenance checklist:",
   ...nativeManualBlockerSummary.resultEntryFinalization.captureProvenanceChecklist.map((item) => `  - ${item}`),
+  "- Native manual device session execution:",
+  `  - Helper: \`${nativeManualBlockerSummary.deviceSessionExecution.helper.file}\``,
+  `  - Preflight: \`${nativeManualBlockerSummary.deviceSessionExecution.preflightCommand}\``,
+  `  - Guarded all-in-one: \`${nativeManualBlockerSummary.deviceSessionExecution.guardedAllInOneCommand}\``,
+  "  - Connected-device sequence:",
+  ...nativeManualBlockerSummary.deviceSessionExecution.recommendedConnectedDeviceSequence.map((command) => `    - \`${command}\``),
+  "  - Capture filter consistency:",
+  `    - Dry run: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.dryRunCommand}\``,
+  `    - Execution preflight: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.executionPreflightCommand}\``,
+  `    - Interactive execution: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.interactiveExecutionCommand}\``,
+  `    - Rule: ${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.rule}`,
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",
@@ -28270,6 +28295,29 @@ assert(
       completionAuditMarkdown.includes(`  - ${item}`),
     ),
   "completion audit markdown summary must expose native/manual result-entry finalization commands and boundaries",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Helper: \`${nativeManualBlockerSummary.deviceSessionExecution.helper.file}\``) &&
+    completionAuditMarkdown.includes(`  - Preflight: \`${nativeManualBlockerSummary.deviceSessionExecution.preflightCommand}\``) &&
+    completionAuditMarkdown.includes(
+      `  - Guarded all-in-one: \`${nativeManualBlockerSummary.deviceSessionExecution.guardedAllInOneCommand}\``,
+    ) &&
+    nativeManualBlockerSummary.deviceSessionExecution.recommendedConnectedDeviceSequence.every((command) =>
+      completionAuditMarkdown.includes(`    - \`${command}\``),
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - Dry run: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.dryRunCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - Execution preflight: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.executionPreflightCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - Interactive execution: \`${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.interactiveExecutionCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - Rule: ${nativeManualBlockerSummary.deviceSessionExecution.captureFilterConsistency.rule}`,
+    ),
+  "completion audit markdown summary must expose native/manual device session sequence and capture filter consistency",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),

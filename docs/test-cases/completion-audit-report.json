@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T04:46:56.684Z",
+  "generatedAt": "2026-08-06T04:49:03.781Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f0af258afb2922495f347f73669cccb5440453f1d372c1521677ee476d844bda"
+      "sha256": "2a71e2c77e215f18820876a1bac40c872de038d2cd52e9c14b6c24790fde0b3f"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -371,11 +371,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "6e2ad9dc23a9887b1d10598e1c16de5c6d6660a2e2571eae8ff08a52e50a7bcf"
+      "sha256": "7652fe551b8e4259d8b81b5afa3572378b5b42e006ec40787e7ab9269dbeca92"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "b1fe57405961c446a03bb2e1f6d4bcb4293cf263cb07c751f336f244940119d9"
+      "sha256": "092d4ea4e73688c317f6bfb291e794e14c990d3fe280b60deaf15b0f89a37c80"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -395,7 +395,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "a0708752e5a4b1fb2cca369943becc96adf3f1214c157ec8d68bb4255eb9bd92"
+      "sha256": "b49ea38f48152d8b4e120625497c2bbb3e632ef91c10d44c1914b60c4d610e09"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -2508,6 +2508,44 @@
         "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
       },
       "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    },
+    "deviceSessionExecution": {
+      "helper": {
+        "file": "docs/test-cases/native-manual-device-session.sh",
+        "generatorCommand": "npm run test:native-manual-session-script",
+        "preflightCommand": "npm run test:native-manual-session-preflight",
+        "executionGate": "RUN_NATIVE_SESSION=1",
+        "phaseVariable": "NATIVE_SESSION_PHASE",
+        "resultCandidateVariable": "MANUAL_NATIVE_RESULTS_PATH",
+        "allPhaseFinalizationGate": "RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1"
+      },
+      "recommendedConnectedDeviceSequence": [
+        "npm run test:native-target-signal",
+        "npm run test:native-manual-session-script",
+        "npm run test:native-manual-session-preflight",
+        "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "npm run test:native-manual-session-preflight",
+        "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "npm run test:native-manual-result-entry-checklist",
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
+      ],
+      "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "preflightCommand": "npm run test:native-manual-session-preflight",
+      "captureFilterConsistency": {
+        "filters": [
+          "CAPTURE_CASE_ID",
+          "CAPTURE_LABEL_FILTER"
+        ],
+        "dryRunCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
+        "executionPreflightCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "interactiveExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "continuousExecutionCommand": "CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "rule": "Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes."
+      }
     },
     "resultEntryCompletionBoundary": {
       "isCompletionEvidence": false,
@@ -26766,7 +26804,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f0af258afb2922495f347f73669cccb5440453f1d372c1521677ee476d844bda"
+          "sha256": "2a71e2c77e215f18820876a1bac40c872de038d2cd52e9c14b6c24790fde0b3f"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -26994,7 +27032,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "b1fe57405961c446a03bb2e1f6d4bcb4293cf263cb07c751f336f244940119d9"
+          "sha256": "092d4ea4e73688c317f6bfb291e794e14c990d3fe280b60deaf15b0f89a37c80"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29626,7 +29664,7 @@
         "candidateSkeleton": "fb203ba4c52dd9db170bb0bcc0cfd0051ff693abe7f69e95da1536e1446a6a0a",
         "draftReport": "52eb231edc8fce063a05acbf3495f11f658972180350b7ea79d600d63cbfff2c",
         "evidenceGapsReport": "c1d76c53e0e3716e51997e6ec4308e56d81c39ecf8c3cd19ae0ec78569354de9",
-        "handoffReport": "b1fe57405961c446a03bb2e1f6d4bcb4293cf263cb07c751f336f244940119d9"
+        "handoffReport": "092d4ea4e73688c317f6bfb291e794e14c990d3fe280b60deaf15b0f89a37c80"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
