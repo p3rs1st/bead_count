@@ -371,6 +371,9 @@ const nativeTargetGateMarkdown = [
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-result-entry-checklist",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "npm run test:completion-audit",
   ]),
   "",
@@ -410,6 +413,18 @@ assert(
     nativeTargetGateMarkdown.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) &&
     nativeTargetGateMarkdown.includes("Case Next Steps"),
   "native target gate markdown must include per-case and stale-source command source references",
+);
+assert(
+  nativeTargetGateMarkdown.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  ) &&
+    nativeTargetGateMarkdown.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    ) &&
+    nativeTargetGateMarkdown.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    ),
+  "native target gate markdown must include completed-candidate init, readiness, and apply commands before completion audit",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

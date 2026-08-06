@@ -10636,6 +10636,18 @@ assert(
     nativeTargetGateMarkdown.includes("zero-blocker completion audit"),
   "native target gate markdown must keep completion evidence boundary explicit",
 );
+assert(
+  nativeTargetGateMarkdown.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  ) &&
+    nativeTargetGateMarkdown.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    ) &&
+    nativeTargetGateMarkdown.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    ),
+  "native target gate markdown must include completed-candidate init, readiness, and apply before the final completion audit",
+);
 assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   nativeUnblockerReport.assessment.localUnblockerAvailable,
@@ -10719,6 +10731,20 @@ assert(
         )
       : nativeTargetSignalReport.nextCommands.some((command) => command.includes("Do not repeat prior blocked"))),
   "native target signal report must expose the next native/manual gate commands or blocked boundary",
+);
+assert(
+  nativeTargetSignalReport.rerunGate.shouldRepeatBlockedNativeAttempts
+    ? nativeTargetSignalReport.nextCommands.includes(
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      ) &&
+        nativeTargetSignalReport.nextCommands.includes(
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        ) &&
+        nativeTargetSignalReport.nextCommands.includes(
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        )
+    : nativeTargetSignalReport.nextCommands.every((command) => !command.includes("manual-native-results.completed-candidate.json")),
+  "native target signal report must include completed-candidate finalization commands only after a native target signal is available",
 );
 assert.deepEqual(
   nativeTargetSignalReport.completionBoundary,
