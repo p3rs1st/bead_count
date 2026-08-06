@@ -1505,11 +1505,11 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedAccountSummaryPerformanceMatrix = {
-  checkedSnippetCount: 118,
+  checkedSnippetCount: 124,
   checks: {
     "single-account-card-summary-helper": {
-      requirement: "Account card inventory totals, low-stock totals, and pattern readiness are computed by one shared summary helper.",
-      evidenceCount: 3,
+      requirement: "Account card inventory totals, low-stock totals, inventory count map, and pattern readiness are computed by one shared summary helper with one inventory pass.",
+      evidenceCount: 5,
     },
     "memoized-account-card-summaries": {
       requirement: "Visible account list rows reuse memoized per-account card rows and precomputed search matches instead of scanning hidden accounts or rebuilding summaries during JSX rendering.",

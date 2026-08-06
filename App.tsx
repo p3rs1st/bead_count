@@ -839,18 +839,19 @@ const buildFilteredInventorySummary = (
 };
 
 const summarizeAccountCardData = (data: AccountData, lowStockTarget: number) => {
-  const inventorySummary = data.inventory.reduce(
-    (summary, item) => {
-      summary.totalBeads += item.count;
-      if (item.count <= lowStockTarget) {
-        summary.lowStockCount += 1;
-        summary.lowStockReplenish += Math.max(0, lowStockTarget - item.count);
-      }
-      return summary;
-    },
-    { totalBeads: 0, lowStockCount: 0, lowStockReplenish: 0 },
-  );
-  const inventoryCountMap = buildInventoryCountMap(data.inventory);
+  const inventoryCountMap = new Map<string, number>();
+  const inventorySummary = { totalBeads: 0, lowStockCount: 0, lowStockReplenish: 0 };
+  for (const item of data.inventory) {
+    inventorySummary.totalBeads += item.count;
+    if (item.count <= lowStockTarget) {
+      inventorySummary.lowStockCount += 1;
+      inventorySummary.lowStockReplenish += Math.max(0, lowStockTarget - item.count);
+    }
+    const key = `${normalizeMardCode(item.mard)}::${normalizeCocoCode(item.coco)}`;
+    if (!inventoryCountMap.has(key)) {
+      inventoryCountMap.set(key, item.count);
+    }
+  }
   const patternSummary = summarizePatternsFromMap(data.patterns, inventoryCountMap);
   return {
     totalBeads: inventorySummary.totalBeads,

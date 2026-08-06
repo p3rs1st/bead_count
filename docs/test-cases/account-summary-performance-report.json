@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-06T09:13:14.475Z",
+  "generatedAt": "2026-08-06T09:34:22.539Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "0e6303f7d12cfd81d27cd8bb0bea227596750db60768cd504c231004b5d0ee6d"
+      "sha256": "8285d32c5779ee014536e431c412e1d393764d12f1d5cc91e3627e3db2e1aff0"
     },
     {
       "file": "App.tsx",
-      "sha256": "bd7a562eb7c3d42867d6a491eab98446c4a822fbd29ebf7b89516e1e9842d427"
+      "sha256": "f814844c1e1e3725c43556433bf408dd8c34af72336ba33053f24dde932ef358"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
@@ -22,11 +22,13 @@
   "checks": [
     {
       "id": "single-account-card-summary-helper",
-      "requirement": "Account card inventory totals, low-stock totals, and pattern readiness are computed by one shared summary helper.",
+      "requirement": "Account card inventory totals, low-stock totals, inventory count map, and pattern readiness are computed by one shared summary helper with one inventory pass.",
       "evidence": [
-        "summarizeAccountCardData accumulates inventory total and low-stock totals together",
-        "summarizeAccountCardData builds one inventory count map for pattern summary",
-        "pattern readiness, shortage, deducted, and bead totals come from summarizePatternsFromMap"
+        "summarizeAccountCardData initializes inventory totals and the inventory count map together",
+        "summarizeAccountCardData accumulates inventory total, low-stock totals, and mapped counts in one for-of inventory loop",
+        "summarizeAccountCardData keeps first mapped count per normalized MARD/COCO key for pattern summary",
+        "pattern readiness, shortage, deducted, and bead totals come from summarizePatternsFromMap",
+        "old account-card buildInventoryCountMap(data.inventory) second inventory pass is absent"
       ]
     },
     {
@@ -82,6 +84,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 118,
+  "checkedSnippetCount": 124,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }

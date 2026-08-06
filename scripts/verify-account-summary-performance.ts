@@ -47,11 +47,13 @@ const accountCardRenderSource = appSource.slice(appSource.indexOf("{visibleAccou
 const checks: Check[] = [
   {
     id: "single-account-card-summary-helper",
-    requirement: "Account card inventory totals, low-stock totals, and pattern readiness are computed by one shared summary helper.",
+    requirement: "Account card inventory totals, low-stock totals, inventory count map, and pattern readiness are computed by one shared summary helper with one inventory pass.",
     evidence: [
-      "summarizeAccountCardData accumulates inventory total and low-stock totals together",
-      "summarizeAccountCardData builds one inventory count map for pattern summary",
+      "summarizeAccountCardData initializes inventory totals and the inventory count map together",
+      "summarizeAccountCardData accumulates inventory total, low-stock totals, and mapped counts in one for-of inventory loop",
+      "summarizeAccountCardData keeps first mapped count per normalized MARD/COCO key for pattern summary",
       "pattern readiness, shortage, deducted, and bead totals come from summarizePatternsFromMap",
+      "old account-card buildInventoryCountMap(data.inventory) second inventory pass is absent",
     ],
   },
   {
@@ -109,11 +111,17 @@ const checks: Check[] = [
 ];
 
 assertIncludes(appSource, "const summarizeAccountCardData = (data: AccountData, lowStockTarget: number) => {", "account summary helper");
-assertIncludes(appSource, "summary.totalBeads += item.count;", "account summary helper");
-assertIncludes(appSource, "summary.lowStockCount += 1;", "account summary helper");
-assertIncludes(appSource, "summary.lowStockReplenish += Math.max(0, lowStockTarget - item.count);", "account summary helper");
-assertIncludes(appSource, "const inventoryCountMap = buildInventoryCountMap(data.inventory);", "account summary helper");
+assertIncludes(appSource, "const inventoryCountMap = new Map<string, number>();", "account summary helper");
+assertIncludes(appSource, "const inventorySummary = { totalBeads: 0, lowStockCount: 0, lowStockReplenish: 0 };", "account summary helper");
+assertIncludes(appSource, "for (const item of data.inventory) {", "account summary helper");
+assertIncludes(appSource, "inventorySummary.totalBeads += item.count;", "account summary helper");
+assertIncludes(appSource, "inventorySummary.lowStockCount += 1;", "account summary helper");
+assertIncludes(appSource, "inventorySummary.lowStockReplenish += Math.max(0, lowStockTarget - item.count);", "account summary helper");
+assertIncludes(appSource, "const key = `${normalizeMardCode(item.mard)}::${normalizeCocoCode(item.coco)}`;", "account summary helper");
+assertIncludes(appSource, "if (!inventoryCountMap.has(key))", "account summary helper");
+assertIncludes(appSource, "inventoryCountMap.set(key, item.count);", "account summary helper");
 assertIncludes(appSource, "const patternSummary = summarizePatternsFromMap(data.patterns, inventoryCountMap);", "account summary helper");
+assertExcludes(appSource, "const inventoryCountMap = buildInventoryCountMap(data.inventory);", "account summary helper double inventory pass");
 assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "memoized account card rows");
 assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "memoized account card rows");
 assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "memoized account card rows");
@@ -257,7 +265,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 118,
+  checkedSnippetCount: 124,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
