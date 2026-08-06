@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-06T02:20:58.074Z",
+  "generatedAt": "2026-08-06T02:38:06.183Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "5eee31cee7560c5f5f3b62db894ad347eb9a684b7a68bff8b01d5a0f647e8497"
+      "sha256": "b0979aa3bfb4cf5d5411b8b612a9070e333506836caa5b9ee763e075880057f9"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3e517993c44c47457efb09ec833109d44ea7be7147fcc9904c9ab4a7e50d1a42"
+      "sha256": "01399f2c37e0f10b2eab87309f52d2946f1791513945bc5b73ee1e3844b8138f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "65f18c87a36c4a0694a377d6886fa47690aca02498aee34dcbad04a10b467c25"
+      "sha256": "7df2e4b1338a93326f0ba31ae034a8dc3920008692daafd75951ae73c42ae908"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "7994f1d5ed2a2d414a5cd132f8fb61dd00f25b18f485724d82e04f60b7c263ef"
+      "sha256": "dcb844a8f1f4192de6c96154467e8a043a994398152397951c487cc9df22adf4"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "820e4c2ed6de116e14584057bd2b86ad2c7955ef03dafaece7f988c34fc50fc3"
+      "sha256": "c522460675318af3309e2dbda1ff8249b74392dc9fb59ebbd8aa2752dbfa9eb2"
     }
   ],
   "passed": true,
@@ -851,6 +851,18 @@
     "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
     "6. Run native result readiness before apply; capture output alone is not completion evidence."
   ],
+  "staleSourceDryRunCheck": {
+    "name": "stale-source-capture-dry-run",
+    "exitCode": 0,
+    "activeFilterPrinted": true,
+    "matchedCommandCountPrinted": true,
+    "expectedCaseIdsPrinted": true,
+    "shortcutExcludedCasesOmitted": true,
+    "expectedCommandCount": 27,
+    "shortcutExcludedCaseIds": [
+      "native-zoom-gesture"
+    ]
+  },
   "commandSummary": {
     "prepareCommandCount": 5,
     "captureCommandCount": 31,
@@ -965,6 +977,61 @@
         "Capture: human-visual-review / native-visual-review-account-export",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
         "Matched command count: 31",
+        "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "stale-source-capture-dry-run",
+      "exitCode": 0,
+      "stdoutTail": [
+        "Capture: native-export-share-sheets / completion",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
+        "Case: native-runtime-responsiveness (3 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt to docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+        "  Candidate evidence uses canonical notes: yes",
+        "  Candidate evidence uses notes template: no",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: stale_app_source_evidence_needs_recapture",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
+        "  Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "  Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "  Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "  Evidence paths to list after capture: 31",
+        "  Queue artifact paths expected from capture: 24",
+        "Capture: native-runtime-responsiveness / recognition",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "Capture: native-runtime-responsiveness / backup-import",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+        "Capture: native-runtime-responsiveness / backup-export",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "Case: human-visual-review (3 commands)",
+        "  Notes template: docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "  Canonical notes: docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  Notes replacement rule: Copy docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt to docs/test-cases/native-device-evidence/human-visual-review-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.",
+        "  Candidate evidence uses canonical notes: yes",
+        "  Candidate evidence uses notes template: no",
+        "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json",
+        "  Result-entry status: stale_app_source_evidence_needs_recapture",
+        "  Candidate checks: blocked_missing_evidence_files",
+        "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
+        "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
+        "  Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "  Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "  Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "  Evidence paths to list after capture: 30",
+        "  Queue artifact paths expected from capture: 21",
+        "Capture: human-visual-review / native-visual-review-inventory",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-pattern-detail",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-account-export",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
+        "Matched command count: 27",
         "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
       "stderrTail": []

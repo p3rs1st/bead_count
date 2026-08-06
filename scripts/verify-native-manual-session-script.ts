@@ -1373,6 +1373,40 @@ assert(
   "session script capture dry-run must delegate to the capture helper dry-run",
 );
 
+const staleSourceCaptureDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-dry-run", STALE_SOURCE_ONLY: "1" });
+assert.equal(
+  staleSourceCaptureDryRun.status,
+  0,
+  `session script stale-source capture dry-run must pass: ${staleSourceCaptureDryRun.stderr}`,
+);
+const staleSourceDryRunCheck = {
+  name: "stale-source-capture-dry-run",
+  exitCode: staleSourceCaptureDryRun.status,
+  activeFilterPrinted: staleSourceCaptureDryRun.stdout.includes(
+    "Active filters: CAPTURE_CASE_ID=all CAPTURE_LABEL_FILTER=all STALE_SOURCE_ONLY=1",
+  ),
+  matchedCommandCountPrinted: staleSourceCaptureDryRun.stdout.includes(
+    `Matched command count: ${staleSourceOnlyCapture.commandCount}`,
+  ),
+  expectedCaseIdsPrinted: staleSourceOnlyCapture.caseIds.every((caseId) =>
+    staleSourceCaptureDryRun.stdout.includes(`Case: ${caseId}`),
+  ),
+  shortcutExcludedCasesOmitted: shortcutExcludedCapture.cases.every(
+    (manualCase) =>
+      !staleSourceCaptureDryRun.stdout.includes(`Case: ${manualCase.caseId}`) &&
+      !staleSourceCaptureDryRun.stdout.includes(`CASE_ID=${manualCase.caseId} `),
+  ),
+  expectedCommandCount: staleSourceOnlyCapture.commandCount,
+  shortcutExcludedCaseIds: shortcutExcludedCapture.cases.map((manualCase) => manualCase.caseId),
+};
+assert(
+  staleSourceDryRunCheck.activeFilterPrinted &&
+    staleSourceDryRunCheck.matchedCommandCountPrinted &&
+    staleSourceDryRunCheck.expectedCaseIdsPrinted &&
+    staleSourceDryRunCheck.shortcutExcludedCasesOmitted,
+  "session script stale-source capture dry-run must forward STALE_SOURCE_ONLY=1 to the capture helper and exclude shortcut-excluded cases",
+);
+
 const capturePreflightDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-preflight" });
 assert.equal(capturePreflightDryRun.status, 0, `session script capture preflight dry-run must pass: ${capturePreflightDryRun.stderr}`);
 assert(
@@ -1629,6 +1663,7 @@ const report = {
   resultEntryCompletionBoundary: resultEntryChecklistReport.completionBoundary,
   resultEntryCaseSummaries,
   planSummaryLines,
+  staleSourceDryRunCheck,
   commandSummary: {
     prepareCommandCount: prepareCommands.length,
     captureCommandCount: captureCommandsReport.commandCount,
@@ -1648,6 +1683,12 @@ const report = {
       exitCode: captureDryRun.status,
       stdoutTail: outputTail(captureDryRun.stdout),
       stderrTail: outputTail(captureDryRun.stderr),
+    },
+    {
+      name: "stale-source-capture-dry-run",
+      exitCode: staleSourceCaptureDryRun.status,
+      stdoutTail: outputTail(staleSourceCaptureDryRun.stdout),
+      stderrTail: outputTail(staleSourceCaptureDryRun.stderr),
     },
     {
       name: "capture-preflight-gated-dry-run",

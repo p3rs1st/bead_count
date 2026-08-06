@@ -6725,6 +6725,16 @@ const nativeManualSessionScriptReport = JSON.parse(
     applyCommand: string;
   }>;
   planSummaryLines: string[];
+  staleSourceDryRunCheck: {
+    name: string;
+    exitCode: number | null;
+    activeFilterPrinted: boolean;
+    matchedCommandCountPrinted: boolean;
+    expectedCaseIdsPrinted: boolean;
+    shortcutExcludedCasesOmitted: boolean;
+    expectedCommandCount: number;
+    shortcutExcludedCaseIds: string[];
+  };
   dryRunChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -14391,6 +14401,7 @@ assert.deepEqual(
   [
     { name: "plan", exitCode: 0 },
     { name: "capture-dry-run", exitCode: 0 },
+    { name: "stale-source-capture-dry-run", exitCode: 0 },
     { name: "capture-preflight-gated-dry-run", exitCode: 0 },
     { name: "capture-interactive-gated-dry-run", exitCode: 0 },
     { name: "finalize-dry-run", exitCode: 0 },
@@ -14586,6 +14597,22 @@ assert(
     .find((check) => check.name === "capture-dry-run")
     ?.stdoutTail.some((line) => line.includes(`Matched command count: ${nativeManualCaptureCommandsReport.commandCount}`)),
   "native manual session script capture dry-run must delegate to capture helper",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.staleSourceDryRunCheck.shortcutExcludedCaseIds,
+  nativeManualNextActionsReport.recommendedSession.shortcutExcludedCapture.cases.map((manualCase) => manualCase.caseId),
+  "native manual session script stale-source dry-run shortcut-excluded case ids must mirror next-actions",
+);
+assert(
+  nativeManualSessionScriptReport.staleSourceDryRunCheck.name === "stale-source-capture-dry-run" &&
+    nativeManualSessionScriptReport.staleSourceDryRunCheck.exitCode === 0 &&
+    nativeManualSessionScriptReport.staleSourceDryRunCheck.activeFilterPrinted &&
+    nativeManualSessionScriptReport.staleSourceDryRunCheck.matchedCommandCountPrinted &&
+    nativeManualSessionScriptReport.staleSourceDryRunCheck.expectedCaseIdsPrinted &&
+    nativeManualSessionScriptReport.staleSourceDryRunCheck.shortcutExcludedCasesOmitted &&
+    nativeManualSessionScriptReport.staleSourceDryRunCheck.expectedCommandCount ===
+      nativeManualCaptureCommandsReport.staleSourceFilter.commandCount,
+  "native manual session script stale-source dry-run must forward STALE_SOURCE_ONLY=1 and exclude shortcut-excluded cases",
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
