@@ -887,12 +887,12 @@ const summarizeAccountCardData = (data: AccountData, lowStockTarget: number) => 
 const describeAccountSearchMatch = (
   accountName: string,
   accountData: AccountData,
-  searchTerm: string,
   normalizedNameSearch: string,
   normalizedMardSearch: string,
   normalizedCocoSearch: string,
 ) => {
-  if (!searchTerm.trim()) {
+  const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);
+  if (!hasSearch) {
     return '';
   }
   const matches: string[] = [];
@@ -925,7 +925,6 @@ const describeAccountSearchMatch = (
 
 const buildFilteredAccountRows = (
   state: AppState | null,
-  searchTerm: string,
   normalizedNameSearch: string,
   normalizedMardSearch: string,
   normalizedCocoSearch: string,
@@ -941,7 +940,6 @@ const buildFilteredAccountRows = (
         ? describeAccountSearchMatch(
           account.name,
           accountData,
-          searchTerm,
           normalizedNameSearch,
           normalizedMardSearch,
           normalizedCocoSearch,
@@ -957,12 +955,12 @@ const buildFilteredAccountRows = (
 
 const describePatternSearchMatch = (
   pattern: Pattern,
-  searchTerm: string,
   normalizedNameSearch: string,
   normalizedMardSearch: string,
   normalizedCocoSearch: string,
 ) => {
-  if (!searchTerm.trim()) {
+  const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);
+  if (!hasSearch) {
     return '';
   }
   const matches: string[] = [];
@@ -2183,7 +2181,6 @@ function AppContent() {
       const patternSearchMatchText = hasPatternSearch
         ? describePatternSearchMatch(
           pattern,
-          patternSearchTerm,
           normalizedPatternNameSearch,
           normalizedPatternMardSearch,
           normalizedPatternCocoSearch,
@@ -2259,7 +2256,6 @@ function AppContent() {
     normalizedPatternCocoSearch,
     normalizedPatternMardSearch,
     normalizedPatternNameSearch,
-    patternSearchTerm,
     isBusy,
     visiblePatterns,
   ]);
@@ -2763,12 +2759,11 @@ function AppContent() {
   const filteredAccounts = useMemo(
     () => buildFilteredAccountRows(
       state,
-      accountSearchTerm,
       normalizedAccountNameSearch,
       normalizedAccountMardSearch,
       normalizedAccountCocoSearch,
     ),
-    [state, accountSearchTerm, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
+    [state, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
   );
   const accountWindowResetKey = [
     activeAccountId,

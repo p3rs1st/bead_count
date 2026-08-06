@@ -361,6 +361,8 @@ assertIncludes(appSource, "const visiblePatternCards = useMemo(() => {", "memoiz
 assertIncludes(appSource, "return visiblePatterns.map((pattern) => {", "memoized pattern card rows");
 assertIncludes(appSource, "const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);", "memoized pattern card rows");
 assertIncludes(appSource, "const patternSearchMatchText = hasPatternSearch", "memoized pattern card rows");
+assertIncludes(appSource, "const describePatternSearchMatch = (\n  pattern: Pattern,\n  normalizedNameSearch: string,", "normalized pattern search match input");
+assertIncludes(appSource, "const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);\n  if (!hasSearch) {\n    return '';\n  }", "normalized pattern search match guard");
 assertIncludes(appSource, "const canInspect = canInspectPattern(pattern);", "memoized pattern card rows");
 assertIncludes(appSource, "const canDeduct = canDeductPattern(pattern);", "memoized pattern card rows");
 assertIncludes(appSource, "const canRollback = canRollbackPattern(pattern);", "memoized pattern card rows");
@@ -463,6 +465,10 @@ assertIncludes(appSource, "accessibilityLabel={patternExportAccessibilityLabel}"
 assertIncludes(appSource, "accessibilityLabel={patternDeleteAccessibilityLabel}", "memoized pattern card accessibility render");
 assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "old pattern card summary map lookup");
 assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
+assertExcludes(appSource, "pattern: Pattern,\n  searchTerm: string,\n  normalizedNameSearch: string,", "raw pattern search match hot-path parameter");
+assertExcludes(appSource, "if (!searchTerm.trim()) {\n    return '';\n  }", "repeated pattern search trim");
+assertExcludes(appSource, "describePatternSearchMatch(\n          pattern,\n          patternSearchTerm,", "raw pattern search match call argument");
+assertExcludes(appSource, "patternSearchTerm,\n    isBusy,\n    visiblePatterns,", "raw pattern search memo dependency");
 assertExcludes(appSource, "deltas\n    .slice()\n    .sort(compareInventoryByMard)", "full deducted summary sort");
 assertExcludes(appSource, "{describeDeductedDeltas(pattern.deductedDeltas)}", "inline deducted summary render");
 assertExcludes(appSource, "色 / ${totalPatternBeads(zoomedPattern)} 个", "inline zoom subtitle total scan");

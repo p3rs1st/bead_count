@@ -2524,7 +2524,8 @@ const accountSearchMatchCoverage = {
   reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
   checkedItem: "account search result cards show the matched account, inventory, or pattern source",
   sourceChecks: [
-    "const describeAccountSearchMatch = (",
+    "const describeAccountSearchMatch = (\n  accountName: string,\n  accountData: AccountData,\n  normalizedNameSearch: string,",
+    "const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);\n  if (!hasSearch) {\n    return '';\n  }",
     "matches.push(`账号名 ${accountName}`);",
     "matches.push(`库存 ${displayCode(matchedInventory.mard, matchedInventory.coco)}`);",
     "matches.push(`图纸 ${matchedPattern.name}`);",
@@ -2535,6 +2536,10 @@ const accountSearchMatchCoverage = {
     "searchMatchText,",
     "searchMatchText: accountSearchMatchText,",
     "style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={1}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
+  ],
+  absentSourceChecks: [
+    "searchTerm: string,\n  normalizedNameSearch: string,\n  normalizedMardSearch: string,\n  normalizedCocoSearch: string,\n) => {\n  if (!searchTerm.trim())",
+    "buildFilteredAccountRows(\n      state,\n      accountSearchTerm,",
   ],
 } as const;
 
@@ -2580,7 +2585,8 @@ const patternSearchMatchCoverage = {
   reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
   checkedItem: "pattern search result cards show the matched pattern name or color source",
   sourceChecks: [
-    "const describePatternSearchMatch = (",
+    "const describePatternSearchMatch = (\n  pattern: Pattern,\n  normalizedNameSearch: string,",
+    "const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);\n  if (!hasSearch) {\n    return '';\n  }",
     "matches.push(`图纸名 ${pattern.name}`);",
     "matches.push(`色号 ${displayCode(matchedBead.mard, matchedBead.coco)}`);",
     "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
@@ -2592,6 +2598,12 @@ const patternSearchMatchCoverage = {
     "{visiblePatternCards.map(({",
     "{patternSearchClearActionText}",
     "styles.patternSearchMatchText",
+  ],
+  absentSourceChecks: [
+    "pattern: Pattern,\n  searchTerm: string,\n  normalizedNameSearch: string,",
+    "if (!searchTerm.trim()) {\n    return '';\n  }",
+    "describePatternSearchMatch(\n          pattern,\n          patternSearchTerm,",
+    "patternSearchTerm,\n    isBusy,\n    visiblePatterns,",
   ],
 } as const;
 
@@ -3709,6 +3721,12 @@ for (const sourceCheck of accountSearchMatchCoverage.sourceChecks) {
     `${accountSearchMatchCoverage.id} source check is missing: ${sourceCheck}`,
   );
 }
+for (const absentSourceCheck of accountSearchMatchCoverage.absentSourceChecks) {
+  assert(
+    !appSource.includes(absentSourceCheck),
+    `${accountSearchMatchCoverage.id} source check should be absent: ${absentSourceCheck}`,
+  );
+}
 for (const reportFileName of accountSearchMatchCoverage.reports) {
   const report = reportByFileName.get(reportFileName);
   assert(report, `${accountSearchMatchCoverage.id} report is missing: ${reportFileName}`);
@@ -3723,6 +3741,7 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   reports: [...accountSearchMatchCoverage.reports],
   checkedItem: accountSearchMatchCoverage.checkedItem,
   sourceCheckCount: accountSearchMatchCoverage.sourceChecks.length,
+  absentSourceCheckCount: accountSearchMatchCoverage.absentSourceChecks.length,
   reportCount: accountSearchMatchCoverage.reports.length,
 });
 
@@ -3778,6 +3797,12 @@ for (const sourceCheck of patternSearchMatchCoverage.sourceChecks) {
     `${patternSearchMatchCoverage.id} source check is missing: ${sourceCheck}`,
   );
 }
+for (const absentSourceCheck of patternSearchMatchCoverage.absentSourceChecks) {
+  assert(
+    !appSource.includes(absentSourceCheck),
+    `${patternSearchMatchCoverage.id} source check should be absent: ${absentSourceCheck}`,
+  );
+}
 for (const reportFileName of patternSearchMatchCoverage.reports) {
   const report = reportByFileName.get(reportFileName);
   assert(report, `${patternSearchMatchCoverage.id} report is missing: ${reportFileName}`);
@@ -3792,6 +3817,7 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   reports: [...patternSearchMatchCoverage.reports],
   checkedItem: patternSearchMatchCoverage.checkedItem,
   sourceCheckCount: patternSearchMatchCoverage.sourceChecks.length,
+  absentSourceCheckCount: patternSearchMatchCoverage.absentSourceChecks.length,
   reportCount: patternSearchMatchCoverage.reports.length,
 });
 

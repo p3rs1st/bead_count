@@ -3769,7 +3769,8 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account search result cards show the matched account, inventory, or pattern source",
-    sourceCheckCount: 11,
+    sourceCheckCount: 12,
+    absentSourceCheckCount: 2,
     reportCount: 2,
   },
   {
@@ -3793,7 +3794,8 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
     checkedItem: "pattern search result cards show the matched pattern name or color source",
-    sourceCheckCount: 12,
+    sourceCheckCount: 13,
+    absentSourceCheckCount: 4,
     reportCount: 2,
   },
 ];
