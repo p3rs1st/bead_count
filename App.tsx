@@ -2228,6 +2228,14 @@ function AppContent() {
       const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
       const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
       const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;
+      const patternRerunAccessibilityHint = canRerunRecognition
+        ? '会重新识别图纸用量并替换当前识别结果，不会立即扣减库存。'
+        : pattern.status === 'deducted'
+          ? '已扣减图纸需先回退库存后才能重新识别。'
+          : '需要保留图纸图片后才能重新识别。';
+      const patternExportAccessibilityHint = canInspect
+        ? '会导出该图纸的用量明细，不会修改库存或图纸。'
+        : '识别成功且有用量明细后才能导出。';
       return {
         pattern,
         cardSummary,
@@ -2249,6 +2257,8 @@ function AppContent() {
         patternRollbackAccessibilityLabel,
         patternExportAccessibilityLabel,
         patternDeleteAccessibilityLabel,
+        patternRerunAccessibilityHint,
+        patternExportAccessibilityHint,
         patternUnavailableReasonText,
         patternMissingImageReasonText,
         patternFailedRecoveryText,
@@ -5595,6 +5605,8 @@ function AppContent() {
                     patternRollbackAccessibilityLabel,
                     patternExportAccessibilityLabel,
                     patternDeleteAccessibilityLabel,
+                    patternRerunAccessibilityHint,
+                    patternExportAccessibilityHint,
                     patternUnavailableReasonText,
                     patternMissingImageReasonText,
                     patternFailedRecoveryText,
@@ -5744,6 +5756,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRerunRecognitionDisabled, busy: isBusy }}
                             accessibilityLabel={patternRerunAccessibilityLabel}
+                            accessibilityHint={patternRerunAccessibilityHint}
                             onPress={() => rerunPatternRecognition(pattern)}
                           >
                             <Text
@@ -5810,6 +5823,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternExportDisabled, busy: isBusy }}
                             accessibilityLabel={patternExportAccessibilityLabel}
+                            accessibilityHint={patternExportAccessibilityHint}
                             onPress={() => onExportPattern(pattern)}
                           >
                             <Text

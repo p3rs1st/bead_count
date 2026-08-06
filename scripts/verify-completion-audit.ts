@@ -3451,7 +3451,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出图纸", "生成图纸表", "准备图纸文件", "保存图纸文件", "分享图纸文件"],
     disabledControl: "accessibilityLabel={patternExportAccessibilityLabel}",
     completionFeedback: "导出图纸 Excel 完成",
-    sourceCheckCount: 14,
+    sourceCheckCount: 16,
   },
   {
     id: "pattern-mutating-actions",
@@ -3459,7 +3459,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 301,
+    sourceCheckCount: 303,
   },
   {
     id: "account-mutating-actions",
@@ -4302,7 +4302,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 240,
+    sourceCheckCount: 244,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 8,
@@ -4431,9 +4431,9 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 26, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
-  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 23 },
+  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 23 },
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
-  { id: "pattern-export", label: "图纸导出", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  { id: "pattern-export", label: "图纸导出", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
