@@ -1184,6 +1184,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
+  "inventory edit inputs explain that typing updates previews and does not save until apply",
 ] as const;
 const expectedVerificationDocSnippets = [
   {
@@ -5150,6 +5151,10 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
   passiveDoneDismiss: {
     inputLabels: string[];
     action: string;
+  };
+  inventoryEditInputHints: {
+    inputLabels: string[];
+    hint: string;
   };
   assertions: string[];
   limitation: string;
@@ -9636,6 +9641,14 @@ assert.deepEqual(
     action: "dismissKeyboard",
   },
   "TextInput disabled-state consistency report must pin passive done-key dismiss behavior",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.inventoryEditInputHints,
+  {
+    inputLabels: ["单色增删数量", "批量增删颜色列表", "批量同增删数量"],
+    hint: "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。",
+  },
+  "TextInput disabled-state consistency report must pin non-mutating inventory edit input hints",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
@@ -28238,6 +28251,7 @@ const report = {
       searchInputErgonomics: textInputDisabledConsistencyReport.searchInputErgonomics,
       placeholderErgonomics: textInputDisabledConsistencyReport.placeholderErgonomics,
       passiveDoneDismiss: textInputDisabledConsistencyReport.passiveDoneDismiss,
+      inventoryEditInputHints: textInputDisabledConsistencyReport.inventoryEditInputHints,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },

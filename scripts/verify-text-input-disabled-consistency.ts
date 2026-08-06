@@ -65,6 +65,11 @@ type PassiveDoneDismiss = {
   action: "dismissKeyboard";
 };
 
+type InventoryEditInputHints = {
+  inputLabels: string[];
+  hint: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -87,9 +92,11 @@ const expectedPassiveDoneDismissInputLabels = ["低库存补货目标", "图纸�
 const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"] as const;
 const expectedCodeOnlySearchInputLabels = ["搜索库存色号"] as const;
 const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜索账号、库存或图纸"] as const;
+const expectedInventoryEditInputHintLabels = ["单色增删数量", "批量增删颜色列表", "批量同增删数量"] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
 const expectedPlaceholderColor = "#7A8794";
+const expectedInventoryEditInputHint = "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。";
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -238,6 +245,7 @@ assert(!appSource.includes("const optionValue = option.toLowerCase();"), "ColorC
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
 assert(appSource.includes(`const inputPlaceholderColor = '${expectedPlaceholderColor}';`), "TextInputs must share a readable placeholder color token");
+assert(appSource.includes(`const inventoryEditInputAccessibilityHint = '${expectedInventoryEditInputHint}';`), "inventory edit inputs must share a non-mutating preview accessibility hint");
 assert(appSource.includes("  Keyboard,\n  Modal,"), "search inputs must import Keyboard so search submit can dismiss the keyboard");
 assert.equal(
   (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
@@ -321,6 +329,13 @@ for (const { label, onSubmitEditing } of expectedSubmitShortcuts) {
     `${label} must submit to ${onSubmitEditing} from the mobile keyboard`,
   );
 }
+for (const label of expectedInventoryEditInputHintLabels) {
+  const editInputBlock = findTextInputBlockByLabel(label).block;
+  assert(
+    editInputBlock.includes("accessibilityHint={inventoryEditInputAccessibilityHint}"),
+    `${label} must explain that typing only updates the preview until apply`,
+  );
+}
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
@@ -362,6 +377,10 @@ const passiveDoneDismiss: PassiveDoneDismiss = {
   inputLabels: [...expectedPassiveDoneDismissInputLabels],
   action: "dismissKeyboard",
 };
+const inventoryEditInputHints: InventoryEditInputHints = {
+  inputLabels: [...expectedInventoryEditInputHintLabels],
+  hint: expectedInventoryEditInputHint,
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -398,6 +417,7 @@ const report = {
   searchInputErgonomics,
   placeholderErgonomics,
   passiveDoneDismiss,
+  inventoryEditInputHints,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -420,6 +440,7 @@ const report = {
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
+    "inventory edit inputs explain that typing updates previews and does not save until apply",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

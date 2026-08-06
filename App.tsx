@@ -2000,6 +2000,7 @@ function AppContent() {
   const batchInputOnlyAccessibilityHint = '只会把数量填入批量输入，不会立即修改库存；检查后点批量应用保存。';
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改已保存库存。';
+  const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -4606,6 +4607,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="单色增删数量"
+                accessibilityHint={inventoryEditInputAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
@@ -4910,6 +4912,7 @@ function AppContent() {
               editable={!isBusy}
               onFocus={closeColorSuggestionMenu}
               accessibilityLabel="批量增删颜色列表"
+              accessibilityHint={inventoryEditInputAccessibilityHint}
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               autoCapitalize="characters"
               autoCorrect={false}
@@ -4975,6 +4978,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="批量同增删数量"
+                accessibilityHint={inventoryEditInputAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
