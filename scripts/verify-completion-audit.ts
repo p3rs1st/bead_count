@@ -1423,7 +1423,7 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedPatternSummaryPerformanceMatrix = {
-  checkedSnippetCount: 255,
+  checkedSnippetCount: 259,
   checks: {
     "inventory-count-map": {
       requirement: "Pattern availability summaries build one inventory count map instead of scanning inventory for every bead.",
@@ -3452,7 +3452,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 279,
+    sourceCheckCount: 281,
   },
   {
     id: "account-mutating-actions",

@@ -2609,9 +2609,16 @@ function AppContent() {
   const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
   const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
   const zoomedPatternTitleText = zoomedPattern?.name ?? '';
-  const zoomedPatternSubtitleText = zoomedPattern
-    ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
-    : '';
+  const zoomedPatternBeadTotal = useMemo(
+    () => zoomedPattern ? totalPatternBeads(zoomedPattern) : 0,
+    [zoomedPattern],
+  );
+  const zoomedPatternSubtitleText = useMemo(
+    () => zoomedPattern
+      ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${zoomedPatternBeadTotal} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
+      : '',
+    [zoomedPattern, zoomedPatternBeadTotal],
+  );
   const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
   const patternActionShortage = patternActionData?.shortage ?? [];

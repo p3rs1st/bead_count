@@ -225,6 +225,9 @@ assertIncludes(appSource, "const patternSearchClearActionText = hasPatternSearch
 assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const isCollapsePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
+assertIncludes(appSource, "const zoomedPatternBeadTotal = useMemo(", "memoized zoom subtitle totals");
+assertIncludes(appSource, "() => zoomedPattern ? totalPatternBeads(zoomedPattern) : 0,", "memoized zoom subtitle totals");
+assertIncludes(appSource, "zoomedPatternBeadTotal} 个", "memoized zoom subtitle totals");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous pattern window reset");
 assertIncludes(appSource, "const patternWindowResetKey = [", "synchronous pattern window reset");
 assertIncludes(appSource, "const [appliedPatternWindowResetKey, setAppliedPatternWindowResetKey] = useState(patternWindowResetKey);", "synchronous pattern window reset");
@@ -458,6 +461,7 @@ assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.
 assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
 assertExcludes(appSource, "deltas\n    .slice()\n    .sort(compareInventoryByMard)", "full deducted summary sort");
 assertExcludes(appSource, "{describeDeductedDeltas(pattern.deductedDeltas)}", "inline deducted summary render");
+assertExcludes(appSource, "色 / ${totalPatternBeads(zoomedPattern)} 个", "inline zoom subtitle total scan");
 assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\\n'));", "synchronous combined shortage action");
 assertExcludes(appSource, "const rows: Array<{ mard: string; coco: string; required: number; available: number; missing: number }> = [];\n  let missingTotal = 0;", "combined shortage render rows");
 assertExcludes(appSource, "first: rows[0],\n    rows,", "combined shortage render rows");
@@ -569,7 +573,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 255,
+  checkedSnippetCount: 259,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
