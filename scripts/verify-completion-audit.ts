@@ -1466,7 +1466,7 @@ const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
 ] as const;
 const expectedInventorySummaryPerformanceMatrix = {
-  checkedSnippetCount: 200,
+  checkedSnippetCount: 205,
   checks: {
     "single-inventory-summary-pass": {
       requirement: "Always-visible inventory totals, low-stock totals, low-stock rows, filter counts, and filtered inventory summary use memoized single-pass helpers.",
@@ -1474,7 +1474,7 @@ const expectedInventorySummaryPerformanceMatrix = {
     },
     "mapped-inventory-preview-counts": {
       requirement: "Query, single-edit preview, batch preview, selected-color notices, visible inventory cells, query pattern demand, and pattern detail rows reuse optimized mapped or memoized paths.",
-      evidenceCount: 12,
+      evidenceCount: 13,
     },
     "low-stock-action-reuse": {
       requirement: "The low-stock refill action reuses precomputed low-stock rows and totals, then yields while building long batch input.",
@@ -3420,7 +3420,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 153,
+    sourceCheckCount: 156,
   },
   {
     id: "backup-export",

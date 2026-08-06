@@ -1014,12 +1014,26 @@ const parseBatchLine = (line: string, sharedAmount: number | null) => {
 };
 
 const batchPreviewLineLimit = 300;
+const collectBatchPreviewLines = (codes: string) => {
+  const previewLines: string[] = [];
+  let lineCount = 0;
+  for (const rawLine of codes.split(/\n+/)) {
+    const line = rawLine.trim();
+    if (!line) {
+      continue;
+    }
+    lineCount += 1;
+    if (previewLines.length < batchPreviewLineLimit) {
+      previewLines.push(line);
+    }
+  }
+  return { previewLines, lineCount };
+};
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
-  const lines = codes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
-  const previewLines = lines.slice(0, batchPreviewLineLimit);
-  const truncatedLineCount = Math.max(0, lines.length - previewLines.length);
+  const { previewLines, lineCount } = collectBatchPreviewLines(codes);
+  const truncatedLineCount = Math.max(0, lineCount - previewLines.length);
   if (
     sharedAmount !== null &&
     (!Number.isFinite(sharedAmount) || !Number.isInteger(sharedAmount) || sharedAmount === 0)
@@ -1027,7 +1041,7 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
     return {
       deltas: [],
       ignored: previewLines.length,
-      firstIgnoredLine: lines[0] ?? '',
+      firstIgnoredLine: previewLines[0] ?? '',
       invalidSharedAmount: true,
       truncatedLineCount,
     };

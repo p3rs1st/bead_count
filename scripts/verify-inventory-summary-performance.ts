@@ -69,6 +69,7 @@ const checks: Check[] = [
       "singlePreview precomputes its impact text before rendering",
       "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
       "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+      "batchPreview collects preview lines and the non-empty line count in one scan instead of materializing all trimmed lines before slicing",
       "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
       "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
       "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
@@ -200,8 +201,13 @@ assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory previe
 assertIncludes(appSource, "impactText: describePreviewImpact(delta.delta, current, next),", "single preview impact text");
 assertIncludes(appSource, "{singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}", "single preview impact UI");
 assertIncludes(appSource, "const batchPreviewLineLimit = 300;", "windowed batch preview parsing");
-assertIncludes(appSource, "const previewLines = lines.slice(0, batchPreviewLineLimit);", "windowed batch preview parsing");
-assertIncludes(appSource, "const truncatedLineCount = Math.max(0, lines.length - previewLines.length);", "windowed batch preview parsing");
+assertIncludes(appSource, "const collectBatchPreviewLines = (codes: string) => {", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "let lineCount = 0;", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "if (previewLines.length < batchPreviewLineLimit) {", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "return { previewLines, lineCount };", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "const { previewLines, lineCount } = collectBatchPreviewLines(codes);", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "const truncatedLineCount = Math.max(0, lineCount - previewLines.length);", "windowed batch preview parsing");
+assertExcludes(appSource, "const lines = codes.split(/\\n+/).map((line) => line.trim()).filter(Boolean);\n  const previewLines = lines.slice(0, batchPreviewLineLimit);", "batch preview full line materialization");
 assertIncludes(appSource, "预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。", "windowed batch preview UI");
 assertIncludes(appSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryEditDisabled = !queryColor || isBusy;", "precomputed inventory disabled states");
@@ -376,7 +382,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 200,
+  checkedSnippetCount: 205,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

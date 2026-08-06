@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-06T10:00:34.570Z",
+  "generatedAt": "2026-08-06T10:18:32.893Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "cd2a0e48d6159896a4d0306692b99fe15e1218818056c7692f3c5c5aeadc948b"
+      "sha256": "48c2e4a7198189718e3f50cecd228d3e7b4884f4a351760076d687d10cccebfe"
     },
     {
       "file": "App.tsx",
-      "sha256": "28f2d3c67540c0126a6a220ee95042c1ca5e742fe5e977daed20a16c86c4385c"
+      "sha256": "bacbc3d8a9ae1e2638497c1390bfd139cd25a8c4ae60a639296c7d158853c8d6"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "60817ac89b450f62935903619ca3b579c10492b4413d2e77251583580dbe173f"
+      "sha256": "444cba0bcf33ead1d7fd74bf5ce9a65468280d6ed9bdde5549a532ac47628fc2"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -45,6 +45,7 @@
         "singlePreview precomputes its impact text before rendering",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
         "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+        "batchPreview collects preview lines and the non-empty line count in one scan instead of materializing all trimmed lines before slicing",
         "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
         "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
         "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
@@ -98,6 +99,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 200,
+  "checkedSnippetCount": 205,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
