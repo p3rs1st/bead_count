@@ -2598,8 +2598,8 @@ function AppContent() {
   const hiddenSelectedPatternRowCount = selectedPatternDetail
     ? Math.max(0, selectedPatternDetail.rows.length - visibleSelectedPatternRows.length)
     : 0;
-  const canShowMorePatternDetailRows = hiddenSelectedPatternRowCount > 0;
-  const canCollapsePatternDetailRows = visibleSelectedPatternRows.length > patternDetailInitialVisibleCount;
+  const hasHiddenPatternDetailRows = hiddenSelectedPatternRowCount > 0;
+  const isPatternDetailListExpanded = visibleSelectedPatternRows.length > patternDetailInitialVisibleCount;
   const isShowMorePatternDetailRowsDisabled = isBusy;
   const isCollapsePatternDetailRowsDisabled = isBusy;
   const patternDetailWindowSummaryText = selectedPatternDetail
@@ -6695,13 +6695,13 @@ function AppContent() {
                   </View>
                 </View>
               )) : null}
-            {selectedPatternDetail && (canShowMorePatternDetailRows || canCollapsePatternDetailRows) ? (
+            {selectedPatternDetail && (hasHiddenPatternDetailRows || isPatternDetailListExpanded) ? (
               <View style={styles.windowedListControls} accessibilityLabel="图纸明细显示控制">
                 <Text style={styles.windowedListSummaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternDetailWindowSummaryText}
                 </Text>
                 <View style={styles.windowedListButtons}>
-                  {canShowMorePatternDetailRows ? (
+                  {hasHiddenPatternDetailRows ? (
                     <Pressable
                       style={({ pressed }) => [
                         styles.compactSecondaryButton,
@@ -6728,7 +6728,7 @@ function AppContent() {
                       </Text>
                     </Pressable>
                   ) : null}
-                  {canCollapsePatternDetailRows ? (
+                  {isPatternDetailListExpanded ? (
                     <Pressable
                       style={({ pressed }) => [
                         styles.compactSecondaryButton,

@@ -319,6 +319,10 @@ assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDe
 assertIncludes(appSource, "const visibleSelectedPatternRows = useMemo(", "windowed selected pattern detail rows");
 assertIncludes(appSource, "() => selectedPatternDetail ? selectedPatternDetail.rows.slice(0, visiblePatternDetailCount) : [],", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const hiddenSelectedPatternRowCount = selectedPatternDetail", "windowed selected pattern detail rows");
+assertIncludes(appSource, "const hasHiddenPatternDetailRows = hiddenSelectedPatternRowCount > 0;", "precomputed pattern detail window visibility state");
+assertIncludes(appSource, "const isPatternDetailListExpanded = visibleSelectedPatternRows.length > patternDetailInitialVisibleCount;", "precomputed pattern detail window visibility state");
+assertExcludes(appSource, "canShowMorePatternDetailRows", "raw pattern detail window visibility state");
+assertExcludes(appSource, "canCollapsePatternDetailRows", "raw pattern detail window visibility state");
 assertIncludes(appSource, "const isShowMorePatternDetailRowsDisabled = isBusy;", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "const isCollapsePatternDetailRowsDisabled = isBusy;", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "const showMorePatternDetailActionText = isBusy ? '处理中' : showMorePatternDetailText;", "windowed selected pattern detail busy action labels");
@@ -328,6 +332,9 @@ assertIncludes(appSource, "const showMorePatternDetailAccessibilityLabel = `显�
 assertIncludes(appSource, "const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
 assertIncludes(appSource, "const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
+assertIncludes(appSource, "{selectedPatternDetail && (hasHiddenPatternDetailRows || isPatternDetailListExpanded) ? (", "pattern detail window visibility state");
+assertIncludes(appSource, "{hasHiddenPatternDetailRows ? (", "pattern detail window visibility state");
+assertIncludes(appSource, "{isPatternDetailListExpanded ? (", "pattern detail window visibility state");
 assertIncludes(appSource, "setVisiblePatternDetailCount((count) =>", "windowed selected pattern detail rows");
 assertIncludes(appSource, "onPress={resetPatternDetailWindow}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
