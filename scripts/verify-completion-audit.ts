@@ -28106,6 +28106,34 @@ const completionAuditMarkdown = [
         `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
     ),
   "",
+  "## Native Manual Finalization Sequence",
+  "",
+  `- Status: ${nativeManualFinalizationSequenceAudit.status}`,
+  `- Steps blocked: ${nativeManualFinalizationSequenceAudit.blockedStepCount}/${nativeManualFinalizationSequenceAudit.stepCount}`,
+  `- Satisfied steps: ${nativeManualFinalizationSequenceAudit.satisfiedStepCount}`,
+  `- Steps requiring connected native target: ${nativeManualFinalizationSequenceAudit.requiresConnectedNativeTargetCount}`,
+  `- Steps requiring completed candidate: ${nativeManualFinalizationSequenceAudit.requiresCompletedCandidateCount}`,
+  `- Steps requiring applied results: ${nativeManualFinalizationSequenceAudit.requiresAppliedResultsCount}`,
+  `- Completion evidence steps: ${nativeManualFinalizationSequenceAudit.completionEvidenceStepCount}`,
+  `- Candidate path: \`${nativeManualFinalizationSequenceAudit.candidatePath}\``,
+  `- Live result path: \`${nativeManualFinalizationSequenceAudit.liveResultPath}\``,
+  `- Recommended preflight: \`${nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand}\``,
+  `- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``,
+  "- Ordered finalization steps:",
+  ...nativeManualFinalizationSequenceAudit.steps.flatMap((step) => [
+    `  - ${step.order}. ${step.id}: ${step.status}`,
+    `    - Exit criterion: ${step.exitCriterionId}`,
+    `    - Current blocking signal: ${step.currentBlockingSignal}`,
+    `    - Command: \`${step.command}\``,
+    `    - Evidence artifacts: ${step.evidenceArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}`,
+    `    - Prerequisites: ${step.prerequisiteCriteria.length ? step.prerequisiteCriteria.join(", ") : "None"}`,
+    `    - Requires connected native target: ${step.requiresConnectedNativeTarget}`,
+    `    - Requires completed candidate: ${step.requiresCompletedCandidate}`,
+    `    - Requires applied results: ${step.requiresAppliedResults}`,
+    `    - Completion evidence: ${step.completionEvidence}`,
+    `    - Detail: ${step.detail}`,
+  ]),
+  "",
   "## Native Manual Evidence Gap",
   "",
   `- Status: ${nativeManualBlockerSummary.status}`,
@@ -28294,6 +28322,7 @@ assert(
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Exit Criteria Coverage Matrix") &&
+    completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
@@ -28388,6 +28417,38 @@ assert(
       ),
     ),
   "completion audit markdown summary must expose every blocked prompt exit criteria coverage row",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${nativeManualFinalizationSequenceAudit.status}`) &&
+    completionAuditMarkdown.includes(
+      `- Steps blocked: ${nativeManualFinalizationSequenceAudit.blockedStepCount}/${nativeManualFinalizationSequenceAudit.stepCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Satisfied steps: ${nativeManualFinalizationSequenceAudit.satisfiedStepCount}`) &&
+    completionAuditMarkdown.includes(`- Candidate path: \`${nativeManualFinalizationSequenceAudit.candidatePath}\``) &&
+    completionAuditMarkdown.includes(`- Live result path: \`${nativeManualFinalizationSequenceAudit.liveResultPath}\``) &&
+    completionAuditMarkdown.includes(
+      `- Recommended preflight: \`${nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(`- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``),
+  "completion audit markdown summary must expose native/manual finalization sequence counts and boundary paths",
+);
+assert(
+  nativeManualFinalizationSequenceAudit.steps.every(
+    (step) =>
+      completionAuditMarkdown.includes(`  - ${step.order}. ${step.id}: ${step.status}`) &&
+      completionAuditMarkdown.includes(`    - Exit criterion: ${step.exitCriterionId}`) &&
+      completionAuditMarkdown.includes(`    - Current blocking signal: ${step.currentBlockingSignal}`) &&
+      completionAuditMarkdown.includes(`    - Command: \`${step.command}\``) &&
+      completionAuditMarkdown.includes(
+        `    - Evidence artifacts: ${step.evidenceArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Prerequisites: ${step.prerequisiteCriteria.length ? step.prerequisiteCriteria.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(`    - Completion evidence: ${step.completionEvidence}`) &&
+      completionAuditMarkdown.includes(`    - Detail: ${step.detail}`),
+  ),
+  "completion audit markdown summary must expose every native/manual finalization step",
 );
 assert(
   completionAuditMarkdown.includes(
