@@ -295,6 +295,7 @@ assertExcludes(appSource, "const isDataLowStockFillDisabled = lowStockReplenishT
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive selected pattern detail helper");
 assertIncludes(appSource, "stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "editAccessibilityLabel: `${label} 编辑库存`,", "precomputed selected pattern detail row copy");
+assertIncludes(appSource, "editAccessibilityHint: '会关闭图纸明细并切到库存页，把该颜色填入单色编辑；检查数量后点应用保存。',", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;", "precomputed selected pattern detail");
 assertIncludes(appSource, "const patternDetailUsageText = selectedPatternDetail", "precomputed selected pattern detail summary copy");
 assertIncludes(appSource, "const patternDetailStockStatusText = selectedPatternDetail?.shortageCount", "precomputed selected pattern detail summary copy");
@@ -342,6 +343,7 @@ assertIncludes(appSource, "await runBusy('准备明细', async () =>", "responsi
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}", "selected pattern shortage reuse");
 assertIncludes(appSource, "{bead.stockText}", "selected pattern detail row UI");
 assertIncludes(appSource, "accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}", "selected pattern detail row UI");
+assertIncludes(appSource, "accessibilityHint={bead.editAccessibilityHint}", "selected pattern detail row UI");
 assertIncludes(appSource, "pressed && !isShowMorePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");

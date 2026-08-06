@@ -229,6 +229,7 @@ type PatternDetailData = {
     missing: number;
     stockText: string;
     editAccessibilityLabel: string;
+    editAccessibilityHint: string;
   }>;
 };
 type CombinedPatternShortageRow = {
@@ -631,6 +632,7 @@ const buildPatternDetailDataResponsive = async (
       missing,
       stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,
       editAccessibilityLabel: `${label} 编辑库存`,
+      editAccessibilityHint: '会关闭图纸明细并切到库存页，把该颜色填入单色编辑；检查数量后点应用保存。',
     });
     if (missing > 0) {
       shortage.push({ bead, available: inventoryCount, missing });
@@ -6830,6 +6832,7 @@ function AppContent() {
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}
+                      accessibilityHint={bead.editAccessibilityHint}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
                       <Text
