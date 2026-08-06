@@ -28119,6 +28119,11 @@ const completionAuditMarkdown = [
   `  - Completion evidence: ${nativeManualBlockerSummary.nativeTargetDiagnostics.completionBoundary.isCompletionEvidence}`,
   "  - Next target commands:",
   ...nativeManualBlockerSummary.nativeTargetDiagnostics.nextCommands.map((command) => `    - ${command}`),
+  "- Native manual case queue:",
+  ...nativeManualBlockerSummary.nextActions.map(
+    (manualCase) =>
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; missing evidence=${manualCase.missingEvidenceCount}; missing prompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureCommandCount}; next \`${manualCase.nextCaptureCommand}\``,
+  ),
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   "",
@@ -28405,6 +28410,14 @@ assert(
       completionAuditMarkdown.includes(`    - ${command}`),
     ),
   "completion audit markdown summary must expose native target diagnostics and next commands",
+);
+assert(
+  nativeManualBlockerSummary.nextActions.every((manualCase) =>
+    completionAuditMarkdown.includes(
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; missing evidence=${manualCase.missingEvidenceCount}; missing prompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureCommandCount}; next \`${manualCase.nextCaptureCommand}\``,
+    ),
+  ),
+  "completion audit markdown summary must expose every native/manual case queue next action",
 );
 assert(
   promptToArtifactChecklist.every((item) => completionAuditMarkdown.includes(`### ${item.id}: ${item.promptItem}`)),
