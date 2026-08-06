@@ -28313,6 +28313,59 @@ const completionAuditMarkdown = [
       `  - ${manualCase.caseId}: status=${manualCase.status}; captures=${manualCase.captureCommandCount}; expected=${manualCase.expectedCaptureArtifactCount}; present=${manualCase.presentCaptureArtifactCount}; missing=${manualCase.missingCaptureArtifactCount}; invalid=${manualCase.invalidCaptureArtifactCount}; candidateEvidence=${manualCase.candidateEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; ready=${manualCase.allCaptureArtifactsReady}`,
   ),
   "",
+  "## Native Manual Coverage Matrices",
+  "",
+  "- Case coverage summary:",
+  `  - Cases: ${nativeManualCaseCoverageSummary.caseCount}`,
+  `  - Missing evidence entries: ${nativeManualCaseCoverageSummary.missingEvidence}`,
+  `  - Missing required evidence/steps/expected/outcome notes: ${nativeManualCaseCoverageSummary.missingRequiredEvidence}/${nativeManualCaseCoverageSummary.missingRequiredSteps}/${nativeManualCaseCoverageSummary.missingExpectedResults}/${nativeManualCaseCoverageSummary.missingRequiredOutcomeNotes}`,
+  `  - Capture commands ready: ${nativeManualCaseCoverageSummary.captureManifestReadyCommandCount}/${nativeManualCaseCoverageSummary.captureCommandCount}`,
+  `  - Missing capture artifacts: ${nativeManualCaseCoverageSummary.captureManifestMissingArtifactCount}`,
+  "- Case coverage rows:",
+  ...nativeManualCaseCoverageAudit.map(
+    (manualCase) =>
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; deliverables=${manualCase.deliverableIds.join(", ")}; prompts=${manualCase.promptChecklistIds.join(", ")}; blockers=${manualCase.blockerCount}; missing=${manualCase.missingEvidenceCount}/${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureManifestReadyCommandCount}/${manualCase.captureCommandCount}; invalidArtifacts=${manualCase.captureManifestInvalidArtifactCount}; next=\`${manualCase.nextCaptureCommand}\``,
+  ),
+  "- Command coverage summary:",
+  `  - Cases: ${nativeManualCommandCoverageSummary.caseCount}`,
+  `  - Preparation commands: ${nativeManualCommandCoverageSummary.preparationCommandCount}`,
+  `  - Capture commands ready: ${nativeManualCommandCoverageSummary.readyCaptureCommandCount}/${nativeManualCommandCoverageSummary.captureCommandCount}`,
+  `  - Not-ready capture commands: ${nativeManualCommandCoverageSummary.notReadyCaptureCommandCount}`,
+  `  - Candidate init/readiness/apply commands: ${nativeManualCommandCoverageSummary.initializationCommandCount}/${nativeManualCommandCoverageSummary.readinessCommandCount}/${nativeManualCommandCoverageSummary.applyCommandCount}`,
+  `  - Finalization commands: ${nativeManualCommandCoverageSummary.finalizationCommandCount}`,
+  `  - Total command references: ${nativeManualCommandCoverageSummary.totalCommandReferenceCount}`,
+  `  - Command matrix complete: ${nativeManualCommandCoverageSummary.commandMatrixComplete}`,
+  "- Command coverage rows:",
+  ...nativeManualCommandCoverageAudit.cases.map(
+    (manualCase) =>
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; next=\`${manualCase.nextCaptureCommand}\`; init=\`${manualCase.initializationCommand}\`; readiness=\`${manualCase.readinessCommand}\`; apply=\`${manualCase.applyCommand}\``,
+  ),
+  "- Result-entry coverage summary:",
+  `  - Status: ${nativeManualResultEntryCoverageSummary.status}`,
+  `  - Cases: ${nativeManualResultEntryCoverageSummary.caseCount}`,
+  `  - Required fields per case: ${nativeManualResultEntryCoverageSummary.requiredFieldCount}`,
+  `  - Total required field references: ${nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences}`,
+  `  - Required evidence/steps/expected/outcome notes: ${nativeManualResultEntryCoverageSummary.requiredEvidencePromptCount}/${nativeManualResultEntryCoverageSummary.requiredStepPromptCount}/${nativeManualResultEntryCoverageSummary.expectedResultPromptCount}/${nativeManualResultEntryCoverageSummary.requiredOutcomeNoteCount}`,
+  `  - Evidence to list: ${nativeManualResultEntryCoverageSummary.evidenceToListCount}`,
+  `  - Queue artifact evidence: ${nativeManualResultEntryCoverageSummary.queueArtifactEvidenceCount}`,
+  `  - Canonical notes files: ${nativeManualResultEntryCoverageSummary.canonicalNotesFileCount}`,
+  `  - Notes review guardrails: ${nativeManualResultEntryCoverageSummary.notesReviewGuardrailCount}`,
+  `  - Completion blocker references: ${nativeManualResultEntryCoverageSummary.completionBlockerReferenceCount}`,
+  `  - Pending skeleton cases: ${nativeManualResultEntryCoverageSummary.pendingSkeletonCaseCount}`,
+  `  - Blocked result-entry cases: ${nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount}`,
+  `  - Default candidate exists: ${nativeManualResultEntryCoverageSummary.defaultCandidateExists}`,
+  `  - Manual cases still required: ${nativeManualResultEntryCoverageSummary.manualCasesStillRequired}`,
+  `  - Result-entry matrix complete: ${nativeManualResultEntryCoverageSummary.resultEntryMatrixComplete}`,
+  "- Result-entry required fields:",
+  `  - ${nativeManualResultEntryCoverageAudit.requiredFieldsToUpdate.join(", ")}`,
+  "- Result-entry summary requirements:",
+  ...nativeManualResultEntryCoverageAudit.summaryRequirements.map((requirement) => `  - ${requirement}`),
+  "- Result-entry coverage rows:",
+  ...nativeManualResultEntryCoverageAudit.cases.map(
+    (manualCase) =>
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; requiredFields=${manualCase.requiredFieldCount}; prompts=${manualCase.requiredEvidencePromptCount}/${manualCase.requiredStepPromptCount}/${manualCase.expectedResultPromptCount}/${manualCase.requiredOutcomeNoteCount}; evidence=${manualCase.evidenceToListCount}; queueArtifacts=${manualCase.queueArtifactEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; notesGuardrails=${manualCase.notesReviewGuardrailCount}; blockers=${manualCase.completionBlockerReferenceCount}; candidate=${manualCase.candidateCheckStatus}`,
+  ),
+  "",
   "- Native manual result entry finalization:",
   `  - Result-entry checklist: \`${nativeManualBlockerSummary.resultEntryFinalization.resultEntryChecklist.command}\``,
   `  - Candidate init: \`${nativeManualBlockerSummary.resultEntryFinalization.candidateInitialization.command}\``,
@@ -28507,6 +28560,7 @@ assert(
     completionAuditMarkdown.includes("## Native Manual Next Action Readiness") &&
     completionAuditMarkdown.includes("## Native Manual Completion Gate Matrix") &&
     completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
+    completionAuditMarkdown.includes("## Native Manual Coverage Matrices") &&
     completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
     completionAuditMarkdown.includes("## Completion Guardrails") &&
@@ -29017,6 +29071,112 @@ assert(
     ),
   ),
   "completion audit markdown summary must expose every native/manual artifact freshness row",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Cases: ${nativeManualCaseCoverageSummary.caseCount}`) &&
+    completionAuditMarkdown.includes(
+      `  - Missing evidence entries: ${nativeManualCaseCoverageSummary.missingEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Missing required evidence/steps/expected/outcome notes: ${nativeManualCaseCoverageSummary.missingRequiredEvidence}/${nativeManualCaseCoverageSummary.missingRequiredSteps}/${nativeManualCaseCoverageSummary.missingExpectedResults}/${nativeManualCaseCoverageSummary.missingRequiredOutcomeNotes}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Capture commands ready: ${nativeManualCaseCoverageSummary.captureManifestReadyCommandCount}/${nativeManualCaseCoverageSummary.captureCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Missing capture artifacts: ${nativeManualCaseCoverageSummary.captureManifestMissingArtifactCount}`,
+    ),
+  "completion audit markdown summary must expose native/manual case coverage summary",
+);
+assert(
+  nativeManualCaseCoverageAudit.every((manualCase) =>
+    completionAuditMarkdown.includes(
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; deliverables=${manualCase.deliverableIds.join(", ")}; prompts=${manualCase.promptChecklistIds.join(", ")}; blockers=${manualCase.blockerCount}; missing=${manualCase.missingEvidenceCount}/${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureManifestReadyCommandCount}/${manualCase.captureCommandCount}; invalidArtifacts=${manualCase.captureManifestInvalidArtifactCount}; next=\`${manualCase.nextCaptureCommand}\``,
+    ),
+  ),
+  "completion audit markdown summary must expose every native/manual case coverage row",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `  - Preparation commands: ${nativeManualCommandCoverageSummary.preparationCommandCount}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `  - Capture commands ready: ${nativeManualCommandCoverageSummary.readyCaptureCommandCount}/${nativeManualCommandCoverageSummary.captureCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Not-ready capture commands: ${nativeManualCommandCoverageSummary.notReadyCaptureCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate init/readiness/apply commands: ${nativeManualCommandCoverageSummary.initializationCommandCount}/${nativeManualCommandCoverageSummary.readinessCommandCount}/${nativeManualCommandCoverageSummary.applyCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization commands: ${nativeManualCommandCoverageSummary.finalizationCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Total command references: ${nativeManualCommandCoverageSummary.totalCommandReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Command matrix complete: ${nativeManualCommandCoverageSummary.commandMatrixComplete}`,
+    ),
+  "completion audit markdown summary must expose native/manual command coverage summary",
+);
+assert(
+  nativeManualCommandCoverageAudit.cases.every((manualCase) =>
+    completionAuditMarkdown.includes(
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; next=\`${manualCase.nextCaptureCommand}\`; init=\`${manualCase.initializationCommand}\`; readiness=\`${manualCase.readinessCommand}\`; apply=\`${manualCase.applyCommand}\``,
+    ),
+  ),
+  "completion audit markdown summary must expose every native/manual command coverage row",
+);
+assert(
+  completionAuditMarkdown.includes(`  - Status: ${nativeManualResultEntryCoverageSummary.status}`) &&
+    completionAuditMarkdown.includes(
+      `  - Required fields per case: ${nativeManualResultEntryCoverageSummary.requiredFieldCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Total required field references: ${nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Required evidence/steps/expected/outcome notes: ${nativeManualResultEntryCoverageSummary.requiredEvidencePromptCount}/${nativeManualResultEntryCoverageSummary.requiredStepPromptCount}/${nativeManualResultEntryCoverageSummary.expectedResultPromptCount}/${nativeManualResultEntryCoverageSummary.requiredOutcomeNoteCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`  - Evidence to list: ${nativeManualResultEntryCoverageSummary.evidenceToListCount}`) &&
+    completionAuditMarkdown.includes(
+      `  - Queue artifact evidence: ${nativeManualResultEntryCoverageSummary.queueArtifactEvidenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Canonical notes files: ${nativeManualResultEntryCoverageSummary.canonicalNotesFileCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Notes review guardrails: ${nativeManualResultEntryCoverageSummary.notesReviewGuardrailCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion blocker references: ${nativeManualResultEntryCoverageSummary.completionBlockerReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Pending skeleton cases: ${nativeManualResultEntryCoverageSummary.pendingSkeletonCaseCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Blocked result-entry cases: ${nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Default candidate exists: ${nativeManualResultEntryCoverageSummary.defaultCandidateExists}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Result-entry matrix complete: ${nativeManualResultEntryCoverageSummary.resultEntryMatrixComplete}`,
+    ),
+  "completion audit markdown summary must expose native/manual result-entry coverage summary",
+);
+assert(
+  completionAuditMarkdown.includes(`  - ${nativeManualResultEntryCoverageAudit.requiredFieldsToUpdate.join(", ")}`) &&
+    nativeManualResultEntryCoverageAudit.summaryRequirements.every((requirement) =>
+      completionAuditMarkdown.includes(`  - ${requirement}`),
+    ) &&
+    nativeManualResultEntryCoverageAudit.cases.every((manualCase) =>
+      completionAuditMarkdown.includes(
+        `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; requiredFields=${manualCase.requiredFieldCount}; prompts=${manualCase.requiredEvidencePromptCount}/${manualCase.requiredStepPromptCount}/${manualCase.expectedResultPromptCount}/${manualCase.requiredOutcomeNoteCount}; evidence=${manualCase.evidenceToListCount}; queueArtifacts=${manualCase.queueArtifactEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; notesGuardrails=${manualCase.notesReviewGuardrailCount}; blockers=${manualCase.completionBlockerReferenceCount}; candidate=${manualCase.candidateCheckStatus}`,
+      ),
+    ),
+  "completion audit markdown summary must expose every native/manual result-entry coverage row",
 );
 assert(
   nativeManualBlockerSummary.missingEvidenceRecoveryInstructions.every(
