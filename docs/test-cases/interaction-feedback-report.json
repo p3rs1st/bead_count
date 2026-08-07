@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T03:06:07.541Z",
+  "generatedAt": "2026-08-07T03:18:32.249Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "182fda3e416d2425c2097f5e0eae6f2f0693f562a839bf753f8ba95d62a4354c"
+      "sha256": "f84dd351c1af2a20e33817e80e86bec97891f1786f30dd490f1b5590baa20421"
     },
     {
       "file": "App.tsx",
-      "sha256": "a604fcb91dbeac76c3bf7537e0f5f737df7d87b2f762fc33b0391a4502cd0788"
+      "sha256": "1281e4f4615fed7b3e90f2ef7999d19fb0120c2c5fa3f6b0b2418044e859fc9b"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1329,
+    "sourceCheckCount": 1340,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 264,
+      "sourceCheckCount": 268,
       "reportEvidence": [
         {
           "reports": [
@@ -453,7 +453,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 317,
+      "sourceCheckCount": 320,
       "reportEvidence": [
         {
           "reports": [
@@ -834,7 +834,7 @@
     {
       "id": "pattern-detail-open",
       "label": "打开图纸明细",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [
@@ -853,7 +853,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 33,
+      "sourceCheckCount": 35,
       "reportEvidence": [
         {
           "reports": [
@@ -943,7 +943,7 @@
     {
       "id": "pattern-rollback",
       "label": "图纸回退",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
