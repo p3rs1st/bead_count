@@ -3498,16 +3498,32 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const nextFilteredInventory = buildFilteredInventorySummary(
+      activeData.inventory,
+      inventoryFilter,
+      lowStockTarget,
+      '',
+      '',
+    );
     setInventorySearch('');
-    notify('库存搜索已清空', '已恢复当前库存列表，库存数量未改变。', 'info');
+    notify('库存搜索已清空', `已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`, 'info');
   };
 
   const clearPatternSearch = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const nextFilteredPatterns = buildFilteredPatternSummary(
+      activeData.patterns,
+      patternFilter,
+      activeInventoryCountMap,
+      '',
+      '',
+      '',
+      '',
+    );
     setPatternSearch('');
-    notify('图纸搜索已清空', '已恢复当前图纸列表，图纸和库存未改变。', 'info');
+    notify('图纸搜索已清空', `已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`, 'info');
   };
 
   const clearAccountSearch = () => {
@@ -3515,7 +3531,7 @@ function AppContent() {
       return;
     }
     setAccountSearch('');
-    notify('账号搜索已清空', '已恢复账号列表，账号数据未改变。', 'info');
+    notify('账号搜索已清空', `已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');
   };
 
   const restoreAccountSearch = () => {
