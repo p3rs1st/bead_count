@@ -578,6 +578,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={() => requestDeletePattern(pattern)}",
     handlerSnippets: [
       "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "notify('图纸删除待确认', `${pattern.name} 已进入删除确认，将删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量；库存未改变，确认前图纸仍保留。`, 'info');",
       "setDeletePatternId(pattern.id);",
       "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;",
       "accessibilityHint={patternDeleteAccessibilityHint}",
@@ -587,6 +588,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern delete confirmation through UI",
+          "pattern delete start notice summarizes removed usage before confirmation",
           "pattern action and delete confirmation dialogs expose stable labels",
         ],
       },
@@ -2082,6 +2084,7 @@ const contracts: FeedbackContract[] = [
           "pattern delete save failure keeps confirmation open and restores pattern list",
           "pattern delete save failure preserves active account data snapshot",
           "pattern delete controls recover after save failure",
+          "pattern delete start notice summarizes removed usage before confirmation",
           "pattern delete cancel works after save failure",
           "pattern delete cancel notice confirms retained pattern and inventory",
           "pattern delete succeeds after save failure retry",

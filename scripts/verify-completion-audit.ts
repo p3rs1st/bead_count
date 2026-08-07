@@ -4207,6 +4207,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list shows forced deduct impact summary",
       "forced pattern rollback restores only the actually deducted inventory",
       "pattern delete confirmation previews removed usage and unchanged inventory",
+      "pattern delete start notice summarizes removed usage before confirmation",
       "pattern delete controls recover after save failure",
       "pattern delete cancel works after save failure",
       "pattern delete cancel notice confirms retained pattern and inventory",
@@ -4348,7 +4349,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 271,
+    sourceCheckCount: 272,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4414,7 +4415,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 337,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 140,
+    checkedItemCount: 141,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4480,7 +4481,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 24 },
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 9 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },

@@ -4187,7 +4187,9 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const patternTotal = totalPatternBeads(pattern);
     setDeletePatternId(pattern.id);
+    notify('图纸删除待确认', `${pattern.name} 已进入删除确认，将删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量；库存未改变，确认前图纸仍保留。`, 'info');
   };
 
   const closeDeletePatternDialog = () => {

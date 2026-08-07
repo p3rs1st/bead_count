@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T18:44:20.968Z",
+  "generatedAt": "2026-08-07T18:55:52.376Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c001891433e482d8fc539aa7d6946a224a9be837689078ef1430d9c9b54feb89"
+      "sha256": "9eb6f2b451d2e91f11505cb5dc1ca07564d4351e230a684c1040ecc926403c0c"
     },
     {
       "file": "App.tsx",
-      "sha256": "78f8b3acb534ac2541ec5d809eaf8858afd062828cc5cf6f32c0eef725034f47"
+      "sha256": "dc5b8a8035e369871e6e6172dbd7b398a5c4d0853c1f24bfcaf586468db9c006"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cb6367838261cbb6de97f7234a8b070a55cbc050ce04ef6926f61fe9fa2bbc2c"
+      "sha256": "e961db48843029dea2271fbfb9cdcdc3b8dc65003e01a5e374e4222f1268a9d7"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84973,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 150,
+      "checkedCount": 151,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 150,
+      "checkedCount": 151,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1979,6 +1979,7 @@
           "pattern list shows forced deduct impact summary",
           "forced pattern rollback restores only the actually deducted inventory",
           "pattern delete confirmation previews removed usage and unchanged inventory",
+          "pattern delete start notice summarizes removed usage before confirmation",
           "pattern delete controls recover after save failure",
           "pattern delete cancel works after save failure",
           "pattern delete cancel notice confirms retained pattern and inventory",
