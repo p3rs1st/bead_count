@@ -2030,7 +2030,7 @@ function AppContent() {
   const dataImportTargetText = `导入目标：${activeAccountName}`;
   const dataImportTargetDetailText = `完整备份会合并到当前账号 ${activeAccountName}，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。`;
   const dataExportChoiceDetailText = `库存 Excel 只导出 ${activeAccountName} 的库存，适合补货核对；完整备份包含该账号库存、图纸记录和图片，用于换机或迁移。`;
-  const dataImportFileDetailText = `请选择由本应用导出的完整备份 ZIP；导入前不会修改数据，库存 Excel 增删记录请从库存页导入。`;
+  const dataImportFileDetailText = `导入前建议先导出当前账号完整备份，方便回退；请选择本应用导出的备份 ZIP，库存 Excel 增删记录请从库存页导入。`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
       label: `${activeData.inventory.length} 色`,

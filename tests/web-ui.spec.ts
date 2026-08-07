@@ -1113,7 +1113,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(exportUsageHint).toContainText("库存 Excel 只导出 主账号 的库存，适合补货核对");
   await expect(exportUsageHint).toContainText("完整备份包含该账号库存、图纸记录和图片，用于换机或迁移");
   const backupImportFileHint = page.getByLabel("完整备份导入文件说明");
-  await expect(backupImportFileHint).toContainText("请选择由本应用导出的完整备份 ZIP");
+  await expect(backupImportFileHint).toContainText("导入前建议先导出当前账号完整备份，方便回退");
+  await expect(backupImportFileHint).toContainText("请选择本应用导出的备份 ZIP");
   await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
@@ -3566,7 +3567,8 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(backupExportUsageHint).toContainText("库存 Excel 只导出 备用账号 的库存，适合补货核对");
   await expect(backupExportUsageHint).toContainText("完整备份包含该账号库存、图纸记录和图片，用于换机或迁移");
   const backupImportFileHint = page.getByLabel("完整备份导入文件说明");
-  await expect(backupImportFileHint).toContainText("请选择由本应用导出的完整备份 ZIP");
+  await expect(backupImportFileHint).toContainText("导入前建议先导出当前账号完整备份，方便回退");
+  await expect(backupImportFileHint).toContainText("请选择本应用导出的备份 ZIP");
   await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
   const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
