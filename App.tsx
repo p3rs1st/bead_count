@@ -2484,14 +2484,42 @@ function AppContent() {
       return;
     }
     closeColorSuggestionMenu();
+    const nextFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === nextFilter)?.label ?? '全部';
+    const nextFilteredInventory = buildFilteredInventorySummary(
+      activeData.inventory,
+      nextFilter,
+      lowStockTarget,
+      normalizedInventoryMardSearch,
+      normalizedInventoryCocoSearch,
+    );
     setInventoryFilter(nextFilter);
+    notify(
+      '库存筛选已切换',
+      `已切到“${nextFilterLabel}”，当前${hasInventorySearch ? `搜索 ${nextFilteredInventory.searchLabel} 下` : ''}显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`,
+      'info',
+    );
   };
   const switchPatternFilter = (nextFilter: PatternFilter) => {
     if (isActionBlockedByBusy()) {
       return;
     }
     closeColorSuggestionMenu();
+    const nextFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === nextFilter)?.label ?? '全部';
+    const nextFilteredPatterns = buildFilteredPatternSummary(
+      activeData.patterns,
+      nextFilter,
+      activeInventoryCountMap,
+      patternSearchTerm,
+      normalizedPatternNameSearch,
+      normalizedPatternMardSearch,
+      normalizedPatternCocoSearch,
+    );
     setPatternFilter(nextFilter);
+    notify(
+      '图纸筛选已切换',
+      `已切到“${nextFilterLabel}”，当前${hasPatternSearch ? `搜索 ${nextFilteredPatterns.searchLabel} 下` : ''}显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`,
+      'info',
+    );
   };
   const resetInventoryListView = () => {
     if (isActionBlockedByBusy()) {

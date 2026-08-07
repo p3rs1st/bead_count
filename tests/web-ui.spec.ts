@@ -1756,6 +1756,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByRole("button", { name: "显示低库存颜色" }).click();
+  await expect(operationNotice(page)).toContainText("库存筛选已切换");
+  await expect(operationNotice(page)).toContainText("已切到“低库存”，当前搜索 F08 下显示 1 色 / 10 个；库存数量未改变。");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：F08 · 1 色 · 10 个");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
@@ -1793,6 +1795,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("B2", { exact: true })).toBeVisible();
   await expect(page.getByText("C5", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
+  await expect(operationNotice(page)).toContainText("库存筛选已切换");
+  await expect(operationNotice(page)).toContainText("已切到“缺货”，当前显示 0 色 / 0 个；库存数量未改变。");
   await expect(inventoryFilterSummary).toContainText("当前筛选：缺货 · 0 色 · 0 个");
   await expect(page.getByLabel("库存空结果提示")).toContainText("当前账号 默认账号 在“缺货”筛选下没有库存。");
   await expect(page.getByLabel("库存空结果提示")).toContainText("可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。");
@@ -4562,6 +4566,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(currentPatternList.getByText("匹配：色号 M C5 / C H07", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
+  await expect(operationNotice(page)).toContainText("图纸筛选已切换");
+  await expect(operationNotice(page)).toContainText("已切到“可开工”，当前搜索 h7 下显示 0 张 / 总用量 0 个；图纸和库存未改变。");
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 搜索：h7 · 0 张 · 总用量 0 个");
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
@@ -4598,6 +4604,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示需补货图纸" }).click();
+  await expect(operationNotice(page)).toContainText("图纸筛选已切换");
+  await expect(operationNotice(page)).toContainText("已切到“需补货”，当前显示 1 张 / 总用量 10 个；图纸和库存未改变。");
   await expect(patternFilterSummary).toContainText("当前筛选：需补货 · 1 张 · 总用量 10 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
@@ -4778,6 +4786,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternActionButton(page, "库存充足图纸", "删除")).toHaveAttribute("aria-label", "库存充足图纸 删除，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "删除")).toContainText("处理中");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已扣减");
+  await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
@@ -4802,17 +4812,19 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternActionButton(page, "库存充足图纸", "重新识别")).toContainText("已扣减");
   await expect(page.getByRole("button", { name: "显示已扣减图纸" })).toContainText("已扣减 1");
   await page.getByRole("button", { name: "显示已扣减图纸" }).click();
+  await expect(operationNotice(page)).toContainText("图纸筛选已切换");
+  await expect(operationNotice(page)).toContainText("已切到“已扣减”，当前显示 1 张 / 总用量 20 个；图纸和库存未改变。");
   await expect(patternFilterSummary).toContainText("当前筛选：已扣减 · 1 张 · 总用量 20 个");
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示全部图纸" }).click();
+  await expect(operationNotice(page)).toContainText("图纸筛选已切换");
+  await expect(operationNotice(page)).toContainText("已切到“全部”，当前显示 2 张 / 总用量 30 个；图纸和库存未改变。");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
-  await expect(operationNotice(page)).toContainText("已扣减");
-  await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆。");
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("可开工 0 张 · 需补货 1 张 · 已扣减 1 张", { exact: true })).toBeVisible();
   await expect(page.getByLabel("图纸账号 当前账号，重新选择")).toHaveAttribute(
