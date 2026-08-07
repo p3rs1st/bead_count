@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T01:01:27.277Z",
+  "generatedAt": "2026-08-07T01:10:47.726Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "4b7f2cba4605eb2e3074f1ec831aefc14941512e02f564e08b1ecccfe9c4167e"
+      "sha256": "5f88088a2b1de9c158e30e8707f3c7c858273111de8c02b1769779f2d1a86018"
     },
     {
       "file": "App.tsx",
-      "sha256": "9a9b1d827381a49d10248e975a93098e81002df175f8ba4f9a82579e101d16bb"
+      "sha256": "22b84cf3900d0aecc7b39a77177869b9e1f25a7986c6f06fc2db1e410a112cf1"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -47,7 +47,7 @@
     "stableDimensions": [
       "inventory grid uses width, minWidth, and aspectRatio",
       "pattern thumbnails use fixed width and height",
-      "buttons and tabs keep explicit minHeight touch targets",
+      "buttons and tabs keep explicit 44px touch target floors",
       "high-frequency inventory buttons and chips expose pressed visual feedback",
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",

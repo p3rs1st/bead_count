@@ -366,8 +366,8 @@ const requiredStyleSnippets = [
   {
     id: "compact-touch-target-floor",
     snippets: [
-      "smallButton: {\n    minHeight: 44",
-      "dangerSmallButton: {\n    minHeight: 44",
+      "smallButton: {\n    minWidth: 44,\n    minHeight: 44",
+      "dangerSmallButton: {\n    minWidth: 44,\n    minHeight: 44",
       "patternActionDialogButton: {\n    minHeight: 44",
     ],
   },
@@ -466,7 +466,7 @@ const report = {
     stableDimensions: [
       "inventory grid uses width, minWidth, and aspectRatio",
       "pattern thumbnails use fixed width and height",
-      "buttons and tabs keep explicit minHeight touch targets",
+      "buttons and tabs keep explicit 44px touch target floors",
       "high-frequency inventory buttons and chips expose pressed visual feedback",
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",

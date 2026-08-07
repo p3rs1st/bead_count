@@ -5226,7 +5226,7 @@ const expectedDesignSystemPalette = {
 const expectedDesignSystemStableDimensions = [
   "inventory grid uses width, minWidth, and aspectRatio",
   "pattern thumbnails use fixed width and height",
-  "buttons and tabs keep explicit minHeight touch targets",
+  "buttons and tabs keep explicit 44px touch target floors",
   "high-frequency inventory buttons and chips expose pressed visual feedback",
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",

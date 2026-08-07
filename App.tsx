@@ -8305,6 +8305,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   smallButton: {
+    minWidth: 44,
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
@@ -8393,6 +8394,7 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   dangerSmallButton: {
+    minWidth: 44,
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
