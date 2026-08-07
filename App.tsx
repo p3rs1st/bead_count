@@ -3548,7 +3548,13 @@ function AppContent() {
       return;
     }
     setAccountSearch('');
-    notify('账号搜索已清空', `已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');
+    notify(
+      '账号搜索已清空',
+      hasAccountSearch
+        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`
+        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`,
+      'info',
+    );
   };
 
   const restoreAccountSearch = () => {

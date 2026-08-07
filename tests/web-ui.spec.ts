@@ -2787,7 +2787,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await accountSearchInput.fill("备用");
   await clearAccountSearchButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已清空");
-  await expect(operationNotice(page)).toContainText("已恢复全部 4 个账号，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已清空“备用”搜索，原先匹配 1 / 4 个账号；已恢复全部 4 个账号，账号数据未改变。");
   await expect(accountSearchInput).toHaveValue("");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(clearAccountSearchButton).toContainText("无内容");

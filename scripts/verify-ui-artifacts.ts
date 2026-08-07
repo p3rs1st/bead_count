@@ -2858,7 +2858,7 @@ const accountSearchMatchCoverage = {
     "const accountEmptyActionText = '可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换或修改账号。';",
     "{accountEmptyTitleText}",
     "{accountEmptyActionText}",
-    "notify('账号搜索已清空', `已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');",
+    "hasAccountSearch\n        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`\n        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`,",
     "style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}\n                            numberOfLines={1}\n                            adjustsFontSizeToFit\n                            minimumFontScale={0.75}",
   ],
   absentSourceChecks: [
