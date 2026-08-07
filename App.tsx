@@ -4536,7 +4536,16 @@ function AppContent() {
       notify('无法删除账号', '至少需要保留一个账号。', 'error');
       return;
     }
+    const account = current.accounts.find((item) => item.id === accountId);
+    if (!account) {
+      notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      return;
+    }
+    const accountData = current.dataByAccount[account.id] ?? emptyAccountData();
+    const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);
+    const deleteImpactText = `将删除 ${accountData.inventory.length} 色库存、${accountSummary.totalBeads} 个拼豆、${accountData.patterns.length} 张图纸和 ${accountSummary.patternSummary.beadTotal} 个图纸用量。`;
     setDeleteAccountId(accountId);
+    notify('账号删除待确认', `${account.name} 已进入删除确认，${deleteImpactText}确认前账号数据未改变。`, 'info');
   };
 
   const confirmDeleteAccount = async () => {

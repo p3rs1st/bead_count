@@ -4021,6 +4021,7 @@ const expectedFeatureEntryEvidence = [
       "account main card label explains global busy state during account save",
       "non-active account delete uses in-app confirmation",
       "account delete confirmation summarizes inventory and pattern impact",
+      "account delete start notice summarizes deletion impact before confirmation",
       "account delete cancel notice confirms retained account data",
       "account delete save failure keeps confirmation open and restores account list",
       "account delete save failure preserves active account data snapshot",
@@ -4410,10 +4411,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 336,
+    sourceCheckCount: 337,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 139,
+    checkedItemCount: 140,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

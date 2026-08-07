@@ -2892,6 +2892,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("备用账号", { exact: true })).toHaveCount(0);
 
   await page.getByLabel("旅行备用 删除").click();
+  await expect(operationNotice(page)).toContainText("账号删除待确认");
+  await expect(operationNotice(page)).toContainText("旅行备用 已进入删除确认，将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。确认前账号数据未改变。");
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await expect(page.getByText("将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。 当前账号仍为 主账号。")).toBeVisible();
@@ -3047,6 +3049,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account main card label explains global busy state during account save",
         "non-active account delete uses in-app confirmation",
         "account delete confirmation summarizes inventory and pattern impact",
+        "account delete start notice summarizes deletion impact before confirmation",
         "account delete cancel closes confirmation without deleting the account",
         "account delete cancel notice confirms retained account data",
         "account delete save failure keeps confirmation open and restores account list",
