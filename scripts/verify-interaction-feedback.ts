@@ -1167,7 +1167,7 @@ const contracts: FeedbackContract[] = [
     requirement: "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
     sourceChecks: [
       { file: "App.tsx", snippet: "const notifyFileSelectionCanceled = (target: string) =>" },
-      { file: "App.tsx", snippet: "notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');" },
+      { file: "App.tsx", snippet: "notify('已取消选择文件', `已取消选择文件，${target}未执行，数据未改变。`, 'info');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('Excel 导入');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('图纸导入');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('完整备份导入');" },

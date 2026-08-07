@@ -1950,7 +1950,7 @@ function AppContent() {
     return true;
   };
   const notifyFileSelectionCanceled = (target: string) => {
-    notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');
+    notify('已取消选择文件', `已取消选择文件，${target}未执行，数据未改变。`, 'info');
   };
 
   useEffect(() => {
