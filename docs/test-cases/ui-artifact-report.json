@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T06:17:39.179Z",
+  "generatedAt": "2026-08-07T06:33:18.943Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c0fa43a81421538e94696e92e1f9544fc9024e6cfb25f2f15266b0a1c0ce23ff"
+      "sha256": "a39e6cb9efb3b1761914fe8face6aa5f494dd8a04e07408d5d222ef06d2d681f"
     },
     {
       "file": "App.tsx",
-      "sha256": "a6adf3c73455b417c77d406dde92ea2c7ff0aa2bb5f76adab7d3f311e3177db1"
+      "sha256": "f8c163c28246b7c1ebe934fcb5b210b046aeaeba97109e40aa420c59c4964749"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e1a903d74769ae39ce609de630bbe57b55be8a57467e362e2d7322083f1958f1"
+      "sha256": "9a7c91f0d1c49cb6c827088876bdf87491a2177474cd835ca3bc48c9b18759ca"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35569,
+      "bytes": 35564,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 29928,
+      "bytes": 29495,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 27018,
+      "bytes": 27038,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127864,
+      "bytes": 127796,
       "width": 1280,
       "height": 900
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 151,
+      "checkedCount": 152,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -347,7 +347,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 151,
+      "checkedCount": 152,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1539,7 +1539,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "inventory search result swatches show the matched MARD or COCO source",
-        "sourceCheckCount": 19,
+        "sourceCheckCount": 21,
         "reportCount": 2
       },
       {
@@ -1628,6 +1628,7 @@
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
           "inventory filter switch closes pending color suggestions",
           "inventory filter summary shows filtered color and bead totals",
+          "inventory search scope hint explains searchable color fields and filter stacking",
           "inventory list search narrows swatches by COCO code",
           "inventory list search combines with stock filters",
           "inventory search result swatches show the matched MARD or COCO source",

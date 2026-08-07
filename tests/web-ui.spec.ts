@@ -1700,6 +1700,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(resetInventoryListViewButton).toHaveAttribute("aria-disabled", "true");
   await expect(resetInventoryListViewButton).toHaveAttribute("aria-label", "库存已显示全部筛选和搜索");
   await expect(resetInventoryListViewButton).toContainText("已全部");
+  await expect(page.getByText("可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；不会修改库存数量。")).toBeVisible();
   await inventorySearchInput.fill("f8");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：F08 · 1 色 · 10 个");
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
@@ -1888,11 +1889,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.waitForTimeout(150);
   const queryCocoForReplenishFill = page.getByRole("textbox", { name: "查询 COCO 色号", exact: true });
   await queryCocoForReplenishFill.click();
-  await expect(page.getByText("coco 色号")).toBeVisible();
+  await expect(page.getByText("coco 色号", { exact: true })).toBeVisible();
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
   await expect(operationNotice(page)).toContainText("补齐后当前账号库存 50 个。");
-  await expect(page.getByText("coco 色号")).toHaveCount(0);
+  await expect(page.getByText("coco 色号", { exact: true })).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +5");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
@@ -2382,11 +2383,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.waitForTimeout(150);
   const queryCocoForPatternShortageFill = page.getByRole("textbox", { name: "查询 COCO 色号", exact: true });
   await queryCocoForPatternShortageFill.click();
-  await expect(page.getByText("coco 色号")).toBeVisible();
+  await expect(page.getByText("coco 色号", { exact: true })).toBeVisible();
   await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入图纸缺口");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 34 个。");
-  await expect(page.getByText("coco 色号")).toHaveCount(0);
+  await expect(page.getByText("coco 色号", { exact: true })).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 34");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +34");
@@ -2476,6 +2477,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
         "inventory filter switch closes pending color suggestions",
         "inventory filter summary shows filtered color and bead totals",
+        "inventory search scope hint explains searchable color fields and filter stacking",
         "inventory list search narrows swatches by COCO code",
         "inventory list search combines with stock filters",
         "inventory search result swatches show the matched MARD or COCO source",

@@ -3351,6 +3351,7 @@ function AppContent() {
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
   const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。';
+  const inventorySearchScopeHintText = '可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；不会修改库存数量。';
   const inventorySearchClearAccessibilityHint = hasInventorySearch ? inputClearAccessibilityHint : '当前没有可清空的库存搜索输入。';
 
   const onBatchApply = async () => {
@@ -5314,6 +5315,11 @@ function AppContent() {
                   </Text>
                 </Pressable>
               </View>
+            ) : null}
+            {activeData.inventory.length ? (
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {inventorySearchScopeHintText}
+              </Text>
             ) : null}
             <View style={styles.summaryActionRow}>
               <Text

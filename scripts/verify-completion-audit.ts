@@ -3798,7 +3798,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "inventory search result swatches explain whether the match came from the MARD or COCO code",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "inventory search result swatches show the matched MARD or COCO source",
-    sourceCheckCount: 19,
+    sourceCheckCount: 21,
     reportCount: 2,
   },
   {
@@ -3876,6 +3876,7 @@ const expectedFeatureEntryEvidence = [
       "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
       "inventory filter switch closes pending color suggestions",
       "inventory filter summary shows filtered color and bead totals",
+      "inventory search scope hint explains searchable color fields and filter stacking",
       "inventory list search narrows swatches by COCO code",
       "inventory list search combines with stock filters",
       "inventory search result swatches show the matched MARD or COCO source",
