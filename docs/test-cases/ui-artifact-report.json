@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T16:13:25.203Z",
+  "generatedAt": "2026-08-07T16:36:16.815Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7b0d983d5358887f6fbc04dda3e14de61c357034fb2e913ab48b7d9fe30741c7"
+      "sha256": "fffd3035bf9b2edb62220c266d3dd0eed165a713ccc3e8a40faa3eb69f3b62b3"
     },
     {
       "file": "App.tsx",
-      "sha256": "ba7bda620333cf38b778957130d918fd0d11fded2afe0d727dae104d0effdd98"
+      "sha256": "0f3c33eceae9d3e26ea94c8aa9ebd95818d2a6f71097aa75eb632180ef4ea992"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bace08c39e31b1df566df97b16d78f97fb93c226c559622e31c212241f634b98"
+      "sha256": "a66bcd83b86073d442e3c6cdc1479f1318b9c08684ed0af041a29ec005b290de"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33762,
+      "bytes": 33052,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38162,
+      "bytes": 38164,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127864,
+      "bytes": 127796,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 458430,
+      "bytes": 454193,
       "width": 1081,
       "height": 1999
     },
@@ -217,7 +217,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 69,
+      "checkedCount": 70,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -357,7 +357,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 69,
+      "checkedCount": 70,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -715,6 +715,7 @@
           "account delete save failure preserves active account data snapshot",
           "account delete controls recover after save failure",
           "account delete cancel works after save failure",
+          "account delete cancel notice confirms retained account data",
           "account delete succeeds after save failure retry"
         ]
       },
@@ -1777,6 +1778,7 @@
           "account main card label explains global busy state during account save",
           "non-active account delete uses in-app confirmation",
           "account delete confirmation summarizes inventory and pattern impact",
+          "account delete cancel notice confirms retained account data",
           "account delete save failure keeps confirmation open and restores account list",
           "account delete save failure preserves active account data snapshot",
           "account delete controls recover after save failure",

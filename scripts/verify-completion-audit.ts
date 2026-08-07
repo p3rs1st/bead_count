@@ -3120,6 +3120,7 @@ const expectedCompletionNoticeEvidence = [
       "account delete save failure preserves active account data snapshot",
       "account delete controls recover after save failure",
       "account delete cancel works after save failure",
+      "account delete cancel notice confirms retained account data",
       "account delete succeeds after save failure retry",
     ],
     reportCount: 2,
@@ -4015,6 +4016,7 @@ const expectedFeatureEntryEvidence = [
       "account main card label explains global busy state during account save",
       "non-active account delete uses in-app confirmation",
       "account delete confirmation summarizes inventory and pattern impact",
+      "account delete cancel notice confirms retained account data",
       "account delete save failure keeps confirmation open and restores account list",
       "account delete save failure preserves active account data snapshot",
       "account delete controls recover after save failure",
@@ -4399,7 +4401,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 327,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 130,
+    checkedItemCount: 131,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

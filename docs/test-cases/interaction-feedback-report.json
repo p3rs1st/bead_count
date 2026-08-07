@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T16:13:26.951Z",
+  "generatedAt": "2026-08-07T16:36:18.588Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "85b13f7cb976c5c96cbde988912e873ac4ef4020190d039660a22598a3941b63"
+      "sha256": "ae9d3b5ef32214bd1f735c7f12b31270d2485463d518c1673433c26d21bc6ee8"
     },
     {
       "file": "App.tsx",
-      "sha256": "ba7bda620333cf38b778957130d918fd0d11fded2afe0d727dae104d0effdd98"
+      "sha256": "0f3c33eceae9d3e26ea94c8aa9ebd95818d2a6f71097aa75eb632180ef4ea992"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bace08c39e31b1df566df97b16d78f97fb93c226c559622e31c212241f634b98"
+      "sha256": "a66bcd83b86073d442e3c6cdc1479f1318b9c08684ed0af041a29ec005b290de"
     }
   ],
   "summary": {
@@ -28,7 +28,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1354,
     "reportReferenceCount": 104,
-    "checkedItemCount": 439
+    "checkedItemCount": 440
   },
   "contracts": [
     {
@@ -608,6 +608,7 @@
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete cancel works after save failure",
+            "account delete cancel notice confirms retained account data",
             "account delete succeeds after save failure retry",
             "account delete shows busy state while local persistence is pending",
             "account delete confirm button is disabled while local persistence is pending",

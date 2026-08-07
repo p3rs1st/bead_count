@@ -4557,7 +4557,11 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const accountName = deleteAccountTarget?.name;
     setDeleteAccountId(null);
+    if (accountName) {
+      notify('账号删除已取消', `${accountName} 已保留，账号数据未改变。`, 'info');
+    }
   };
 
   if (!state) {

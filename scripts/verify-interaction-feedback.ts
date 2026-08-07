@@ -1088,7 +1088,7 @@ const contracts: FeedbackContract[] = [
       },
       {
         file: "App.tsx",
-        snippet: "const closeDeleteAccountDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setDeleteAccountId(null);\n  };",
+        snippet: "const closeDeleteAccountDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    const accountName = deleteAccountTarget?.name;\n    setDeleteAccountId(null);\n    if (accountName) {\n      notify('账号删除已取消', `${accountName} 已保留，账号数据未改变。`, 'info');\n    }\n  };",
       },
     ],
     reportEvidence: [
@@ -2148,6 +2148,7 @@ const contracts: FeedbackContract[] = [
           "account delete save failure keeps confirmation open and restores account list",
           "account delete save failure preserves active account data snapshot",
           "account delete cancel works after save failure",
+          "account delete cancel notice confirms retained account data",
           "account delete succeeds after save failure retry",
           "account delete shows busy state while local persistence is pending",
           "account delete confirm button is disabled while local persistence is pending",
