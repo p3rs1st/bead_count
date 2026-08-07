@@ -3408,7 +3408,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 48,
+    sourceCheckCount: 50,
   },
   {
     id: "pattern-import",
@@ -4261,6 +4261,7 @@ const expectedFeatureEntryEvidence = [
       "web file picker opens from the Excel import button",
       "Excel import button exposes an explicit inventory-delta action label",
       "Excel import format hint explains required columns and signed quantities",
+      "Excel import target hint explains active-account inventory isolation",
       "Excel import save failure restores inventory and clears busy state",
       "Excel import button recovers after save failure",
       "Excel import succeeds after save failure retry",

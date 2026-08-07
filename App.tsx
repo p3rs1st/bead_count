@@ -2032,6 +2032,7 @@ function AppContent() {
   const dataExportChoiceDetailText = `库存 Excel 只导出 ${activeAccountName} 的库存，适合补货核对；完整备份包含该账号库存、图纸记录和图片，用于换机或迁移。`;
   const dataImportFileDetailText = `导入前建议先导出当前账号完整备份，方便回退；请选择本应用导出的备份 ZIP，库存 Excel 增删记录请从库存页导入。`;
   const dataImportResultDetailText = '导入完成会提示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。';
+  const excelImportTargetHintText = `Excel 增删记录只会应用到当前账号 ${activeAccountName} 的库存；不会影响其它账号或图纸记录。`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
       label: `${activeData.inventory.length} 色`,
@@ -5124,6 +5125,9 @@ function AppContent() {
               minimumFontScale={0.75}
             >
               Excel 列：mard / coco / 数量；正数增加库存，负数扣减库存。
+            </Text>
+            <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+              {excelImportTargetHintText}
             </Text>
 
             {activeData.inventory.length ? (
