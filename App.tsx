@@ -2790,6 +2790,7 @@ function AppContent() {
   const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const patternNameInputAccessibilityHint = '输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。';
+  const patternSearchInputAccessibilityHint = '按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸或库存。';
   const patternNameClearAccessibilityHint = hasPatternNameInput ? inputClearAccessibilityHint : '当前没有可清空的图纸名称输入。';
   const patternSearchClearAccessibilityHint = hasPatternSearch ? inputClearAccessibilityHint : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
@@ -2862,6 +2863,7 @@ function AppContent() {
   const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
+  const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';
   const accountSearchClearAccessibilityHint = hasAccountSearch ? inputClearAccessibilityHint : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
@@ -3316,6 +3318,7 @@ function AppContent() {
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
+  const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。';
   const inventorySearchClearAccessibilityHint = hasInventorySearch ? inputClearAccessibilityHint : '当前没有可清空的库存搜索输入。';
 
   const onBatchApply = async () => {
@@ -5247,6 +5250,7 @@ function AppContent() {
                   editable={!isBusy}
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索库存色号"
+                  accessibilityHint={inventorySearchInputAccessibilityHint}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="characters"
                   autoCorrect={false}
@@ -5582,6 +5586,7 @@ function AppContent() {
                   editable={!isBusy}
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索图纸或色号"
+                  accessibilityHint={patternSearchInputAccessibilityHint}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -6221,6 +6226,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="搜索账号、库存或图纸"
+                accessibilityHint={accountSearchInputAccessibilityHint}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}

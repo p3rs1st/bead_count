@@ -113,6 +113,9 @@ const expectedPlaceholderColor = "#7A8794";
 const expectedInventoryEditInputHint = "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。";
 const expectedColorQueryInputHint = "输入内容只会查询当前库存和图纸需求，不会修改库存数量。";
 const expectedPatternNameInputHint = "输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。";
+const expectedInventorySearchInputHint = "按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。";
+const expectedPatternSearchInputHint = "按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸或库存。";
+const expectedAccountSearchInputHint = "按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。";
 const expectedAccountNameInputHint = "输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。";
 const expectedRenameInputHint = "输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。";
 
@@ -352,11 +355,26 @@ for (const label of expectedNameInputLabels) {
   assert(nameInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus for quick replacement`);
 }
 assert(appSource.includes(`const patternNameInputAccessibilityHint = '${expectedPatternNameInputHint}';`), "pattern name input must keep a deferred-create hint");
+assert(appSource.includes(`const inventorySearchInputAccessibilityHint = '${expectedInventorySearchInputHint}';`), "inventory search input must keep a filter-only hint");
+assert(appSource.includes(`const patternSearchInputAccessibilityHint = '${expectedPatternSearchInputHint}';`), "pattern search input must keep a filter-only hint");
+assert(appSource.includes(`const accountSearchInputAccessibilityHint = '${expectedAccountSearchInputHint}';`), "account search input must keep a filter-only hint");
 assert(appSource.includes(`const accountNameInputAccessibilityHint = '${expectedAccountNameInputHint}';`), "new account name input must keep a deferred-create hint");
 assert(appSource.includes(`const renameInputAccessibilityHint = '${expectedRenameInputHint}';`), "rename account input must keep a deferred-save hint");
 assert(
   findTextInputBlockByLabel("图纸名称").block.includes("accessibilityHint={patternNameInputAccessibilityHint}"),
   "pattern name input must expose its deferred-create hint",
+);
+assert(
+  findTextInputBlockByLabel("搜索库存色号").block.includes("accessibilityHint={inventorySearchInputAccessibilityHint}"),
+  "inventory search input must expose its filter-only hint",
+);
+assert(
+  findTextInputBlockByLabel("搜索图纸或色号").block.includes("accessibilityHint={patternSearchInputAccessibilityHint}"),
+  "pattern search input must expose its filter-only hint",
+);
+assert(
+  findTextInputBlockByLabel("搜索账号、库存或图纸").block.includes("accessibilityHint={accountSearchInputAccessibilityHint}"),
+  "account search input must expose its filter-only hint",
 );
 assert(
   findTextInputBlockByLabel("新账号名称").block.includes("accessibilityHint={accountNameInputAccessibilityHint}"),
