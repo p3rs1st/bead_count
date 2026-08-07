@@ -2197,6 +2197,16 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
+  await batchCodesInput(page).fill("F2 C02 2");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 47");
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await page.getByLabel("补齐查询颜色").click();
+  await expect(operationNotice(page)).toContainText("已填入查询颜色");
+  await expect(operationNotice(page)).toContainText("已替换原有批量输入：1 种草稿，原本会使库存总数 45 → 47（+2）。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.evaluate(() => {

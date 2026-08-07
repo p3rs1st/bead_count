@@ -3430,7 +3430,11 @@ function AppContent() {
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
-  const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';
+  const batchReplacementNoticeText = hasBatchInput
+    ? batchPreview.count
+      ? `已替换原有批量输入：${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。`
+      : '已替换原有批量输入。'
+    : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';

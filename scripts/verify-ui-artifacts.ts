@@ -1464,7 +1464,7 @@ const busyProtectedActionCoverage = [
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
       "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');",
       "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');",
-      "const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';",
+      "const batchReplacementNoticeText = hasBatchInput\n    ? batchPreview.count\n      ? `已替换原有批量输入：${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。`\n      : '已替换原有批量输入。'\n    : '';",
       "const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;",
       "const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';",
       "closeColorSuggestionMenu();\n    setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);",

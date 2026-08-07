@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T22:11:32.576Z",
+  "generatedAt": "2026-08-07T22:28:50.839Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0bfd08e01707d33121ca9873f1d9b596225a0e7fa6147892446e9895586a2979"
+      "sha256": "f32331932e740d19788a14d22882fb84ebbae40cb8d21fca1fcdb647f863e3fa"
     },
     {
       "file": "App.tsx",
-      "sha256": "1e5052f1d0547807bc2cdb92bbe18efb91128bd926c2cd7f431c3ceb2ca72c05"
+      "sha256": "135cc026641d85ca4cdf3fe3ce89f3290a2f8e577ea8b01fd8ed4fce3f85bd73"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2dea7de5f76a9ad2cc342e715294145dd7d452a86c7ada85e9331b1bf82dc4a3"
+      "sha256": "8f1b79d066a7a505e8a31833884d57059f3c395d54588d0cf96b96510ec17bbe"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1432,
+    "sourceCheckCount": 1433,
     "reportReferenceCount": 104,
     "checkedItemCount": 460
   },
@@ -195,7 +195,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 190,
+      "sourceCheckCount": 191,
       "reportEvidence": [
         {
           "reports": [
