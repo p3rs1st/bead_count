@@ -7598,7 +7598,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   dropdownInput: {
-    minHeight: 42,
+    minHeight: 44,
     marginTop: 10,
     borderWidth: 1,
     borderColor: '#D5DBE3',
@@ -7720,7 +7720,7 @@ const styles = StyleSheet.create({
   },
   lowStockTargetInput: {
     width: 96,
-    minHeight: 40,
+    minHeight: 44,
     borderWidth: 1,
     borderColor: '#D5DBE3',
     borderRadius: 8,
@@ -8578,7 +8578,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EAF3FF',
   },
   accountMain: {
-    minHeight: 42,
+    minHeight: 44,
     justifyContent: 'center',
   },
   accountMainPressed: {
@@ -8676,7 +8676,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   imageHintButton: {
-    minHeight: 34,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
     borderTopWidth: 1,
