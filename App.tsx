@@ -5458,6 +5458,30 @@ function AppContent() {
                 <Text style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {inventoryEmptyActionText}
                 </Text>
+                {activeData.inventory.length && hasCustomInventoryListView ? (
+                  <Pressable
+                    style={({ pressed }) => [
+                      styles.emptyStateActionButton,
+                      pressed && !isInventoryListViewResetDisabled && styles.compactSecondaryButtonPressed,
+                      isInventoryListViewResetDisabled && styles.disabledButton,
+                    ]}
+                    disabled={isInventoryListViewResetDisabled}
+                    accessibilityRole="button"
+                    accessibilityLabel={inventoryListViewResetAccessibilityLabel}
+                    accessibilityHint={inventoryListViewResetAccessibilityHint}
+                    accessibilityState={{ disabled: isInventoryListViewResetDisabled, busy: isBusy }}
+                    onPress={resetInventoryListView}
+                  >
+                    <Text
+                      style={[styles.emptyStateActionButtonText, isInventoryListViewResetDisabled && styles.disabledButtonText]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
+                      {inventoryListViewResetActionText}
+                    </Text>
+                  </Pressable>
+                ) : null}
               </View>
             )}
           </View>
@@ -6070,6 +6094,30 @@ function AppContent() {
                 <Text style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {patternEmptyActionText}
                 </Text>
+                {activeData.patterns.length && hasCustomPatternListView ? (
+                  <Pressable
+                    style={({ pressed }) => [
+                      styles.emptyStateActionButton,
+                      pressed && !isPatternListViewResetDisabled && styles.compactSecondaryButtonPressed,
+                      isPatternListViewResetDisabled && styles.disabledButton,
+                    ]}
+                    disabled={isPatternListViewResetDisabled}
+                    accessibilityRole="button"
+                    accessibilityLabel={patternListViewResetAccessibilityLabel}
+                    accessibilityHint={patternListViewResetAccessibilityHint}
+                    accessibilityState={{ disabled: isPatternListViewResetDisabled, busy: isBusy }}
+                    onPress={resetPatternListView}
+                  >
+                    <Text
+                      style={[styles.emptyStateActionButtonText, isPatternListViewResetDisabled && styles.disabledButtonText]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
+                      {patternListViewResetActionText}
+                    </Text>
+                  </Pressable>
+                ) : null}
               </View>
             )}
           </View>
@@ -6678,6 +6726,28 @@ function AppContent() {
                 <Text style={styles.emptyActionText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {accountEmptyActionText}
                 </Text>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.emptyStateActionButton,
+                    pressed && !isAccountSearchRestoreDisabled && styles.compactSecondaryButtonPressed,
+                    isAccountSearchRestoreDisabled && styles.disabledButton,
+                  ]}
+                  disabled={isAccountSearchRestoreDisabled}
+                  accessibilityRole="button"
+                  accessibilityLabel={accountSearchRestoreAccessibilityLabel}
+                  accessibilityHint={accountSearchRestoreAccessibilityHint}
+                  accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}
+                  onPress={restoreAccountSearch}
+                >
+                  <Text
+                    style={[styles.emptyStateActionButtonText, isAccountSearchRestoreDisabled && styles.disabledButtonText]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {accountSearchRestoreActionText}
+                  </Text>
+                </Pressable>
               </View>
             )}
             <View style={styles.row}>
@@ -8311,6 +8381,23 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 17,
+  },
+  emptyStateActionButton: {
+    minHeight: 44,
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B9C2CC',
+    backgroundColor: '#F8FAFC',
+    paddingHorizontal: 12,
+    marginTop: 4,
+  },
+  emptyStateActionButtonText: {
+    color: '#234B63',
+    fontSize: 13,
+    fontWeight: '800',
   },
   patternCard: {
     flexDirection: 'row',

@@ -1073,15 +1073,15 @@ const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/invalid-pattern.txt", bytes: 12 },
 ] as const;
 const expectedInteractiveAccessibilityCounts = {
-  Pressable: 71,
+  Pressable: 74,
   TextInput: 12,
   Image: 2,
   ActivityIndicator: 2,
   progressbar: 2,
 } as const;
 const expectedInteractiveAccessibilityMatrix = {
-  checkedElementCount: 89,
-  checkedDisabledPressableCount: 70,
+  checkedElementCount: 92,
+  checkedDisabledPressableCount: 73,
   checkedEnabledPressableExceptionCount: 1,
   checkedModalCount: 6,
   checkedLiveRegionCount: 6,
@@ -1131,7 +1131,7 @@ const expectedInteractiveAccessibilityKeyboardTapPersistence = {
   dragDismissContainers: ["main editable content", "pattern detail content"],
 } as const;
 const expectedDisabledStateConsistencyBreakdown = {
-  complex: 48,
+  complex: 51,
   busyOnly: 21,
   dynamicTextColorExceptions: 1,
 } as const;
@@ -5208,21 +5208,21 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
   limitation: string;
 };
 const expectedDesignSystemRadius = {
-  count: 40,
+  count: 41,
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 91,
+  count: 92,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,
 } as const;
 const expectedDesignSystemPalette = {
-  uniqueHexColors: 64,
+  uniqueHexColors: 66,
   familyCounts: {
-    neutral: 30,
+    neutral: 31,
     green: 6,
-    blue: 16,
+    blue: 17,
     red: 3,
     amber: 7,
     mixed: 2,

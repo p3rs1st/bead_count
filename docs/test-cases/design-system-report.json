@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-08-07T04:44:20.286Z",
+  "generatedAt": "2026-08-07T05:01:33.833Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "37f142c5426df5dd17bfb8bfd722bf7ef9a216475f2cbdd531c209fa5d76c0f4"
+      "sha256": "b69f603ff4ecd8b130cf66657edc79a9b4fdd1a43dfb8efc4370388e226fd4e5"
     },
     {
       "file": "App.tsx",
-      "sha256": "a4ea5c87f09ae272f8741e6efe76f7bda9e4bb8a3baa66f460a18441fafb814a"
+      "sha256": "5ce89b30b51ccd552f57fe7b204c90ab46321c36e618f9cde45539c91ff25562"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f12a5ec41c12ff0978e1cbd1b6dd6b5372474e86aabca0b6215bc2c2f5778328"
+      "sha256": "a3cf37851cfaaf4010f8adcdde7813f44a6ab9d29f295b272d611f87bcae61a8"
     }
   ],
   "checks": {
     "radius": {
-      "count": 40,
+      "count": 41,
       "max": 8
     },
     "typography": {
-      "count": 91,
+      "count": 92,
       "max": 28,
       "viewportScaledFontSize": false,
       "letterSpacingUsed": false
     },
     "palette": {
-      "uniqueHexColors": 64,
+      "uniqueHexColors": 66,
       "familyCounts": {
-        "blue": 16,
-        "neutral": 30,
+        "blue": 17,
+        "neutral": 31,
         "green": 6,
         "red": 3,
         "amber": 7,

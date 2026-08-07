@@ -72,21 +72,21 @@ const numericValues = (property: string) =>
 const borderRadii = numericValues("borderRadius");
 const fontSizes = numericValues("fontSize");
 const expectedRadius = {
-  count: 40,
+  count: 41,
   max: 8,
 } as const;
 const expectedTypography = {
-  count: 91,
+  count: 92,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,
 } as const;
 const expectedPalette = {
-  uniqueHexColors: 64,
+  uniqueHexColors: 66,
   familyCounts: {
-    neutral: 30,
+    neutral: 31,
     green: 6,
-    blue: 16,
+    blue: 17,
     red: 3,
     amber: 7,
     mixed: 2,
