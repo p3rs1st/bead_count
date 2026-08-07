@@ -3320,6 +3320,7 @@ function AppContent() {
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
+  const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
   const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';
   const singleApplyAccessibilityHint = hasSingleEditInput
@@ -3522,7 +3523,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
     setBatchDelta('');
-    notify('已填入查询颜色', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。补齐后当前账号库存 ${totalBeads + queryReplenishAmount} 个。`), 'info');
+    notify('已填入查询颜色', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + queryReplenishAmount} 个。`), 'info');
   };
 
   const fillQueryPatternDemandToBatch = () => {
@@ -3541,7 +3542,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${combinedMissing}`);
     setBatchDelta('');
-    notify('已填入图纸缺口', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。补齐后当前账号库存 ${totalBeads + combinedMissing} 个。`), 'info');
+    notify('已填入图纸缺口', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + combinedMissing} 个。`), 'info');
   };
 
   const clearQueryColor = () => {

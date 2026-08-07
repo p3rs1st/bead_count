@@ -1896,7 +1896,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("coco 色号", { exact: true })).toBeVisible();
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
-  await expect(operationNotice(page)).toContainText("补齐后当前账号库存 50 个。");
+  await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
+  await expect(operationNotice(page)).toContainText("批量应用后当前账号库存 50 个。");
   await expect(page.getByText("coco 色号", { exact: true })).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +5");
@@ -2141,7 +2142,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 3 个。");
-  await expect(operationNotice(page)).toContainText("补齐后当前账号库存 48 个。");
+  await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
+  await expect(operationNotice(page)).toContainText("批量应用后当前账号库存 48 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
@@ -2391,6 +2393,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入图纸缺口");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 34 个。");
+  await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(page.getByText("coco 色号", { exact: true })).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 34");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -4848,7 +4851,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入图纸缺口");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 4 个。");
-  await expect(operationNotice(page)).toContainText("补齐后当前账号库存 80 个。");
+  await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
+  await expect(operationNotice(page)).toContainText("批量应用后当前账号库存 80 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +4");

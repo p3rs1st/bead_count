@@ -4361,7 +4361,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 167,
+    sourceCheckCount: 170,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
