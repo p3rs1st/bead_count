@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T10:19:33.040Z",
+  "generatedAt": "2026-08-07T10:33:00.539Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "efa9875fbb96bf3ca20e03ac7261167405306072efa46caac3f4d34a8268e44d"
+      "sha256": "228666c0c34725c00c1004aa83ba7bb2906390d77d8031eea2e757430be4c12b"
     },
     {
       "file": "App.tsx",
-      "sha256": "f9022b4223af83c53e8935c6992204a7251c538e22874d120bedc5c7c0a6157c"
+      "sha256": "7a9a895a857675eb4915a42a5c06313059a29700404e0c5d5abe16aacfb88a58"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e9313d25539a569dde0c72359169cfcd59b5023ce1e2df9034e1dbf0624dc5be"
+      "sha256": "904f2709e10061e2cbfea12b24d697c815e10ad384d3bf2229a48de4c0376862"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32807,
+      "bytes": 33661,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 35222,
+      "bytes": 36083,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38164,
+      "bytes": 38162,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127796,
+      "bytes": 127864,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 67248,
+      "bytes": 70307,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81802,
+      "bytes": 85062,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84973,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -1640,7 +1640,7 @@
           "inventory filter and search restore notice confirms inventory is unchanged",
           "batch palette shortcut clears stale shared amount",
           "batch palette shortcut closes pending color suggestions",
-          "batch palette shortcut notice summarizes inserted rows",
+          "batch palette shortcut notice summarizes inserted rows without changing inventory",
           "batch palette shortcut notice explains existing batch input replacement",
           "batch reset notice confirms cleared rows, amount, and unchanged inventory",
           "batch reset closes pending color suggestions",

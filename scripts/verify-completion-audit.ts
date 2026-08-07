@@ -3888,7 +3888,7 @@ const expectedFeatureEntryEvidence = [
       "inventory filter and search restore notice confirms inventory is unchanged",
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut closes pending color suggestions",
-      "batch palette shortcut notice summarizes inserted rows",
+      "batch palette shortcut notice summarizes inserted rows without changing inventory",
       "batch palette shortcut notice explains existing batch input replacement",
       "batch reset notice confirms cleared rows, amount, and unchanged inventory",
       "batch reset closes pending color suggestions",

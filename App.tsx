@@ -2003,7 +2003,7 @@ function AppContent() {
   const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment
     ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'
     : '当前没有需要填入批量输入的补货数量。';
-  const batchInputOnlyAccessibilityHint = '只会把数量填入批量输入，不会立即修改库存；检查后点批量应用保存。';
+  const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，不会立即修改库存；检查后点批量应用保存。';
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
@@ -3469,7 +3469,7 @@ function AppContent() {
       closeColorSuggestionMenu();
       setBatchCodes(batchCodes);
       setBatchDelta('');
-      notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`), 'info');
+      notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空，仅更新批量输入，库存数量未改变。`), 'info');
     });
   };
 
