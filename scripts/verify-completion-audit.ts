@@ -3470,7 +3470,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 348,
+    sourceCheckCount: 349,
   },
   {
     id: "account-mutating-actions",
@@ -4134,6 +4134,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail summary shows inventory total after filling shortage",
       "pattern detail shortage action fills batch replenishment input",
       "pattern detail rows can fill inventory edit inputs",
+      "pattern detail open notice confirms stock status and unchanged inventory",
       "pattern detail close notice confirms pattern and inventory are unchanged",
       "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
       "pattern zoom close notice confirms pattern and inventory are unchanged",
@@ -4352,7 +4353,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 274,
+    sourceCheckCount: 275,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4415,10 +4416,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 340,
+    sourceCheckCount: 343,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 144,
+    checkedItemCount: 145,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4478,7 +4479,7 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 4,
   },
-  { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 37, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 24 },

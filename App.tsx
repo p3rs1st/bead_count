@@ -4098,16 +4098,17 @@ function AppContent() {
       notify('无法查看图纸', patternUnavailableReason(pattern), 'error');
       return;
     }
-    const previousNotice = notice;
-    const opened = await runBusy('准备明细', async () => {
+    await runBusy('准备明细', async () => {
       const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);
       setSelectedPatternDetailData(detailData);
       setSelectedPattern(pattern);
       resetPatternDetailWindow();
+      notify(
+        '图纸明细已打开',
+        `${pattern.name} 已进入明细查看，共 ${detailData.colorCount} 色 / ${detailData.total} 个${detailData.shortageCount ? `，当前缺 ${detailData.shortageCount} 色 / ${detailData.missingTotal} 个` : '，当前库存充足'}；图纸和库存未改变。`,
+        'info',
+      );
     });
-    if (opened && previousNotice) {
-      setNotice(previousNotice);
-    }
   };
 
   const closeSelectedPattern = () => {

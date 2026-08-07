@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T19:54:36.514Z",
+  "generatedAt": "2026-08-07T20:28:49.783Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "86050cdc08fdb06fc22b5619a396e18686dc2ead0189efffec0baa430e921cf8"
+      "sha256": "3dc60aef35b0af6f0065928a5385436b573382011f999e506e51d3a8d8472267"
     },
     {
       "file": "App.tsx",
-      "sha256": "e513c65934d829281176d42dec9139a11e9b7f416156821cf7e73850848dc2af"
+      "sha256": "a544b221e6bf30460a730fc132800b939553fb6e274f40ad7ed97e7df3e8f292"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9ff60d2b81ab2c3b5a57d63c67b51cbcc397ef0c296dc63ba7732bec9ed00ffd"
+      "sha256": "49c2a41eb1a1e10970ee206513a9863e7b9a9372de82230db11df916f49a7fff"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1383,
+    "sourceCheckCount": 1388,
     "reportReferenceCount": 104,
-    "checkedItemCount": 458
+    "checkedItemCount": 460
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 274,
+      "sourceCheckCount": 275,
       "reportEvidence": [
         {
           "reports": [
@@ -454,7 +454,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 340,
+      "sourceCheckCount": 343,
       "reportEvidence": [
         {
           "reports": [
@@ -527,6 +527,7 @@
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern zoom button is disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
+            "pattern detail open notice confirms stock status and unchanged inventory",
             "pattern detail close notice confirms pattern and inventory are unchanged",
             "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
             "pattern zoom close notice confirms pattern and inventory are unchanged",
@@ -852,7 +853,7 @@
     {
       "id": "pattern-detail-open",
       "label": "打开图纸明细",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
@@ -862,7 +863,8 @@
           "checkedItems": [
             "pattern detail action entry through UI",
             "pattern detail modal exposes a stable label",
-            "pattern detail rows show current stock and shortage"
+            "pattern detail rows show current stock and shortage",
+            "pattern detail open notice confirms stock status and unchanged inventory"
           ],
           "reportCount": 2
         }

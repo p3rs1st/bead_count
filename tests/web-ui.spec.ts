@@ -1074,6 +1074,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await page.getByText("明细", { exact: true }).click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸明细已打开");
+  await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入明细查看，共 2 色 / 20 个，当前缺 1 色 / 8 个；图纸和库存未改变。");
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
   await page.getByLabel("优先级测试图纸 打开全屏").click();
@@ -1271,6 +1273,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "query result shows related pattern demand",
         "query result shows selected color pattern demand and sufficiency",
         "pattern list and detail modal",
+        "pattern detail open notice confirms stock status and unchanged inventory",
         "pattern import flow hint explains background recognition and completion feedback",
         "pattern full-screen zoom modal",
         "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
@@ -3384,17 +3387,21 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   expect(recognizedColorCount).toBeGreaterThan(0);
   expect(recognizedColorCount).toBeLessThanOrEqual(realWebpPatternMetadata.expectedSummaryFromSourcePage.colorCount);
   await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
-  await page.getByLabel("真实猫咪图纸 明细").click();
-  await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
-  const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
-  const recognizedBeadTotal = Number(realPatternDetailSummaryText.match(/(\d+) 色 \/ (\d+) 个/)?.[2] ?? 0);
-  expect(recognizedBeadTotal).toBeGreaterThan(0);
   const importedPatternSnapshot = (await snapshotActiveAccountData(page)).patterns.find(
     (pattern) => pattern.name === "真实猫咪图纸",
   );
-  expect(importedPatternSnapshot?.beadTotal).toBe(recognizedBeadTotal);
+  const recognizedBeadTotal = importedPatternSnapshot?.beadTotal ?? 0;
+  expect(recognizedBeadTotal).toBeGreaterThan(0);
   await expect(operationNotice(page)).toContainText("识别方式：按格取色");
   await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+  await page.getByLabel("真实猫咪图纸 明细").click();
+  await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
+  const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
+  expect(Number(realPatternDetailSummaryText.match(/(\d+) 色 \/ (\d+) 个/)?.[2] ?? 0)).toBe(recognizedBeadTotal);
+  await expect(operationNotice(page)).toContainText("图纸明细已打开");
+  await expect(operationNotice(page)).toContainText(
+    `真实猫咪图纸 已进入明细查看，共 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个，当前缺 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个；图纸和库存未改变。`,
+  );
   await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
 
@@ -4591,6 +4598,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存充足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸明细已打开");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入明细查看，共 2 色 / 20 个，当前库存充足；图纸和库存未改变。");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("总用量");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("2 色 / 20 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("库存充足");
@@ -5143,6 +5152,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail summary shows inventory total after filling shortage",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
+        "pattern detail open notice confirms stock status and unchanged inventory",
         "pattern detail close notice confirms pattern and inventory are unchanged",
         "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
         "pattern zoom close notice confirms pattern and inventory are unchanged",
