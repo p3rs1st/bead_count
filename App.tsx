@@ -3289,6 +3289,7 @@ function AppContent() {
   const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing
     ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`
     : unavailableBatchInputAccessibilityHint;
+  const colorQueryScopeHintText = '可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存。';
   const queryActionHintText = !queryColor
     ? hasQueryInput
       ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO。'
@@ -4760,6 +4761,9 @@ function AppContent() {
                 onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'queryCoco' ? null : current), 120)}
               />
             </View>
+            <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+              {colorQueryScopeHintText}
+            </Text>
             <View
               style={styles.queryResultCard}
               accessibilityLabel="查询颜色结果"

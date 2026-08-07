@@ -205,6 +205,7 @@ const requiredStyleSnippets = [
       "style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "dataSummaryValue: {\n    flexShrink: 1",
       "style={styles.inventorySummaryText}\n                accessibilityLabel=\"当前库存筛选摘要\"\n                numberOfLines={1}\n                adjustsFontSizeToFit\n                minimumFontScale={0.75}",
+      "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n              {colorQueryScopeHintText}",
       "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                {inventorySearchScopeHintText}",
       "style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",

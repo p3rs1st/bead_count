@@ -1258,6 +1258,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "bottom tabs show inventory, pattern, and account summaries before switching",
         "query by MARD",
         "query by MARD shows the exact stock count for the selected color",
+        "query scope hint explains MARD or COCO lookup and read-only behavior",
         "query result shows related pattern demand",
         "query result shows selected color pattern demand and sufficiency",
         "pattern list and detail modal",
@@ -1679,6 +1680,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   const queryResult = page.getByLabel("查询颜色结果");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
+  await expect(page.getByText("可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存。")).toBeVisible();
   await expect(page.getByLabel("查询颜色操作提示")).toContainText("输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
@@ -2520,6 +2522,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "new account name clear notice confirms cleared pending name",
         "COCO query through UI",
         "COCO query fills the paired MARD code for edit and replenishment actions",
+        "query scope hint explains MARD or COCO lookup and read-only behavior",
         "query result shows target-reached status without zero replenishment copy",
         "query result shows low-stock status",
         "query result updates in a named live region",
