@@ -3486,6 +3486,7 @@ const expectedBusyInteractionReportEvidence = [
       "busy live region is exposed as a progressbar",
       "busy live region includes a visible progress indicator",
       "busy live region explains completion feedback",
+      "busy live region names the active account and asks the user to stay on the current page",
       "single inventory save disables edit controls while local persistence is pending",
       "single inventory code input is disabled during inventory save",
       "single inventory amount input is disabled during inventory save",
@@ -4310,7 +4311,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 268,
     reportEvidenceCount: 1,
     reportCount: 2,
-    checkedItemCount: 8,
+    checkedItemCount: 9,
   },
   {
     id: "windowed-list-busy-label-feedback",

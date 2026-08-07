@@ -1900,9 +1900,6 @@ function AppContent() {
   const [deleteAccountId, setDeleteAccountId] = useState<string | null>(null);
   const busyRef = useRef('');
   const isBusy = Boolean(busy);
-  const busyStatusText = busy ? `正在处理：${busy}` : '';
-  const busyCompletionHintText = busy ? '完成后会提示结果' : '';
-  const busyProgressAccessibilityLabel = busyStatusText;
   const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
@@ -2021,6 +2018,9 @@ function AppContent() {
   const activeShortagePatternCount = activePatternSummary.shortage;
   const activeDeductedPatternCount = activePatternSummary.deducted;
   const activeAccountName = activeAccount?.name ?? '未选择账号';
+  const busyStatusText = busy ? `正在处理：${busy}` : '';
+  const busyCompletionHintText = busy ? `${activeAccountName} · 完成后会提示结果，期间请留在当前页面。` : '';
+  const busyProgressAccessibilityLabel = busyStatusText;
   const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
   const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张 / 已扣减 ${activeDeductedPatternCount} 张`;
   const dataSummaryInventoryText = `${activeData.inventory.length} 色 / ${totalBeads} 个`;
@@ -2028,7 +2028,7 @@ function AppContent() {
   const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
   const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;
   const dataImportTargetText = `导入目标：${activeAccountName}`;
-  const dataImportTargetDetailText = `完整备份会合并到 ${activeAccountName}，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。`;
+  const dataImportTargetDetailText = `完整备份会合并到当前账号 ${activeAccountName}，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。`;
   const dataExportChoiceDetailText = `库存 Excel 只导出 ${activeAccountName} 的库存，适合补货核对；完整备份包含该账号库存、图纸记录和图片，用于换机或迁移。`;
   const dataImportFileDetailText = `请选择由本应用导出的完整备份 ZIP；导入前不会修改数据，库存 Excel 增删记录请从库存页导入。`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {

@@ -1107,11 +1107,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(disabledDataLowStockFillButton).toContainText("无需补货");
   const transferHint = page.getByLabel("完整备份导入目标提示");
   await expect(transferHint).toContainText("导入目标：主账号");
-  await expect(transferHint).toContainText("备份会合并到当前账号，其他账号不会被覆盖");
+  await expect(transferHint).toContainText("备份会合并到当前账号 主账号，其他账号不会被覆盖");
   await expect(transferHint).toContainText("同色库存按数量累加，图纸会新增到列表顶部");
   const exportUsageHint = page.getByLabel("导出文件用途说明");
-  await expect(exportUsageHint).toContainText("库存 Excel 适合补货核对");
-  await expect(exportUsageHint).toContainText("完整备份用于换机或迁移，并包含图纸记录和图片");
+  await expect(exportUsageHint).toContainText("库存 Excel 只导出 主账号 的库存，适合补货核对");
+  await expect(exportUsageHint).toContainText("完整备份包含该账号库存、图纸记录和图片，用于换机或迁移");
   const backupImportFileHint = page.getByLabel("完整备份导入文件说明");
   await expect(backupImportFileHint).toContainText("请选择由本应用导出的完整备份 ZIP");
   await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
@@ -1131,7 +1131,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await inventoryExportButton.click();
   await expect(page.getByLabel("正在处理：生成库存表")).toBeVisible();
   await expect(page.getByLabel("正在处理：生成库存表")).toHaveAttribute("role", "progressbar");
-  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出中");
   await expect(inventoryExportButton).toContainText("导出中");
@@ -1161,7 +1161,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await backupExportButton.click();
   await expect(page.getByLabel("正在处理：打包备份")).toBeVisible();
   await expect(page.getByLabel("正在处理：打包备份")).toHaveAttribute("role", "progressbar");
-  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出中");
   await expect(backupExportButton).toContainText("导出中");
@@ -1227,7 +1227,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("1 色 · 7 个 · 0 张图纸", { exact: true })).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
-  await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
+  await expect(page.getByLabel("库存空结果提示")).toContainText("当前账号 主账号 在“缺货”筛选下没有库存。");
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("备用账号", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已切换");
@@ -1729,8 +1729,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
   await inventorySearchInput.fill("ZZ");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：ZZ · 0 色 · 0 个");
-  await expect(page.getByText("当前筛选或搜索下没有库存。")).toBeVisible();
-  await expect(page.getByLabel("库存空结果提示")).toContainText("可清空搜索或恢复全部库存筛选。");
+  const inventoryEmptyHint = page.getByLabel("库存空结果提示");
+  await expect(inventoryEmptyHint).toContainText("当前账号 默认账号 在“低库存”筛选和“ZZ”搜索下没有库存。");
+  await expect(inventoryEmptyHint).toContainText("可清空搜索或恢复全部库存筛选；不会修改库存数量。");
   await resetInventoryListViewButton.click();
   await expect(operationNotice(page)).toContainText("库存筛选已恢复");
   await expect(operationNotice(page)).toContainText("已显示全部库存并清空搜索。");
@@ -1745,8 +1746,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("C5", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：缺货 · 0 色 · 0 个");
-  await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
-  await expect(page.getByLabel("库存空结果提示")).toContainText("可切回全部库存，或先新增/导入对应色号。");
+  await expect(page.getByLabel("库存空结果提示")).toContainText("当前账号 默认账号 在“缺货”筛选下没有库存。");
+  await expect(page.getByLabel("库存空结果提示")).toContainText("可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。");
   await page.getByRole("button", { name: "显示库存充足颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：充足 · 1 色 · 25 个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
@@ -2321,7 +2322,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
-  await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 默认账号 在“识别异常”筛选下没有图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先选择图片导入新的图纸。");
   await page.getByRole("textbox", { name: "搜索图纸或色号" }).fill("筛选重置图纸");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 搜索：筛选重置图纸 · 0 张 · 总用量 0 个");
   await page.getByText("账号", { exact: true }).click();
@@ -2686,8 +2688,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(currentAccountList.getByText("临时账号", { exact: true })).toHaveCount(0);
   await accountSearchInput.fill("不存在账号");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
-  await expect(page.getByText("当前搜索下没有账号。")).toBeVisible();
-  await expect(page.getByLabel("账号空结果提示")).toContainText("可清空搜索或换一个账号、库存、图纸关键词。");
+  await expect(page.getByText("当前搜索“不存在账号”下没有账号。")).toBeVisible();
+  await expect(page.getByLabel("账号空结果提示")).toContainText("可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换或修改账号。");
   await restoreAccountSearchButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已恢复");
   await expect(operationNotice(page)).toContainText("已显示全部账号。");
@@ -3554,8 +3556,8 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(backupTransferHint).toContainText("其他账号不会被覆盖");
   await expect(backupTransferHint).toContainText("同色库存按数量累加");
   const backupExportUsageHint = page.getByLabel("导出文件用途说明");
-  await expect(backupExportUsageHint).toContainText("库存 Excel 适合补货核对");
-  await expect(backupExportUsageHint).toContainText("完整备份用于换机或迁移，并包含图纸记录和图片");
+  await expect(backupExportUsageHint).toContainText("库存 Excel 只导出 备用账号 的库存，适合补货核对");
+  await expect(backupExportUsageHint).toContainText("完整备份包含该账号库存、图纸记录和图片，用于换机或迁移");
   const backupImportFileHint = page.getByLabel("完整备份导入文件说明");
   await expect(backupImportFileHint).toContainText("请选择由本应用导出的完整备份 ZIP");
   await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
@@ -3643,7 +3645,8 @@ test("full backup import merges inventory and patterns into the active web accou
     fullPage: true,
   });
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
-  await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 备用账号 在“识别异常”筛选下没有图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先选择图片导入新的图纸。");
   await page.getByRole("button", { name: "显示全部图纸" }).click();
 
   await page.getByText("数据", { exact: true }).click();
@@ -3797,7 +3800,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存库存")).toHaveAttribute("role", "progressbar");
   await expect(page.getByLabel("处理进度指示器")).toBeVisible();
-  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "单色增删数量" })).not.toBeEditable();
@@ -4003,7 +4006,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("处理中");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });
-  await expect(page.getByText("当前筛选下没有图纸。")).toHaveCount(0);
+  await expect(page.getByLabel("图纸空结果提示")).toHaveCount(0);
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
@@ -4040,6 +4043,7 @@ test("busy states disable long-action controls before file selection completes",
         "busy live region is exposed as a progressbar",
         "busy live region includes a visible progress indicator",
         "busy live region explains completion feedback",
+        "busy live region names the active account and asks the user to stay on the current page",
         "single inventory save disables edit controls while local persistence is pending",
         "single inventory code input is disabled during inventory save",
         "single inventory amount input is disabled during inventory save",
@@ -4426,8 +4430,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
-  await expect(page.getByText("当前筛选或搜索下没有图纸。")).toBeVisible();
-  await expect(page.getByLabel("图纸空结果提示")).toContainText("可清空搜索或恢复全部图纸筛选。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 图纸账号 在“可开工”筛选和“h7”搜索下没有图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可清空搜索或恢复全部图纸筛选；不会修改图纸或库存。");
   await resetPatternListViewButton.click();
   await expect(operationNotice(page)).toContainText("图纸筛选已恢复");
   await expect(operationNotice(page)).toContainText("已显示全部图纸并清空搜索。");
@@ -4465,8 +4469,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillFilteredPatternShortageButton).toContainText("当前筛选无需补货");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
-  await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
-  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先导入新的图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 图纸账号 在“识别异常”筛选下没有图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先选择图片导入新的图纸。");
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
@@ -4827,7 +4831,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存充足图纸 导出").click();
   await expect(page.getByLabel("正在处理：生成图纸表")).toBeVisible();
   await expect(page.getByLabel("正在处理：生成图纸表")).toHaveAttribute("role", "progressbar");
-  await expect(page.getByText("完成后会提示结果")).toBeVisible();
+  await expect(page.getByText("图纸账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
   const busyPatternExportButton = page.getByLabel(/^库存充足图纸 导出/);
   await expect(busyPatternExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternExportButton).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
