@@ -2181,6 +2181,9 @@ function AppContent() {
   const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;
   const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
+  const inventoryListViewRestoreSourceText = hasCustomInventoryListView
+    ? `从“${activeInventoryFilterLabel}”筛选${hasInventorySearch ? `和“${inventorySearchLabel}”搜索` : ''}恢复到全部`
+    : '已保持全部库存';
   const inventorySummaryText = activeData.inventory.length
     ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
     : '还没有库存记录';
@@ -2400,6 +2403,9 @@ function AppContent() {
   }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
   const patternSearchLabel = filteredPatternSummary.searchLabel;
+  const patternListViewRestoreSourceText = hasCustomPatternListView
+    ? `从“${activePatternFilterLabel}”筛选${hasPatternSearch ? `和“${patternSearchLabel}”搜索` : ''}恢复到全部`
+    : '已保持全部图纸';
   const firstFilteredPatternShortage = filteredPatternCombinedShortage.first;
   const patternSummaryText = activeData.patterns.length
     ? [
@@ -2529,7 +2535,7 @@ function AppContent() {
     setInventoryFilter('all');
     setInventorySearch('');
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
-    notify('库存筛选已恢复', `已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索，库存数量未改变。`, 'info');
+    notify('库存筛选已恢复', `${inventoryListViewRestoreSourceText}，已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索，库存数量未改变。`, 'info');
   };
   const resetPatternListView = () => {
     if (isActionBlockedByBusy()) {
@@ -2539,7 +2545,7 @@ function AppContent() {
     setPatternFilter('all');
     setPatternSearch('');
     setVisiblePatternCount(patternListInitialVisibleCount);
-    notify('图纸筛选已恢复', `已显示全部 ${activeData.patterns.length} 张 / 总用量 ${activePatternBeadTotal} 个图纸并清空搜索，图纸和库存未改变。`, 'info');
+    notify('图纸筛选已恢复', `${patternListViewRestoreSourceText}，已显示全部 ${activeData.patterns.length} 张 / 总用量 ${activePatternBeadTotal} 个图纸并清空搜索，图纸和库存未改变。`, 'info');
   };
   const showMoreInventory = () => {
     if (isActionBlockedByBusy()) {
@@ -2969,6 +2975,7 @@ function AppContent() {
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
   const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
+  const accountSearchRestoreSourceText = hasAccountSearch ? `从“${accountSearchTerm}”搜索恢复到全部` : '已保持全部账号';
   const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
   const isAccountSearchRestoreDisabled = !hasAccountSearch || isBusy;
   const trimmedAccountName = accountName.trim();
@@ -3541,7 +3548,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setAccountSearch('');
     setVisibleAccountCount(accountListInitialVisibleCount);
-    notify('账号搜索已恢复', `已显示全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');
+    notify('账号搜索已恢复', `${accountSearchRestoreSourceText}，已显示全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');
   };
 
   const resetTransientInputs = () => {
