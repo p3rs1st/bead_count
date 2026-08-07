@@ -2157,14 +2157,14 @@ function AppContent() {
     : '还没有库存记录';
   const inventoryEmptyTitleText = activeData.inventory.length
     ? hasInventorySearch
-      ? '当前筛选或搜索下没有库存。'
-      : '当前筛选下没有库存。'
-    : '还没有库存记录。';
+      ? `当前账号 ${activeAccountName} 在“${activeInventoryFilterLabel}”筛选和“${inventorySearchLabel}”搜索下没有库存。`
+      : `当前账号 ${activeAccountName} 在“${activeInventoryFilterLabel}”筛选下没有库存。`
+    : `${activeAccountName} 还没有库存记录。`;
   const inventoryEmptyActionText = activeData.inventory.length
     ? hasInventorySearch
-      ? '可清空搜索或恢复全部库存筛选。'
-      : '可切回全部库存，或先新增/导入对应色号。'
-    : '可用单色/批量增删或 Excel 导入建立库存。';
+      ? '可清空搜索或恢复全部库存筛选；不会修改库存数量。'
+      : '可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。'
+    : '可用单色增删、批量增删或 Excel 导入建立当前账号库存。';
   const patternFilterCounts = useMemo(
     () => summarizePatternFilterCountsFromMap(activeData.patterns, activeInventoryCountMap),
     [activeData.patterns, activeInventoryCountMap],
@@ -2384,14 +2384,14 @@ function AppContent() {
     : '还没有图纸记录';
   const patternEmptyTitleText = activeData.patterns.length
     ? hasPatternSearch
-      ? '当前筛选或搜索下没有图纸。'
-      : '当前筛选下没有图纸。'
-    : '还没有导入图纸。';
+      ? `当前账号 ${activeAccountName} 在“${activePatternFilterLabel}”筛选和“${patternSearchLabel}”搜索下没有图纸。`
+      : `当前账号 ${activeAccountName} 在“${activePatternFilterLabel}”筛选下没有图纸。`
+    : `${activeAccountName} 还没有导入图纸。`;
   const patternEmptyActionText = activeData.patterns.length
     ? hasPatternSearch
-      ? '可清空搜索或恢复全部图纸筛选。'
-      : '可切回全部图纸，或先导入新的图纸。'
-    : '可选择图片导入，识别完成后会显示用量和缺口。';
+      ? '可清空搜索或恢复全部图纸筛选；不会修改图纸或库存。'
+      : '可切回全部图纸，或先选择图片导入新的图纸。'
+    : '可选择图片导入当前账号，识别完成后会显示用量和缺口。';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode)
       .map((value) => ({ value, searchValue: value.toLowerCase() })),
@@ -3009,8 +3009,8 @@ function AppContent() {
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
       : `共 ${state.accounts.length} 个账号`
     : '';
-  const accountEmptyTitleText = '当前搜索下没有账号。';
-  const accountEmptyActionText = '可清空搜索或换一个账号、库存、图纸关键词。';
+  const accountEmptyTitleText = `当前搜索“${accountSearchTerm}”下没有账号。`;
+  const accountEmptyActionText = '可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换或修改账号。';
   const accountWindowSummaryText = formatWindowedListSummaryText(
     visibleAccounts.length,
     filteredAccounts.length,

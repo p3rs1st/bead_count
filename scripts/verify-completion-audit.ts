@@ -3654,12 +3654,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 19,
+    sourceCheckCount: 23,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 21,
+    sourceCheckCount: 25,
   },
   {
     id: "query-result-live-region",
@@ -3780,7 +3780,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account search result cards show the matched account, inventory, or pattern source",
-    sourceCheckCount: 18,
+    sourceCheckCount: 22,
     absentSourceCheckCount: 4,
     reportCount: 2,
   },
