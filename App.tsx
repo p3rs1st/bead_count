@@ -111,6 +111,7 @@ const accountListVisibleBatchSize = 12;
 const inventoryExportBusyLabels = new Set(['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件']);
 const backupExportBusyLabels = new Set(['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份']);
 const backupImportProgressBusyLabels = new Set(['解析备份', '整理备份', '还原图纸', '保存数据']);
+const appendCompletionFeedbackHint = (text: string) => `${text}完成或失败都会提示。`;
 const dropdownPanelShadow =
   Platform.OS === 'web'
     ? { boxShadow: '0px 8px 14px rgba(0, 0, 0, 0.18)' }
@@ -2757,11 +2758,11 @@ function AppContent() {
       : '确认扣减图纸库存';
   const patternDeductConfirmAccessibilityHint = patternActionShortageCount
     ? '库存不足时普通扣减不可用，可先补齐缺口或使用强制扣减。'
-    : '会按该图纸用量扣减当前账号库存，并把图纸标记为已扣减。';
+    : appendCompletionFeedbackHint('会按该图纸用量扣减当前账号库存，并把图纸标记为已扣减。');
   const patternForceDeductAccessibilityLabel = isBusy
     ? '强制扣减图纸库存到零，保存中'
     : '强制扣减图纸库存到零，数量强制扣减';
-  const patternForceDeductAccessibilityHint = '库存不足时也会扣减该图纸用量，缺货颜色会扣到零，并把图纸标记为已扣减。';
+  const patternForceDeductAccessibilityHint = appendCompletionFeedbackHint('库存不足时也会扣减该图纸用量，缺货颜色会扣到零，并把图纸标记为已扣减。');
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const dialogCancelActionText = isBusy ? '处理中' : '取消';
@@ -2777,8 +2778,8 @@ function AppContent() {
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
   const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
-  const patternRollbackConfirmAccessibilityHint = rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。';
-  const patternDeleteConfirmAccessibilityHint = deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退。';
+  const patternRollbackConfirmAccessibilityHint = appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。');
+  const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退。');
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
@@ -2840,7 +2841,7 @@ function AppContent() {
     ? `确认删除「${deleteAccountTarget.name}」？该账号的库存和图纸记录会一并删除。`
     : '';
   const deleteAccountDialogAccessibilityHint = [deleteAccountConfirmText, deleteAccountImpactText].filter(Boolean).join(' ');
-  const accountDeleteConfirmAccessibilityHint = deleteAccountImpactText || '会删除该账号的库存和图纸记录。';
+  const accountDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deleteAccountImpactText || '会删除该账号的库存和图纸记录。');
   const accountSearchTerm = accountSearch.trim();
   const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);

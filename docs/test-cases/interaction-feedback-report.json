@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-06T23:49:39.584Z",
+  "generatedAt": "2026-08-06T23:59:25.335Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "8c4c16f8acebc2b437129798038645278f63e892b6ab1642aa026afb9f583482"
+      "sha256": "77278225c76968c0cc956d8e8c41cbede68f5792547e1f2fd3aaa127bb9ce468"
     },
     {
       "file": "App.tsx",
-      "sha256": "8af505d7b75772429563d531efceca64283fb8e1e5732e246358d3a5b39abee2"
+      "sha256": "8532236cb72fc823a2fa0856c7b3090aa71bccaac82f57d4ab92ae44adeb7e74"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1317,
+    "sourceCheckCount": 1319,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 259,
+      "sourceCheckCount": 260,
       "reportEvidence": [
         {
           "reports": [
@@ -853,7 +853,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 32,
+      "sourceCheckCount": 33,
       "reportEvidence": [
         {
           "reports": [
