@@ -2723,6 +2723,7 @@ function AppContent() {
   const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
+  const selectedPatternCloseAccessibilityHint = '只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。';
   const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
   const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
   const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
@@ -2740,6 +2741,7 @@ function AppContent() {
   const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';
   const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
+  const zoomedPatternCloseAccessibilityHint = '只会关闭全屏图纸并返回图纸明细，不会修改图纸或库存。';
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -6772,6 +6774,7 @@ function AppContent() {
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               accessibilityLabel={selectedPatternCloseAccessibilityLabel}
+              accessibilityHint={selectedPatternCloseAccessibilityHint}
               onPress={closeSelectedPattern}
             >
               <Text
@@ -7380,6 +7383,7 @@ function AppContent() {
               accessibilityRole="button"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               accessibilityLabel={zoomedPatternCloseAccessibilityLabel}
+              accessibilityHint={zoomedPatternCloseAccessibilityHint}
               onPressIn={closeZoomedPattern}
               onPress={closeZoomedPattern}
             >

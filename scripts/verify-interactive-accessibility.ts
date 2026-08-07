@@ -292,7 +292,9 @@ assert(
 assert(
   [
     "const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';",
+    "const selectedPatternCloseAccessibilityHint = '只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。';",
     "const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';",
+    "const zoomedPatternCloseAccessibilityHint = '只会关闭全屏图纸并返回图纸明细，不会修改图纸或库存。';",
     "const patternActionCancelAccessibilityLabel = isBusy ? '取消图纸扣减，处理中' : '取消图纸扣减';",
     "const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';",
     "const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';",
@@ -305,6 +307,8 @@ assert(
     "const renameCancelAccessibilityHint = '只会退出重命名编辑，不会保存账号名称。';",
     "accessibilityLabel={selectedPatternCloseAccessibilityLabel}",
     "accessibilityLabel={zoomedPatternCloseAccessibilityLabel}",
+    "accessibilityHint={selectedPatternCloseAccessibilityHint}",
+    "accessibilityHint={zoomedPatternCloseAccessibilityHint}",
     "accessibilityLabel={patternActionCancelAccessibilityLabel}",
     "accessibilityLabel={patternRollbackCancelAccessibilityLabel}",
     "accessibilityLabel={patternDeleteCancelAccessibilityLabel}",
