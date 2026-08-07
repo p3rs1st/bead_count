@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T18:55:52.376Z",
+  "generatedAt": "2026-08-07T19:08:36.845Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9eb6f2b451d2e91f11505cb5dc1ca07564d4351e230a684c1040ecc926403c0c"
+      "sha256": "a7cce2cc2622fa6370c769965fe095c3dfbd2bb19ceaa21fcf281b0382cee1ab"
     },
     {
       "file": "App.tsx",
-      "sha256": "dc5b8a8035e369871e6e6172dbd7b398a5c4d0853c1f24bfcaf586468db9c006"
+      "sha256": "b216f5ae9d10d774a64caee4c0c97759c462c11e39590790ef5855b15ce61dba"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e961db48843029dea2271fbfb9cdcdc3b8dc65003e01a5e374e4222f1268a9d7"
+      "sha256": "e80332ed3fc1b34b7ce8ec16350b098af777ebda23116d7cb97010fe1a0910ee"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37013,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38164,
+      "bytes": 38162,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 151,
+      "checkedCount": 152,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 151,
+      "checkedCount": 152,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1952,6 +1952,7 @@
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",
+          "pattern rollback start notice summarizes restored inventory before confirmation",
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback cancel notice confirms retained deducted pattern and inventory",

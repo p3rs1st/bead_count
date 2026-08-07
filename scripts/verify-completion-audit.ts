@@ -4180,6 +4180,7 @@ const expectedFeatureEntryEvidence = [
       "pattern deduct confirm button is disabled while local persistence is pending",
       "pattern action cancel button is disabled while local persistence is pending",
       "pattern rollback confirmation previews restored inventory",
+      "pattern rollback start notice summarizes restored inventory before confirmation",
       "pattern rollback confirm button is disabled while local persistence is pending",
       "pattern rollback cancel closes confirmation without changing inventory",
       "pattern rollback cancel notice confirms retained deducted pattern and inventory",
@@ -4349,7 +4350,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 272,
+    sourceCheckCount: 273,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4415,7 +4416,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 337,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 141,
+    checkedItemCount: 142,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4479,7 +4480,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 36, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 24 },
-  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 9 },
+  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 19, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 10 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },

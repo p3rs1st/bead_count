@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T18:55:54.164Z",
+  "generatedAt": "2026-08-07T19:08:38.596Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "84f624fabb71a1e54e7f0515e88b39c4381fc906b5f92c32d3519e96bd137278"
+      "sha256": "d44290b63fb2f818d0835c59f6724017bef1d2a2d07404ef6e3530e98d1396cb"
     },
     {
       "file": "App.tsx",
-      "sha256": "dc5b8a8035e369871e6e6172dbd7b398a5c4d0853c1f24bfcaf586468db9c006"
+      "sha256": "b216f5ae9d10d774a64caee4c0c97759c462c11e39590790ef5855b15ce61dba"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e961db48843029dea2271fbfb9cdcdc3b8dc65003e01a5e374e4222f1268a9d7"
+      "sha256": "e80332ed3fc1b34b7ce8ec16350b098af777ebda23116d7cb97010fe1a0910ee"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1376,
+    "sourceCheckCount": 1378,
     "reportReferenceCount": 104,
-    "checkedItemCount": 453
+    "checkedItemCount": 455
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 272,
+      "sourceCheckCount": 273,
       "reportEvidence": [
         {
           "reports": [
@@ -507,6 +507,7 @@
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern rollback save failure preserves active account data snapshot",
             "pattern rollback controls recover after save failure",
+            "pattern rollback start notice summarizes restored inventory before confirmation",
             "pattern rollback cancel works after save failure",
             "pattern rollback cancel notice works after save failure",
             "pattern rollback succeeds after save failure retry",
@@ -960,7 +961,7 @@
     {
       "id": "pattern-rollback",
       "label": "图纸回退",
-      "sourceCheckCount": 18,
+      "sourceCheckCount": 19,
       "reportEvidence": [
         {
           "reports": [
@@ -969,6 +970,7 @@
           ],
           "checkedItems": [
             "pattern rollback confirmation previews restored inventory",
+            "pattern rollback start notice summarizes restored inventory before confirmation",
             "pattern rollback cancel closes confirmation without changing inventory",
             "pattern rollback cancel notice confirms retained deducted pattern and inventory",
             "pattern rollback shows busy state while local persistence is pending",

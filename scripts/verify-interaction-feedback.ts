@@ -523,6 +523,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const patternRollbackAccessibilityHint = canRollback\n        ? `会打开 ${pattern.name} 回退确认，并预览恢复 ${rollbackColorCount} 色库存；确认前不会恢复库存或改回图纸状态。`\n        : '当前图纸未扣减库存，无需回退。';",
       "accessibilityHint={patternRollbackAccessibilityHint}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "notify('图纸回退待确认', `${pattern.name} 已进入回退确认，预计恢复 ${rollbackPreviewSummary}；确认前图纸和库存未改变。`, 'info');",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');",
       "await runBusy('保存图纸', async () =>",
@@ -533,6 +534,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern rollback confirmation previews restored inventory",
+          "pattern rollback start notice summarizes restored inventory before confirmation",
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback cancel notice confirms retained deducted pattern and inventory",
           "pattern rollback shows busy state while local persistence is pending",
@@ -2077,6 +2079,7 @@ const contracts: FeedbackContract[] = [
           "pattern rollback save failure keeps deducted state and inventory",
           "pattern rollback save failure preserves active account data snapshot",
           "pattern rollback controls recover after save failure",
+          "pattern rollback start notice summarizes restored inventory before confirmation",
           "pattern rollback cancel works after save failure",
           "pattern rollback cancel notice works after save failure",
           "pattern rollback succeeds after save failure retry",

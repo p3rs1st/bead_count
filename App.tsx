@@ -3912,7 +3912,10 @@ function AppContent() {
       );
       return;
     }
+    const rollbackPreviewDeltas = pattern.deductedDeltas?.length ? pattern.deductedDeltas : pattern.beads.map((bead) => ({ ...bead, delta: bead.count }));
+    const rollbackPreviewSummary = describeDeltaImpact(rollbackPreviewDeltas);
     setRollbackPatternId(pattern.id);
+    notify('图纸回退待确认', `${pattern.name} 已进入回退确认，预计恢复 ${rollbackPreviewSummary}；确认前图纸和库存未改变。`, 'info');
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
