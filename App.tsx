@@ -2031,6 +2031,7 @@ function AppContent() {
   const dataImportTargetDetailText = `完整备份会合并到当前账号 ${activeAccountName}，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。`;
   const dataExportChoiceDetailText = `库存 Excel 只导出 ${activeAccountName} 的库存，适合补货核对；完整备份包含该账号库存、图纸记录和图片，用于换机或迁移。`;
   const dataImportFileDetailText = `导入前建议先导出当前账号完整备份，方便回退；请选择本应用导出的备份 ZIP，库存 Excel 增删记录请从库存页导入。`;
+  const dataImportResultDetailText = '导入完成会提示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。';
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
       label: `${activeData.inventory.length} 色`,
@@ -6286,7 +6287,7 @@ function AppContent() {
               </Text>
             </Pressable>
             <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-              完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。
+              {dataImportResultDetailText}
             </Text>
           </View>
         ) : null}
