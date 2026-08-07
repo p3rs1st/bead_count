@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T08:40:46.625Z",
+  "generatedAt": "2026-08-07T09:00:29.766Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "2b830d82bc2fcea29d988b076472a377e17ab4a864fd57e5dce63da95e45ce75"
+      "sha256": "f3941366d74d1be28ce9d1046a9afa2c28d7c43e619e4b256ec193ac69116d31"
     },
     {
       "file": "App.tsx",
-      "sha256": "32c69a786feec4a241b91c3b619968d8b6fb9ad968ea5cf3c12b6bef3c651d93"
+      "sha256": "6b73a1ef6580f0d6a2ecf371f874034d5e30b960b46b277cad963ac6487d5f61"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f4598bd2082640b14d0d9c97618130a37d7a40bf6a8dc64248aebc076dc49954"
+      "sha256": "69021d9648151a03d4fbb43ec7ed4a5c7095d09cad96ff59f9d7b963e6818c53"
     }
   ],
   "summary": {
@@ -28,7 +28,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1342,
     "reportReferenceCount": 104,
-    "checkedItemCount": 436
+    "checkedItemCount": 438
   },
   "contracts": [
     {
@@ -471,6 +471,7 @@
             "inventory export succeeds after download failure retry",
             "full backup download through UI",
             "full backup export completion summarizes inventory and pattern totals",
+            "full backup export completion confirms account data is unchanged",
             "full backup export download failure shows error notice and clears busy state",
             "full backup export download failure preserves active account data snapshot",
             "full backup export button recovers after download failure",
@@ -1061,7 +1062,8 @@
           "checkedItems": [
             "full backup download through UI",
             "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
-            "full backup export completion summarizes inventory and pattern totals"
+            "full backup export completion summarizes inventory and pattern totals",
+            "full backup export completion confirms account data is unchanged"
           ],
           "reportCount": 2
         }

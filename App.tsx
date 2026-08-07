@@ -4159,7 +4159,7 @@ function AppContent() {
           await waitForFileStageDelayForTesting();
         });
         const exportSummary = await summarizeAccountDataResponsive(activeData);
-        notify('导出完整数据备份完成', `已导出 ${exportSummary.message}。`);
+        notify('导出完整数据备份完成', `已导出 ${exportSummary.message}，账号数据未改变。`);
       },
     );
   };

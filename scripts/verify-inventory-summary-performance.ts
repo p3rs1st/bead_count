@@ -393,7 +393,7 @@ assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} �
 assertIncludes(appSource, "const totalPatternsBeadsResponsive = async", "backup export yielding summary");
 assertIncludes(appSource, "const summarizeAccountDataResponsive = async", "backup export yielding summary");
 assertIncludes(appSource, "const exportSummary = await summarizeAccountDataResponsive(activeData);", "backup export yielding summary");
-assertIncludes(appSource, "notify('导出完整数据备份完成', `已导出 ${exportSummary.message}。`);", "backup export yielding summary");
+assertIncludes(appSource, "notify('导出完整数据备份完成', `已导出 ${exportSummary.message}，账号数据未改变。`);", "backup export yielding summary");
 assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(inventoryMap, bead);", "mapped pattern detail counts");
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive mapped pattern detail counts");
 assertExcludes(appSource, "activeData.inventory.reduce((sum, item) => sum + item.count, 0)", "repeated inventory total reductions");

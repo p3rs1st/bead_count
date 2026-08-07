@@ -4255,6 +4255,7 @@ const expectedFeatureEntryEvidence = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
       "full backup export completion summarizes inventory and pattern totals",
+      "full backup export completion confirms account data is unchanged",
       "full backup export download failure shows error notice and clears busy state",
       "full backup export button recovers after download failure",
       "full backup export succeeds after download failure retry",
@@ -4388,7 +4389,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 322,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 129,
+    checkedItemCount: 130,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4457,7 +4458,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
-  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },

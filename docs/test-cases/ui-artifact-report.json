@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T08:40:44.861Z",
+  "generatedAt": "2026-08-07T09:00:27.993Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5fe5cb89f69a32bc3079de2675ac615562c852fda9430447820db0666f533566"
+      "sha256": "022fbbe70c6580c6920c8eb5a9a223f8ae8d01e674b84b18bb6484aeb876b6a8"
     },
     {
       "file": "App.tsx",
-      "sha256": "32c69a786feec4a241b91c3b619968d8b6fb9ad968ea5cf3c12b6bef3c651d93"
+      "sha256": "6b73a1ef6580f0d6a2ecf371f874034d5e30b960b46b277cad963ac6487d5f61"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f4598bd2082640b14d0d9c97618130a37d7a40bf6a8dc64248aebc076dc49954"
+      "sha256": "69021d9648151a03d4fbb43ec7ed4a5c7095d09cad96ff59f9d7b963e6818c53"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36449,
+      "bytes": 37013,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33052,
+      "bytes": 33756,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127796,
+      "bytes": 127864,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84973,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -337,7 +337,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -2032,6 +2032,7 @@
           "full backup downloaded content contains account, inventory, pattern, and image",
           "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
           "full backup export completion summarizes inventory and pattern totals",
+          "full backup export completion confirms account data is unchanged",
           "full backup export download failure shows error notice and clears busy state",
           "full backup export button recovers after download failure",
           "full backup export succeeds after download failure retry",
