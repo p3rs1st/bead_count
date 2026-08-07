@@ -4372,7 +4372,7 @@ function AppContent() {
       const currentData = current.dataByAccount[accountId] ?? emptyAccountData();
       await runBusy('整理账号', async () => {
         const accountSummary = await summarizeAccountDataResponsive(currentData);
-        notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message}`, 'info');
+        notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message} 账号数据未改变。`, 'info');
       });
       return;
     }

@@ -2144,7 +2144,7 @@ const busyProtectedActionCoverage = [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    const current = stateRef.current;",
       "const describeAccountData = (data: AccountData) =>",
       "const accountSummary = await summarizeAccountDataResponsive(currentData);",
-      "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message}`, 'info');",
+      "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message} 账号数据未改变。`, 'info');",
       "const accountSummary = await summarizeAccountDataResponsive(targetData);",
       "notify('账号已切换', `${account.name} · ${accountSummary.message}`);",
       "notify('账号已重命名', `${account.name} → ${nextName}`);",

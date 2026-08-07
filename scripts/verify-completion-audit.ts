@@ -4389,7 +4389,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 322,
+    sourceCheckCount: 323,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 130,
