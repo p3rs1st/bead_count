@@ -3551,7 +3551,7 @@ function AppContent() {
     setQueryMard('');
     setQueryCoco('');
     closeColorSuggestionMenu();
-    notify('查询颜色已清空', '已清空查询 MARD 和 COCO。', 'info');
+    notify('查询颜色已清空', '已清空查询 MARD 和 COCO，库存数量未改变。', 'info');
   };
 
   const resetLowStockTargetInput = () => {
@@ -3797,7 +3797,7 @@ function AppContent() {
     if (patternError) {
       setPatternError('');
     }
-    notify('图纸名称已清空', '已清空待导入图纸名称。', 'info');
+    notify('图纸名称已清空', '已清空待导入图纸名称，图纸和库存未改变。', 'info');
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
@@ -4354,7 +4354,7 @@ function AppContent() {
       return;
     }
     setAccountName('');
-    notify('新账号名称已清空', '已清空待创建账号名称。', 'info');
+    notify('新账号名称已清空', '已清空待创建账号名称，账号数据未改变。', 'info');
   };
 
   const switchAccount = async (accountId: string) => {
@@ -4410,7 +4410,7 @@ function AppContent() {
       return;
     }
     setEditingAccountName('');
-    notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');
+    notify('重命名账号名称已清空', '已清空待重命名账号名称，账号数据未改变。', 'info');
   };
 
   const saveRenameAccount = async () => {

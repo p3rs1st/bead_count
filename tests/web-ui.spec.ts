@@ -1678,7 +1678,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await getQueryClearButton(page).click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
-  await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO。");
+  await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO，库存数量未改变。");
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   const queryResult = page.getByLabel("查询颜色结果");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
@@ -2159,7 +2159,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toBeVisible();
   await getQueryClearButton(page).click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
-  await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO。");
+  await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO，库存数量未改变。");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await expect(page.getByLabel("查询颜色操作提示")).toContainText("输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
@@ -2247,7 +2247,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await restoreStateSave(page);
   await newAccountNameClearButton.click();
   await expect(operationNotice(page)).toContainText("新账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待创建账号名称。");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，账号数据未改变。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(newAccountNameClearButton).toContainText("无内容");
@@ -2522,7 +2522,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "correcting batch inventory input clears the stale validation notice",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "new account name input can be cleared after save failure",
-        "new account name clear notice confirms cleared pending name",
+        "new account name clear notice confirms cleared pending name and unchanged account data",
         "COCO query through UI",
         "COCO query fills the paired MARD code for edit and replenishment actions",
         "query scope hint explains MARD or COCO lookup and read-only behavior",
@@ -2538,7 +2538,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result caps long pattern demand lists and summarizes hidden related patterns",
         "query result fills single-edit inputs",
         "query inputs can be cleared from the result card",
-        "query clear notice confirms cleared query fields",
+        "query clear notice confirms cleared query fields and unchanged inventory",
         "query clear closes pending color suggestions",
         "unknown color query shows an explicit empty state",
         "unknown color query echoes the unmatched user input",
@@ -2824,7 +2824,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   });
   await renameAccountClearButton.click();
   await expect(operationNotice(page)).toContainText("重命名账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称。");
+  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，账号数据未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("无内容");
@@ -2996,7 +2996,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename succeeds after save failure retry",
         "account rename name input can be cleared after save failure",
         "blank account rename keeps save action disabled with a reason label",
-        "account rename clear notice confirms cleared pending name",
+        "account rename clear notice confirms cleared pending name and unchanged account data",
         "account rename inline controls expose explicit cancel and save labels",
         "account rename cancel closes inline editor without renaming the account",
         "account rename shows busy state while local persistence is pending",
@@ -3194,7 +3194,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).toContainText("清空");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，图纸和库存未改变。");
   await expect(patternNameInput).toHaveValue("");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
@@ -3254,7 +3254,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，图纸和库存未改变。");
   await expect(patternNameInput).toHaveValue("");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await patternNameInput.fill("重试图纸");
@@ -3291,7 +3291,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import flow hint explains background recognition and completion feedback",
         "pattern import target hint explains active-account pattern isolation",
         "pattern name input can be cleared before import",
-        "pattern name clear notice confirms cleared pending name",
+        "pattern name clear notice confirms cleared pending name and unchanged pattern data",
         "generated JPEG pattern imports into pattern management",
         "browser base64 recognition completes through the UI",
         "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
