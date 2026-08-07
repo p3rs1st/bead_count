@@ -4068,7 +4068,7 @@ function AppContent() {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
-      notify('图纸重新识别失败', message, 'error');
+      notify('图纸重新识别失败', `${message}。已保留「${pattern.name}」原有识别结果和库存数量，可检查图片后再次点重识别。`, 'error');
       if (markedRecognizing) {
         const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
         const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);

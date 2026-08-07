@@ -3438,6 +3438,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRerunFailure);
   await expect(operationNotice(page)).toContainText("图纸重新识别失败");
   await expect(operationNotice(page)).toContainText("模拟图纸重新识别保存失败");
+  await expect(operationNotice(page)).toContainText("已保留「库存充足图纸」原有识别结果和库存数量，可检查图片后再次点重识别。");
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
@@ -3489,6 +3490,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "pattern re-recognition reuses the saved image without opening the file picker",
         "pattern re-recognition keeps the transient recognizing state out of saved data",
         "pattern re-recognition save failure restores previous recognition result",
+        "pattern re-recognition failure notice explains original result and inventory are preserved",
         "pattern re-recognition button recovers after save failure",
         "pattern re-recognition succeeds after save failure retry",
         "pattern re-recognition shows busy progress and an in-list recognition progress row",

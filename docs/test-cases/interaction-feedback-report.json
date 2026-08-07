@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T15:53:24.770Z",
+  "generatedAt": "2026-08-07T16:13:26.951Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "15efbed743a472550b7009ff9a61ca1966867ef22fda66f7e7b56fa99bba6b8a"
+      "sha256": "85b13f7cb976c5c96cbde988912e873ac4ef4020190d039660a22598a3941b63"
     },
     {
       "file": "App.tsx",
-      "sha256": "520e8f3796f51f3c6dadbc8ba3da36b66e3af79888ed68e5bf7e59eb8d7cf919"
+      "sha256": "ba7bda620333cf38b778957130d918fd0d11fded2afe0d727dae104d0effdd98"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b890a47ff7a56c334e55f9419a3041a5bd87905e49997cb9d630f87bb2e1be6a"
+      "sha256": "bace08c39e31b1df566df97b16d78f97fb93c226c559622e31c212241f634b98"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1352,
+    "sourceCheckCount": 1354,
     "reportReferenceCount": 104,
-    "checkedItemCount": 438
+    "checkedItemCount": 439
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 268,
+      "sourceCheckCount": 269,
       "reportEvidence": [
         {
           "reports": [
@@ -899,7 +899,7 @@
     {
       "id": "pattern-rerun-recognition",
       "label": "图纸重新识别",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -909,6 +909,7 @@
           "checkedItems": [
             "pattern re-recognition keeps the transient recognizing state out of saved data",
             "pattern re-recognition save failure restores previous recognition result",
+            "pattern re-recognition failure notice explains original result and inventory are preserved",
             "pattern re-recognition button recovers after save failure",
             "pattern re-recognition succeeds after save failure retry",
             "pattern re-recognition shows busy progress and an in-list recognition progress row",

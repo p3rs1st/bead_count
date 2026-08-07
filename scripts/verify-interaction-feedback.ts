@@ -462,6 +462,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "await replaceAccountPatternsAndSave(accountId, successPatterns);",
       "const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);",
       "replaceAccountPatternsLocally(accountId, restoredPatterns);",
+      "notify('图纸重新识别失败', `${message}。已保留「${pattern.name}」原有识别结果和库存数量，可检查图片后再次点重识别。`, 'error');",
       "recognitionStatus: 'recognizing'",
       "const patternRerunAccessibilityHint = canRerunRecognition\n        ? `会重新识别 ${pattern.name} 的图纸用量，并替换当前 ${patternCardUsageText}结果；不会立即扣减库存，完成或失败都会提示。`\n        : pattern.status === 'deducted'\n          ? '已扣减图纸需先回退库存后才能重新识别。'\n          : '需要保留图纸图片后才能重新识别。';",
       "accessibilityHint={patternRerunAccessibilityHint}",
@@ -473,6 +474,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "pattern re-recognition keeps the transient recognizing state out of saved data",
           "pattern re-recognition save failure restores previous recognition result",
+          "pattern re-recognition failure notice explains original result and inventory are preserved",
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",

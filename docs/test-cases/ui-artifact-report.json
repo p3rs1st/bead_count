@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T15:53:23.024Z",
+  "generatedAt": "2026-08-07T16:13:25.203Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3ab1a96bd8a00ba840063812746f54d5ddbf333b2d3b7a0848446a1b797a8951"
+      "sha256": "7b0d983d5358887f6fbc04dda3e14de61c357034fb2e913ab48b7d9fe30741c7"
     },
     {
       "file": "App.tsx",
-      "sha256": "520e8f3796f51f3c6dadbc8ba3da36b66e3af79888ed68e5bf7e59eb8d7cf919"
+      "sha256": "ba7bda620333cf38b778957130d918fd0d11fded2afe0d727dae104d0effdd98"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b890a47ff7a56c334e55f9419a3041a5bd87905e49997cb9d630f87bb2e1be6a"
+      "sha256": "bace08c39e31b1df566df97b16d78f97fb93c226c559622e31c212241f634b98"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33052,
+      "bytes": 33762,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127796,
+      "bytes": 127864,
       "width": 1280,
       "height": 900
     },
@@ -257,7 +257,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "pattern-rerun-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -397,7 +397,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "pattern-rerun-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -844,6 +844,7 @@
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition keeps the transient recognizing state out of saved data",
           "pattern re-recognition save failure restores previous recognition result",
+          "pattern re-recognition failure notice explains original result and inventory are preserved",
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
@@ -1971,6 +1972,7 @@
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition keeps the transient recognizing state out of saved data",
           "pattern re-recognition save failure restores previous recognition result",
+          "pattern re-recognition failure notice explains original result and inventory are preserved",
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
