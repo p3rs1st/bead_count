@@ -2123,7 +2123,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("10");
   await expect(queryResult).toContainText("已达到补货目标 · 当前 10 个");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
-  await expect(page.getByLabel("查询颜色操作提示")).toContainText("库存已达到补货目标，无需补货。 当前未扣减图纸无需补该颜色。");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("库存已达到补货目标，无需补货，库存数量未改变。 当前未扣减图纸无需补该颜色。");
   const queryReplenishButton = page.getByLabel("补齐查询颜色");
   const queryPatternDemandFillButton = page.getByLabel("填入查询颜色图纸缺口到批量输入");
   await expect(page.getByLabel("编辑查询颜色")).toContainText("编辑");
