@@ -4388,7 +4388,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 182,
+    sourceCheckCount: 186,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -4416,7 +4416,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 343,
+    sourceCheckCount: 345,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 145,

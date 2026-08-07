@@ -2080,7 +2080,7 @@ const busyProtectedActionCoverage = [
       "accessibilityHint={accountSearchRestoreAccessibilityHint}",
       "accessibilityState={{ disabled: isAccountSearchRestoreDisabled, busy: isBusy }}",
       "onPress={restoreAccountSearch}",
-      "notify('账号搜索已恢复', '已显示全部账号，账号数据未改变。', 'info');",
+      "notify('账号搜索已恢复', `已显示全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');",
       "const trimmedAccountName = accountName.trim();\n  const trimmedEditingAccountName = editingAccountName.trim();\n  const hasAccountNameInput = Boolean(trimmedAccountName);\n  const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);",
       "const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;",
       "const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';",
@@ -2419,7 +2419,7 @@ const accessibilityStateCoverage = [
       "const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView\n    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量。`\n    : `当前已显示全部库存，共 ${activeData.inventory.length} 色；不会修改库存数量。`;",
       "accessibilityLabel={inventoryListViewResetAccessibilityLabel}",
       "accessibilityHint={inventoryListViewResetAccessibilityHint}",
-      "notify('库存筛选已恢复', '已显示全部库存并清空搜索，库存数量未改变。', 'info');",
+      "notify('库存筛选已恢复', `已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索，库存数量未改变。`, 'info');",
     ],
   },
   {
@@ -2450,7 +2450,7 @@ const accessibilityStateCoverage = [
       "const patternListViewResetAccessibilityHint = hasCustomPatternListView\n    ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸；不会修改图纸或库存。`\n    : `当前已显示全部图纸，共 ${activeData.patterns.length} 张；不会修改图纸或库存。`;",
       "accessibilityLabel={patternListViewResetAccessibilityLabel}",
       "accessibilityHint={patternListViewResetAccessibilityHint}",
-      "notify('图纸筛选已恢复', '已显示全部图纸并清空搜索，图纸和库存未改变。', 'info');",
+      "notify('图纸筛选已恢复', `已显示全部 ${activeData.patterns.length} 张 / 总用量 ${activePatternBeadTotal} 个图纸并清空搜索，图纸和库存未改变。`, 'info');",
     ],
   },
   {

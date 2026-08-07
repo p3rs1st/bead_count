@@ -2529,7 +2529,7 @@ function AppContent() {
     setInventoryFilter('all');
     setInventorySearch('');
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
-    notify('库存筛选已恢复', '已显示全部库存并清空搜索，库存数量未改变。', 'info');
+    notify('库存筛选已恢复', `已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索，库存数量未改变。`, 'info');
   };
   const resetPatternListView = () => {
     if (isActionBlockedByBusy()) {
@@ -2539,7 +2539,7 @@ function AppContent() {
     setPatternFilter('all');
     setPatternSearch('');
     setVisiblePatternCount(patternListInitialVisibleCount);
-    notify('图纸筛选已恢复', '已显示全部图纸并清空搜索，图纸和库存未改变。', 'info');
+    notify('图纸筛选已恢复', `已显示全部 ${activeData.patterns.length} 张 / 总用量 ${activePatternBeadTotal} 个图纸并清空搜索，图纸和库存未改变。`, 'info');
   };
   const showMoreInventory = () => {
     if (isActionBlockedByBusy()) {
@@ -3525,7 +3525,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setAccountSearch('');
     setVisibleAccountCount(accountListInitialVisibleCount);
-    notify('账号搜索已恢复', '已显示全部账号，账号数据未改变。', 'info');
+    notify('账号搜索已恢复', `已显示全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');
   };
 
   const resetTransientInputs = () => {
