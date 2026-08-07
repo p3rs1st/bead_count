@@ -1376,6 +1376,8 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
 
   await showMoreInventoryButton.click();
   await expect(inventoryDisplayControls).toContainText("已显示 60 / 60 色");
+  await expect(operationNotice(page)).toContainText("库存列表已展开");
+  await expect(operationNotice(page)).toContainText("已从 48 / 60 色调整为显示 60 / 60 色，库存数量未改变。");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" })).toContainText("收起到 48 色");
   const collapseInventoryButton = page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" });
@@ -1390,6 +1392,8 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(collapseInventoryButton).toHaveAttribute("aria-label", "收起库存列表，当前显示 60 色，收起到 48 色");
   await collapseInventoryButton.click();
   await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
+  await expect(operationNotice(page)).toContainText("库存列表已收起");
+  await expect(operationNotice(page)).toContainText("已从 60 / 60 色调整为显示 48 / 60 色，库存数量未改变。");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
 
   await page.getByText("图纸", { exact: true }).click();
@@ -1415,6 +1419,8 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
 
   await showMorePatternsButton.click();
   await expect(patternDisplayControls).toContainText("已显示 13 / 13 张");
+  await expect(operationNotice(page)).toContainText("图纸列表已展开");
+  await expect(operationNotice(page)).toContainText("已从 10 / 13 张调整为显示 13 / 13 张，图纸和库存未改变。");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toBeVisible();
   await page.getByLabel("长明细图纸 明细").click();
   const patternDetailContent = page.getByLabel("图纸明细内容");
@@ -1438,9 +1444,17 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
 
   await showMorePatternDetailButton.click();
   await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
+  await expect(operationNotice(page)).toContainText("图纸明细已展开");
+  await expect(operationNotice(page)).toContainText("已从 24 / 30 色调整为显示 30 / 30 色，图纸和库存未改变。");
   await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toBeVisible();
   const collapsePatternDetailButton = page.getByRole("button", { name: "收起图纸明细，当前显示 30 色，收起到 24 色" });
   await expect(collapsePatternDetailButton).toContainText("收起到 24 色");
+  await collapsePatternDetailButton.click();
+  await expect(patternDetailControls).toContainText("已显示 24 / 30 色");
+  await expect(operationNotice(page)).toContainText("图纸明细已收起");
+  await expect(operationNotice(page)).toContainText("已从 30 / 30 色调整为显示 24 / 30 色，图纸和库存未改变。");
+  await showMorePatternDetailButton.click();
+  await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("长明细图纸 扣减").dispatchEvent("click");
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
@@ -1465,6 +1479,8 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(collapsePatternsButton).toHaveAttribute("aria-label", "收起图纸列表，当前显示 13 张，收起到 10 张");
   await collapsePatternsButton.click();
   await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
+  await expect(operationNotice(page)).toContainText("图纸列表已收起");
+  await expect(operationNotice(page)).toContainText("已从 13 / 13 张调整为显示 10 / 13 张，图纸和库存未改变。");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
 
   await page.getByText("账号", { exact: true }).click();
@@ -1495,6 +1511,8 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
 
   await showMoreAccountsButton.click();
   await expect(accountDisplayControls).toContainText("已显示 15 / 15 个账号");
+  await expect(operationNotice(page)).toContainText("账号列表已展开");
+  await expect(operationNotice(page)).toContainText("已从 12 / 15 个账号调整为显示 15 / 15 个账号，账号数据未改变，当前账号未切换。");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" })).toContainText("收起到 12 个");
   await page.getByLabel("窗口保存中账号 重命名").click();
@@ -1513,6 +1531,8 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(collapseAccountsButton).toContainText("收起到 12 个");
   await collapseAccountsButton.click();
   await expect(accountDisplayControls).toContainText("已显示 12 / 15 个账号");
+  await expect(operationNotice(page)).toContainText("账号列表已收起");
+  await expect(operationNotice(page)).toContainText("已从 15 / 15 个账号调整为显示 12 / 15 个账号，账号数据未改变，当前账号未切换。");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
 });
 

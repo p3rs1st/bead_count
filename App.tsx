@@ -1915,6 +1915,20 @@ function AppContent() {
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
   };
+  const notifyWindowedListRangeChange = (
+    title: string,
+    previousVisibleCount: number,
+    nextVisibleCount: number,
+    totalCount: number,
+    unitLabel: string,
+    unchangedText: string,
+  ) => {
+    notify(
+      title,
+      `已从 ${previousVisibleCount} / ${totalCount} ${unitLabel}调整为显示 ${nextVisibleCount} / ${totalCount} ${unitLabel}，${unchangedText}`,
+      'info',
+    );
+  };
   const clearErrorNoticeOnInputChange = () => {
     setNotice((current) => current?.kind === 'error' ? null : current);
   };
@@ -2503,37 +2517,46 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    setVisibleInventoryCount((current) => Math.min(filteredInventory.length, current + inventoryListVisibleBatchSize));
+    const nextVisibleCount = Math.min(filteredInventory.length, visibleInventory.length + inventoryListVisibleBatchSize);
+    setVisibleInventoryCount(nextVisibleCount);
+    notifyWindowedListRangeChange('库存列表已展开', visibleInventory.length, nextVisibleCount, filteredInventory.length, '色', '库存数量未改变。');
   };
   const collapseInventoryList = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
+    notifyWindowedListRangeChange('库存列表已收起', visibleInventory.length, inventoryListInitialVisibleCount, filteredInventory.length, '色', '库存数量未改变。');
   };
   const showMorePatterns = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
-    setVisiblePatternCount((current) => Math.min(filteredPatterns.length, current + patternListVisibleBatchSize));
+    const nextVisibleCount = Math.min(filteredPatterns.length, visiblePatterns.length + patternListVisibleBatchSize);
+    setVisiblePatternCount(nextVisibleCount);
+    notifyWindowedListRangeChange('图纸列表已展开', visiblePatterns.length, nextVisibleCount, filteredPatterns.length, '张', '图纸和库存未改变。');
   };
   const collapsePatternList = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
     setVisiblePatternCount(patternListInitialVisibleCount);
+    notifyWindowedListRangeChange('图纸列表已收起', visiblePatterns.length, patternListInitialVisibleCount, filteredPatterns.length, '张', '图纸和库存未改变。');
   };
   const showMoreAccounts = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
-    setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));
+    const nextVisibleCount = Math.min(filteredAccounts.length, visibleAccounts.length + accountListVisibleBatchSize);
+    setVisibleAccountCount(nextVisibleCount);
+    notifyWindowedListRangeChange('账号列表已展开', visibleAccounts.length, nextVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');
   };
   const collapseAccountList = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
     setVisibleAccountCount(accountListInitialVisibleCount);
+    notifyWindowedListRangeChange('账号列表已收起', visibleAccounts.length, accountListInitialVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');
   };
 
   const onSingleMardChange = (value: string) => {
@@ -2723,6 +2746,21 @@ function AppContent() {
   const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount
     ? `补齐后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个`
     : '';
+  const showMorePatternDetailRows = () => {
+    if (!selectedPatternDetail || isActionBlockedByBusy()) {
+      return;
+    }
+    const nextVisibleCount = Math.min(selectedPatternDetail.rows.length, visibleSelectedPatternRows.length + patternDetailVisibleBatchSize);
+    setVisiblePatternDetailCount(nextVisibleCount);
+    notifyWindowedListRangeChange('图纸明细已展开', visibleSelectedPatternRows.length, nextVisibleCount, selectedPatternDetail.rows.length, '色', '图纸和库存未改变。');
+  };
+  const collapsePatternDetailRows = () => {
+    if (!selectedPatternDetail || isActionBlockedByBusy()) {
+      return;
+    }
+    resetPatternDetailWindow();
+    notifyWindowedListRangeChange('图纸明细已收起', visibleSelectedPatternRows.length, patternDetailInitialVisibleCount, selectedPatternDetail.rows.length, '色', '图纸和库存未改变。');
+  };
   const trimmedPatternName = patternName.trim();
   const hasPatternNameInput = Boolean(trimmedPatternName);
   const isPatternNameClearDisabled = !hasPatternNameInput || isBusy;
@@ -7174,11 +7212,7 @@ function AppContent() {
                       accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}
                       accessibilityLabel={showMorePatternDetailBusyAccessibilityLabel}
                       accessibilityHint={showMorePatternDetailAccessibilityHint}
-                      onPress={() =>
-                        setVisiblePatternDetailCount((count) =>
-                          Math.min(selectedPatternDetail.rows.length, count + patternDetailVisibleBatchSize),
-                        )
-                      }
+                      onPress={showMorePatternDetailRows}
                     >
                       <Text
                         style={[styles.compactSecondaryButtonText, isShowMorePatternDetailRowsDisabled && styles.disabledButtonText]}
@@ -7202,7 +7236,7 @@ function AppContent() {
                       accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}
                       accessibilityLabel={collapsePatternDetailBusyAccessibilityLabel}
                       accessibilityHint={collapsePatternDetailAccessibilityHint}
-                      onPress={resetPatternDetailWindow}
+                      onPress={collapsePatternDetailRows}
                     >
                       <Text
                         style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}

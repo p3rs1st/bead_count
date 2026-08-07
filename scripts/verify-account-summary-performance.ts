@@ -197,8 +197,10 @@ assertIncludes(appSource, "const collapseAccountsActionText = isBusy ? '处理�
 assertIncludes(appSource, "const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse accessibility label");
 assertIncludes(appSource, "const showMoreAccountsAccessibilityHint = '只展开当前账号列表显示范围，不会切换、重命名或删除账号。';", "account list accessibility hints");
 assertIncludes(appSource, "const collapseAccountsAccessibilityHint = '只收起当前账号列表显示范围，不会切换、重命名或删除账号。';", "account list accessibility hints");
-assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
+assertIncludes(appSource, "const nextVisibleCount = Math.min(filteredAccounts.length, visibleAccounts.length + accountListVisibleBatchSize);", "account list windowing");
+assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已展开', visibleAccounts.length, nextVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
+assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已收起', visibleAccounts.length, accountListInitialVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');", "account list windowing");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous account window reset");
 assertIncludes(appSource, "const accountWindowResetKey = [", "synchronous account window reset");
 assertIncludes(appSource, "const [appliedAccountWindowResetKey, setAppliedAccountWindowResetKey] = useState(accountWindowResetKey);", "synchronous account window reset");
@@ -313,9 +315,11 @@ assertIncludes(webTestSource, 'await expect(accountDisplayControls).toContainTex
 assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "显示更多账号，剩余 2 个" })).toContainText("显示更多 2 个");', "web account windowing coverage");
 assertIncludes(webTestSource, 'await expect(showMoreAccountsButton).toContainText("显示更多 3 个");', "web account windowing coverage");
 assertIncludes(webTestSource, "await showMoreAccountsButton.click();", "web account windowing coverage");
+assertIncludes(webTestSource, 'await expect(operationNotice(page)).toContainText("账号列表已展开");', "web account windowing coverage");
 assertIncludes(webTestSource, 'await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();', "web account windowing coverage");
 assertIncludes(webTestSource, 'await expect(collapseAccountsButton).toContainText("收起到 12 个");', "web account windowing coverage");
 assertIncludes(webTestSource, "await collapseAccountsButton.click();", "web account windowing coverage");
+assertIncludes(webTestSource, 'await expect(operationNotice(page)).toContainText("账号列表已收起");', "web account windowing coverage");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T20:28:47.991Z",
+  "generatedAt": "2026-08-07T21:02:48.370Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6bbae359665a61fe15f5b60aaae21b612b834b66bd8b4483661b6d72f4855193"
+      "sha256": "42e83d38da98f69a61f0ea6092bc3dc1085dd8f3313593712ee6531174a58903"
     },
     {
       "file": "App.tsx",
-      "sha256": "a544b221e6bf30460a730fc132800b939553fb6e274f40ad7ed97e7df3e8f292"
+      "sha256": "7390892925237685c385d99eb9dac5c543e9d1008e3d4f277fe2b4cf0b734514"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "49c2a41eb1a1e10970ee206513a9863e7b9a9372de82230db11df916f49a7fff"
+      "sha256": "29e1c1043f0cd79cbfaf90be2a2d2b13a01912820ba0d496a76b6854b3c44ec0"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 35222,
+      "bytes": 36083,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124655,
+      "bytes": 126925,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 67232,
+      "bytes": 70296,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81802,
+      "bytes": 85062,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 448662,
+      "bytes": 452642,
       "width": 1081,
       "height": 1999
     },
@@ -1364,8 +1364,8 @@
       },
       {
         "id": "windowed-list-busy-action-labels",
-        "requirement": "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running",
-        "sourceCheckCount": 49
+        "requirement": "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running and show notices after display-only expand/collapse actions",
+        "sourceCheckCount": 63
       },
       {
         "id": "notice-live-region",
