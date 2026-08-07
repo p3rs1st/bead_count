@@ -1214,7 +1214,7 @@ const busyProtectedActionCoverage = [
       "const clearPatternNameInput = () => {",
       "可留空，导入后默认使用图片文件名。",
       'accessibilityLabel="图纸导入流程说明"',
-      "选择图片后会先加入图纸列表并显示识别中，识别在后台继续；完成或失败都会提示。",
+      "选择图片后会先加入图纸列表并显示识别中；会优先读取色号用量栏，无法可信读取时按格取色统计，完成或失败都会提示。",
       "const hasPatternNameInput = Boolean(trimmedPatternName);",
       "const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';",
       "const patternNameClearAccessibilityHint = hasPatternNameInput ? inputClearAccessibilityHint : '当前没有可清空的图纸名称输入。';",

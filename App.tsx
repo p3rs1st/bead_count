@@ -5543,7 +5543,7 @@ function AppContent() {
               adjustsFontSizeToFit
               minimumFontScale={0.75}
             >
-              选择图片后会先加入图纸列表并显示识别中，识别在后台继续；完成或失败都会提示。
+              选择图片后会先加入图纸列表并显示识别中；会优先读取色号用量栏，无法可信读取时按格取色统计，完成或失败都会提示。
             </Text>
             <Pressable
               style={({ pressed }) => [

@@ -1067,7 +1067,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("选择图片并识别")).toBeVisible();
   const patternImportFlowHint = page.getByLabel("图纸导入流程说明");
   await expect(patternImportFlowHint).toContainText("选择图片后会先加入图纸列表并显示识别中");
-  await expect(patternImportFlowHint).toContainText("识别在后台继续；完成或失败都会提示");
+  await expect(patternImportFlowHint).toContainText("会优先读取色号用量栏");
+  await expect(patternImportFlowHint).toContainText("无法可信读取时按格取色统计");
+  await expect(patternImportFlowHint).toContainText("完成或失败都会提示");
   await expect(page.getByText("优先级测试图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await page.getByText("明细", { exact: true }).click();
@@ -3166,7 +3168,9 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("可留空，导入后默认使用图片文件名。")).toBeVisible();
   const patternImportFlowHint = page.getByLabel("图纸导入流程说明");
   await expect(patternImportFlowHint).toContainText("选择图片后会先加入图纸列表并显示识别中");
-  await expect(patternImportFlowHint).toContainText("识别在后台继续；完成或失败都会提示");
+  await expect(patternImportFlowHint).toContainText("会优先读取色号用量栏");
+  await expect(patternImportFlowHint).toContainText("无法可信读取时按格取色统计");
+  await expect(patternImportFlowHint).toContainText("完成或失败都会提示");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
   await patternNameInput.fill("临时图纸名称");
