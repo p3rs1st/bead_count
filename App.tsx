@@ -3322,7 +3322,7 @@ function AppContent() {
   const queryClearAccessibilityHint = hasQueryInput ? inputClearAccessibilityHint : '当前没有可清空的查询输入。';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
-  const collectionFillAccessibilityHint = batchInputOnlyAccessibilityHint;
+  const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const batchReplacementNoticeText = hasBatchInput ? '已替换原有批量输入。' : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
@@ -4952,7 +4952,7 @@ function AppContent() {
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}
-                  accessibilityHint={collectionFillAccessibilityHint}
+                  accessibilityHint={collectionFillAccessibilityHint(collection.label, collection.colors.length)}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >
