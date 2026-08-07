@@ -405,6 +405,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onPatternUsePress = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('准备扣减', async () =>",
       "const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);",
+      "notify('图纸扣减待确认', `${pattern.name} 已进入扣减预览，确认前不会扣减库存或标记图纸已扣减。`, 'info');",
       "notify('图纸扣减已取消', `${patternName} 保持未扣减，图纸和库存未改变。`, 'info');",
       "const deductPattern = async (pattern: Pattern, force: boolean) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
@@ -413,6 +414,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       {
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
+          "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
           "pattern deduct shows busy state while local persistence is pending",
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel button is disabled while local persistence is pending",
@@ -2064,6 +2066,7 @@ const contracts: FeedbackContract[] = [
           "pattern export download failure preserves active account data snapshot",
           "pattern export button recovers after download failure",
           "pattern export succeeds after download failure retry",
+          "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
           "pattern deduct completion summarizes affected colors and bead totals",
           "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
           "pattern deduct dialog labels disabled normal deduct while shortages remain",

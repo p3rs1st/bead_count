@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T19:08:38.596Z",
+  "generatedAt": "2026-08-07T19:21:39.938Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d44290b63fb2f818d0835c59f6724017bef1d2a2d07404ef6e3530e98d1396cb"
+      "sha256": "780f6322dbb2b34e5655403cb7237578e5d01979e61532b12a2434f7fb6c89cc"
     },
     {
       "file": "App.tsx",
-      "sha256": "b216f5ae9d10d774a64caee4c0c97759c462c11e39590790ef5855b15ce61dba"
+      "sha256": "4dc5ded84e96d78a5726530f51c8a2d10740fea9b700ec46f60cdb4938f31a4d"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e80332ed3fc1b34b7ce8ec16350b098af777ebda23116d7cb97010fe1a0910ee"
+      "sha256": "2e3c45ad85e207283168154065c941b38bfe0ad6dce105dacba28174211e77e4"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1378,
+    "sourceCheckCount": 1380,
     "reportReferenceCount": 104,
-    "checkedItemCount": 455
+    "checkedItemCount": 457
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 273,
+      "sourceCheckCount": 274,
       "reportEvidence": [
         {
           "reports": [
@@ -492,6 +492,7 @@
             "pattern export download failure preserves active account data snapshot",
             "pattern export button recovers after download failure",
             "pattern export succeeds after download failure retry",
+            "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
             "pattern deduct completion summarizes affected colors and bead totals",
             "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
             "pattern deduct dialog labels disabled normal deduct while shortages remain",
@@ -869,7 +870,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 36,
+      "sourceCheckCount": 37,
       "reportEvidence": [
         {
           "reports": [
@@ -877,6 +878,7 @@
             "mobile-pattern-actions-report.json"
           ],
           "checkedItems": [
+            "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern action cancel button is disabled while local persistence is pending",

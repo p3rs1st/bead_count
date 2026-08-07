@@ -3897,6 +3897,7 @@ function AppContent() {
       const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);
       setPatternActionDialogData(dialogData);
       setPatternActionId(pattern.id);
+      notify('图纸扣减待确认', `${pattern.name} 已进入扣减预览，确认前不会扣减库存或标记图纸已扣减。`, 'info');
     });
   };
 

@@ -4167,6 +4167,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail shortage fill explains global busy state",
       "available pattern action buttons show their active labels",
       "available pattern enables deduct and disables rollback",
+      "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
       "pattern deduct completion summarizes affected colors and bead totals",
       "pattern list shows deducted impact summary after normal deduct",
       "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
@@ -4350,7 +4351,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 273,
+    sourceCheckCount: 274,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4416,7 +4417,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 337,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 142,
+    checkedItemCount: 143,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4477,7 +4478,7 @@ const expectedLongActionEntryPointEvidence = [
     checkedItemCount: 4,
   },
   { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
-  { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 36, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
+  { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 37, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 24 },
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 19, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 10 },
