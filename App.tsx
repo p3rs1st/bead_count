@@ -7631,7 +7631,7 @@ const styles = StyleSheet.create({
     zIndex: 42,
   },
   suggestionItem: {
-    minHeight: 40,
+    minHeight: 44,
     justifyContent: 'center',
     borderBottomWidth: 1,
     borderBottomColor: '#EDF1F5',
@@ -7655,7 +7655,7 @@ const styles = StyleSheet.create({
     paddingRight: 12,
   },
   collectionChip: {
-    minHeight: 36,
+    minHeight: 44,
     justifyContent: 'center',
     borderRadius: 8,
     borderWidth: 1,
