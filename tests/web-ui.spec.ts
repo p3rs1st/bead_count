@@ -1118,6 +1118,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(backupImportFileHint).toContainText("导入前建议先导出当前账号完整备份，方便回退");
   await expect(backupImportFileHint).toContainText("请选择本应用导出的备份 ZIP");
   await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
+  const backupImportSafetyHint = page.getByLabel("完整备份导入前核对");
+  await expect(backupImportSafetyHint).toContainText("导入前核对");
+  await expect(backupImportSafetyHint).toContainText("当前账号已有 3 色 / 195 个 库存和 1 张 / 20 个 图纸用量");
+  await expect(backupImportSafetyHint).toContainText("导入前先导出完整备份");
+  await expect(backupImportSafetyHint).toContainText("之后可用备份文件回退");
   await expect(page.getByText("导入完成会提示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
@@ -1277,6 +1282,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen explains backup import target and merge behavior",
         "data screen explains inventory Excel versus full backup export use cases",
         "data screen explains full backup ZIP versus inventory Excel import files",
+        "data screen shows import-before-backup readiness guidance",
         "data screen explains backup import completion totals for verification",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
@@ -3602,6 +3608,10 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(backupImportFileHint).toContainText("导入前建议先导出当前账号完整备份，方便回退");
   await expect(backupImportFileHint).toContainText("请选择本应用导出的备份 ZIP");
   await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
+  const backupImportSafetyHint = page.getByLabel("完整备份导入前核对");
+  await expect(backupImportSafetyHint).toContainText("当前账号已有 1 色 / 7 个 库存和 0 张 / 0 个 图纸用量");
+  await expect(backupImportSafetyHint).toContainText("导入前先导出完整备份");
+  await expect(backupImportSafetyHint).toContainText("之后可用备份文件回退");
   await expect(page.getByText("导入完成会提示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
   const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
@@ -3779,6 +3789,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "data screen explains backup import merge behavior before file selection",
         "data screen explains export file use cases before backup import",
         "data screen explains full backup ZIP versus inventory Excel import files",
+        "data screen shows import-before-backup readiness guidance",
         "data screen explains backup import completion totals for verification",
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",

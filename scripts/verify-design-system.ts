@@ -72,11 +72,11 @@ const numericValues = (property: string) =>
 const borderRadii = numericValues("borderRadius");
 const fontSizes = numericValues("fontSize");
 const expectedRadius = {
-  count: 41,
+  count: 42,
   max: 8,
 } as const;
 const expectedTypography = {
-  count: 92,
+  count: 94,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

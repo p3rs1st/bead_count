@@ -2031,6 +2031,10 @@ function AppContent() {
   const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
   const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;
   const dataImportTargetText = `导入目标：${activeAccountName}`;
+  const hasDataImportBackupContent = activeData.inventory.length > 0 || activeData.patterns.length > 0;
+  const dataImportBackupReadinessText = hasDataImportBackupContent
+    ? `当前账号已有 ${dataSummaryInventoryText} 库存和 ${dataSummaryPatternUsageText} 图纸用量；导入前先导出完整备份，之后可用备份文件回退。`
+    : `当前账号暂无库存或图纸，可直接导入完整备份；导入后仍只合并到 ${activeAccountName}。`;
   const dataImportTargetDetailText = `完整备份会合并到当前账号 ${activeAccountName}，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。`;
   const dataExportChoiceDetailText = `库存 Excel 只导出 ${activeAccountName} 的库存，适合补货核对；完整备份包含该账号库存、图纸记录和图片，用于换机或迁移。`;
   const dataImportFileDetailText = `导入前建议先导出当前账号完整备份，方便回退；请选择本应用导出的备份 ZIP，库存 Excel 增删记录请从库存页导入。`;
@@ -6272,6 +6276,14 @@ function AppContent() {
                   {dataImportFileDetailText}
                 </Text>
               </View>
+              <View style={styles.dataTransferSafetyHint} accessibilityLabel="完整备份导入前核对">
+                <Text style={styles.dataTransferSafetyTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  导入前核对
+                </Text>
+                <Text style={styles.dataTransferSafetyText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {dataImportBackupReadinessText}
+                </Text>
+              </View>
             </View>
             <Pressable
               style={({ pressed }) => [
@@ -8147,6 +8159,27 @@ const styles = StyleSheet.create({
     color: '#355244',
     fontSize: 12,
     fontWeight: '600',
+    lineHeight: 17,
+  },
+  dataTransferSafetyHint: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E4C15B',
+    backgroundColor: '#FFF9E8',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  dataTransferSafetyTitle: {
+    color: '#7A4B00',
+    fontSize: 13,
+    fontWeight: '800',
+    lineHeight: 18,
+  },
+  dataTransferSafetyText: {
+    color: '#6F5D00',
+    fontSize: 12,
+    fontWeight: '700',
     lineHeight: 17,
   },
   patternDetailSummaryWrap: {

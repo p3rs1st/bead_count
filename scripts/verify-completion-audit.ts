@@ -3773,7 +3773,7 @@ const expectedLowStockTargetValidationEvidence = [
     ],
     checkedItem:
       "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-    sourceCheckCount: 31,
+    sourceCheckCount: 36,
     absentSourceCheckCount: 5,
     reportCount: 4,
   },
@@ -4246,6 +4246,7 @@ const expectedFeatureEntryEvidence = [
       "data screen explains backup import target and merge behavior",
       "data screen explains inventory Excel versus full backup export use cases",
       "data screen explains full backup ZIP versus inventory Excel import files",
+      "data screen shows import-before-backup readiness guidance",
       "inventory workbook download through UI",
       "inventory workbook downloaded content matches active account",
       "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
@@ -4284,6 +4285,7 @@ const expectedFeatureEntryEvidence = [
       "data screen explains backup import merge behavior before file selection",
       "data screen explains export file use cases before backup import",
       "data screen explains full backup ZIP versus inventory Excel import files",
+      "data screen shows import-before-backup readiness guidance",
       "backup zip fixture imports into the active account",
       "imported inventory merges with existing active-account inventory",
       "imported pattern and image record appear in pattern management",
@@ -5226,11 +5228,11 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
   limitation: string;
 };
 const expectedDesignSystemRadius = {
-  count: 41,
+  count: 42,
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 92,
+  count: 94,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

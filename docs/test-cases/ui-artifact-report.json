@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T14:58:31.638Z",
+  "generatedAt": "2026-08-07T15:20:32.429Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "967aeccf8c9510122b51f56d8a82b9aec22872add2471e5d533991bdea1ec7f3"
+      "sha256": "63e30f7740ce6a1f3390a3952373e8ffdffe3a7dd5a5dfd76d3de9416ec206de"
     },
     {
       "file": "App.tsx",
-      "sha256": "fbb9a4197da9c58035262c4c480550408e2a5d18b107480b91f5b0945a38305a"
+      "sha256": "1f1ac39084dc0a2500845e9aa3d4d4065069ffaa94ce83c8377ee6cb165a5c92"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d032c25862102d092e751fe09486e44ea2dc2347a0efad6b1a96d664eb8bb5c3"
+      "sha256": "e4a3af7c24559c7857d0318c480210aed665ed0a75d9236f1da8c4135837ab6b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32840,
+      "bytes": 33694,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127864,
+      "bytes": 127796,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 28119,
+      "bytes": 28107,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 67232,
+      "bytes": 70296,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 454205,
+      "bytes": 458430,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 51,
+      "checkedCount": 52,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 31,
+      "checkedCount": 32,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -337,7 +337,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 51,
+      "checkedCount": 52,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -437,7 +437,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 31,
+      "checkedCount": 32,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1505,7 +1505,7 @@
           "mobile-backup-import-report.json"
         ],
         "checkedItem": "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-        "sourceCheckCount": 31,
+        "sourceCheckCount": 36,
         "absentSourceCheckCount": 5,
         "reportCount": 4
       },
@@ -2023,6 +2023,7 @@
           "data screen explains backup import target and merge behavior",
           "data screen explains inventory Excel versus full backup export use cases",
           "data screen explains full backup ZIP versus inventory Excel import files",
+          "data screen shows import-before-backup readiness guidance",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
           "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
@@ -2061,6 +2062,7 @@
           "data screen explains backup import merge behavior before file selection",
           "data screen explains export file use cases before backup import",
           "data screen explains full backup ZIP versus inventory Excel import files",
+          "data screen shows import-before-backup readiness guidance",
           "backup zip fixture imports into the active account",
           "imported inventory merges with existing active-account inventory",
           "imported pattern and image record appear in pattern management",
