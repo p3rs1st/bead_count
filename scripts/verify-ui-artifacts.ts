@@ -1323,6 +1323,7 @@ const busyProtectedActionCoverage = [
       "findPaletteColorByCoco(code)",
       "return !second || looksLikeAmount(second)",
       "F2 5\\nC02 -2",
+      "每行填写 MARD、COCO 和数量，也可只填一个色号；共享数量留空时使用每行数量，填写后会套用到每行并忽略行内数量。",
       "共享数量需填写非 0 整数",
       "const totalInventoryBeadsResponsive = async (inventory: AccountData['inventory']) =>",
       "const previousTotal = await totalInventoryBeadsResponsive(currentData.inventory);",

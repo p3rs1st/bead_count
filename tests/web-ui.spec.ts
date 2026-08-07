@@ -1513,6 +1513,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   const batchFormatHint = page.getByLabel("批量增删格式说明");
   await expect(batchFormatHint).toContainText("每行填写 MARD、COCO 和数量");
   await expect(batchFormatHint).toContainText("共享数量留空时使用每行数量");
+  await expect(batchFormatHint).toContainText("填写后会套用到每行并忽略行内数量");
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(singleClearButton).toHaveAttribute("aria-label", "单色编辑暂无内容可清空");
   await expect(page.getByLabel("应用单色库存")).toContainText("待输入");

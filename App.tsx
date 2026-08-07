@@ -4957,7 +4957,7 @@ function AppContent() {
               adjustsFontSizeToFit
               minimumFontScale={0.75}
             >
-              每行填写 MARD、COCO 和数量，也可只填一个色号；共享数量留空时使用每行数量。
+              每行填写 MARD、COCO 和数量，也可只填一个色号；共享数量留空时使用每行数量，填写后会套用到每行并忽略行内数量。
             </Text>
             <TextInput
               style={[styles.textarea, isBusy && styles.disabledInput]}
