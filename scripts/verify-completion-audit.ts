@@ -3865,7 +3865,7 @@ const expectedFeatureEntryEvidence = [
       "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
       "low stock replenishment target can be adjusted",
       "low stock replenishment target can be reset to default",
-      "low stock reset notice confirms default target",
+      "low stock reset notice confirms default target without changing inventory",
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "low stock replenishment notice summarizes target and total amount",

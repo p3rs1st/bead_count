@@ -3559,7 +3559,7 @@ function AppContent() {
       return;
     }
     setLowStockTargetText(String(defaultLowStockTarget));
-    notify('补货目标已重置', `已恢复默认 ${defaultLowStockTarget} 个。`, 'info');
+    notify('补货目标已重置', `已恢复默认 ${defaultLowStockTarget} 个，只调整补货目标，库存数量未改变。`, 'info');
   };
 
   const fillLowStockToBatch = async () => {

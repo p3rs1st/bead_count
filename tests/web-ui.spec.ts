@@ -1825,7 +1825,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockTargetResetButton).toContainText("重置");
   await lowStockTargetResetButton.click();
   await expect(operationNotice(page)).toContainText("补货目标已重置");
-  await expect(operationNotice(page)).toContainText("已恢复默认 10 个。");
+  await expect(operationNotice(page)).toContainText("已恢复默认 10 个，只调整补货目标，库存数量未改变。");
   await expect(lowStockTargetInput).toHaveValue("10");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-label", "补货目标已是默认值");
@@ -2469,7 +2469,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
         "low stock replenishment target can be adjusted",
         "low stock replenishment target can be reset to default",
-        "low stock reset notice confirms default target",
+        "low stock reset notice confirms default target without changing inventory",
         "fractional low stock replenishment target shows default-value hint",
         "low stock warning can generate replenishment batch rows",
         "low stock replenishment notice summarizes target and total amount",

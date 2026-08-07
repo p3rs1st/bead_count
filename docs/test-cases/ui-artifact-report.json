@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T10:07:22.558Z",
+  "generatedAt": "2026-08-07T10:19:33.040Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "162340ee793ae4852df0bc83a4e15d5323a433d5f367d4c926d27ae9d330cdeb"
+      "sha256": "efa9875fbb96bf3ca20e03ac7261167405306072efa46caac3f4d34a8268e44d"
     },
     {
       "file": "App.tsx",
-      "sha256": "b7d881af0e82fe00d7a3a3fb600a0e034d2447dc4fc7df92edde88d3872f7643"
+      "sha256": "f9022b4223af83c53e8935c6992204a7251c538e22874d120bedc5c7c0a6157c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "305f0dcff589e7b80d1cc45f6cb83065fbaba07ce27c60a6df613c4aca57e8ed"
+      "sha256": "e9313d25539a569dde0c72359169cfcd59b5023ce1e2df9034e1dbf0624dc5be"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38162,
+      "bytes": 38164,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127864,
+      "bytes": 127796,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -1617,7 +1617,7 @@
           "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
           "low stock replenishment target can be adjusted",
           "low stock replenishment target can be reset to default",
-          "low stock reset notice confirms default target",
+          "low stock reset notice confirms default target without changing inventory",
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
           "low stock replenishment notice summarizes target and total amount",
