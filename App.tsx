@@ -2028,6 +2028,9 @@ function AppContent() {
   const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
   const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;
   const dataImportTargetText = `导入目标：${activeAccountName}`;
+  const dataImportTargetDetailText = `完整备份会合并到 ${activeAccountName}，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。`;
+  const dataExportChoiceDetailText = `库存 Excel 只导出 ${activeAccountName} 的库存，适合补货核对；完整备份包含该账号库存、图纸记录和图片，用于换机或迁移。`;
+  const dataImportFileDetailText = `请选择由本应用导出的完整备份 ZIP；导入前不会修改数据，库存 Excel 增删记录请从库存页导入。`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
       label: `${activeData.inventory.length} 色`,
@@ -6148,7 +6151,7 @@ function AppContent() {
                   {dataImportTargetText}
                 </Text>
                 <Text style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                  备份会合并到当前账号，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。
+                  {dataImportTargetDetailText}
                 </Text>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="导出文件用途说明">
@@ -6156,7 +6159,7 @@ function AppContent() {
                   导出选择
                 </Text>
                 <Text style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                  库存 Excel 适合补货核对；完整备份用于换机或迁移，并包含图纸记录和图片。
+                  {dataExportChoiceDetailText}
                 </Text>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入文件说明">
@@ -6164,7 +6167,7 @@ function AppContent() {
                   导入文件
                 </Text>
                 <Text style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                  请选择由本应用导出的完整备份 ZIP；库存 Excel 增删记录请从库存页导入。
+                  {dataImportFileDetailText}
                 </Text>
               </View>
             </View>
