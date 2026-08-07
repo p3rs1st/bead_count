@@ -1891,6 +1891,7 @@ function AppContent() {
   const [selectedPatternDetailData, setSelectedPatternDetailData] = useState<PatternDetailData | null>(null);
   const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
+  const zoomedPatternRef = useRef<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
   const [patternActionDialogData, setPatternActionDialogData] = useState<PatternActionDialogData | null>(null);
   const [rollbackPatternId, setRollbackPatternId] = useState<string | null>(null);
@@ -3481,6 +3482,7 @@ function AppContent() {
     setSelectedPattern(null);
     setSelectedPatternDetailData(null);
     resetPatternDetailWindow();
+    zoomedPatternRef.current = null;
     setZoomedPattern(null);
     setPatternActionId(null);
     setPatternActionDialogData(null);
@@ -4125,6 +4127,7 @@ function AppContent() {
       notify('无法放大图纸', '该图纸没有可预览图片。', 'error');
       return;
     }
+    zoomedPatternRef.current = pattern;
     setZoomedPattern(pattern);
   };
 
@@ -4132,7 +4135,13 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const pattern = zoomedPatternRef.current;
+    if (!pattern) {
+      return;
+    }
+    zoomedPatternRef.current = null;
     setZoomedPattern(null);
+    notify('全屏图纸已关闭', `${pattern.name} 仅关闭全屏查看，图纸和库存未改变。`, 'info');
   };
 
   const closePatternActionDialog = () => {

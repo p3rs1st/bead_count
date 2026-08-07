@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T18:04:13.293Z",
+  "generatedAt": "2026-08-07T18:19:02.614Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "143d30775a88579ab68bed3e80600280fca63cff6f11061743d2809fdf4ecf1f"
+      "sha256": "e6c02534418dbb55febda643729063eb6fbfc406906bafa4ac88b91e97affd4d"
     },
     {
       "file": "App.tsx",
-      "sha256": "fd3dfbf1d61427088c91ca27dd4cc8fe696e0fa61a778e637323b1b16d720a83"
+      "sha256": "cd40a401d4024b3e0a4a27af4f68f08a83a34b2c6bfe5363cadfe4c4871070ff"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4ec430a5bbe352785db46037ba3bb0138fb43c6c92416b989039c738a17463ff"
+      "sha256": "6aece26f82c8b8e6d6bd93fc4d3b44c0882f81be861f9e882b0c0037ef60d955"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1365,
+    "sourceCheckCount": 1372,
     "reportReferenceCount": 104,
-    "checkedItemCount": 448
+    "checkedItemCount": 449
   },
   "contracts": [
     {
@@ -127,7 +127,7 @@
     {
       "id": "modal-close-busy-guards",
       "requirement": "All modal request-close handlers are routed through the same busy guard before clearing dialog or detail state, so native back/escape close requests cannot dismiss in-progress workflows.",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -454,7 +454,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 332,
+      "sourceCheckCount": 335,
       "reportEvidence": [
         {
           "reports": [
@@ -525,6 +525,7 @@
             "pattern zoom button is disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close notice confirms pattern and inventory are unchanged",
+            "pattern zoom close notice confirms pattern and inventory are unchanged",
             "pattern detail close button is disabled while local persistence is pending",
             "pattern detail close button explains global busy state during pattern save",
             "pattern detail inventory edit button is disabled while local persistence is pending",

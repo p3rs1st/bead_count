@@ -3470,7 +3470,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 342,
+    sourceCheckCount: 347,
   },
   {
     id: "account-mutating-actions",
@@ -4133,6 +4133,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail shortage action fills batch replenishment input",
       "pattern detail rows can fill inventory edit inputs",
       "pattern detail close notice confirms pattern and inventory are unchanged",
+      "pattern zoom close notice confirms pattern and inventory are unchanged",
       "pattern detail inventory edit notice includes current stock",
       "pattern detail inventory edit also updates the query result",
       "query result shows selected color demand from active patterns",
@@ -4366,7 +4367,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "modal-close-busy-guards",
-    sourceCheckCount: 14,
+    sourceCheckCount: 18,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 20,
@@ -4408,10 +4409,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 332,
+    sourceCheckCount: 335,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 137,
+    checkedItemCount: 138,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

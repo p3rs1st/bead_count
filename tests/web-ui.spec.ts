@@ -1084,6 +1084,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("关闭全屏图纸")).toContainText("关闭");
   await page.getByLabel("关闭全屏图纸").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("全屏图纸已关闭");
+  await expect(operationNotice(page)).toContainText("优先级测试图纸 仅关闭全屏查看，图纸和库存未改变。");
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("关闭图纸明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
@@ -3700,6 +3702,8 @@ test("full backup import merges inventory and patterns into the active web accou
   ).toBeVisible();
   await page.getByLabel("关闭全屏图纸").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("全屏图纸已关闭");
+  await expect(operationNotice(page)).toContainText("备份导入图纸 仅关闭全屏查看，图纸和库存未改变。");
   await expect(snapshotActiveAccountData(page)).resolves.toMatchObject({
     patterns: expect.arrayContaining([
       expect.objectContaining({
@@ -4588,6 +4592,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   expect(detailB2Index).toBeGreaterThanOrEqual(0);
   expect(detailF2Index).toBeGreaterThanOrEqual(0);
   expect(detailB2Index).toBeLessThan(detailF2Index);
+  await page.getByLabel("库存充足图纸 打开全屏").click();
+  await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toBeVisible();
+  await page.getByLabel("关闭全屏图纸").click();
+  await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("全屏图纸已关闭");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 仅关闭全屏查看，图纸和库存未改变。");
   await page.getByLabel("关闭图纸明细").click();
   await expect(operationNotice(page)).toContainText("图纸明细已关闭");
   await expect(operationNotice(page)).toContainText("库存充足图纸 仅关闭查看，图纸和库存未改变。");
@@ -5117,6 +5127,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
         "pattern detail close notice confirms pattern and inventory are unchanged",
+        "pattern zoom close notice confirms pattern and inventory are unchanged",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit notice includes current stock",
         "pattern detail inventory edit also updates the query result",
