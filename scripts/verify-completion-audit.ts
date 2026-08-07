@@ -4006,6 +4006,7 @@ const expectedFeatureEntryEvidence = [
       "blank account rename keeps save action disabled with a reason label",
       "account rename clear notice confirms cleared pending name and unchanged account data",
       "account rename inline controls expose explicit cancel and save labels",
+      "account rename start notice confirms save is required before account data changes",
       "account rename cancel closes inline editor without renaming the account",
       "account rename cancel notice confirms retained account data",
       "account rename shows busy state while local persistence is pending",
@@ -4409,10 +4410,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 335,
+    sourceCheckCount: 336,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 138,
+    checkedItemCount: 139,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

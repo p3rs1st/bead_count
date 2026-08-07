@@ -4456,6 +4456,7 @@ function AppContent() {
     }
     setEditingAccountId(accountId);
     setEditingAccountName(name);
+    notify('账号重命名待保存', `${name} 已进入重命名编辑，保存前账号数据未改变。`, 'info');
   };
 
   const cancelRenameAccount = () => {

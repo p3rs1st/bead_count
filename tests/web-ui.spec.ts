@@ -2775,6 +2775,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByPlaceholder("新账号名称").fill("");
 
   await page.getByLabel("临时账号 重命名").click();
+  await expect(operationNotice(page)).toContainText("账号重命名待保存");
+  await expect(operationNotice(page)).toContainText("临时账号 已进入重命名编辑，保存前账号数据未改变。");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("主账号");
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法重命名");
@@ -3030,6 +3032,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "blank account rename keeps save action disabled with a reason label",
         "account rename clear notice confirms cleared pending name and unchanged account data",
         "account rename inline controls expose explicit cancel and save labels",
+        "account rename start notice confirms save is required before account data changes",
         "account rename cancel closes inline editor without renaming the account",
         "account rename cancel notice confirms retained account data",
         "account rename shows busy state while local persistence is pending",
