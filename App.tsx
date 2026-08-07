@@ -2876,6 +2876,7 @@ function AppContent() {
   const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
   const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';
+  const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换或修改账号。';
   const accountSearchClearAccessibilityHint = hasAccountSearch ? inputClearAccessibilityHint : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
@@ -6337,6 +6338,9 @@ function AppContent() {
                 </Text>
               </Pressable>
             </View>
+            <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+              {accountSearchScopeHintText}
+            </Text>
             <View style={styles.summaryActionRow}>
               <Text
                 style={styles.inventorySummaryText}

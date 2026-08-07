@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T06:04:35.118Z",
+  "generatedAt": "2026-08-07T06:17:39.179Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2917c64c7bb58368d5d05762f588fcbe87147f24f0fd46126ec943e978a13a3f"
+      "sha256": "c0fa43a81421538e94696e92e1f9544fc9024e6cfb25f2f15266b0a1c0ce23ff"
     },
     {
       "file": "App.tsx",
-      "sha256": "416493a1817ed70fc78eea56ecf3cefb864416e4b6163dea5cc2ca7d62cb5e8a"
+      "sha256": "a6adf3c73455b417c77d406dde92ea2c7ff0aa2bb5f76adab7d3f311e3177db1"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a90abd27a3b0b49ce369d131146785f770c0241f54a3c7bd207de08cc756dbc7"
+      "sha256": "e1a903d74769ae39ce609de630bbe57b55be8a57467e362e2d7322083f1958f1"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 33025,
+      "bytes": 34443,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35227,
+      "bytes": 35688,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 29495,
+      "bytes": 29928,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 80962,
+      "bytes": 79001,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81318,
+      "bytes": 88678,
       "width": 1081,
       "height": 1999
     },
@@ -217,7 +217,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 67,
+      "checkedCount": 68,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -357,7 +357,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 67,
+      "checkedCount": 68,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1516,7 +1516,7 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "account search result cards show the matched account, inventory, or pattern source",
-        "sourceCheckCount": 22,
+        "sourceCheckCount": 24,
         "absentSourceCheckCount": 4,
         "reportCount": 2
       },
@@ -1734,6 +1734,7 @@
           "account search narrows list by account name",
           "account search narrows list by inventory color",
           "account search narrows list by pattern name",
+          "account search scope hint explains searchable account inventory and pattern fields",
           "account search result cards show the matched account, inventory, or pattern source",
           "account search empty state is explicit",
           "account search empty state suggests clearing or changing keywords",

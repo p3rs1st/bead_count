@@ -2593,6 +2593,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(restoreAccountSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(restoreAccountSearchButton).toHaveAttribute("aria-label", "账号已显示全部搜索结果");
   await expect(restoreAccountSearchButton).toContainText("已全部");
+  await expect(page.getByText("可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换或修改账号。")).toBeVisible();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
@@ -2967,6 +2968,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search narrows list by account name",
         "account search narrows list by inventory color",
         "account search narrows list by pattern name",
+        "account search scope hint explains searchable account inventory and pattern fields",
         "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
         "account search empty state suggests clearing or changing keywords",
