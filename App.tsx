@@ -7539,7 +7539,9 @@ const styles = StyleSheet.create({
   },
   noticeCloseButton: {
     flexShrink: 0,
-    minHeight: 34,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
     borderWidth: 1,

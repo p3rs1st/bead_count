@@ -172,7 +172,7 @@ const requiredStyleSnippets = [
       "style={styles.noticeTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{notice.title}</Text>",
       "style={styles.noticeMessage} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
       "noticeContent: {\n    flex: 1,\n    minWidth: 0",
-      "noticeCloseButton: {\n    flexShrink: 0",
+      "noticeCloseButton: {\n    flexShrink: 0,\n    minWidth: 44,\n    minHeight: 44,\n    alignItems: 'center'",
       "style={[styles.noticeCloseText, isBusy && styles.disabledButtonText]}\n              numberOfLines={1}\n              adjustsFontSizeToFit\n              minimumFontScale={0.75}",
       "style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.dialogBody} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}",
@@ -368,6 +368,7 @@ const requiredStyleSnippets = [
     snippets: [
       "smallButton: {\n    minWidth: 44,\n    minHeight: 44",
       "dangerSmallButton: {\n    minWidth: 44,\n    minHeight: 44",
+      "noticeCloseButton: {\n    flexShrink: 0,\n    minWidth: 44,\n    minHeight: 44",
       "patternActionDialogButton: {\n    minHeight: 44",
     ],
   },
