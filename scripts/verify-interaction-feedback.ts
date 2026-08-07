@@ -434,7 +434,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "accessibilityHint={patternShortageFillAccessibilityHint}",
       "await runBusy('生成缺口', async () =>",
       "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);",
-      "notify('已填入缺口', appendBatchReplacementNotice(",
+      "notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + shortageTotal} 个。`), 'info');",
     ],
     reportEvidence: [
       {
@@ -1294,7 +1294,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "await runBusy('生成补库存', async () =>" },
       { file: "App.tsx", snippet: "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');\n      setTab('inventory');" },
-      { file: "App.tsx", snippet: "共需 ${lowStockReplenishTotal} 个。补齐后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。" },
+      { file: "App.tsx", snippet: "notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"填入低库存补货到批量输入\")).toContainText(\"补到 12 个\");" },
       { file: "tests/web-ui.spec.ts", snippet: 'await expect(busyLowStockReplenishmentButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，处理中");' },
       { file: "App.tsx", snippet: "const switchTab = (nextTab: Tab) => {\n    if (isActionBlockedByBusy())" },

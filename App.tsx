@@ -3578,7 +3578,7 @@ function AppContent() {
       setBatchCodes(batchCodes);
       setBatchDelta('');
       setTab('inventory');
-      notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');
+      notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');
     });
   };
 
@@ -3936,7 +3936,7 @@ function AppContent() {
       setSelectedPattern(null);
       setSelectedPatternDetailData(null);
       setTab('inventory');
-      notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后当前账号库存 ${totalBeads + shortageTotal} 个。`), 'info');
+      notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + shortageTotal} 个。`), 'info');
     });
   };
 
@@ -3959,7 +3959,7 @@ function AppContent() {
       setTab('inventory');
       notify(
         '已填入筛选缺口',
-        appendBatchReplacementNotice(`${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆的批量补库存记录。补齐后当前账号库存 ${totalBeads + shortageBatch.shortageTotal} 个。`),
+        appendBatchReplacementNotice(`${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆的批量补库存记录。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + shortageBatch.shortageTotal} 个。`),
         'info',
       );
     });
