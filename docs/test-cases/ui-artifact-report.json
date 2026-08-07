@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T19:21:38.141Z",
+  "generatedAt": "2026-08-07T19:54:34.733Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0c3025935852822ec3f78d800bd3c0f30a77979159caedefd4d5f3b1a3aa5b21"
+      "sha256": "a3f71730803568ef1d117e2708584154cd33e41e560f63112bc4465c7a8a628e"
     },
     {
       "file": "App.tsx",
-      "sha256": "4dc5ded84e96d78a5726530f51c8a2d10740fea9b700ec46f60cdb4938f31a4d"
+      "sha256": "e513c65934d829281176d42dec9139a11e9b7f416156821cf7e73850848dc2af"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2e3c45ad85e207283168154065c941b38bfe0ad6dce105dacba28174211e77e4"
+      "sha256": "9ff60d2b81ab2c3b5a57d63c67b51cbcc397ef0c296dc63ba7732bec9ed00ffd"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37013,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84973,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 458430,
+      "bytes": 454205,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 52,
+      "checkedCount": 53,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 153,
+      "checkedCount": 154,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -337,7 +337,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 52,
+      "checkedCount": 53,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 153,
+      "checkedCount": 154,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1178,7 +1178,7 @@
         ],
         "disabledControl": "accessibilityLabel={patternDeleteAccessibilityLabel}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 347
+        "sourceCheckCount": 348
       },
       {
         "id": "account-mutating-actions",
@@ -1907,6 +1907,7 @@
           "pattern detail shortage action fills batch replenishment input",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail close notice confirms pattern and inventory are unchanged",
+          "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
           "pattern zoom close notice confirms pattern and inventory are unchanged",
           "pattern detail inventory edit notice includes current stock",
           "pattern detail inventory edit also updates the query result",

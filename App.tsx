@@ -4133,6 +4133,7 @@ function AppContent() {
     }
     zoomedPatternRef.current = pattern;
     setZoomedPattern(pattern);
+    notify('全屏图纸已打开', `${pattern.name} 已进入全屏查看，可双指缩放或拖动查看细节；图纸和库存未改变。`, 'info');
   };
 
   const closeZoomedPattern = () => {

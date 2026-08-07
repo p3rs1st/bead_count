@@ -1079,6 +1079,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByLabel("优先级测试图纸 打开全屏").click();
   const zoomModal = page.getByLabel("全屏图纸对话框", { exact: true });
   await expect(zoomModal).toBeVisible();
+  await expect(operationNotice(page)).toContainText("全屏图纸已打开");
+  await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入全屏查看，可双指缩放或拖动查看细节；图纸和库存未改变。");
   await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
   await expect(zoomModal.getByText("识别成功 · 色号栏 · 2 色 / 20 个 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("关闭全屏图纸")).toContainText("关闭");
@@ -1271,6 +1273,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "pattern list and detail modal",
         "pattern import flow hint explains background recognition and completion feedback",
         "pattern full-screen zoom modal",
+        "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
         "pattern full-screen zoom header keeps recognition method and usage context visible",
         "pattern detail and full-screen modals expose stable labels",
         "pattern modal close controls return to the previous context",
@@ -4600,6 +4603,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   expect(detailB2Index).toBeLessThan(detailF2Index);
   await page.getByLabel("库存充足图纸 打开全屏").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toBeVisible();
+  await expect(operationNotice(page)).toContainText("全屏图纸已打开");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入全屏查看，可双指缩放或拖动查看细节；图纸和库存未改变。");
   await page.getByLabel("关闭全屏图纸").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("全屏图纸已关闭");
@@ -5139,6 +5144,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
         "pattern detail close notice confirms pattern and inventory are unchanged",
+        "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
         "pattern zoom close notice confirms pattern and inventory are unchanged",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit notice includes current stock",
