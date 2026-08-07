@@ -3284,7 +3284,7 @@ function AppContent() {
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const singleClearAccessibilityHint = hasSingleEditInput ? inputClearAccessibilityHint : '当前没有可清空的单色编辑输入。';
   const accountCreateAccessibilityHint = hasAccountNameInput
-    ? '会新增一个空账号并立即切换到该账号，现有账号库存和图纸不会被修改。'
+    ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，现有账号库存和图纸不会被修改。')
     : '输入账号名称后才能创建并切换。';
   const batchApplyActionText = hasBatchInput
     ? isBusy
@@ -6319,7 +6319,7 @@ function AppContent() {
                   ? '保存重命名账号'
                   : '保存重命名账号，待名称';
               const renameSaveAccessibilityHint = hasEditingAccountNameInput
-                ? '只会保存当前账号名称，库存数量和图纸不会被修改。'
+                ? appendCompletionFeedbackHint('只会保存当前账号名称，库存数量和图纸不会被修改。')
                 : '输入新的账号名称后才能保存。';
               return (
                 <View
