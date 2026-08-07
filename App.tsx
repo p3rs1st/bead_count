@@ -4449,8 +4449,12 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const accountName = stateRef.current?.accounts.find((item) => item.id === editingAccountId)?.name;
     setEditingAccountId(null);
     setEditingAccountName('');
+    if (accountName) {
+      notify('账号重命名已取消', `${accountName} 已保留，账号数据未改变。`, 'info');
+    }
   };
 
   const clearRenameAccountInput = () => {

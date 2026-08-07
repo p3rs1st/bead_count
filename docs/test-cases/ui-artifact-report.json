@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T17:28:01.841Z",
+  "generatedAt": "2026-08-07T17:49:25.014Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3f8ecc77d6711c3c9f0008afb3585f40823c821ce0632994bba1d54021e1746e"
+      "sha256": "ce956acce58ebec42914213ff54b0689b64e728ba2f63d922eaf4816e73ae907"
     },
     {
       "file": "App.tsx",
-      "sha256": "2155afee3a77e30ebff1a2d79f48fbac7f93cea4e35dce3cb4bab8eacebbc731"
+      "sha256": "a597fa07c0e402995f43032efc5bbff18c720fd54f654c23d869ee0cafc06189"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "479b00c053665b9ed1cec7e79f4f2715c45d054888d3ecc0a9c5762d38507a0c"
+      "sha256": "07c5068f10a9da48bbcf6d2745ec538ec4aa7bb9850ad3563d29e02c091f6ece"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127796,
+      "bytes": 127864,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 458430,
+      "bytes": 454205,
       "width": 1081,
       "height": 1999
     },
@@ -217,7 +217,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 70,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -357,7 +357,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 70,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1193,7 +1193,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 188
+        "sourceCheckCount": 189
       }
     ],
     "busyInteractionReports": [
@@ -1769,6 +1769,7 @@
           "account rename clear notice confirms cleared pending name and unchanged account data",
           "account rename inline controls expose explicit cancel and save labels",
           "account rename cancel closes inline editor without renaming the account",
+          "account rename cancel notice confirms retained account data",
           "account rename shows busy state while local persistence is pending",
           "account rename save button is disabled while local persistence is pending",
           "account rename card action label explains save busy state",

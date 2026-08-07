@@ -3478,7 +3478,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 188,
+    sourceCheckCount: 189,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4007,6 +4007,7 @@ const expectedFeatureEntryEvidence = [
       "account rename clear notice confirms cleared pending name and unchanged account data",
       "account rename inline controls expose explicit cancel and save labels",
       "account rename cancel closes inline editor without renaming the account",
+      "account rename cancel notice confirms retained account data",
       "account rename shows busy state while local persistence is pending",
       "account rename save button is disabled while local persistence is pending",
       "account rename card action label explains save busy state",
@@ -4406,10 +4407,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 329,
+    sourceCheckCount: 330,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 135,
+    checkedItemCount: 136,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

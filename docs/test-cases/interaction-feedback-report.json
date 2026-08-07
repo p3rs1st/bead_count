@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T17:28:03.630Z",
+  "generatedAt": "2026-08-07T17:49:26.811Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4996b7365d163ded991fe490e141cdd73e77dbed9a3613e32b360a03556aa4b8"
+      "sha256": "791a2057b463fd5406c7aef1493a3126e1da0f71439f28892f2990c392ace7aa"
     },
     {
       "file": "App.tsx",
-      "sha256": "2155afee3a77e30ebff1a2d79f48fbac7f93cea4e35dce3cb4bab8eacebbc731"
+      "sha256": "a597fa07c0e402995f43032efc5bbff18c720fd54f654c23d869ee0cafc06189"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "479b00c053665b9ed1cec7e79f4f2715c45d054888d3ecc0a9c5762d38507a0c"
+      "sha256": "07c5068f10a9da48bbcf6d2745ec538ec4aa7bb9850ad3563d29e02c091f6ece"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1360,
+    "sourceCheckCount": 1361,
     "reportReferenceCount": 104,
-    "checkedItemCount": 446
+    "checkedItemCount": 447
   },
   "contracts": [
     {
@@ -454,7 +454,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 329,
+      "sourceCheckCount": 330,
       "reportEvidence": [
         {
           "reports": [
@@ -599,6 +599,7 @@
             "correcting new account name clears the stale duplicate-name notice",
             "correcting account rename input clears the stale duplicate-name notice",
             "account rename clear notice confirms cleared pending name and unchanged account data",
+            "account rename cancel notice confirms retained account data",
             "account rename clear button explains save busy state",
             "account rename save button is disabled while local persistence is pending",
             "account rename card action label explains save busy state",
