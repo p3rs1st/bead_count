@@ -2781,7 +2781,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill(" 临时账号 ");
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("账号名称未改变");
-  await expect(operationNotice(page)).toContainText("临时账号 已保持原名称。");
+  await expect(operationNotice(page)).toContainText("临时账号 已保持原名称，账号数据未改变。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
   await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();

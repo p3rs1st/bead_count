@@ -4438,7 +4438,7 @@ function AppContent() {
     if (account.name.trim() === nextName) {
       setEditingAccountId(null);
       setEditingAccountName('');
-      notify('账号名称未改变', `${account.name} 已保持原名称。`, 'info');
+      notify('账号名称未改变', `${account.name} 已保持原名称，账号数据未改变。`, 'info');
       return;
     }
     await runBusy('保存账号', async () => {

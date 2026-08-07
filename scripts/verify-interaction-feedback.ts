@@ -1904,7 +1904,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "pressed && !isRenameSaveDisabled && styles.primaryButtonPressed" },
       { file: "App.tsx", snippet: "{renameSaveActionText}" },
       { file: "App.tsx", snippet: "notify('账号已重命名', `${account.name} → ${nextName}`);" },
-      { file: "App.tsx", snippet: "notify('账号名称未改变', `${account.name} 已保持原名称。`, 'info');" },
+      { file: "App.tsx", snippet: "notify('账号名称未改变', `${account.name} 已保持原名称，账号数据未改变。`, 'info');" },
       { file: "App.tsx", snippet: "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');" },
       { file: "App.tsx", snippet: "notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
       { file: "App.tsx", snippet: "const buildAccountDeletePlanResponsive = async (accounts: AppState['accounts'], accountId: string, activeAccountId: string) =>" },

@@ -2091,7 +2091,7 @@ const busyProtectedActionCoverage = [
       "notify('无法创建账号', '已存在同名账号。', 'error');",
       "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');",
       "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');",
-      "notify('账号名称未改变', `${account.name} 已保持原名称。`, 'info');",
+      "notify('账号名称未改变', `${account.name} 已保持原名称，账号数据未改变。`, 'info');",
       "notify('无法重命名', '已存在同名账号。', 'error');",
       "notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');",
       "notify('无法删除账号', '账号数据尚未加载完成，请稍后再试。', 'error');",
