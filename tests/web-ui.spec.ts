@@ -2022,6 +2022,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel(/^M C5 \/ C H07 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 7 个。");
+  await expect(operationNotice(page)).toContainText("仅填入单色编辑，库存数量未改变；点应用后才会更新库存。");
   await expect(operationNotice(page)).toContainText("将沿用当前数量 -4。");
   await expect(singleMardInput).toHaveValue("C5");
   await expect(singleCocoInput).toHaveValue("H07");
@@ -2132,6 +2133,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryPatternDemandFillButton).toContainText("无需补图纸");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
+  await expect(operationNotice(page)).toContainText("仅填入单色编辑，库存数量未改变；点应用后才会更新库存。");
   await expect(singleMardInput).toHaveValue("B2");
   await expect(singleCocoInput).toHaveValue("F08");
 
@@ -4561,6 +4563,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 4")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已选择颜色");
+  await expect(operationNotice(page)).toContainText("仅填入单色编辑，库存数量未改变；点应用后才会更新库存。");
   await page.getByText("图纸", { exact: true }).click();
 
   await page.getByLabel("库存充足图纸 扣减").click();

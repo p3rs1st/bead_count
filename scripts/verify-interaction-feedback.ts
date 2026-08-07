@@ -1184,7 +1184,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setSingleCoco(matchedColor?.coco ?? '');" },
       { file: "App.tsx", snippet: "setSingleMard(matchedColor?.mard ?? '');" },
       { file: "App.tsx", snippet: "const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';" },
-      { file: "App.tsx", snippet: "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。${singleDeltaReuseText}`, 'info');" },
+      { file: "App.tsx", snippet: "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。仅填入单色编辑，库存数量未改变；点应用后才会更新库存。${singleDeltaReuseText}`, 'info');" },
       { file: "App.tsx", snippet: "const ignoredDetail = preview.ignored" },
       { file: "App.tsx", snippet: "共享数量需填写非 0 整数" },
       { file: "App.tsx", snippet: "applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`)" },
