@@ -21,6 +21,7 @@ type BatchCodeInputErgonomics = {
   autoCorrect: false;
   multiline: true;
   returnKeyType: "done";
+  textAlignVertical: "top";
 };
 
 type NumericInputErgonomics = {
@@ -313,6 +314,10 @@ assert(batchCodeInputBlock.includes('autoCapitalize="characters"'), "batch color
 assert(batchCodeInputBlock.includes("autoCorrect={false}"), "batch color-list input must disable autocorrect for bead codes");
 assert(batchCodeInputBlock.includes("multiline"), "batch color-list input must remain multiline");
 assert(batchCodeInputBlock.includes('returnKeyType="done"'), "batch color-list input must keep a done return key");
+assert(
+  /textarea: \{[\s\S]*?textAlignVertical: 'top'/.test(appSource),
+  "batch color-list multiline input must top-align text for Android readability",
+);
 assert.equal(
   (appSource.match(/onSubmitEditing=\{onBlur\}/gu) ?? []).length,
   expectedColorCodeKeyboardInputCount,
@@ -422,6 +427,7 @@ const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
   autoCorrect: false,
   multiline: true,
   returnKeyType: "done",
+  textAlignVertical: "top",
 };
 const numericInputErgonomics: NumericInputErgonomics = {
   inputLabels: [...expectedNumericKeyboardInputLabels],

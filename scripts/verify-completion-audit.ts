@@ -5118,6 +5118,7 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     autoCorrect: boolean;
     multiline: boolean;
     returnKeyType: string;
+    textAlignVertical: string;
   };
   numericInputErgonomics: {
     inputLabels: string[];
@@ -9586,6 +9587,7 @@ assert.deepEqual(
     autoCorrect: false,
     multiline: true,
     returnKeyType: "done",
+    textAlignVertical: "top",
   },
   "TextInput disabled-state consistency report must pin batch code-list keyboard ergonomics",
 );
