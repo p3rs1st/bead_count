@@ -2001,7 +2001,7 @@ function AppContent() {
       ? '填入低库存补货到批量输入'
       : '填入低库存补货到批量输入，无需补货';
   const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment
-    ? '会把建议补货数量填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。'
+    ? `会把 ${lowStockReplenishRows.length} 色低库存建议补货填入批量输入，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个；仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。`
     : '当前没有需要填入批量输入的补货数量，不会修改库存数量。';
   const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存或图纸。';
