@@ -3264,7 +3264,7 @@ function AppContent() {
   const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';
   const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';
   const queryEditAccessibilityHint = queryColor
-    ? '只会把该颜色填入单色编辑，不会立即修改库存；检查数量后点应用保存。'
+    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`
     : '先查询到有效 MARD 或 COCO 色号后才能编辑。';
   const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? '补齐查询颜色，处理中' : '补齐查询颜色';
   const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? '填入查询颜色图纸缺口到批量输入，处理中' : '填入查询颜色图纸缺口到批量输入';

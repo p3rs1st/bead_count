@@ -395,6 +395,7 @@ assert(
     "const batchInputOnlyAccessibilityHint = '只会把数量填入批量输入，不会立即修改库存；检查后点批量应用保存。';",
     "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';",
     "const accountCreateAccessibilityHint = hasAccountNameInput\n    ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，现有账号库存和图纸不会被修改。')\n    : '输入账号名称后才能创建并切换。';",
+    "const queryEditAccessibilityHint = queryColor\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`\n    : '先查询到有效 MARD 或 COCO 色号后才能编辑。';",
     "const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`\n    : unavailableBatchInputAccessibilityHint;",
     "const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`\n    : unavailableBatchInputAccessibilityHint;",
     "const collectionFillAccessibilityHint = batchInputOnlyAccessibilityHint;",

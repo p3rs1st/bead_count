@@ -1212,7 +1212,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('查询颜色已清空', '已清空查询 MARD 和 COCO。', 'info');" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setSingleMard(normalizedMard);" },
       { file: "App.tsx", snippet: "const queryEditActionText = queryColor ? isBusy ? '处理中' : '编辑' : '待查询';" },
-      { file: "App.tsx", snippet: "const queryEditAccessibilityHint = queryColor\n    ? '只会把该颜色填入单色编辑，不会立即修改库存；检查数量后点应用保存。'\n    : '先查询到有效 MARD 或 COCO 色号后才能编辑。';" },
+      { file: "App.tsx", snippet: "const queryEditAccessibilityHint = queryColor\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`\n    : '先查询到有效 MARD 或 COCO 色号后才能编辑。';" },
       { file: "App.tsx", snippet: "pressed && !isQueryEditDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "accessibilityHint={queryEditAccessibilityHint}" },
       { file: "App.tsx", snippet: "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';" },
