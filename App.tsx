@@ -2788,10 +2788,10 @@ function AppContent() {
   const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';
   const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';
   const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
-  const patternActionCancelAccessibilityHint = '只会关闭扣减确认，不会修改库存。';
-  const patternRollbackCancelAccessibilityHint = '只会关闭回退确认，不会恢复库存。';
-  const patternDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除图纸。';
-  const accountDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除账号或账号数据。';
+  const patternActionCancelAccessibilityHint = '只会关闭扣减确认，不会修改库存或图纸状态。';
+  const patternRollbackCancelAccessibilityHint = '只会关闭回退确认，不会恢复库存或修改图纸状态。';
+  const patternDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除图纸或修改库存。';
+  const accountDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除账号、切换账号或修改账号数据。';
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
