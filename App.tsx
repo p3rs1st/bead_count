@@ -4135,8 +4135,12 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const patternName = patternAction?.name;
     setPatternActionId(null);
     setPatternActionDialogData(null);
+    if (patternName) {
+      notify('图纸扣减已取消', `${patternName} 保持未扣减，图纸和库存未改变。`, 'info');
+    }
   };
 
   const confirmDeletePattern = async (pattern: Pattern) => {

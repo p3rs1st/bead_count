@@ -4632,6 +4632,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("取消图纸扣减").click();
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸扣减已取消");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 保持未扣减，图纸和库存未改变。");
   await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("关闭图纸明细")).toContainText("关闭");
@@ -4670,6 +4672,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("取消图纸扣减").click();
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸扣减已取消");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 保持未扣减，图纸和库存未改变。");
   await page.getByLabel("关闭图纸明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
   await page.getByLabel("库存不足图纸 明细").click();
@@ -5128,10 +5132,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
         "account list shows deducted pattern totals after pattern deduct",
         "pattern action cancel closes dialog without deducting inventory",
+        "pattern action cancel notice confirms retained available pattern and inventory",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct save failure preserves active account data snapshot",
         "pattern deduct controls recover after save failure",
         "pattern deduct cancel works after save failure",
+        "pattern deduct cancel notice works after save failure",
         "pattern deduct succeeds after save failure retry",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern deduct confirm button is disabled while local persistence is pending",
