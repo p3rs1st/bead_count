@@ -1184,6 +1184,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
+  "low-stock target input explains that target changes only affect warnings and replenishment suggestions",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
   "inventory edit inputs explain that typing updates previews and does not save until apply",
   "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",
@@ -5155,6 +5156,10 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     color: string;
     inputCount: number;
     lowStockTargetPlaceholder: string;
+  };
+  lowStockTargetInputHint: {
+    inputLabel: string;
+    hint: string;
   };
   passiveDoneDismiss: {
     inputLabels: string[];
@@ -9656,6 +9661,14 @@ assert.deepEqual(
     lowStockTargetPlaceholder: "目标",
   },
   "TextInput disabled-state consistency report must pin readable placeholder ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.lowStockTargetInputHint,
+  {
+    inputLabel: "低库存补货目标",
+    hint: "只会调整低库存预警和补货建议，不会立即修改库存数量。",
+  },
+  "TextInput disabled-state consistency report must pin low-stock target input hint semantics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.passiveDoneDismiss,
@@ -28283,6 +28296,7 @@ const report = {
       searchSubmitBehavior: textInputDisabledConsistencyReport.searchSubmitBehavior,
       searchInputErgonomics: textInputDisabledConsistencyReport.searchInputErgonomics,
       placeholderErgonomics: textInputDisabledConsistencyReport.placeholderErgonomics,
+      lowStockTargetInputHint: textInputDisabledConsistencyReport.lowStockTargetInputHint,
       passiveDoneDismiss: textInputDisabledConsistencyReport.passiveDoneDismiss,
       inventoryEditInputHints: textInputDisabledConsistencyReport.inventoryEditInputHints,
       colorCodeInputHints: textInputDisabledConsistencyReport.colorCodeInputHints,

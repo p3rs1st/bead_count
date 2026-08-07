@@ -1981,6 +1981,7 @@ function AppContent() {
       : defaultLowStockTarget;
   const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);
   const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
+  const lowStockTargetInputAccessibilityHint = '只会调整低库存预警和补货建议，不会立即修改库存数量。';
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),
     [activeData.inventory, lowStockTarget],
@@ -5110,6 +5111,7 @@ function AppContent() {
                     editable={!isBusy}
                     onFocus={closeColorSuggestionMenu}
                     accessibilityLabel="低库存补货目标"
+                    accessibilityHint={lowStockTargetInputAccessibilityHint}
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
                     returnKeyType="done"
