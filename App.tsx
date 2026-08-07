@@ -3280,6 +3280,9 @@ function AppContent() {
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
   const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';
+  const singleApplyAccessibilityHint = hasSingleEditInput
+    ? appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。')
+    : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const singleClearAccessibilityHint = hasSingleEditInput ? inputClearAccessibilityHint : '当前没有可清空的单色编辑输入。';
@@ -3294,6 +3297,9 @@ function AppContent() {
         : '批量应用'
     : '待输入';
   const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';
+  const batchApplyAccessibilityHint = hasBatchInput
+    ? appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。')
+    : '填写批量颜色或共享数量后才能应用。';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
   const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';
@@ -4632,6 +4638,7 @@ function AppContent() {
                 disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={singleApplyAccessibilityLabel}
+                accessibilityHint={singleApplyAccessibilityHint}
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={onSingleApply}
               >
@@ -5005,6 +5012,7 @@ function AppContent() {
                 disabled={isBatchActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={batchApplyAccessibilityLabel}
+                accessibilityHint={batchApplyAccessibilityHint}
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={onBatchApply}
               >

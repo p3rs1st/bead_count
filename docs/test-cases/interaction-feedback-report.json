@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T00:10:38.684Z",
+  "generatedAt": "2026-08-07T00:27:32.631Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "12af0e3f70204f88be37ad6673d208da737c071c3d1349a7439e7b27fb36f5bf"
+      "sha256": "1bbf0e7b16be3577b837fe8c886e5a3052cb931186317ec998b0c9abc839e5dc"
     },
     {
       "file": "App.tsx",
-      "sha256": "0ecd1e5cd516786fff12be0abe5632fd56c94532d22b80223ec95e5b3df75213"
+      "sha256": "f9e41ddab5e8f539c8865c61b3dd68251579e5bccc8bf7dafab6222db8b91553"
     },
     {
       "file": "src/lib/files.ts",
@@ -26,7 +26,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1319,
+    "sourceCheckCount": 1327,
     "reportReferenceCount": 104,
     "checkedItemCount": 431
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 260,
+      "sourceCheckCount": 264,
       "reportEvidence": [
         {
           "reports": [
@@ -625,7 +625,7 @@
     {
       "id": "single-inventory-apply",
       "label": "应用单色库存",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -654,7 +654,7 @@
     {
       "id": "batch-inventory-apply",
       "label": "应用批量库存",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
