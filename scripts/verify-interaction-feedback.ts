@@ -1160,7 +1160,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';" },
       { file: "App.tsx", snippet: "pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed" },
       { file: "App.tsx", snippet: "pressed && !isSingleEditActionDisabled && styles.compactSecondaryButtonPressed" },
-      { file: "App.tsx", snippet: "const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改已保存库存。';" },
+      { file: "App.tsx", snippet: "const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';" },
       { file: "App.tsx", snippet: "const singleClearAccessibilityHint = hasSingleEditInput ? inputClearAccessibilityHint : '当前没有可清空的单色编辑输入。';" },
       { file: "App.tsx", snippet: "accessibilityHint={singleClearAccessibilityHint}" },
       { file: "App.tsx", snippet: "style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}" },

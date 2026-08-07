@@ -398,7 +398,7 @@ assert(
     "const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0 ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;",
     "const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;",
     "const collectionFillAccessibilityHint = batchInputOnlyAccessibilityHint;",
-    "const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改已保存库存。';",
+    "const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';",
     "const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。';",
     "const singleClearAccessibilityHint = hasSingleEditInput ? inputClearAccessibilityHint : '当前没有可清空的单色编辑输入。';",
     "const queryClearAccessibilityHint = hasQueryInput ? inputClearAccessibilityHint : '当前没有可清空的查询输入。';",

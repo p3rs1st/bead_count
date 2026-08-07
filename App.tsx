@@ -2008,7 +2008,7 @@ function AppContent() {
     : '当前没有需要填入批量输入的补货数量。';
   const batchInputOnlyAccessibilityHint = '只会把数量填入批量输入，不会立即修改库存；检查后点批量应用保存。';
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
-  const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改已保存库存。';
+  const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
