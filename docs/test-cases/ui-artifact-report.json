@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T09:19:41.085Z",
+  "generatedAt": "2026-08-07T09:35:53.044Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7671856c734f8a175502d11d9c6f4a0bc2b4f189d44df01b8b3506ae42329b29"
+      "sha256": "d1998d31cd78071b38502d5ccdd7d257b413ae309068beb79f65396c38fbd9ac"
     },
     {
       "file": "App.tsx",
-      "sha256": "11fe42fd7eba7c063034bf01f5e04b285495a7ee096db3d2d590618f1f7cd11a"
+      "sha256": "f41fa71a9cdb6330b76bb1d780324e6d6279b60049eb33fef454e5822cf9f5ac"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "67d6dfa36686e512d26ca83edab8826083ad6ae13094b440d3bf3931eb072a65"
+      "sha256": "e81113a50a6a5772755989c57ee19506224b043b018b8475da9f8d58a052bba5"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 454205,
+      "bytes": 458430,
       "width": 1081,
       "height": 1999
     },
@@ -1637,7 +1637,7 @@
           "inventory empty states suggest clear or restore next actions",
           "inventory list search can be cleared",
           "inventory search clear notice confirms inventory is unchanged",
-          "inventory filter and search can be restored together",
+          "inventory filter and search restore notice confirms inventory is unchanged",
           "batch palette shortcut clears stale shared amount",
           "batch palette shortcut closes pending color suggestions",
           "batch palette shortcut notice summarizes inserted rows",
@@ -1744,7 +1744,7 @@
           "account search empty state suggests clearing or changing keywords",
           "account search can be cleared",
           "account search clear notice confirms account data is unchanged",
-          "account search can be restored from the summary",
+          "account search restore notice confirms account data is unchanged",
           "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
           "correcting new account name clears the stale duplicate-name notice",
@@ -1888,7 +1888,7 @@
           "pattern empty states suggest clear or restore next actions",
           "pattern list search can be cleared",
           "pattern search clear notice confirms pattern and inventory are unchanged",
-          "pattern filter and search can be restored together",
+          "pattern filter and search restore notice confirms pattern and inventory are unchanged",
           "pattern detail rows show current stock and shortage",
           "pattern detail summary shows total usage and stock readiness",
           "pattern detail summary shows inventory total after filling shortage",

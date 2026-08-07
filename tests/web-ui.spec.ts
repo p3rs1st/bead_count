@@ -1748,7 +1748,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(inventoryEmptyRestoreButton).toContainText("恢复全部");
   await inventoryEmptyRestoreButton.click();
   await expect(operationNotice(page)).toContainText("库存筛选已恢复");
-  await expect(operationNotice(page)).toContainText("已显示全部库存并清空搜索。");
+  await expect(operationNotice(page)).toContainText("已显示全部库存并清空搜索，库存数量未改变。");
   await expect(inventorySearchInput).toHaveValue("");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await expect(resetInventoryListViewButton).toHaveAttribute("aria-label", "库存已显示全部筛选和搜索");
@@ -2489,7 +2489,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory empty states suggest clear or restore next actions",
         "inventory list search can be cleared",
         "inventory search clear notice confirms inventory is unchanged",
-        "inventory filter and search can be restored together",
+        "inventory filter and search restore notice confirms inventory is unchanged",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut clears stale shared amount",
         "batch palette shortcut closes pending color suggestions",
@@ -2714,7 +2714,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(accountEmptyRestoreButton).toContainText("恢复全部");
   await accountEmptyRestoreButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已恢复");
-  await expect(operationNotice(page)).toContainText("已显示全部账号。");
+  await expect(operationNotice(page)).toContainText("已显示全部账号，账号数据未改变。");
   await expect(accountSearchInput).toHaveValue("");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(restoreAccountSearchButton).toContainText("已全部");
@@ -2982,7 +2982,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search empty state suggests clearing or changing keywords",
         "account search can be cleared",
         "account search clear notice confirms account data is unchanged",
-        "account search can be restored from the summary",
+        "account search restore notice confirms account data is unchanged",
         "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",
         "correcting new account name clears the stale duplicate-name notice",
@@ -4471,7 +4471,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternEmptyRestoreButton).toContainText("恢复全部");
   await patternEmptyRestoreButton.click();
   await expect(operationNotice(page)).toContainText("图纸筛选已恢复");
-  await expect(operationNotice(page)).toContainText("已显示全部图纸并清空搜索。");
+  await expect(operationNotice(page)).toContainText("已显示全部图纸并清空搜索，图纸和库存未改变。");
   await expect(patternSearchInput).toHaveValue("");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(resetPatternListViewButton).toContainText("已全部");
@@ -5028,7 +5028,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern empty states suggest clear or restore next actions",
         "pattern list search can be cleared",
         "pattern search clear notice confirms pattern and inventory are unchanged",
-        "pattern filter and search can be restored together",
+        "pattern filter and search restore notice confirms pattern and inventory are unchanged",
         "pattern detail rows show current stock and shortage",
         "pattern detail summary shows total usage and stock readiness",
         "pattern detail summary shows inventory total after filling shortage",
