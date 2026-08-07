@@ -389,7 +389,7 @@ assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows
 assertIncludes(appSource, "await runBusy('生成补库存', async () =>", "low stock responsive batch action");
 assertIncludes(appSource, "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);", "low stock responsive batch action");
 assertIncludes(appSource, "共需 ${lowStockReplenishTotal} 个。补齐后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。", "low stock precomputed total reuse");
-assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆。`,", "export total reuse");
+assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆，库存未改变。`,", "export total reuse");
 assertIncludes(appSource, "const totalPatternsBeadsResponsive = async", "backup export yielding summary");
 assertIncludes(appSource, "const summarizeAccountDataResponsive = async", "backup export yielding summary");
 assertIncludes(appSource, "const exportSummary = await summarizeAccountDataResponsive(activeData);", "backup export yielding summary");

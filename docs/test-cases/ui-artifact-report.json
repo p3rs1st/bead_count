@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T08:12:33.706Z",
+  "generatedAt": "2026-08-07T08:40:44.861Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "35490fdab860549a580421cb924053b687a4cfb06df8a4606acf5629a09b610f"
+      "sha256": "5fe5cb89f69a32bc3079de2675ac615562c852fda9430447820db0666f533566"
     },
     {
       "file": "App.tsx",
-      "sha256": "ba8f97b76607799feb6525108f82c374e1d8cab1a13bb668184e7ea7c9eb6d2f"
+      "sha256": "32c69a786feec4a241b91c3b619968d8b6fb9ad968ea5cf3c12b6bef3c651d93"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2173331f68af291b8d5e1b9879fdb2d4a19305df8a542707e5fac9ba86b6f3af"
+      "sha256": "f4598bd2082640b14d0d9c97618130a37d7a40bf6a8dc64248aebc076dc49954"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37013,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 454205,
+      "bytes": 458430,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 49,
+      "checkedCount": 50,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -337,7 +337,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 49,
+      "checkedCount": 50,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -2024,6 +2024,7 @@
           "inventory workbook downloaded content matches active account",
           "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
           "inventory export completion summarizes exported colors and bead totals",
+          "inventory export completion confirms inventory is unchanged",
           "inventory export download failure shows error notice and clears busy state",
           "inventory export button recovers after download failure",
           "inventory export succeeds after download failure retry",

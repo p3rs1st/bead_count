@@ -1159,7 +1159,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
     { mard: "F2", coco: "C02", 数量: 100 },
   ]);
   await expect(operationNotice(page)).toContainText("导出库存 Excel 完成");
-  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆。");
+  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆，库存未改变。");
   const backupDownloadPromise = page.waitForEvent("download");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await backupExportButton.click();
@@ -1282,6 +1282,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "inventory workbook downloaded content matches active account",
         "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
         "inventory export completion summarizes exported colors and bead totals",
+        "inventory export completion confirms inventory is unchanged",
         "inventory export download failure shows error notice and clears busy state",
         "inventory export download failure preserves active account data snapshot",
         "inventory export button recovers after download failure",
