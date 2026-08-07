@@ -3703,10 +3703,22 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const discardedQueryText = queryColor
+      ? displayCode(queryColor.mard, queryColor.coco)
+      : [
+        trimmedQueryMard ? `MARD ${trimmedQueryMard}` : '',
+        trimmedQueryCoco ? `COCO ${trimmedQueryCoco}` : '',
+      ].filter(Boolean).join(' / ');
     setQueryMard('');
     setQueryCoco('');
     closeColorSuggestionMenu();
-    notify('查询颜色已清空', '已清空查询 MARD 和 COCO，库存数量未改变。', 'info');
+    notify(
+      '查询颜色已清空',
+      discardedQueryText
+        ? `已清空查询 MARD 和 COCO，已丢弃“${discardedQueryText}”草稿；库存数量未改变。`
+        : '已清空查询 MARD 和 COCO，库存数量未改变。',
+      'info',
+    );
   };
 
   const resetLowStockTargetInput = () => {
