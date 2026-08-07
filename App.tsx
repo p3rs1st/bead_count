@@ -633,7 +633,7 @@ const buildPatternDetailDataResponsive = async (
       missing,
       stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,
       editAccessibilityLabel: `${label} 编辑库存`,
-      editAccessibilityHint: `会关闭图纸明细并切到库存页，把 ${label} 填入单色编辑；当前库存 ${inventoryCount} 个，图纸需 ${bead.count} 个${missing ? `，缺 ${missing} 个` : '，库存充足'}；检查数量后点应用保存。`,
+      editAccessibilityHint: `会关闭图纸明细并切到库存页，把 ${label} 填入单色编辑；当前库存 ${inventoryCount} 个，图纸需 ${bead.count} 个${missing ? `，缺 ${missing} 个` : '，库存充足'}；仅填入单色编辑，库存数量未改变；点应用后才会更新库存。`,
     });
     if (missing > 0) {
       shortage.push({ bead, available: inventoryCount, missing });

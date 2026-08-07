@@ -299,7 +299,7 @@ assertExcludes(appSource, "const isDataLowStockFillDisabled = lowStockReplenishT
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive selected pattern detail helper");
 assertIncludes(appSource, "stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "editAccessibilityLabel: `${label} 编辑库存`,", "precomputed selected pattern detail row copy");
-assertIncludes(appSource, "editAccessibilityHint: `会关闭图纸明细并切到库存页，把 ${label} 填入单色编辑；当前库存 ${inventoryCount} 个，图纸需 ${bead.count} 个${missing ? `，缺 ${missing} 个` : '，库存充足'}；检查数量后点应用保存。`,", "precomputed selected pattern detail row copy");
+assertIncludes(appSource, "editAccessibilityHint: `会关闭图纸明细并切到库存页，把 ${label} 填入单色编辑；当前库存 ${inventoryCount} 个，图纸需 ${bead.count} 个${missing ? `，缺 ${missing} 个` : '，库存充足'}；仅填入单色编辑，库存数量未改变；点应用后才会更新库存。`,", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;", "precomputed selected pattern detail");
 assertIncludes(appSource, "const patternDetailUsageText = selectedPatternDetail", "precomputed selected pattern detail summary copy");
 assertIncludes(appSource, "const patternDetailStockStatusText = selectedPatternDetail?.shortageCount", "precomputed selected pattern detail summary copy");

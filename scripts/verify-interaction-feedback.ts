@@ -1716,7 +1716,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';" },
       { file: "App.tsx", snippet: "const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';" },
       { file: "App.tsx", snippet: "const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';" },
-      { file: "App.tsx", snippet: "editAccessibilityHint: `会关闭图纸明细并切到库存页，把 ${label} 填入单色编辑；当前库存 ${inventoryCount} 个，图纸需 ${bead.count} 个${missing ? `，缺 ${missing} 个` : '，库存充足'}；检查数量后点应用保存。`," },
+      { file: "App.tsx", snippet: "editAccessibilityHint: `会关闭图纸明细并切到库存页，把 ${label} 填入单色编辑；当前库存 ${inventoryCount} 个，图纸需 ${bead.count} 个${missing ? `，缺 ${missing} 个` : '，库存充足'}；仅填入单色编辑，库存数量未改变；点应用后才会更新库存。`," },
       { file: "App.tsx", snippet: "const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';" },
       { file: "App.tsx", snippet: "accessibilityHint={zoomedPatternModalAccessibilityHint}" },
       { file: "App.tsx", snippet: "const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';" },
