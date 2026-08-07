@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T09:00:27.993Z",
+  "generatedAt": "2026-08-07T09:19:41.085Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "022fbbe70c6580c6920c8eb5a9a223f8ae8d01e674b84b18bb6484aeb876b6a8"
+      "sha256": "7671856c734f8a175502d11d9c6f4a0bc2b4f189d44df01b8b3506ae42329b29"
     },
     {
       "file": "App.tsx",
-      "sha256": "6b73a1ef6580f0d6a2ecf371f874034d5e30b960b46b277cad963ac6487d5f61"
+      "sha256": "11fe42fd7eba7c063034bf01f5e04b285495a7ee096db3d2d590618f1f7cd11a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "69021d9648151a03d4fbb43ec7ed4a5c7095d09cad96ff59f9d7b963e6818c53"
+      "sha256": "67d6dfa36686e512d26ca83edab8826083ad6ae13094b440d3bf3931eb072a65"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33756,
+      "bytes": 33052,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127864,
+      "bytes": 127796,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 458430,
+      "bytes": 454205,
       "width": 1081,
       "height": 1999
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 153,
+      "checkedCount": 154,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -217,7 +217,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 68,
+      "checkedCount": 69,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 142,
+      "checkedCount": 143,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -347,7 +347,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 153,
+      "checkedCount": 154,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -357,7 +357,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 68,
+      "checkedCount": 69,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 142,
+      "checkedCount": 143,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1517,7 +1517,7 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "account search result cards show the matched account, inventory, or pattern source",
-        "sourceCheckCount": 24,
+        "sourceCheckCount": 25,
         "absentSourceCheckCount": 4,
         "reportCount": 2
       },
@@ -1540,7 +1540,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "inventory search result swatches show the matched MARD or COCO source",
-        "sourceCheckCount": 21,
+        "sourceCheckCount": 22,
         "reportCount": 2
       },
       {
@@ -1551,7 +1551,7 @@
           "mobile-pattern-actions-report.json"
         ],
         "checkedItem": "pattern search result cards show the matched pattern name or color source",
-        "sourceCheckCount": 19,
+        "sourceCheckCount": 20,
         "absentSourceCheckCount": 4,
         "reportCount": 2
       }
@@ -1636,6 +1636,7 @@
           "inventory list search empty state distinguishes search from filter-only empty states",
           "inventory empty states suggest clear or restore next actions",
           "inventory list search can be cleared",
+          "inventory search clear notice confirms inventory is unchanged",
           "inventory filter and search can be restored together",
           "batch palette shortcut clears stale shared amount",
           "batch palette shortcut closes pending color suggestions",
@@ -1742,6 +1743,7 @@
           "account search empty state is explicit",
           "account search empty state suggests clearing or changing keywords",
           "account search can be cleared",
+          "account search clear notice confirms account data is unchanged",
           "account search can be restored from the summary",
           "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
@@ -1885,6 +1887,7 @@
           "pattern list search empty state is explicit",
           "pattern empty states suggest clear or restore next actions",
           "pattern list search can be cleared",
+          "pattern search clear notice confirms pattern and inventory are unchanged",
           "pattern filter and search can be restored together",
           "pattern detail rows show current stock and shortage",
           "pattern detail summary shows total usage and stock readiness",
