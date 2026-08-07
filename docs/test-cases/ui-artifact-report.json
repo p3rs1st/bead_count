@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T09:35:53.044Z",
+  "generatedAt": "2026-08-07T09:54:06.893Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d1998d31cd78071b38502d5ccdd7d257b413ae309068beb79f65396c38fbd9ac"
+      "sha256": "7e7a0dffa74d01fd9f0a2373a32e9e13f09b439bc5cc2c92e0eb338dd239c02e"
     },
     {
       "file": "App.tsx",
-      "sha256": "f41fa71a9cdb6330b76bb1d780324e6d6279b60049eb33fef454e5822cf9f5ac"
+      "sha256": "36e210ec69d52d7868d9ab48224aff71d00e4097845bb4c24b989aa30b4b89f3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e81113a50a6a5772755989c57ee19506224b043b018b8475da9f8d58a052bba5"
+      "sha256": "fc4a1dd661663e20fcf3fde2e3194aa026d4e742d4e8f1cf41db9a71906b0c5d"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37013,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34297,
+      "bytes": 34299,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84359,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 458430,
+      "bytes": 454205,
       "width": 1081,
       "height": 1999
     },
@@ -1581,7 +1581,7 @@
           "single inventory preview shows account inventory total before and after applying",
           "single inventory edit inputs can be cleared",
           "blank single inventory edit keeps apply action disabled",
-          "single inventory clear notice confirms cleared fields",
+          "single inventory clear notice confirms cleared fields and unchanged inventory",
           "single inventory clear closes pending color suggestions",
           "operation notice can be dismissed after feedback is read",
           "single inventory save failure keeps typed amount and restores inventory",
@@ -1642,7 +1642,7 @@
           "batch palette shortcut closes pending color suggestions",
           "batch palette shortcut notice summarizes inserted rows",
           "batch palette shortcut notice explains existing batch input replacement",
-          "batch reset notice confirms cleared rows and amount",
+          "batch reset notice confirms cleared rows, amount, and unchanged inventory",
           "batch reset closes pending color suggestions",
           "batch reset is disabled until batch rows or amount are entered",
           "blank batch inventory edit keeps apply action disabled",

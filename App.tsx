@@ -3190,7 +3190,7 @@ function AppContent() {
     setSingleCoco('');
     closeColorSuggestionMenu();
     setSingleDelta('');
-    notify('单色编辑已清空', '已清空 MARD、COCO 和数量。', 'info');
+    notify('单色编辑已清空', '已清空 MARD、COCO 和数量，库存数量未改变。', 'info');
   };
 
   const trimmedBatchCodes = batchCodes.trim();
@@ -3388,7 +3388,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setBatchCodes('');
     setBatchDelta('');
-    notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');
+    notify('批量输入已重置', '已清空批量颜色和共享数量，库存数量未改变。', 'info');
   };
 
   const clearInventorySearch = () => {

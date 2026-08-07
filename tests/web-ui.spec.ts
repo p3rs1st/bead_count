@@ -1559,7 +1559,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleClearButton).toContainText("清空");
   await singleClearButton.click();
   await expect(operationNotice(page)).toContainText("单色编辑已清空");
-  await expect(operationNotice(page)).toContainText("已清空 MARD、COCO 和数量。");
+  await expect(operationNotice(page)).toContainText("已清空 MARD、COCO 和数量，库存数量未改变。");
   await expect(singleMardInput).toHaveValue("");
   await expect(singleCocoInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
@@ -1994,7 +1994,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toBeVisible();
   await batchResetButton.click();
   await expect(operationNotice(page)).toContainText("批量输入已重置");
-  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量。");
+  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量，库存数量未改变。");
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
@@ -2427,7 +2427,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory preview shows account inventory total before and after applying",
         "single inventory edit inputs can be cleared",
         "blank single inventory edit keeps apply action disabled",
-        "single inventory clear notice confirms cleared fields",
+        "single inventory clear notice confirms cleared fields and unchanged inventory",
         "single inventory clear closes pending color suggestions",
         "operation notice can be dismissed after feedback is read",
         "visible completion notice after inventory edit",
@@ -2496,7 +2496,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch palette shortcut notice summarizes inserted rows",
         "batch palette shortcut notice explains existing batch input replacement",
         "batch reset clears palette rows and amount",
-        "batch reset notice confirms cleared rows and amount",
+        "batch reset notice confirms cleared rows, amount, and unchanged inventory",
         "batch reset closes pending color suggestions",
         "batch reset is disabled until batch rows or amount are entered",
         "blank batch inventory edit keeps apply action disabled",
