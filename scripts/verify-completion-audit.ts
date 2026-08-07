@@ -3751,7 +3751,7 @@ const expectedLowStockTargetValidationEvidence = [
       "empty low stock replenishment target explains default-value fallback",
       "fractional low stock replenishment target shows default-value hint",
     ],
-    sourceCheckCount: 33,
+    sourceCheckCount: 34,
     reportCount: 2,
   },
   {
@@ -4388,7 +4388,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 191,
+    sourceCheckCount: 193,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,

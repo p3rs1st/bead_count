@@ -1309,6 +1309,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget\n    ? `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`\n    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;" },
       { file: "App.tsx", snippet: "const lowStockTargetEmptyHintText = `未填写补货目标，当前按默认 ${defaultLowStockTarget} 个统计；输入正整数后会立即更新预警和补货建议。`;" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(lowStockPanel).toContainText(\"未填写补货目标，当前按默认 10 个统计；输入正整数后会立即更新预警和补货建议。\");" },
+      { file: "App.tsx", snippet: "const defaultInventorySummary = summarizeInventory(activeData.inventory, defaultLowStockTarget);" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"已恢复默认 10 个，只调整补货目标；低库存统计从 2 色 / 需补 7 个调整为 2 色 / 需补 3 个；库存数量未改变。\");" },
       { file: "App.tsx", snippet: "{lowStockTargetResetActionText}" },
       { file: "App.tsx", snippet: "accessibilityHint={lowStockTargetResetAccessibilityHint}" },
       { file: "App.tsx", snippet: "pressed && !isLowStockTargetResetDisabled && styles.compactSecondaryButtonPressed" },
