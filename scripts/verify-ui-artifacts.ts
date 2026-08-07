@@ -2362,6 +2362,8 @@ const accessibilityStateCoverage = [
       "const queryResultLabel =",
       "const queryResultStatus =",
       "const queryResultCount =",
+      "const queryResultAccessibilityHint = queryColor",
+      "accessibilityHint={queryResultAccessibilityHint}",
     ],
   },
 ] as const;

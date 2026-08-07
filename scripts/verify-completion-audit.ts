@@ -3664,7 +3664,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "query-result-live-region",
     requirement: "query result changes are exposed through a named polite live region",
-    sourceCheckCount: 5,
+    sourceCheckCount: 7,
   },
 ];
 const expectedFileTaskResponsivenessEvidence = [
@@ -4342,7 +4342,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 165,
+    sourceCheckCount: 167,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,

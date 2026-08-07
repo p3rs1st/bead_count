@@ -1226,6 +1226,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{queryReplenishFillText}" },
       { file: "App.tsx", snippet: "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';" },
       { file: "App.tsx", snippet: "const queryActionHintText = !queryColor" },
+      { file: "App.tsx", snippet: "const queryResultAccessibilityHint = queryColor" },
+      { file: "App.tsx", snippet: "accessibilityHint={queryResultAccessibilityHint}" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"查询颜色操作提示\"" },
       { file: "App.tsx", snippet: "pressed && !isQueryPatternDemandFillDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;" },

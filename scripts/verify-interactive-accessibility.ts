@@ -424,6 +424,8 @@ assert(
     "const patternShortageFillAccessibilityHint = patternActionShortageCount ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;",
     "accessibilityHint={queryReplenishAccessibilityHint}",
     "accessibilityHint={queryPatternDemandFillAccessibilityHint}",
+    "const queryResultAccessibilityHint = queryColor",
+    "accessibilityHint={queryResultAccessibilityHint}",
     "accessibilityHint={collectionFillAccessibilityHint}",
     "accessibilityHint={accountCreateAccessibilityHint}",
     "accessibilityHint={singleClearAccessibilityHint}",

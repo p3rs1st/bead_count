@@ -3278,6 +3278,17 @@ function AppContent() {
       queryReplenishAmount <= 0 ? '库存已达到补货目标，无需补货。' : '',
       queryPatternDemand?.combinedMissing ? '' : '当前未扣减图纸无需补该颜色。',
     ].filter(Boolean).join(' ');
+  const queryResultAccessibilityHint = queryColor
+    ? [
+      `${queryResultLabel} 当前库存 ${queryResultCount} 个`,
+      queryResultStatus,
+      queryPatternDemand?.demandSummaryText,
+      queryPatternDemand?.demandStatusText,
+      '查询结果只读，不会立即修改库存、图纸或账号数据。',
+    ].filter(Boolean).join('，')
+    : hasQueryInput
+      ? `${queryInputSummary || '当前输入未匹配色号'}，无法判断库存或图纸需求；不会修改库存、图纸或账号数据。`
+      : '输入 MARD 或 COCO 后会显示当前库存和图纸需求；查询本身不会修改库存、图纸或账号数据。';
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const queryClearAccessibilityHint = hasQueryInput ? inputClearAccessibilityHint : '当前没有可清空的查询输入。';
@@ -4732,6 +4743,7 @@ function AppContent() {
             <View
               style={styles.queryResultCard}
               accessibilityLabel="查询颜色结果"
+              accessibilityHint={queryResultAccessibilityHint}
               accessibilityLiveRegion="polite"
             >
               <View style={styles.queryResultTopRow}>
