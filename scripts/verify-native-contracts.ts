@@ -130,6 +130,8 @@ const checks = [
       /const \[offset, setOffset\] = useState\(\{ x: 0, y: 0 \}\)/.test(appSource) &&
       /PanResponder\.create\([\s\S]*?onStartShouldSetPanResponder[\s\S]*?event\.nativeEvent\.touches\.length >= 2[\s\S]*?onPanResponderMove[\s\S]*?updateScaleAndOffset/.test(appSource) &&
       /const onDoubleTapZoom = \(\) =>[\s\S]*?updateScaleAndOffset\(2\.25, \{ x: 0, y: 0 \}\)/.test(appSource) &&
+      /const zoomableImageAccessibilityHint =[\s\S]*?双击可在放大和原始大小之间切换；双指缩放，放大后拖动查看细节。/.test(appSource) &&
+      /accessibilityHint=\{zoomableImageAccessibilityHint\}/.test(appSource) &&
       /transform: \[[\s\S]*?\{ translateX: offset\.x \}[\s\S]*?\{ translateY: offset\.y \}[\s\S]*?\{ scale \}[\s\S]*?\]/.test(appSource) &&
       /hitSlop=\{\{ top: 18, right: 18, bottom: 18, left: 18 \}\}/.test(appSource) &&
       /zoomHeader: \{[\s\S]*?zIndex: 10,[\s\S]*?elevation: 10/.test(appSource) &&

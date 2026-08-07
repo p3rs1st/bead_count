@@ -1818,11 +1818,14 @@ function ZoomableImage({
   };
   const transformedImageLabel =
     `${accessibilityLabel}，缩放 ${scale.toFixed(2)}x，偏移 ${Math.round(offset.x)},${Math.round(offset.y)}`;
+  const zoomableImageAccessibilityHint =
+    '双击可在放大和原始大小之间切换；双指缩放，放大后拖动查看细节。';
 
   return (
     <View
       style={[styles.zoomableImageFrame, dark && styles.zoomableImageFrameDark, { width, height }]}
       accessibilityLabel={transformedImageLabel}
+      accessibilityHint={zoomableImageAccessibilityHint}
       {...panResponder.panHandlers}
     >
       <Pressable
@@ -1832,6 +1835,7 @@ function ZoomableImage({
         accessibilityRole="button"
         accessibilityState={{ disabled: false }}
         accessibilityLabel={transformedImageLabel}
+        accessibilityHint={zoomableImageAccessibilityHint}
       >
         <Image
           source={{ uri }}

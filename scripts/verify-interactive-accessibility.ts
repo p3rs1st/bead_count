@@ -68,6 +68,8 @@ const buildSourceSnapshots = () =>
 
 const appSource = readText("App.tsx");
 
+const countOccurrences = (source: string, needle: string) => source.split(needle).length - 1;
+
 const lineForOffset = (offset: number) => appSource.slice(0, offset).split(/\r?\n/u).length;
 const extractBracedExpression = (block: string, marker: string) => {
   const start = block.indexOf(marker);
@@ -263,6 +265,11 @@ assert(
   appSource.includes("const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';") &&
     appSource.includes("accessibilityHint={zoomedPatternModalAccessibilityHint}"),
   "fullscreen pattern modal must expose pinch and drag affordance in its accessibility hint",
+);
+assert(
+  appSource.includes("const zoomableImageAccessibilityHint =\n    '双击可在放大和原始大小之间切换；双指缩放，放大后拖动查看细节。';") &&
+    countOccurrences(appSource, "accessibilityHint={zoomableImageAccessibilityHint}") === 2,
+  "zoomable image gesture surface must expose double-tap, pinch, and drag affordances through accessibility hints",
 );
 assert(
   appSource.includes("? `切换到${item.label}页，${summary.accessibilityLabel}，处理中`"),

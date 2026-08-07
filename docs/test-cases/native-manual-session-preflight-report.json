@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-07T00:33:01.033Z",
+  "generatedAt": "2026-08-07T00:42:31.551Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "61431ac55e678fd303c18958f7cb47e9e0385845bd2ecdcb9c2182f09f01e008"
+      "sha256": "ea4ff201afeb49141081e2555f079e245ff5a5b38776849da96e4e9f8c12521b"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "4d140ec5f9c80b1a871d9853eb1e59be520ad372db1d2f89aed4538b8decd3c9"
+      "sha256": "7160ea059b871b794b9ee8ed42d87f083989c00f770bc53352011ef9f5f37288"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "928ce6150eccc8cc1b31753518b9aed82c01bebeec729a892472652f2bd925d4"
+      "sha256": "06595bd379a2fc71fb58bfb310ab59a0968fc0d7a8005bf67c579d720dd8f8af"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f9682c1f65d6fc3781504c3a712a27d4855daf1dea8403e6fce6d94c850f9d6e"
+      "sha256": "9142d64ffb50d06d200c51f14d42af436c3703e0c2c19dfed997406e3702e666"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "cf344a4e6596802b93c1009f7949b5c46248ed58a15e13723484daa4da4f6ae1"
+      "sha256": "94a7c7d16e7860b4a32288ede5ce8022efd258c55844a3d8801fd2e8d6611a2a"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "7dbaf8bae902b4a8f39304fdaa4d954c7d3f3ca49613a22f9e83037c3becd14a"
+      "sha256": "539923204c046008ad3b5e1ffbfe4a30872f075fcdfc5c863023dd52d8f939ef"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "f70313cf4ebdbfda5d1fd14a552908e92963e081811fc13504d0209988f26d76"
+      "sha256": "b6d6f2b38438bd3d837dd273bfb0b1ca98bf1f71b743f31442204cf00dd76263"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "9b57f914969905bb0c1bf7730884388693bc60c6a5ed9ce990ef82b24bc309ff"
+      "sha256": "3de397000d27ee7c808be29f4e17b6807be6b3236a438e14b977647c4c409536"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "998650c5e8029494f8ae1ea1e81b0f7d2ad412ab35867403244a6f4b864264ca"
+      "sha256": "6f056052417e21948cca6b91b378378274f69ad4de531bc3e82bd9e9b4d5aac0"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "ef268e9fe7595bc172921058adcfc1b454ffc28cc4382f37904590c53b965328"
+      "sha256": "767ffa6f8faf04a63e507cfb79f2616706587b3db42a35383da5ec7d6d0a824f"
     }
   ],
   "passed": true,
@@ -142,7 +142,7 @@
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75",
+    "value": "473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f",
     "files": [
       "App.tsx",
       "app.json",
@@ -166,7 +166,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75",
+      "value": "473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f",
       "files": [
         "App.tsx",
         "app.json",
@@ -308,7 +308,7 @@
         "invalidArtifactDetails": [
           {
             "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75"
+            "reason": "capture provenance must include current App source fingerprint 473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f"
           }
         ]
       }
@@ -348,25 +348,25 @@
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
               "label": "viewer-open",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75"
+              "reason": "capture provenance must include current App source fingerprint 473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
               "label": "pinch-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75"
+              "reason": "capture provenance must include current App source fingerprint 473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
               "label": "dragged-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75"
+              "reason": "capture provenance must include current App source fingerprint 473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
               "label": "viewer-closed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75"
+              "reason": "capture provenance must include current App source fingerprint 473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f"
             }
           ],
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -457,7 +457,7 @@
       "path": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
       "exists": true,
       "bytes": 62495,
-      "sha256": "d9a21b1c8e8aeda6527d3f660bef809031747c55b8250f89e71dc33dc75dfb83",
+      "sha256": "0a5d913832b6a76193c0bc1c13b35a6b91f71877877ed95ff9675d4209d07125",
       "status": "template_only"
     },
     "defaultCandidate": {
@@ -551,7 +551,7 @@
       "applicationId": "com.anonymous.bead_count",
       "appSourceFingerprint": {
         "algorithm": "sha256",
-        "value": "8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75",
+        "value": "473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f",
         "files": [
           "App.tsx",
           "app.json",
@@ -569,7 +569,7 @@
       "appLaunchPrepSource": "native-direct-build-attempt-report",
       "appLaunchPrepFingerprint": {
         "algorithm": "sha256",
-        "value": "8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75",
+        "value": "473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f",
         "files": [
           "App.tsx",
           "app.json",
@@ -757,7 +757,7 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "4d140ec5f9c80b1a871d9853eb1e59be520ad372db1d2f89aed4538b8decd3c9",
+      "sha256": "7160ea059b871b794b9ee8ed42d87f083989c00f770bc53352011ef9f5f37288",
       "lineCount": 582,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
@@ -769,7 +769,7 @@
       "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
       "appSourceFingerprint": {
         "algorithm": "sha256",
-        "value": "8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75",
+        "value": "473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f",
         "files": [
           "App.tsx",
           "app.json",
@@ -893,7 +893,7 @@
       "result": "no_adb_device_online_for_native_device_evidence",
       "appSourceFingerprint": {
         "algorithm": "sha256",
-        "value": "8e7567cd6cc2653a02a82efd86de4d3c88dddd9e8feb78778f5c9db5385c2e75",
+        "value": "473662fbb7244c30f1cbea2a7198423a5755fea8bfbf40a8332409c0b3e23e2f",
         "files": [
           "App.tsx",
           "app.json",
