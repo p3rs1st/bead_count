@@ -3950,7 +3950,11 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const patternName = rollbackPatternTarget?.name;
     setRollbackPatternId(null);
+    if (patternName) {
+      notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');
+    }
   };
 
   const fillShortageToBatch = async (pattern: Pattern, precomputedShortage?: PatternShortageRows) => {

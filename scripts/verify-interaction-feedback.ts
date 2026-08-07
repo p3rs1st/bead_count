@@ -522,6 +522,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "accessibilityHint={patternRollbackAccessibilityHint}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');",
       "await runBusy('保存图纸', async () =>",
       "onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}",
     ],
@@ -531,6 +532,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "pattern rollback confirmation previews restored inventory",
           "pattern rollback cancel closes confirmation without changing inventory",
+          "pattern rollback cancel notice confirms retained deducted pattern and inventory",
           "pattern rollback shows busy state while local persistence is pending",
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback confirm button explains save busy state",
@@ -1080,7 +1082,7 @@ const contracts: FeedbackContract[] = [
       },
       {
         file: "App.tsx",
-        snippet: "const closeRollbackPatternDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setRollbackPatternId(null);\n  };",
+        snippet: "const closeRollbackPatternDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    const patternName = rollbackPatternTarget?.name;\n    setRollbackPatternId(null);\n    if (patternName) {\n      notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');\n    }\n  };",
       },
       {
         file: "App.tsx",
@@ -2000,6 +2002,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback controls recover after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback cancel works after save failure" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern rollback cancel notice works after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback succeeds after save failure retry" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern export download failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern delete save failure keeps confirmation open and restores pattern list" },
@@ -2055,6 +2058,7 @@ const contracts: FeedbackContract[] = [
           "pattern rollback save failure preserves active account data snapshot",
           "pattern rollback controls recover after save failure",
           "pattern rollback cancel works after save failure",
+          "pattern rollback cancel notice works after save failure",
           "pattern rollback succeeds after save failure retry",
           "pattern rollback confirm button explains save busy state",
           "pattern delete save failure keeps confirmation open and restores pattern list",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T16:48:09.478Z",
+  "generatedAt": "2026-08-07T17:08:43.871Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "df5a74300e1fbec7a9e306694dd5d121049df6aaccff920a44e6240982e69991"
+      "sha256": "d98c76738d74bbbf772f4e367675ef04bec37d23356985706a79e61c8c513913"
     },
     {
       "file": "App.tsx",
-      "sha256": "f70e4b66df71d82674bd4519dc375abd16a77659dadd66cfbd1df85a52c99a99"
+      "sha256": "ca01160f58c5b5ac580e3d3aa71e6ed83938106aeec715f31641c711aabbe844"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0f731780dcbda9b05465502306a8651322ea43d7b6e45dff10ae0f2a60424a82"
+      "sha256": "708ca20bdd2ada606b453979d39f72ed41d464dc9bc06a8aea1e3fb0e336d084"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34328,
+      "bytes": 34332,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33762,
+      "bytes": 33052,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 458430,
+      "bytes": 454205,
       "width": 1081,
       "height": 1999
     },
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 144,
+      "checkedCount": 146,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 144,
+      "checkedCount": 146,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -798,6 +798,7 @@
           "pattern rollback save failure preserves active account data snapshot",
           "pattern rollback controls recover after save failure",
           "pattern rollback cancel works after save failure",
+          "pattern rollback cancel notice works after save failure",
           "pattern rollback succeeds after save failure retry"
         ]
       },
@@ -1176,7 +1177,7 @@
         ],
         "disabledControl": "accessibilityLabel={patternDeleteAccessibilityLabel}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 339
+        "sourceCheckCount": 340
       },
       {
         "id": "account-mutating-actions",
@@ -1945,8 +1946,10 @@
           "pattern rollback confirmation previews restored inventory",
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel closes confirmation without changing inventory",
+          "pattern rollback cancel notice confirms retained deducted pattern and inventory",
           "pattern rollback controls recover after save failure",
           "pattern rollback cancel works after save failure",
+          "pattern rollback cancel notice works after save failure",
           "pattern rollback succeeds after save failure retry",
           "pattern rollback cancel button is disabled while local persistence is pending",
           "pattern rollback completion summarizes restored colors and bead totals",

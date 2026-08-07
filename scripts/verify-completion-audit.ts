@@ -3185,6 +3185,7 @@ const expectedCompletionNoticeEvidence = [
       "pattern rollback save failure preserves active account data snapshot",
       "pattern rollback controls recover after save failure",
       "pattern rollback cancel works after save failure",
+      "pattern rollback cancel notice works after save failure",
       "pattern rollback succeeds after save failure retry",
     ],
     reportCount: 2,
@@ -3468,7 +3469,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 339,
+    sourceCheckCount: 340,
   },
   {
     id: "account-mutating-actions",
@@ -4173,8 +4174,10 @@ const expectedFeatureEntryEvidence = [
       "pattern rollback confirmation previews restored inventory",
       "pattern rollback confirm button is disabled while local persistence is pending",
       "pattern rollback cancel closes confirmation without changing inventory",
+      "pattern rollback cancel notice confirms retained deducted pattern and inventory",
       "pattern rollback controls recover after save failure",
       "pattern rollback cancel works after save failure",
+      "pattern rollback cancel notice works after save failure",
       "pattern rollback succeeds after save failure retry",
       "pattern rollback cancel button is disabled while local persistence is pending",
       "pattern rollback completion summarizes restored colors and bead totals",
@@ -4337,7 +4340,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 269,
+    sourceCheckCount: 270,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4400,10 +4403,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 327,
+    sourceCheckCount: 328,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 133,
+    checkedItemCount: 134,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4467,7 +4470,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 35, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 24 },
-  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
+  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 9 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
