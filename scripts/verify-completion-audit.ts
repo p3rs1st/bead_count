@@ -1184,7 +1184,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
-  "low-stock target input explains that target changes only affect warnings and replenishment suggestions",
+  "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
   "inventory edit inputs explain that typing updates previews and does not save until apply",
   "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",
@@ -3743,7 +3743,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 28,
+    sourceCheckCount: 31,
     reportCount: 2,
   },
   {
@@ -9686,6 +9686,7 @@ assert.deepEqual(
   {
     inputLabel: "低库存补货目标",
     hint: "只会调整低库存预警和补货建议，不会立即修改库存数量。",
+    invalidHint: "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。",
   },
   "TextInput disabled-state consistency report must pin low-stock target input hint semantics",
 );

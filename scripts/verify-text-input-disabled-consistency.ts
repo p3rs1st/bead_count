@@ -70,6 +70,7 @@ type PlaceholderErgonomics = {
 type LowStockTargetInputHint = {
   inputLabel: "低库存补货目标";
   hint: string;
+  invalidHint: string;
 };
 
 type PassiveDoneDismiss = {
@@ -119,6 +120,7 @@ const expectedPlaceholderColor = "#7A8794";
 const expectedInventoryEditInputHint = "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。";
 const expectedColorQueryInputHint = "输入内容只会查询当前库存和图纸需求，不会修改库存数量。";
 const expectedLowStockTargetInputHint = "只会调整低库存预警和补货建议，不会立即修改库存数量。";
+const expectedLowStockTargetInvalidInputHint = "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。";
 const expectedPatternNameInputHint = "输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。";
 const expectedInventorySearchInputHint = "按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。";
 const expectedPatternSearchInputHint = "按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸或库存。";
@@ -335,10 +337,17 @@ for (const label of expectedNumericKeyboardInputLabels) {
 }
 const lowStockTargetBlock = findTextInputBlockByLabel("低库存补货目标").block;
 assert(lowStockTargetBlock.includes('placeholder="目标"'), "low-stock target input must expose a compact placeholder");
-assert(appSource.includes(`const lowStockTargetInputAccessibilityHint = '${expectedLowStockTargetInputHint}';`), "low-stock target input must keep a non-mutating target hint");
+assert(
+  appSource.includes("const lowStockTargetDefaultHintText = `补货目标需填写正整数，已按默认 ${defaultLowStockTarget} 个统计；填正整数后才会更新预警和补货建议。`;"),
+  "low-stock target input must keep an invalid-input fallback explanation",
+);
+assert(
+  appSource.includes("const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid\n    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量。`\n    : '只会调整低库存预警和补货建议，不会立即修改库存数量。';"),
+  "low-stock target input must switch its accessibility hint when the target is invalid",
+);
 assert(
   lowStockTargetBlock.includes("accessibilityHint={lowStockTargetInputAccessibilityHint}"),
-  "low-stock target input must expose its non-mutating target hint",
+  "low-stock target input must expose its contextual target hint",
 );
 for (const label of expectedListSearchInputLabels) {
   const searchInputBlock = findTextInputBlockByLabel(label).block;
@@ -476,6 +485,7 @@ const placeholderErgonomics: PlaceholderErgonomics = {
 const lowStockTargetInputHint: LowStockTargetInputHint = {
   inputLabel: "低库存补货目标",
   hint: expectedLowStockTargetInputHint,
+  invalidHint: expectedLowStockTargetInvalidInputHint,
 };
 const passiveDoneDismiss: PassiveDoneDismiss = {
   inputLabels: [...expectedPassiveDoneDismissInputLabels],
@@ -552,7 +562,7 @@ const report = {
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
-    "low-stock target input explains that target changes only affect warnings and replenishment suggestions",
+    "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
     "inventory edit inputs explain that typing updates previews and does not save until apply",
     "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",

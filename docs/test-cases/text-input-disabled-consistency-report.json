@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T14:42:00.220Z",
+  "generatedAt": "2026-08-07T14:58:34.768Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "989b42cf209925d5a573701f5ad97ccf0b7a5163ab63341c5f26852c4810adc7"
+      "sha256": "9347362998319ba60372aae3a18673da343f3cf89d4e588585a8e776233bfd6d"
     },
     {
       "file": "App.tsx",
-      "sha256": "10800d37758ad331b9aca4d45ec5f9c605fd11fb14b079278c8f3ddd321dc2a0"
+      "sha256": "fbb9a4197da9c58035262c4c480550408e2a5d18b107480b91f5b0945a38305a"
     }
   ],
   "checkedInputCount": 12,
@@ -24,52 +24,52 @@
       "disabledCondition": "disabled"
     },
     {
-      "line": 4685,
+      "line": 4688,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4997,
+      "line": 5000,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5063,
+      "line": 5066,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5173,
+      "line": 5176,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5314,
+      "line": 5317,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5539,
+      "line": 5542,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5682,
+      "line": 5685,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6351,
+      "line": 6354,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6485,
+      "line": 6488,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6808,
+      "line": 6811,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -77,22 +77,22 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 4657,
+      "line": 4660,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4670,
+      "line": 4673,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4764,
+      "line": 4767,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4777,
+      "line": 4780,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
@@ -210,7 +210,8 @@
   },
   "lowStockTargetInputHint": {
     "inputLabel": "低库存补货目标",
-    "hint": "只会调整低库存预警和补货建议，不会立即修改库存数量。"
+    "hint": "只会调整低库存预警和补货建议，不会立即修改库存数量。",
+    "invalidHint": "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。"
   },
   "passiveDoneDismiss": {
     "inputLabels": [
@@ -260,7 +261,7 @@
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
-    "low-stock target input explains that target changes only affect warnings and replenishment suggestions",
+    "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
     "inventory edit inputs explain that typing updates previews and does not save until apply",
     "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock"

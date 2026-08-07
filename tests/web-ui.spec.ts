@@ -1836,14 +1836,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockTargetResetButton).toContainText("重置");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await lowStockTargetInput.fill("abc");
-  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后当前账号库存 48 个。");
   await lowStockTargetInput.fill("0.5");
-  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await lowStockTargetInput.fill("11.5");
-  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");

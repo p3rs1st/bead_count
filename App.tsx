@@ -1978,7 +1978,10 @@ function AppContent() {
       : defaultLowStockTarget;
   const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);
   const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
-  const lowStockTargetInputAccessibilityHint = '只会调整低库存预警和补货建议，不会立即修改库存数量。';
+  const lowStockTargetDefaultHintText = `补货目标需填写正整数，已按默认 ${defaultLowStockTarget} 个统计；填正整数后才会更新预警和补货建议。`;
+  const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid
+    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量。`
+    : '只会调整低库存预警和补货建议，不会立即修改库存数量。';
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),
     [activeData.inventory, lowStockTarget],
@@ -5211,7 +5214,7 @@ function AppContent() {
                 </View>
                 {lowStockTargetInputInvalid ? (
                   <Text style={styles.lowStockTargetHint} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                    补货目标需填写正整数，已按默认 {defaultLowStockTarget} 个统计。
+                    {lowStockTargetDefaultHintText}
                   </Text>
                 ) : null}
                 {lowStockTotal ? (
