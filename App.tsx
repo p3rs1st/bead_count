@@ -3295,11 +3295,14 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const clearNoticeDetail = singlePreview
+      ? `已清空 MARD、COCO 和数量，已丢弃 ${singlePreview.code} 的草稿变化 ${singlePreview.impactText}，原本会使库存总数 ${singlePreview.previousTotal} → ${singlePreview.nextTotal}；库存数量未改变。`
+      : '已清空 MARD、COCO 和数量，库存数量未改变。';
     setSingleMard('');
     setSingleCoco('');
     closeColorSuggestionMenu();
     setSingleDelta('');
-    notify('单色编辑已清空', '已清空 MARD、COCO 和数量，库存数量未改变。', 'info');
+    notify('单色编辑已清空', clearNoticeDetail, 'info');
   };
 
   const trimmedBatchCodes = batchCodes.trim();
@@ -3495,10 +3498,13 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const resetNoticeDetail = batchPreview.count
+      ? `已清空批量颜色和共享数量，已丢弃 ${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`
+      : '已清空批量颜色和共享数量，库存数量未改变。';
     closeColorSuggestionMenu();
     setBatchCodes('');
     setBatchDelta('');
-    notify('批量输入已重置', '已清空批量颜色和共享数量，库存数量未改变。', 'info');
+    notify('批量输入已重置', resetNoticeDetail, 'info');
   };
 
   const clearInventorySearch = () => {
