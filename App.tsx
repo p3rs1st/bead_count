@@ -3268,8 +3268,12 @@ function AppContent() {
     : '先查询到有效 MARD 或 COCO 色号后才能编辑。';
   const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? '补齐查询颜色，处理中' : '补齐查询颜色';
   const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? '填入查询颜色图纸缺口到批量输入，处理中' : '填入查询颜色图纸缺口到批量输入';
-  const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0 ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
-  const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing ? batchInputOnlyAccessibilityHint : unavailableBatchInputAccessibilityHint;
+  const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0
+    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`
+    : unavailableBatchInputAccessibilityHint;
+  const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing
+    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`
+    : unavailableBatchInputAccessibilityHint;
   const queryActionHintText = !queryColor
     ? hasQueryInput
       ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO。'
