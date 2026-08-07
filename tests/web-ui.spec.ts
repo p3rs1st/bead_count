@@ -4970,6 +4970,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("长扣减图纸")).toBeVisible();
   await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
+  await expect(page.getByText("可按图纸名称、MARD 或 COCO 色号搜索图纸，并可和全部、充足、缺口、已扣减筛选叠加；不会修改图纸或库存。")).toBeVisible();
   await page.getByLabel("长扣减图纸 扣减").click();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 48 个 · 实扣 48 个 · 扣后库存 32 个");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("还有 4 种颜色未展开，确认后会一并扣减。");
@@ -5007,6 +5008,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
         "combined pattern shortage copy notice shows inventory total after filling shortage",
         "combined pattern shortage fill is disabled when current pattern filter has no shortage",
+        "pattern search scope hint explains searchable fields and filter stacking",
         "pattern list search narrows cards by pattern name",
         "pattern list search narrows cards by recognized COCO code",
         "pattern list search combines with readiness filters",

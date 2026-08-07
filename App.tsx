@@ -2803,6 +2803,7 @@ function AppContent() {
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const patternNameInputAccessibilityHint = '输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。';
   const patternSearchInputAccessibilityHint = '按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸或库存。';
+  const patternSearchScopeHintText = '可按图纸名称、MARD 或 COCO 色号搜索图纸，并可和全部、充足、缺口、已扣减筛选叠加；不会修改图纸或库存。';
   const patternNameClearAccessibilityHint = hasPatternNameInput ? inputClearAccessibilityHint : '当前没有可清空的图纸名称输入。';
   const patternSearchClearAccessibilityHint = hasPatternSearch ? inputClearAccessibilityHint : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
@@ -5680,6 +5681,11 @@ function AppContent() {
                   </Text>
                 </Pressable>
               </View>
+            ) : null}
+            {activeData.patterns.length ? (
+              <Text style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {patternSearchScopeHintText}
+              </Text>
             ) : null}
             <View style={styles.summaryActionRow}>
               <Text

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-07T06:33:20.105Z",
+  "generatedAt": "2026-08-07T06:53:53.731Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-visual-review.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9a7c91f0d1c49cb6c827088876bdf87491a2177474cd835ca3bc48c9b18759ca"
+      "sha256": "c8090e82ed882db6540016297c44ea2f3ad29242766b40b7918baf89938bc322"
     },
     {
       "file": "playwright.config.ts",
@@ -94,10 +94,10 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 30,
+      "uniqueColorBuckets": 34,
       "nonWhiteRatio": 0.8589,
-      "darkPixelRatio": 0.0714,
-      "accentPixelRatio": 0.0667
+      "darkPixelRatio": 0.0467,
+      "accentPixelRatio": 0.0382
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
@@ -106,8 +106,8 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 31,
-      "nonWhiteRatio": 0.5385,
+      "uniqueColorBuckets": 28,
+      "nonWhiteRatio": 0.5775,
       "darkPixelRatio": 0.0638,
       "accentPixelRatio": 0.0631
     },
@@ -118,10 +118,10 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 50,
-      "nonWhiteRatio": 0.4472,
-      "darkPixelRatio": 0.0164,
-      "accentPixelRatio": 0.0199
+      "uniqueColorBuckets": 51,
+      "nonWhiteRatio": 0.4446,
+      "darkPixelRatio": 0.0163,
+      "accentPixelRatio": 0.0206
     },
     {
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
@@ -142,9 +142,9 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 44,
-      "nonWhiteRatio": 0.5583,
-      "darkPixelRatio": 0.0164,
+      "uniqueColorBuckets": 42,
+      "nonWhiteRatio": 0.5873,
+      "darkPixelRatio": 0.016,
       "accentPixelRatio": 0.0187
     },
     {
@@ -190,9 +190,9 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 34,
-      "nonWhiteRatio": 0.9035,
-      "darkPixelRatio": 0.0253,
+      "uniqueColorBuckets": 32,
+      "nonWhiteRatio": 0.8708,
+      "darkPixelRatio": 0.0315,
       "accentPixelRatio": 0.0137
     },
     {
@@ -214,9 +214,9 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 29,
-      "nonWhiteRatio": 0.8796,
-      "darkPixelRatio": 0.03,
+      "uniqueColorBuckets": 30,
+      "nonWhiteRatio": 0.8803,
+      "darkPixelRatio": 0.0376,
       "accentPixelRatio": 0.0139
     },
     {
@@ -238,10 +238,10 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 35,
-      "nonWhiteRatio": 0.385,
-      "darkPixelRatio": 0.029,
-      "accentPixelRatio": 0.0281
+      "uniqueColorBuckets": 33,
+      "nonWhiteRatio": 0.4154,
+      "darkPixelRatio": 0.0296,
+      "accentPixelRatio": 0.028
     },
     {
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
@@ -250,10 +250,10 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 67,
-      "nonWhiteRatio": 0.5559,
-      "darkPixelRatio": 0.0449,
-      "accentPixelRatio": 0.0167
+      "uniqueColorBuckets": 71,
+      "nonWhiteRatio": 0.554,
+      "darkPixelRatio": 0.0395,
+      "accentPixelRatio": 0.014
     },
     {
       "file": "docs/test-cases/ui/mobile-backup-import.png",
@@ -262,10 +262,10 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 41,
-      "nonWhiteRatio": 0.5577,
-      "darkPixelRatio": 0.0255,
-      "accentPixelRatio": 0.039
+      "uniqueColorBuckets": 43,
+      "nonWhiteRatio": 0.5492,
+      "darkPixelRatio": 0.0254,
+      "accentPixelRatio": 0.0339
     }
   ],
   "byProject": [
@@ -299,7 +299,7 @@
         "real-pattern-import",
         "backup-import"
       ],
-      "averageUniqueColorBuckets": 39.3
+      "averageUniqueColorBuckets": 39.6
     }
   ],
   "assertions": [
