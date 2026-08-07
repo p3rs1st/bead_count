@@ -3953,11 +3953,18 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const discardedPatternName = trimmedPatternName;
     setPatternName('');
     if (patternError) {
       setPatternError('');
     }
-    notify('图纸名称已清空', '已清空待导入图纸名称，图纸和库存未改变。', 'info');
+    notify(
+      '图纸名称已清空',
+      discardedPatternName
+        ? `已清空待导入图纸名称，已丢弃“${discardedPatternName}”草稿；图纸和库存未改变。`
+        : '已清空待导入图纸名称，图纸和库存未改变。',
+      'info',
+    );
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
@@ -4544,8 +4551,15 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const discardedAccountName = trimmedAccountName;
     setAccountName('');
-    notify('新账号名称已清空', '已清空待创建账号名称，账号数据未改变。', 'info');
+    notify(
+      '新账号名称已清空',
+      discardedAccountName
+        ? `已清空待创建账号名称，已丢弃“${discardedAccountName}”草稿；账号数据未改变。`
+        : '已清空待创建账号名称，账号数据未改变。',
+      'info',
+    );
   };
 
   const switchAccount = async (accountId: string) => {
@@ -4605,8 +4619,15 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const discardedRenameName = trimmedEditingAccountName;
     setEditingAccountName('');
-    notify('重命名账号名称已清空', '已清空待重命名账号名称，账号数据未改变。', 'info');
+    notify(
+      '重命名账号名称已清空',
+      discardedRenameName
+        ? `已清空待重命名账号名称，已丢弃“${discardedRenameName}”草稿；账号数据未改变。`
+        : '已清空待重命名账号名称，账号数据未改变。',
+      'info',
+    );
   };
 
   const saveRenameAccount = async () => {

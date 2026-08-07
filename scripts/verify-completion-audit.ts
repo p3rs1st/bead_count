@@ -3422,7 +3422,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 39,
+    sourceCheckCount: 40,
   },
   {
     id: "inventory-export",
@@ -3478,7 +3478,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 189,
+    sourceCheckCount: 191,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4402,7 +4402,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 53,
+    sourceCheckCount: 54,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -4416,7 +4416,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 347,
+    sourceCheckCount: 349,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 145,

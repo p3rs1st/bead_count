@@ -2310,7 +2310,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await restoreStateSave(page);
   await newAccountNameClearButton.click();
   await expect(operationNotice(page)).toContainText("新账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“失败账号”草稿；账号数据未改变。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(newAccountNameClearButton).toContainText("无内容");
@@ -2894,7 +2894,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   });
   await renameAccountClearButton.click();
   await expect(operationNotice(page)).toContainText("重命名账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，已丢弃“旅行备用”草稿；账号数据未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("无内容");
@@ -3274,7 +3274,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).toContainText("清空");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“临时图纸名称”草稿；图纸和库存未改变。");
   await expect(patternNameInput).toHaveValue("");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
@@ -3334,7 +3334,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“坏图纸”草稿；图纸和库存未改变。");
   await expect(patternNameInput).toHaveValue("");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await patternNameInput.fill("重试图纸");
