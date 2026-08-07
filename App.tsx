@@ -3470,7 +3470,7 @@ function AppContent() {
       closeColorSuggestionMenu();
       setBatchCodes(batchCodes);
       setBatchDelta('');
-      notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空，仅更新批量输入，库存数量未改变。`), 'info');
+      notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。${batchPrefillNoInventoryChangeText}`), 'info');
     });
   };
 

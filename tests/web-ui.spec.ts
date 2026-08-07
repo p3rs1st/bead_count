@@ -1972,7 +1972,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入色卡");
-  await expect(operationNotice(page)).toContainText("MARD/COCO 221色 · 221 种颜色已加入批量输入，共享数量已清空，仅更新批量输入，库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("MARD/COCO 221色 · 221 种颜色已加入批量输入，共享数量已清空。仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(operationNotice(page)).toContainText("已替换原有批量输入。");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toContainText("F2 C02");

@@ -1473,7 +1473,7 @@ const busyProtectedActionCoverage = [
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
       "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');\n      setTab('inventory');",
       "notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');",
-      "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空，仅更新批量输入，库存数量未改变。`), 'info');",
+      "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。${batchPrefillNoInventoryChangeText}`), 'info');",
       "const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';",
       "const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';",
       "accessibilityLabel={batchResetAccessibilityLabel}",

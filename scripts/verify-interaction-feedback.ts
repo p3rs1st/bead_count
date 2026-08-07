@@ -161,7 +161,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "accessibilityHint={collectionFillAccessibilityHint}",
       "await runBusy('填入色卡', async () =>",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
-      "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空，仅更新批量输入，库存数量未改变。`), 'info');",
+      "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。${batchPrefillNoInventoryChangeText}`), 'info');",
     ],
     reportEvidence: [
       {
@@ -1206,7 +1206,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;" },
       { file: "App.tsx", snippet: "const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';" },
       { file: "App.tsx", snippet: "pressed && !isBusy && styles.collectionChipPressed" },
-      { file: "App.tsx", snippet: "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空，仅更新批量输入，库存数量未改变。`), 'info');" },
+      { file: "App.tsx", snippet: "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。${batchPrefillNoInventoryChangeText}`), 'info');" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');" },
       { file: "App.tsx", snippet: "notify('批量输入已重置', '已清空批量颜色和共享数量，库存数量未改变。', 'info');" },
       { file: "App.tsx", snippet: "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';" },
