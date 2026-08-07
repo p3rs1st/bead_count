@@ -334,6 +334,8 @@ assert(
     "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",
     "const patternRollbackConfirmAccessibilityHint = appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。');",
     "const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。');",
+    "const deleteAccountSwitchText = deleteAccountTarget && deleteAccountNextActiveName\n    ? state?.activeAccountId === deleteAccountTarget.id\n      ? `删除后会切换到 ${deleteAccountNextActiveName}。`\n      : `当前账号仍为 ${deleteAccountNextActiveName}。`\n    : '';",
+    "const deleteAccountImpactText = deleteAccountDataLossText\n    ? [deleteAccountDataLossText, deleteAccountSwitchText].filter(Boolean).join(' ')\n    : '';",
     "const accountDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deleteAccountImpactText || '会删除该账号的库存和图纸记录。');",
     "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : hasAccountNameInput\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
     "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : hasEditingAccountNameInput\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",

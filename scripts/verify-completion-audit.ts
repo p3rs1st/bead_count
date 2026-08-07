@@ -3473,7 +3473,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 183,
+    sourceCheckCount: 188,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4389,7 +4389,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 323,
+    sourceCheckCount: 327,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 130,

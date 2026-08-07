@@ -2857,11 +2857,29 @@ function AppContent() {
     () => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,
     [deleteAccountData, lowStockTarget],
   );
+  const deleteAccountNextActiveName = useMemo(() => {
+    if (!state || !deleteAccountTarget || state.accounts.length <= 1) {
+      return "";
+    }
+    const remainingAccounts = state.accounts.filter((account) => account.id !== deleteAccountTarget.id);
+    if (state.activeAccountId !== deleteAccountTarget.id) {
+      return activeAccountName;
+    }
+    return remainingAccounts[0]?.name ?? "";
+  }, [activeAccountName, deleteAccountTarget, state]);
   const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
   const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';
   const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';
-  const deleteAccountImpactText = deleteAccountData && deleteAccountSummary
+  const deleteAccountSwitchText = deleteAccountTarget && deleteAccountNextActiveName
+    ? state?.activeAccountId === deleteAccountTarget.id
+      ? `删除后会切换到 ${deleteAccountNextActiveName}。`
+      : `当前账号仍为 ${deleteAccountNextActiveName}。`
+    : '';
+  const deleteAccountDataLossText = deleteAccountData && deleteAccountSummary
     ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
+    : '';
+  const deleteAccountImpactText = deleteAccountDataLossText
+    ? [deleteAccountDataLossText, deleteAccountSwitchText].filter(Boolean).join(' ')
     : '';
   const deleteAccountConfirmText = deleteAccountTarget
     ? `确认删除「${deleteAccountTarget.name}」？该账号的库存和图纸记录会一并删除。`
@@ -4500,8 +4518,8 @@ function AppContent() {
       const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =
         await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);
       const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
-        ? `${deleteAccountImpactText} 已切换到 ${nextActiveAccount.name}。`
-        : deleteAccountImpactText;
+        ? `${deleteAccountDataLossText} 已切换到 ${nextActiveAccount.name}。`
+        : deleteAccountDataLossText;
       await updateState((current) => {
         const nextDataByAccount = { ...current.dataByAccount };
         delete nextDataByAccount[account.id];
