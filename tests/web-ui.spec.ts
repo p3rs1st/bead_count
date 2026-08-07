@@ -4331,12 +4331,34 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
   await expect(page.getByText("导出完整数据备份")).toBeVisible();
   issues.push(...await runLayoutAudit(page, "data"));
 
+  await page.evaluate((storageKey: string) => {
+    window.localStorage.setItem(storageKey, JSON.stringify({
+      activeAccountId: "acct_empty_for_data_layout",
+      accounts: [
+        { id: "acct_empty_for_data_layout", name: "空数据账号", createdAt: "2026-08-07T00:00:00.000Z" },
+      ],
+      dataByAccount: {
+        acct_empty_for_data_layout: {
+          inventory: [],
+          patterns: [],
+        },
+      },
+    }));
+  }, STORAGE_KEY);
+  await page.reload();
+  await page.getByText("数据", { exact: true }).click();
+  const emptyBackupImportSafetyHint = page.getByLabel("完整备份导入前核对");
+  await expect(emptyBackupImportSafetyHint).toContainText("当前账号暂无库存或图纸");
+  await expect(emptyBackupImportSafetyHint).toContainText("可直接导入完整备份");
+  await expect(emptyBackupImportSafetyHint).toContainText("导入后仍只合并到 空数据账号");
+  issues.push(...await runLayoutAudit(page, "data-empty-account"));
+
   const closeNotice = page.getByLabel("关闭操作通知");
   if (await closeNotice.isVisible()) {
     await closeNotice.click();
   }
   await page.getByText("账号", { exact: true }).click();
-  await expect(page.getByText("图纸账号", { exact: true })).toBeVisible();
+  await expect(page.getByText("空数据账号", { exact: true })).toBeVisible();
   issues.push(...await runLayoutAudit(page, "accounts"));
 
   const report = {
@@ -4347,6 +4369,7 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
       "pattern action dialog layout",
       "pattern detail modal layout",
       "data screen action layout",
+      "data screen empty-account import readiness guidance layout",
       "accounts screen action layout",
       "visible interactive touch target sizes",
       "interactive element overlap",

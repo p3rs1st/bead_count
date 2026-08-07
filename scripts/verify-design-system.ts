@@ -143,7 +143,7 @@ const requiredStyleSnippets = [
       "style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{selectedPatternName}</Text>",
       "patternBody: {\n    flex: 1,\n    minWidth: 0",
-      "dataSummaryItem: {\n    flex: 1,\n    minWidth: 0",
+      "dataSummaryItem: {\n    flex: 1,\n    minWidth: 132",
       "style={styles.dataTransferHintTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.dataTransferHintText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n              {dataImportResultDetailText}",

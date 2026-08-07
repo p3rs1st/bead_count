@@ -766,6 +766,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern action dialog layout",
     "pattern detail modal layout",
     "data screen action layout",
+    "data screen empty-account import readiness guidance layout",
     "accounts screen action layout",
     "visible interactive touch target sizes",
     "interactive element overlap",

@@ -8115,11 +8115,12 @@ const styles = StyleSheet.create({
   },
   dataSummaryGrid: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
   },
   dataSummaryItem: {
     flex: 1,
-    minWidth: 0,
+    minWidth: 132,
     minHeight: 58,
     justifyContent: 'center',
     borderRadius: 8,
@@ -8418,7 +8419,7 @@ const styles = StyleSheet.create({
   },
   accountGuardText: {
     marginTop: 5,
-    color: '#687684',
+    color: '#52616F',
     fontSize: 12,
     fontWeight: '600',
   },
