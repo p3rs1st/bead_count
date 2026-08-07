@@ -4108,9 +4108,13 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const patternName = selectedPattern?.name;
     setSelectedPattern(null);
     setSelectedPatternDetailData(null);
     resetPatternDetailWindow();
+    if (patternName) {
+      notify('图纸明细已关闭', `${patternName} 仅关闭查看，图纸和库存未改变。`, 'info');
+    }
   };
 
   const openZoomedPattern = (pattern: Pattern) => {

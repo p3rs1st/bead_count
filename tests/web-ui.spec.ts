@@ -663,7 +663,7 @@ const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePa
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
   await page.getByText("图纸", { exact: true }).click();
-  await expect(page.getByText("优先级测试图纸")).toBeVisible();
+  await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("备份导入图纸")).toHaveCount(0);
 };
 
@@ -1070,7 +1070,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(patternImportFlowHint).toContainText("会优先读取色号用量栏");
   await expect(patternImportFlowHint).toContainText("无法可信读取时按格取色统计");
   await expect(patternImportFlowHint).toContainText("完成或失败都会提示");
-  await expect(page.getByText("优先级测试图纸")).toBeVisible();
+  await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await page.getByText("明细", { exact: true }).click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
@@ -1087,7 +1087,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("关闭图纸明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
-  await expect(page.getByText("优先级测试图纸")).toBeVisible();
+  await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
   await expect(page.getByText("导出库存 Excel")).toBeVisible();
@@ -3772,7 +3772,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("主账号", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
   await page.getByText("图纸", { exact: true }).click();
-  await expect(page.getByText("优先级测试图纸")).toBeVisible();
+  await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
 
   await importInvalidBackupAndExpectUnchangedInventory(
     page,
@@ -4589,6 +4589,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   expect(detailF2Index).toBeGreaterThanOrEqual(0);
   expect(detailB2Index).toBeLessThan(detailF2Index);
   await page.getByLabel("关闭图纸明细").click();
+  await expect(operationNotice(page)).toContainText("图纸明细已关闭");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 仅关闭查看，图纸和库存未改变。");
   await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("1 色 / 10 个");
@@ -5114,6 +5116,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail summary shows inventory total after filling shortage",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
+        "pattern detail close notice confirms pattern and inventory are unchanged",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit notice includes current stock",
         "pattern detail inventory edit also updates the query result",
