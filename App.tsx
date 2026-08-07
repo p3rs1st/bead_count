@@ -2278,11 +2278,11 @@ function AppContent() {
         ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`
         : '识别成功且有用量明细后才能导出。';
       const patternRollbackAccessibilityHint = canRollback
-        ? `会打开 ${pattern.name} 回退确认，并预览恢复 ${rollbackColorCount} 色库存；确认前不会修改库存。`
+        ? `会打开 ${pattern.name} 回退确认，并预览恢复 ${rollbackColorCount} 色库存；确认前不会恢复库存或改回图纸状态。`
         : '当前图纸未扣减库存，无需回退。';
       const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存。`;
       const patternDeductAccessibilityHint = canDeduct
-        ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会修改库存。`
+        ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会扣减库存或标记图纸已扣减。`
         : pattern.status === 'deducted'
           ? '该图纸已扣减库存，需先回退后才能再次扣减。'
           : '识别成功且有用量明细后才能扣减库存。';
@@ -2969,7 +2969,7 @@ function AppContent() {
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
       const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
       const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
-      const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改库存、图纸或账号名称。`;
+      const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`;
       const accountDeleteAccessibilityLabel = isBusy
         ? `${account.name} 删除，保存中`
         : isOnlyAccount

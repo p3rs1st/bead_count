@@ -134,7 +134,7 @@ assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.leng
 assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "memoized account card rows");
 assertIncludes(appSource, "const accountLowStockText = accountLowStock.count", "memoized account card rows");
 assertIncludes(appSource, "const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;", "memoized account card rows");
-assertIncludes(appSource, "const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改库存、图纸或账号名称。`;", "memoized account card rows");
+assertIncludes(appSource, "const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`;", "memoized account card rows");
 assertIncludes(appSource, "const accountDeleteAccessibilityLabel = isBusy\n        ? `${account.name} 删除，保存中`\n        : isOnlyAccount\n          ? `${account.name} 删除，需保留`\n          : `${account.name} 删除`;", "memoized account card rows");
 assertIncludes(appSource, "const accountDeleteAccessibilityHint = isOnlyAccount\n        ? '至少保留一个账号，当前账号不能删除。'\n        : `会先打开 ${account.name} 删除确认；该账号包含 ${accountSummaryHint}；确认前不会删除账号或账号数据。`;", "memoized account card rows");
 assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
