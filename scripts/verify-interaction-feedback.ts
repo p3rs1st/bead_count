@@ -573,7 +573,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "setDeletePatternId(pattern.id);",
-      "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存。`;",
+      "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;",
       "accessibilityHint={patternDeleteAccessibilityHint}",
     ],
     reportEvidence: [
@@ -1730,7 +1730,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternDeductConfirmAccessibilityLabel = isBusy\n    ? '确认扣减图纸库存，保存中'\n    : patternActionShortageCount\n      ? '确认扣减图纸库存，先补缺口'\n      : '确认扣减图纸库存';" },
       { file: "App.tsx", snippet: "const patternForceDeductAccessibilityLabel = isBusy\n    ? '强制扣减图纸库存到零，保存中'\n    : '强制扣减图纸库存到零，数量强制扣减';" },
       { file: "App.tsx", snippet: "const patternRollbackConfirmAccessibilityHint = appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。');" },
-      { file: "App.tsx", snippet: "const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退。');" },
+      { file: "App.tsx", snippet: "const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。');" },
       { file: "App.tsx", snippet: "const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';" },
       { file: "App.tsx", snippet: "const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';" },
       { file: "App.tsx", snippet: "const rollbackPatternDialogAccessibilityHint = [rollbackPatternConfirmText, rollbackPatternImpactText].filter(Boolean).join(' ');" },

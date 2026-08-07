@@ -2280,7 +2280,7 @@ function AppContent() {
       const patternRollbackAccessibilityHint = canRollback
         ? `会打开 ${pattern.name} 回退确认，并预览恢复 ${rollbackColorCount} 色库存；确认前不会恢复库存或改回图纸状态。`
         : '当前图纸未扣减库存，无需回退。';
-      const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存。`;
+      const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;
       const patternDeductAccessibilityHint = canDeduct
         ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会扣减库存或标记图纸已扣减。`
         : pattern.status === 'deducted'
@@ -2666,7 +2666,7 @@ function AppContent() {
     if (!deletePatternTarget) {
       return "";
     }
-    return `将删除 ${deletePatternTarget.beads.length} 色图纸用量；库存数量不会扣减或回退。`;
+    return `将删除 ${deletePatternTarget.beads.length} 色图纸用量；库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。`;
   }, [deletePatternTarget]);
   const deletePatternConfirmText = deletePatternTarget
     ? `确认删除「${deletePatternTarget.name}」？`
@@ -2801,7 +2801,7 @@ function AppContent() {
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
   const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
   const patternRollbackConfirmAccessibilityHint = appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。');
-  const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退。');
+  const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。');
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
