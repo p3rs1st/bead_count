@@ -1763,7 +1763,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
   await clearInventorySearchButton.click();
   await expect(operationNotice(page)).toContainText("库存搜索已清空");
-  await expect(operationNotice(page)).toContainText("已恢复当前“低库存”筛选，显示 2 色 / 20 个；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空“F08”搜索，原先匹配 1 色 / 10 个；已恢复当前“低库存”筛选，显示 2 色 / 20 个；库存数量未改变。");
   await expect(inventorySearchInput).toHaveValue("");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
   await expect(clearInventorySearchButton).toHaveAttribute("aria-label", "库存搜索暂无内容可清空");
@@ -4598,7 +4598,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await clearPatternSearchButton.click();
   await expect(operationNotice(page)).toContainText("图纸搜索已清空");
-  await expect(operationNotice(page)).toContainText("已恢复当前“可开工”筛选，显示 1 张 / 总用量 20 个；图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已清空“h7”搜索，原先匹配 0 张 / 总用量 0 个；已恢复当前“可开工”筛选，显示 1 张 / 总用量 20 个；图纸和库存未改变。");
   await expect(patternSearchInput).toHaveValue("");
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
   await expect(clearPatternSearchButton).toContainText("无内容");

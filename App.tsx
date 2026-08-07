@@ -3523,7 +3523,13 @@ function AppContent() {
       '',
     );
     setInventorySearch('');
-    notify('库存搜索已清空', `已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`, 'info');
+    notify(
+      '库存搜索已清空',
+      hasInventorySearch
+        ? `已清空“${inventorySearchLabel}”搜索，原先匹配 ${filteredInventory.length} 色 / ${filteredInventoryTotal} 个；已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`
+        : `已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`,
+      'info',
+    );
   };
 
   const clearPatternSearch = () => {
@@ -3540,7 +3546,13 @@ function AppContent() {
       '',
     );
     setPatternSearch('');
-    notify('图纸搜索已清空', `已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`, 'info');
+    notify(
+      '图纸搜索已清空',
+      hasPatternSearch
+        ? `已清空“${patternSearchLabel}”搜索，原先匹配 ${filteredPatterns.length} 张 / 总用量 ${filteredPatternBeadTotal} 个；已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`
+        : `已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`,
+      'info',
+    );
   };
 
   const clearAccountSearch = () => {
