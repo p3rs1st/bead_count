@@ -4962,6 +4962,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("将删除 1 色图纸用量；库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。")).toBeVisible();
   await page.getByLabel("取消删除图纸").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("图纸删除已取消");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 已保留，图纸和库存未改变。");
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
@@ -4989,6 +4991,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await restoreStateSave(page);
   await page.getByLabel("取消删除图纸").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("图纸删除已取消");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 已保留，图纸和库存未改变。");
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
@@ -5198,6 +5202,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete confirmation exposes an explicit confirm label",
         "pattern delete confirmation previews removed usage and unchanged inventory",
         "pattern delete cancel closes confirmation without deleting the pattern",
+        "pattern delete cancel notice confirms retained pattern and inventory",
         "pattern delete save failure keeps confirmation open and restores pattern list",
         "pattern delete save failure preserves active account data snapshot",
         "pattern delete controls recover after save failure",

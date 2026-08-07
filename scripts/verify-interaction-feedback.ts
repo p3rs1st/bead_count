@@ -1084,7 +1084,7 @@ const contracts: FeedbackContract[] = [
       },
       {
         file: "App.tsx",
-        snippet: "const closeDeletePatternDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setDeletePatternId(null);\n  };",
+        snippet: "const closeDeletePatternDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    const patternName = deletePatternTarget?.name;\n    setDeletePatternId(null);\n    if (patternName) {\n      notify('图纸删除已取消', `${patternName} 已保留，图纸和库存未改变。`, 'info');\n    }\n  };",
       },
       {
         file: "App.tsx",
@@ -2061,6 +2061,7 @@ const contracts: FeedbackContract[] = [
           "pattern delete save failure preserves active account data snapshot",
           "pattern delete controls recover after save failure",
           "pattern delete cancel works after save failure",
+          "pattern delete cancel notice confirms retained pattern and inventory",
           "pattern delete succeeds after save failure retry",
           "pattern deduct shows busy state while local persistence is pending",
           "pattern deduct confirm button is disabled while local persistence is pending",
@@ -2092,6 +2093,7 @@ const contracts: FeedbackContract[] = [
           "pattern delete confirm button explains save busy state",
           "pattern delete cancel button is disabled while local persistence is pending",
           "pattern delete cancel explains save busy state",
+          "pattern delete cancel notice confirms retained pattern and inventory",
           "pattern delete completion summarizes removed usage and unchanged inventory",
           "visible completion notices after pattern actions",
         ],

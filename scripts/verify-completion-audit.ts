@@ -3198,6 +3198,7 @@ const expectedCompletionNoticeEvidence = [
       "pattern delete save failure preserves active account data snapshot",
       "pattern delete controls recover after save failure",
       "pattern delete cancel works after save failure",
+      "pattern delete cancel notice confirms retained pattern and inventory",
       "pattern delete succeeds after save failure retry",
     ],
     reportCount: 2,
@@ -4197,6 +4198,7 @@ const expectedFeatureEntryEvidence = [
       "pattern delete confirmation previews removed usage and unchanged inventory",
       "pattern delete controls recover after save failure",
       "pattern delete cancel works after save failure",
+      "pattern delete cancel notice confirms retained pattern and inventory",
       "pattern delete succeeds after save failure retry",
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
@@ -4401,7 +4403,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 327,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 131,
+    checkedItemCount: 133,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

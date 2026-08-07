@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T16:36:16.815Z",
+  "generatedAt": "2026-08-07T16:48:09.478Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fffd3035bf9b2edb62220c266d3dd0eed165a713ccc3e8a40faa3eb69f3b62b3"
+      "sha256": "df5a74300e1fbec7a9e306694dd5d121049df6aaccff920a44e6240982e69991"
     },
     {
       "file": "App.tsx",
-      "sha256": "0f3c33eceae9d3e26ea94c8aa9ebd95818d2a6f71097aa75eb632180ef4ea992"
+      "sha256": "f70e4b66df71d82674bd4519dc375abd16a77659dadd66cfbd1df85a52c99a99"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a66bcd83b86073d442e3c6cdc1479f1318b9c08684ed0af041a29ec005b290de"
+      "sha256": "0f731780dcbda9b05465502306a8651322ea43d7b6e45dff10ae0f2a60424a82"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33052,
+      "bytes": 33762,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38164,
+      "bytes": 38162,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 454193,
+      "bytes": 458430,
       "width": 1081,
       "height": 1999
     },
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 143,
+      "checkedCount": 144,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 143,
+      "checkedCount": 144,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -814,6 +814,7 @@
           "pattern delete save failure preserves active account data snapshot",
           "pattern delete controls recover after save failure",
           "pattern delete cancel works after save failure",
+          "pattern delete cancel notice confirms retained pattern and inventory",
           "pattern delete succeeds after save failure retry"
         ]
       },
@@ -1969,6 +1970,7 @@
           "pattern delete confirmation previews removed usage and unchanged inventory",
           "pattern delete controls recover after save failure",
           "pattern delete cancel works after save failure",
+          "pattern delete cancel notice confirms retained pattern and inventory",
           "pattern delete succeeds after save failure retry",
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",

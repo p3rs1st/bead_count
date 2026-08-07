@@ -4173,7 +4173,11 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const patternName = deletePatternTarget?.name;
     setDeletePatternId(null);
+    if (patternName) {
+      notify('图纸删除已取消', `${patternName} 已保留，图纸和库存未改变。`, 'info');
+    }
   };
 
   const onExportBackup = async () => {
