@@ -2115,7 +2115,7 @@ const busyProtectedActionCoverage = [
       "const account = createAccount(nextName);",
       "notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}`);",
       "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : hasAccountNameInput\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
-      "const accountCreateAccessibilityHint = hasAccountNameInput\n    ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，现有账号库存和图纸不会被修改。')\n    : '输入账号名称后才能创建并切换。';",
+      "const accountCreateAccessibilityHint = hasAccountNameInput\n    ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，新账号初始为 0 色库存、0 张图纸；现有账号库存和图纸不会被修改。')\n    : '输入账号名称后才能创建并切换。';",
       "accessibilityLabel={accountCreateAccessibilityLabel}",
       "accessibilityHint={accountCreateAccessibilityHint}",
       'accessibilityLabel="删除账号确认对话框"',
