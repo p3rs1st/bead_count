@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-07T15:34:38.599Z",
+  "generatedAt": "2026-08-07T15:53:26.102Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "9347362998319ba60372aae3a18673da343f3cf89d4e588585a8e776233bfd6d"
+      "sha256": "185858bba7a68ee73f25e6a12f4dd10950dceb0deb0b562d9b906624c0f6c36c"
     },
     {
       "file": "App.tsx",
-      "sha256": "1a93bd41bf001dcb4e1d467fb36ba2222e97f2c1df3750d8ea1a648da4a9ccd4"
+      "sha256": "520e8f3796f51f3c6dadbc8ba3da36b66e3af79888ed68e5bf7e59eb8d7cf919"
     }
   ],
   "checkedInputCount": 12,
@@ -24,52 +24,52 @@
       "disabledCondition": "disabled"
     },
     {
-      "line": 4692,
+      "line": 4696,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5004,
+      "line": 5008,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5070,
+      "line": 5074,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5180,
+      "line": 5184,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5321,
+      "line": 5325,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5546,
+      "line": 5550,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5689,
+      "line": 5693,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6366,
+      "line": 6370,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6500,
+      "line": 6504,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6823,
+      "line": 6827,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -77,22 +77,22 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 4664,
+      "line": 4668,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4677,
+      "line": 4681,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4771,
+      "line": 4775,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4784,
+      "line": 4788,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
@@ -211,6 +211,7 @@
   "lowStockTargetInputHint": {
     "inputLabel": "低库存补货目标",
     "hint": "只会调整低库存预警和补货建议，不会立即修改库存数量。",
+    "emptyHint": "未填写补货目标，当前按默认 10 个统计；输入正整数后会立即更新预警和补货建议。",
     "invalidHint": "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。"
   },
   "passiveDoneDismiss": {

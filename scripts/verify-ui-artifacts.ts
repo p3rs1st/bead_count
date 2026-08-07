@@ -198,6 +198,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "low stock warning caps long lists and summarizes hidden low-stock colors",
     "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
     "low stock replenishment target can be adjusted",
+    "empty low stock replenishment target explains default-value fallback",
     "low stock replenishment target can be reset to default",
     "low stock reset notice confirms default target without changing inventory",
     "fractional low stock replenishment target shows default-value hint",
@@ -2588,16 +2589,19 @@ const fileTaskResponsivenessCoverage = [
 
 const lowStockTargetValidationCoverage = {
   id: "low-stock-target-validation",
-  requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
+  requirement: "empty, fractional, or invalid low-stock replenishment target input shows an inline default-value hint",
   reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-  checkedItem: "fractional low stock replenishment target shows default-value hint",
+  checkedItems: [
+    "empty low stock replenishment target explains default-value fallback",
+    "fractional low stock replenishment target shows default-value hint",
+  ],
   sourceChecks: [
     "const trimmedLowStockTargetText = lowStockTargetText.trim();",
     "const parsedLowStockTarget = Number(trimmedLowStockTargetText);",
     "const integerLowStockTarget = Math.trunc(parsedLowStockTarget);",
     "const hasLowStockTargetInput = Boolean(trimmedLowStockTargetText);",
     "const lowStockTargetInputInvalid =",
-    "const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);",
+    "const hasCustomLowStockTarget = hasLowStockTargetInput && trimmedLowStockTargetText !== String(defaultLowStockTarget);",
     "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;",
     "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';",
     "const resetLowStockTargetInput = () => {",
@@ -2616,12 +2620,14 @@ const lowStockTargetValidationCoverage = {
     "const dataLowStockFillAccessibilityLabel = isBusy\n    ? '从数据概览填入低库存补货到批量输入，处理中'\n    : hasLowStockReplenishment\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
     "accessibilityLabel={dataLowStockFillAccessibilityLabel}",
     "const lowStockTargetDefaultHintText = `补货目标需填写正整数，已按默认 ${defaultLowStockTarget} 个统计；填正整数后才会更新预警和补货建议。`;",
-    "const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid\n    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量。`\n    : '只会调整低库存预警和补货建议，不会立即修改库存数量。';",
+    "const lowStockTargetEmptyHintText = `未填写补货目标，当前按默认 ${defaultLowStockTarget} 个统计；输入正整数后会立即更新预警和补货建议。`;",
+    "const lowStockTargetHelperText = lowStockTargetInputInvalid ? lowStockTargetDefaultHintText : hasLowStockTargetInput ? '' : lowStockTargetEmptyHintText;",
+    "const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid\n    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量。`\n    : hasLowStockTargetInput\n      ? '只会调整低库存预警和补货建议，不会立即修改库存数量。'\n      : `${lowStockTargetEmptyHintText} 输入内容不会修改库存数量。`;",
     "accessibilityHint={lowStockTargetInputAccessibilityHint}",
     "!Number.isInteger(parsedLowStockTarget)",
     "integerLowStockTarget <= 0",
     "? integerLowStockTarget",
-    "{lowStockTargetDefaultHintText}",
+    "{lowStockTargetHelperText}",
     "lowStockTargetHint:",
   ],
 } as const;
@@ -3998,16 +4004,18 @@ for (const sourceCheck of lowStockTargetValidationCoverage.sourceChecks) {
 for (const reportFileName of lowStockTargetValidationCoverage.reports) {
   const report = reportByFileName.get(reportFileName);
   assert(report, `${lowStockTargetValidationCoverage.id} report is missing: ${reportFileName}`);
-  assert(
-    report.checked?.includes(lowStockTargetValidationCoverage.checkedItem),
-    `${reportFileName} does not include low-stock target validation coverage`,
-  );
+  for (const checkedItem of lowStockTargetValidationCoverage.checkedItems) {
+    assert(
+      report.checked?.includes(checkedItem),
+      `${reportFileName} does not include low-stock target validation coverage: ${checkedItem}`,
+    );
+  }
 }
 summary.interactionEvidence.lowStockTargetValidation.push({
   id: lowStockTargetValidationCoverage.id,
   requirement: lowStockTargetValidationCoverage.requirement,
   reports: [...lowStockTargetValidationCoverage.reports],
-  checkedItem: lowStockTargetValidationCoverage.checkedItem,
+  checkedItems: [...lowStockTargetValidationCoverage.checkedItems],
   sourceCheckCount: lowStockTargetValidationCoverage.sourceChecks.length,
   reportCount: lowStockTargetValidationCoverage.reports.length,
 });

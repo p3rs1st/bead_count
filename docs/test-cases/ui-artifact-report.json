@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-07T15:34:35.508Z",
+  "generatedAt": "2026-08-07T15:53:23.024Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "dd3cd53fd49862df8a9cb19b8f2b7b7b2ce7bfccd31f279a61d039ded0bccf4a"
+      "sha256": "3ab1a96bd8a00ba840063812746f54d5ddbf333b2d3b7a0848446a1b797a8951"
     },
     {
       "file": "App.tsx",
-      "sha256": "1a93bd41bf001dcb4e1d467fb36ba2222e97f2c1df3750d8ea1a648da4a9ccd4"
+      "sha256": "520e8f3796f51f3c6dadbc8ba3da36b66e3af79888ed68e5bf7e59eb8d7cf919"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0a6c570185b29f5882ae8c75a7d1394410f2cea86edc5e97c9f1fe05e2d5f451"
+      "sha256": "b890a47ff7a56c334e55f9419a3041a5bd87905e49997cb9d630f87bb2e1be6a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37013,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 154,
+      "checkedCount": 155,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -347,7 +347,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 154,
+      "checkedCount": 155,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1464,13 +1464,16 @@
     "lowStockTargetValidation": [
       {
         "id": "low-stock-target-validation",
-        "requirement": "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
+        "requirement": "empty, fractional, or invalid low-stock replenishment target input shows an inline default-value hint",
         "reports": [
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "fractional low stock replenishment target shows default-value hint",
-        "sourceCheckCount": 31,
+        "checkedItems": [
+          "empty low stock replenishment target explains default-value fallback",
+          "fractional low stock replenishment target shows default-value hint"
+        ],
+        "sourceCheckCount": 33,
         "reportCount": 2
       },
       {

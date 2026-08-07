@@ -3740,10 +3740,13 @@ const expectedFileTaskResponsivenessEvidence = [
 const expectedLowStockTargetValidationEvidence = [
   {
     id: "low-stock-target-validation",
-    requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
+    requirement: "empty, fractional, or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 31,
+    checkedItems: [
+      "empty low stock replenishment target explains default-value fallback",
+      "fractional low stock replenishment target shows default-value hint",
+    ],
+    sourceCheckCount: 33,
     reportCount: 2,
   },
   {
@@ -4363,7 +4366,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 170,
+    sourceCheckCount: 172,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -5181,6 +5184,8 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
   lowStockTargetInputHint: {
     inputLabel: string;
     hint: string;
+    emptyHint: string;
+    invalidHint: string;
   };
   passiveDoneDismiss: {
     inputLabels: string[];
@@ -9688,6 +9693,7 @@ assert.deepEqual(
   {
     inputLabel: "低库存补货目标",
     hint: "只会调整低库存预警和补货建议，不会立即修改库存数量。",
+    emptyHint: "未填写补货目标，当前按默认 10 个统计；输入正整数后会立即更新预警和补货建议。",
     invalidHint: "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。",
   },
   "TextInput disabled-state consistency report must pin low-stock target input hint semantics",

@@ -268,11 +268,12 @@ assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? isBusy ?
 assertIncludes(appSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "precomputed low stock target input");
 assertIncludes(appSource, "const parsedLowStockTarget = Number(trimmedLowStockTargetText);", "precomputed low stock target input");
 assertIncludes(appSource, "const hasLowStockTargetInput = Boolean(trimmedLowStockTargetText);", "precomputed low stock target input");
-assertIncludes(appSource, "const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "precomputed low stock target input");
+assertIncludes(appSource, "const hasCustomLowStockTarget = hasLowStockTargetInput && trimmedLowStockTargetText !== String(defaultLowStockTarget);", "precomputed low stock target input");
 assertExcludes(appSource, "const parsedLowStockTarget = Number(lowStockTargetText);", "repeated low stock target parsing");
 assertExcludes(appSource, "const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());", "repeated low stock target trim");
 assertExcludes(appSource, "const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);", "repeated low stock target trim");
 assertExcludes(appSource, "const canResetLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "raw low stock target reset state");
+assertExcludes(appSource, "const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "empty low stock target reset state");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
 assertIncludes(appSource, "const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget\n    ? `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`\n    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;", "low stock target reset accessibility hint");
