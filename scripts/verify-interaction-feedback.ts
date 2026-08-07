@@ -272,7 +272,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');",
       "busyRef.current = '保存库存';\n      setBusy('保存库存');",
       "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
-      "const excelImportAccessibilityHint = `会把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；导入前不会修改其他账号，完成或失败都会提示。`;",
+      "const excelImportAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;",
       "accessibilityHint={excelImportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -300,7 +300,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "busyRef.current = '准备图纸';\n        setBusy('准备图纸');",
       "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
       "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
-      "const patternImportAccessibilityHint = '会新增一张图纸并在后台识别用量，不会立即扣减库存；完成或失败都会提示。';",
+      "const patternImportAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;",
       "accessibilityHint={patternImportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -627,7 +627,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isInventoryExportDisabled}",
       "accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}",
       "const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';",
-      "const inventoryExportAccessibilityHint = '库存 Excel 适合补货核对；导出完成或失败都会提示。';",
+      "const inventoryExportAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的库存 Excel，适合补货核对；不会修改库存、图纸或账号数据，完成或失败都会提示。`;",
       "accessibilityHint={inventoryExportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -655,7 +655,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isBackupExportDisabled}",
       "accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}",
       "const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';",
-      "const backupExportAccessibilityHint = '完整备份用于换机或迁移，并包含图纸记录和图片；导出完成或失败都会提示。';",
+      "const backupExportAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的完整备份，包含库存、图纸记录和图片；不会修改账号数据，完成或失败都会提示。`;",
       "accessibilityHint={backupExportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -683,7 +683,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isBackupImportDisabled}",
       "accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}",
       "const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';",
-      "const backupImportAccessibilityHint = `备份会合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖。同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;",
+      "const backupImportAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;",
       "accessibilityHint={backupImportAccessibilityHint}",
     ],
     reportEvidence: [
