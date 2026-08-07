@@ -4886,7 +4886,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
     { mard: "F2", coco: "C02", 数量: 12, color: "#F73D48" },
   ]);
   await expect(operationNotice(page)).toContainText("导出图纸 Excel 完成");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 · 2 色、20 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 · 2 色、20 个图纸用量，库存未改变。");
 
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
@@ -5119,6 +5119,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern export shows busy progress and disables duplicate export while preparing workbook",
         "pattern export disables other pattern actions while preparing workbook",
         "pattern export completion summarizes exported colors and bead totals",
+        "pattern export completion confirms inventory is unchanged",
         "pattern export download failure shows error notice and clears busy state",
         "pattern export download failure preserves active account data snapshot",
         "pattern export button recovers after download failure",

@@ -4261,6 +4261,7 @@ const expectedFeatureEntryEvidence = [
       "pattern export shows busy progress and disables duplicate export while preparing workbook",
       "pattern export disables other pattern actions while preparing workbook",
       "pattern export completion summarizes exported colors and bead totals",
+      "pattern export completion confirms inventory is unchanged",
       "pattern export download failure shows error notice and clears busy state",
       "pattern export button recovers after download failure",
       "pattern export succeeds after download failure retry",
@@ -4386,7 +4387,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 322,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 127,
+    checkedItemCount: 128,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [
@@ -4451,7 +4452,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 23 },
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
-  { id: "pattern-export", label: "图纸导出", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  { id: "pattern-export", label: "图纸导出", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
