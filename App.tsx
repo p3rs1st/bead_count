@@ -2001,9 +2001,9 @@ function AppContent() {
       ? '填入低库存补货到批量输入'
       : '填入低库存补货到批量输入，无需补货';
   const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment
-    ? '会把建议补货数量填入批量输入，不会立即修改库存；检查后点批量应用保存。'
+    ? '会把建议补货数量填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。'
     : '当前没有需要填入批量输入的补货数量。';
-  const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，不会立即修改库存；检查后点批量应用保存。';
+  const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量。';
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
@@ -3286,10 +3286,10 @@ function AppContent() {
   const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? '补齐查询颜色，处理中' : '补齐查询颜色';
   const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? '填入查询颜色图纸缺口到批量输入，处理中' : '填入查询颜色图纸缺口到批量输入';
   const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0
-    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`
+    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。`
     : unavailableBatchInputAccessibilityHint;
   const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing
-    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，不会立即修改库存；检查后点批量应用保存。`
+    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。`
     : unavailableBatchInputAccessibilityHint;
   const colorQueryScopeHintText = '可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存。';
   const queryActionHintText = !queryColor
