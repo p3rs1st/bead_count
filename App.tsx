@@ -2937,6 +2937,9 @@ function AppContent() {
       const isActiveAccount = account.id === state.activeAccountId;
       const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;
       const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;
+      const accountMainAccessibilityHint = isActiveAccount
+        ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸。`
+        : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;
       const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸${accountData.patterns.length ? ` · 图纸用量 ${accountPatternSummary.beadTotal} 个` : ''}`;
       const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;
       const accountLowStockText = accountLowStock.count
@@ -2958,7 +2961,7 @@ function AppContent() {
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
       const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
       const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
-      const accountRenameAccessibilityHint = '会进入账号名称编辑，不会立即修改库存、图纸或账号名称。';
+      const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改库存、图纸或账号名称。`;
       const accountDeleteAccessibilityLabel = isBusy
         ? `${account.name} 删除，保存中`
         : isOnlyAccount
@@ -2966,7 +2969,7 @@ function AppContent() {
           : `${account.name} 删除`;
       const accountDeleteAccessibilityHint = isOnlyAccount
         ? '至少保留一个账号，当前账号不能删除。'
-        : '会先打开删除确认，确认前不会删除账号或账号数据。';
+        : `会先打开 ${account.name} 删除确认；该账号包含 ${accountSummaryHint}；确认前不会删除账号或账号数据。`;
       return {
         account,
         accountData,
@@ -2975,6 +2978,7 @@ function AppContent() {
         accountLowStock,
         accountSummaryHint,
         accountMainAccessibilityLabel,
+        accountMainAccessibilityHint,
         accountMetaText,
         accountPatternMetaText,
         accountLowStockText,
@@ -6325,6 +6329,7 @@ function AppContent() {
               accountLowStock,
               accountSummaryHint,
               accountMainAccessibilityLabel,
+              accountMainAccessibilityHint,
               accountMetaText,
               accountPatternMetaText,
               accountLowStockText,
@@ -6469,7 +6474,7 @@ function AppContent() {
                           isAccountMainDisabled && styles.disabledButton,
                         ]}
                         accessibilityLabel={accountMainAccessibilityLabel}
-                        accessibilityHint={accountSummaryHint}
+                        accessibilityHint={accountMainAccessibilityHint}
                         disabled={isAccountMainDisabled}
                         accessibilityRole="button"
                         accessibilityState={{ selected: isActiveAccount, disabled: isAccountMainDisabled, busy: isBusy }}
