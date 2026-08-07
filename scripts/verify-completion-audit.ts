@@ -3264,6 +3264,7 @@ const expectedCompletionNoticeEvidence = [
       "pattern import completion notice shows recognition method",
       "pattern import completion notice summarizes recognized color and bead totals",
       "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
+      "pattern import target hint explains active-account pattern isolation",
     ],
     reportCount: 2,
   },
@@ -3416,7 +3417,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 37,
+    sourceCheckCount: 39,
   },
   {
     id: "inventory-export",
@@ -4063,6 +4064,8 @@ const expectedFeatureEntryEvidence = [
     screenshots: [
       "desktop-pattern-actions.png",
       "mobile-pattern-actions.png",
+      "desktop-pattern-import.png",
+      "mobile-pattern-import.png",
       "desktop-pattern-rerun.png",
       "mobile-pattern-rerun.png",
     ],
@@ -4071,6 +4074,8 @@ const expectedFeatureEntryEvidence = [
       "mobile-report.json",
       "desktop-pattern-actions-report.json",
       "mobile-pattern-actions-report.json",
+      "desktop-pattern-import-report.json",
+      "mobile-pattern-import-report.json",
       "desktop-pattern-rerun-report.json",
       "mobile-pattern-rerun-report.json",
       "desktop-failed-pattern-rerun-report.json",
@@ -4079,6 +4084,7 @@ const expectedFeatureEntryEvidence = [
     checkedItems: [
       "pattern list and detail modal",
       "pattern import flow hint explains background recognition and completion feedback",
+      "pattern import target hint explains active-account pattern isolation",
       "pattern full-screen zoom modal",
       "pattern full-screen zoom header keeps recognition method and usage context visible",
       "pattern detail and full-screen modals expose stable labels",
@@ -4210,8 +4216,8 @@ const expectedFeatureEntryEvidence = [
       "failed pattern recovery persists the recognized bead total",
       "failed pattern recovery detail note states the successful recognition method",
     ],
-    screenshotCount: 4,
-    reportCount: 8,
+    screenshotCount: 6,
+    reportCount: 10,
   },
   {
     id: "data-import-export",

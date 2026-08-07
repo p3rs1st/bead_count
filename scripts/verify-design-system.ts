@@ -280,6 +280,7 @@ const requiredStyleSnippets = [
       "style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}\n                numberOfLines={1}\n                adjustsFontSizeToFit\n                minimumFontScale={0.75}",
       "style={styles.note} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>\n              可留空，导入后默认使用图片文件名。",
       "accessibilityLabel=\"图纸导入流程说明\"\n              numberOfLines={2}\n              adjustsFontSizeToFit\n              minimumFontScale={0.75}",
+      "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n              {patternImportTargetHintText}",
       "style={styles.errorText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                  {patternError}",
       "style={styles.infoTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>\n                识别方式",
       "style={styles.note} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                a. 优先读取图纸中的色号用量栏",

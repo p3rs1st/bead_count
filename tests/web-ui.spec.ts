@@ -3182,6 +3182,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternImportFlowHint).toContainText("会优先读取色号用量栏");
   await expect(patternImportFlowHint).toContainText("无法可信读取时按格取色统计");
   await expect(patternImportFlowHint).toContainText("完成或失败都会提示");
+  await expect(page.getByText("图纸会新增到当前账号 默认账号；识别只统计用量，不会立即扣减库存或影响其它账号。")).toBeVisible();
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
   await patternNameInput.fill("临时图纸名称");
@@ -3284,6 +3285,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import button exposes an explicit image-recognition action label",
         "pattern name hint explains blank names use the image file name",
         "pattern import flow hint explains background recognition and completion feedback",
+        "pattern import target hint explains active-account pattern isolation",
         "pattern name input can be cleared before import",
         "pattern name clear notice confirms cleared pending name",
         "generated JPEG pattern imports into pattern management",
