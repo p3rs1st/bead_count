@@ -1426,7 +1426,7 @@ const busyProtectedActionCoverage = [
       "const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;",
       "const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;",
       "const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';",
-      "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存数量。';",
+      "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存或图纸。';",
       "const collectionFillAccessibilityHint = batchInputOnlyAccessibilityHint;",
       "{collectionFillActionText(collection.label)}",
       "accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}",

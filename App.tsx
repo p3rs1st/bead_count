@@ -2004,7 +2004,7 @@ function AppContent() {
     ? '会把建议补货数量填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。'
     : '当前没有需要填入批量输入的补货数量，不会修改库存数量。';
   const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';
-  const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存数量。';
+  const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存或图纸。';
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
@@ -3298,7 +3298,7 @@ function AppContent() {
       : '输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。'
     : [
       queryReplenishAmount <= 0 ? '库存已达到补货目标，无需补货，库存数量未改变。' : '',
-      queryPatternDemand?.combinedMissing ? '' : '当前未扣减图纸无需补该颜色。',
+      queryPatternDemand?.combinedMissing ? '' : '当前未扣减图纸无需补该颜色，库存和图纸未改变。',
     ].filter(Boolean).join(' ');
   const queryResultAccessibilityHint = queryColor
     ? [
@@ -3536,7 +3536,7 @@ function AppContent() {
     }
     const combinedMissing = queryPatternDemand?.combinedMissing ?? 0;
     if (combinedMissing <= 0) {
-      notify('图纸缺口已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸不需要补货。`, 'info');
+      notify('图纸缺口已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸不需要补货，库存和图纸未改变。`, 'info');
       return;
     }
     closeColorSuggestionMenu();
@@ -3569,7 +3569,7 @@ function AppContent() {
     }
     const lowStockRows = lowStockReplenishRows;
     if (!lowStockRows.length) {
-      notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色。`, 'info');
+      notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色，库存数量未改变。`, 'info');
       return;
     }
     await runBusy('生成补库存', async () => {
@@ -3924,7 +3924,7 @@ function AppContent() {
     }
     const shortage = precomputedShortage ?? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
     if (!shortage.length) {
-      notify('库存已充足', '当前库存满足该图纸。', 'info');
+      notify('库存已充足', '当前库存满足该图纸，库存数量未改变。', 'info');
       return;
     }
     await runBusy('生成缺口', async () => {
@@ -3945,13 +3945,13 @@ function AppContent() {
       return;
     }
     if (!filteredPatternCombinedShortage.colorCount) {
-      notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口。', 'info');
+      notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，库存和图纸未改变。', 'info');
       return;
     }
     await runBusy('生成筛选缺口', async () => {
       const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);
       if (!shortageBatch.colorCount) {
-        notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口。', 'info');
+        notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，库存和图纸未改变。', 'info');
         return;
       }
       setBatchCodes(shortageBatch.batchCodes);
@@ -7184,7 +7184,7 @@ function AppContent() {
               </View>
             ) : (
               <Text style={styles.note} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-                当前库存满足该图纸。
+                当前库存满足该图纸，库存数量未改变。
               </Text>
             )}
             <View style={[styles.dialogActions, styles.patternActionDialogActions]}>

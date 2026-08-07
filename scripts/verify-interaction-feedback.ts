@@ -1227,7 +1227,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';" },
       { file: "App.tsx", snippet: "pressed && !isQueryReplenishDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';" },
-      { file: "App.tsx", snippet: "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存数量。';" },
+      { file: "App.tsx", snippet: "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存或图纸。';" },
       { file: "App.tsx", snippet: "const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。`\n    : unavailableBatchInputAccessibilityHint;" },
       { file: "App.tsx", snippet: "accessibilityHint={queryReplenishAccessibilityHint}" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);" },

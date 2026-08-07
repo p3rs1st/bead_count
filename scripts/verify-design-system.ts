@@ -267,7 +267,7 @@ const requiredStyleSnippets = [
       "style={styles.shortageText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.shortageText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.shortageMoreText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
-      "style={styles.note} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>\n                当前库存满足该图纸。",
+      "style={styles.note} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>\n                当前库存满足该图纸，库存数量未改变。",
       "style={styles.patternSearchMatchText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>\n                            总用量 {cardSummary.beadTotal} 个",
       "style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>\n                {selectedPatternStatusText}",

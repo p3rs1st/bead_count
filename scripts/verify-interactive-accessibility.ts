@@ -393,7 +393,7 @@ assert(
     "const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment\n    ? '会把建议补货数量填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。'\n    : '当前没有需要填入批量输入的补货数量，不会修改库存数量。';",
     "accessibilityHint={lowStockBatchFillAccessibilityHint}",
     "const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';",
-    "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存数量。';",
+    "const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存或图纸。';",
     "const accountCreateAccessibilityHint = hasAccountNameInput\n    ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，现有账号库存和图纸不会被修改。')\n    : '输入账号名称后才能创建并切换。';",
     "const queryEditAccessibilityHint = queryColor\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`\n    : '先查询到有效 MARD 或 COCO 色号后才能编辑。';",
     "const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。`\n    : unavailableBatchInputAccessibilityHint;",
