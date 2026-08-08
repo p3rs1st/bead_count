@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T20:44:15.772Z",
+  "generatedAt": "2026-08-08T20:50:29.258Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "4c8e0c6fdffa466289dc1d81390be8173229d16c249406e10bd9ab11641f1322"
+      "sha256": "90000b60bb12a77515dafce8ce0e3db5f34f4fe146a672bd0bc8afabdc25c6d7"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -116,6 +116,10 @@
     {
       "file": "scripts/verify-native-target-signal.ts",
       "sha256": "be2a27a03b9ae7716cd6f241528cfd2b8e9ded715848b53bf0840cb93995009a"
+    },
+    {
+      "file": "scripts/verify-native-host-capability.ts",
+      "sha256": "22d51e982d53fbbb6d5d002c1cca1243161cb6371774c3c68be1b8179e005332"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -350,6 +354,14 @@
       "sha256": "171459eb107b35a12b2aa2d9f10196f69b41fb0201b74b3cd191b34ee67bcc72"
     },
     {
+      "file": "docs/test-cases/native-host-capability-report.json",
+      "sha256": "b853c5f669a1dd66d01eace1b59cd685976564db960232a46d7cbf5bd3753c1f"
+    },
+    {
+      "file": "docs/test-cases/native-host-capability.md",
+      "sha256": "ea2631b303310129d6c3586ce7c67c915004e533a39aca0a77395a54b0424b0e"
+    },
+    {
       "file": "docs/test-cases/native-device-evidence-report.json",
       "sha256": "34dafcae93e711253ca64a716ff1cb0a48566008df97c6994e74c8d1e02fbf8f"
     },
@@ -383,11 +395,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "c206d87588ea06569785eb2beaeb217651eb23beeb8337fc64f4e98f671e5af0"
+      "sha256": "78b464cf82617e5596a3a20d2eb541aa3939756e4ea61d2aa61bc9eeec252313"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "fc50e32d835cef8174c4edf1ad54b7e2a0d0126032aee6bb1b8991b9c18c3c65"
+      "sha256": "7ae530218c95ce7c6eb38252ffc87e2a5cf70c1212c349297442a3028ec0e2be"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -407,7 +419,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "20bd5ff76c39f36f3f5f30b8ec61f3aeff8c0295405d23c45b06a41139fedead"
+      "sha256": "7aa9a7e530d8d93bb6aa90eb646a5f82fc791acb04858584498e83c3bd7f58e6"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7557,7 +7569,7 @@
       "reportSets": 57,
       "snapshots": 492,
       "mismatches": 0,
-      "exportedSets": 53
+      "exportedSets": 54
     },
     "completionClaims": {
       "mismatchCount": 0,
@@ -7809,6 +7821,12 @@
         "signal": "native-target-wait-verifier-passed",
         "value": true,
         "reason": "This verifier exercises the wait helper in single-probe mode only. It does not wait for or create a native target, launch the app, or collect native/manual evidence.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-host-capability-generated",
+        "value": true,
+        "reason": "This diagnostic only records host CPU, KVM, adb, and emulator acceleration capability. It does not install or launch the app, run native/manual workflows, or replace completion evidence.",
         "completionEvidence": false
       },
       {
@@ -8180,9 +8198,9 @@
   },
   "proxySignalCoverageAudit": {
     "status": "passed",
-    "artifactGroupCount": 53,
-    "mappedArtifactGroupCount": 53,
-    "rejectedProxySignalCount": 67,
+    "artifactGroupCount": 54,
+    "mappedArtifactGroupCount": 54,
+    "rejectedProxySignalCount": 68,
     "rows": [
       {
         "artifactGroup": "localAudit",
@@ -8500,6 +8518,14 @@
         "artifactGroup": "nativeTargetSignal",
         "proxySignals": [
           "native-target-signal-available"
+        ],
+        "allSignalsRejected": true,
+        "missingSignals": []
+      },
+      {
+        "artifactGroup": "nativeHostCapability",
+        "proxySignals": [
+          "native-host-capability-generated"
         ],
         "allSignalsRejected": true,
         "missingSignals": []
@@ -28402,7 +28428,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "4c8e0c6fdffa466289dc1d81390be8173229d16c249406e10bd9ab11641f1322"
+          "sha256": "90000b60bb12a77515dafce8ce0e3db5f34f4fe146a672bd0bc8afabdc25c6d7"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -28642,7 +28668,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "fc50e32d835cef8174c4edf1ad54b7e2a0d0126032aee6bb1b8991b9c18c3c65"
+          "sha256": "7ae530218c95ce7c6eb38252ffc87e2a5cf70c1212c349297442a3028ec0e2be"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29273,6 +29299,16 @@
         {
           "file": "docs/test-cases/native-unblocker-report.json",
           "sha256": "6f00996bbabe82b6e5b869c775258e405770e4860f688f5092fdcbcbc7fe9ff1"
+        }
+      ],
+      "nativeHostCapability": [
+        {
+          "file": "scripts/verify-native-host-capability.ts",
+          "sha256": "22d51e982d53fbbb6d5d002c1cca1243161cb6371774c3c68be1b8179e005332"
+        },
+        {
+          "file": "scripts/stableGeneratedReport.ts",
+          "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
         }
       ],
       "nativeDeviceEvidence": [
@@ -31110,6 +31146,23 @@
       ],
       "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     },
+    "nativeHostCapability": {
+      "localNativeTargetSignalAvailable": false,
+      "onlineAdbDeviceCount": 0,
+      "devKvmExists": false,
+      "hardwareAcceleratedEmulatorAvailable": false,
+      "nestedVirtualizationExposedToGuest": false,
+      "recommendedRoute": "This guest does not expose vmx/svm CPU virtualization flags, so use a real Android device or move to a host with nested virtualization/KVM exposed.",
+      "completionBoundary": {
+        "isCompletionEvidence": false,
+        "launchesApp": false,
+        "runsPicker": false,
+        "runsShareSheet": false,
+        "recordsManualCaseEvidence": false,
+        "requiresRealNativeManualEvidence": true
+      },
+      "limitation": "This diagnostic only records host CPU, KVM, adb, and emulator acceleration capability. It does not install or launch the app, run native/manual workflows, or replace completion evidence."
+    },
     "nativeTargetWait": {
       "status": "still_blocked",
       "attemptCount": 1,
@@ -31482,7 +31535,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "397ea39b47cf62a65a44720175d087268a811d76bb59222f9f7f37e783a04b12",
         "evidenceGapsReport": "da65dde5c0f07c797e158ab6162f9dcf80b068a03fda7c3a8205633af98ebf91",
-        "handoffReport": "fc50e32d835cef8174c4edf1ad54b7e2a0d0126032aee6bb1b8991b9c18c3c65"
+        "handoffReport": "7ae530218c95ce7c6eb38252ffc87e2a5cf70c1212c349297442a3028ec0e2be"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

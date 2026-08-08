@@ -2542,6 +2542,10 @@ const expectedNativeUnblockerSourceSnapshotFiles = [
   "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-launch-attempt-report.json",
 ] as const;
+const expectedNativeHostCapabilitySourceSnapshotFiles = [
+  "scripts/verify-native-host-capability.ts",
+  "scripts/stableGeneratedReport.ts",
+] as const;
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
@@ -4710,6 +4714,7 @@ const requiredFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/verify-native-host-capability.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
@@ -4768,6 +4773,8 @@ const requiredFiles = [
   "docs/test-cases/native-target-signal.md",
   "docs/test-cases/native-target-signal-wait-report.json",
   "docs/test-cases/native-target-wait-report.json",
+  "docs/test-cases/native-host-capability-report.json",
+  "docs/test-cases/native-host-capability.md",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -6182,6 +6189,44 @@ const nativeTargetSignalWaitReport = JSON.parse(
 const nativeTargetWaitVerifierReport = JSON.parse(
   readText("docs/test-cases/native-target-wait-report.json"),
 ) as NativeTargetWaitVerifierReport;
+const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-host-capability-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  host: {
+    architecture: string;
+    modelName: string;
+    hypervisorVendor: string;
+    virtualizationType: string;
+  };
+  cpuVirtualization: {
+    hasVmx: boolean;
+    hasSvm: boolean;
+    hasCpuVirtualizationFlag: boolean;
+  };
+  kvm: {
+    devKvmExists: boolean;
+    hardwareAcceleratedEmulatorAvailable: boolean;
+    nestedVirtualizationExposedToGuest: boolean;
+  };
+  adb: {
+    onlineDeviceCount: number;
+  };
+  emulatorAcceleration: {
+    exitCode: number | null;
+  };
+  localNativeTargetSignalAvailable: boolean;
+  recommendedRoute: string;
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+  limitation: string;
+};
+const nativeHostCapabilityMarkdown = readText("docs/test-cases/native-host-capability.md");
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
@@ -11425,6 +11470,40 @@ assert.deepEqual(
 assert(
   /does not install or launch the app/.test(nativeTargetSignalReport.limitation),
   "native target signal limitation must keep runtime validation gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native host capability report",
+  nativeHostCapabilityReport.sourceSnapshots,
+  expectedNativeHostCapabilitySourceSnapshotFiles,
+);
+assert.equal(nativeHostCapabilityReport.passed, true, "native host capability report must pass");
+assert.equal(
+  nativeHostCapabilityReport.localNativeTargetSignalAvailable,
+  nativeHostCapabilityReport.adb.onlineDeviceCount > 0 ||
+    (nativeHostCapabilityReport.kvm.devKvmExists &&
+      nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable),
+  "native host capability signal availability must require an online device or usable KVM acceleration",
+);
+assert.deepEqual(
+  nativeHostCapabilityReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+  },
+  "native host capability report must keep the completion boundary explicit",
+);
+assert(
+  /does not install or launch the app/.test(nativeHostCapabilityReport.limitation),
+  "native host capability limitation must keep app execution gap explicit",
+);
+assert(
+  nativeHostCapabilityMarkdown.includes("not completion evidence") &&
+    nativeHostCapabilityMarkdown.includes(nativeHostCapabilityReport.recommendedRoute),
+  "native host capability markdown must expose the non-completion boundary and recommended route",
 );
 assertSourceSnapshotsCurrent(
   "native target signal wait report",
@@ -28512,6 +28591,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeContract",
   "nativeUnblocker",
   "nativeTargetSignal",
+  "nativeHostCapability",
   "nativeDeviceEvidence",
   "nativeFixtureStaging",
   "nativeAppLaunchPrep",
@@ -29013,6 +29093,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-host-capability-generated",
+      value: nativeHostCapabilityReport.passed,
+      reason: nativeHostCapabilityReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-unblocker-generated",
       value: nativeUnblockerReport.passed,
       reason: nativeUnblockerReport.limitation,
@@ -29200,7 +29286,7 @@ const finalCompletionDecisionAudit = {
     },
     {
       signal: "proxy-signal-coverage-audit-passed",
-      value: requiredExportedSourceSnapshotKeys.length === 53,
+      value: requiredExportedSourceSnapshotKeys.length === 54,
       reason:
         "Proxy-signal coverage auditing verifies that exported evidence groups have explicit non-completion boundaries; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
       completionEvidence: false,
@@ -29320,7 +29406,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 67, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 68, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29504,6 +29590,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target wait verifier output separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-host-capability-generated" &&
+      signal.value === nativeHostCapabilityReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native host capability diagnostics separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
@@ -29782,7 +29877,7 @@ assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
     (signal) =>
       signal.signal === "proxy-signal-coverage-audit-passed" &&
-      signal.value === (requiredExportedSourceSnapshotKeys.length === 53) &&
+      signal.value === (requiredExportedSourceSnapshotKeys.length === 54) &&
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report proxy-signal coverage audits separately from completion evidence",
@@ -29942,6 +30037,7 @@ const proxySignalCoverageMatrix = {
   nativeContract: ["native-contract-static-passed"],
   nativeUnblocker: ["native-unblocker-generated"],
   nativeTargetSignal: ["native-target-signal-available"],
+  nativeHostCapability: ["native-host-capability-generated"],
   nativeDeviceEvidence: ["native-device-evidence-generated"],
   nativeFixtureStaging: ["native-fixture-staging-generated"],
   nativeAppLaunchPrep: ["native-app-launch-prep-generated"],
@@ -29980,7 +30076,7 @@ const proxySignalCoverageAudit = {
     row.missingSignals.map((signal) => ({ artifactGroup: row.artifactGroup, signal })),
   ),
 };
-assert.equal(proxySignalCoverageAudit.artifactGroupCount, 53, "proxy signal coverage audit must cover every exported artifact group");
+assert.equal(proxySignalCoverageAudit.artifactGroupCount, 54, "proxy signal coverage audit must cover every exported artifact group");
 assert.equal(
   proxySignalCoverageAudit.mappedArtifactGroupCount,
   proxySignalCoverageAudit.artifactGroupCount,
@@ -30110,6 +30206,7 @@ let report = {
       nativeContract: nativeContractReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeTargetSignal: nativeTargetSignalReport.sourceSnapshots,
+      nativeHostCapability: nativeHostCapabilityReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
@@ -30289,6 +30386,16 @@ let report = {
     },
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerRerunGate: nativeUnblockerReport.rerunGate,
+    nativeHostCapability: {
+      localNativeTargetSignalAvailable: nativeHostCapabilityReport.localNativeTargetSignalAvailable,
+      onlineAdbDeviceCount: nativeHostCapabilityReport.adb.onlineDeviceCount,
+      devKvmExists: nativeHostCapabilityReport.kvm.devKvmExists,
+      hardwareAcceleratedEmulatorAvailable: nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
+      nestedVirtualizationExposedToGuest: nativeHostCapabilityReport.kvm.nestedVirtualizationExposedToGuest,
+      recommendedRoute: nativeHostCapabilityReport.recommendedRoute,
+      completionBoundary: nativeHostCapabilityReport.completionBoundary,
+      limitation: nativeHostCapabilityReport.limitation,
+    },
     nativeTargetWait: {
       status: nativeTargetSignalWaitReport.status,
       attemptCount: nativeTargetSignalWaitReport.attemptCount,
