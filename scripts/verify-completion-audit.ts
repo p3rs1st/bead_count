@@ -1587,7 +1587,7 @@ const expectedNativeContractChecks = [
   {
     name: "startup defers Expo FileSystem",
     file: "src/lib/storage.ts",
-    assertion: "Account state helpers can load without a top-level expo-file-system import, normalize large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
+    assertion: "Account state helpers can load without a top-level expo-file-system import, normalize and save large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
     pass: true,
   },
   {

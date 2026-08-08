@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T04:02:49.567Z",
+  "generatedAt": "2026-08-08T04:20:11.498Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-contracts.ts",
-      "sha256": "b4baa69a4607c11a173a6e5657ed60530c8497554eb5ceaf92c8e7dcff4ba582"
+      "sha256": "f661eb66cb2d3fc05b4a3fe2f4f60f88b6db02e64389190e16e7088f6bae1301"
     },
     {
       "file": "App.tsx",
@@ -19,7 +19,7 @@
     },
     {
       "file": "src/lib/storage.ts",
-      "sha256": "f38c1901081299137e0a3c03ec04d13eddbc0a99cc8a4985beed4baa1310526f"
+      "sha256": "c03631a1fa5bf2e2ac41fd45dbdd27c5a49d94a717a2ea6d7277e7d708b596e4"
     },
     {
       "file": "docs/verification.md",
@@ -37,7 +37,7 @@
     {
       "name": "startup defers Expo FileSystem",
       "file": "src/lib/storage.ts",
-      "assertion": "Account state helpers can load without a top-level expo-file-system import, normalize large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
+      "assertion": "Account state helpers can load without a top-level expo-file-system import, normalize and save large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
       "pass": true
     },
     {

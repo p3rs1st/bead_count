@@ -5,6 +5,7 @@ import type { Account, AccountData, AppState } from "./types";
 const STORAGE_KEY = "bead-count/state/v1";
 const storageNormalizeYieldInterval = 10;
 const waitForStorageNormalizeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const waitForStorageSaveYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const loadFileSystem = () => import("expo-file-system/legacy");
 const writableFileRoot = (FileSystem: Awaited<ReturnType<typeof loadFileSystem>>) => {
@@ -119,8 +120,12 @@ export const loadState = async (options: LoadStateOptions = {}): Promise<AppStat
   }
 };
 
-export const saveState = (state: AppState) =>
-  AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+export const saveState = async (state: AppState) => {
+  await waitForStorageSaveYield();
+  const serializedState = JSON.stringify(state);
+  await waitForStorageSaveYield();
+  return AsyncStorage.setItem(STORAGE_KEY, serializedState);
+};
 
 export const createEntityId = createId;
 

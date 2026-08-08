@@ -46,7 +46,7 @@ const checks = [
   {
     name: "startup defers Expo FileSystem",
     file: "src/lib/storage.ts",
-    assertion: "Account state helpers can load without a top-level expo-file-system import, normalize large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
+    assertion: "Account state helpers can load without a top-level expo-file-system import, normalize and save large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
     pass: !/import \* as FileSystem from ['"]expo-file-system\/legacy['"]/.test(storageSource) &&
       /const loadFileSystem = \(\) => import\(['"]expo-file-system\/legacy['"]\)/.test(storageSource) &&
       /const writableFileRoot = \(FileSystem: Awaited<ReturnType<typeof loadFileSystem>>\) =>/.test(storageSource) &&
@@ -61,7 +61,9 @@ const checks = [
       /normalizeAppStateResponsive[\s\S]*?storageNormalizeYieldInterval[\s\S]*?await waitForStorageNormalizeYield\(\)/.test(storageSource) &&
       /inventory: await sanitizeInventoryResponsive\(rawInventory\)/.test(storageSource) &&
       /patterns: await sanitizePatternsResponsive\(rawPatterns\)/.test(storageSource) &&
-      /loadState[\s\S]*?const normalized = await normalizeAppStateResponsive\(parsed\)/.test(storageSource),
+      /loadState[\s\S]*?const normalized = await normalizeAppStateResponsive\(parsed\)/.test(storageSource) &&
+      /const waitForStorageSaveYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
+      /export const saveState = async \(state: AppState\) => \{[\s\S]*?await waitForStorageSaveYield\(\)[\s\S]*?const serializedState = JSON\.stringify\(state\)[\s\S]*?await waitForStorageSaveYield\(\)[\s\S]*?AsyncStorage\.setItem\(STORAGE_KEY, serializedState\)/.test(storageSource),
   },
   {
     name: "native Excel import uses DocumentPicker",
