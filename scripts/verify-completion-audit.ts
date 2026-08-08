@@ -2025,7 +2025,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all JSON evidence files parse successfully",
   "all text evidence files are valid UTF-8",
   "all image and archive evidence files have expected signatures except named negative fixtures",
-  "default completed native/manual result candidate and top-level temp entries are absent from saved evidence",
+  "default completed native/manual result candidate, forbidden native/manual evidence note files, and top-level temp entries are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
@@ -2385,6 +2385,7 @@ const expectedNativeManualCleanStateAssertions = [
   "known native/manual negative-verifier temporary directories are absent",
   "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
   "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+  "forbidden native/manual evidence note files are absent until real execution creates them",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
@@ -5205,6 +5206,10 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
       file: string;
       exists: boolean;
     };
+    forbiddenNativeManualEvidenceEntries: Array<{
+      path: string;
+      exists: boolean;
+    }>;
     residualTempEntries: Array<{
       path: string;
       type: string;
@@ -7732,6 +7737,7 @@ const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native
     exists: boolean;
   };
   knownTempEntries: Array<{ path: string; exists: boolean }>;
+  forbiddenEvidenceEntries: Array<{ path: string; exists: boolean }>;
   residualTempEntries: Array<{ path: string; type: string; bytes: number | null }>;
   guardrailReports: {
     candidateInit: {
@@ -9666,6 +9672,16 @@ assert.deepEqual(
     exists: false,
   },
   "test evidence integrity report must keep the default completed native/manual result candidate absent",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.nativeManualResultCleanState.forbiddenNativeManualEvidenceEntries,
+  [
+    {
+      path: "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+      exists: false,
+    },
+  ],
+  "test evidence integrity report must keep forbidden native/manual evidence notes absent",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.nativeManualResultCleanState.residualTempEntries,
@@ -19060,6 +19076,16 @@ assert.deepEqual(
   "native manual clean-state report must verify known temp directories are absent",
 );
 assert.deepEqual(
+  nativeManualCleanStateReport.forbiddenEvidenceEntries,
+  [
+    {
+      path: "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+      exists: false,
+    },
+  ],
+  "native manual clean-state report must verify forbidden native/manual evidence notes are absent",
+);
+assert.deepEqual(
   nativeManualCleanStateReport.residualTempEntries,
   [],
   "native manual clean-state report must reject residual top-level temp entries",
@@ -19127,6 +19153,7 @@ assert.deepEqual(
 assert(
   /no default completed candidate/.test(nativeManualCleanStateReport.limitation) &&
     /no temporary native\/manual result directories or apply files/.test(nativeManualCleanStateReport.limitation) &&
+    /no forbidden native\/manual evidence note files/.test(nativeManualCleanStateReport.limitation) &&
     /does not execute native\/manual workflows/.test(nativeManualCleanStateReport.limitation) &&
     /must not be treated as native\/manual completion evidence/.test(nativeManualCleanStateReport.limitation),
   "native manual clean-state limitation must keep cleanup and completion boundaries explicit",
@@ -23795,6 +23822,8 @@ type NativeManualCandidateGateAudit = {
     passed: boolean;
     residualTempEntryCount: number;
     knownTempEntriesAbsent: boolean;
+    forbiddenEvidenceEntryCount: number;
+    forbiddenEvidenceEntriesAbsent: boolean;
   };
   negativeGuardrails: {
     readinessPassed: boolean;
@@ -25020,6 +25049,8 @@ const nativeManualCandidateGateAudit: NativeManualCandidateGateAudit = {
     passed: nativeManualCleanStateReport.passed,
     residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
     knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
+    forbiddenEvidenceEntryCount: nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
+    forbiddenEvidenceEntriesAbsent: nativeManualCleanStateReport.forbiddenEvidenceEntries.every((entry) => !entry.exists),
   },
   negativeGuardrails: {
     readinessPassed: nativeManualResultReadinessNegativeReport.passed,
@@ -25104,6 +25135,8 @@ assert.deepEqual(
     passed: true,
     residualTempEntryCount: 0,
     knownTempEntriesAbsent: true,
+    forbiddenEvidenceEntryCount: 1,
+    forbiddenEvidenceEntriesAbsent: true,
   },
   "native manual candidate gate audit must keep the repository clean of temp candidate state",
 );
@@ -26516,6 +26549,8 @@ const completionEvidenceBoundaryAuditBase = {
     passed: nativeManualCleanStateReport.passed,
     residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
     knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
+    forbiddenEvidenceEntryCount: nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
+    forbiddenEvidenceEntriesAbsent: nativeManualCleanStateReport.forbiddenEvidenceEntries.every((entry) => !entry.exists),
   },
   negativeGuardrails: {
     readinessPassed: nativeManualResultReadinessNegativeReport.passed,
@@ -28112,6 +28147,8 @@ assert.deepEqual(
     passed: nativeManualCleanStateReport.passed,
     residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
     knownTempEntriesAbsent: nativeManualCleanStateReport.knownTempEntries.every((entry) => !entry.exists),
+    forbiddenEvidenceEntryCount: nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
+    forbiddenEvidenceEntriesAbsent: nativeManualCleanStateReport.forbiddenEvidenceEntries.every((entry) => !entry.exists),
   },
   "completion evidence boundary audit clean-state section must mirror clean-state report",
 );
@@ -28393,6 +28430,8 @@ const evidenceIntegrityGuardrailAudit = {
     defaultCandidateExists: nativeManualCleanStateReport.defaultCandidate.exists,
     knownTempEntryCount: nativeManualCleanStateReport.knownTempEntries.length,
     residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+    forbiddenEvidenceEntryCount: nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
+    forbiddenEvidenceEntriesAbsent: nativeManualCleanStateReport.forbiddenEvidenceEntries.every((entry) => !entry.exists),
     readinessStatus: nativeManualCleanStateReport.guardrailReports.readiness.status,
     applyStatus: nativeManualCleanStateReport.guardrailReports.apply.status,
     applied: nativeManualCleanStateReport.guardrailReports.apply.applied,
@@ -29723,7 +29762,7 @@ const completionAuditMarkdown = [
   `  - Requires readiness before apply: ${nativeManualCandidateGateAudit.candidateInit.requiresReadinessBeforeApply}`,
   `  - Readiness: status=${nativeManualCandidateGateAudit.readiness.status}; readyForApply=${nativeManualCandidateGateAudit.readiness.readyForApply}; missingEvidence=${nativeManualCandidateGateAudit.readiness.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.readiness.invalidCaptureArtifacts}`,
   `  - Apply: status=${nativeManualCandidateGateAudit.apply.status}; applied=${nativeManualCandidateGateAudit.apply.applied}; missingEvidence=${nativeManualCandidateGateAudit.apply.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.apply.invalidCaptureArtifacts}`,
-  `  - Clean state: passed=${nativeManualCandidateGateAudit.cleanState.passed}; residualTempEntries=${nativeManualCandidateGateAudit.cleanState.residualTempEntryCount}; knownTempEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.knownTempEntriesAbsent}`,
+  `  - Clean state: passed=${nativeManualCandidateGateAudit.cleanState.passed}; residualTempEntries=${nativeManualCandidateGateAudit.cleanState.residualTempEntryCount}; knownTempEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.knownTempEntriesAbsent}; forbiddenEvidenceEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
   "- Session preflight gate:",
   `  - Status: ${nativeManualSessionPreflightGateAudit.status}`,
   `  - Gate closed: ${nativeManualSessionPreflightGateAudit.gateClosed}`,
@@ -30111,6 +30150,8 @@ const completionAuditMarkdown = [
   `- Clean state passed: ${completionEvidenceBoundaryAudit.cleanState.passed}`,
   `- Residual temp entries: ${completionEvidenceBoundaryAudit.cleanState.residualTempEntryCount}`,
   `- Known temp entries absent: ${completionEvidenceBoundaryAudit.cleanState.knownTempEntriesAbsent}`,
+  `- Forbidden evidence entries: ${completionEvidenceBoundaryAudit.cleanState.forbiddenEvidenceEntryCount}`,
+  `- Forbidden evidence entries absent: ${completionEvidenceBoundaryAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
   `- Default completed candidate path: \`${completionEvidenceBoundaryAudit.defaultCompletedCandidate.path}\``,
   `- Default completed candidate exists: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.exists}`,
   `- Default completed candidate blocked: ${completionEvidenceBoundaryAudit.defaultCompletedCandidate.defaultSuggestedCandidateBlocked}`,
@@ -30123,7 +30164,7 @@ const completionAuditMarkdown = [
   `  - Exported source snapshot sets: ${evidenceIntegrityGuardrailAudit.sourceSnapshots.exportedSets}`,
   `  - Completion claim mismatches: ${evidenceIntegrityGuardrailAudit.completionClaims.mismatchCount}`,
   `  - Manual completion achieved: ${evidenceIntegrityGuardrailAudit.completionClaims.manualCompletionAchieved}`,
-  `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}`,
+  `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}; forbiddenEvidenceEntriesAbsent=${evidenceIntegrityGuardrailAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
   `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,
   `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
   `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,
@@ -30585,7 +30626,7 @@ assert(
       `  - Apply: status=${nativeManualCandidateGateAudit.apply.status}; applied=${nativeManualCandidateGateAudit.apply.applied}; missingEvidence=${nativeManualCandidateGateAudit.apply.missingEvidence}; invalidCaptureArtifacts=${nativeManualCandidateGateAudit.apply.invalidCaptureArtifacts}`,
     ) &&
     completionAuditMarkdown.includes(
-      `  - Clean state: passed=${nativeManualCandidateGateAudit.cleanState.passed}; residualTempEntries=${nativeManualCandidateGateAudit.cleanState.residualTempEntryCount}; knownTempEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.knownTempEntriesAbsent}`,
+      `  - Clean state: passed=${nativeManualCandidateGateAudit.cleanState.passed}; residualTempEntries=${nativeManualCandidateGateAudit.cleanState.residualTempEntryCount}; knownTempEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.knownTempEntriesAbsent}; forbiddenEvidenceEntriesAbsent=${nativeManualCandidateGateAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
     ),
   "completion audit markdown summary must expose native/manual candidate gate state",
 );
@@ -30784,6 +30825,10 @@ assert(
     ) &&
     completionAuditMarkdown.includes(`- Clean state passed: ${completionEvidenceBoundaryAudit.cleanState.passed}`) &&
     completionAuditMarkdown.includes(`- Residual temp entries: ${completionEvidenceBoundaryAudit.cleanState.residualTempEntryCount}`) &&
+    completionAuditMarkdown.includes(`- Forbidden evidence entries: ${completionEvidenceBoundaryAudit.cleanState.forbiddenEvidenceEntryCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Forbidden evidence entries absent: ${completionEvidenceBoundaryAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
+    ) &&
     completionAuditMarkdown.includes(
       `- Default completed candidate path: \`${completionEvidenceBoundaryAudit.defaultCompletedCandidate.path}\``,
     ) &&
@@ -30810,7 +30855,7 @@ assert(
       `  - Manual completion achieved: ${evidenceIntegrityGuardrailAudit.completionClaims.manualCompletionAchieved}`,
     ) &&
     completionAuditMarkdown.includes(
-      `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}`,
+      `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}; forbiddenEvidenceEntriesAbsent=${evidenceIntegrityGuardrailAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,

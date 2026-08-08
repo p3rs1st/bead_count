@@ -81,11 +81,15 @@ const knownNativeManualTempEntries = [
   "docs/test-cases/.tmp-native-result-apply-negative",
   "docs/test-cases/.tmp-manual-negative",
 ] as const;
+const forbiddenNativeManualEvidenceEntries = [
+  "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+] as const;
 const assertions = [
   "the default completed native/manual result candidate is absent",
   "known native/manual negative-verifier temporary directories are absent",
   "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
   "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+  "forbidden native/manual evidence note files are absent until real execution creates them",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
@@ -114,6 +118,13 @@ const knownTempEntries = knownNativeManualTempEntries.map((relativePath) => ({
   path: relativePath,
   exists: existsSync(path.join(process.cwd(), relativePath)),
 }));
+const forbiddenEvidenceEntries = forbiddenNativeManualEvidenceEntries.map((relativePath) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  return {
+    path: relativePath,
+    exists: existsSync(absolutePath),
+  };
+});
 const residualTempEntries = readdirSync(ARTIFACT_DIR, { withFileTypes: true })
   .filter((entry) => entryIsResidualTemp(entry.name))
   .map((entry) => {
@@ -131,6 +142,11 @@ assert.deepEqual(
   knownTempEntries.filter((entry) => entry.exists),
   [],
   "known native/manual temporary directories must not remain after guardrail runs",
+);
+assert.deepEqual(
+  forbiddenEvidenceEntries.filter((entry) => entry.exists),
+  [],
+  "forbidden native/manual evidence note files must not exist until real execution creates them",
 );
 assert.deepEqual(residualTempEntries, [], "native/manual clean state must not leave top-level temp entries");
 assert.equal(candidateInitReport.passed, true, "candidate init report must pass before clean-state verification");
@@ -171,6 +187,7 @@ const report = {
     exists: defaultCandidateExists,
   },
   knownTempEntries,
+  forbiddenEvidenceEntries,
   residualTempEntries,
   guardrailReports: {
     candidateInit: {
@@ -211,7 +228,7 @@ const report = {
   },
   assertions,
   limitation:
-    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
+    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

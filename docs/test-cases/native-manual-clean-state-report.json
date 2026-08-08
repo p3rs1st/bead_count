@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T12:47:47.987Z",
+  "generatedAt": "2026-08-08T12:59:53.480Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
-      "sha256": "86ffe2ae11d40fd6aa6791858b6ad598537caab0f67f272ec20f2c8f9d6453c4"
+      "sha256": "fec987e7f4e0b2a67e9dbf9082d6b1788e09142813fc702952a12395b672a7d5"
     },
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
@@ -35,23 +35,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "afd5c1dfd0d806e9b85c73c47e13749cc625868c3bb1e934b3e8e4b2cb56ef42"
+      "sha256": "95a44a14b0f0986a42ee604b858ffe6ed4c08599d30ae9856d6ed90555d460d8"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "9b9659f46441aeac6de80be7edbf02b1735e1d1fedc22ed153fa29940f4dff28"
+      "sha256": "31ac5eddee5fb2e5c9244f0a4e0f479f94fba8fdf30246a9fe6a7fd388be380f"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "ac1c740edd82256c53c1fa23147cb710d07e744ae378feb0cdcf7d67223a7d11"
+      "sha256": "f598a2c445fea41e31f9c093efe482551c31c2e6d3e29b433f67a9a1b4c447ab"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "200fad52e47255753a02a7488e1282276836481880abfe1232302787ccc8ae26"
+      "sha256": "0733ef15bb156b22e010f0b4de55a1e0193361f3d1b26a9242bc25f7a1218fe4"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "d8d5073935fbea9982cc9d2bc637ce0e4e1689f24a43f2886b13c3aecfa5ee8c"
+      "sha256": "af9dd5749a7ce19b39d5f93cd012acf8892d038acee32262d4e3c04480d2d109"
     }
   ],
   "passed": true,
@@ -74,6 +74,12 @@
     },
     {
       "path": "docs/test-cases/.tmp-manual-negative",
+      "exists": false
+    }
+  ],
+  "forbiddenEvidenceEntries": [
+    {
+      "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
       "exists": false
     }
   ],
@@ -120,9 +126,10 @@
     "known native/manual negative-verifier temporary directories are absent",
     "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
     "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+    "forbidden native/manual evidence note files are absent until real execution creates them",
     "readiness remains a no-op and not ready for apply without a tester candidate",
     "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
     "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report"
   ],
-  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
+  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
 }
