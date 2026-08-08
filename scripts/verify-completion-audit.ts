@@ -28780,6 +28780,69 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "core-local-automation-generated",
+      value: coreReport.commands.length > 0,
+      reason:
+        "Core local automation exercises generated fixtures and local data helpers; it does not execute native/manual picker, share-sheet, gesture, responsiveness, visual-review, or result-apply workflows.",
+      completionEvidence: false,
+    },
+    {
+      signal: "recognition-responsiveness-static-passed",
+      value: recognitionResponsivenessReport.passed,
+      reason: recognitionResponsivenessReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "pattern-summary-performance-static-passed",
+      value: patternSummaryPerformanceReport.passed,
+      reason: patternSummaryPerformanceReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "inventory-summary-performance-static-passed",
+      value: inventorySummaryPerformanceReport.passed,
+      reason: inventorySummaryPerformanceReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "account-summary-performance-static-passed",
+      value: accountSummaryPerformanceReport.passed,
+      reason: accountSummaryPerformanceReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "ui-artifact-matrix-generated",
+      value: uiArtifactReport.screenshots.length > 0 && uiArtifactReport.reports.length > 0,
+      reason:
+        "UI artifact screenshots and local reports document Web/static coverage; they do not execute native/manual picker, share-sheet, gesture, real-device responsiveness, or final human visual review.",
+      completionEvidence: false,
+    },
+    {
+      signal: "native-contract-static-passed",
+      value: nativeContractReport.checkedCount > 0,
+      reason: nativeContractReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "manual-native-plan-generated",
+      value: manualPlanReport.plan.requiredCaseCount > 0,
+      reason: manualPlanReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "manual-native-plan-negative-passed",
+      value: manualPlanNegativeReport.passed,
+      reason: manualPlanNegativeReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "downloaded-pattern-fixture-available",
+      value: testEvidenceIntegrityReport.downloadedPatternFixture.totalBeads > 0,
+      reason:
+        "Downloaded pattern fixture availability supports local recognition coverage; it does not execute native image import, native viewing gestures, manual notes, result readiness, or result apply.",
+      completionEvidence: false,
+    },
+    {
       signal: "completion-report-generated",
       value: true,
       reason: "Generated audit reports summarize evidence and blockers but do not execute native/manual workflows.",
@@ -29070,7 +29133,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 44, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 54, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29083,6 +29146,96 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target availability separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "core-local-automation-generated" &&
+      signal.value === (coreReport.commands.length > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report core local automation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "recognition-responsiveness-static-passed" &&
+      signal.value === recognitionResponsivenessReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report recognition responsiveness static checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "pattern-summary-performance-static-passed" &&
+      signal.value === patternSummaryPerformanceReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report pattern summary performance static checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "inventory-summary-performance-static-passed" &&
+      signal.value === inventorySummaryPerformanceReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report inventory summary performance static checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "account-summary-performance-static-passed" &&
+      signal.value === accountSummaryPerformanceReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report account summary performance static checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "ui-artifact-matrix-generated" &&
+      signal.value === (uiArtifactReport.screenshots.length > 0 && uiArtifactReport.reports.length > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report UI artifact matrices separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-contract-static-passed" &&
+      signal.value === (nativeContractReport.checkedCount > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native contract static checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "manual-native-plan-generated" &&
+      signal.value === (manualPlanReport.plan.requiredCaseCount > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report manual native plans separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "manual-native-plan-negative-passed" &&
+      signal.value === manualPlanNegativeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report manual native plan negative guardrails separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "downloaded-pattern-fixture-available" &&
+      signal.value === (testEvidenceIntegrityReport.downloadedPatternFixture.totalBeads > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report downloaded pattern fixtures separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(

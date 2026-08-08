@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T13:46:19.948Z",
+  "generatedAt": "2026-08-08T13:49:42.063Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "2811a9f7868147303f04a21387046d910303ac605835d43d45e185a85658827c"
+      "sha256": "a45e7eefc5fa3e46d31cdb2bbcea96967247348a31f24b87a53caff4eba4ac68"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -287,7 +287,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "d18343001bb7a6c014034584880be4335854395c7d33f4421442505b8bac4fae"
+      "sha256": "55de4fb26e47daf88c9d98e888f871880650efc5c0687dda75c919d38b947306"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -379,11 +379,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "7da134b16e0ef7fbca2cd0cd7715eb690c9d7b3f11cb969d37827285ccc6e6f5"
+      "sha256": "cdd481c83ec033605a4f48442098876f7820b9c0a11ff3350ad86a48439e4e5b"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "da151ff95d0e0789bccc8199679ef13de1054461c070ba4654ed3b6b461c0915"
+      "sha256": "2d013691a449047d235cab812dc99551c020a66cbcd259e668f8b96406205471"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -403,7 +403,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "467565a48250cdaa66298d904911814899beb4150d6e54785109d610cffa0989"
+      "sha256": "1074fa1ca248433957e083ca0c88dc71d87e52a043c6e8aae9c9270674c12c84"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7628,7 +7628,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 715,
-      "totalBytes": 32125793,
+      "totalBytes": 32131871,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -7679,6 +7679,66 @@
         "signal": "local-audit-passed",
         "value": true,
         "reason": "Local, Web, static, and saved-evidence checks are strong supporting evidence, but they do not execute native picker, share-sheet, gesture, runtime responsiveness, or human visual-review workflows.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "core-local-automation-generated",
+        "value": true,
+        "reason": "Core local automation exercises generated fixtures and local data helpers; it does not execute native/manual picker, share-sheet, gesture, responsiveness, visual-review, or result-apply workflows.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "recognition-responsiveness-static-passed",
+        "value": true,
+        "reason": "This verifier pins cooperative-yield and visible-phase source contracts for local recognition work. It does not measure native frame timing or replace real-device responsiveness observation.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "pattern-summary-performance-static-passed",
+        "value": true,
+        "reason": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "inventory-summary-performance-static-passed",
+        "value": true,
+        "reason": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "account-summary-performance-static-passed",
+        "value": true,
+        "reason": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "ui-artifact-matrix-generated",
+        "value": true,
+        "reason": "UI artifact screenshots and local reports document Web/static coverage; they do not execute native/manual picker, share-sheet, gesture, real-device responsiveness, or final human visual review.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-contract-static-passed",
+        "value": true,
+        "reason": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "manual-native-plan-generated",
+        "value": true,
+        "reason": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "manual-native-plan-negative-passed",
+        "value": true,
+        "reason": "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent, placeholder, or semantically incomplete native/manual results.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "downloaded-pattern-fixture-available",
+        "value": true,
+        "reason": "Downloaded pattern fixture availability supports local recognition coverage; it does not execute native image import, native viewing gestures, manual notes, result readiness, or result apply.",
         "completionEvidence": false
       },
       {
@@ -27758,7 +27818,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "2811a9f7868147303f04a21387046d910303ac605835d43d45e185a85658827c"
+          "sha256": "a45e7eefc5fa3e46d31cdb2bbcea96967247348a31f24b87a53caff4eba4ac68"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27986,7 +28046,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "da151ff95d0e0789bccc8199679ef13de1054461c070ba4654ed3b6b461c0915"
+          "sha256": "2d013691a449047d235cab812dc99551c020a66cbcd259e668f8b96406205471"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29886,7 +29946,7 @@
         ".jpg": 9,
         ".webp": 1
       },
-      "totalBytes": 32125793,
+      "totalBytes": 32131871,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -30692,7 +30752,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "c3cc93e81cf0c97ac3fad5bb1779a3660db6969f9f86fe63f250b7d6ff5cd5d7",
         "evidenceGapsReport": "abdb0181a0dbb7d3898f1091244a9edb84557b506b1cfb1e10dbc42472dcf560",
-        "handoffReport": "da151ff95d0e0789bccc8199679ef13de1054461c070ba4654ed3b6b461c0915"
+        "handoffReport": "2d013691a449047d235cab812dc99551c020a66cbcd259e668f8b96406205471"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
