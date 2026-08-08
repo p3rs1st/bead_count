@@ -1280,7 +1280,7 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "readiness-negative-candidate-guardrails",
-    snippet: "candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory",
+    snippet: "candidate-skeleton, candidate-init/apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory",
   },
   {
     id: "capture-manifest-guardrails",
