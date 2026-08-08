@@ -2036,6 +2036,13 @@ function AppContent() {
       'info',
     );
   };
+  const notifyAccountSaveStarted = (title: string, detail: string) => {
+    notify(
+      `${title}已开始`,
+      `${detail}；正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。`,
+      'info',
+    );
+  };
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
@@ -4672,6 +4679,7 @@ function AppContent() {
         return;
       }
       const account = createAccount(nextName);
+      notifyAccountSaveStarted('账号创建', `${account.name} 将创建为空账号并切换为当前账号`);
       await updateState((current) => ({
         activeAccountId: account.id,
         accounts: [...current.accounts, account],
@@ -4727,6 +4735,7 @@ function AppContent() {
     }
     const targetData = current.dataByAccount[accountId] ?? emptyAccountData();
     await runBusy('保存账号', async () => {
+      notifyAccountSaveStarted('账号切换', `将切换到 ${account.name}，切换会清空当前页面草稿但不会合并或修改任何账号库存、图纸数据`);
       await updateState((current) => ({ ...current, activeAccountId: accountId }));
       resetTransientInputs();
       const accountSummary = await summarizeAccountDataResponsive(targetData);

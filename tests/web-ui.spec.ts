@@ -2329,6 +2329,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await createAndSwitchAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("账号创建已开始");
+  await expect(operationNotice(page)).toContainText("新账号 将创建为空账号并切换为当前账号");
+  await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(newAccountNameInput).not.toBeEditable();
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-label", "清空新账号名称，处理中");
@@ -2419,6 +2422,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("默认账号 切换账号").click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("账号切换已开始");
+  await expect(operationNotice(page)).toContainText("将切换到 默认账号，切换会清空当前页面草稿但不会合并或修改任何账号库存、图纸数据");
+  await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("处理中");
   await expect(page.getByLabel("新账号 切换账号")).toHaveAttribute("aria-disabled", "true");
@@ -2630,6 +2636,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation save failure preserves active account data snapshot",
         "account creation button recovers after save failure",
         "account creation succeeds after save failure retry",
+        "account creation start notice explains empty-account switch and pending save",
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",
@@ -2643,6 +2650,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account switch save failure preserves active account data snapshot",
         "account switch button recovers after save failure",
         "account switch succeeds after save failure retry",
+        "account switch start notice explains draft reset and unchanged account data before save completes",
         "account switch controls expose current-account selected state",
         "account switch controls explain save busy state",
         "account switch completion summarizes inventory and pattern totals",
