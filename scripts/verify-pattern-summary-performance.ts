@@ -597,9 +597,12 @@ assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortageP
 assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
 assertExcludes(appSource, "{displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}", "render-time pattern action shortage label");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "account list summary");
-assertIncludes(appSource, "const deleteAccountSummary = useMemo(", "delete account target summary");
-assertIncludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountCard = useMemo(", "delete account target summary");
+assertIncludes(appSource, "() => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountSummary = deleteAccountCard?.accountCardSummary;", "delete account target summary");
+assertExcludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary repeated scan");
 assertIncludes(appSource, "{visibleAccountCards.map(({", "account list summary");
+assertIncludes(appSource, "accountCardSummary,", "account list summary");
 assertIncludes(appSource, "accountTotalBeads,", "account list summary");
 assertIncludes(appSource, "accountPatternSummary,", "account list summary");
 assertIncludes(appSource, "accountLowStock,", "account list summary");
@@ -640,7 +643,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 262,
+  checkedSnippetCount: 264,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

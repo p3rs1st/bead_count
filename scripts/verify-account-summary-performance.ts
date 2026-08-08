@@ -140,6 +140,7 @@ assertIncludes(appSource, "const accountDeleteAccessibilityHint = isOnlyAccount\
 assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
 assertIncludes(appSource, "accountMainAccessibilityLabel,", "memoized account card rows");
 assertIncludes(appSource, "accountMainAccessibilityHint,", "memoized account card rows");
+assertIncludes(appSource, "accountCardSummary,", "memoized account card rows");
 assertIncludes(appSource, "accountMetaText,", "memoized account card rows");
 assertIncludes(appSource, "accountPatternMetaText,", "memoized account card rows");
 assertIncludes(appSource, "accountLowStockText,", "memoized account card rows");
@@ -162,9 +163,15 @@ assertIncludes(appSource, "() => buildAccountById(state?.accounts)", "memoized a
 assertIncludes(appSource, "const activeAccount = accountById.get(activeAccountId);", "memoized account id map");
 assertIncludes(appSource, "const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;", "memoized account id map");
 assertExcludes(appSource, "new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "account id map intermediate array");
-assertIncludes(appSource, "const deleteAccountSummary = useMemo(", "delete account target summary");
-assertIncludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary");
-assertIncludes(appSource, "[deleteAccountData, lowStockTarget],", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountCard = useMemo(", "delete account target summary");
+assertIncludes(appSource, "() => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,", "delete account target summary");
+assertIncludes(appSource, "[deleteAccountId, visibleAccountCards],", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountData = deleteAccountCard?.accountData;", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountSummary = deleteAccountCard?.accountCardSummary;", "delete account target summary");
+assertIncludes(appSource, "const accountCard = visibleAccountCards.find((item) => item.account.id === account.id);", "delete account target summary");
+assertIncludes(appSource, "const accountSummary = accountCard.accountCardSummary;", "delete account target summary");
+assertExcludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary repeated scan");
+assertExcludes(appSource, "const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);", "delete account request repeated scan");
 assertIncludes(appSource, "const accountListInitialVisibleCount = 12;", "account list windowing");
 assertIncludes(appSource, "const accountListVisibleBatchSize = 12;", "account list windowing");
 assertIncludes(appSource, "const [visibleAccountCount, setVisibleAccountCount] = useState(accountListInitialVisibleCount);", "account list windowing");
@@ -327,7 +334,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 128,
+  checkedSnippetCount: 135,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

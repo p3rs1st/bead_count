@@ -1444,7 +1444,7 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedPatternSummaryPerformanceMatrix = {
-  checkedSnippetCount: 262,
+  checkedSnippetCount: 264,
   checks: {
     "inventory-count-map": {
       requirement: "Pattern availability summaries build one inventory count map instead of scanning inventory for every bead.",
@@ -1526,7 +1526,7 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedAccountSummaryPerformanceMatrix = {
-  checkedSnippetCount: 128,
+  checkedSnippetCount: 135,
   checks: {
     "single-account-card-summary-helper": {
       requirement: "Account card inventory totals, low-stock totals, inventory count map, and pattern readiness are computed by one shared summary helper with one inventory pass.",
@@ -3508,7 +3508,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 191,
+    sourceCheckCount: 197,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
