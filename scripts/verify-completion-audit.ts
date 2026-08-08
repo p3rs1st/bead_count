@@ -2873,6 +2873,26 @@ const expectedNativeManualResultCandidateInitDisallowedTargets = [
     candidate: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
     exitCode: 1,
   },
+  {
+    id: "reject-init-report-target",
+    candidate: "docs/test-cases/native-manual-result-candidate-init-report.json",
+    exitCode: 1,
+  },
+  {
+    id: "reject-queue-report-target",
+    candidate: "docs/test-cases/native-manual-execution-queue-report.json",
+    exitCode: 1,
+  },
+  {
+    id: "reject-readiness-report-target",
+    candidate: "docs/test-cases/native-manual-result-readiness-report.json",
+    exitCode: 1,
+  },
+  {
+    id: "reject-apply-report-target",
+    candidate: "docs/test-cases/native-manual-result-apply-report.json",
+    exitCode: 1,
+  },
 ] as const;
 const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDeviceCaseIds)[number], RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
@@ -15968,6 +15988,9 @@ assert(
     ) &&
     /refuses to overwrite/.test(nativeManualResultCandidateInitReport.limitation) &&
     /symlinks, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
+    /rejects live\/template\/draft\/skeleton and native\/manual report targets/.test(
+      nativeManualResultCandidateInitReport.limitation,
+    ) &&
     /leaves the real suggested completed-candidate file absent/.test(nativeManualResultCandidateInitReport.limitation) &&
     /after real native\/manual capture artifacts and notes exist/.test(nativeManualResultCandidateInitReport.limitation),
   "native manual result candidate init limitation must keep safe initialization boundaries explicit",

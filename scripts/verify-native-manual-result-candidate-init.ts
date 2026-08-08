@@ -45,6 +45,8 @@ const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const EXECUTION_QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
+const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-candidate-init");
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -402,6 +404,26 @@ try {
       candidatePath: SKELETON_PATH,
       expectedError: /candidate init target must not be the generated manual-native-results\.completed-candidate\.skeleton\.json file/,
     },
+    {
+      id: "reject-init-report-target",
+      candidatePath: OUTPUT_PATH,
+      expectedError: /candidate init target must not be the native manual result candidate init report/,
+    },
+    {
+      id: "reject-queue-report-target",
+      candidatePath: EXECUTION_QUEUE_REPORT_PATH,
+      expectedError: /candidate init target must not be the native manual execution queue report/,
+    },
+    {
+      id: "reject-readiness-report-target",
+      candidatePath: READINESS_REPORT_PATH,
+      expectedError: /candidate init target must not be the native manual result readiness report/,
+    },
+    {
+      id: "reject-apply-report-target",
+      candidatePath: APPLY_REPORT_PATH,
+      expectedError: /candidate init target must not be the native manual result apply report/,
+    },
   ];
   const disallowedResults = disallowedCases.map((testCase) => {
     const result = runInit(testCase.candidatePath, path.join(TEMP_DIR, `${testCase.id}-report.json`));
@@ -461,7 +483,7 @@ try {
       applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     },
     limitation:
-      "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
+      "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton and native/manual report targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
   };
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });

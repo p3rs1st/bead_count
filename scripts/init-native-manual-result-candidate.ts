@@ -43,6 +43,8 @@ const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.js
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const EXECUTION_QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
+const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const requestedCandidatePath = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const explicitCandidatePath = requestedCandidatePath?.trim();
 const candidatePath = explicitCandidatePath ? path.resolve(process.cwd(), explicitCandidatePath) : DEFAULT_CANDIDATE_PATH;
@@ -213,11 +215,13 @@ const writeReport = (
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 };
 const reject = (reason: string): never => {
-  writeReport("rejected", {
-    passed: false,
-    candidate: repoRelative(candidatePath),
-    rejectionReason: reason,
-  });
+  if (candidatePath !== path.resolve(reportPath)) {
+    writeReport("rejected", {
+      passed: false,
+      candidate: repoRelative(candidatePath),
+      rejectionReason: reason,
+    });
+  }
   throw new Error(reason);
 };
 
@@ -238,11 +242,18 @@ if (!explicitCandidatePath) {
 if (!existsSync(SKELETON_PATH) || !statSync(SKELETON_PATH).isFile() || statSync(SKELETON_PATH).size === 0) {
   reject("candidate skeleton is missing or empty; run npm run test:native-manual-execution-queue first");
 }
+if (candidatePath === path.resolve(reportPath)) {
+  reject("candidate init target must not be the candidate init report output path");
+}
 for (const [disallowedPath, reason] of [
   [LIVE_RESULTS_PATH, "candidate init target must not be the live manual-native-results.json file"],
   [TEMPLATE_PATH, "candidate init target must not be the manual-native-results.template.json file"],
   [DRAFT_PATH, "candidate init target must not be the generated manual-native-results.device-draft.json file"],
   [SKELETON_PATH, "candidate init target must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
+  [REPORT_PATH, "candidate init target must not be the native manual result candidate init report"],
+  [EXECUTION_QUEUE_REPORT_PATH, "candidate init target must not be the native manual execution queue report"],
+  [READINESS_REPORT_PATH, "candidate init target must not be the native manual result readiness report"],
+  [APPLY_REPORT_PATH, "candidate init target must not be the native manual result apply report"],
 ] as const) {
   if (candidatePath === path.resolve(disallowedPath)) {
     reject(reason);

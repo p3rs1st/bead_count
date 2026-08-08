@@ -2036,7 +2036,16 @@ assert(
 );
 assert.deepEqual(
   candidateInitReport.disallowedTargetCases.map((testCase) => testCase.id),
-  ["reject-live-target", "reject-template-target", "reject-draft-target", "reject-skeleton-target"],
+  [
+    "reject-live-target",
+    "reject-template-target",
+    "reject-draft-target",
+    "reject-skeleton-target",
+    "reject-init-report-target",
+    "reject-queue-report-target",
+    "reject-readiness-report-target",
+    "reject-apply-report-target",
+  ],
   "candidate init verifier must cover all unsafe target classes",
 );
 assert(
@@ -2094,6 +2103,7 @@ assert(
     ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
     /symlinks, or directories/.test(candidateInitReport.limitation) &&
+    /rejects live\/template\/draft\/skeleton and native\/manual report targets/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
     /after real native\/manual capture artifacts and notes exist/.test(candidateInitReport.limitation),
   "candidate init report limitation must keep safe initialization boundaries explicit",
