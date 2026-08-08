@@ -29661,6 +29661,95 @@ if (blockerCount > 0) {
   assert.notEqual(finalCompletionDecisionAudit.nextRequiredGate.id, "none", "final completion decision audit must expose the next required gate");
 }
 
+const proxySignalCoverageMatrix = {
+  localAudit: ["local-audit-passed"],
+  qaTooling: ["qa-tooling-discovery"],
+  core: ["core-local-automation-generated"],
+  recognitionResponsiveness: ["recognition-responsiveness-static-passed"],
+  patternSummaryPerformance: ["pattern-summary-performance-static-passed"],
+  inventorySummaryPerformance: ["inventory-summary-performance-static-passed"],
+  accountSummaryPerformance: ["account-summary-performance-static-passed"],
+  webUiRun: ["web-ui-run-passed"],
+  uiArtifacts: ["ui-artifact-matrix-generated"],
+  visualReview: ["automated-visual-review-passed"],
+  webVisualReview: ["web-visual-review-passed"],
+  interactionFeedback: ["interaction-feedback-passed"],
+  interactiveAccessibility: ["interactive-accessibility-passed"],
+  testEvidenceIntegrity: ["test-evidence-integrity-passed"],
+  disabledStateConsistency: ["disabled-state-consistency-passed"],
+  textInputDisabledConsistency: ["text-input-disabled-consistency-passed"],
+  designSystem: ["design-system-audit-passed"],
+  manualPlan: ["manual-native-plan-generated"],
+  manualPlanNegative: ["manual-native-plan-negative-passed"],
+  nativeManualRunbook: ["native-manual-runbook-generated"],
+  nativeManualHandoff: ["native-manual-handoff-synchronized"],
+  nativeManualEvidenceGaps: ["native-manual-evidence-gaps-generated"],
+  nativeManualExecutionQueue: ["native-manual-execution-queue-generated"],
+  nativeManualCaptureCommands: ["native-manual-capture-helper-generated"],
+  nativeManualExecutionQueueNegative: ["native-manual-execution-queue-negative-passed"],
+  nativeManualNextActions: ["native-manual-next-actions-generated"],
+  nativeManualResultEntryChecklist: ["result-entry-checklist-ready"],
+  nativeManualSessionScript: ["native-manual-session-script-generated"],
+  nativeManualSessionPreflight: ["native-session-preflight-passed"],
+  nativeManualSessionPreflightNegative: ["native-session-preflight-negative-passed"],
+  nativeManualResultDraft: ["native-manual-result-draft-generated"],
+  nativeManualResultCandidateInit: ["native-result-candidate-init-passed"],
+  nativeManualResultApply: ["native-result-apply-noop-passed"],
+  nativeManualResultReadiness: ["native-result-readiness-noop-passed"],
+  nativeManualResultReadinessNegative: ["native-result-readiness-negative-passed"],
+  nativeManualResultApplyNegative: ["native-result-apply-negative-passed"],
+  nativeManualCleanState: ["native-manual-clean-state-passed"],
+  nativeContract: ["native-contract-static-passed"],
+  nativeUnblocker: ["native-unblocker-generated"],
+  nativeTargetSignal: ["native-target-signal-available"],
+  nativeDeviceEvidence: ["native-device-evidence-generated"],
+  nativeFixtureStaging: ["native-fixture-staging-generated"],
+  nativeAppLaunchPrep: ["native-app-launch-prep-generated"],
+  nativeFileHelper: ["native-file-helper-validated"],
+  nativeBundle: ["native-bundle-generated"],
+  nativeLaunchAttempt: ["native-launch-attempt-recorded"],
+  nativeDirectBuildAttempt: ["native-direct-build-generated"],
+  androidEmulatorProbe: ["android-emulator-probe-generated"],
+  nativeCaseEvidenceCapture: ["native-case-evidence-helper-generated"],
+  nativeCaseEvidenceNegative: ["native-case-evidence-negative-passed"],
+  nativeCaseEvidenceQueuePreflight: ["native-case-evidence-queue-preflight-passed"],
+  nativeNotesTemplates: ["native-notes-templates-generated"],
+  nativeReadiness: ["native-readiness-generated"],
+} satisfies Record<(typeof requiredExportedSourceSnapshotKeys)[number], readonly string[]>;
+const rejectedProxySignalNames = new Set(finalCompletionDecisionAudit.proxySignalsRejected.map((signal) => signal.signal));
+const proxySignalCoverageRows = requiredExportedSourceSnapshotKeys.map((artifactGroup) => {
+  const proxySignals = [...proxySignalCoverageMatrix[artifactGroup]];
+  const missingSignals = proxySignals.filter((signal) => !rejectedProxySignalNames.has(signal));
+  return {
+    artifactGroup,
+    proxySignals,
+    allSignalsRejected: missingSignals.length === 0,
+    missingSignals,
+  };
+});
+const proxySignalCoverageAudit = {
+  status: proxySignalCoverageRows.every((row) => row.allSignalsRejected) ? "passed" : "blocked",
+  artifactGroupCount: requiredExportedSourceSnapshotKeys.length,
+  mappedArtifactGroupCount: Object.keys(proxySignalCoverageMatrix).length,
+  rejectedProxySignalCount: finalCompletionDecisionAudit.proxySignalsRejected.length,
+  rows: proxySignalCoverageRows,
+  missingArtifactGroups: requiredExportedSourceSnapshotKeys.filter(
+    (artifactGroup) => proxySignalCoverageMatrix[artifactGroup].length === 0,
+  ),
+  missingRejectedSignals: proxySignalCoverageRows.flatMap((row) =>
+    row.missingSignals.map((signal) => ({ artifactGroup: row.artifactGroup, signal })),
+  ),
+};
+assert.equal(proxySignalCoverageAudit.artifactGroupCount, 53, "proxy signal coverage audit must cover every exported artifact group");
+assert.equal(
+  proxySignalCoverageAudit.mappedArtifactGroupCount,
+  proxySignalCoverageAudit.artifactGroupCount,
+  "proxy signal coverage audit must map every exported artifact group",
+);
+assert.deepEqual(proxySignalCoverageAudit.missingArtifactGroups, [], "proxy signal coverage audit must not leave unmapped artifact groups");
+assert.deepEqual(proxySignalCoverageAudit.missingRejectedSignals, [], "proxy signal coverage audit must point only to rejected proxy signals");
+assert.equal(proxySignalCoverageAudit.status, "passed", "proxy signal coverage audit must pass");
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: auditInputSnapshotFiles.map((relativePath) => ({
@@ -29702,6 +29791,7 @@ const report = {
   evidenceIntegrityGuardrailAudit,
   localEvidenceCoverageAudit,
   finalCompletionDecisionAudit,
+  proxySignalCoverageAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
   promptChecklistCount: promptToArtifactChecklist.length,
@@ -30346,6 +30436,15 @@ const completionAuditMarkdown = [
     `  - ${signal.signal}: value=${signal.value}; completionEvidence=${signal.completionEvidence}`,
     `    - Reason: ${signal.reason}`,
   ]),
+  "- Proxy signal coverage audit:",
+  `  - Status: ${proxySignalCoverageAudit.status}`,
+  `  - Artifact groups mapped/rejected signals: ${proxySignalCoverageAudit.mappedArtifactGroupCount}/${proxySignalCoverageAudit.rejectedProxySignalCount}`,
+  `  - Missing artifact groups: ${proxySignalCoverageAudit.missingArtifactGroups.length}`,
+  `  - Missing rejected signals: ${proxySignalCoverageAudit.missingRejectedSignals.length}`,
+  "  - Artifact group mappings:",
+  ...proxySignalCoverageAudit.rows.map(
+    (row) => `    - ${row.artifactGroup}: ${row.proxySignals.join(", ")}; allSignalsRejected=${row.allSignalsRejected}`,
+  ),
   "- Remaining blockers:",
   `  - Blocker groups: ${finalCompletionDecisionAudit.blockers.blockerGroups}`,
   `  - App feature/UX/runtime vs testing coverage: ${finalCompletionDecisionAudit.blockers.appFeatureUxRuntime}/${finalCompletionDecisionAudit.blockers.testingCoverage}`,
@@ -31107,6 +31206,17 @@ assert(
         completionAuditMarkdown.includes(
           `  - ${signal.signal}: value=${signal.value}; completionEvidence=${signal.completionEvidence}`,
         ) && completionAuditMarkdown.includes(`    - Reason: ${signal.reason}`),
+    ) &&
+    completionAuditMarkdown.includes(`  - Status: ${proxySignalCoverageAudit.status}`) &&
+    completionAuditMarkdown.includes(
+      `  - Artifact groups mapped/rejected signals: ${proxySignalCoverageAudit.mappedArtifactGroupCount}/${proxySignalCoverageAudit.rejectedProxySignalCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`  - Missing artifact groups: ${proxySignalCoverageAudit.missingArtifactGroups.length}`) &&
+    completionAuditMarkdown.includes(`  - Missing rejected signals: ${proxySignalCoverageAudit.missingRejectedSignals.length}`) &&
+    proxySignalCoverageAudit.rows.every((row) =>
+      completionAuditMarkdown.includes(
+        `    - ${row.artifactGroup}: ${row.proxySignals.join(", ")}; allSignalsRejected=${row.allSignalsRejected}`,
+      ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Blocked deliverables: ${finalCompletionDecisionAudit.blockers.blockedDeliverables}/${finalCompletionDecisionAudit.blockers.deliverableCount}`,
