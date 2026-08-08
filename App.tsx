@@ -1541,6 +1541,7 @@ const waitForFileStageDelayForTesting = async () => {
     await new Promise((resolve) => setTimeout(resolve, clampedDelay));
   }
 };
+const waitForBrowserImageTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const waitForBusyStageDelayForTesting = async () => {
   if (!isWeb || typeof window === 'undefined') {
     return;
@@ -1626,7 +1627,7 @@ const browserImageToJpeg = (dataUri: string) =>
       return;
     }
     const image = new BrowserImage();
-    image.onload = () => {
+    image.onload = async () => {
       const canvas = document.createElement('canvas');
       canvas.width = image.naturalWidth || image.width;
       canvas.height = image.naturalHeight || image.height;
@@ -1635,8 +1636,11 @@ const browserImageToJpeg = (dataUri: string) =>
         reject(new Error('无法读取图片内容'));
         return;
       }
+      await waitForBrowserImageTaskYield();
       context.drawImage(image, 0, 0);
+      await waitForBrowserImageTaskYield();
       const jpegDataUri = canvas.toDataURL('image/jpeg', 0.95);
+      await waitForBrowserImageTaskYield();
       const match = jpegDataUri.match(/^data:image\/jpeg;base64,(.+)$/);
       if (!match) {
         reject(new Error('图片转换失败'));

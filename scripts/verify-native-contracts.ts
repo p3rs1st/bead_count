@@ -100,8 +100,10 @@ const checks = [
   {
     name: "web pattern import bypasses Expo image picker",
     file: "App.tsx",
-    assertion: "Web pattern import reads browser images and recognizes JPEG base64",
-    pass: /pickBrowserFileAsBase64\('image\/\*'\)[\s\S]*?browserImageToJpeg\(browserFile\.dataUri\)[\s\S]*?recognizePatternImageBase64\(recognitionBase64\)/.test(appSource),
+    assertion: "Web pattern import reads browser images, yields around browser canvas conversion, and recognizes JPEG base64",
+    pass: /const waitForBrowserImageTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&
+      /browserImageToJpeg[\s\S]*?image\.onload = async \(\) =>[\s\S]*?await waitForBrowserImageTaskYield\(\)[\s\S]*?context\.drawImage\(image, 0, 0\)[\s\S]*?await waitForBrowserImageTaskYield\(\)[\s\S]*?canvas\.toDataURL\('image\/jpeg', 0\.95\)[\s\S]*?await waitForBrowserImageTaskYield\(\)/.test(appSource) &&
+      /pickBrowserFileAsBase64\('image\/\*'\)[\s\S]*?browserImageToJpeg\(browserFile\.dataUri\)[\s\S]*?recognizePatternImageBase64\(recognitionBase64\)/.test(appSource),
   },
   {
     name: "native backup import uses DocumentPicker",

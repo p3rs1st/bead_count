@@ -1617,7 +1617,7 @@ const expectedNativeContractChecks = [
   {
     name: "web pattern import bypasses Expo image picker",
     file: "App.tsx",
-    assertion: "Web pattern import reads browser images and recognizes JPEG base64",
+    assertion: "Web pattern import reads browser images, yields around browser canvas conversion, and recognizes JPEG base64",
     pass: true,
   },
   {
