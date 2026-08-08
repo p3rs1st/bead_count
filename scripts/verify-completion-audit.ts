@@ -1426,8 +1426,8 @@ const expectedRecognitionResponsivenessMatrix = {
     snippetCount: 5,
   },
   "body-scan-yields": {
-    requirement: "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
-    snippetCount: 2,
+    requirement: "Fallback body-pixel scanning and post-scan crop filtering yield while traversing high-resolution image bodies.",
+    snippetCount: 5,
   },
   "native-uri-normalization-does-not-upscale": {
     requirement: "Native URI recognition tries direct JPEG bytes first, falls back to JPEG normalization for picker formats such as WebP, then keeps small fixture images at their original size and only downsizes images wider than the recognition target.",

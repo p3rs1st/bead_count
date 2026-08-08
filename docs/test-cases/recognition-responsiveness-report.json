@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T03:45:44.249Z",
+  "generatedAt": "2026-08-08T03:54:15.665Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-recognition-responsiveness.ts",
-      "sha256": "f2db3b23e79d6ae4a34f0097c8056590bcf5166d3a8e1f7d5c0618e47aee5e7c"
+      "sha256": "7eff2c767e422a06839f7d3c95ce44bd6e72fd7890aeaf01467310f80b32392a"
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "16735b245fa28adc7911e1b824a239b5b3703c6c9e5e97341c885b4a553bc833"
+      "sha256": "a5b8e15c6ff608a0b336c79448542b6a78157586d6c52a7cb9b64b43dbb4e02c"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "docs/test-cases/core-report.json",
-      "sha256": "3563773a92627b1880163c859c099371875fb3a5d58946e78b771e11fd3d73cf"
+      "sha256": "68f7f8b1dba511663d34d0ba4ce55370de19e5a2988959ba78c5d30dcf4d40a4"
     }
   ],
   "checks": [
@@ -42,8 +42,8 @@
     },
     {
       "id": "body-scan-yields",
-      "requirement": "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
-      "snippetCount": 2
+      "requirement": "Fallback body-pixel scanning and post-scan crop filtering yield while traversing high-resolution image bodies.",
+      "snippetCount": 5
     },
     {
       "id": "native-uri-normalization-does-not-upscale",

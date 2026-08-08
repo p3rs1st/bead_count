@@ -286,19 +286,29 @@ const findGridBounds = async (image: ReturnType<typeof decodeJpegPixels>): Promi
   };
 };
 
-const cropToBounds = (
+const cropToBounds = async (
   pixels: SampledPixel[],
   bounds: { left: number; right: number; top: number; bottom: number } | null,
-) => {
+): Promise<SampledPixel[]> => {
   if (!bounds) {
     return pixels;
   }
-  return pixels.filter((pixel) =>
-    pixel.x >= bounds.left &&
-    pixel.x <= bounds.right &&
-    pixel.y >= bounds.top &&
-    pixel.y <= bounds.bottom,
-  );
+  const cropped: SampledPixel[] = [];
+  for (let index = 0; index < pixels.length; index += 1) {
+    if (index > 0 && index % 2400 === 0) {
+      await yieldToUI();
+    }
+    const pixel = pixels[index];
+    if (
+      pixel.x >= bounds.left &&
+      pixel.x <= bounds.right &&
+      pixel.y >= bounds.top &&
+      pixel.y <= bounds.bottom
+    ) {
+      cropped.push(pixel);
+    }
+  }
+  return cropped;
 };
 
 const mergeByCluster = async (pixels: SampledPixel[]) => {
@@ -1440,7 +1450,7 @@ export const recognizePatternImageBase64 = async (
   }
 
   const gridBounds = await findGridBounds(image);
-  const chartPixels = cropToBounds(beadPixels, gridBounds);
+  const chartPixels = await cropToBounds(beadPixels, gridBounds);
   const recognitionPixels = chartPixels.length >= 20 ? chartPixels : beadPixels;
   const gridRecognition = await recognizeByGridCells(image, gridBounds);
   const sampleDescription = () => describeRecognitionSamples(image, {

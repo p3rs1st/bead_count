@@ -72,10 +72,13 @@ const checks: ResponsivenessCheck[] = [
   },
   {
     id: "body-scan-yields",
-    requirement: "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
+    requirement: "Fallback body-pixel scanning and post-scan crop filtering yield while traversing high-resolution image bodies.",
     snippets: [
       "for (let y = 0; y < image.height; y += 2) {",
       "if (y > 0 && y % 40 === 0) {\n      await yieldToUI();\n    }",
+      "const cropToBounds = async (",
+      "if (index > 0 && index % 2400 === 0) {\n      await yieldToUI();\n    }",
+      "const chartPixels = await cropToBounds(beadPixels, gridBounds);",
     ],
   },
   {
