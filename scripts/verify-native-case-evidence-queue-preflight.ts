@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type QueueReport = {
   allCaptureCommands: string[];
@@ -50,6 +51,7 @@ const allowedEnvNames = new Set(["CASE_ID", "CAPTURE_LABEL", "CAPTURE_VIDEO", "C
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-case-evidence-queue-preflight.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/capture-native-case-evidence.ts",
     "scripts/native-manual-prompts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
@@ -275,7 +277,7 @@ assert.equal(
   "native case queue preflight must not change the capture report bytes",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -295,6 +297,7 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Native case evidence queue preflight passed: ${positiveResults.length} commands, ${missingVideoResults.length} required-video negative checks.`,

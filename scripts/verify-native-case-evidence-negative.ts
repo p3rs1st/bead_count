@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type NegativeCase = {
   id: string;
@@ -36,6 +37,7 @@ const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-case-evidence-negative.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/capture-native-case-evidence.ts",
     "scripts/native-manual-prompts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
@@ -195,7 +197,7 @@ assert.equal(
   "invalid native case capture parameters must not change the capture report bytes",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -211,5 +213,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native case evidence negative verification passed: ${results.length} rejected parameter cases.`);
