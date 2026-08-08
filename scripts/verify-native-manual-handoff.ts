@@ -3013,6 +3013,26 @@ const handoffMarkdown = [
   "",
   formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
   "",
+  "## Finalization Handoff",
+  "",
+  `- Completed candidate path: \`${report.recommendedSession.finalizationHandoff.candidatePath}\``,
+  `- Candidate path placeholder: \`${report.recommendedSession.finalizationHandoff.candidatePathPlaceholder}\``,
+  `- Candidate initialization command: \`${report.recommendedSession.finalizationHandoff.candidateInitializationCommand}\``,
+  `- Candidate readiness command: \`${report.recommendedSession.finalizationHandoff.candidateReadinessCommand}\``,
+  `- Candidate apply command: \`${report.recommendedSession.finalizationHandoff.candidateApplyCommand}\``,
+  `- Finalize session command: \`${report.recommendedSession.finalizationHandoff.finalizeSessionCommand}\``,
+  `- All-in-one session command: \`${report.recommendedSession.finalizationHandoff.allInOneSessionCommand}\``,
+  "- Pre-finalize checklist:",
+  ...report.recommendedSession.finalizationHandoff.preFinalizeChecklist.map((item) => `  - ${item}`),
+  "- Guardrails:",
+  `  - Candidate must exist: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustExist}`,
+  `  - Candidate separate from live results: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults}`,
+  `  - Candidate must not be placeholder: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustNotBePlaceholder}`,
+  `  - Candidate init is completion evidence: ${!report.recommendedSession.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence}`,
+  `  - Readiness required before apply: ${report.recommendedSession.finalizationHandoff.guardrails.readinessRequiredBeforeApply}`,
+  `  - Apply required before completion audit: ${report.recommendedSession.finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit}`,
+  `  - Completion evidence requires zero-blocker audit: ${report.recommendedSession.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit}`,
+  "",
   "## Stale App Source Recapture",
   "",
   `- Source report: \`${report.staleAppSourceRecapture.sourceReport}\``,
@@ -3232,6 +3252,7 @@ assert(
     handoffMarkdown.includes("## Connected-Device Quick Start") &&
     handoffMarkdown.includes("## Next Recommended Capture") &&
     handoffMarkdown.includes("## Connected-Device Sequence") &&
+    handoffMarkdown.includes("## Finalization Handoff") &&
     handoffMarkdown.includes("## Stale App Source Recapture") &&
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
     handoffMarkdown.includes("## All Case Filtered Capture Recipes") &&
@@ -3264,6 +3285,26 @@ assert(
     handoffMarkdown.includes("npm run test:native-result-apply") &&
     handoffMarkdown.includes("session-wrapper finalization check"),
   "native manual handoff markdown must include the concise connected-device quick start",
+);
+assert(
+  [
+    report.recommendedSession.finalizationHandoff.candidatePath,
+    report.recommendedSession.finalizationHandoff.candidatePathPlaceholder,
+    report.recommendedSession.finalizationHandoff.candidateInitializationCommand,
+    report.recommendedSession.finalizationHandoff.candidateReadinessCommand,
+    report.recommendedSession.finalizationHandoff.candidateApplyCommand,
+    report.recommendedSession.finalizationHandoff.finalizeSessionCommand,
+    report.recommendedSession.finalizationHandoff.allInOneSessionCommand,
+    `Candidate must exist: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustExist}`,
+    `Candidate separate from live results: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults}`,
+    `Candidate must not be placeholder: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustNotBePlaceholder}`,
+    `Candidate init is completion evidence: ${!report.recommendedSession.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence}`,
+    `Readiness required before apply: ${report.recommendedSession.finalizationHandoff.guardrails.readinessRequiredBeforeApply}`,
+    `Apply required before completion audit: ${report.recommendedSession.finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit}`,
+    `Completion evidence requires zero-blocker audit: ${report.recommendedSession.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit}`,
+    ...report.recommendedSession.finalizationHandoff.preFinalizeChecklist,
+  ].every((value) => handoffMarkdown.includes(value)),
+  "native manual handoff markdown must include finalization handoff candidate commands, placeholder guard, and zero-blocker completion boundary",
 );
 assert(
   [
