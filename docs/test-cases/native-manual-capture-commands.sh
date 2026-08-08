@@ -262,7 +262,7 @@ validate_gate_values
 echo "Native rerun gate: blocked_until_new_native_target_signal"
 echo "Repeat blocked native attempts: false"
 echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
-echo "Current app source fingerprint (sha256): ee3041926a07b2c94c1430af6e134183ab74afc4dc9a781b6129a2f36e4cf962"
+echo "Current app source fingerprint (sha256): c6ca4af9f7a2cfc1863a8ea4d32007bdcca14bc5ec4db5f26c35c869c3a2b392"
 echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
 echo "Acceptable new native target signals:"
 echo '- An adb device reports state=device and can launch the app UI.'
@@ -505,7 +505,7 @@ fi
 
 COMMAND_22='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence'
 COMMAND_23='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence'
-COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
+COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=0 npm run test:native-case-evidence'
 if matches_filter "$COMMAND_22" || matches_filter "$COMMAND_23" || matches_filter "$COMMAND_24"; then
 echo "Case: native-runtime-responsiveness (3 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt"

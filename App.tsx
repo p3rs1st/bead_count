@@ -1086,6 +1086,18 @@ const describeSingleEditDraftInput = (hasColor: boolean, hasAmount: boolean) => 
   }
   return '单色编辑草稿';
 };
+const describeQueryDraftInput = (hasMard: boolean, hasCoco: boolean) => {
+  if (hasMard && hasCoco) {
+    return '查询 MARD/COCO 草稿';
+  }
+  if (hasMard) {
+    return '查询 MARD 草稿';
+  }
+  if (hasCoco) {
+    return '查询 COCO 草稿';
+  }
+  return '查询颜色草稿';
+};
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
@@ -3750,14 +3762,15 @@ function AppContent() {
         trimmedQueryMard ? `MARD ${trimmedQueryMard}` : '',
         trimmedQueryCoco ? `COCO ${trimmedQueryCoco}` : '',
       ].filter(Boolean).join(' / ');
+    const queryDraftInputText = describeQueryDraftInput(Boolean(trimmedQueryMard), Boolean(trimmedQueryCoco));
     setQueryMard('');
     setQueryCoco('');
     closeColorSuggestionMenu();
     notify(
       '查询颜色已清空',
       discardedQueryText
-        ? `已清空查询 MARD 和 COCO，已丢弃“${discardedQueryText}”草稿；库存数量未改变。`
-        : '已清空查询 MARD 和 COCO，库存数量未改变。',
+        ? `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；库存数量未改变。`
+        : `已清空${queryDraftInputText}，库存数量未改变。`,
       'info',
     );
   };
