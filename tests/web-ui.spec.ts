@@ -2018,7 +2018,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入色卡");
   await expect(operationNotice(page)).toContainText("MARD/COCO 221色 · 221 种颜色已加入批量输入，共享数量已清空。仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
-  await expect(operationNotice(page)).toContainText("已替换原有批量输入。");
+  await expect(operationNotice(page)).toContainText("已替换原有共享数量草稿，原草稿没有可应用的有效颜色或数量。");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
@@ -2204,7 +2204,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
-  await expect(operationNotice(page)).toContainText("已替换原有批量输入：1 种草稿，原本会使库存总数 45 → 47（+2）。");
+  await expect(operationNotice(page)).toContainText("已替换原有批量颜色草稿：1 种有效草稿，原本会使库存总数 45 → 47（+2）。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await page.getByPlaceholder("mard").nth(1).fill("");

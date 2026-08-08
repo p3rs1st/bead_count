@@ -1062,6 +1062,18 @@ const collectBatchPreviewLines = (codes: string) => {
   }
   return { previewLines, lineCount };
 };
+const describeBatchDraftInput = (hasCodes: boolean, hasSharedAmount: boolean) => {
+  if (hasCodes && hasSharedAmount) {
+    return '批量颜色和共享数量草稿';
+  }
+  if (hasCodes) {
+    return '批量颜色草稿';
+  }
+  if (hasSharedAmount) {
+    return '共享数量草稿';
+  }
+  return '批量输入草稿';
+};
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
@@ -3383,6 +3395,7 @@ function AppContent() {
     };
   }, [activeInventoryCountMap, batchCodes, trimmedBatchDelta, totalBeads]);
   const hasBatchInput = Boolean(trimmedBatchCodes || trimmedBatchDelta);
+  const batchDraftInputText = describeBatchDraftInput(Boolean(trimmedBatchCodes), Boolean(trimmedBatchDelta));
   const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;
   const isQueryEditDisabled = !queryColor || isBusy;
   const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
@@ -3432,8 +3445,8 @@ function AppContent() {
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const batchReplacementNoticeText = hasBatchInput
     ? batchPreview.count
-      ? `已替换原有批量输入：${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。`
-      : '已替换原有批量输入。'
+      ? `已替换原有${batchDraftInputText}：${batchPreview.count} 种有效草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。`
+      : `已替换原有${batchDraftInputText}，原草稿没有可应用的有效颜色或数量。`
     : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
