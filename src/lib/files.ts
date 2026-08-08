@@ -12,6 +12,7 @@ const loadStorage = () => import("./storage");
 const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const fileTaskRowYieldInterval = 200;
 type FileProgress = (label: string) => void | Promise<void>;
+type JsonPrimitive = string | number | boolean | null;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object";
@@ -69,6 +70,102 @@ const safeBackupPatternImageFileName = (fileName: string, fallbackId: string) =>
     return `${safeFallbackId && /[a-zA-Z0-9]/.test(safeFallbackId) ? safeFallbackId : "pattern"}.jpg`;
   }
   return safeName;
+};
+
+const appendJsonField = (parts: string[], key: string, value: JsonPrimitive | undefined) => {
+  if (value === undefined) {
+    return;
+  }
+  if (parts.length) {
+    parts.push(",");
+  }
+  parts.push(`${JSON.stringify(key)}:${JSON.stringify(value)}`);
+};
+
+const stringifyJsonArrayResponsive = async <T>(
+  items: T[],
+  stringifyItem: (item: T) => Promise<string> | string,
+) => {
+  const parts = ["["];
+  for (let index = 0; index < items.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    if (index > 0) {
+      parts.push(",");
+    }
+    parts.push(await stringifyItem(items[index]));
+  }
+  parts.push("]");
+  return parts.join("");
+};
+
+const stringifyRecordResponsive = async (record: Record<string, string>) => {
+  const entries = Object.entries(record);
+  const parts = ["{"];
+  for (let index = 0; index < entries.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    const [key, value] = entries[index];
+    if (index > 0) {
+      parts.push(",");
+    }
+    parts.push(`${JSON.stringify(key)}:${JSON.stringify(value)}`);
+  }
+  parts.push("}");
+  return parts.join("");
+};
+
+const stringifyPatternResponsive = async (pattern: Pattern) => {
+  const beads = await stringifyJsonArrayResponsive(pattern.beads, (bead) => JSON.stringify(bead));
+  const fields: string[] = [];
+  appendJsonField(fields, "id", pattern.id);
+  appendJsonField(fields, "name", pattern.name);
+  appendJsonField(fields, "imageUri", pattern.imageUri);
+  appendJsonField(fields, "importedAt", pattern.importedAt);
+  if (fields.length) {
+    fields.push(",");
+  }
+  fields.push(`${JSON.stringify("beads")}:${beads}`);
+  appendJsonField(fields, "status", pattern.status);
+  if (pattern.deductedDeltas !== undefined) {
+    const deductedDeltas = await stringifyJsonArrayResponsive(pattern.deductedDeltas, (delta) => JSON.stringify(delta));
+    if (fields.length) {
+      fields.push(",");
+    }
+    fields.push(`${JSON.stringify("deductedDeltas")}:${deductedDeltas}`);
+  }
+  appendJsonField(fields, "recognitionStatus", pattern.recognitionStatus);
+  if (fields.length) {
+    fields.push(",");
+  }
+  fields.push(`${JSON.stringify("recognition")}:${JSON.stringify(pattern.recognition)}`);
+  return `{${fields.join("")}}`;
+};
+
+const stringifyBackupManifestResponsive = async (
+  account: Account,
+  data: AccountData,
+  patternImages: Record<string, string>,
+  exportedAt: string,
+) => {
+  const inventory = await stringifyJsonArrayResponsive(data.inventory, (item) => JSON.stringify(item));
+  await waitForFileTaskYield();
+  const patterns = await stringifyJsonArrayResponsive(data.patterns, stringifyPatternResponsive);
+  await waitForFileTaskYield();
+  const patternImageRecord = await stringifyRecordResponsive(patternImages);
+  await waitForFileTaskYield();
+  return [
+    "{",
+    `${JSON.stringify("schema")}:${JSON.stringify("bead-count-backup")},`,
+    `${JSON.stringify("version")}:1,`,
+    `${JSON.stringify("exportedAt")}:${JSON.stringify(exportedAt)},`,
+    `${JSON.stringify("account")}:${JSON.stringify(account)},`,
+    `${JSON.stringify("data")}:{"inventory":${inventory},"patterns":${patterns}},`,
+    `${JSON.stringify("patternImages")}:${patternImageRecord}`,
+    "}",
+  ].join("");
 };
 
 const findValue = (row: Record<string, unknown>, names: string[]) => {
@@ -295,16 +392,10 @@ export const createBackupZipBase64 = async (
       zip.file(fileName, image.base64, { base64: true });
     }
   }
-  const payload: BackupFile = {
-    schema: "bead-count-backup",
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    account,
-    data,
-    patternImages,
-  };
   await waitForFileTaskYield();
-  zip.file("bead-count-backup.json", JSON.stringify(payload, null, 2));
+  const manifest = await stringifyBackupManifestResponsive(account, data, patternImages, new Date().toISOString());
+  await waitForFileTaskYield();
+  zip.file("bead-count-backup.json", manifest);
   await waitForFileTaskYield();
   const base64 = await zip.generateAsync({ type: "base64" });
   await waitForFileTaskYield();

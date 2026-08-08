@@ -3727,7 +3727,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-zip",
     operation: "backup zip creation and parsing yield between heavy zip steps",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 12,
+    sourceCheckCount: 14,
   },
   {
     id: "backup-restore",

@@ -2527,7 +2527,9 @@ const fileTaskResponsivenessCoverage = [
     sourceChecks: [
       "export const createBackupZipBase64 = async",
       "for (const pattern of data.patterns)",
-      "zip.file(\"bead-count-backup.json\", JSON.stringify(payload, null, 2));",
+      "const stringifyBackupManifestResponsive = async",
+      "const manifest = await stringifyBackupManifestResponsive(account, data, patternImages, new Date().toISOString());",
+      "zip.file(\"bead-count-backup.json\", manifest);",
       "const base64 = await zip.generateAsync({ type: \"base64\" });",
       "return base64;",
       "export const parseBackupZipBase64 = async",
