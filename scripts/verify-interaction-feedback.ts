@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SavedUiReport = {
   checked?: string[];
@@ -42,6 +43,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interaction-feedback-report.json");
 
 const sourceSnapshotPaths = [
   "scripts/verify-interaction-feedback.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "src/lib/files.ts",
   "src/lib/storage.ts",
@@ -2412,7 +2414,7 @@ const countCheckedItems = (items: Array<{ reportEvidence: VerifiedReportEvidence
   );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -2431,6 +2433,7 @@ const report = {
     "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
 };
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Interaction feedback verification passed: ${verifiedContracts.length} contracts and ${verifiedLongActionEntryPoints.length} long-action entry points.`,

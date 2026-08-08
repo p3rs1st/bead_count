@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CheckedElement = {
   line: number;
@@ -42,6 +43,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interactive-accessibility-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
 ] as const;
 const expectedCounts = {
@@ -527,7 +529,7 @@ const keyboardTapPersistence: KeyboardTapPersistence = {
   dragDismissContainers: ["main editable content", "pattern detail content"],
 };
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -571,6 +573,7 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Interactive accessibility verification passed: ${checkedElements.length} elements across ${Object.keys(counts).length} kinds.`,

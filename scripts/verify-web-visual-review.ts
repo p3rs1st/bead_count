@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type WebVisualReview = {
   schemaVersion: number;
@@ -22,6 +23,7 @@ const REVIEW_PATH = path.join(ARTIFACT_DIR, "web-visual-review.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-visual-review-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-web-visual-review.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/web-visual-review.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
@@ -145,7 +147,7 @@ assert(
 assert.deepEqual(desktopLayoutReport.issues, [], "desktop layout audit has issues");
 assert.deepEqual(mobileLayoutReport.issues, [], "mobile layout audit has issues");
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -171,5 +173,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Web visual review verification passed: ${review.screenshotsReviewed.length} screenshots reviewed.`);

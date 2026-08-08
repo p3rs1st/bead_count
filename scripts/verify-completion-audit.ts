@@ -1852,6 +1852,7 @@ const expectedNativeLaunchAttemptSourceSnapshotFiles = [
 ] as const;
 const expectedWebVisualReviewSourceSnapshotFiles = [
   "scripts/verify-web-visual-review.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/web-visual-review.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
@@ -2005,6 +2006,7 @@ const expectedQaToolingSourceSnapshotFiles = [
 ] as const;
 const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "src/lib/files.ts",
   "src/lib/storage.ts",
@@ -2012,6 +2014,7 @@ const expectedInteractionFeedbackSourceSnapshotFiles = [
 ] as const;
 const expectedInteractiveAccessibilitySourceSnapshotFiles = [
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
 ] as const;
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
@@ -10028,7 +10031,7 @@ assert.equal(
 assertSourceSnapshotsCurrent(
   "visual review report",
   visualReviewReport.sourceSnapshots,
-  ["scripts/verify-visual-review.ts", "tests/web-ui.spec.ts", "playwright.config.ts"],
+  ["scripts/verify-visual-review.ts", "scripts/stableGeneratedReport.ts", "tests/web-ui.spec.ts", "playwright.config.ts"],
 );
 assert.deepEqual(
   visualReviewReport.dimensionContracts,

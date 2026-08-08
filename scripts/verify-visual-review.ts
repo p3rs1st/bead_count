@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ScreenshotMetric = {
   file: string;
@@ -22,6 +23,7 @@ const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "visual-review-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-visual-review.ts",
+  "scripts/stableGeneratedReport.ts",
   "tests/web-ui.spec.ts",
   "playwright.config.ts",
 ] as const;
@@ -236,7 +238,7 @@ const byProject = projects.map((project) => ({
   ).toFixed(2)),
 }));
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   dimensionContracts,
@@ -253,5 +255,6 @@ const report = {
   limitation: "This automated visual review checks saved screenshot substance and variation. It does not replace final human visual judgment on aesthetics.",
 };
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Visual review verification passed: ${screenshots.length} screenshots analyzed.`);
