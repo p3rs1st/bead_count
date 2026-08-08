@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T02:33:21.732Z",
+  "generatedAt": "2026-08-08T02:42:21.381Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "5298375c14d825d1a40be4b33d0db76eae66e57a690617cd002a4936d9317278"
+      "sha256": "2af87de6f0a1461ee8d7de212c3f51ced07a79544b591a06827df0f7d33dca2c"
     },
     {
       "file": "package.json",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d47056237a7cddc0a6f1c9fd6051309db573d7ad2f4c3b03f36a3d95c2d911d6"
+      "sha256": "e03e7be801789bf06961bb6200b559f7008d511e3115057d775a5e2e79f002a4"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "da5a27c308e3e0c7e80e6c134f70dbfa84815486dc6171a74a2d1c3745df56af"
+      "sha256": "750008ffdbf3f5a55759680e188572dce6cbb312adfb1b58fb92627c076c5542"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "64846e1197b97454a0e7cc3e9f9a61b9fe742c12a9a871436e5c13c82671d80c"
+      "sha256": "fdcb373202420e9a6e87393560337a42badb69f46351793174788fcb036224f0"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9cca3a0f94adee6a0f28d2126f123ad04ad152bb0a3ff5e27b39058959663e0b"
+      "sha256": "e111b2eacccc4e029cbe64b27778ec679363d3e9c9784a333398d229875f6f2b"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "aa4a71480e45dc63b1e784bee6015a481e7605548cc1f7435a37a15cdbb8d265"
+      "sha256": "7a435f7ceeada67a740dc6605d8013c6a61255f45b3b2150ec03275974d2f7c4"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "beffd5a6f879929c80dd8987ec2c6fa4f0764f6a4e2d54195ca577629b30f48a"
+      "sha256": "07b59dcfa697d9ec9984b6cec1e0a138151d3a3b60694a5bb0eff9ef75d9bd8f"
     }
   ],
   "automatedNativeReady": false,
@@ -974,7 +974,7 @@
     },
     {
       "area": "native-manual-evidence",
-      "reason": "8 native/manual case(s) still require real device or stable simulator execution; 0 capture artifact(s) are still missing."
+      "reason": "8 native/manual case(s) still require real device or stable simulator execution; 0 capture artifact(s) are still missing and 31 capture artifact(s) are invalid."
     }
   ],
   "nextActions": [

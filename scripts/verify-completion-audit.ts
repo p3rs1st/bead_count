@@ -20848,6 +20848,19 @@ assert(
   nativeReadinessReport.blockers.some((blocker) => blocker.area === "native-manual-evidence"),
   "native readiness blockers must keep remaining native/manual evidence explicit",
 );
+const nativeReadinessNativeManualEvidenceBlocker = nativeReadinessReport.blockers.find(
+  (blocker) => blocker.area === "native-manual-evidence",
+);
+assert(nativeReadinessNativeManualEvidenceBlocker, "native readiness must expose a native/manual evidence blocker");
+assert(
+  nativeReadinessNativeManualEvidenceBlocker.reason.includes(
+    `${nativeReadinessReport.nativeManualStatus.captureManifestMissingArtifactCount} capture artifact(s) are still missing`,
+  ) &&
+    nativeReadinessNativeManualEvidenceBlocker.reason.includes(
+      `${nativeReadinessReport.nativeManualStatus.captureManifestInvalidArtifactCount} capture artifact(s) are invalid`,
+    ),
+  "native readiness native/manual blocker must expose both missing and invalid capture artifact counts",
+);
 assert(
   /mirrors the current native\/manual execution queue/.test(nativeReadinessReport.limitation),
   "native readiness limitation must mention mirrored native/manual queue status",

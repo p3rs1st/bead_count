@@ -726,7 +726,10 @@ const blockers = [
     ? [
         {
           area: "native-manual-evidence",
-          reason: `${nativeManualStatus.caseCount} native/manual case(s) still require real device or stable simulator execution; ${nativeManualStatus.captureManifestMissingArtifactCount} capture artifact(s) are still missing.`,
+          reason:
+            `${nativeManualStatus.caseCount} native/manual case(s) still require real device or stable simulator execution; ` +
+            `${nativeManualStatus.captureManifestMissingArtifactCount} capture artifact(s) are still missing and ` +
+            `${nativeManualStatus.captureManifestInvalidArtifactCount} capture artifact(s) are invalid.`,
         },
       ]
     : []),
