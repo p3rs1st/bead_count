@@ -3516,8 +3516,8 @@ function AppContent() {
       return;
     }
     const resetNoticeDetail = batchPreview.count
-      ? `已清空批量颜色和共享数量，已丢弃 ${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`
-      : '已清空批量颜色和共享数量，库存数量未改变。';
+      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreview.count} 种有效草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`
+      : `已清空${batchDraftInputText}，原草稿没有可应用的有效颜色或数量；库存数量未改变。`;
     closeColorSuggestionMenu();
     setBatchCodes('');
     setBatchDelta('');

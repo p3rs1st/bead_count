@@ -1254,7 +1254,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "pressed && !isBusy && styles.collectionChipPressed" },
       { file: "App.tsx", snippet: "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。${batchPrefillNoInventoryChangeText}`), 'info');" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');" },
-      { file: "App.tsx", snippet: "const resetNoticeDetail = batchPreview.count\n      ? `已清空批量颜色和共享数量，已丢弃 ${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`\n      : '已清空批量颜色和共享数量，库存数量未改变。';" },
+      { file: "App.tsx", snippet: "const resetNoticeDetail = batchPreview.count\n      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreview.count} 种有效草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`\n      : `已清空${batchDraftInputText}，原草稿没有可应用的有效颜色或数量；库存数量未改变。`;" },
       { file: "App.tsx", snippet: "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';" },
       { file: "App.tsx", snippet: "const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';" },
       { file: "App.tsx", snippet: "const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';" },

@@ -2043,7 +2043,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toBeVisible();
   await batchResetButton.click();
   await expect(operationNotice(page)).toContainText("批量输入已重置");
-  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量，已丢弃 221 种草稿，原本会使库存总数 45 → 36（-9）；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量草稿，已丢弃 221 种有效草稿，原本会使库存总数 45 → 36（-9）；库存数量未改变。");
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByText("mard 色号")).toHaveCount(0);

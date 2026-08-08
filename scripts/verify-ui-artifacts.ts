@@ -1511,7 +1511,7 @@ const busyProtectedActionCoverage = [
       "const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';",
       "accessibilityLabel={batchResetAccessibilityLabel}",
       "accessibilityHint={batchResetAccessibilityHint}",
-      "const resetNoticeDetail = batchPreview.count\n      ? `已清空批量颜色和共享数量，已丢弃 ${batchPreview.count} 种草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`\n      : '已清空批量颜色和共享数量，库存数量未改变。';",
+      "const resetNoticeDetail = batchPreview.count\n      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreview.count} 种有效草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`\n      : `已清空${batchDraftInputText}，原草稿没有可应用的有效颜色或数量；库存数量未改变。`;",
       "const discardedQueryText = queryColor",
       "? `已清空查询 MARD 和 COCO，已丢弃“${discardedQueryText}”草稿；库存数量未改变。`",
       "const isBatchActionDisabled = !hasBatchInput || isBusy;",
