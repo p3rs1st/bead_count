@@ -2080,6 +2080,7 @@ const expectedDesignSystemSourceSnapshotFiles = [
 ] as const;
 const expectedManualPlanSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -2088,6 +2089,7 @@ const expectedManualPlanSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualRunbookSourceSnapshotFiles = [
   "scripts/verify-native-manual-runbook.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",

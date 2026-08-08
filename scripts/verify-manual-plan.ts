@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { inflateSync } from "node:zlib";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
   id: string;
@@ -164,6 +165,7 @@ const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const buildSourceSnapshots = (resultSourcePath: string) =>
   [
     "scripts/verify-manual-plan.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/manual-native-plan.json",
@@ -1805,7 +1807,7 @@ if (manualCompletionAchieved) {
   );
 }
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(resultSource),
   appSourceFingerprint: {
@@ -1871,6 +1873,7 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Manual/native plan verification passed: ${plan.cases.length} cases, ${blockers.length} unfinished result entries.`,

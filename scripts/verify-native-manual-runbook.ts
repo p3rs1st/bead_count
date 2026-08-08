@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -262,6 +263,7 @@ const draftOutcomePromptPatterns: Record<string, RegExp[]> = {
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-manual-runbook.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/verify-manual-plan.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
@@ -2104,7 +2106,7 @@ assert(
   "connected-device runbook summary commands must be present in the markdown runbook",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -2187,5 +2189,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native manual runbook verification passed: ${plan.cases.length} cases documented.`);
