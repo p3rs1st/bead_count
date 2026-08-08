@@ -887,6 +887,12 @@ const summarizeAccountCardData = (data: AccountData, lowStockTarget: number) => 
   };
 };
 
+const formatAccountDeleteDataLossText = (
+  data: AccountData,
+  summary: ReturnType<typeof summarizeAccountCardData>,
+) =>
+  `将删除 ${data.inventory.length} 色库存、${summary.totalBeads} 个拼豆、${data.patterns.length} 张图纸和 ${summary.patternSummary.beadTotal} 个图纸用量。`;
+
 const describeAccountSearchMatch = (
   accountName: string,
   accountData: AccountData,
@@ -3139,19 +3145,23 @@ function AppContent() {
       };
     });
   }, [state, visibleAccounts, lowStockTarget, isBusy]);
-  const deleteAccountCard = useMemo(
-    () => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,
-    [deleteAccountId, visibleAccountCards],
+  const deleteAccountData = useMemo(() => {
+    if (!state || !deleteAccountTarget) {
+      return undefined;
+    }
+    return state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData();
+  }, [deleteAccountTarget, state]);
+  const deleteAccountSummary = useMemo(
+    () => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,
+    [deleteAccountData, lowStockTarget],
   );
-  const deleteAccountData = deleteAccountCard?.accountData;
-  const deleteAccountSummary = deleteAccountCard?.accountCardSummary;
   const deleteAccountSwitchText = deleteAccountTarget && deleteAccountNextActiveName
     ? state?.activeAccountId === deleteAccountTarget.id
       ? `删除后会切换到 ${deleteAccountNextActiveName}。`
       : `当前账号仍为 ${deleteAccountNextActiveName}。`
     : '';
   const deleteAccountDataLossText = deleteAccountData && deleteAccountSummary
-    ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
+    ? formatAccountDeleteDataLossText(deleteAccountData, deleteAccountSummary)
     : '';
   const deleteAccountImpactText = deleteAccountDataLossText
     ? [deleteAccountDataLossText, deleteAccountSwitchText].filter(Boolean).join(' ')
@@ -4778,14 +4788,9 @@ function AppContent() {
       notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
       return;
     }
-    const accountCard = visibleAccountCards.find((item) => item.account.id === account.id);
-    if (!accountCard) {
-      notify('无法删除账号', '账号摘要尚未准备好，请刷新账号列表后重试。', 'error');
-      return;
-    }
-    const accountData = accountCard.accountData;
-    const accountSummary = accountCard.accountCardSummary;
-    const deleteImpactText = `将删除 ${accountData.inventory.length} 色库存、${accountSummary.totalBeads} 个拼豆、${accountData.patterns.length} 张图纸和 ${accountSummary.patternSummary.beadTotal} 个图纸用量。`;
+    const accountData = current.dataByAccount[account.id] ?? emptyAccountData();
+    const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);
+    const deleteImpactText = formatAccountDeleteDataLossText(accountData, accountSummary);
     setDeleteAccountId(accountId);
     notify('账号删除待确认', `${account.name} 已进入删除确认，${deleteImpactText}确认前账号数据未改变。`, 'info');
   };

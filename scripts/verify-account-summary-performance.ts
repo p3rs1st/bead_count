@@ -63,6 +63,7 @@ const checks: Check[] = [
       "visibleAccountCards is a useMemo keyed by state, visibleAccounts, and lowStockTarget",
       "visibleAccountCards stores summarizeAccountCardData output, account data, hints, and status only for visible account ids",
       "active and delete account targets reuse accountById instead of repeated account array scans",
+      "delete account impact copy is computed from the selected account data, not from the visible account-card window",
       "account rows read totalBeads, patternSummary, lowStock, and accountSummaryHint from precomputed visible account card rows",
       "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
       "account search stops before scanning pattern beads once account name and inventory matches fill the visible match summary",
@@ -86,7 +87,7 @@ const checks: Check[] = [
       "visibleAccounts slices filteredAccounts by the effective visible count",
       "account JSX renders visibleAccountCards instead of filteredAccounts",
       "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
-      "delete-account impact summary is computed only for the selected delete target",
+      "delete-account impact summary is computed from the selected delete target even if the account-card window changes",
       "show-more and collapse controls expose remaining account counts and share named disabled states",
       "Web UI tests cover account list expansion and collapse with more than the initial visible count",
     ],
@@ -163,15 +164,17 @@ assertIncludes(appSource, "() => buildAccountById(state?.accounts)", "memoized a
 assertIncludes(appSource, "const activeAccount = accountById.get(activeAccountId);", "memoized account id map");
 assertIncludes(appSource, "const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;", "memoized account id map");
 assertExcludes(appSource, "new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "account id map intermediate array");
-assertIncludes(appSource, "const deleteAccountCard = useMemo(", "delete account target summary");
-assertIncludes(appSource, "() => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,", "delete account target summary");
-assertIncludes(appSource, "[deleteAccountId, visibleAccountCards],", "delete account target summary");
-assertIncludes(appSource, "const deleteAccountData = deleteAccountCard?.accountData;", "delete account target summary");
-assertIncludes(appSource, "const deleteAccountSummary = deleteAccountCard?.accountCardSummary;", "delete account target summary");
-assertIncludes(appSource, "const accountCard = visibleAccountCards.find((item) => item.account.id === account.id);", "delete account target summary");
-assertIncludes(appSource, "const accountSummary = accountCard.accountCardSummary;", "delete account target summary");
-assertExcludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary repeated scan");
-assertExcludes(appSource, "const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);", "delete account request repeated scan");
+assertIncludes(appSource, "const formatAccountDeleteDataLossText = (", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountData = useMemo(() => {\n    if (!state || !deleteAccountTarget) {\n      return undefined;\n    }\n    return state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData();\n  }, [deleteAccountTarget, state]);", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountSummary = useMemo(\n    () => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,\n    [deleteAccountData, lowStockTarget],\n  );", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountDataLossText = deleteAccountData && deleteAccountSummary\n    ? formatAccountDeleteDataLossText(deleteAccountData, deleteAccountSummary)\n    : '';", "delete account target summary");
+assertIncludes(appSource, "const accountData = current.dataByAccount[account.id] ?? emptyAccountData();", "delete account request summary");
+assertIncludes(appSource, "const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);", "delete account request summary");
+assertIncludes(appSource, "const deleteImpactText = formatAccountDeleteDataLossText(accountData, accountSummary);", "delete account request summary");
+assertExcludes(appSource, "const deleteAccountCard = useMemo(", "delete account target visible-card dependency");
+assertExcludes(appSource, "() => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,", "delete account target visible-card dependency");
+assertExcludes(appSource, "const accountCard = visibleAccountCards.find((item) => item.account.id === account.id);", "delete account request visible-card dependency");
+assertExcludes(appSource, "账号摘要尚未准备好，请刷新账号列表后重试。", "delete account request visible-card dependency");
 assertIncludes(appSource, "const accountListInitialVisibleCount = 12;", "account list windowing");
 assertIncludes(appSource, "const accountListVisibleBatchSize = 12;", "account list windowing");
 assertIncludes(appSource, "const [visibleAccountCount, setVisibleAccountCount] = useState(accountListInitialVisibleCount);", "account list windowing");

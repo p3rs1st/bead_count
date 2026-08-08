@@ -597,10 +597,11 @@ assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortageP
 assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
 assertExcludes(appSource, "{displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}", "render-time pattern action shortage label");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "account list summary");
-assertIncludes(appSource, "const deleteAccountCard = useMemo(", "delete account target summary");
-assertIncludes(appSource, "() => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,", "delete account target summary");
-assertIncludes(appSource, "const deleteAccountSummary = deleteAccountCard?.accountCardSummary;", "delete account target summary");
-assertExcludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary repeated scan");
+assertIncludes(appSource, "const deleteAccountData = useMemo(() => {\n    if (!state || !deleteAccountTarget) {\n      return undefined;\n    }\n    return state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData();\n  }, [deleteAccountTarget, state]);", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountSummary = useMemo(\n    () => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,\n    [deleteAccountData, lowStockTarget],\n  );", "delete account target summary");
+assertIncludes(appSource, "const deleteAccountDataLossText = deleteAccountData && deleteAccountSummary\n    ? formatAccountDeleteDataLossText(deleteAccountData, deleteAccountSummary)\n    : '';", "delete account target summary");
+assertExcludes(appSource, "const deleteAccountCard = useMemo(", "delete account target visible-card dependency");
+assertExcludes(appSource, "() => deleteAccountId ? visibleAccountCards.find((item) => item.account.id === deleteAccountId) : undefined,", "delete account target visible-card dependency");
 assertIncludes(appSource, "{visibleAccountCards.map(({", "account list summary");
 assertIncludes(appSource, "accountCardSummary,", "account list summary");
 assertIncludes(appSource, "accountTotalBeads,", "account list summary");

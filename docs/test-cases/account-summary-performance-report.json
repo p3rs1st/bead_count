@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-08T05:55:38.132Z",
+  "generatedAt": "2026-08-08T06:23:58.192Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "aac6b5545ebf74ce0edff8f6e4a689f76a448b0d3a713ef2da154006d544d7dd"
+      "sha256": "24f7bfddc7a8c7a191d63027b75208a6a0e58bac154bde0b412bb955316b8b22"
     },
     {
       "file": "App.tsx",
-      "sha256": "51fc15dc3d368d7c5d38f963ed9ddd1a5f423cadc29a0080a43136a9d881ad74"
+      "sha256": "b28b3dfdcfff1e81b37ff1b9344e8ac35f20c13957b8ca4a4a4e2c2c1c4c3433"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "4c497888e942241a2657bcde0756a6b2438d94bd17d9027abc6cfdea9db0d8af"
+      "sha256": "654365769faaf83b51fe496b4a9c3231bcbef1d3d8c6d650f117cec83c9a332c"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -38,6 +38,7 @@
         "visibleAccountCards is a useMemo keyed by state, visibleAccounts, and lowStockTarget",
         "visibleAccountCards stores summarizeAccountCardData output, account data, hints, and status only for visible account ids",
         "active and delete account targets reuse accountById instead of repeated account array scans",
+        "delete account impact copy is computed from the selected account data, not from the visible account-card window",
         "account rows read totalBeads, patternSummary, lowStock, and accountSummaryHint from precomputed visible account card rows",
         "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
         "account search stops before scanning pattern beads once account name and inventory matches fill the visible match summary",
@@ -61,7 +62,7 @@
         "visibleAccounts slices filteredAccounts by the effective visible count",
         "account JSX renders visibleAccountCards instead of filteredAccounts",
         "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
-        "delete-account impact summary is computed only for the selected delete target",
+        "delete-account impact summary is computed from the selected delete target even if the account-card window changes",
         "show-more and collapse controls expose remaining account counts and share named disabled states",
         "Web UI tests cover account list expansion and collapse with more than the initial visible count"
       ]

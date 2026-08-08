@@ -1534,7 +1534,7 @@ const expectedAccountSummaryPerformanceMatrix = {
     },
     "memoized-account-card-summaries": {
       requirement: "Visible account list rows reuse memoized per-account card rows and precomputed search matches instead of scanning hidden accounts or rebuilding summaries during JSX rendering.",
-      evidenceCount: 7,
+      evidenceCount: 8,
     },
     "render-scan-regression-removed": {
       requirement: "The account card render path no longer performs inventory reduce, summarizePatterns, or summarizeLowStock work inline.",
@@ -3508,7 +3508,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 197,
+    sourceCheckCount: 196,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4446,7 +4446,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 349,
+    sourceCheckCount: 355,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 145,
