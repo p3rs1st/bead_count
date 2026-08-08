@@ -3769,7 +3769,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "startup-state-normalize",
     operation: "startup load normalizes large saved account, inventory, and pattern lists through yielding responsive helpers",
     sourceFile: "src/lib/storage.ts",
-    sourceCheckCount: 8,
+    sourceCheckCount: 11,
   },
 ];
 const expectedLowStockTargetValidationEvidence = [

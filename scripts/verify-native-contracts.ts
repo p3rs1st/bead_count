@@ -67,7 +67,8 @@ const checks = [
       /normalizeAppStateResponsive[\s\S]*?storageNormalizeYieldInterval[\s\S]*?await waitForStorageNormalizeYield\(\)/.test(storageSource) &&
       /inventory: await sanitizeInventoryResponsive\(rawInventory\)/.test(storageSource) &&
       /patterns: await sanitizePatternsResponsive\(rawPatterns\)/.test(storageSource) &&
-      /loadState[\s\S]*?const normalized = await normalizeAppStateResponsive\(parsed\)/.test(storageSource) &&
+      /const waitForStorageParseYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
+      /loadState[\s\S]*?await waitForStorageParseYield\(\)[\s\S]*?const parsed = JSON\.parse\(raw\) as AppState[\s\S]*?await waitForStorageParseYield\(\)[\s\S]*?const normalized = await normalizeAppStateResponsive\(parsed\)/.test(storageSource) &&
       /const waitForStorageSaveYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
       /export const saveState = async \(state: AppState\) => \{[\s\S]*?await waitForStorageSaveYield\(\)[\s\S]*?const serializedState = JSON\.stringify\(state\)[\s\S]*?await waitForStorageSaveYield\(\)[\s\S]*?AsyncStorage\.setItem\(STORAGE_KEY, serializedState\)/.test(storageSource),
   },

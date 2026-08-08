@@ -5,6 +5,7 @@ import type { Account, AccountData, AppState } from "./types";
 const STORAGE_KEY = "bead-count/state/v1";
 const storageNormalizeYieldInterval = 10;
 const waitForStorageNormalizeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const waitForStorageParseYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const waitForStorageSaveYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const waitForStorageFileYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
@@ -109,7 +110,9 @@ export const loadState = async (options: LoadStateOptions = {}): Promise<AppStat
     return initial;
   }
   try {
+    await waitForStorageParseYield();
     const parsed = JSON.parse(raw) as AppState;
+    await waitForStorageParseYield();
     const normalized = await normalizeAppStateResponsive(parsed);
     await saveState(normalized);
     return normalized;
