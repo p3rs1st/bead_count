@@ -28799,6 +28799,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-unblocker-generated",
+      value: nativeUnblockerReport.passed,
+      reason: nativeUnblockerReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-readiness-generated",
       value: nativeReadinessReport.automatedNativeReady || nativeReadinessReport.manualExpoStartReady,
       reason:
@@ -28830,9 +28836,45 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-file-helper-validated",
+      value: nativeFileHelperReport.passed,
+      reason: nativeFileHelperReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-device-evidence-generated",
       value: nativeDeviceEvidenceReport.passed,
       reason: nativeDeviceEvidenceReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-fixture-staging-generated",
+      value: nativeFixtureStagingReport.passed,
+      reason: nativeFixtureStagingReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-case-evidence-helper-generated",
+      value: nativeCaseEvidenceCaptureReport.passed,
+      reason: nativeCaseEvidenceCaptureReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-case-evidence-negative-passed",
+      value: nativeCaseEvidenceNegativeReport.passed,
+      reason: nativeCaseEvidenceNegativeReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-case-evidence-queue-preflight-passed",
+      value: nativeCaseEvidenceQueuePreflightReport.passed,
+      reason: nativeCaseEvidenceQueuePreflightReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-notes-templates-generated",
+      value: nativeNotesTemplateReport.passed,
+      reason: nativeNotesTemplateReport.limitation,
       completionEvidence: false,
     },
     {
@@ -28980,7 +29022,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 29, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 36, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29002,6 +29044,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target wait output separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-unblocker-generated" &&
+      signal.value === nativeUnblockerReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native unblocker output separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
@@ -29051,11 +29102,65 @@ assert(
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
     (signal) =>
+      signal.signal === "native-file-helper-validated" &&
+      signal.value === nativeFileHelperReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native file helper validation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
       signal.signal === "native-device-evidence-generated" &&
       signal.value === nativeDeviceEvidenceReport.passed &&
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native device evidence collection separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-fixture-staging-generated" &&
+      signal.value === nativeFixtureStagingReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native fixture staging separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-case-evidence-helper-generated" &&
+      signal.value === nativeCaseEvidenceCaptureReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native case evidence helper output separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-case-evidence-negative-passed" &&
+      signal.value === nativeCaseEvidenceNegativeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native case evidence negative guardrails separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-case-evidence-queue-preflight-passed" &&
+      signal.value === nativeCaseEvidenceQueuePreflightReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native case evidence queue preflight separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-notes-templates-generated" &&
+      signal.value === nativeNotesTemplateReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native notes templates separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
