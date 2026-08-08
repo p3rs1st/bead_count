@@ -566,6 +566,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const onExportPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出图纸',",
+      "notifyExportStarted('图纸导出', `${pattern.name} 的图纸 Excel 已开始生成，包含 ${pattern.beads.length} 色用量`);",
       "await exportPatternExcel(pattern, async (label) =>",
       "await waitForFileStageDelayForTesting();",
       "const patternExportAccessibilityHint = canInspect\n        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`\n        : '识别成功且有用量明细后才能导出。';",
@@ -576,6 +577,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern workbook download through UI",
+          "pattern export start notice explains selected pattern scope and unchanged data",
           "pattern export shows busy progress and disables duplicate export while preparing workbook",
           "pattern export disables other pattern actions while preparing workbook",
           "pattern export completion summarizes exported colors and bead totals",
@@ -643,6 +645,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const onExportInventory = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出库存',",
+      "notifyExportStarted('库存导出', `${activeAccountName} 的库存 Excel 已开始生成，包含 ${activeData.inventory.length} 色、${totalBeads} 个拼豆`);",
       "await exportInventoryExcel(activeData, async (label) =>",
       "await waitForFileStageDelayForTesting();",
       "const isInventoryExportDisabled = isBusy;",
@@ -657,6 +660,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "inventory workbook download through UI",
+          "inventory export start notice explains account scope and unchanged data",
           "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
           "inventory export completion summarizes exported colors and bead totals",
           "inventory export completion confirms inventory is unchanged",
@@ -672,6 +676,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const onExportBackup = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出数据',",
+      "notifyExportStarted('完整备份导出', `${activeAccount.name} 的完整备份已开始生成，包含库存、图纸记录和图片`);",
       "await buildBackupZip(activeAccount, activeData, async (label) =>",
       "await waitForFileStageDelayForTesting();",
       "const isBackupExportDisabled = isBusy;",
@@ -686,6 +691,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "full backup download through UI",
+          "full backup export start notice explains account scope and unchanged data",
           "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
           "full backup export completion summarizes inventory and pattern totals",
           "full backup export completion confirms account data is unchanged",
@@ -1661,6 +1667,7 @@ const contracts: FeedbackContract[] = [
     requirement: "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy(\n      '导出数据'," },
+      { file: "App.tsx", snippet: "notifyExportStarted('完整备份导出', `${activeAccount.name} 的完整备份已开始生成，包含库存、图纸记录和图片`);" },
       { file: "App.tsx", snippet: "await buildBackupZip(activeAccount, activeData, async (label) =>" },
       { file: "App.tsx", snippet: "busyRef.current = label;\n          setBusy(label);" },
       { file: "App.tsx", snippet: "await waitForUiPaint();" },
@@ -1745,6 +1752,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "full backup downloaded content contains account, inventory, pattern, and image",
+          "full backup export start notice explains account scope and unchanged data",
           "full backup export completion summarizes inventory and pattern totals",
         ],
       },
@@ -1772,6 +1780,7 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy(\n      '导出库存'," },
       { file: "App.tsx", snippet: "const nextInventory = await applyDeltasResponsive(currentData.inventory, deltas);" },
+      { file: "App.tsx", snippet: "notifyExportStarted('库存导出', `${activeAccountName} 的库存 Excel 已开始生成，包含 ${activeData.inventory.length} 色、${totalBeads} 个拼豆`);" },
       { file: "App.tsx", snippet: "await exportInventoryExcel(activeData, async (label) =>" },
       { file: "src/lib/files.ts", snippet: "const base64 = await createInventoryWorkbookResponsive(data);" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"生成库存表\");" },
@@ -1781,6 +1790,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "title: '导出库存 Excel 完成'" },
       { file: "App.tsx", snippet: "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆，库存未改变。`," },
       { file: "App.tsx", snippet: "await runBusy(\n      '导出图纸'," },
+      { file: "App.tsx", snippet: "notifyExportStarted('图纸导出', `${pattern.name} 的图纸 Excel 已开始生成，包含 ${pattern.beads.length} 色用量`);" },
       { file: "App.tsx", snippet: "await exportPatternExcel(pattern, async (label) =>" },
       { file: "src/lib/files.ts", snippet: "const base64 = await createPatternWorkbookResponsive(pattern);" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"生成图纸表\");" },
@@ -2133,6 +2143,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "inventory workbook download through UI",
+          "inventory export start notice explains account scope and unchanged data",
           "inventory export completion summarizes exported colors and bead totals",
           "inventory export completion confirms inventory is unchanged",
           "inventory export download failure shows error notice and clears busy state",
@@ -2140,6 +2151,7 @@ const contracts: FeedbackContract[] = [
           "inventory export button recovers after download failure",
           "inventory export succeeds after download failure retry",
           "full backup download through UI",
+          "full backup export start notice explains account scope and unchanged data",
           "full backup export completion summarizes inventory and pattern totals",
           "full backup export completion confirms account data is unchanged",
           "full backup export download failure shows error notice and clears busy state",
@@ -2152,6 +2164,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern workbook download through UI",
+          "pattern export start notice explains selected pattern scope and unchanged data",
           "pattern export completion summarizes exported colors and bead totals",
           "pattern export completion confirms inventory is unchanged",
           "pattern export download failure shows error notice and clears busy state",

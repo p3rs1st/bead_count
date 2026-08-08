@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T07:26:54.600Z",
+  "generatedAt": "2026-08-08T07:56:45.867Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a6d6e65e40d30651f6fd4bf5aff2a1ac39bcf70194e9573f93f0379e487ddc5f"
+      "sha256": "d4e1fbe2d481078e32004533fa6a8f2485944df4731e35ccd4d178762319505b"
     },
     {
       "file": "App.tsx",
-      "sha256": "8d0b1a5b9bdd58383168c8cddb68d7b82bc70374b5775ee9d2a16843b3faf42b"
+      "sha256": "74259a4340d9d773b999b277b2cfad590e7b7c29ebd5019c31c36c8a359b5ca1"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51afd7111c4a62e6b89ab61660cdd005081b5921f9e3f149c987daf201a4a020"
+      "sha256": "abe26fe6157db77fba604c865058de95995b6d60e29a5e0c61ce0813e2097bbd"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1472,
+    "sourceCheckCount": 1481,
     "reportReferenceCount": 104,
-    "checkedItemCount": 464
+    "checkedItemCount": 471
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 279,
+      "sourceCheckCount": 282,
       "reportEvidence": [
         {
           "reports": [
@@ -388,7 +388,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 54,
+      "sourceCheckCount": 55,
       "reportEvidence": [
         {
           "reports": [
@@ -426,6 +426,7 @@
           ],
           "checkedItems": [
             "full backup downloaded content contains account, inventory, pattern, and image",
+            "full backup export start notice explains account scope and unchanged data",
             "full backup export completion summarizes inventory and pattern totals"
           ],
           "reportCount": 2
@@ -455,7 +456,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 357,
+      "sourceCheckCount": 359,
       "reportEvidence": [
         {
           "reports": [
@@ -464,6 +465,7 @@
           ],
           "checkedItems": [
             "inventory workbook download through UI",
+            "inventory export start notice explains account scope and unchanged data",
             "inventory export completion summarizes exported colors and bead totals",
             "inventory export completion confirms inventory is unchanged",
             "inventory export download failure shows error notice and clears busy state",
@@ -471,6 +473,7 @@
             "inventory export button recovers after download failure",
             "inventory export succeeds after download failure retry",
             "full backup download through UI",
+            "full backup export start notice explains account scope and unchanged data",
             "full backup export completion summarizes inventory and pattern totals",
             "full backup export completion confirms account data is unchanged",
             "full backup export download failure shows error notice and clears busy state",
@@ -487,6 +490,7 @@
           ],
           "checkedItems": [
             "pattern workbook download through UI",
+            "pattern export start notice explains selected pattern scope and unchanged data",
             "pattern export completion summarizes exported colors and bead totals",
             "pattern export completion confirms inventory is unchanged",
             "pattern export download failure shows error notice and clears busy state",
@@ -996,7 +1000,7 @@
     {
       "id": "pattern-export",
       "label": "图纸导出",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -1005,6 +1009,7 @@
           ],
           "checkedItems": [
             "pattern workbook download through UI",
+            "pattern export start notice explains selected pattern scope and unchanged data",
             "pattern export shows busy progress and disables duplicate export while preparing workbook",
             "pattern export disables other pattern actions while preparing workbook",
             "pattern export completion summarizes exported colors and bead totals",
@@ -1058,7 +1063,7 @@
     {
       "id": "inventory-export",
       "label": "导出当前账号库存 Excel",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -1067,6 +1072,7 @@
           ],
           "checkedItems": [
             "inventory workbook download through UI",
+            "inventory export start notice explains account scope and unchanged data",
             "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
             "inventory export completion summarizes exported colors and bead totals",
             "inventory export completion confirms inventory is unchanged"
@@ -1078,7 +1084,7 @@
     {
       "id": "backup-export",
       "label": "导出当前账号完整数据备份",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -1087,6 +1093,7 @@
           ],
           "checkedItems": [
             "full backup download through UI",
+            "full backup export start notice explains account scope and unchanged data",
             "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
             "full backup export completion summarizes inventory and pattern totals",
             "full backup export completion confirms account data is unchanged"

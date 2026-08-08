@@ -2022,6 +2022,13 @@ function AppContent() {
       'info',
     );
   };
+  const notifyExportStarted = (title: string, detail: string) => {
+    notify(
+      `${title}已开始`,
+      `${detail}；导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。`,
+      'info',
+    );
+  };
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
@@ -4458,6 +4465,7 @@ function AppContent() {
     await runBusy(
       '导出数据',
       async () => {
+        notifyExportStarted('完整备份导出', `${activeAccount.name} 的完整备份已开始生成，包含库存、图纸记录和图片`);
         const { buildBackupZip } = await loadFileTools();
         await buildBackupZip(activeAccount, activeData, async (label) => {
           busyRef.current = label;
@@ -4478,6 +4486,7 @@ function AppContent() {
     await runBusy(
       '导出库存',
       async () => {
+        notifyExportStarted('库存导出', `${activeAccountName} 的库存 Excel 已开始生成，包含 ${activeData.inventory.length} 色、${totalBeads} 个拼豆`);
         const { exportInventoryExcel } = await loadFileTools();
         await exportInventoryExcel(activeData, async (label) => {
           busyRef.current = label;
@@ -4501,6 +4510,7 @@ function AppContent() {
     await runBusy(
       '导出图纸',
       async () => {
+        notifyExportStarted('图纸导出', `${pattern.name} 的图纸 Excel 已开始生成，包含 ${pattern.beads.length} 色用量`);
         const { exportPatternExcel } = await loadFileTools();
         await exportPatternExcel(pattern, async (label) => {
           busyRef.current = label;

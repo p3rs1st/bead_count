@@ -1144,6 +1144,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   const inventoryDownloadPromise = page.waitForEvent("download");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await inventoryExportButton.click();
+  await expect(operationNotice(page)).toContainText("库存导出已开始");
+  await expect(operationNotice(page)).toContainText("主账号 的库存 Excel 已开始生成，包含 3 色、195 个拼豆");
+  await expect(operationNotice(page)).toContainText("导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：生成库存表")).toBeVisible();
   await expect(page.getByLabel("正在处理：生成库存表")).toHaveAttribute("role", "progressbar");
   await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
@@ -1174,6 +1177,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   const backupDownloadPromise = page.waitForEvent("download");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await backupExportButton.click();
+  await expect(operationNotice(page)).toContainText("完整备份导出已开始");
+  await expect(operationNotice(page)).toContainText("主账号 的完整备份已开始生成，包含库存、图纸记录和图片");
+  await expect(operationNotice(page)).toContainText("导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：打包备份")).toBeVisible();
   await expect(page.getByLabel("正在处理：打包备份")).toHaveAttribute("role", "progressbar");
   await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
@@ -1294,6 +1300,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen explains backup import completion totals for verification",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
+        "inventory export start notice explains account scope and unchanged data",
         "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
         "inventory export completion summarizes exported colors and bead totals",
         "inventory export completion confirms inventory is unchanged",
@@ -1303,6 +1310,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "inventory export succeeds after download failure retry",
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
+        "full backup export start notice explains account scope and unchanged data",
         "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
         "full backup export completion summarizes inventory and pattern totals",
         "full backup export completion confirms account data is unchanged",
@@ -5040,6 +5048,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const patternDownloadPromise = page.waitForEvent("download");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await page.getByLabel("库存充足图纸 导出").click();
+  await expect(operationNotice(page)).toContainText("图纸导出已开始");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 的图纸 Excel 已开始生成，包含 2 色用量");
+  await expect(operationNotice(page)).toContainText("导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：生成图纸表")).toBeVisible();
   await expect(page.getByLabel("正在处理：生成图纸表")).toHaveAttribute("role", "progressbar");
   await expect(page.getByText("图纸账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
@@ -5312,6 +5323,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
+        "pattern export start notice explains selected pattern scope and unchanged data",
         "pattern export shows busy progress and disables duplicate export while preparing workbook",
         "pattern export disables other pattern actions while preparing workbook",
         "pattern export completion summarizes exported colors and bead totals",

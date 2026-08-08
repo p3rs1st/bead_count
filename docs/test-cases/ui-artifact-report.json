@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-08T07:26:52.779Z",
+  "generatedAt": "2026-08-08T07:56:44.058Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "478cdd3a2fd1341c4072d9f8112e24e11d39ebb27a7a725e3b8109f829e8878e"
+      "sha256": "52e5b30dc17d7040645adb2ba6f3be08be3ddd72e2e27bc35f71e7809808079b"
     },
     {
       "file": "App.tsx",
-      "sha256": "8d0b1a5b9bdd58383168c8cddb68d7b82bc70374b5775ee9d2a16843b3faf42b"
+      "sha256": "74259a4340d9d773b999b277b2cfad590e7b7c29ebd5019c31c36c8a359b5ca1"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51afd7111c4a62e6b89ab61660cdd005081b5921f9e3f149c987daf201a4a020"
+      "sha256": "abe26fe6157db77fba604c865058de95995b6d60e29a5e0c61ce0813e2097bbd"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35352,
+      "bytes": 35357,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37013,
+      "bytes": 37136,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 73441,
+      "bytes": 71548,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 54,
+      "checkedCount": 56,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 155,
+      "checkedCount": 156,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -337,7 +337,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 54,
+      "checkedCount": 56,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 155,
+      "checkedCount": 156,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1109,7 +1109,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 21
+        "sourceCheckCount": 22
       },
       {
         "id": "inventory-mutating-actions",
@@ -1137,7 +1137,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 25
+        "sourceCheckCount": 26
       },
       {
         "id": "backup-import",
@@ -1164,7 +1164,7 @@
         ],
         "disabledControl": "accessibilityLabel={patternExportAccessibilityLabel}",
         "completionFeedback": "导出图纸 Excel 完成",
-        "sourceCheckCount": 16
+        "sourceCheckCount": 17
       },
       {
         "id": "pattern-mutating-actions",
@@ -2056,6 +2056,7 @@
           "data screen shows import-before-backup readiness guidance",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
+          "inventory export start notice explains account scope and unchanged data",
           "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
           "inventory export completion summarizes exported colors and bead totals",
           "inventory export completion confirms inventory is unchanged",
@@ -2064,6 +2065,7 @@
           "inventory export succeeds after download failure retry",
           "full backup download through UI",
           "full backup downloaded content contains account, inventory, pattern, and image",
+          "full backup export start notice explains account scope and unchanged data",
           "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
           "full backup export completion summarizes inventory and pattern totals",
           "full backup export completion confirms account data is unchanged",
@@ -2071,6 +2073,7 @@
           "full backup export button recovers after download failure",
           "full backup export succeeds after download failure retry",
           "pattern workbook downloaded content matches selected pattern beads",
+          "pattern export start notice explains selected pattern scope and unchanged data",
           "pattern export shows busy progress and disables duplicate export while preparing workbook",
           "pattern export disables other pattern actions while preparing workbook",
           "pattern export completion summarizes exported colors and bead totals",
