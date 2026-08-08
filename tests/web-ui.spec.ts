@@ -3461,7 +3461,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(REAL_WEBP_PATTERN_PATH);
 
-  await expect(page.getByText("真实猫咪图纸")).toBeVisible();
+  await expect(page.getByText("真实猫咪图纸", { exact: true })).toBeVisible();
   const realPatternStatus = page.getByText(/识别成功 · 按格取色 · \d+ 色 · 未扣减/);
   await expect(realPatternStatus).toBeVisible({ timeout: 30000 });
   const realPatternStatusText = (await realPatternStatus.textContent()) ?? "";
