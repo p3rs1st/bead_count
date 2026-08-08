@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T13:42:49.855Z",
+  "generatedAt": "2026-08-08T13:46:19.948Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "bbfcd9abe3ddbe6d4df084ce98c3c1d58741fafc739a95b85fbcd7ca9df009c6"
+      "sha256": "2811a9f7868147303f04a21387046d910303ac605835d43d45e185a85658827c"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -287,7 +287,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "a7c6409ff1654eb25854541897791d1434cef8dc7d7c7e83792dda594f9b6c08"
+      "sha256": "d18343001bb7a6c014034584880be4335854395c7d33f4421442505b8bac4fae"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -379,11 +379,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "e363de7e51e1b9c08a4c026e2da6152240b10c157c25fd02f072379eb1888bfd"
+      "sha256": "7da134b16e0ef7fbca2cd0cd7715eb690c9d7b3f11cb969d37827285ccc6e6f5"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "5e623d461080ddd8f08aa6e2bb855ca8e4e0be2eb799d7b1f30e68fc2def055f"
+      "sha256": "da151ff95d0e0789bccc8199679ef13de1054461c070ba4654ed3b6b461c0915"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -403,7 +403,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "f3dfebffd755da08a762c47fca889cee9be439f606502b194560ebb6f3c39500"
+      "sha256": "467565a48250cdaa66298d904911814899beb4150d6e54785109d610cffa0989"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7628,7 +7628,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 715,
-      "totalBytes": 32121079,
+      "totalBytes": 32125793,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -7853,6 +7853,54 @@
         "signal": "test-evidence-integrity-passed",
         "value": true,
         "reason": "This verifier checks saved evidence integrity and signatures. It does not execute native/manual workflows or judge whether blocked native evidence is complete.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "web-ui-run-passed",
+        "value": true,
+        "reason": "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "automated-visual-review-passed",
+        "value": true,
+        "reason": "This automated visual review checks saved screenshot substance and variation. It does not replace final human visual judgment on aesthetics.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "web-visual-review-passed",
+        "value": true,
+        "reason": "This is a Web-only visual review based on saved screenshots and layout reports. It does not replace native screen review, touch gesture review, or real-device visual judgment.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "interaction-feedback-passed",
+        "value": true,
+        "reason": "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "interactive-accessibility-passed",
+        "value": true,
+        "reason": "This verifier statically checks interactive accessibility labels, roles, and progress semantics in App.tsx. It does not replace native screen-reader or device accessibility testing.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "disabled-state-consistency-passed",
+        "value": true,
+        "reason": "This verifier statically checks React Native Pressable disabled-state consistency in App.tsx, including busy-only controls. It does not execute native touch handling or replace device accessibility review.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "text-input-disabled-consistency-passed",
+        "value": true,
+        "reason": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "design-system-audit-passed",
+        "value": true,
+        "reason": "This source and saved-Web-layout verifier checks design-system guardrails for the Web-rendered app. It does not replace native screen review or final human visual judgment.",
         "completionEvidence": false
       },
       {
@@ -27710,7 +27758,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "bbfcd9abe3ddbe6d4df084ce98c3c1d58741fafc739a95b85fbcd7ca9df009c6"
+          "sha256": "2811a9f7868147303f04a21387046d910303ac605835d43d45e185a85658827c"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27938,7 +27986,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "5e623d461080ddd8f08aa6e2bb855ca8e4e0be2eb799d7b1f30e68fc2def055f"
+          "sha256": "da151ff95d0e0789bccc8199679ef13de1054461c070ba4654ed3b6b461c0915"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29838,7 +29886,7 @@
         ".jpg": 9,
         ".webp": 1
       },
-      "totalBytes": 32121079,
+      "totalBytes": 32125793,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -30644,7 +30692,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "c3cc93e81cf0c97ac3fad5bb1779a3660db6969f9f86fe63f250b7d6ff5cd5d7",
         "evidenceGapsReport": "abdb0181a0dbb7d3898f1091244a9edb84557b506b1cfb1e10dbc42472dcf560",
-        "handoffReport": "5e623d461080ddd8f08aa6e2bb855ca8e4e0be2eb799d7b1f30e68fc2def055f"
+        "handoffReport": "da151ff95d0e0789bccc8199679ef13de1054461c070ba4654ed3b6b461c0915"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

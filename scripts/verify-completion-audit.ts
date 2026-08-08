@@ -28956,6 +28956,54 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "web-ui-run-passed",
+      value: webUiRunReport.passed,
+      reason: webUiRunReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "automated-visual-review-passed",
+      value: visualReviewReport.screenshots.length > 0,
+      reason: visualReviewReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "web-visual-review-passed",
+      value: webVisualReviewReport.passed,
+      reason: webVisualReviewReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "interaction-feedback-passed",
+      value: interactionFeedbackReport.passed,
+      reason: interactionFeedbackReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "interactive-accessibility-passed",
+      value: interactiveAccessibilityReport.passed,
+      reason: interactiveAccessibilityReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "disabled-state-consistency-passed",
+      value: disabledStateConsistencyReport.passed,
+      reason: disabledStateConsistencyReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "text-input-disabled-consistency-passed",
+      value: textInputDisabledConsistencyReport.passed,
+      reason: textInputDisabledConsistencyReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "design-system-audit-passed",
+      value: designSystemReport.passed,
+      reason: designSystemReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-manual-clean-state-passed",
       value: nativeManualCleanStateReport.passed,
       reason: nativeManualCleanStateReport.limitation,
@@ -29022,7 +29070,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 36, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 44, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29278,6 +29326,78 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report test evidence integrity separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "web-ui-run-passed" &&
+      signal.value === webUiRunReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report Web UI runs separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "automated-visual-review-passed" &&
+      signal.value === (visualReviewReport.screenshots.length > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report automated visual review separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "web-visual-review-passed" &&
+      signal.value === webVisualReviewReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report Web visual review separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "interaction-feedback-passed" &&
+      signal.value === interactionFeedbackReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report interaction feedback checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "interactive-accessibility-passed" &&
+      signal.value === interactiveAccessibilityReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report interactive accessibility checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "disabled-state-consistency-passed" &&
+      signal.value === disabledStateConsistencyReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report disabled-state consistency checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "text-input-disabled-consistency-passed" &&
+      signal.value === textInputDisabledConsistencyReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report TextInput disabled-state checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "design-system-audit-passed" &&
+      signal.value === designSystemReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report design-system audits separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
