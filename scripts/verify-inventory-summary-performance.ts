@@ -68,7 +68,7 @@ const checks: Check[] = [
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
       "singlePreview precomputes its impact text before rendering",
       "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
-      "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+      "batchPreview parses only the preview line window and stops after detecting a hidden row while the apply path keeps responsive full parsing",
       "batchPreview and full batch apply share a streaming non-empty line iterator instead of materializing all trimmed lines before parsing",
       "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
       "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
@@ -222,14 +222,16 @@ assertIncludes(appSource, "const batchPreviewLineLimit = 300;", "windowed batch 
 assertIncludes(appSource, "const iterateBatchInputLines = function* (codes: string) {", "streaming batch input line parsing");
 assertIncludes(appSource, "const lineEnd = codes.indexOf('\\n', start);", "streaming batch input line parsing");
 assertIncludes(appSource, "const collectBatchPreviewLines = (codes: string) => {", "single-scan windowed batch preview parsing");
-assertIncludes(appSource, "let lineCount = 0;", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "let hasMoreLines = false;", "single-scan windowed batch preview parsing");
 assertIncludes(appSource, "for (const line of iterateBatchInputLines(codes)) {", "streaming batch input line parsing");
 assertIncludes(appSource, "if (previewLines.length < batchPreviewLineLimit) {", "single-scan windowed batch preview parsing");
-assertIncludes(appSource, "return { previewLines, lineCount };", "single-scan windowed batch preview parsing");
-assertIncludes(appSource, "const { previewLines, lineCount } = collectBatchPreviewLines(codes);", "single-scan windowed batch preview parsing");
-assertIncludes(appSource, "const truncatedLineCount = Math.max(0, lineCount - previewLines.length);", "windowed batch preview parsing");
+assertIncludes(appSource, "hasMoreLines = true;\n      break;", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "return { previewLines, hasMoreLines };", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "const { previewLines, hasMoreLines } = collectBatchPreviewLines(codes);", "single-scan windowed batch preview parsing");
+assertIncludes(appSource, "hasMoreLines,", "windowed batch preview parsing");
 assertExcludes(appSource, "const lines = codes.split(/\\n+/).map((line) => line.trim()).filter(Boolean);\n  const previewLines = lines.slice(0, batchPreviewLineLimit);", "batch preview full line materialization");
-assertIncludes(appSource, "预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。", "windowed batch preview UI");
+assertExcludes(appSource, "const truncatedLineCount = Math.max(0, lineCount - previewLines.length);", "batch preview full-line count");
+assertIncludes(appSource, "预览仅统计前 {batchPreviewLineLimit} 行，后续行会在应用时完整解析。", "windowed batch preview UI");
 assertIncludes(appSource, "const trimmedBatchCodes = batchCodes.trim();", "precomputed batch input");
 assertIncludes(appSource, "const trimmedBatchDelta = batchDelta.trim();", "precomputed batch input");
 assertIncludes(appSource, "const preview = buildBatchPreview(batchCodes, trimmedBatchDelta);", "precomputed batch input");
@@ -263,7 +265,7 @@ assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? isBusy ?
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory action labels");
-assertIncludes(appSource, "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';", "empty inventory action labels");
+assertIncludes(appSource, "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';", "empty inventory action labels");
 assertIncludes(appSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "precomputed low stock target input");
 assertIncludes(appSource, "const parsedLowStockTarget = Number(trimmedLowStockTargetText);", "precomputed low stock target input");

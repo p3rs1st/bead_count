@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-08T05:31:33.498Z",
+  "generatedAt": "2026-08-08T05:43:00.758Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "9bddd4e7d7decac5c0b9a4d35c18897ed6e56997c239a9306f35cec22e1ddd19"
+      "sha256": "672f86d52c8b189d84c481a15a4597e346b728f89f59b59f3ef86fbe19de2682"
     },
     {
       "file": "App.tsx",
-      "sha256": "f1ced3975fc319fc65f38220037fc23ba75de402896514a36aeb3587dfae5832"
+      "sha256": "206a439adb5d0ae62d71f3e7b7ece714e61ef9247b8c8a6b6fd5f4470d1f1934"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e6c6d8c5b21816b9565a54f1d9b31868dcf0d6340bb69d6a08d80cb6097dbbe4"
+      "sha256": "551fd12c7bd693dd43362987a719ad7034b13dabdf6713a2f4a19cf735601b01"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a7b0a62576317499c63675dc8a238173ac6aca3da815b465da35a14a939b8061"
+      "sha256": "5723116c16f1643478e1d901086f2eebc3fad6ebc9f75239a4a379d6dc008f96"
     }
   ],
   "passed": true,
@@ -44,7 +44,7 @@
         "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
         "singlePreview precomputes its impact text before rendering",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
-        "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+        "batchPreview parses only the preview line window and stops after detecting a hidden row while the apply path keeps responsive full parsing",
         "batchPreview and full batch apply share a streaming non-empty line iterator instead of materializing all trimmed lines before parsing",
         "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
         "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",

@@ -50,7 +50,7 @@ type BatchPreview = {
   ignored: number;
   firstIgnoredLine: string;
   invalidSharedAmount: boolean;
-  truncatedLineCount: number;
+  hasMoreLines: boolean;
 };
 type BatchPreviewImpactRow = BeadDelta & {
   current: number;
@@ -1053,14 +1053,16 @@ const iterateBatchInputLines = function* (codes: string) {
 const batchPreviewLineLimit = 300;
 const collectBatchPreviewLines = (codes: string) => {
   const previewLines: string[] = [];
-  let lineCount = 0;
+  let hasMoreLines = false;
   for (const line of iterateBatchInputLines(codes)) {
-    lineCount += 1;
     if (previewLines.length < batchPreviewLineLimit) {
       previewLines.push(line);
+    } else {
+      hasMoreLines = true;
+      break;
     }
   }
-  return { previewLines, lineCount };
+  return { previewLines, hasMoreLines };
 };
 const describeBatchDraftInput = (hasCodes: boolean, hasSharedAmount: boolean) => {
   if (hasCodes && hasSharedAmount) {
@@ -1101,8 +1103,7 @@ const describeQueryDraftInput = (hasMard: boolean, hasCoco: boolean) => {
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
-  const { previewLines, lineCount } = collectBatchPreviewLines(codes);
-  const truncatedLineCount = Math.max(0, lineCount - previewLines.length);
+  const { previewLines, hasMoreLines } = collectBatchPreviewLines(codes);
   if (
     sharedAmount !== null &&
     (!Number.isFinite(sharedAmount) || !Number.isInteger(sharedAmount) || sharedAmount === 0)
@@ -1112,7 +1113,7 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
       ignored: previewLines.length,
       firstIgnoredLine: previewLines[0] ?? '',
       invalidSharedAmount: true,
-      truncatedLineCount,
+      hasMoreLines,
     };
   }
   return previewLines.reduce<BatchPreview>((preview, line) => {
@@ -1131,7 +1132,7 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
     ignored: 0,
     firstIgnoredLine: '',
     invalidSharedAmount: false,
-    truncatedLineCount,
+    hasMoreLines,
   });
 };
 const batchApplyParseYieldInterval = 200;
@@ -1160,7 +1161,7 @@ const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: stri
       ignored,
       firstIgnoredLine,
       invalidSharedAmount: true,
-      truncatedLineCount: 0,
+      hasMoreLines: false,
     };
   }
   const preview: BatchPreview = {
@@ -1168,7 +1169,7 @@ const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: stri
     ignored: 0,
     firstIgnoredLine: '',
     invalidSharedAmount: false,
-    truncatedLineCount: 0,
+    hasMoreLines: false,
   };
   let processedLineCount = 0;
   for (const line of iterateBatchInputLines(codes)) {
@@ -3494,7 +3495,7 @@ function AppContent() {
   const batchApplyActionText = hasBatchInput
     ? isBusy
       ? '处理中'
-      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount
+      : !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines
         ? '完整解析并应用'
         : '批量应用'
     : '待输入';
@@ -5312,7 +5313,7 @@ function AppContent() {
                     ? '共享数量需填写非 0 整数'
                     : batchPreview.count
                     ? `将处理 ${batchPreview.count} 种，合计 ${formatSignedCount(batchPreview.totalDelta)}${batchPreview.actualTotalDelta === batchPreview.totalDelta ? '' : ` · 实际 ${formatSignedCount(batchPreview.actualTotalDelta)}`}`
-                    : batchPreview.truncatedLineCount
+                    : batchPreview.hasMoreLines
                     ? '当前预览窗口没有有效记录'
                     : '没有可处理的有效颜色或数量'}
                 </Text>
@@ -5324,9 +5325,9 @@ function AppContent() {
                     已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
                   </Text>
                 ) : null}
-                {batchPreview.truncatedLineCount ? (
+                {batchPreview.hasMoreLines ? (
                   <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                    预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。
+                    预览仅统计前 {batchPreviewLineLimit} 行，后续行会在应用时完整解析。
                   </Text>
                 ) : null}
                 {batchPreview.count ? (
