@@ -41,6 +41,10 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-wait-report.json");
 const WAIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
 const WAIT_SCRIPT = "scripts/wait-native-target-signal.ts";
+const SINGLE_PROBE_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 npx tsx scripts/wait-native-target-signal.ts";
+const RECOMMENDED_WAIT_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
 const sourceSnapshotPaths = ["scripts/verify-native-target-wait.ts", WAIT_SCRIPT] as const;
 
 const sha256File = (relativePath: string) =>
@@ -119,6 +123,13 @@ const report = {
   passed: true,
   waitScript: WAIT_SCRIPT,
   waitReport: path.relative(process.cwd(), WAIT_REPORT_PATH),
+  verifierMode: {
+    id: "single-probe-verifier",
+    command: SINGLE_PROBE_COMMAND,
+    recommendedWaitCommand: RECOMMENDED_WAIT_COMMAND,
+    wroteWaitReport: path.relative(process.cwd(), WAIT_REPORT_PATH),
+    mustNotBeTreatedAsRecommendedWaitRun: true,
+  },
   singleProbe: {
     exitCode: singleProbe.status,
     stdoutTail: outputTail(singleProbe.stdout),
@@ -136,6 +147,7 @@ const report = {
   },
   assertions: [
     "native target wait helper defaults to a bounded single probe under verification",
+    "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
     "wait report status follows adb or hardware-accelerated emulator availability",
     "wait helper rejects invalid polling attempt and interval values",
     "wait report is not completion evidence and does not replace native/manual capture",
