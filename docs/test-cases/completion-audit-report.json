@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T13:59:43.009Z",
+  "generatedAt": "2026-08-08T14:02:39.993Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f5ce646289f7c6a9f6cc27a115be1ea2acc663e8d4c4e4ccd49d0b30892fec7e"
+      "sha256": "26ef0f8bc386326eea25a72bd5acf46e8461cb1400ba4b151dd952bd37f6942d"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -287,7 +287,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "47921409cc01fae2184eca15c410d1a98b4c37d61786000f3dd9a221efc19154"
+      "sha256": "666d42b3d5fb19c155fdda7a97997d6a9d83e2971c5818bf65fd445d07d33eb1"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -379,11 +379,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "96ceef6d95e27e94fecca970a607b3976d7cc0ecabaa5fdd3940a2ab764abe26"
+      "sha256": "4dc07e60484bca9ecaaf7e1f62237393deb8636caab2e1c51d5b3cd94b8b6fd2"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "0ca4d65188f8c8dab155f95ed3e740b51f981ef4eb2305c5ea3f543f08165f79"
+      "sha256": "391844b15997511adcb7958426af26137a032c14493ec3d8a3ca1a79eb74be65"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -403,7 +403,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "61fbf2061e7d0e208a0c85bc909f38e01df080c271f9e1fc2f6aa74d1bfd5ce9"
+      "sha256": "8a6587dee869e1d41fe38bcc247c5958d4e3ea03ec3a8be5ad4c77f05cdfd638"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7628,7 +7628,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 715,
-      "totalBytes": 32152542,
+      "totalBytes": 32153270,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -7946,6 +7946,12 @@
         "completionEvidence": false
       },
       {
+        "signal": "proxy-signal-coverage-audit-passed",
+        "value": true,
+        "reason": "Proxy-signal coverage auditing verifies that exported evidence groups have explicit non-completion boundaries; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+        "completionEvidence": false
+      },
+      {
         "signal": "web-ui-run-passed",
         "value": true,
         "reason": "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases.",
@@ -8130,7 +8136,7 @@
     "status": "passed",
     "artifactGroupCount": 53,
     "mappedArtifactGroupCount": 53,
-    "rejectedProxySignalCount": 59,
+    "rejectedProxySignalCount": 60,
     "rows": [
       {
         "artifactGroup": "localAudit",
@@ -28282,7 +28288,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f5ce646289f7c6a9f6cc27a115be1ea2acc663e8d4c4e4ccd49d0b30892fec7e"
+          "sha256": "26ef0f8bc386326eea25a72bd5acf46e8461cb1400ba4b151dd952bd37f6942d"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -28510,7 +28516,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "0ca4d65188f8c8dab155f95ed3e740b51f981ef4eb2305c5ea3f543f08165f79"
+          "sha256": "391844b15997511adcb7958426af26137a032c14493ec3d8a3ca1a79eb74be65"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -30410,7 +30416,7 @@
         ".jpg": 9,
         ".webp": 1
       },
-      "totalBytes": 32152542,
+      "totalBytes": 32153270,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -31216,7 +31222,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "c3cc93e81cf0c97ac3fad5bb1779a3660db6969f9f86fe63f250b7d6ff5cd5d7",
         "evidenceGapsReport": "abdb0181a0dbb7d3898f1091244a9edb84557b506b1cfb1e10dbc42472dcf560",
-        "handoffReport": "0ca4d65188f8c8dab155f95ed3e740b51f981ef4eb2305c5ea3f543f08165f79"
+        "handoffReport": "391844b15997511adcb7958426af26137a032c14493ec3d8a3ca1a79eb74be65"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

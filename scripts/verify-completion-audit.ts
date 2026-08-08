@@ -29054,6 +29054,13 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "proxy-signal-coverage-audit-passed",
+      value: requiredExportedSourceSnapshotKeys.length === 53,
+      reason:
+        "Proxy-signal coverage auditing verifies that exported evidence groups have explicit non-completion boundaries; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
       signal: "web-ui-run-passed",
       value: webUiRunReport.passed,
       reason: webUiRunReport.limitation,
@@ -29168,7 +29175,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 59, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 60, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29562,6 +29569,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report evidence integrity guardrails separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "proxy-signal-coverage-audit-passed" &&
+      signal.value === (requiredExportedSourceSnapshotKeys.length === 53) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report proxy-signal coverage audits separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
