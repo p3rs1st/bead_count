@@ -365,6 +365,9 @@ type NativeTargetWaitVerifierReport = {
   limitation: string;
 };
 
+const nativeTargetWaitCommand =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
+
 type ExitCriterionUnblockPlan = {
   id: string;
   status: "blocked" | "satisfied";
@@ -11034,6 +11037,13 @@ assert(
   "native target gate markdown must include every native unblocker next action",
 );
 assert(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    (nativeTargetGateMarkdown.includes(nativeTargetWaitCommand) &&
+      nativeTargetGateMarkdown.includes("docs/test-cases/native-target-signal-wait-report.json") &&
+      nativeUnblockerReport.nextActions.some((action) => action.includes(nativeTargetWaitCommand))),
+  "native target gate markdown must expose the bounded native target wait command while the gate is blocked",
+);
+assert(
   nativeTargetGateMarkdown.includes("not native/manual completion evidence") &&
     nativeTargetGateMarkdown.includes("zero-blocker completion audit"),
   "native target gate markdown must keep completion evidence boundary explicit",
@@ -11164,6 +11174,13 @@ assert(
         )
     : nativeTargetSignalReport.nextCommands.every((command) => !command.includes("manual-native-results.completed-candidate.json")),
   "native target signal report must include completed-candidate finalization commands only after a native target signal is available",
+);
+assert(
+  nativeTargetSignalReport.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    (nativeTargetSignalReport.unblockSequence[0].id === "wait-for-native-target" &&
+      nativeTargetSignalReport.unblockSequence[0].command === nativeTargetWaitCommand &&
+      nativeTargetSignalReport.unblockSequence[0].evidence === "docs/test-cases/native-target-signal-wait-report.json"),
+  "native target signal report must expose the bounded wait helper as the blocked target-signal step",
 );
 assert.deepEqual(
   nativeTargetSignalReport.completionBoundary,
@@ -22369,6 +22386,9 @@ const assertKnownExecutionCommand = (command: string, context: string) => {
   assert(scriptName && packageJson.scripts[scriptName], `${context} command must be a package script or git diff check: ${command}`);
 };
 const assertKnownUnblockCommand = (command: string, context: string) => {
+  if (command === nativeTargetWaitCommand) {
+    return;
+  }
   const scriptName = npmRunScriptNameAnywhere(command);
   if (scriptName) {
     assert(packageJson.scripts[scriptName], `${context} command references unknown package script: ${command}`);

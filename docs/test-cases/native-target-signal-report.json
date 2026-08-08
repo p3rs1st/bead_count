@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-08T11:30:24.855Z",
+  "generatedAt": "2026-08-08T11:45:48.044Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "ba8bb72dd188c53177223e922a85da824439de7cc314194a976ed22c94e90ac3"
+      "sha256": "accb30255a2933bae1a799cbe321f661e6d1fce7d1de664da224a3e68c7dbcb5"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "c17f45f1999a2db52a2ff40f0b2c587cea079ddfc8bf8ba0e30f111ece6fbc56"
+      "sha256": "817ac9f49b4333e4d02154b4c3ab4e581aabed557d61969d74f67a942924257e"
     }
   ],
   "passed": true,
@@ -81,9 +81,9 @@
   "unblockSequence": [
     {
       "id": "wait-for-native-target",
-      "action": "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
-      "command": "none",
-      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+      "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts",
+      "evidence": "docs/test-cases/native-target-signal-wait-report.json",
       "executableNow": false
     },
     {

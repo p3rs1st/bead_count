@@ -36,6 +36,8 @@ const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-r
 const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
 const NATIVE_TARGET_SIGNAL_MARKDOWN_ARTIFACT = "docs/test-cases/native-target-signal.md";
 const NATIVE_UNBLOCKER_REPORT_ARTIFACT = "docs/test-cases/native-unblocker-report.json";
+const NATIVE_TARGET_WAIT_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
@@ -159,9 +161,9 @@ const unblockSequence = localTargetSignalAvailable
       {
         id: "wait-for-native-target",
         action:
-          "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
-        command: "none",
-        evidence: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+          "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+        command: NATIVE_TARGET_WAIT_COMMAND,
+        evidence: "docs/test-cases/native-target-signal-wait-report.json",
         executableNow: false,
       },
       {

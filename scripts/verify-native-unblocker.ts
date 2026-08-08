@@ -19,6 +19,8 @@ const NATIVE_UNBLOCKER_REPORT_ARTIFACT = "docs/test-cases/native-unblocker-repor
 const NATIVE_TARGET_GATE_ARTIFACT = "docs/test-cases/native-target-gate.md";
 const NATIVE_READINESS_REPORT_ARTIFACT = "docs/test-cases/native-readiness-report.json";
 const NATIVE_MANUAL_HANDOFF_ARTIFACT = "docs/test-cases/native-manual-handoff.md";
+const NATIVE_TARGET_WAIT_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
@@ -239,6 +241,7 @@ const report = {
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
+        `While waiting for the target, run ${NATIVE_TARGET_WAIT_COMMAND}; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.`,
         "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so the lightweight signal report mirrors the refreshed unblocker gate.",
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Then refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,

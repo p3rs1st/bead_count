@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T11:41:11.658Z",
+  "generatedAt": "2026-08-08T11:51:34.696Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "37b269eec65d0e7d30ea751f0c8361e06a7bbb5eadef61963de7b6acae431fb3"
+      "sha256": "d602515262fb91a40672b978d61c5beb57a15386a48ec0e0f906e971545827cb"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e2500424bea2d2b5bcfe3302597875b9c869b5cdc90a97367986161d0ef2aaa4"
+      "sha256": "2c4ae2f196f4d18150348537a861fc275028d6f30d966169633765b909a7c3a4"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "87af6dc323643ea7b11e54dec11b46b22649acde24041b202c7b18d2d6753d0f"
+      "sha256": "7ddf2bb033d2d04bf0ad42f43243889c2f681fc1ad533f34723860b5a6b0eaae"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8acdabab25beb2f2b1b477a8ee336b1e4f8db78cb7d1a50a7ac1f07e9d42f952"
+      "sha256": "0561d029a0960023e6bf3472da8b5e72dfa4dbb038d913b65b25fdb49e7d6d4d"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "a02a289ebe420bc601c5b4ab7e1320ee5beaa17fc1c68b2ad94bc432967c4bc9"
+      "sha256": "9113cc92355ae4d0e0d009b5dc35607562ad947f8905590127adb4a3f0bbefc6"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -242,9 +242,9 @@
     "unblockSequence": [
       {
         "id": "wait-for-native-target",
-        "action": "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
-        "command": "none",
-        "evidence": "docs/test-cases/native-target-signal-report.json",
+        "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+        "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts",
+        "evidence": "docs/test-cases/native-target-signal-wait-report.json",
         "executableNow": false
       },
       {

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-08T11:30:24.534Z",
+  "generatedAt": "2026-08-08T11:45:47.724Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "3e9507698413ee53b009e6c97b2114623439cd13c0561e0d6353eea1c0185553"
+      "sha256": "6a22433d0c862edd1a0e068bca1a78116f5442054a745b947a6fb48ea2920f6c"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "4be47242a39faa742873814c1068ed0d2ba8ca75240b3f115190d9da920429d7"
+      "sha256": "7d681c48c36f7e5ba59cf7ee82f5e47bc28285477cf942c3cd46588a1cd4f692"
     }
   ],
   "passed": true,
@@ -103,6 +103,7 @@
   "nextActions": [
     "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",
+    "While waiting for the target, run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.",
     "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so the lightweight signal report mirrors the refreshed unblocker gate.",
     "Then refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",
     "Then refresh npm run test:native-manual-handoff and use docs/test-cases/native-manual-handoff.md Case Next Steps for the connected-device handoff table.",
