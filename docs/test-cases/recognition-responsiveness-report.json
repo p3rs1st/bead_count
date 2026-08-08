@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T03:29:30.729Z",
+  "generatedAt": "2026-08-08T03:45:44.249Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-recognition-responsiveness.ts",
-      "sha256": "00db9556db185c25e5ca287a38517a3fd0cfa9e080c155b72f64c2e669bb8ec0"
+      "sha256": "f2db3b23e79d6ae4a34f0097c8056590bcf5166d3a8e1f7d5c0618e47aee5e7c"
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "ce6da8fe66fcc4f9fb155f96432b857dacb144121429868a5e4ad166b972d3e9"
+      "sha256": "16735b245fa28adc7911e1b824a239b5b3703c6c9e5e97341c885b4a553bc833"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "docs/test-cases/core-report.json",
-      "sha256": "8d8edf70c4137df220304eff5e0f4c8cfc1ade7f0edabdc8500eb0044cbf1024"
+      "sha256": "3563773a92627b1880163c859c099371875fb3a5d58946e78b771e11fd3d73cf"
     }
   ],
   "checks": [
@@ -38,7 +38,7 @@
     {
       "id": "grid-cell-yields",
       "requirement": "Grid-cell recognition yields while sampling rows in large bead grids.",
-      "snippetCount": 2
+      "snippetCount": 5
     },
     {
       "id": "body-scan-yields",

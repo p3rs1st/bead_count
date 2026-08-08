@@ -248,10 +248,13 @@ const compactLinePositions = (positions: number[]) => {
   return lines;
 };
 
-const findGridBounds = (image: ReturnType<typeof decodeJpegPixels>): GridLineBounds | null => {
+const findGridBounds = async (image: ReturnType<typeof decodeJpegPixels>): Promise<GridLineBounds | null> => {
   const xCounts = new Array(image.width).fill(0);
   const yCounts = new Array(image.height).fill(0);
   for (let y = 0; y < image.height; y += 1) {
+    if (y > 0 && y % 40 === 0) {
+      await yieldToUI();
+    }
     for (let x = 0; x < image.width; x += 1) {
       if (isGridLine(readImagePixel(image, x, y))) {
         xCounts[x] += 1;
@@ -1436,7 +1439,7 @@ export const recognizePatternImageBase64 = async (
     }
   }
 
-  const gridBounds = findGridBounds(image);
+  const gridBounds = await findGridBounds(image);
   const chartPixels = cropToBounds(beadPixels, gridBounds);
   const recognitionPixels = chartPixels.length >= 20 ? chartPixels : beadPixels;
   const gridRecognition = await recognizeByGridCells(image, gridBounds);
