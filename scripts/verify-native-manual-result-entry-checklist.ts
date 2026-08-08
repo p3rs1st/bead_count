@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -285,6 +286,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
@@ -1310,7 +1312,7 @@ assert(
   "result entry checklist markdown must expose stale-source recapture guidance",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -1336,6 +1338,7 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(REPORT_PATH, report);
 writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(CHECKLIST_PATH, `${checklistMarkdown}\n`);
 console.log(`Native manual result-entry checklist generated: ${cases.length} cases, ${summary.captureCommandCount} capture commands.`);

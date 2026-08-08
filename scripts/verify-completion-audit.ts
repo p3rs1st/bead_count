@@ -2151,6 +2151,7 @@ const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -2160,6 +2161,7 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -2451,6 +2453,7 @@ const expectedNativeManualNextActionsAssertions = [
 ] as const;
 const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",

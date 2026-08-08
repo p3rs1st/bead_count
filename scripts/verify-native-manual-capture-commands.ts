@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -90,6 +91,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-capture-commands.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -1015,7 +1017,7 @@ const invalidCommandChecks = invalidCommandCheckInputs.map((check) => {
   };
 });
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   manualPlanReport: manualPlanReportGate,
@@ -1168,6 +1170,7 @@ const report = {
     "This verifier writes a dry-run-gated shell helper for later device execution. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
 };
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Native manual capture command script generated: ${queueReport.allCaptureCommands.length} commands in ${path.relative(

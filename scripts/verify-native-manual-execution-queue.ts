@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -133,6 +134,7 @@ const CAPTURE_COMMAND_CONFIRM_EACH = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_C
 const CAPTURE_COMMAND_CONTINUOUS = `RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -1215,7 +1217,7 @@ const checklistLines = [
 const checklistText = `${checklistLines.join("\n")}\n`;
 const candidateSkeletonText = `${JSON.stringify(candidateSkeleton, null, 2)}\n`;
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -1332,6 +1334,7 @@ for (const manualCase of caseQueue) {
 }
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(CHECKLIST_OUTPUT_PATH, checklistText);
 writeFileSync(CANDIDATE_SKELETON_OUTPUT_PATH, candidateSkeletonText);
