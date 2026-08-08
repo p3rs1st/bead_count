@@ -1326,10 +1326,14 @@ const recognizeByGridCells = async (
   }
 
   const roughCounts = new Map<string, PaletteSample & { count: number }>();
-  cellColors.forEach((color) => {
+  for (let index = 0; index < cellColors.length; index += 1) {
+    if (index > 0 && index % 1200 === 0) {
+      await yieldToUI();
+    }
+    const color = cellColors[index];
     const matched = findNearestPaletteColor(color);
     if (!matched || colorDistance(color, matched) > 95) {
-      return;
+      continue;
     }
     const key = paletteKey(matched);
     const existing = roughCounts.get(key);
@@ -1338,7 +1342,7 @@ const recognizeByGridCells = async (
     } else {
       roughCounts.set(key, { ...matched, count: 1 });
     }
-  });
+  }
   const totalCells = Array.from(roughCounts.values()).reduce((sum, item) => sum + item.count, 0);
   const topCount = Math.max(...Array.from(roughCounts.values()).map((item) => item.count), 0);
   const dynamicCandidates = Array.from(roughCounts.values())
@@ -1348,13 +1352,17 @@ const recognizeByGridCells = async (
   const candidates = dynamicCandidates.length >= 2 ? dynamicCandidates : PALETTE_SAMPLES;
   const counts = new Map<string, PaletteSample & { count: number }>();
 
-  cellColors.forEach((color) => {
+  for (let index = 0; index < cellColors.length; index += 1) {
+    if (index > 0 && index % 1200 === 0) {
+      await yieldToUI();
+    }
+    const color = cellColors[index];
     let matched = findNearestPaletteColor(color, candidates);
     if (!matched || colorDistance(color, matched) > 95) {
       matched = findNearestPaletteColor(color);
     }
     if (!matched || colorDistance(color, matched) > 95) {
-      return;
+      continue;
     }
     const key = paletteKey(matched);
     const existing = counts.get(key);
@@ -1363,7 +1371,7 @@ const recognizeByGridCells = async (
     } else {
       counts.set(key, { ...matched, count: 1 });
     }
-  });
+  }
 
   return {
     beads: Array.from(counts.values())

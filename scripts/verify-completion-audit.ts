@@ -1422,8 +1422,8 @@ const expectedRecognitionResponsivenessMatrix = {
     snippetCount: 3,
   },
   "grid-cell-yields": {
-    requirement: "Grid-cell recognition yields while sampling rows in large bead grids.",
-    snippetCount: 5,
+    requirement: "Grid-cell recognition yields while sampling rows and matching many cell colors in large bead grids.",
+    snippetCount: 7,
   },
   "body-scan-yields": {
     requirement: "Fallback body-pixel scanning and post-scan crop filtering yield while traversing high-resolution image bodies.",

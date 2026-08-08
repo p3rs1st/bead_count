@@ -61,13 +61,15 @@ const checks: ResponsivenessCheck[] = [
   },
   {
     id: "grid-cell-yields",
-    requirement: "Grid-cell recognition yields while sampling rows in large bead grids.",
+    requirement: "Grid-cell recognition yields while sampling rows and matching many cell colors in large bead grids.",
     snippets: [
       "const findGridBounds = async (image: ReturnType<typeof decodeJpegPixels>): Promise<GridLineBounds | null> =>",
       "if (y > 0 && y % 40 === 0) {\n      await yieldToUI();\n    }",
       "const gridBounds = await findGridBounds(image);",
       "const recognizeByGridCells = async (",
       "if (row > 0 && row % 8 === 0) {\n      await yieldToUI();\n    }",
+      "for (let index = 0; index < cellColors.length; index += 1) {",
+      "if (index > 0 && index % 1200 === 0) {\n      await yieldToUI();\n    }",
     ],
   },
   {
