@@ -5563,6 +5563,25 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     preflightCommand: string;
     recommendedConnectedDeviceSequence: string[];
     guardedAllInOneCommand: string;
+    finalizationHandoff: {
+      candidatePath: string;
+      candidatePathPlaceholder: string;
+      candidateInitializationCommand: string;
+      candidateReadinessCommand: string;
+      candidateApplyCommand: string;
+      finalizeSessionCommand: string;
+      allInOneSessionCommand: string;
+      preFinalizeChecklist: string[];
+      guardrails: {
+        candidateMustExist: boolean;
+        candidateMustBeSeparateFromLiveResults: boolean;
+        candidateMustNotBePlaceholder: boolean;
+        initializationDoesNotCreateCompletionEvidence: boolean;
+        readinessRequiredBeforeApply: boolean;
+        applyRequiredBeforeCompletionAudit: boolean;
+        completionEvidenceRequiresZeroBlockerAudit: boolean;
+      };
+    };
     resultEntryChecklist: {
       command: string;
       markdown: string;
@@ -7873,6 +7892,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
         report: string;
         purpose: string;
       };
+      finalizationHandoff: NativeManualRecommendedSession["finalizationHandoff"];
       resultEntryCompletionBoundary: CompletionBoundary;
       finalizationCommands: string[];
     },
@@ -19520,6 +19540,11 @@ assert.deepEqual(
   "native manual next-actions finalization phase must expose the same candidate initialization entrypoint",
 );
 assert.deepEqual(
+  nextActionFinalizePhase.finalizationHandoff,
+  nativeManualNextActionsReport.recommendedSession.finalizationHandoff,
+  "native manual next-actions finalization phase must expose the same finalization handoff guidance",
+);
+assert.deepEqual(
   nextActionFinalizePhase.candidateInitialization,
   {
     command: nativeManualResultEntryChecklistReport.candidateFlow.initializationCommand,
@@ -19529,6 +19554,42 @@ assert.deepEqual(
       "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply.",
   },
   "native manual next-actions candidate initialization must mirror the result-entry candidate flow",
+);
+const nativeManualFinalizationHandoff = nativeManualNextActionsReport.recommendedSession.finalizationHandoff;
+assert.deepEqual(
+  nativeManualFinalizationHandoff,
+  {
+    candidatePath: nativeManualResultEntryChecklistReport.candidateFlow.suggestedCandidateFile,
+    candidatePathPlaceholder: "/absolute/path/to/completed-manual-native-results.json",
+    candidateInitializationCommand: nativeManualResultEntryChecklistReport.candidateFlow.initializationCommand,
+    candidateReadinessCommand: nativeManualResultEntryChecklistReport.candidateFlow.readinessCommand,
+    candidateApplyCommand: nativeManualResultEntryChecklistReport.candidateFlow.applyCommand,
+    finalizeSessionCommand:
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    allInOneSessionCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    preFinalizeChecklist: nativeManualFinalizationHandoff.preFinalizeChecklist,
+    guardrails: {
+      candidateMustExist: true,
+      candidateMustBeSeparateFromLiveResults: true,
+      candidateMustNotBePlaceholder: true,
+      initializationDoesNotCreateCompletionEvidence: true,
+      readinessRequiredBeforeApply: true,
+      applyRequiredBeforeCompletionAudit: true,
+      completionEvidenceRequiresZeroBlockerAudit: true,
+    },
+  },
+  "native manual finalization handoff must mirror result-entry candidate flow and guarded session commands",
+);
+assert(
+  nativeManualFinalizationHandoff.preFinalizeChecklist.length >= 5 &&
+    nativeManualFinalizationHandoff.preFinalizeChecklist.some((item) =>
+      item.includes(nativeManualFinalizationHandoff.candidatePath),
+    ) &&
+    nativeManualFinalizationHandoff.preFinalizeChecklist.some((item) => item.includes("MANUAL_NATIVE_RESULTS_PATH")) &&
+    nativeManualFinalizationHandoff.preFinalizeChecklist.some((item) => item.includes("zero-blocker completion audit")) &&
+    nativeManualFinalizationHandoff.finalizeSessionCommand.includes(nativeManualFinalizationHandoff.candidatePathPlaceholder) &&
+    nativeManualFinalizationHandoff.allInOneSessionCommand.includes(nativeManualFinalizationHandoff.candidatePathPlaceholder),
+  "native manual finalization handoff must expose candidate path, env var replacement, placeholder guard, and zero-blocker audit boundary",
 );
 assert.deepEqual(
   nextActionFinalizePhase.resultEntryCompletionBoundary,
@@ -23774,6 +23835,7 @@ type NativeManualFinalizationSequenceAudit = {
   liveResultPath: string;
   recommendedSessionPreflightCommand: string;
   guardedAllInOneCommand: string;
+  finalizationHandoff: NativeManualRecommendedSession["finalizationHandoff"];
   steps: NativeManualFinalizationSequenceStep[];
 };
 
@@ -26878,6 +26940,7 @@ const nativeManualFinalizationSequenceAudit: NativeManualFinalizationSequenceAud
   liveResultPath: "docs/test-cases/manual-native-results.json",
   recommendedSessionPreflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
   guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+  finalizationHandoff: nativeManualFinalizationHandoff,
   steps: nativeManualFinalizationSequenceSteps,
 };
 const exitCriterionCoverageFromPlan = (plan: ExitCriterionUnblockPlan): DeliverableExitCriterionCoverage => ({
@@ -27191,6 +27254,26 @@ assert.equal(
   nativeManualFinalizationSequenceAudit.guardedAllInOneCommand,
   nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
   "native manual finalization sequence guarded all-in-one command must mirror next-actions recommended session",
+);
+assert.deepEqual(
+  nativeManualFinalizationSequenceAudit.finalizationHandoff,
+  nativeManualFinalizationHandoff,
+  "native manual finalization sequence handoff must mirror next-actions finalization handoff",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePath,
+  nativeManualFinalizationSequenceAudit.candidatePath,
+  "native manual finalization sequence handoff candidate path must mirror the sequence candidate path",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.finalizationHandoff.allInOneSessionCommand,
+  nativeManualFinalizationSequenceAudit.guardedAllInOneCommand,
+  "native manual finalization sequence handoff all-in-one command must mirror guarded session command",
+);
+assert(
+  nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence &&
+    nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit,
+  "native manual finalization sequence handoff must keep candidate init out of completion evidence and require zero-blocker audit",
 );
 for (const [index, step] of nativeManualFinalizationSequenceAudit.steps.entries()) {
   const plan = exitCriteriaUnblockPlanSummary.plans[index];
@@ -29581,6 +29664,21 @@ const completionAuditMarkdown = [
   `- Live result path: \`${nativeManualFinalizationSequenceAudit.liveResultPath}\``,
   `- Recommended preflight: \`${nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand}\``,
   `- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``,
+  `- Finalization candidate placeholder: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePathPlaceholder}\``,
+  `- Finalization candidate init: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateInitializationCommand}\``,
+  `- Finalization candidate readiness: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateReadinessCommand}\``,
+  `- Finalization candidate apply: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateApplyCommand}\``,
+  `- Finalization session command: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.finalizeSessionCommand}\``,
+  "- Pre-finalize checklist:",
+  ...nativeManualFinalizationSequenceAudit.finalizationHandoff.preFinalizeChecklist.map((item) => `  - ${item}`),
+  "- Finalization guardrails:",
+  `  - Candidate must exist: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustExist}`,
+  `  - Candidate separate from live results: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults}`,
+  `  - Candidate must not be placeholder: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustNotBePlaceholder}`,
+  `  - Candidate init is completion evidence: ${!nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence}`,
+  `  - Readiness required before apply: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.readinessRequiredBeforeApply}`,
+  `  - Apply required before completion audit: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit}`,
+  `  - Completion evidence requires zero-blocker audit: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit}`,
   "- Ordered finalization steps:",
   ...nativeManualFinalizationSequenceAudit.steps.flatMap((step) => [
     `  - ${step.order}. ${step.id}: ${step.status}`,
@@ -30378,7 +30476,31 @@ assert(
     completionAuditMarkdown.includes(
       `- Recommended preflight: \`${nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand}\``,
     ) &&
-    completionAuditMarkdown.includes(`- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``),
+    completionAuditMarkdown.includes(`- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``) &&
+    completionAuditMarkdown.includes(
+      `- Finalization candidate placeholder: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePathPlaceholder}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Finalization candidate init: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateInitializationCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Finalization candidate readiness: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateReadinessCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Finalization candidate apply: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateApplyCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Finalization session command: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.finalizeSessionCommand}\``,
+    ) &&
+    nativeManualFinalizationSequenceAudit.finalizationHandoff.preFinalizeChecklist.every((item) =>
+      completionAuditMarkdown.includes(`  - ${item}`),
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Candidate init is completion evidence: ${!nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence requires zero-blocker audit: ${nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit}`,
+    ),
   "completion audit markdown summary must expose native/manual finalization sequence counts and boundary paths",
 );
 assert(

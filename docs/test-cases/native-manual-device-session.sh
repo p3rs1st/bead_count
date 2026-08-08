@@ -276,6 +276,29 @@ print_plan() {
   echo "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
   echo
+  echo "Finalization handoff:"
+  echo '  Completed candidate path: docs/test-cases/manual-native-results.completed-candidate.json'
+  echo '  Candidate path placeholder: /absolute/path/to/completed-manual-native-results.json'
+  echo '  Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init'
+  echo '  Candidate readiness command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness'
+  echo '  Candidate apply command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'
+  echo '  Finalize session command: NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh'
+  echo '  All-in-one session command: NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh'
+  echo "  Pre-finalize checklist:"
+  echo '    - Run the result-entry checklist while reviewing every native/manual case.'
+  echo '    - Create docs/test-cases/manual-native-results.completed-candidate.json only with the candidate initialization command after all capture artifacts and canonical notes exist.'
+  echo '    - Replace every TODO in the completed candidate with observed real-device or stable-simulator results.'
+  echo '    - Set MANUAL_NATIVE_RESULTS_PATH to the completed candidate path before running session finalization.'
+  echo '    - Run readiness and apply before relying on the completion audit.'
+  echo '    - Treat the final zero-blocker completion audit as the only completion evidence.'
+  echo '  Candidate must exist: true'
+  echo '  Candidate separate from live results: true'
+  echo '  Candidate must not be placeholder: true'
+  echo '  Initialization is completion evidence: false'
+  echo '  Readiness required before apply: true'
+  echo '  Apply required before completion audit: true'
+  echo '  Completion evidence requires zero-blocker audit: true'
+  echo
   echo "Result-entry checklist: npm run test:native-manual-result-entry-checklist"
   echo "Result-entry checklist markdown: docs/test-cases/native-manual-result-entry-checklist.md"
   echo "Result-entry checklist report: docs/test-cases/native-manual-result-entry-checklist-report.json"

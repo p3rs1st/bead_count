@@ -85,6 +85,26 @@ type NextActionsReport = {
   };
   recommendedSession: {
     preflightCommand: string;
+    guardedAllInOneCommand: string;
+    finalizationHandoff: {
+      candidatePath: string;
+      candidatePathPlaceholder: string;
+      candidateInitializationCommand: string;
+      candidateReadinessCommand: string;
+      candidateApplyCommand: string;
+      finalizeSessionCommand: string;
+      allInOneSessionCommand: string;
+      preFinalizeChecklist: string[];
+      guardrails: {
+        candidateMustExist: boolean;
+        candidateMustBeSeparateFromLiveResults: boolean;
+        candidateMustNotBePlaceholder: boolean;
+        initializationDoesNotCreateCompletionEvidence: boolean;
+        readinessRequiredBeforeApply: boolean;
+        applyRequiredBeforeCompletionAudit: boolean;
+        completionEvidenceRequiresZeroBlockerAudit: boolean;
+      };
+    };
     nextRecommendedCapture: {
       caseId: string;
       captureLabel: string;
@@ -669,6 +689,38 @@ assert.deepEqual(
   nextRecommendedCapture,
   "session script next recommended capture must mirror the next-actions recommended session summary",
 );
+const finalizationHandoff = nextActionsReport.recommendedSession.finalizationHandoff;
+assert.deepEqual(
+  finalizationHandoff,
+  {
+    candidatePath: candidateInitialization.candidate,
+    candidatePathPlaceholder: "/absolute/path/to/completed-manual-native-results.json",
+    candidateInitializationCommand: candidateInitialization.command,
+    candidateReadinessCommand: candidateReadiness.command,
+    candidateApplyCommand: candidateApply.command,
+    finalizeSessionCommand:
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    allInOneSessionCommand: nextActionsReport.recommendedSession.guardedAllInOneCommand,
+    preFinalizeChecklist: finalizationHandoff.preFinalizeChecklist,
+    guardrails: {
+      candidateMustExist: true,
+      candidateMustBeSeparateFromLiveResults: true,
+      candidateMustNotBePlaceholder: true,
+      initializationDoesNotCreateCompletionEvidence: true,
+      readinessRequiredBeforeApply: true,
+      applyRequiredBeforeCompletionAudit: true,
+      completionEvidenceRequiresZeroBlockerAudit: true,
+    },
+  },
+  "session script finalization handoff must mirror next-actions candidate flow and guarded session command",
+);
+assert(
+  finalizationHandoff.preFinalizeChecklist.length >= 5 &&
+    finalizationHandoff.preFinalizeChecklist.some((item) => item.includes(finalizationHandoff.candidatePath)) &&
+    finalizationHandoff.preFinalizeChecklist.some((item) => item.includes("MANUAL_NATIVE_RESULTS_PATH")) &&
+    finalizationHandoff.preFinalizeChecklist.some((item) => item.includes("zero-blocker completion audit")),
+  "session script finalization handoff checklist must include candidate, env var, and completion audit guidance",
+);
 const notesCompletionGuardrailByCaseId = new Map(
   resultEntryChecklistReport.cases.map((manualCase) => [manualCase.id, manualCase.notesCompletionGuardrail]),
 );
@@ -1074,6 +1126,24 @@ const sessionLines = [
   "  echo \"  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo",
+  "  echo \"Finalization handoff:\"",
+  `  echo ${shellQuote(`  Completed candidate path: ${finalizationHandoff.candidatePath}`)}`,
+  `  echo ${shellQuote(`  Candidate path placeholder: ${finalizationHandoff.candidatePathPlaceholder}`)}`,
+  `  echo ${shellQuote(`  Candidate initialization command: ${finalizationHandoff.candidateInitializationCommand}`)}`,
+  `  echo ${shellQuote(`  Candidate readiness command: ${finalizationHandoff.candidateReadinessCommand}`)}`,
+  `  echo ${shellQuote(`  Candidate apply command: ${finalizationHandoff.candidateApplyCommand}`)}`,
+  `  echo ${shellQuote(`  Finalize session command: ${finalizationHandoff.finalizeSessionCommand}`)}`,
+  `  echo ${shellQuote(`  All-in-one session command: ${finalizationHandoff.allInOneSessionCommand}`)}`,
+  "  echo \"  Pre-finalize checklist:\"",
+  ...finalizationHandoff.preFinalizeChecklist.map((item) => `  echo ${shellQuote(`    - ${item}`)}`),
+  `  echo ${shellQuote(`  Candidate must exist: ${String(finalizationHandoff.guardrails.candidateMustExist)}`)}`,
+  `  echo ${shellQuote(`  Candidate separate from live results: ${String(finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults)}`)}`,
+  `  echo ${shellQuote(`  Candidate must not be placeholder: ${String(finalizationHandoff.guardrails.candidateMustNotBePlaceholder)}`)}`,
+  `  echo ${shellQuote(`  Initialization is completion evidence: ${String(!finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence)}`)}`,
+  `  echo ${shellQuote(`  Readiness required before apply: ${String(finalizationHandoff.guardrails.readinessRequiredBeforeApply)}`)}`,
+  `  echo ${shellQuote(`  Apply required before completion audit: ${String(finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit)}`)}`,
+  `  echo ${shellQuote(`  Completion evidence requires zero-blocker audit: ${String(finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit)}`)}`,
+  "  echo",
   `  echo "Result-entry checklist: ${resultEntryChecklist.command}"`,
   `  echo "Result-entry checklist markdown: ${resultEntryChecklist.markdown}"`,
   `  echo "Result-entry checklist report: ${resultEntryChecklist.report}"`,
@@ -1279,6 +1349,30 @@ assert(
     dryRun.stdout.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
+    dryRun.stdout.includes("Finalization handoff:") &&
+    dryRun.stdout.includes(`  Completed candidate path: ${finalizationHandoff.candidatePath}`) &&
+    dryRun.stdout.includes(`  Candidate path placeholder: ${finalizationHandoff.candidatePathPlaceholder}`) &&
+    dryRun.stdout.includes(`  Candidate initialization command: ${finalizationHandoff.candidateInitializationCommand}`) &&
+    dryRun.stdout.includes(`  Candidate readiness command: ${finalizationHandoff.candidateReadinessCommand}`) &&
+    dryRun.stdout.includes(`  Candidate apply command: ${finalizationHandoff.candidateApplyCommand}`) &&
+    dryRun.stdout.includes(`  Finalize session command: ${finalizationHandoff.finalizeSessionCommand}`) &&
+    dryRun.stdout.includes(`  All-in-one session command: ${finalizationHandoff.allInOneSessionCommand}`) &&
+    finalizationHandoff.preFinalizeChecklist.every((item) => dryRun.stdout.includes(`    - ${item}`)) &&
+    dryRun.stdout.includes(`  Candidate must exist: ${String(finalizationHandoff.guardrails.candidateMustExist)}`) &&
+    dryRun.stdout.includes(
+      `  Candidate separate from live results: ${String(finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults)}`,
+    ) &&
+    dryRun.stdout.includes(`  Candidate must not be placeholder: ${String(finalizationHandoff.guardrails.candidateMustNotBePlaceholder)}`) &&
+    dryRun.stdout.includes(
+      `  Initialization is completion evidence: ${String(!finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence)}`,
+    ) &&
+    dryRun.stdout.includes(`  Readiness required before apply: ${String(finalizationHandoff.guardrails.readinessRequiredBeforeApply)}`) &&
+    dryRun.stdout.includes(
+      `  Apply required before completion audit: ${String(finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit)}`,
+    ) &&
+    dryRun.stdout.includes(
+      `  Completion evidence requires zero-blocker audit: ${String(finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit)}`,
+    ) &&
     dryRun.stdout.includes(`Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`) &&
     dryRun.stdout.includes(`App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}`) &&
     dryRun.stdout.includes(

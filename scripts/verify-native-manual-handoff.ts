@@ -156,6 +156,25 @@ type RecommendedSession = {
   }>;
   recommendedConnectedDeviceSequence: string[];
   guardedAllInOneCommand: string;
+  finalizationHandoff: {
+    candidatePath: string;
+    candidatePathPlaceholder: string;
+    candidateInitializationCommand: string;
+    candidateReadinessCommand: string;
+    candidateApplyCommand: string;
+    finalizeSessionCommand: string;
+    allInOneSessionCommand: string;
+    preFinalizeChecklist: string[];
+    guardrails: {
+      candidateMustExist: boolean;
+      candidateMustBeSeparateFromLiveResults: boolean;
+      candidateMustNotBePlaceholder: boolean;
+      initializationDoesNotCreateCompletionEvidence: boolean;
+      readinessRequiredBeforeApply: boolean;
+      applyRequiredBeforeCompletionAudit: boolean;
+      completionEvidenceRequiresZeroBlockerAudit: boolean;
+    };
+  };
   dryRunCommands: string[];
   preflightCommand: string;
   captureFilterConsistency: {
@@ -1199,6 +1218,46 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
   ],
   "native manual handoff must consume the two-step session preflight and candidate initialization sequence from next-actions",
+);
+assert.deepEqual(
+  nextActionsReport.recommendedSession.finalizationHandoff,
+  {
+    candidatePath: "docs/test-cases/manual-native-results.completed-candidate.json",
+    candidatePathPlaceholder: "/absolute/path/to/completed-manual-native-results.json",
+    candidateInitializationCommand:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    candidateReadinessCommand:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    candidateApplyCommand:
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    finalizeSessionCommand:
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    allInOneSessionCommand: nextActionsReport.recommendedSession.guardedAllInOneCommand,
+    preFinalizeChecklist: nextActionsReport.recommendedSession.finalizationHandoff.preFinalizeChecklist,
+    guardrails: {
+      candidateMustExist: true,
+      candidateMustBeSeparateFromLiveResults: true,
+      candidateMustNotBePlaceholder: true,
+      initializationDoesNotCreateCompletionEvidence: true,
+      readinessRequiredBeforeApply: true,
+      applyRequiredBeforeCompletionAudit: true,
+      completionEvidenceRequiresZeroBlockerAudit: true,
+    },
+  },
+  "native manual handoff must consume structured finalization handoff guidance from next-actions",
+);
+assert(
+  nextActionsReport.recommendedSession.finalizationHandoff.preFinalizeChecklist.length >= 5 &&
+    nextActionsReport.recommendedSession.finalizationHandoff.preFinalizeChecklist.some((item) =>
+      item.includes("docs/test-cases/manual-native-results.completed-candidate.json"),
+    ) &&
+    nextActionsReport.recommendedSession.finalizationHandoff.preFinalizeChecklist.some((item) =>
+      item.includes("MANUAL_NATIVE_RESULTS_PATH"),
+    ) &&
+    nextActionsReport.recommendedSession.finalizationHandoff.preFinalizeChecklist.some((item) =>
+      item.includes("zero-blocker completion audit"),
+    ),
+  "native manual handoff finalization handoff must cover candidate file, MANUAL_NATIVE_RESULTS_PATH, and completion audit",
 );
 assert(
   /before prepare as a local\/session gate/.test(nextActionsReport.recommendedSession.limitation) &&

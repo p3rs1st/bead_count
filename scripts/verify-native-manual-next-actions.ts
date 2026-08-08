@@ -229,6 +229,26 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type FinalizationHandoff = {
+  candidatePath: string;
+  candidatePathPlaceholder: string;
+  candidateInitializationCommand: string;
+  candidateReadinessCommand: string;
+  candidateApplyCommand: string;
+  finalizeSessionCommand: string;
+  allInOneSessionCommand: string;
+  preFinalizeChecklist: string[];
+  guardrails: {
+    candidateMustExist: boolean;
+    candidateMustBeSeparateFromLiveResults: boolean;
+    candidateMustNotBePlaceholder: boolean;
+    initializationDoesNotCreateCompletionEvidence: boolean;
+    readinessRequiredBeforeApply: boolean;
+    applyRequiredBeforeCompletionAudit: boolean;
+    completionEvidenceRequiresZeroBlockerAudit: boolean;
+  };
+};
+
 type ManualPlanReport = {
   appSourceFingerprint: {
     algorithm: "sha256";
@@ -322,6 +342,7 @@ const candidateApply = {
   report: "docs/test-cases/native-manual-result-apply-report.json",
   purpose: "Apply the readiness-accepted completed candidate to the live manual-native-results.json file.",
 } as const;
+const candidatePathPlaceholder = "/absolute/path/to/completed-manual-native-results.json";
 const requiredCaseIds = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -381,7 +402,7 @@ const sessionCommands = [
     phase: "finalize",
     command:
       `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 ` +
-      `MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash ${sessionHelperFile}`,
+      `MANUAL_NATIVE_RESULTS_PATH=${candidatePathPlaceholder} bash ${sessionHelperFile}`,
     requiresConnectedDevice: false,
     purpose: "Validate and apply a completed native/manual result candidate after real device execution.",
   },
@@ -389,7 +410,7 @@ const sessionCommands = [
     phase: "all",
     command:
       `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 ` +
-      `MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash ${sessionHelperFile}`,
+      `MANUAL_NATIVE_RESULTS_PATH=${candidatePathPlaceholder} bash ${sessionHelperFile}`,
     requiresConnectedDevice: true,
     purpose: "Run prepare, interactive capture, and guarded finalization in one connected-device session.",
   },
@@ -903,6 +924,64 @@ assert(
   ),
   "shortcut-excluded capture cases must expose one invalid artifact reason for every invalid artifact",
 );
+const finalizationHandoff: FinalizationHandoff = {
+  candidatePath: candidateInitialization.candidate,
+  candidatePathPlaceholder,
+  candidateInitializationCommand: candidateInitialization.command,
+  candidateReadinessCommand: candidateReadiness.command,
+  candidateApplyCommand: candidateApply.command,
+  finalizeSessionCommand: sessionCommands[4].command,
+  allInOneSessionCommand: sessionCommands[5].command,
+  preFinalizeChecklist: [
+    "Run the result-entry checklist while reviewing every native/manual case.",
+    `Create ${candidateInitialization.candidate} only with the candidate initialization command after all capture artifacts and canonical notes exist.`,
+    "Replace every TODO in the completed candidate with observed real-device or stable-simulator results.",
+    "Set MANUAL_NATIVE_RESULTS_PATH to the completed candidate path before running session finalization.",
+    "Run readiness and apply before relying on the completion audit.",
+    "Treat the final zero-blocker completion audit as the only completion evidence.",
+  ],
+  guardrails: {
+    candidateMustExist: true,
+    candidateMustBeSeparateFromLiveResults: true,
+    candidateMustNotBePlaceholder: true,
+    initializationDoesNotCreateCompletionEvidence: true,
+    readinessRequiredBeforeApply: true,
+    applyRequiredBeforeCompletionAudit: true,
+    completionEvidenceRequiresZeroBlockerAudit: true,
+  },
+};
+assert.equal(
+  finalizationHandoff.candidatePath,
+  cleanStateReport.defaultCandidate.path,
+  "finalization handoff candidate path must mirror clean-state default candidate",
+);
+assert.equal(
+  finalizationHandoff.candidateInitializationCommand,
+  candidateInitialization.command,
+  "finalization handoff must expose the candidate initialization command",
+);
+assert.equal(
+  finalizationHandoff.candidateReadinessCommand,
+  candidateReadiness.command,
+  "finalization handoff must expose the candidate readiness command",
+);
+assert.equal(
+  finalizationHandoff.candidateApplyCommand,
+  candidateApply.command,
+  "finalization handoff must expose the candidate apply command",
+);
+assert(
+  finalizationHandoff.finalizeSessionCommand.includes(finalizationHandoff.candidatePathPlaceholder) &&
+    finalizationHandoff.allInOneSessionCommand.includes(finalizationHandoff.candidatePathPlaceholder),
+  "finalization handoff session commands must keep the candidate path placeholder visible",
+);
+assert(
+  finalizationHandoff.preFinalizeChecklist.every((item) => item.length > 0) &&
+    finalizationHandoff.preFinalizeChecklist.some((item) => item.includes(candidateInitialization.candidate)) &&
+    finalizationHandoff.preFinalizeChecklist.some((item) => item.includes("MANUAL_NATIVE_RESULTS_PATH")) &&
+    finalizationHandoff.preFinalizeChecklist.some((item) => item.includes("zero-blocker completion audit")),
+  "finalization handoff checklist must cover candidate creation, MANUAL_NATIVE_RESULTS_PATH, and completion audit",
+);
 
 const recommendedSequence = [
   {
@@ -943,6 +1022,7 @@ const recommendedSequence = [
     candidateInitialization,
     candidateReadiness,
     candidateApply,
+    finalizationHandoff,
     resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
     finalizationCommands: queueReport.finalizationCommands,
   },
@@ -1018,6 +1098,7 @@ const recommendedSession = {
     sessionCommands[4].command,
   ],
   guardedAllInOneCommand: sessionCommands[5].command,
+  finalizationHandoff,
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",
   captureFilterConsistency,

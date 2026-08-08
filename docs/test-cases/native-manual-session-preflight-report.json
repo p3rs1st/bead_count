@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T12:26:56.252Z",
+  "generatedAt": "2026-08-08T12:38:57.169Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -19,43 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "7fa896993e2ffad67679a267f15c21c59817f3ef9bc10e01cc45a2982b0a30c0"
+      "sha256": "a5146a5250cea993a09246d7a3e42baefe26b819ce91d8ba77fbbb9fe638e7fe"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "6ac7d8a4badfa679ea27f36f7225e1a942d31fc40cfe758cec7fec9e8cee08cd"
+      "sha256": "c1635c98500271d5eb4545c3ab783ab5edcda5bab03fd3be6693527eb32c633f"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "2ce62f52927c2db274d68e0e936aee0cf68ed21687ae49471eda7faea0f2a5c6"
+      "sha256": "2dc35e63f68aef72b59e223954c0213a2a618a6b4ab7429315c8168bcf1810ae"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "1df0968290b920e1154297287458e60485029c48ec27ac31c71f067a473d1989"
+      "sha256": "5fc8c3867a581fb9ca50ebbd886c69308220058de73b0e124e41724475839d1a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "224a0eb153cbc93b7e344e45aedfda9c58939e8d9923cedd91a18e363b03dfb6"
+      "sha256": "f2283b0cb07a1428934a57a87c82444f4dcec2f3079f361ab303b070d3c87f4d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "10e7dc524e87ee623270a87a521a155d3d30bbbfbd19e9e95865aac0dffd1aa5"
+      "sha256": "98428f6fd5b5da55c1267ad02429d2d088c124e47a400b426c2ded4b27e86542"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "7051de8f3a8f0c0279eaa848e47953cbfcc02be57b6af1a338b7fdc19504f0c9"
+      "sha256": "3801b72f21e8696c5b031b44700dcaaca1d7affb086448600294a9ef3fdcee22"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "a49680d2fc79890559ca6363698a4d4717aeb2cc7c14286abde55a068d60b026"
+      "sha256": "91a23e2a7aa96abd79893a01f7ca215010ad439a78ddfc230034e47aa9fa88f2"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c341aebcbdd135e58eafbd77a4d92fa764683006724ab574166f27524180f76f"
+      "sha256": "6baadab4710494b6464e2efa9476c45349e8906f42745852a691e8ec9f5d4ec6"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "a402cdbfd8e110f91715b11b7c1ef4fe38d5cc7f69217a2d407183384237a4b9"
+      "sha256": "ff03424467858ce6448cfa2707c3791b9e66d63bd51cc1586c0d11e0e1370e07"
     }
   ],
   "passed": true,
@@ -248,6 +248,32 @@
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
     ],
     "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "finalizationHandoff": {
+      "candidatePath": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "candidatePathPlaceholder": "/absolute/path/to/completed-manual-native-results.json",
+      "candidateInitializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "finalizeSessionCommand": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "allInOneSessionCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "preFinalizeChecklist": [
+        "Run the result-entry checklist while reviewing every native/manual case.",
+        "Create docs/test-cases/manual-native-results.completed-candidate.json only with the candidate initialization command after all capture artifacts and canonical notes exist.",
+        "Replace every TODO in the completed candidate with observed real-device or stable-simulator results.",
+        "Set MANUAL_NATIVE_RESULTS_PATH to the completed candidate path before running session finalization.",
+        "Run readiness and apply before relying on the completion audit.",
+        "Treat the final zero-blocker completion audit as the only completion evidence."
+      ],
+      "guardrails": {
+        "candidateMustExist": true,
+        "candidateMustBeSeparateFromLiveResults": true,
+        "candidateMustNotBePlaceholder": true,
+        "initializationDoesNotCreateCompletionEvidence": true,
+        "readinessRequiredBeforeApply": true,
+        "applyRequiredBeforeCompletionAudit": true,
+        "completionEvidenceRequiresZeroBlockerAudit": true
+      }
+    },
     "dryRunCommands": [
       "npm run test:native-manual-session-script",
       "bash docs/test-cases/native-manual-device-session.sh"
@@ -757,8 +783,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "6ac7d8a4badfa679ea27f36f7225e1a942d31fc40cfe758cec7fec9e8cee08cd",
-      "lineCount": 596,
+      "sha256": "c1635c98500271d5eb4545c3ab783ab5edcda5bab03fd3be6693527eb32c633f",
+      "lineCount": 619,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",

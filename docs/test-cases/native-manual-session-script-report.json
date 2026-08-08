@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T12:20:55.630Z",
+  "generatedAt": "2026-08-08T12:38:52.728Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "7bfdf91a660847c2ab4b869e2f105baf66d85010229aec233e78dde751d3d1bb"
+      "sha256": "f43d4d87f14bf0f88c91439825bd71b3ead4d93ef10132eb258e9397eab55980"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "7fa896993e2ffad67679a267f15c21c59817f3ef9bc10e01cc45a2982b0a30c0"
+      "sha256": "a5146a5250cea993a09246d7a3e42baefe26b819ce91d8ba77fbbb9fe638e7fe"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "1df0968290b920e1154297287458e60485029c48ec27ac31c71f067a473d1989"
+      "sha256": "5fc8c3867a581fb9ca50ebbd886c69308220058de73b0e124e41724475839d1a"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "224a0eb153cbc93b7e344e45aedfda9c58939e8d9923cedd91a18e363b03dfb6"
+      "sha256": "f2283b0cb07a1428934a57a87c82444f4dcec2f3079f361ab303b070d3c87f4d"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "47eae63f54aefa5f8e7f44eeac92d8b17e6a47309b6882bc4d0e512e8284f2f2"
+      "sha256": "a871dc506a7ec52e68712839bb7a2ee768a3005793f9cbe0202b105798fc3f12"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "6ac7d8a4badfa679ea27f36f7225e1a942d31fc40cfe758cec7fec9e8cee08cd",
-    "lineCount": 596,
+    "sha256": "c1635c98500271d5eb4545c3ab783ab5edcda5bab03fd3be6693527eb32c633f",
+    "lineCount": 619,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -626,6 +626,28 @@
     "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "Finalization handoff:",
+    "  Completed candidate path: docs/test-cases/manual-native-results.completed-candidate.json",
+    "  Candidate path placeholder: /absolute/path/to/completed-manual-native-results.json",
+    "  Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "  Candidate readiness command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "  Candidate apply command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    "  Finalize session command: NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "  All-in-one session command: NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "  Pre-finalize checklist:",
+    "    - Run the result-entry checklist while reviewing every native/manual case.",
+    "    - Create docs/test-cases/manual-native-results.completed-candidate.json only with the candidate initialization command after all capture artifacts and canonical notes exist.",
+    "    - Replace every TODO in the completed candidate with observed real-device or stable-simulator results.",
+    "    - Set MANUAL_NATIVE_RESULTS_PATH to the completed candidate path before running session finalization.",
+    "    - Run readiness and apply before relying on the completion audit.",
+    "    - Treat the final zero-blocker completion audit as the only completion evidence.",
+    "  Candidate must exist: true",
+    "  Candidate separate from live results: true",
+    "  Candidate must not be placeholder: true",
+    "  Initialization is completion evidence: false",
+    "  Readiness required before apply: true",
+    "  Apply required before completion audit: true",
+    "  Completion evidence requires zero-blocker audit: true",
     "Result-entry checklist: npm run test:native-manual-result-entry-checklist",
     "Result-entry checklist markdown: docs/test-cases/native-manual-result-entry-checklist.md",
     "Result-entry checklist report: docs/test-cases/native-manual-result-entry-checklist-report.json",
