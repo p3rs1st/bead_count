@@ -256,6 +256,12 @@ const codeMatchesSearch = (code: string, search: string, normalize: (value: stri
 const describeDeltaImpact = (deltas: BeadDelta[]) =>
   `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
 
+const getPatternRollbackDeltas = (pattern: Pattern) =>
+  pattern.deductedDeltas?.length ? pattern.deductedDeltas : pattern.beads.map((bead) => ({ ...bead, delta: bead.count }));
+
+const formatRollbackImpactText = (deltas: BeadDelta[]) =>
+  `预计恢复 ${describeDeltaImpact(deltas)}`;
+
 const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
   if (!deltas.length) {
     return '没有记录扣减明细';
@@ -2339,7 +2345,7 @@ function AppContent() {
       const patternCardStockText = cardSummary.shortageCount
         ? `缺 ${cardSummary.shortageCount} 色 / ${cardSummary.missingTotal} 个`
         : '库存充足';
-      const rollbackColorCount = pattern.deductedDeltas?.length || pattern.beads.length;
+      const rollbackImpactText = formatRollbackImpactText(getPatternRollbackDeltas(pattern));
       const patternInspectAccessibilityHint = canInspect
         ? `会打开 ${pattern.name} 明细，查看 ${patternCardUsageText}用量和${patternCardStockText}状态；不会扣减或修改库存。`
         : '识别成功且有用量明细后才能查看图纸明细。';
@@ -2355,7 +2361,7 @@ function AppContent() {
         ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`
         : '识别成功且有用量明细后才能导出。';
       const patternRollbackAccessibilityHint = canRollback
-        ? `会打开 ${pattern.name} 回退确认，并预览恢复 ${rollbackColorCount} 色库存；确认前不会恢复库存或改回图纸状态。`
+        ? `会打开 ${pattern.name} 回退确认，并预览${rollbackImpactText}；确认前不会恢复库存或改回图纸状态。`
         : '当前图纸未扣减库存，无需回退。';
       const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;
       const patternDeductAccessibilityHint = canDeduct
@@ -2772,8 +2778,8 @@ function AppContent() {
     if (!rollbackPatternTarget) {
       return "";
     }
-    const rollbackColorCount = rollbackPatternTarget.deductedDeltas?.length || rollbackPatternTarget.beads.length;
-    return `将恢复该图纸上次实际扣减的库存，预计涉及 ${rollbackColorCount} 色。`;
+    const rollbackImpactText = formatRollbackImpactText(getPatternRollbackDeltas(rollbackPatternTarget));
+    return `将恢复该图纸上次实际扣减的库存，${rollbackImpactText}。`;
   }, [rollbackPatternTarget]);
   const rollbackPatternConfirmText = rollbackPatternTarget
     ? `确认回退「${rollbackPatternTarget.name}」？`
@@ -4128,10 +4134,9 @@ function AppContent() {
       );
       return;
     }
-    const rollbackPreviewDeltas = pattern.deductedDeltas?.length ? pattern.deductedDeltas : pattern.beads.map((bead) => ({ ...bead, delta: bead.count }));
-    const rollbackPreviewSummary = describeDeltaImpact(rollbackPreviewDeltas);
+    const rollbackPreviewSummary = formatRollbackImpactText(getPatternRollbackDeltas(pattern));
     setRollbackPatternId(pattern.id);
-    notify('图纸回退待确认', `${pattern.name} 已进入回退确认，预计恢复 ${rollbackPreviewSummary}；确认前图纸和库存未改变。`, 'info');
+    notify('图纸回退待确认', `${pattern.name} 已进入回退确认，${rollbackPreviewSummary}；确认前图纸和库存未改变。`, 'info');
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
