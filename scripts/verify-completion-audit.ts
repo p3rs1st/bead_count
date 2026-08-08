@@ -28862,6 +28862,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-target-wait-verifier-passed",
+      value: nativeTargetWaitVerifierReport.passed,
+      reason: nativeTargetWaitVerifierReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-unblocker-generated",
       value: nativeUnblockerReport.passed,
       reason: nativeUnblockerReport.limitation,
@@ -28953,6 +28959,16 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-rerun-gate-consistency-checked",
+      value:
+        nativeAcceptableSignalMismatches.length === 0 &&
+        nativeRerunGateMismatches.length === 0 &&
+        nativeCompletionClaimMismatches.length === 0,
+      reason:
+        "Native rerun-gate consistency checks compare report metadata and stdout tails; they do not create a native target, execute native/manual workflows, collect capture artifacts, or apply results.",
+      completionEvidence: false,
+    },
+    {
       signal: "native-manual-handoff-synchronized",
       value: nativeManualHandoffReport.passed,
       reason: nativeManualHandoffReport.limitation,
@@ -28974,6 +28990,18 @@ const finalCompletionDecisionAudit = {
       signal: "native-manual-execution-queue-generated",
       value: nativeManualExecutionQueueReport.passed,
       reason: nativeManualExecutionQueueReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-execution-queue-negative-passed",
+      value: nativeManualExecutionQueueNegativeReport.passed,
+      reason: nativeManualExecutionQueueNegativeReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-next-actions-generated",
+      value: nativeManualNextActionsReport.passed,
+      reason: nativeManualNextActionsReport.limitation,
       completionEvidence: false,
     },
     {
@@ -29133,7 +29161,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 54, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 58, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29245,6 +29273,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target wait output separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-target-wait-verifier-passed" &&
+      signal.value === nativeTargetWaitVerifierReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native target wait verifier output separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
@@ -29384,6 +29421,18 @@ assert(
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
     (signal) =>
+      signal.signal === "native-rerun-gate-consistency-checked" &&
+      signal.value ===
+        (nativeAcceptableSignalMismatches.length === 0 &&
+          nativeRerunGateMismatches.length === 0 &&
+          nativeCompletionClaimMismatches.length === 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native rerun-gate consistency checks separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
       signal.signal === "native-manual-handoff-synchronized" &&
       signal.value === nativeManualHandoffReport.passed &&
       signal.completionEvidence === false,
@@ -29416,6 +29465,24 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native manual execution queue generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-execution-queue-negative-passed" &&
+      signal.value === nativeManualExecutionQueueNegativeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual execution queue negative guardrails separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-next-actions-generated" &&
+      signal.value === nativeManualNextActionsReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual next-actions generation separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
