@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CheckedControl = {
   line: number;
@@ -23,6 +24,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "disabled-state-consistency-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-disabled-state-consistency.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
 ] as const;
 const expectedControlBreakdown = {
@@ -281,7 +283,7 @@ for (const labelContract of expectedDynamicDisabledReasonLabels) {
 }
 assert.deepEqual(issues, [], "complex Pressable disabled state consistency issues were found");
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -312,5 +314,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Disabled-state consistency verification passed: ${checkedControls.length} controls.`);

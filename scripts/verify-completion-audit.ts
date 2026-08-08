@@ -2055,6 +2055,7 @@ const expectedAllowedEmptyEvidenceFiles = [
 ] as const;
 const expectedDisabledStateConsistencySourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
 ] as const;
 const expectedTextInputDisabledConsistencySourceSnapshotFiles = [
