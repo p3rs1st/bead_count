@@ -5960,6 +5960,13 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     adbDevices: Array<Record<string, unknown>>;
     adbStdoutTail: string[];
     adbStderrTail: string[];
+    avdListCommand: string;
+    avdListExitCode: number | null;
+    avdListSignal: string | null;
+    availableAvdNames: string[];
+    configuredAvdCount: number;
+    avdListStdoutTail: string[];
+    avdListStderrTail: string[];
     devKvmExists: boolean;
     emulatorAccelCommand: string;
     emulatorAccelExitCode: number | null;
@@ -11054,6 +11061,23 @@ assert.equal(
   nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
   nativeUnblockerReport.assessment.localUnblockerAvailable,
   "native target signal availability must mirror native unblocker assessment",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.observedSignals.availableAvdNames,
+  nativeUnblockerReport.avd.names,
+  "native target signal configured AVD names must mirror native unblocker",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.configuredAvdCount,
+  nativeUnblockerReport.avd.configuredAvdCount,
+  "native target signal configured AVD count must mirror native unblocker",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
+  nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount > 0 ||
+    (nativeTargetSignalReport.observedSignals.devKvmExists &&
+      nativeTargetSignalReport.observedSignals.emulatorAccelExitCode === 0),
+  "configured AVDs alone must not count as native target availability",
 );
 assert(
   nativeTargetSignalReport.nextCommands.some((command) => command.includes("npm run test:native-unblocker")) &&

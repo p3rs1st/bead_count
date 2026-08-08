@@ -83,6 +83,8 @@ const parseAdbDevices = (stdoutTail: string[]) => {
     return { serial, state, raw: line };
   });
 };
+const parseAvdNames = (stdoutTail: string[]) =>
+  stdoutTail.map((line) => line.trim()).filter((line) => line && !/^INFO\s+\|/.test(line));
 const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
@@ -91,9 +93,11 @@ const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native unblocker report must exist before target signal check");
 const nativeUnblockerReport = JSON.parse(readFileSync(NATIVE_UNBLOCKER_REPORT_PATH, "utf8")) as NativeUnblockerReport;
 const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const avdListResult = runCommand(EMULATOR, ["-list-avds"]);
 const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
 const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
+const availableAvdNames = parseAvdNames(avdListResult.stdoutTail);
 const devKvmExists = existsSync("/dev/kvm");
 const hasHardwareAcceleratedEmulator = devKvmExists && accelCheckResult.exitCode === 0;
 const localTargetSignalAvailable = onlineAdbDevices.length > 0 || hasHardwareAcceleratedEmulator;
@@ -196,6 +200,13 @@ const report = {
     adbDevices,
     adbStdoutTail: adbDevicesResult.stdoutTail,
     adbStderrTail: adbDevicesResult.stderrTail,
+    avdListCommand: avdListResult.command,
+    avdListExitCode: avdListResult.exitCode,
+    avdListSignal: avdListResult.signal,
+    availableAvdNames,
+    configuredAvdCount: availableAvdNames.length,
+    avdListStdoutTail: avdListResult.stdoutTail,
+    avdListStderrTail: avdListResult.stderrTail,
     devKvmExists,
     emulatorAccelCommand: accelCheckResult.command,
     emulatorAccelExitCode: accelCheckResult.exitCode,
@@ -263,6 +274,17 @@ assert(
   report.rerunGate.acceptableNewSignals.some((signal) => /stable simulator/.test(signal)),
   "target signal check must cover stable simulator sessions",
 );
+assert(
+  Array.isArray(report.observedSignals.availableAvdNames) &&
+    report.observedSignals.configuredAvdCount === report.observedSignals.availableAvdNames.length,
+  "target signal report must expose configured AVD names without treating them as availability",
+);
+assert.equal(
+  report.observedSignals.localTargetSignalAvailable,
+  report.observedSignals.onlineAdbDeviceCount > 0 ||
+    (report.observedSignals.devKvmExists && report.observedSignals.emulatorAccelExitCode === 0),
+  "configured AVD presence alone must not count as a native target signal",
+);
 assert.equal(report.unblockSequence.length, 3, "target signal report must expose a three-step unblock sequence");
 assert.equal(
   report.unblockSequence[0].id,
@@ -308,9 +330,14 @@ const nativeTargetSignalMarkdown = [
   "## Observed Signals",
   "",
   `- Online adb devices: ${report.observedSignals.onlineAdbDeviceCount}`,
+  `- Configured AVDs: ${report.observedSignals.configuredAvdCount}`,
   `- /dev/kvm exists: ${report.observedSignals.devKvmExists}`,
   `- Emulator accel exit code: ${report.observedSignals.emulatorAccelExitCode}`,
   `- Local target signal available: ${report.observedSignals.localTargetSignalAvailable}`,
+  "",
+  "Configured AVD names:",
+  "",
+  formatMarkdownList(report.observedSignals.availableAvdNames),
   "",
   "## Native Unblocker Consistency",
   "",
@@ -365,6 +392,7 @@ assert(
   nativeTargetSignalMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
     nativeTargetSignalMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`) &&
     nativeTargetSignalMarkdown.includes(`Refresh native unblocker required: ${report.nativeUnblockerConsistency.refreshRequired}`) &&
+    nativeTargetSignalMarkdown.includes(`Configured AVDs: ${report.observedSignals.configuredAvdCount}`) &&
     nativeTargetSignalMarkdown.includes("not completion evidence"),
   "native target signal markdown must preserve rerun and completion boundaries",
 );

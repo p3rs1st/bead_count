@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-08T10:57:58.695Z",
+  "generatedAt": "2026-08-08T11:07:46.319Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "7c84d0646bffcad77147dd0dec787c051160d6df50f0d1de5c1f34c846876453"
+      "sha256": "ba8bb72dd188c53177223e922a85da824439de7cc314194a976ed22c94e90ac3"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9c23d02650a82b3a613b9515446ec43e8674aac19ac88d5c89da3520617ff9ff"
+      "sha256": "2d7835207a5e1ff92a479961ccd032cb7edf80dede338d26ed4b6a3595321e1c"
     }
   ],
   "passed": true,
@@ -45,6 +45,21 @@
       "List of devices attached"
     ],
     "adbStderrTail": [],
+    "avdListCommand": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -list-avds",
+    "avdListExitCode": 0,
+    "avdListSignal": null,
+    "availableAvdNames": [
+      "bead_count_api30_light",
+      "bead_count_api35",
+      "bead_count_api35_light"
+    ],
+    "configuredAvdCount": 3,
+    "avdListStdoutTail": [
+      "bead_count_api30_light",
+      "bead_count_api35",
+      "bead_count_api35_light"
+    ],
+    "avdListStderrTail": [],
     "devKvmExists": false,
     "emulatorAccelCommand": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
     "emulatorAccelExitCode": 3,
