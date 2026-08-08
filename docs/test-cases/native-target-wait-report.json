@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-08-08T11:37:08.697Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-target-wait.ts",
+      "sha256": "5b9362862d0e1a1d0b6b833dda6c482716840b1fd9bf1366b55a3b779d837306"
+    },
+    {
+      "file": "scripts/wait-native-target-signal.ts",
+      "sha256": "a9265a9d681768fc10439d43afc43363bf161c8dba380135b4432081b6f5389d"
+    }
+  ],
+  "passed": true,
+  "waitScript": "scripts/wait-native-target-signal.ts",
+  "waitReport": "docs/test-cases/native-target-signal-wait-report.json",
+  "singleProbe": {
+    "exitCode": 0,
+    "stdoutTail": [
+      "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false."
+    ],
+    "stderrTail": []
+  },
+  "invalidAttempts": {
+    "exitCode": 1,
+    "stdoutTail": [],
+    "stderrTail": [
+      "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:83:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:112:23)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:173:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:176:2)",
+      "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+      "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+      "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+      "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+      "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+      "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+      "  generatedMessage: false,",
+      "  code: 'ERR_ASSERTION',",
+      "  actual: false,",
+      "  expected: true,",
+      "  operator: '=='",
+      "}"
+    ]
+  },
+  "invalidInterval": {
+    "exitCode": 1,
+    "stdoutTail": [],
+    "stderrTail": [
+      "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:81:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:113:27)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:173:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:176:2)",
+      "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+      "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+      "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+      "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+      "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+      "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+      "  generatedMessage: false,",
+      "  code: 'ERR_ASSERTION',",
+      "  actual: false,",
+      "  expected: true,",
+      "  operator: '=='",
+      "}"
+    ]
+  },
+  "assertions": [
+    "native target wait helper defaults to a bounded single probe under verification",
+    "wait report status follows adb or hardware-accelerated emulator availability",
+    "wait helper rejects invalid polling attempt and interval values",
+    "wait report is not completion evidence and does not replace native/manual capture"
+  ],
+  "limitation": "This verifier exercises the wait helper in single-probe mode only. It does not wait for or create a native target, launch the app, or collect native/manual evidence."
+}

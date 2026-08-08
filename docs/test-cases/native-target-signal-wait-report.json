@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-08-08T11:37:07.919Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/wait-native-target-signal.ts",
+      "sha256": "a9265a9d681768fc10439d43afc43363bf161c8dba380135b4432081b6f5389d"
+    }
+  ],
+  "passed": true,
+  "status": "still_blocked",
+  "attemptCount": 1,
+  "maxAttempts": 1,
+  "intervalSeconds": 1,
+  "finalProbe": {
+    "checkedAt": "2026-08-08T11:37:07.919Z",
+    "adb": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "List of devices attached"
+      ],
+      "stderrTail": [],
+      "onlineDeviceCount": 0,
+      "devices": []
+    },
+    "acceleration": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+      "exitCode": 3,
+      "signal": null,
+      "stdoutTail": [
+        "accel:",
+        "3",
+        "KVM requires a CPU that supports vmx or svm",
+        "accel"
+      ],
+      "stderrTail": [],
+      "devKvmExists": false,
+      "hardwareAcceleratedEmulatorAvailable": false
+    },
+    "localTargetSignalAvailable": false
+  },
+  "attempts": [
+    {
+      "checkedAt": "2026-08-08T11:37:07.919Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    }
+  ],
+  "nextCommands": [
+    "Leave this helper running with NATIVE_TARGET_WAIT_ATTEMPTS and NATIVE_TARGET_WAIT_INTERVAL_SECONDS while connecting a device.",
+    "After a signal appears, run npm run test:native-target-signal and continue only when the rerun gate opens."
+  ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "launchesApp": false,
+    "recordsManualCaseEvidence": false,
+    "requiresRealNativeManualEvidence": true
+  },
+  "limitation": "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence."
+}

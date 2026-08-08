@@ -1,0 +1,176 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type CommandResult = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdoutTail: string[];
+  stderrTail: string[];
+};
+
+type ProbeResult = {
+  checkedAt: string;
+  adb: CommandResult & {
+    onlineDeviceCount: number;
+    devices: Array<{ serial: string; state: string; raw: string }>;
+  };
+  acceleration: CommandResult & {
+    devKvmExists: boolean;
+    hardwareAcceleratedEmulatorAvailable: boolean;
+  };
+  localTargetSignalAvailable: boolean;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
+const sourceSnapshotPaths = ["scripts/wait-native-target-signal.ts"] as const;
+
+const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runCommand = (command: string, args: string[], timeout = 15000): CommandResult => {
+  const result = spawnSync(command, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command: commandString(command, args),
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
+const parseAdbDevices = (stdoutTail: string[]) => {
+  const lines = stdoutTail.map((line) => line.trim()).filter((line) => line && !line.startsWith("List of devices"));
+  return lines.map((line) => {
+    const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
+    return { serial, state, raw: line };
+  });
+};
+
+const readPositiveInteger = (name: string, fallback: number, max: number) => {
+  const rawValue = process.env[name];
+  if (!rawValue) {
+    return fallback;
+  }
+  assert(/^\d+$/.test(rawValue), `${name} must be a positive integer`);
+  const value = Number(rawValue);
+  assert(value >= 1 && value <= max, `${name} must be between 1 and ${max}`);
+  return value;
+};
+
+const probe = (): ProbeResult => {
+  const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+  const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
+  const devices = parseAdbDevices(adbDevicesResult.stdoutTail);
+  const onlineDevices = devices.filter((device) => device.state === "device");
+  const devKvmExists = existsSync("/dev/kvm");
+  const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelCheckResult.exitCode === 0;
+
+  return {
+    checkedAt: new Date().toISOString(),
+    adb: {
+      ...adbDevicesResult,
+      onlineDeviceCount: onlineDevices.length,
+      devices,
+    },
+    acceleration: {
+      ...accelCheckResult,
+      devKvmExists,
+      hardwareAcceleratedEmulatorAvailable,
+    },
+    localTargetSignalAvailable: onlineDevices.length > 0 || hardwareAcceleratedEmulatorAvailable,
+  };
+};
+
+const run = async () => {
+  const maxAttempts = readPositiveInteger("NATIVE_TARGET_WAIT_ATTEMPTS", 1, 120);
+  const intervalSeconds = readPositiveInteger("NATIVE_TARGET_WAIT_INTERVAL_SECONDS", 5, 300);
+  const attempts: ProbeResult[] = [];
+
+  for (let attemptIndex = 0; attemptIndex < maxAttempts; attemptIndex += 1) {
+    const result = probe();
+    attempts.push(result);
+    if (result.localTargetSignalAvailable || attemptIndex === maxAttempts - 1) {
+      break;
+    }
+    await sleep(intervalSeconds * 1000);
+  }
+
+  const lastAttempt = attempts[attempts.length - 1];
+  assert(lastAttempt, "native target wait must record at least one probe");
+  const status = lastAttempt.localTargetSignalAvailable ? "native_target_signal_available" : "still_blocked";
+  const report = {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+    passed: true,
+    status,
+    attemptCount: attempts.length,
+    maxAttempts,
+    intervalSeconds,
+    finalProbe: lastAttempt,
+    attempts,
+    nextCommands: lastAttempt.localTargetSignalAvailable
+      ? [
+          "npm run test:native-target-signal",
+          "npm run test:native-unblocker",
+          "npm run test:native-target-signal",
+          "npm run test:native-manual-session-preflight",
+        ]
+      : [
+          "Leave this helper running with NATIVE_TARGET_WAIT_ATTEMPTS and NATIVE_TARGET_WAIT_INTERVAL_SECONDS while connecting a device.",
+          "After a signal appears, run npm run test:native-target-signal and continue only when the rerun gate opens.",
+        ],
+    completionBoundary: {
+      isCompletionEvidence: false,
+      launchesApp: false,
+      recordsManualCaseEvidence: false,
+      requiresRealNativeManualEvidence: true,
+    },
+    limitation:
+      "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence.",
+  };
+
+  assert.equal(report.completionBoundary.isCompletionEvidence, false, "wait helper must not be completion evidence");
+  assert.equal(
+    report.status,
+    report.finalProbe.localTargetSignalAvailable ? "native_target_signal_available" : "still_blocked",
+    "wait helper status must follow the final probe",
+  );
+
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(
+    `Native target wait ${report.status}: attempts=${report.attemptCount}, onlineAdb=${lastAttempt.adb.onlineDeviceCount}, devKvm=${lastAttempt.acceleration.devKvmExists}, accel=${lastAttempt.acceleration.hardwareAcceleratedEmulatorAvailable}.`,
+  );
+};
+
+run().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
