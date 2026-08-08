@@ -28391,6 +28391,7 @@ assert.equal(
 const firstBlockedExitCriterion = completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria.find(
   (criterion) => !criterion.satisfied,
 );
+const currentWaitAction = nativeManualTargetSignalIntakeAudit.unblockSequence[0];
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
   objectiveRestatement: {
@@ -28459,6 +28460,7 @@ const finalCompletionDecisionAudit = {
     id: firstBlockedExitCriterion?.id ?? "none",
     command: firstBlockedExitCriterion?.command ?? "none",
     evidence: firstBlockedExitCriterion?.evidence ?? "none",
+    currentWaitAction,
     detail: firstBlockedExitCriterion?.detail ?? "none",
   },
   decision:
@@ -28500,6 +28502,7 @@ const report = {
   rerunGate: completionRerunGate,
   blockerCount,
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
+  currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   blockerGroups,
   blockerCategorySummary,
   blockerCategories,
@@ -29032,6 +29035,21 @@ assert.deepEqual(
   report.nextRequiredGate,
   finalCompletionDecisionAudit.nextRequiredGate,
   "completion audit report top-level next required gate must mirror final decision audit",
+);
+assert.deepEqual(
+  report.currentWaitAction,
+  finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
+  "completion audit report top-level wait action must mirror final decision audit",
+);
+assert.equal(
+  report.currentWaitAction.command,
+  nativeTargetWaitCommand,
+  "completion audit report top-level wait action must expose the bounded wait helper command",
+);
+assert.equal(
+  report.currentWaitAction.evidence,
+  "docs/test-cases/native-target-signal-wait-report.json",
+  "completion audit report top-level wait action must expose the wait report artifact",
 );
 if (!report.completionAchieved) {
   assert.notEqual(
