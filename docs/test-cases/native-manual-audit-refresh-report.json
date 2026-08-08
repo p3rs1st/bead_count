@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T14:47:41.321Z",
+  "generatedAt": "2026-08-08T23:45:42.712Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "69d8e571b4b34f3989eb590239378c48410e9d0f352faad1e1da19caa40aedb8"
+      "sha256": "73931a95061375e0a5df4750805d6785339f53c4b3d257aaad2c5642c7f54b71"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/refresh-native-manual-audit-evidence.ts",
-      "sha256": "26af782dab7cc55b3f24a27c2d8d9e13ff8ca29b78e64778321db4be8295a4d0"
+      "sha256": "fd520374055863c7b16a3d54ec9aaecd6fa7fc718ae6a2a08898f165df6e459e"
     }
   ],
   "passed": true,
@@ -30,6 +30,7 @@
     "manual plan and native result draft are rebuilt before downstream native/manual reports",
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
+    "native device evidence is rebuilt after case-capture and execution-queue producers",
     "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",

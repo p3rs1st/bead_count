@@ -572,6 +572,13 @@ const steps: Step[] = [
     ],
   },
   {
+    id: "native-device-evidence-final",
+    command: "npm run test:native-device-evidence",
+    purpose:
+      "Refresh native device evidence after the final case-capture and execution-queue reports so its source snapshots stay current.",
+    requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
+  },
+  {
     id: "native-manual-capture-commands-final",
     command: "npm run test:native-manual-capture-commands",
     purpose:

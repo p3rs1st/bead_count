@@ -96,8 +96,10 @@ assert(
 assertBeforeInFinal("test:manual-plan", "test:native-result-draft");
 assertBeforeInFinal("test:native-result-draft", "test:native-manual-execution-queue");
 assertBeforeInFinal("test:native-unblocker", "test:native-target-signal");
-assertBeforeInFinal("test:native-target-signal", "test:native-device-evidence");
 assertBeforeInFinal("test:native-unblocker", "test:native-manual-execution-queue");
+assertBeforeInFinal("test:native-target-signal", "test:native-device-evidence");
+assertBeforeInFinal("test:native-case-evidence", "test:native-device-evidence");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-device-evidence");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-capture-commands");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-case-evidence-queue-preflight");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-notes-templates");
@@ -157,6 +159,7 @@ let report = {
     "manual plan and native result draft are rebuilt before downstream native/manual reports",
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
+    "native device evidence is rebuilt after case-capture and execution-queue producers",
     "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",

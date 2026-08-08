@@ -1980,6 +1980,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-session-preflight-negative", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue-final", command: "npm run test:native-manual-execution-queue" },
+  { id: "native-device-evidence-final", command: "npm run test:native-device-evidence" },
   { id: "native-manual-capture-commands-final", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions-final", command: "npm run test:native-manual-next-actions" },
   { id: "native-result-candidate-init-final-verify", command: "npm run test:native-result-candidate-init-verify" },
@@ -8636,6 +8637,13 @@ assert(
     localAuditReport.steps.findIndex((step) => step.id === "manual-plan-post-draft") <
       localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence"),
   "local audit must refresh the manual/native draft and post-draft plan before native case capture snapshots them",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence-final") &&
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-execution-queue-final") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence-final"),
+  "local audit must refresh final native device evidence after case-capture and execution-queue producers",
 );
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
