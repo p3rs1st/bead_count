@@ -2047,6 +2047,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all image and archive evidence files have expected signatures except named negative fixtures",
   "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
+  "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
 const expectedAllowedEmptyEvidenceFiles = [
@@ -5267,6 +5268,13 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
     gridSize: string;
     countRowTotal: number;
     automationStatus: string;
+  };
+  stableGeneratedReportGuardrail: {
+    helperFile: string;
+    checkedScriptCount: number;
+    missingSnapshotCount: number;
+    missingSnapshotFiles: string[];
+    checkedScripts: string[];
   };
   files: Array<{
     file: string;
@@ -9752,6 +9760,25 @@ assert.deepEqual(
     automationStatus: pixelbeadsPatternMetadata.automationStatus,
   },
   "test evidence integrity report must pin downloaded WebP fixture source metadata and local evidence hashes",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.stableGeneratedReportGuardrail,
+  {
+    helperFile: "scripts/stableGeneratedReport.ts",
+    checkedScriptCount: testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts.length,
+    missingSnapshotCount: 0,
+    missingSnapshotFiles: [],
+    checkedScripts: [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts].sort(),
+  },
+  "test evidence integrity report must prove stable generatedAt helper users snapshot the helper source",
+);
+assert(
+  testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScriptCount > 0,
+  "test evidence integrity report must check at least one stable generatedAt helper user",
+);
+assert(
+  testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts.includes("scripts/verify-test-evidence-integrity.ts"),
+  "test evidence integrity report must include itself in the stable generatedAt helper guardrail",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.assertions,
@@ -30168,6 +30195,7 @@ let report = {
       allowedEmptyFileCount: testEvidenceIntegrityReport.allowedEmptyFiles.length,
       allowedInvalidSignatureFiles: testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
       downloadedPatternFixture: testEvidenceIntegrityReport.downloadedPatternFixture,
+      stableGeneratedReportGuardrail: testEvidenceIntegrityReport.stableGeneratedReportGuardrail,
       assertions: testEvidenceIntegrityReport.assertions,
       limitation: testEvidenceIntegrityReport.limitation,
     },

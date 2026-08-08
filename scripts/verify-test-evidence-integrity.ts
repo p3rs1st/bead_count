@@ -57,6 +57,8 @@ type NativeTargetSignalReport = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json");
 const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const SCRIPTS_DIR = path.join(process.cwd(), "scripts");
+const STABLE_GENERATED_REPORT_SOURCE_PATH = "scripts/stableGeneratedReport.ts";
 const forbiddenNativeManualEvidenceFiles = [
   "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
 ] as const;
@@ -65,7 +67,7 @@ const NATIVE_TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-r
 const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
-  "scripts/stableGeneratedReport.ts",
+  STABLE_GENERATED_REPORT_SOURCE_PATH,
   PIXELBEADS_METADATA_PATH,
 ] as const;
 const allowedEmptyEvidenceFiles = [
@@ -141,6 +143,28 @@ const walkEntries = (directory: string): Array<{ absolutePath: string; name: str
     }
     return [current];
   });
+
+const stableGeneratedReportUsages = readdirSync(SCRIPTS_DIR)
+  .filter((fileName) => fileName.endsWith(".ts"))
+  .map((fileName) => {
+    const relativePath = path.join("scripts", fileName);
+    const source = readFileSync(path.join(process.cwd(), relativePath), "utf8");
+    return {
+      file: relativePath,
+      importsHelper: /import\s+\{\s*reuseGeneratedAtWhenUnchanged\s*\}\s+from\s+["']\.\/stableGeneratedReport["'];/.test(source),
+      snapshotsHelper: source.includes(`"${STABLE_GENERATED_REPORT_SOURCE_PATH}"`),
+    };
+  })
+  .filter((usage) => usage.importsHelper)
+  .sort((left, right) => left.file.localeCompare(right.file));
+const missingStableGeneratedReportSnapshots = stableGeneratedReportUsages
+  .filter((usage) => !usage.snapshotsHelper)
+  .map((usage) => usage.file);
+assert.deepEqual(
+  missingStableGeneratedReportSnapshots,
+  [],
+  "verifiers that reuse stable generatedAt values must snapshot scripts/stableGeneratedReport.ts",
+);
 
 const assertSignature = (relativePath: string, buffer: Buffer) => {
   const extension = path.extname(relativePath).toLowerCase();
@@ -407,6 +431,13 @@ let report = {
     completionEvidence: nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
     requiresRealNativeManualEvidence: nativeTargetSignalReport.completionBoundary.requiresRealNativeManualEvidence,
   },
+  stableGeneratedReportGuardrail: {
+    helperFile: STABLE_GENERATED_REPORT_SOURCE_PATH,
+    checkedScriptCount: stableGeneratedReportUsages.length,
+    missingSnapshotCount: missingStableGeneratedReportSnapshots.length,
+    missingSnapshotFiles: missingStableGeneratedReportSnapshots,
+    checkedScripts: stableGeneratedReportUsages.map((usage) => usage.file),
+  },
   files: evidenceFiles,
   assertions: [
     "all saved test evidence files are non-empty except known zero-output native command captures",
@@ -415,6 +446,7 @@ let report = {
     "all image and archive evidence files have expected signatures except named negative fixtures",
     "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
     "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
+    "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],
   limitation:
