@@ -2236,6 +2236,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel(/^M F2 \/ C C02 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(operationNotice(page)).toContainText("M F2 / C C02 · 当前库存 28 个");
+  await expect(operationNotice(page)).toContainText("已替换原单色编辑 M B2 / C F08。");
   await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
   await page.getByPlaceholder("mard").nth(1).fill("");

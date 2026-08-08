@@ -386,8 +386,10 @@ assertIncludes(appSource, "accessibilityLabel={accessibilityLabel}", "visible in
 assertIncludes(appSource, "accessibilityHint={accessibilityHint}", "visible inventory cell render");
 assertIncludes(appSource, "{mardLabel}", "visible inventory cell render");
 assertIncludes(appSource, "{cocoLabel}", "visible inventory cell render");
+assertIncludes(appSource, "const previousSingleEditColor = (trimmedSingleMard || trimmedSingleCoco)", "mapped selected color notice");
+assertIncludes(appSource, "const replacementText = previousSingleEditColor && previousSingleEditColor !== displayCode(normalizedMard, normalizedCoco)", "mapped selected color notice");
 assertIncludes(appSource, "const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';", "mapped selected color notice");
-assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。仅填入单色编辑，库存数量未改变；点应用后才会更新库存。${singleDeltaReuseText}`, 'info');", "mapped selected color notice");
+assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个。${replacementText}仅填入单色编辑，库存数量未改变；点应用后才会更新库存。${singleDeltaReuseText}`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
 assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>", "low stock responsive batch helper");
 assertIncludes(appSource, "await runBusy('生成补库存', async () =>", "low stock responsive batch action");
