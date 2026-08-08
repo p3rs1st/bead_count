@@ -28799,6 +28799,19 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-readiness-generated",
+      value: nativeReadinessReport.automatedNativeReady || nativeReadinessReport.manualExpoStartReady,
+      reason:
+        "Native readiness summarizes environment, build, rerun-gate, and native/manual queue status; it does not execute required native/manual picker, share-sheet, gesture, responsiveness, visual-review, candidate apply, or zero-blocker completion workflows.",
+      completionEvidence: false,
+    },
+    {
+      signal: "native-session-preflight-passed",
+      value: nativeManualSessionPreflightReport.passed,
+      reason: nativeManualSessionPreflightReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-manual-handoff-synchronized",
       value: nativeManualHandoffReport.passed,
       reason: nativeManualHandoffReport.limitation,
@@ -28847,7 +28860,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 7, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 9, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -28869,6 +28882,24 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target wait output separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-readiness-generated" &&
+      signal.value === (nativeReadinessReport.automatedNativeReady || nativeReadinessReport.manualExpoStartReady) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native readiness separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-session-preflight-passed" &&
+      signal.value === nativeManualSessionPreflightReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native session preflight separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
