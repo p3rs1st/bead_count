@@ -2065,6 +2065,7 @@ const expectedTextInputDisabledConsistencySourceSnapshotFiles = [
 ] as const;
 const expectedDesignSystemSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
 ] as const;
