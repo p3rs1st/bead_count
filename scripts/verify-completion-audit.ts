@@ -14808,7 +14808,7 @@ assert.deepEqual(
     { name: "finalize-missing-candidate", exitCode: 1 },
     { name: "finalize-forbidden-candidate", exitCode: 1 },
     { name: "finalize-example-placeholder-candidate", exitCode: 1 },
-    { name: "finalize-default-placeholder-candidate", exitCode: 1 },
+    { name: "finalize-default-candidate-missing-file", exitCode: 1 },
     { name: "finalize-missing-file-candidate", exitCode: 1 },
     { name: "all-dry-run", exitCode: 0 },
     { name: "all-missing-finalize-confirmation", exitCode: 1 },
@@ -15197,7 +15197,7 @@ assert(
     nativeManualSessionScript.includes("require_finalization_candidate") &&
     nativeManualSessionScript.includes("require_existing_finalization_candidate") &&
     nativeManualSessionScript.includes("must be replaced with a real completed candidate path") &&
-    nativeManualSessionScript.includes("must point to a separate reviewed completed candidate") &&
+    nativeManualSessionScript.includes("docs/test-cases/manual-native-results.completed-candidate.json") &&
     nativeManualSessionScript.includes("must point to an existing completed candidate file") &&
     nativeManualSessionScript.includes("require_all_phase_finalization_confirmation") &&
     /run_prepare\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*Preparing connected native target/.test(

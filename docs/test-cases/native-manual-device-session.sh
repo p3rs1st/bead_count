@@ -147,10 +147,6 @@ reject_forbidden_finalization_candidate() {
       echo "MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder." >&2
       return 1
       ;;
-    docs/test-cases/manual-native-results.completed-candidate.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.completed-candidate.json)
-      echo "MANUAL_NATIVE_RESULTS_PATH must point to a separate reviewed completed candidate, not the default placeholder path $candidate." >&2
-      return 1
-      ;;
     docs/test-cases/manual-native-results.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-execution-queue-report.json)
       echo "MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate." >&2
       return 1

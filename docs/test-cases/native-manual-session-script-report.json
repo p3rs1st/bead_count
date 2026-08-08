@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T11:12:29.257Z",
+  "generatedAt": "2026-08-08T11:20:56.948Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "2757c8bd58abc41fa03ac9e0d213322127636130bcdae72fc146ee9b62c6eed8"
+      "sha256": "7bfdf91a660847c2ab4b869e2f105baf66d85010229aec233e78dde751d3d1bb"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "16489efe8e5e1aeccbf645cb65f0cba2b5267ff53b7ea7a2813b26ab7a1aae19"
+      "sha256": "04979cf767bc358e6946f1360d95a416a1c170078c7e5ecee3febc6c6c88d089"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0bd1aef905d205c031001f4f8e1fc112534b5fb19f3bd23a4207c364ed8e8802"
+      "sha256": "d9b97a3b3eca60e27ac0f9e1d18181496441600a5e17d61ed554be24dfb35b2f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "f7c438ca6ef03c56f7e246a75497b8110c9780e56b99b2b4ee5bb227263976c1"
+      "sha256": "983159ac3acec1ece52cfcd78249e60fc4d2f77182c79efb0cbadaa6352a9525"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "41ebddb8298ba441215afbd640670eac64632e0c7edb3bf8e1fc8dc92df2414f"
+      "sha256": "6bb9fe4316cdde06f08d2c7b5a7f84d454151d11ca8f916bc2f13a6809dd114c"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "59d666c1f57edf05396d8c8c11a40fd99862e3527a5f3b440b8d1f6706298788",
-    "lineCount": 600,
+    "sha256": "6ac7d8a4badfa679ea27f36f7225e1a942d31fc40cfe758cec7fec9e8cee08cd",
+    "lineCount": 596,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -1109,13 +1109,13 @@
       ]
     },
     {
-      "name": "finalize-default-placeholder-candidate",
+      "name": "finalize-default-candidate-missing-file",
       "exitCode": 1,
       "stdoutTail": [
         "Refreshing native/manual reports and applying only a validated completed candidate."
       ],
       "stderrTail": [
-        "MANUAL_NATIVE_RESULTS_PATH must point to a separate reviewed completed candidate, not the default placeholder path docs/test-cases/manual-native-results.completed-candidate.json."
+        "MANUAL_NATIVE_RESULTS_PATH must point to an existing completed candidate file: docs/test-cases/manual-native-results.completed-candidate.json"
       ]
     },
     {

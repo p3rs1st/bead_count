@@ -943,10 +943,6 @@ const sessionLines = [
   "      echo \"MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder.\" >&2",
   "      return 1",
   "      ;;",
-  "    docs/test-cases/manual-native-results.completed-candidate.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.completed-candidate.json)",
-  "      echo \"MANUAL_NATIVE_RESULTS_PATH must point to a separate reviewed completed candidate, not the default placeholder path $candidate.\" >&2",
-  "      return 1",
-  "      ;;",
   "    docs/test-cases/manual-native-results.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-execution-queue-report.json)",
   "      echo \"MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate.\" >&2",
   "      return 1",
@@ -1561,7 +1557,7 @@ assert(
   "session script finalize execution must fail early with an example-placeholder-candidate message",
 );
 
-const finalizeDefaultPlaceholderCandidate = spawnSync(
+const finalizeDefaultCandidateMissingFile = spawnSync(
   "bash",
   [SESSION_SCRIPT_PATH],
   {
@@ -1577,14 +1573,14 @@ const finalizeDefaultPlaceholderCandidate = spawnSync(
   },
 );
 assert.notEqual(
-  finalizeDefaultPlaceholderCandidate.status,
+  finalizeDefaultCandidateMissingFile.status,
   0,
-  "session script finalize execution must reject the default placeholder candidate path",
+  "session script finalize execution must reject the default candidate path until candidate-init has created it",
 );
 assert(
-  finalizeDefaultPlaceholderCandidate.stderr.includes("must point to a separate reviewed completed candidate") &&
-    finalizeDefaultPlaceholderCandidate.stderr.includes("docs/test-cases/manual-native-results.completed-candidate.json"),
-  "session script finalize execution must fail early with a default-placeholder-candidate message",
+  finalizeDefaultCandidateMissingFile.stderr.includes("must point to an existing completed candidate file") &&
+    finalizeDefaultCandidateMissingFile.stderr.includes("docs/test-cases/manual-native-results.completed-candidate.json"),
+  "session script finalize execution must fail early with a missing-default-candidate-file message",
 );
 
 const finalizeMissingFileCandidate = spawnSync(
@@ -1889,10 +1885,10 @@ const report = {
       stderrTail: outputTail(finalizeExamplePlaceholderCandidate.stderr),
     },
     {
-      name: "finalize-default-placeholder-candidate",
-      exitCode: finalizeDefaultPlaceholderCandidate.status,
-      stdoutTail: outputTail(finalizeDefaultPlaceholderCandidate.stdout),
-      stderrTail: outputTail(finalizeDefaultPlaceholderCandidate.stderr),
+      name: "finalize-default-candidate-missing-file",
+      exitCode: finalizeDefaultCandidateMissingFile.status,
+      stdoutTail: outputTail(finalizeDefaultCandidateMissingFile.stdout),
+      stderrTail: outputTail(finalizeDefaultCandidateMissingFile.stderr),
     },
     {
       name: "finalize-missing-file-candidate",
