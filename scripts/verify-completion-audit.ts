@@ -28854,6 +28854,60 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-manual-runbook-generated",
+      value: nativeManualRunbookReport.passed,
+      reason: nativeManualRunbookReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-evidence-gaps-generated",
+      value: nativeManualEvidenceGapsReport.passed,
+      reason: nativeManualEvidenceGapsReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-execution-queue-generated",
+      value: nativeManualExecutionQueueReport.passed,
+      reason: nativeManualExecutionQueueReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-capture-helper-generated",
+      value: nativeManualCaptureCommandsReport.passed,
+      reason: nativeManualCaptureCommandsReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-session-script-generated",
+      value: nativeManualSessionScriptReport.passed,
+      reason: nativeManualSessionScriptReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-result-draft-generated",
+      value: nativeManualDraftReport.passed,
+      reason: nativeManualDraftReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-result-candidate-init-passed",
+      value: nativeManualResultCandidateInitReport.passed,
+      reason: nativeManualResultCandidateInitReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-result-readiness-noop-passed",
+      value: nativeManualResultReadinessReport.passed,
+      reason: nativeManualResultReadinessReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-result-apply-noop-passed",
+      value: nativeManualResultApplyReport.passed,
+      reason: nativeManualResultApplyReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "test-evidence-integrity-passed",
       value: testEvidenceIntegrityReport.passed,
       reason: testEvidenceIntegrityReport.limitation,
@@ -28926,7 +28980,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 20, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 29, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29029,6 +29083,87 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report handoff synchronization separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-runbook-generated" &&
+      signal.value === nativeManualRunbookReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual runbook generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-evidence-gaps-generated" &&
+      signal.value === nativeManualEvidenceGapsReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual evidence gaps separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-execution-queue-generated" &&
+      signal.value === nativeManualExecutionQueueReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual execution queue generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-capture-helper-generated" &&
+      signal.value === nativeManualCaptureCommandsReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual capture helper generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-session-script-generated" &&
+      signal.value === nativeManualSessionScriptReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual session script generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-result-draft-generated" &&
+      signal.value === nativeManualDraftReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual result draft generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-result-candidate-init-passed" &&
+      signal.value === nativeManualResultCandidateInitReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native result candidate initialization separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-result-readiness-noop-passed" &&
+      signal.value === nativeManualResultReadinessReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native result readiness no-op separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-result-apply-noop-passed" &&
+      signal.value === nativeManualResultApplyReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native result apply no-op separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
