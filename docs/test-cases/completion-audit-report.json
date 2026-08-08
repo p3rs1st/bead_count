@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T13:32:09.325Z",
+  "generatedAt": "2026-08-08T13:35:07.000Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "6fb9ac102f442df2f3e976ad448dcf2e9f969ffce5c932da213edf4992a0bc82"
+      "sha256": "978f3fa94983293627f845b9c44eda02508cac8823fea7325a39f0b06b8715e0"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -287,7 +287,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "c63955dd54f4c5f9a612ac6b704f8e2d5f85e583d0db53f0c3d0a336615b6354"
+      "sha256": "bc8c5cdf6aee26e86cf4108e0cfa2a8e863060d027cb1cb2045bf1cada8e81d1"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -379,11 +379,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "aac0f4978014b10a93792f759d2d0a92ca49cd4387b990a75a9507a3f903a9e7"
+      "sha256": "f074b17e82fca8fa3b55c2569b188022b3db95ba8cc993d280be5f4c8ac3c79c"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "888d1bc28652f581f99a57472abf47edaca01ba625c5538f48ea374f36960e3c"
+      "sha256": "9f3ccbb1ad0da8f628b8530c3241d5755350ec9d44fc6561ece45d769a12974d"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -403,7 +403,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "247c9d4dc1b28e9669ead2b14550cc31048bbb897711e9ed77d61f6e8ce58568"
+      "sha256": "4d4f25072f70099aa653c91fa3113ee3e15d47fab6ce6c322e1e8e8dca3aea3b"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7628,7 +7628,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 715,
-      "totalBytes": 32082665,
+      "totalBytes": 32091457,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -7709,6 +7709,42 @@
         "signal": "native-session-preflight-passed",
         "value": true,
         "reason": "This preflight only checks current adb visibility, local APK and fixture inputs, generated session gates, and clean-state boundaries. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-bundle-generated",
+        "value": true,
+        "reason": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-launch-attempt-recorded",
+        "value": true,
+        "reason": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran. A quick UI capture retry reached sys.boot_completed=1, got Status: ok from direct am start, and captured a valid PNG, but the screenshot is a mostly dark transition/system screen rather than usable bead_count inventory UI, and UIAutomator/tap-flow/native picker/share/gesture/manual visual validation still did not run.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-app-launch-prep-generated",
+        "value": true,
+        "reason": "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-device-evidence-generated",
+        "value": true,
+        "reason": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-direct-build-generated",
+        "value": true,
+        "reason": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "android-emulator-probe-generated",
+        "value": true,
+        "reason": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.",
         "completionEvidence": false
       },
       {
@@ -27548,7 +27584,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "6fb9ac102f442df2f3e976ad448dcf2e9f969ffce5c932da213edf4992a0bc82"
+          "sha256": "978f3fa94983293627f845b9c44eda02508cac8823fea7325a39f0b06b8715e0"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27776,7 +27812,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "888d1bc28652f581f99a57472abf47edaca01ba625c5538f48ea374f36960e3c"
+          "sha256": "9f3ccbb1ad0da8f628b8530c3241d5755350ec9d44fc6561ece45d769a12974d"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29676,7 +29712,7 @@
         ".jpg": 9,
         ".webp": 1
       },
-      "totalBytes": 32082665,
+      "totalBytes": 32091457,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -30482,7 +30518,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "c3cc93e81cf0c97ac3fad5bb1779a3660db6969f9f86fe63f250b7d6ff5cd5d7",
         "evidenceGapsReport": "abdb0181a0dbb7d3898f1091244a9edb84557b506b1cfb1e10dbc42472dcf560",
-        "handoffReport": "888d1bc28652f581f99a57472abf47edaca01ba625c5538f48ea374f36960e3c"
+        "handoffReport": "9f3ccbb1ad0da8f628b8530c3241d5755350ec9d44fc6561ece45d769a12974d"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

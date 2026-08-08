@@ -28812,6 +28812,42 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-bundle-generated",
+      value: nativeBundleReport.passed,
+      reason: nativeBundleReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-launch-attempt-recorded",
+      value: nativeLaunchAttemptReport.passed,
+      reason: nativeLaunchAttemptReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-app-launch-prep-generated",
+      value: nativeAppLaunchPrepReport.passed,
+      reason: nativeAppLaunchPrepReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-device-evidence-generated",
+      value: nativeDeviceEvidenceReport.passed,
+      reason: nativeDeviceEvidenceReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-direct-build-generated",
+      value: nativeDirectBuildAttemptReport.passed,
+      reason: nativeDirectBuildAttemptReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "android-emulator-probe-generated",
+      value: androidEmulatorProbeReport.passed,
+      reason: androidEmulatorProbeReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-manual-handoff-synchronized",
       value: nativeManualHandoffReport.passed,
       reason: nativeManualHandoffReport.limitation,
@@ -28860,7 +28896,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 9, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 15, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -28900,6 +28936,60 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native session preflight separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-bundle-generated" &&
+      signal.value === nativeBundleReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native bundle generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-launch-attempt-recorded" &&
+      signal.value === nativeLaunchAttemptReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native launch attempts separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-app-launch-prep-generated" &&
+      signal.value === nativeAppLaunchPrepReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native app launch prep separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-device-evidence-generated" &&
+      signal.value === nativeDeviceEvidenceReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native device evidence collection separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-direct-build-generated" &&
+      signal.value === nativeDirectBuildAttemptReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native direct builds separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "android-emulator-probe-generated" &&
+      signal.value === androidEmulatorProbeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report Android emulator probes separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
