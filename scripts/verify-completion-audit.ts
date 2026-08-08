@@ -28547,6 +28547,22 @@ const currentNativeTargetSignalStatus = {
   blockingSignals: nativeManualTargetSignalIntakeAudit.blockingSignals,
   acceptableNewSignals: nativeUnblockerReport.rerunGate.acceptableNewSignals,
 };
+const guardedNativeSessionCommand = {
+  id: "guarded-native-session-all",
+  action:
+    "Run the guarded native/manual device session after a native target signal is available; it prepares, captures, finalizes, and reruns the required gates.",
+  command: nativeManualFinalizationSequenceAudit.guardedAllInOneCommand,
+  script: "docs/test-cases/native-manual-device-session.sh",
+  evidence: [
+    "docs/test-cases/native-manual-next-actions-report.json",
+    "docs/test-cases/native-manual-handoff-report.json",
+    "docs/test-cases/native-manual-session-script-report.json",
+  ],
+  executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  completionEvidence: false,
+  requiresConnectedNativeTarget: true,
+  requiresCompletedCandidatePath: true,
+};
 assert.equal(
   currentNativeTargetSignalStatus.localTargetSignalAvailable,
   currentNativeTargetSignalStatus.onlineAdbDeviceCount > 0 ||
@@ -28562,6 +28578,32 @@ assert.equal(
   currentNativeTargetSignalStatus.completionEvidence,
   false,
   "current native target signal status must not claim completion evidence",
+);
+assert.equal(
+  guardedNativeSessionCommand.command,
+  nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+  "guarded native session command must mirror the canonical next-actions session command",
+);
+assertKnownUnblockCommand(guardedNativeSessionCommand.command, "guarded native session command");
+assertArtifactReadyOrGeneratedByCompletionAudit(guardedNativeSessionCommand.script, "guarded native session command");
+for (const artifact of guardedNativeSessionCommand.evidence) {
+  assertArtifactReadyOrGeneratedByCompletionAudit(artifact, "guarded native session command");
+}
+assert.equal(
+  guardedNativeSessionCommand.executableNow,
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  "guarded native session command executable flag must mirror current target-signal rerun permission",
+);
+assert.equal(
+  guardedNativeSessionCommand.completionEvidence,
+  false,
+  "guarded native session command must not claim completion evidence",
+);
+assert(
+  guardedNativeSessionCommand.command.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1") &&
+    guardedNativeSessionCommand.command.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
+    guardedNativeSessionCommand.command.includes(guardedNativeSessionCommand.script),
+  "guarded native session command must keep finalize, candidate path, and script guardrails visible",
 );
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
@@ -28676,6 +28718,7 @@ const report = {
   blockerCount,
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
   currentNativeTargetSignalStatus,
+  guardedNativeSessionCommand,
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
   verificationCommandsAfterNewSignal: finalCompletionDecisionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
@@ -29227,6 +29270,16 @@ assert.equal(
   report.currentWaitAction.evidence,
   "completion audit report native target signal status must point at the current wait evidence",
 );
+assert.deepEqual(
+  report.guardedNativeSessionCommand,
+  guardedNativeSessionCommand,
+  "completion audit report top-level guarded native session command must mirror the audited command",
+);
+assert.equal(
+  report.guardedNativeSessionCommand.completionEvidence,
+  false,
+  "completion audit report guarded native session command must not claim completion evidence",
+);
 assert.equal(
   report.currentWaitAction.command,
   nativeTargetWaitCommand,
@@ -29312,6 +29365,8 @@ const completionAuditMarkdown = [
   `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
+  `- Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
+  `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
   `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "- After target signal actions:",
@@ -29351,6 +29406,8 @@ const completionAuditMarkdown = [
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
   `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
+  `  - Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
   `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "  - After target signal actions:",
@@ -30036,6 +30093,10 @@ assert(
     completionAuditMarkdown.includes(`- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`) &&
     completionAuditMarkdown.includes(
       `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Guarded native session command: \`${guardedNativeSessionCommand.command}\``) &&
+    completionAuditMarkdown.includes(
+      `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
