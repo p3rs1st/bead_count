@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import * as ts from "typescript";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -12,7 +13,11 @@ type SourceSnapshot = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-audit-refresh-report.json");
 const REFRESH_SCRIPT = "scripts/refresh-native-manual-audit-evidence.ts";
-const sourceSnapshotPaths = ["scripts/verify-native-manual-audit-refresh.ts", REFRESH_SCRIPT] as const;
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-audit-refresh.ts",
+  "scripts/stableGeneratedReport.ts",
+  REFRESH_SCRIPT,
+] as const;
 
 const sha256RepoFile = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
@@ -133,7 +138,7 @@ assert(
   "refresh script must execute the native target wait verifier hook during the final refresh sequence",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -166,6 +171,7 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Native manual audit refresh verification passed: ${guardrailCommands.length} guardrail commands, ${finalSnapshotCommands.length} final commands.`,
