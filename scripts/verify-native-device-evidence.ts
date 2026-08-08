@@ -133,6 +133,39 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type NativeManualExecutionQueueReport = {
+  passed: boolean;
+  caseQueue: Array<{
+    id: string;
+    completionBlockersCoveredWhenPassed: string[];
+    allCaptureCommands: string[];
+    nextCaptureCommand: string;
+    captureEvidenceManifest: Array<{
+      label: string;
+      expectedArtifacts: string[];
+    }>;
+    notesTemplate: string;
+    resultEntry: {
+      liveResultFile: string;
+      suggestedCandidateFile: string;
+      canonicalNotesFile: string;
+      notesTemplate: string;
+      evidenceToList: string[];
+      queueArtifactEvidence: string[];
+      initializationCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
+    };
+    readyForResultEntry: string;
+  }>;
+};
+
+type NativeCaseEvidenceCaptureReport = {
+  passed: boolean;
+  commandExamples: Record<string, string>;
+  notesTemplates: Record<string, string>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-device-evidence-report.json");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
@@ -147,6 +180,8 @@ const sourceSnapshotPaths = [
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -353,9 +388,25 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
 
 const manualPlan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
+const nativeCaseEvidenceCaptureReport = readJson<NativeCaseEvidenceCaptureReport>(
+  "docs/test-cases/native-case-evidence-capture-report.json",
+);
+const nativeManualExecutionQueueReport = readJson<NativeManualExecutionQueueReport>(
+  "docs/test-cases/native-manual-execution-queue-report.json",
+);
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
 const nativeUnblockerReport = JSON.parse(readFileSync(NATIVE_UNBLOCKER_REPORT_PATH, "utf8")) as NativeUnblockerReport;
 const nativeRerunGate = nativeUnblockerReport.rerunGate;
+assert.equal(
+  nativeCaseEvidenceCaptureReport.passed,
+  true,
+  "native device evidence notes templates require a passing native case evidence capture report",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.passed,
+  true,
+  "native device evidence notes templates require a passing native manual execution queue report",
+);
 assert.equal(nativeUnblockerReport.passed, true, "native device evidence requires a passing native unblocker report");
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
@@ -385,6 +436,7 @@ assert(
 );
 const manualCaseById = new Map(manualPlan.cases.map((manualCase) => [manualCase.id, manualCase]));
 const fixtureById = new Map(manualPlan.fixtures.map((fixture) => [fixture.id, fixture]));
+const queueCaseById = new Map(nativeManualExecutionQueueReport.caseQueue.map((manualCase) => [manualCase.id, manualCase]));
 
 const buildFixtureLines = (manualCase: ManualCase) => {
   if (manualCase.fixtures.length === 0) {
@@ -398,11 +450,53 @@ const buildFixtureLines = (manualCase: ManualCase) => {
   });
 };
 
-const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
-  [
+const captureLabelFromCommand = (command: string) => {
+  const match = command.match(/\bCAPTURE_LABEL=([^\s]+)/);
+  assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
+  return match[1];
+};
+
+const buildExpectedArtifactLines = (
+  entries: NativeManualExecutionQueueReport["caseQueue"][number]["captureEvidenceManifest"],
+) =>
+  entries.flatMap((entry) => [
+    `- ${entry.label}:`,
+    ...entry.expectedArtifacts.map((artifactPath) => `  - ${artifactPath}`),
+  ]);
+
+const buildNotesTemplate = (
+  manualCase: ManualCase,
+  notes: string[],
+  queueCase: NativeManualExecutionQueueReport["caseQueue"][number],
+) => {
+  const representativeCaptureCommand = nativeCaseEvidenceCaptureReport.commandExamples[manualCase.id];
+  assert(representativeCaptureCommand, `${manualCase.id} queue case must include at least one capture command`);
+  assert(
+    queueCase.allCaptureCommands.includes(representativeCaptureCommand),
+    `${manualCase.id} representative capture command must come from the execution queue`,
+  );
+  assert.equal(queueCase.resultEntry.notesTemplate, queueCase.notesTemplate, `${manualCase.id} queue notes template paths must match`);
+  assert.equal(
+    nativeCaseEvidenceCaptureReport.notesTemplates[manualCase.id],
+    queueCase.notesTemplate,
+    `${manualCase.id} capture report notes template path must match the execution queue`,
+  );
+  assert(
+    queueCase.resultEntry.canonicalNotesFile.endsWith(`${manualCase.id}-notes.txt`),
+    `${manualCase.id} canonical notes file must use the case notes suffix`,
+  );
+  assert.notEqual(
+    queueCase.resultEntry.canonicalNotesFile,
+    queueCase.resultEntry.notesTemplate,
+    `${manualCase.id} canonical notes file must stay separate from the template`,
+  );
+
+  const candidateCheckBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${queueCase.resultEntry.canonicalNotesFile} is completed.`;
+
+  return [
     `Case: ${manualCase.id}`,
     `Title: ${manualCase.title}`,
-    "Capture label: snapshot",
+    `Capture label: ${captureLabelFromCommand(representativeCaptureCommand)}`,
     "",
     "This is a template for real-device execution notes. Do not list this template as passed evidence.",
     `After executing the case, copy the completed observations into ${manualCase.id}-notes.txt and replace every TODO.`,
@@ -417,10 +511,42 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "",
     "Reviewed evidence files:",
     "- TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.",
+    ...queueCase.resultEntry.evidenceToList.map((evidencePath) => `- TODO: review ${evidencePath}`),
     "",
     "Result entry guidance:",
-    "- Candidate checks remain blocked until real-device case artifacts and completed notes are present.",
+    `- Notes template: ${queueCase.resultEntry.notesTemplate}`,
+    `- Canonical notes file: ${queueCase.resultEntry.canonicalNotesFile}`,
+    `- Suggested completed candidate: ${queueCase.resultEntry.suggestedCandidateFile}`,
+    `- Live results target written by apply helper: ${queueCase.resultEntry.liveResultFile}`,
+    `- Ready for result entry: ${queueCase.readyForResultEntry}`,
+    "- Candidate checks: blocked_missing_evidence_files",
+    `- Candidate checks blocked while case reports: ${queueCase.readyForResultEntry}`,
+    `- Candidate blocked reason: ${candidateCheckBlockedReason}`,
+    `- Candidate initialization command: ${queueCase.resultEntry.initializationCommand}`,
+    `- Candidate readiness command: ${queueCase.resultEntry.readinessCommand}`,
+    `- Candidate apply command: ${queueCase.resultEntry.applyCommand}`,
+    `- Evidence entries to list in candidate: ${queueCase.resultEntry.evidenceToList.length}`,
+    `- Queue artifact evidence entries: ${queueCase.resultEntry.queueArtifactEvidence.length}`,
+    "- Candidate evidence files:",
+    ...queueCase.resultEntry.evidenceToList.map((evidencePath) => `  - ${evidencePath}`),
+    "- Queue artifact evidence files:",
+    ...queueCase.resultEntry.queueArtifactEvidence.map((evidencePath) => `  - ${evidencePath}`),
     "- Do not mark this case passed from the base device evidence report alone.",
+    "",
+    "Completion blockers covered when passed:",
+    ...queueCase.completionBlockersCoveredWhenPassed.map((item) => `- ${item}`),
+    "",
+    "Representative capture command:",
+    `- ${representativeCaptureCommand}`,
+    "",
+    "All capture commands for this case:",
+    ...queueCase.allCaptureCommands.map((command) => `- ${command}`),
+    "",
+    "Next capture command:",
+    `- ${queueCase.nextCaptureCommand}`,
+    "",
+    "Expected capture artifacts by label:",
+    ...buildExpectedArtifactLines(queueCase.captureEvidenceManifest),
     "",
     "Required fixtures from plan:",
     ...buildFixtureLines(manualCase),
@@ -441,14 +567,17 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "- TODO: replace this line with concrete native/manual observations before marking the case passed.",
     "",
   ].join("\n");
+};
 
 const writeCaseNoteTemplates = () =>
   Object.fromEntries(
     Object.entries(requiredOutcomeNotesByCase).map(([caseId, notes]) => {
       const manualCase = manualCaseById.get(caseId);
+      const queueCase = queueCaseById.get(caseId);
       assert(manualCase, `manual plan missing case for notes template: ${caseId}`);
+      assert(queueCase, `native manual execution queue missing case for notes template: ${caseId}`);
       const filePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.template.txt`);
-      writeFileSync(filePath, buildNotesTemplate(manualCase, notes));
+      writeFileSync(filePath, buildNotesTemplate(manualCase, notes, queueCase));
       return [caseId, path.relative(process.cwd(), filePath)];
     }),
   );
