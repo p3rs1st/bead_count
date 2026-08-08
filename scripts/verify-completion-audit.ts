@@ -28780,6 +28780,13 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "local-evidence-coverage-audit-passed",
+      value: localEvidenceCoverageAudit.status === "covered_locally",
+      reason:
+        "Local evidence coverage summarizes automated Web, static, and local helper evidence; it explicitly does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
       signal: "core-local-automation-generated",
       value: coreReport.commands.length > 0,
       reason:
@@ -29175,7 +29182,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 60, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 61, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29188,6 +29195,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target availability separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "local-evidence-coverage-audit-passed" &&
+      signal.value === (localEvidenceCoverageAudit.status === "covered_locally") &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report local evidence coverage separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
