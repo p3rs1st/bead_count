@@ -2073,7 +2073,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell blocks adb-backed execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
-  "generated session shell rejects live, template, draft, skeleton, and report paths before finalization commands",
+  "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
@@ -14736,6 +14736,9 @@ assert.deepEqual(
     { name: "finalize-dry-run", exitCode: 0 },
     { name: "finalize-missing-candidate", exitCode: 1 },
     { name: "finalize-forbidden-candidate", exitCode: 1 },
+    { name: "finalize-example-placeholder-candidate", exitCode: 1 },
+    { name: "finalize-default-placeholder-candidate", exitCode: 1 },
+    { name: "finalize-missing-file-candidate", exitCode: 1 },
     { name: "all-dry-run", exitCode: 0 },
     { name: "all-missing-finalize-confirmation", exitCode: 1 },
     { name: "unknown-phase", exitCode: 1 },
@@ -15121,6 +15124,10 @@ assert(
     nativeManualSessionScript.includes(nativeManualCaptureCommandsReport.script.file) &&
     nativeManualSessionScript.includes("run_candidate_command") &&
     nativeManualSessionScript.includes("require_finalization_candidate") &&
+    nativeManualSessionScript.includes("require_existing_finalization_candidate") &&
+    nativeManualSessionScript.includes("must be replaced with a real completed candidate path") &&
+    nativeManualSessionScript.includes("must point to a separate reviewed completed candidate") &&
+    nativeManualSessionScript.includes("must point to an existing completed candidate file") &&
     nativeManualSessionScript.includes("require_all_phase_finalization_confirmation") &&
     /run_prepare\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*Preparing connected native target/.test(
       nativeManualSessionScript,

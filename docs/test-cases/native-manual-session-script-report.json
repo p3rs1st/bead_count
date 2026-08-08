@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T00:56:35.205Z",
+  "generatedAt": "2026-08-08T01:08:00.810Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "0deada4cfd61dabb461a32f6949bf2264d69e188b7a633fb34f5a988c1535849"
+      "sha256": "2757c8bd58abc41fa03ac9e0d213322127636130bcdae72fc146ee9b62c6eed8"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3ab38adc31ca90bb9808abe849478464cee24f5ecdff3cdb6527e5933504c786"
+      "sha256": "11da852394a4aa94717cb0841a443f0161650cec749f7b859100aa5ac6e8dd75"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "aa6168d5c843d0136713da095bbec02f498ce9676db87a40099ae5da19e7852f"
+      "sha256": "30484893852ce0880ef71a3f1979266dac1d0cc633a79ad5c728e90720be788d"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "bf744ef1011f8b0cd5764934f30a60687ea161c9eaa07367e3309da68f7c85bf"
+      "sha256": "c910fa3a2cff2012fd69641bdac276e62ce217996335d09a52bc95215c8a43f5"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "8d3321684bb80c9bbec3d24e55433d07ddcc3300e7e2d6b72b7150beace65d7c"
+      "sha256": "21c4248f16114d8218c8b283539e78820f1594bc0020268e8058179673088bf3"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "22c6329045ef1ee354180e9b71f199f88d47848a3e205854ae5f2c4f5ae56643",
-    "lineCount": 582,
+    "sha256": "f1c7bbec66cb3e721c3958ed07eebf06366b7abb4fea4a7482c9c33449fe354f",
+    "lineCount": 600,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -1099,6 +1099,36 @@
       ]
     },
     {
+      "name": "finalize-example-placeholder-candidate",
+      "exitCode": 1,
+      "stdoutTail": [
+        "Refreshing native/manual reports and applying only a validated completed candidate."
+      ],
+      "stderrTail": [
+        "MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder."
+      ]
+    },
+    {
+      "name": "finalize-default-placeholder-candidate",
+      "exitCode": 1,
+      "stdoutTail": [
+        "Refreshing native/manual reports and applying only a validated completed candidate."
+      ],
+      "stderrTail": [
+        "MANUAL_NATIVE_RESULTS_PATH must point to a separate reviewed completed candidate, not the default placeholder path docs/test-cases/manual-native-results.completed-candidate.json."
+      ]
+    },
+    {
+      "name": "finalize-missing-file-candidate",
+      "exitCode": 1,
+      "stdoutTail": [
+        "Refreshing native/manual reports and applying only a validated completed candidate."
+      ],
+      "stderrTail": [
+        "MANUAL_NATIVE_RESULTS_PATH must point to an existing completed candidate file: docs/test-cases/manual-native-results.completed-candidate.missing.json"
+      ]
+    },
+    {
       "name": "all-dry-run",
       "exitCode": 0,
       "stdoutTail": [
@@ -1182,7 +1212,7 @@
     "generated session shell rejects unsupported or duplicated parsed commands before execution",
     "generated session shell blocks adb-backed execution while the native rerun gate is closed",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
-    "generated session shell rejects live, template, draft, skeleton, and report paths before finalization commands",
+    "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell rejects malformed session gate values before phase execution",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",

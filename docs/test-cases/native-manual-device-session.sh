@@ -136,17 +136,34 @@ run_candidate_command() {
     return 1
   fi
   reject_forbidden_finalization_candidate "$MANUAL_NATIVE_RESULTS_PATH"
+  require_existing_finalization_candidate "$MANUAL_NATIVE_RESULTS_PATH"
   run_command "$command" "MANUAL_NATIVE_RESULTS_PATH=$MANUAL_NATIVE_RESULTS_PATH"
 }
 
 reject_forbidden_finalization_candidate() {
   local candidate="$1"
   case "$candidate" in
+    /absolute/path/to/completed-manual-native-results.json)
+      echo "MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder." >&2
+      return 1
+      ;;
+    docs/test-cases/manual-native-results.completed-candidate.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.completed-candidate.json)
+      echo "MANUAL_NATIVE_RESULTS_PATH must point to a separate reviewed completed candidate, not the default placeholder path $candidate." >&2
+      return 1
+      ;;
     docs/test-cases/manual-native-results.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|"$REPO_ROOT"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|"$REPO_ROOT"/docs/test-cases/native-manual-execution-queue-report.json)
       echo "MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate." >&2
       return 1
       ;;
   esac
+}
+
+require_existing_finalization_candidate() {
+  local candidate="$1"
+  if [[ ! -f "$candidate" ]]; then
+    echo "MANUAL_NATIVE_RESULTS_PATH must point to an existing completed candidate file: $candidate" >&2
+    return 1
+  fi
 }
 
 require_finalization_candidate() {
@@ -156,6 +173,7 @@ require_finalization_candidate() {
   fi
   if [[ "${RUN_NATIVE_SESSION:-0}" == "1" ]]; then
     reject_forbidden_finalization_candidate "$MANUAL_NATIVE_RESULTS_PATH"
+    require_existing_finalization_candidate "$MANUAL_NATIVE_RESULTS_PATH"
   fi
 }
 

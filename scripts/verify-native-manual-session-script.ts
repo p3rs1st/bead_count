@@ -370,7 +370,7 @@ const assertions = [
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell blocks adb-backed execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
-  "generated session shell rejects live, template, draft, skeleton, and report paths before finalization commands",
+  "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
@@ -932,17 +932,34 @@ const sessionLines = [
   "    return 1",
   "  fi",
   "  reject_forbidden_finalization_candidate \"$MANUAL_NATIVE_RESULTS_PATH\"",
+  "  require_existing_finalization_candidate \"$MANUAL_NATIVE_RESULTS_PATH\"",
   "  run_command \"$command\" \"MANUAL_NATIVE_RESULTS_PATH=$MANUAL_NATIVE_RESULTS_PATH\"",
   "}",
   "",
   "reject_forbidden_finalization_candidate() {",
   "  local candidate=\"$1\"",
   "  case \"$candidate\" in",
+  "    /absolute/path/to/completed-manual-native-results.json)",
+  "      echo \"MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder.\" >&2",
+  "      return 1",
+  "      ;;",
+  "    docs/test-cases/manual-native-results.completed-candidate.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.completed-candidate.json)",
+  "      echo \"MANUAL_NATIVE_RESULTS_PATH must point to a separate reviewed completed candidate, not the default placeholder path $candidate.\" >&2",
+  "      return 1",
+  "      ;;",
   "    docs/test-cases/manual-native-results.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-execution-queue-report.json)",
   "      echo \"MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate.\" >&2",
   "      return 1",
   "      ;;",
   "  esac",
+  "}",
+  "",
+  "require_existing_finalization_candidate() {",
+  "  local candidate=\"$1\"",
+  "  if [[ ! -f \"$candidate\" ]]; then",
+  "    echo \"MANUAL_NATIVE_RESULTS_PATH must point to an existing completed candidate file: $candidate\" >&2",
+  "    return 1",
+  "  fi",
   "}",
   "",
   "require_finalization_candidate() {",
@@ -952,6 +969,7 @@ const sessionLines = [
   "  fi",
   "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" ]]; then",
   "    reject_forbidden_finalization_candidate \"$MANUAL_NATIVE_RESULTS_PATH\"",
+  "    require_existing_finalization_candidate \"$MANUAL_NATIVE_RESULTS_PATH\"",
   "  fi",
   "}",
   "",
@@ -1518,6 +1536,83 @@ assert(
   "session script finalize execution must fail early with a forbidden-candidate-path message",
 );
 
+const finalizeExamplePlaceholderCandidate = spawnSync(
+  "bash",
+  [SESSION_SCRIPT_PATH],
+  {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "finalize",
+      RUN_NATIVE_SESSION: "1",
+      MANUAL_NATIVE_RESULTS_PATH: "/absolute/path/to/completed-manual-native-results.json",
+    },
+  },
+);
+assert.notEqual(
+  finalizeExamplePlaceholderCandidate.status,
+  0,
+  "session script finalize execution must reject the example placeholder candidate path",
+);
+assert(
+  finalizeExamplePlaceholderCandidate.stderr.includes("must be replaced with a real completed candidate path"),
+  "session script finalize execution must fail early with an example-placeholder-candidate message",
+);
+
+const finalizeDefaultPlaceholderCandidate = spawnSync(
+  "bash",
+  [SESSION_SCRIPT_PATH],
+  {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "finalize",
+      RUN_NATIVE_SESSION: "1",
+      MANUAL_NATIVE_RESULTS_PATH: "docs/test-cases/manual-native-results.completed-candidate.json",
+    },
+  },
+);
+assert.notEqual(
+  finalizeDefaultPlaceholderCandidate.status,
+  0,
+  "session script finalize execution must reject the default placeholder candidate path",
+);
+assert(
+  finalizeDefaultPlaceholderCandidate.stderr.includes("must point to a separate reviewed completed candidate") &&
+    finalizeDefaultPlaceholderCandidate.stderr.includes("docs/test-cases/manual-native-results.completed-candidate.json"),
+  "session script finalize execution must fail early with a default-placeholder-candidate message",
+);
+
+const finalizeMissingFileCandidate = spawnSync(
+  "bash",
+  [SESSION_SCRIPT_PATH],
+  {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "finalize",
+      RUN_NATIVE_SESSION: "1",
+      MANUAL_NATIVE_RESULTS_PATH: "docs/test-cases/manual-native-results.completed-candidate.missing.json",
+    },
+  },
+);
+assert.notEqual(
+  finalizeMissingFileCandidate.status,
+  0,
+  "session script finalize execution must reject a missing completed candidate file",
+);
+assert(
+  finalizeMissingFileCandidate.stderr.includes("must point to an existing completed candidate file") &&
+    finalizeMissingFileCandidate.stderr.includes("docs/test-cases/manual-native-results.completed-candidate.missing.json"),
+  "session script finalize execution must fail early with a missing-candidate-file message",
+);
+
 const allDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "all" });
 assert.equal(allDryRun.status, 0, `session script all dry-run must pass: ${allDryRun.stderr}`);
 assert(
@@ -1786,6 +1881,24 @@ const report = {
       exitCode: finalizeForbiddenCandidate.status,
       stdoutTail: outputTail(finalizeForbiddenCandidate.stdout),
       stderrTail: outputTail(finalizeForbiddenCandidate.stderr),
+    },
+    {
+      name: "finalize-example-placeholder-candidate",
+      exitCode: finalizeExamplePlaceholderCandidate.status,
+      stdoutTail: outputTail(finalizeExamplePlaceholderCandidate.stdout),
+      stderrTail: outputTail(finalizeExamplePlaceholderCandidate.stderr),
+    },
+    {
+      name: "finalize-default-placeholder-candidate",
+      exitCode: finalizeDefaultPlaceholderCandidate.status,
+      stdoutTail: outputTail(finalizeDefaultPlaceholderCandidate.stdout),
+      stderrTail: outputTail(finalizeDefaultPlaceholderCandidate.stderr),
+    },
+    {
+      name: "finalize-missing-file-candidate",
+      exitCode: finalizeMissingFileCandidate.status,
+      stdoutTail: outputTail(finalizeMissingFileCandidate.stdout),
+      stderrTail: outputTail(finalizeMissingFileCandidate.stderr),
     },
     {
       name: "all-dry-run",
