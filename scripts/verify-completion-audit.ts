@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { accessSync, constants, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ChecklistItem = {
   requirement: string;
@@ -29923,7 +29924,7 @@ assert.deepEqual(proxySignalCoverageAudit.missingArtifactGroups, [], "proxy sign
 assert.deepEqual(proxySignalCoverageAudit.missingRejectedSignals, [], "proxy signal coverage audit must point only to rejected proxy signals");
 assert.equal(proxySignalCoverageAudit.status, "passed", "proxy signal coverage audit must pass");
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: auditInputSnapshotFiles.map((relativePath) => ({
     file: relativePath,
@@ -30539,6 +30540,7 @@ if (!report.completionAchieved) {
   );
 }
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 const formatMarkdownList = (items: string[], empty = "None") =>
   items.length ? items.map((item) => `  - ${item}`).join("\n") : `  - ${empty}`;
 const formatMarkdownCommands = (commands: string[], empty = "None") =>
