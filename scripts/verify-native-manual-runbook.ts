@@ -1756,6 +1756,7 @@ const requiredApplyNegativeCases = [
   "reject-template-path",
   "reject-apply-report-path",
   "reject-queue-report-path",
+  "reject-candidate-init-report-path",
   "reject-readiness-report-path",
   "reject-copied-draft-placeholder",
   "reject-copied-template-placeholder",
@@ -1881,7 +1882,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, candidate-init\/apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result/.test(
     applyNegativeReport.limitation,
   ) &&
     /blank-result-tester/.test(applyNegativeReport.limitation) &&

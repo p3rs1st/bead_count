@@ -112,6 +112,7 @@ const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.j
 const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
+const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const MANUAL_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
@@ -346,6 +347,7 @@ const disallowedSources = new Map([
   [path.resolve(CANDIDATE_SKELETON_PATH), "candidate must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
   [path.resolve(OUTPUT_PATH), "candidate must not be a native manual result apply report"],
   [path.resolve(QUEUE_REPORT_PATH), "candidate must not be a native manual execution queue report"],
+  [path.resolve(CANDIDATE_INIT_REPORT_PATH), "candidate must not be a native manual result candidate init report"],
   [path.resolve(READINESS_REPORT_PATH), "candidate must not be a native manual result readiness report"],
 ]);
 const hasPlaceholderText = (value: unknown): boolean => {

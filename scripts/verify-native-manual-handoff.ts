@@ -330,6 +330,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-template-path",
   "reject-apply-report-path",
   "reject-queue-report-path",
+  "reject-candidate-init-report-path",
   "reject-readiness-report-path",
   "reject-copied-draft-placeholder",
   "reject-copied-template-placeholder",
@@ -447,6 +448,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-template-path",
   "reject-apply-report-path",
   "reject-queue-report-path",
+  "reject-candidate-init-report-path",
   "reject-readiness-report-path",
   "reject-copied-draft-placeholder",
   "reject-copied-template-placeholder",
@@ -2215,7 +2217,7 @@ assert.equal(
   "readiness negative report must reset the no-op readiness report",
 );
 assert(
-  /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
+  /candidate-init\/apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
     /candidate-skeleton/.test(readinessNegativeReport.limitation) &&
     /directory/.test(readinessNegativeReport.limitation) &&
     /malformed-summary/.test(readinessNegativeReport.limitation) &&

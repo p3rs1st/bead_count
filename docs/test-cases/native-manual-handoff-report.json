@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T01:27:09.570Z",
+  "generatedAt": "2026-08-08T01:45:57.314Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "8dce8789b03be236b2affbf7cddc89fc9873494d2089ca36eff4cec3c76460b4"
+      "sha256": "e144a25890ad0b3ef135bdaafdd8f42b4a1cb94cc7e3b1ac6445c44683d7d866"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "b020e46f9b290500986f1f7f88196f83eac47ea69552427a654e3e6f364019f1"
+      "sha256": "7339d8709006bf8d8b8b57aea8e83574739e39ab48b033d20f3cae6055d9daf6"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,11 +59,11 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "c898a8fea9c349a410abed1185bc9e904d6885040d09dc6a0891a225aac26bf8"
+      "sha256": "f08d520aba17de7067aed494e32a0dfb4d46704cb662a6d6e46268bf52a14986"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "ce7cabebefca8dae7973993949d6accbdbafcb6fdec164855c96363f7284dec3"
+      "sha256": "542835524ddceca5449f5fc79b07ecfa4e3aec8fb9151ea64a2ff26cef1c112c"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -75,7 +75,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "1878f225db54b17277f2f62e13f0508d7c11ec4045755e101d5d9fbbfae106f8"
+      "sha256": "8f2b5198bab2e38ae71c181d24b9412f01a5a9c0ce5f06d8b6558fd9d2c66f17"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "901117758b433681b9e1bb6cf1c94717c5bc7d1dcc35667917542b2a0a36f39b"
+      "sha256": "0335fd993244c0c2353fdcd37043f959cc6bcd7ddd315f134da559f450dcb129"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "2267e50bc9090ccc58c8d4d3d7fea0c67b7556eeb57f0bf70b1d49d01f18fcea"
+      "sha256": "af08e0cdc0e38eec2a07a959a6c869b4317c9163b0c63c0c643fe5738ded9ccb"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "07cb7560edbbad7299511e5856eee0ebad2d48707b151b4fa7a56bd0419f65da"
+      "sha256": "d1b8bdc7e4ac5eb9540c7afc334729a9780d0b750b09aeba8198d2e34cd0ae06"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "7791f6d516b06038eec2b207a80dee42efa51b7d2fe23e2d3f622340ba5e461a"
+      "sha256": "7ecdb6544b802904f5d32054b1e037e6aaded829b996433e4bfc9b79f2e5989f"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -3276,6 +3276,7 @@
       "reject-template-path",
       "reject-apply-report-path",
       "reject-queue-report-path",
+      "reject-candidate-init-report-path",
       "reject-readiness-report-path",
       "reject-copied-draft-placeholder",
       "reject-copied-template-placeholder",
