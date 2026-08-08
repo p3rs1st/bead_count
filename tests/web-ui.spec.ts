@@ -1593,7 +1593,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleClearButton).toContainText("清空");
   await singleClearButton.click();
   await expect(operationNotice(page)).toContainText("单色编辑已清空");
-  await expect(operationNotice(page)).toContainText("已清空 MARD、COCO 和数量，已丢弃 M F2 / C C02 的草稿变化 +25 → 25，原本会使库存总数 0 → 25；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空单色颜色和数量草稿，已丢弃 M F2 / C C02 的有效草稿变化 +25 → 25，原本会使库存总数 0 → 25；库存数量未改变。");
   await expect(singleMardInput).toHaveValue("");
   await expect(singleCocoInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");

@@ -1074,6 +1074,18 @@ const describeBatchDraftInput = (hasCodes: boolean, hasSharedAmount: boolean) =>
   }
   return '批量输入草稿';
 };
+const describeSingleEditDraftInput = (hasColor: boolean, hasAmount: boolean) => {
+  if (hasColor && hasAmount) {
+    return '单色颜色和数量草稿';
+  }
+  if (hasColor) {
+    return '单色颜色草稿';
+  }
+  if (hasAmount) {
+    return '单色数量草稿';
+  }
+  return '单色编辑草稿';
+};
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
@@ -2728,6 +2740,7 @@ function AppContent() {
     };
   }, [activeInventoryCountMap, trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta, totalBeads]);
   const hasSingleEditInput = Boolean(trimmedSingleMard || trimmedSingleCoco || trimmedSingleDelta);
+  const singleEditDraftInputText = describeSingleEditDraftInput(Boolean(trimmedSingleMard || trimmedSingleCoco), Boolean(trimmedSingleDelta));
   const patternAction = patternActionId ? activePatternById.get(patternActionId) ?? null : null;
   const patternActionData = patternActionDialogData?.patternId === patternActionId ? patternActionDialogData : null;
   const rollbackPatternTarget = rollbackPatternId ? activePatternById.get(rollbackPatternId) ?? null : null;
@@ -3308,8 +3321,8 @@ function AppContent() {
       return;
     }
     const clearNoticeDetail = singlePreview
-      ? `已清空 MARD、COCO 和数量，已丢弃 ${singlePreview.code} 的草稿变化 ${singlePreview.impactText}，原本会使库存总数 ${singlePreview.previousTotal} → ${singlePreview.nextTotal}；库存数量未改变。`
-      : '已清空 MARD、COCO 和数量，库存数量未改变。';
+      ? `已清空${singleEditDraftInputText}，已丢弃 ${singlePreview.code} 的有效草稿变化 ${singlePreview.impactText}，原本会使库存总数 ${singlePreview.previousTotal} → ${singlePreview.nextTotal}；库存数量未改变。`
+      : `已清空${singleEditDraftInputText}，原草稿没有可应用的有效颜色或数量；库存数量未改变。`;
     setSingleMard('');
     setSingleCoco('');
     closeColorSuggestionMenu();
