@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-08-08T20:45:09.349Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-host-capability.ts",
+      "sha256": "22d51e982d53fbbb6d5d002c1cca1243161cb6371774c3c68be1b8179e005332"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    }
+  ],
+  "passed": true,
+  "host": {
+    "uname": "Linux n37-126-054 5.15.120.bsk.3-amd64 #5.15.120.bsk.3 SMP Debian 5.15.120.bsk.3 Fri Dec 8 12:41:09 UTC x86_64 GNU/Linux",
+    "architecture": "x86_64",
+    "modelName": "Intel(R) Xeon(R) Platinum 8457C",
+    "hypervisorVendor": "KVM",
+    "virtualizationType": "full"
+  },
+  "cpuVirtualization": {
+    "hasVmx": false,
+    "hasSvm": false,
+    "hasCpuVirtualizationFlag": false,
+    "firstCpuFlagCount": 119
+  },
+  "kvm": {
+    "devKvmExists": false,
+    "kvmModuleExists": false,
+    "kvmIntelModuleExists": false,
+    "kvmAmdModuleExists": false,
+    "hardwareAcceleratedEmulatorAvailable": false,
+    "nestedVirtualizationExposedToGuest": false
+  },
+  "adb": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+    "exitCode": 0,
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "stdoutTail": [
+      "List of devices attached"
+    ],
+    "stderrTail": []
+  },
+  "emulatorAcceleration": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+    "exitCode": 3,
+    "signal": null,
+    "stdoutTail": [
+      "accel:",
+      "3",
+      "KVM requires a CPU that supports vmx or svm",
+      "accel"
+    ],
+    "stderrTail": []
+  },
+  "localNativeTargetSignalAvailable": false,
+  "recommendedRoute": "This guest does not expose vmx/svm CPU virtualization flags, so use a real Android device or move to a host with nested virtualization/KVM exposed.",
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "launchesApp": false,
+    "runsPicker": false,
+    "runsShareSheet": false,
+    "recordsManualCaseEvidence": false,
+    "requiresRealNativeManualEvidence": true
+  },
+  "limitation": "This diagnostic only records host CPU, KVM, adb, and emulator acceleration capability. It does not install or launch the app, run native/manual workflows, or replace completion evidence."
+}

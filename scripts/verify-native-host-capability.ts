@@ -1,0 +1,238 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
+
+type CommandResult = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdoutTail: string[];
+  stderrTail: string[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-host-capability-report.json");
+const MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-host-capability.md");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
+const sourceSnapshotPaths = ["scripts/verify-native-host-capability.ts", "scripts/stableGeneratedReport.ts"] as const;
+
+const tail = (text: string, lines = 24) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const commandString = (command: string, args: string[]) =>
+  [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const runCommand = (command: string, args: string[], timeout = 15000): CommandResult => {
+  const result = spawnSync(command, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command: commandString(command, args),
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+const runCommandStdout = (command: string, args: string[], timeout = 15000) => {
+  const result = spawnSync(command, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+  return String(result.stdout ?? "");
+};
+
+const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(filePath, "utf8") : "");
+const parseFirstCpuFlags = (cpuInfo: string) =>
+  cpuInfo
+    .split(/\r?\n/)
+    .find((line) => /^flags\s*:/i.test(line))
+    ?.replace(/^flags\s*:\s*/i, "")
+    .split(/\s+/)
+    .filter(Boolean) ?? [];
+const parseLscpuField = (text: string, field: string) =>
+  text.match(new RegExp(`^${field.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*:\\s*(.+)$`, "m"))?.[1]?.trim() ?? "";
+const parseAdbDevices = (stdoutTail: string[]) =>
+  stdoutTail
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of devices"))
+    .map((line) => {
+      const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
+      return { serial, state, raw: line };
+    });
+const formatList = (items: readonly string[], empty = "None") =>
+  items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
+
+const unameResult = runCommand("uname", ["-a"]);
+const lscpuText = runCommandStdout("lscpu", []);
+const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
+const cpuInfo = readIfExists("/proc/cpuinfo");
+const flags = parseFirstCpuFlags(cpuInfo);
+const hasVmx = flags.includes("vmx");
+const hasSvm = flags.includes("svm");
+const hasCpuVirtualizationFlag = hasVmx || hasSvm;
+const devKvmExists = existsSync("/dev/kvm");
+const kvmModuleExists = existsSync("/sys/module/kvm");
+const kvmIntelModuleExists = existsSync("/sys/module/kvm_intel");
+const kvmAmdModuleExists = existsSync("/sys/module/kvm_amd");
+const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelCheckResult.exitCode === 0;
+const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
+const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
+const hypervisorVendor = parseLscpuField(lscpuText, "Hypervisor vendor");
+const virtualizationType = parseLscpuField(lscpuText, "Virtualization type");
+const modelName = parseLscpuField(lscpuText, "Model name");
+const architecture = parseLscpuField(lscpuText, "Architecture");
+const nestedVirtualizationExposedToGuest = hasCpuVirtualizationFlag && devKvmExists && hardwareAcceleratedEmulatorAvailable;
+const localNativeTargetSignalAvailable = onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable;
+const recommendedRoute = localNativeTargetSignalAvailable
+  ? "A local native target signal is available; run the native target gate sequence before native/manual evidence capture."
+  : hasCpuVirtualizationFlag
+    ? "CPU virtualization flags are visible, but the local emulator gate is still blocked; inspect /dev/kvm permissions or host module exposure before retrying."
+    : "This guest does not expose vmx/svm CPU virtualization flags, so use a real Android device or move to a host with nested virtualization/KVM exposed.";
+
+let report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  host: {
+    uname: unameResult.stdoutTail.join("\n"),
+    architecture,
+    modelName,
+    hypervisorVendor,
+    virtualizationType,
+  },
+  cpuVirtualization: {
+    hasVmx,
+    hasSvm,
+    hasCpuVirtualizationFlag,
+    firstCpuFlagCount: flags.length,
+  },
+  kvm: {
+    devKvmExists,
+    kvmModuleExists,
+    kvmIntelModuleExists,
+    kvmAmdModuleExists,
+    hardwareAcceleratedEmulatorAvailable,
+    nestedVirtualizationExposedToGuest,
+  },
+  adb: {
+    command: adbDevicesResult.command,
+    exitCode: adbDevicesResult.exitCode,
+    devices: adbDevices,
+    onlineDeviceCount: onlineAdbDevices.length,
+    stdoutTail: adbDevicesResult.stdoutTail,
+    stderrTail: adbDevicesResult.stderrTail,
+  },
+  emulatorAcceleration: {
+    command: accelCheckResult.command,
+    exitCode: accelCheckResult.exitCode,
+    signal: accelCheckResult.signal,
+    stdoutTail: accelCheckResult.stdoutTail,
+    stderrTail: accelCheckResult.stderrTail,
+  },
+  localNativeTargetSignalAvailable,
+  recommendedRoute,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+  },
+  limitation:
+    "This diagnostic only records host CPU, KVM, adb, and emulator acceleration capability. It does not install or launch the app, run native/manual workflows, or replace completion evidence.",
+};
+
+assert.equal(report.completionBoundary.isCompletionEvidence, false, "host capability report must not be completion evidence");
+assert.equal(
+  report.localNativeTargetSignalAvailable,
+  report.adb.onlineDeviceCount > 0 || report.kvm.hardwareAcceleratedEmulatorAvailable,
+  "local native target availability must derive only from online adb devices or accelerated emulator capability",
+);
+assert(
+  report.recommendedRoute.includes("real Android device") ||
+    report.recommendedRoute.includes("native target gate") ||
+    report.recommendedRoute.includes("/dev/kvm"),
+  "host capability report must recommend an actionable native target route",
+);
+
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+writeFileSync(
+  MARKDOWN_OUTPUT_PATH,
+  [
+    "# Native Host Capability",
+    "",
+    `Generated: ${report.generatedAt}`,
+    "",
+    "This file is generated by `npx tsx scripts/verify-native-host-capability.ts`. It records host-level native target capability and is not completion evidence.",
+    "",
+    "## Summary",
+    "",
+    `- Local native target signal available: ${report.localNativeTargetSignalAvailable}`,
+    `- Online adb devices: ${report.adb.onlineDeviceCount}`,
+    `- CPU exposes vmx: ${report.cpuVirtualization.hasVmx}`,
+    `- CPU exposes svm: ${report.cpuVirtualization.hasSvm}`,
+    `- /dev/kvm exists: ${report.kvm.devKvmExists}`,
+    `- KVM module exists: ${report.kvm.kvmModuleExists}`,
+    `- Hardware-accelerated emulator available: ${report.kvm.hardwareAcceleratedEmulatorAvailable}`,
+    `- Nested virtualization exposed to guest: ${report.kvm.nestedVirtualizationExposedToGuest}`,
+    `- Hypervisor vendor: ${report.host.hypervisorVendor || "Unknown"}`,
+    `- Virtualization type: ${report.host.virtualizationType || "Unknown"}`,
+    "",
+    "## Recommended Route",
+    "",
+    report.recommendedRoute,
+    "",
+    "## Emulator Acceleration",
+    "",
+    `- Command: \`${report.emulatorAcceleration.command}\``,
+    `- Exit code: ${report.emulatorAcceleration.exitCode}`,
+    `- Stdout tail: ${report.emulatorAcceleration.stdoutTail.join(" | ") || "None"}`,
+    `- Stderr tail: ${report.emulatorAcceleration.stderrTail.join(" | ") || "None"}`,
+    "",
+    "## ADB Devices",
+    "",
+    `- Command: \`${report.adb.command}\``,
+    `- Exit code: ${report.adb.exitCode}`,
+    formatList(report.adb.devices.map((device) => device.raw)),
+    "",
+    "## Boundary",
+    "",
+    "- This diagnostic does not launch the app, run OS pickers, run share sheets, test gestures, record responsiveness, or replace native/manual validation.",
+    "- Completion still requires real native/manual evidence, result readiness/apply, and a zero-blocker completion audit.",
+    "",
+  ].join("\n"),
+);
+
+console.log(
+  `Native host capability generated: localSignal=${report.localNativeTargetSignalAvailable}, onlineAdb=${report.adb.onlineDeviceCount}, vmx=${report.cpuVirtualization.hasVmx}, svm=${report.cpuVirtualization.hasSvm}, devKvm=${report.kvm.devKvmExists}, accel=${report.kvm.hardwareAcceleratedEmulatorAvailable}.`,
+);
