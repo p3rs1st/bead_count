@@ -46,6 +46,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/stage-native-fixtures.ts",
   "scripts/verify-native-direct-build-attempt.ts",

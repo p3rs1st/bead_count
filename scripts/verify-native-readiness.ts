@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandCheck = {
   name: string;
@@ -108,6 +109,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-readiness-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-readiness.ts",
+  "scripts/stableGeneratedReport.ts",
   "package.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -127,34 +129,6 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const withoutTopLevelGeneratedAt = (value: unknown) => {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return value;
-  }
-
-  const { generatedAt: _generatedAt, ...rest } = value as Record<string, unknown>;
-  return rest;
-};
-const reuseGeneratedAtWhenUnchanged = <T extends { generatedAt: string }>(outputPath: string, nextReport: T): T => {
-  if (!existsSync(outputPath)) {
-    return nextReport;
-  }
-
-  try {
-    const existingReport = JSON.parse(readFileSync(outputPath, "utf8")) as { generatedAt?: unknown };
-    if (
-      typeof existingReport.generatedAt === "string" &&
-      JSON.stringify(withoutTopLevelGeneratedAt(existingReport)) ===
-        JSON.stringify(withoutTopLevelGeneratedAt(nextReport))
-    ) {
-      return { ...nextReport, generatedAt: existingReport.generatedAt } as T;
-    }
-  } catch {
-    return nextReport;
-  }
-
-  return nextReport;
-};
 const run = (cmd: string, args: string[]) =>
   spawnSync(cmd, args, {
     cwd: process.cwd(),

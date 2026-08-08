@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandResult = {
   command: string;
@@ -43,6 +44,7 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const sourceSnapshotPaths = [
   "scripts/verify-native-target-signal.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 
@@ -91,34 +93,6 @@ const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
   commands.length ? commands.map((command) => `- \`${command}\``).join("\n") : `- ${empty}`;
-const withoutTopLevelGeneratedAt = (value: unknown) => {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return value;
-  }
-
-  const { generatedAt: _generatedAt, ...rest } = value as Record<string, unknown>;
-  return rest;
-};
-const reuseGeneratedAtWhenUnchanged = <T extends { generatedAt: string }>(outputPath: string, nextReport: T): T => {
-  if (!existsSync(outputPath)) {
-    return nextReport;
-  }
-
-  try {
-    const existingReport = JSON.parse(readFileSync(outputPath, "utf8")) as { generatedAt?: unknown };
-    if (
-      typeof existingReport.generatedAt === "string" &&
-      JSON.stringify(withoutTopLevelGeneratedAt(existingReport)) ===
-        JSON.stringify(withoutTopLevelGeneratedAt(nextReport))
-    ) {
-      return { ...nextReport, generatedAt: existingReport.generatedAt } as T;
-    }
-  } catch {
-    return nextReport;
-  }
-
-  return nextReport;
-};
 
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native unblocker report must exist before target signal check");
 const nativeUnblockerReport = JSON.parse(readFileSync(NATIVE_UNBLOCKER_REPORT_PATH, "utf8")) as NativeUnblockerReport;

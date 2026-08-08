@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -587,6 +588,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/stableGeneratedReport.ts",
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
@@ -640,34 +642,6 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const withoutTopLevelGeneratedAt = (value: unknown) => {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return value;
-  }
-
-  const { generatedAt: _generatedAt, ...rest } = value as Record<string, unknown>;
-  return rest;
-};
-const reuseGeneratedAtWhenUnchanged = <T extends { generatedAt: string }>(outputPath: string, nextReport: T): T => {
-  if (!existsSync(outputPath)) {
-    return nextReport;
-  }
-
-  try {
-    const existingReport = JSON.parse(readFileSync(outputPath, "utf8")) as { generatedAt?: unknown };
-    if (
-      typeof existingReport.generatedAt === "string" &&
-      JSON.stringify(withoutTopLevelGeneratedAt(existingReport)) ===
-        JSON.stringify(withoutTopLevelGeneratedAt(nextReport))
-    ) {
-      return { ...nextReport, generatedAt: existingReport.generatedAt } as T;
-    }
-  } catch {
-    return nextReport;
-  }
-
-  return nextReport;
-};
 const isRepoRelativePath = (value: string) =>
   value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
 const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>

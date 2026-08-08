@@ -1877,6 +1877,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/stage-native-fixtures.ts",
   "scripts/verify-native-direct-build-attempt.ts",
@@ -2082,6 +2083,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/stableGeneratedReport.ts",
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
@@ -2508,6 +2510,7 @@ const expectedManualPlanNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeUnblockerSourceSnapshotFiles = [
   "scripts/verify-native-unblocker.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-launch-attempt-report.json",
 ] as const;
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
@@ -3097,6 +3100,7 @@ const expectedZoomGestureEvidenceLabels = [
 ] as const;
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
+  "scripts/stableGeneratedReport.ts",
   "package.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -4672,6 +4676,7 @@ const requiredFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
   "scripts/stage-native-fixtures.ts",
@@ -11212,6 +11217,7 @@ assertSourceSnapshotsCurrent(
   nativeTargetSignalReport.sourceSnapshots,
   [
     "scripts/verify-native-target-signal.ts",
+    "scripts/stableGeneratedReport.ts",
     "docs/test-cases/native-unblocker-report.json",
   ],
 );
