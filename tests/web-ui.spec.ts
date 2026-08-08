@@ -2931,6 +2931,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(saveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号");
   await expect(saveRenameAccountButton).toContainText("保存");
   await saveRenameAccountButton.click();
+  await expect(operationNotice(page)).toContainText("账号重命名已开始");
+  await expect(operationNotice(page)).toContainText("备用账号 将保存为 旅行备用，只会修改账号名称");
+  await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   const busySaveRenameAccountButton = page.getByLabel(/^保存重命名账号/);
   await expect(busySaveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
@@ -3011,6 +3014,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
+  await expect(operationNotice(page)).toContainText("账号删除已开始");
+  await expect(operationNotice(page)).toContainText("旅行备用 将被删除，将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   const busyAccountDeleteConfirmButton = page.getByLabel(/^确认删除账号/);
   await expect(busyAccountDeleteConfirmButton).toHaveAttribute("aria-disabled", "true");
@@ -3098,6 +3104,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename clear notice confirms cleared pending name and unchanged account data",
         "account rename inline controls expose explicit cancel and save labels",
         "account rename start notice confirms save is required before account data changes",
+        "account rename save start notice explains name-only persistence before completion",
         "account rename cancel closes inline editor without renaming the account",
         "account rename cancel notice confirms retained account data",
         "account rename shows busy state while local persistence is pending",
@@ -3113,6 +3120,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "non-active account delete uses in-app confirmation",
         "account delete confirmation summarizes inventory and pattern impact",
         "account delete start notice summarizes deletion impact before confirmation",
+        "account delete save start notice repeats deletion impact before completion",
         "account delete cancel closes confirmation without deleting the account",
         "account delete cancel notice confirms retained account data",
         "account delete save failure keeps confirmation open and restores account list",

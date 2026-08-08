@@ -4811,6 +4811,7 @@ function AppContent() {
         notify('无法重命名', '已存在同名账号。', 'error');
         return;
       }
+      notifyAccountSaveStarted('账号重命名', `${account.name} 将保存为 ${nextName}，只会修改账号名称`);
       await updateState((current) => ({
         ...current,
         accounts: current.accounts.map((item) =>
@@ -4870,6 +4871,7 @@ function AppContent() {
       const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
         ? `${deleteAccountDataLossText} 已切换到 ${nextActiveAccount.name}。`
         : deleteAccountDataLossText;
+      notifyAccountSaveStarted('账号删除', `${account.name} 将被删除，${deleteCompletionText}`);
       await updateState((current) => {
         const nextDataByAccount = { ...current.dataByAccount };
         delete nextDataByAccount[account.id];

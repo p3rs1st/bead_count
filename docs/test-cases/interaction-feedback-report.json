@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T08:43:53.335Z",
+  "generatedAt": "2026-08-08T09:08:55.513Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7926afcd3a433260161448ecb0656820d2675adcd59ea21f8520150e29188496"
+      "sha256": "769d57eebbdd105835ad6f2c8d2da5399acb3a13c6c3bfc554cbd55f58bead72"
     },
     {
       "file": "App.tsx",
-      "sha256": "ea06de432508a5b8565219e9d0f3ba50918b583caac53778f74ad6042992f837"
+      "sha256": "143c6773cdaca78ee742604a625b7989843a3ee8224313b662fff6f88a4aa951"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b82ad65844159b0b78411cf47507e2ff77e44f93fc80f0733c924b1845ec17ec"
+      "sha256": "754f443fec4755a873e906fb0d7dea2dbec7e841e9373bb0883babe9550377f3"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1489,
+    "sourceCheckCount": 1491,
     "reportReferenceCount": 104,
-    "checkedItemCount": 477
+    "checkedItemCount": 479
   },
   "contracts": [
     {
@@ -458,7 +458,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 361,
+      "sourceCheckCount": 363,
       "reportEvidence": [
         {
           "reports": [
@@ -615,6 +615,7 @@
             "correcting new account name clears the stale duplicate-name notice",
             "correcting account rename input clears the stale duplicate-name notice",
             "account rename start notice confirms save is required before account data changes",
+            "account rename save start notice explains name-only persistence before completion",
             "account rename clear notice confirms cleared pending name and unchanged account data",
             "account rename cancel notice confirms retained account data",
             "account rename clear button explains save busy state",
@@ -630,6 +631,7 @@
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete start notice summarizes deletion impact before confirmation",
+            "account delete save start notice repeats deletion impact before completion",
             "account delete cancel works after save failure",
             "account delete cancel notice confirms retained account data",
             "account delete succeeds after save failure retry",
