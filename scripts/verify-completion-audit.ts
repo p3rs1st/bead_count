@@ -28067,7 +28067,7 @@ const finalCompletionDecisionAudit = {
     },
     {
       signal: "native-manual-handoff-synchronized",
-      value: nativeManualHandoffReport.resultEntryChecklist.completionBoundary.isCompletionEvidence,
+      value: nativeManualHandoffReport.passed,
       reason: nativeManualHandoffReport.limitation,
       completionEvidence: false,
     },
@@ -28115,6 +28115,15 @@ assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 5, "final
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-handoff-synchronized" &&
+      signal.value === nativeManualHandoffReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report handoff synchronization separately from completion evidence",
 );
 if (blockerCount > 0) {
   assert.equal(finalCompletionDecisionAudit.status, "not_achieved", "final completion decision audit must remain not achieved while blockers exist");
