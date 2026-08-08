@@ -101,7 +101,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={onSingleApply}",
     handlerSnippets: [
       "const onSingleApply = async () => {\n    if (isActionBlockedByBusy())",
-      "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
+      "const saved = await runBusy('保存库存', async () => {",
+      "notifyInventorySaveStarted('单色库存保存', `将应用 ${displayCode(delta.mard, delta.coco)} 的库存变化 ${formatSignedCount(delta.delta)}`);",
       "const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) =>",
       "const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);",
       "const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';",
@@ -111,7 +112,10 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     reportEvidence: [
       {
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-        checkedItems: ["visible completion notice after inventory edit"],
+        checkedItems: [
+          "visible completion notice after inventory edit",
+          "single inventory save start notice explains pending inventory persistence before completion",
+        ],
       },
       {
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
@@ -132,6 +136,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onBatchApply = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '保存库存',",
       "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);",
+      "notifyInventorySaveStarted('批量库存保存', `将应用 ${recordCountText} 的批量库存变化`);",
       "const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';",
       "const batchApplyAccessibilityHint = hasBatchInput\n    ? appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。')\n    : '填写批量颜色或共享数量后才能应用。';",
       "accessibilityHint={batchApplyAccessibilityHint}",
@@ -140,6 +145,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       {
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
+          "batch inventory save start notice explains pending inventory persistence before completion",
           "successful batch inventory apply clears rows and shared amount",
           "batch apply notice reports ignored invalid rows",
         ],
@@ -1215,7 +1221,8 @@ const contracts: FeedbackContract[] = [
     id: "inventory-feedback",
     requirement: "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
     sourceChecks: [
-      { file: "App.tsx", snippet: "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));" },
+      { file: "App.tsx", snippet: "const saved = await runBusy('保存库存', async () => {" },
+      { file: "App.tsx", snippet: "await applyInventoryDeltas([delta]);" },
       { file: "App.tsx", snippet: "const clearErrorNoticeOnInputChange = () => {\n    setNotice((current) => current?.kind === 'error' ? null : current);\n  };" },
       { file: "App.tsx", snippet: "const updateSingleDeltaInput = (value: string) => {\n    clearErrorNoticeOnInputChange();\n    setSingleDelta(value);\n  };" },
       { file: "App.tsx", snippet: "const updateBatchDeltaInput = (value: string) => {\n    clearErrorNoticeOnInputChange();\n    setBatchDelta(value);\n  };" },

@@ -3026,6 +3026,7 @@ const expectedCompletionNoticeEvidence = [
     action: "single inventory save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
+      "single inventory save start notice explains pending inventory persistence before completion",
       "single inventory save failure keeps typed amount and restores inventory",
       "single inventory save failure preserves active account data snapshot",
       "single inventory apply button recovers after save failure",
@@ -3038,6 +3039,7 @@ const expectedCompletionNoticeEvidence = [
     action: "batch inventory save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
+      "batch inventory save start notice explains pending inventory persistence before completion",
       "batch inventory save failure keeps rows and restores inventory",
       "batch inventory save failure preserves active account data snapshot",
       "batch inventory apply button recovers after save failure",
@@ -3470,7 +3472,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 217,
+    sourceCheckCount: 218,
   },
   {
     id: "backup-export",
@@ -4393,7 +4395,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 284,
+    sourceCheckCount: 286,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4428,7 +4430,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 208,
+    sourceCheckCount: 209,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -4489,8 +4491,8 @@ const expectedLongActionEntryPointIds = [
   "account-delete-confirm",
 ] as const;
 const expectedLongActionEntryPointEvidence = [
-  { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 11, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
-  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
+  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   {

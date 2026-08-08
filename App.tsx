@@ -2043,6 +2043,13 @@ function AppContent() {
       'info',
     );
   };
+  const notifyInventorySaveStarted = (title: string, detail: string) => {
+    notify(
+      `${title}已开始`,
+      `${detail}；正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。`,
+      'info',
+    );
+  };
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
@@ -3381,7 +3388,10 @@ function AppContent() {
       notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');
       return;
     }
-    const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));
+    const saved = await runBusy('保存库存', async () => {
+      notifyInventorySaveStarted('单色库存保存', `将应用 ${displayCode(delta.mard, delta.coco)} 的库存变化 ${formatSignedCount(delta.delta)}`);
+      await applyInventoryDeltas([delta]);
+    });
     if (saved) {
       setSingleDelta('');
     }
@@ -3592,6 +3602,8 @@ function AppContent() {
           await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
           return;
         }
+        const recordCountText = await describeInventoryDeltaRecordCountResponsive(preview.deltas);
+        notifyInventorySaveStarted('批量库存保存', `将应用 ${recordCountText} 的批量库存变化`);
         await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
         setBatchCodes('');
         setBatchDelta('');

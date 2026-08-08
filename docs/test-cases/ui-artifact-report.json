@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-08T09:08:53.688Z",
+  "generatedAt": "2026-08-08T09:42:54.346Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "858b676b6aca6ebd296c78256e44ab5fe3788389de261a42c89c1fe9673c68d2"
+      "sha256": "ebfff719eb56801c327f6b1d4c3c2f532f782d68db5008d9c58aadbf18485b8c"
     },
     {
       "file": "App.tsx",
-      "sha256": "143c6773cdaca78ee742604a625b7989843a3ee8224313b662fff6f88a4aa951"
+      "sha256": "5c5c039b0c716fa66db65e4c81575000ece9bd5a126e9718e52ec7e66f8a7013"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "754f443fec4755a873e906fb0d7dea2dbec7e841e9373bb0883babe9550377f3"
+      "sha256": "60b9f5e68ee57b0095648d02cd05d0683941df79805993cee7c8d938b73b407c"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 157,
+      "checkedCount": 159,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -347,7 +347,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 157,
+      "checkedCount": 159,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -555,6 +555,7 @@
         ],
         "reportCount": 2,
         "checkedItems": [
+          "single inventory save start notice explains pending inventory persistence before completion",
           "single inventory save failure keeps typed amount and restores inventory",
           "single inventory save failure preserves active account data snapshot",
           "single inventory apply button recovers after save failure",
@@ -570,6 +571,7 @@
         ],
         "reportCount": 2,
         "checkedItems": [
+          "batch inventory save start notice explains pending inventory persistence before completion",
           "batch inventory save failure keeps rows and restores inventory",
           "batch inventory save failure preserves active account data snapshot",
           "batch inventory apply button recovers after save failure",
@@ -1123,7 +1125,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 217
+        "sourceCheckCount": 218
       },
       {
         "id": "backup-export",

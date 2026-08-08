@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T09:08:55.513Z",
+  "generatedAt": "2026-08-08T09:42:56.123Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "769d57eebbdd105835ad6f2c8d2da5399acb3a13c6c3bfc554cbd55f58bead72"
+      "sha256": "a64275f6b9457d29d4626b01e4f1c43d42e8e64a8215dcc7ab0377d2a6433062"
     },
     {
       "file": "App.tsx",
-      "sha256": "143c6773cdaca78ee742604a625b7989843a3ee8224313b662fff6f88a4aa951"
+      "sha256": "5c5c039b0c716fa66db65e4c81575000ece9bd5a126e9718e52ec7e66f8a7013"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "754f443fec4755a873e906fb0d7dea2dbec7e841e9373bb0883babe9550377f3"
+      "sha256": "60b9f5e68ee57b0095648d02cd05d0683941df79805993cee7c8d938b73b407c"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1491,
+    "sourceCheckCount": 1496,
     "reportReferenceCount": 104,
-    "checkedItemCount": 479
+    "checkedItemCount": 481
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 284,
+      "sourceCheckCount": 286,
       "reportEvidence": [
         {
           "reports": [
@@ -195,7 +195,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 208,
+      "sourceCheckCount": 209,
       "reportEvidence": [
         {
           "reports": [
@@ -655,7 +655,7 @@
     {
       "id": "single-inventory-apply",
       "label": "应用单色库存",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -663,7 +663,8 @@
             "mobile-direct-actions-report.json"
           ],
           "checkedItems": [
-            "visible completion notice after inventory edit"
+            "visible completion notice after inventory edit",
+            "single inventory save start notice explains pending inventory persistence before completion"
           ],
           "reportCount": 2
         },
@@ -684,7 +685,7 @@
     {
       "id": "batch-inventory-apply",
       "label": "应用批量库存",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -692,6 +693,7 @@
             "mobile-direct-actions-report.json"
           ],
           "checkedItems": [
+            "batch inventory save start notice explains pending inventory persistence before completion",
             "successful batch inventory apply clears rows and shared amount",
             "batch apply notice reports ignored invalid rows"
           ],

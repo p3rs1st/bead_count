@@ -1619,10 +1619,17 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
   await expect(page.getByLabel("单色预览")).toContainText("库存总数 0 → 25");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("应用单色库存").click();
+  await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("单色库存保存已开始");
+  await expect(operationNotice(page)).toContainText("将应用 M F2 / C C02 的库存变化 +25");
+  await expect(operationNotice(page)).toContainText("正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
   await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 0 → 25（+25）。");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
   await replaceInputValue(singleMardInput, "");
   await replaceInputValue(singleCocoInput, "F08");
@@ -1702,8 +1709,16 @@ test("single and batch inventory edits plus account creation work from UI contro
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
   });
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("应用批量库存").click();
+  await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("批量库存保存已开始");
+  await expect(operationNotice(page)).toContainText("将应用 2 种拼豆 的批量库存变化");
+  await expect(operationNotice(page)).toContainText("正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("批量库存已更新");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("应用批量库存")).toHaveAttribute("aria-disabled", "true");
@@ -2516,6 +2531,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory clear closes pending color suggestions",
         "operation notice can be dismissed after feedback is read",
         "visible completion notice after inventory edit",
+        "single inventory save start notice explains pending inventory persistence before completion",
         "single inventory save failure keeps typed amount and restores inventory",
         "single inventory save failure preserves active account data snapshot",
         "single inventory apply button recovers after save failure",
@@ -2531,6 +2547,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory save failure preserves active account data snapshot",
         "batch inventory apply button recovers after save failure",
         "batch inventory apply succeeds after save failure retry",
+        "batch inventory save start notice explains pending inventory persistence before completion",
         "successful batch inventory apply clears rows and shared amount",
         "batch preview summarizes valid rows before applying",
         "batch preview explains active quantity parsing mode",
@@ -4374,7 +4391,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await fileChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
-  await expect(page.getByText("持久化图纸")).toBeVisible();
+  await expect(page.getByText("持久化图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
 
   await page.reload();
@@ -4383,7 +4400,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("9", { exact: true }).first()).toBeVisible();
   await page.getByText("图纸", { exact: true }).click();
-  await expect(page.getByText("持久化图纸")).toBeVisible();
+  await expect(page.getByText("持久化图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
