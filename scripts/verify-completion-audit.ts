@@ -28392,6 +28392,89 @@ const firstBlockedExitCriterion = completionEvidenceBoundaryAudit.completionExit
   (criterion) => !criterion.satisfied,
 );
 const currentWaitAction = nativeManualTargetSignalIntakeAudit.unblockSequence[0];
+const afterTargetSignalActions: NativeTargetUnblockStep[] = [
+  {
+    id: "refresh-target-signal",
+    action: "After a native target signal appears, refresh the lightweight target-signal report.",
+    command: "npm run test:native-target-signal",
+    evidence: "docs/test-cases/native-target-signal-report.json",
+    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+  {
+    id: "refresh-native-unblocker",
+    action: "Refresh the full native unblocker gate so the target signal is validated against adb, KVM, and simulator availability.",
+    command: "npm run test:native-unblocker",
+    evidence: "docs/test-cases/native-unblocker-report.json",
+    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+  {
+    id: "confirm-target-signal",
+    action: "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+    command: "npm run test:native-target-signal",
+    evidence: "docs/test-cases/native-target-signal-report.json",
+    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+  {
+    id: "refresh-native-readiness",
+    action: "Refresh native readiness and use the case next-step rows for adb-backed capture commands.",
+    command: "npm run test:native-readiness",
+    evidence: "docs/test-cases/native-readiness-report.json",
+    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+  {
+    id: "refresh-native-manual-handoff",
+    action: "Refresh the connected-device handoff table before executing native/manual cases.",
+    command: "npm run test:native-manual-handoff",
+    evidence: "docs/test-cases/native-manual-handoff-report.json",
+    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+  {
+    id: "run-native-manual-session-preflight",
+    action: "Run the session preflight before native/manual capture and continue only when it reports a usable native target.",
+    command: "npm run test:native-manual-session-preflight",
+    evidence: "docs/test-cases/native-manual-session-preflight-report.json",
+    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  },
+];
+const requiredAfterTargetSignalCommands = [
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:native-readiness",
+  "npm run test:native-manual-handoff",
+  "npm run test:native-manual-session-preflight",
+];
+assert.equal(currentWaitAction.id, "wait-for-native-target", "current wait action must remain the blocked wait step");
+assert.equal(
+  currentWaitAction.command,
+  nativeTargetWaitCommand,
+  "current wait action must remain the bounded native target wait helper",
+);
+assert.equal(afterTargetSignalActions[0].command, "npm run test:native-target-signal", "post-signal actions must start by refreshing the target signal report");
+assert.equal(
+  afterTargetSignalActions[1].command,
+  "npm run test:native-unblocker",
+  "post-signal actions must refresh the native unblocker after the first target signal refresh",
+);
+assert.equal(
+  afterTargetSignalActions[2].command,
+  "npm run test:native-target-signal",
+  "post-signal actions must confirm the target signal after refreshing the unblocker",
+);
+for (const command of requiredAfterTargetSignalCommands) {
+  assert(
+    afterTargetSignalActions.some((action) => action.command === command),
+    `post-signal actions must include ${command}`,
+  );
+}
+for (const action of afterTargetSignalActions) {
+  assertKnownUnblockCommand(action.command, `${action.id} post-signal action`);
+  assertArtifactReadyOrGeneratedByCompletionAudit(action.evidence, `${action.id} post-signal action`);
+  assert.equal(
+    action.executableNow,
+    nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+    `${action.id} executable flag must mirror current target-signal rerun permission`,
+  );
+}
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
   objectiveRestatement: {
@@ -28461,6 +28544,7 @@ const finalCompletionDecisionAudit = {
     command: firstBlockedExitCriterion?.command ?? "none",
     evidence: firstBlockedExitCriterion?.evidence ?? "none",
     currentWaitAction,
+    afterTargetSignalActions,
     detail: firstBlockedExitCriterion?.detail ?? "none",
   },
   decision:
@@ -28503,6 +28587,7 @@ const report = {
   blockerCount,
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
+  afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
   blockerGroups,
   blockerCategorySummary,
   blockerCategories,
@@ -29051,6 +29136,21 @@ assert.equal(
   "docs/test-cases/native-target-signal-wait-report.json",
   "completion audit report top-level wait action must expose the wait report artifact",
 );
+assert.deepEqual(
+  report.afterTargetSignalActions,
+  finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
+  "completion audit report top-level post-signal actions must mirror final decision audit",
+);
+for (const command of requiredAfterTargetSignalCommands) {
+  assert(
+    report.afterTargetSignalActions.some((action) => action.command === command),
+    `completion audit report top-level post-signal actions must include ${command}`,
+  );
+}
+assert(
+  report.afterTargetSignalActions.every((action) => action.command !== nativeTargetWaitCommand),
+  "post-signal actions must not duplicate the current wait helper",
+);
 if (!report.completionAchieved) {
   assert.notEqual(
     report.nextRequiredGate.id,
@@ -29101,6 +29201,8 @@ const completionAuditMarkdown = [
   `- Next required evidence: \`${report.nextRequiredGate.evidence}\``,
   `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
+  "- After target signal actions:",
+  formatMarkdownCommands(afterTargetSignalActions.map((action) => action.command)),
   "",
   "## Final Completion Decision Audit",
   "",
@@ -29134,6 +29236,8 @@ const completionAuditMarkdown = [
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
   `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
+  "  - After target signal actions:",
+  formatMarkdownCommands(afterTargetSignalActions.map((action) => action.command)),
   `  - Detail: ${finalCompletionDecisionAudit.nextRequiredGate.detail}`,
   `- Decision: ${finalCompletionDecisionAudit.decision}`,
   "",
@@ -29816,6 +29920,10 @@ assert(
       `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
     ),
   "completion audit markdown summary must expose the bounded wait command in the top-level blocked status",
+);
+assert(
+  requiredAfterTargetSignalCommands.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
+  "completion audit markdown summary must expose the post-signal verification sequence",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${finalCompletionDecisionAudit.status}`) &&

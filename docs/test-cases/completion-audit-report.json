@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T11:58:37.666Z",
+  "generatedAt": "2026-08-08T12:01:59.692Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "40cfd2f51e723e1c6a60a7f659de57cc286c44ef5a1ba1e07e9f8e2c1d4e1469"
+      "sha256": "bbf3864039481cc933dabac30c5d0585c5b15aa64d70a2248ae424c2cc236328"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -287,7 +287,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "444f26ab818b9f8d0100597f4a7124de281e9b83fd417496387883df3163fc3a"
+      "sha256": "a9c8bee4a6e0038a2c07c12a790bc4e95eb0b45cbeceeadb467ee9f12ed22259"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -307,7 +307,7 @@
     },
     {
       "file": "docs/test-cases/native-readiness-report.json",
-      "sha256": "059df3052c99c176b07cf456c865b071a7bd47edaed81d06354a90b3542919c1"
+      "sha256": "c9af03c511915330691a621497267e2286d7e54745b36fc551227fe0a7c13765"
     },
     {
       "file": "docs/test-cases/native-file-helper-report.json",
@@ -379,11 +379,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "31b700765c4ab4b2e0918845c7096c3b55ee08c305d6990c0226766bf84ab690"
+      "sha256": "917b1bd6808b9ab91521e747f2753d6cb0d5ae12a7c855ba944d475d655c5904"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "35a938fa808e4b96886dc99c4f49cd7f76872027cd1739526d2b9497d7b61e2a"
+      "sha256": "4797863e5e2d2f9c572c9b2ad53bdac437ece18eadb0d43d1da74b2bab5e79d6"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -403,7 +403,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "87e9b8d8b3f1ff83f462bff3c5db601a20f4087f4804f388c6b2704470dbbd57"
+      "sha256": "47d9d3e3cc013f83393c43adafadea1f0d65083d59ab7971f60b7d8eccf4f81a"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -511,6 +511,50 @@
       "evidence": "docs/test-cases/native-target-signal-wait-report.json",
       "executableNow": false
     },
+    "afterTargetSignalActions": [
+      {
+        "id": "refresh-target-signal",
+        "action": "After a native target signal appears, refresh the lightweight target-signal report.",
+        "command": "npm run test:native-target-signal",
+        "evidence": "docs/test-cases/native-target-signal-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "refresh-native-unblocker",
+        "action": "Refresh the full native unblocker gate so the target signal is validated against adb, KVM, and simulator availability.",
+        "command": "npm run test:native-unblocker",
+        "evidence": "docs/test-cases/native-unblocker-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "confirm-target-signal",
+        "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+        "command": "npm run test:native-target-signal",
+        "evidence": "docs/test-cases/native-target-signal-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "refresh-native-readiness",
+        "action": "Refresh native readiness and use the case next-step rows for adb-backed capture commands.",
+        "command": "npm run test:native-readiness",
+        "evidence": "docs/test-cases/native-readiness-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "refresh-native-manual-handoff",
+        "action": "Refresh the connected-device handoff table before executing native/manual cases.",
+        "command": "npm run test:native-manual-handoff",
+        "evidence": "docs/test-cases/native-manual-handoff-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "run-native-manual-session-preflight",
+        "action": "Run the session preflight before native/manual capture and continue only when it reports a usable native target.",
+        "command": "npm run test:native-manual-session-preflight",
+        "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+        "executableNow": false
+      }
+    ],
     "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "currentWaitAction": {
@@ -520,6 +564,50 @@
     "evidence": "docs/test-cases/native-target-signal-wait-report.json",
     "executableNow": false
   },
+  "afterTargetSignalActions": [
+    {
+      "id": "refresh-target-signal",
+      "action": "After a native target signal appears, refresh the lightweight target-signal report.",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-unblocker",
+      "action": "Refresh the full native unblocker gate so the target signal is validated against adb, KVM, and simulator availability.",
+      "command": "npm run test:native-unblocker",
+      "evidence": "docs/test-cases/native-unblocker-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "confirm-target-signal",
+      "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-readiness",
+      "action": "Refresh native readiness and use the case next-step rows for adb-backed capture commands.",
+      "command": "npm run test:native-readiness",
+      "evidence": "docs/test-cases/native-readiness-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-manual-handoff",
+      "action": "Refresh the connected-device handoff table before executing native/manual cases.",
+      "command": "npm run test:native-manual-handoff",
+      "evidence": "docs/test-cases/native-manual-handoff-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "run-native-manual-session-preflight",
+      "action": "Run the session preflight before native/manual capture and continue only when it reports a usable native target.",
+      "command": "npm run test:native-manual-session-preflight",
+      "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+      "executableNow": false
+    }
+  ],
   "blockerGroups": [
     {
       "requirement": "方便使用：常用流程可快捷完成且状态清晰",
@@ -7411,7 +7499,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 715,
-      "totalBytes": 32034021,
+      "totalBytes": 32035470,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -7521,6 +7609,50 @@
         "evidence": "docs/test-cases/native-target-signal-wait-report.json",
         "executableNow": false
       },
+      "afterTargetSignalActions": [
+        {
+          "id": "refresh-target-signal",
+          "action": "After a native target signal appears, refresh the lightweight target-signal report.",
+          "command": "npm run test:native-target-signal",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "refresh-native-unblocker",
+          "action": "Refresh the full native unblocker gate so the target signal is validated against adb, KVM, and simulator availability.",
+          "command": "npm run test:native-unblocker",
+          "evidence": "docs/test-cases/native-unblocker-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "confirm-target-signal",
+          "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+          "command": "npm run test:native-target-signal",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "refresh-native-readiness",
+          "action": "Refresh native readiness and use the case next-step rows for adb-backed capture commands.",
+          "command": "npm run test:native-readiness",
+          "evidence": "docs/test-cases/native-readiness-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "refresh-native-manual-handoff",
+          "action": "Refresh the connected-device handoff table before executing native/manual cases.",
+          "command": "npm run test:native-manual-handoff",
+          "evidence": "docs/test-cases/native-manual-handoff-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "run-native-manual-session-preflight",
+          "action": "Run the session preflight before native/manual capture and continue only when it reports a usable native target.",
+          "command": "npm run test:native-manual-session-preflight",
+          "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+          "executableNow": false
+        }
+      ],
       "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     },
     "decision": "Completion is not achieved because native/manual evidence, completed result entry, applied results, and a zero-blocker completion audit are still missing."
@@ -27217,7 +27349,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "40cfd2f51e723e1c6a60a7f659de57cc286c44ef5a1ba1e07e9f8e2c1d4e1469"
+          "sha256": "bbf3864039481cc933dabac30c5d0585c5b15aa64d70a2248ae424c2cc236328"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27309,7 +27441,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-session-preflight-report.json",
-          "sha256": "cdcb4c1d4bb6287d3c221821ed2e6d23b0bec509de4e8c8506bafbc9a40ab016"
+          "sha256": "3be1bce013d16a8d2b860fb9d18a58f55e61dd66e645f914c8dfdd42ecd7c279"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -27445,7 +27577,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "35a938fa808e4b96886dc99c4f49cd7f76872027cd1739526d2b9497d7b61e2a"
+          "sha256": "4797863e5e2d2f9c572c9b2ad53bdac437ece18eadb0d43d1da74b2bab5e79d6"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -27723,7 +27855,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-session-preflight-report.json",
-          "sha256": "cdcb4c1d4bb6287d3c221821ed2e6d23b0bec509de4e8c8506bafbc9a40ab016"
+          "sha256": "3be1bce013d16a8d2b860fb9d18a58f55e61dd66e645f914c8dfdd42ecd7c279"
         }
       ],
       "nativeManualResultDraft": [
@@ -29345,7 +29477,7 @@
         ".jpg": 9,
         ".webp": 1
       },
-      "totalBytes": 32034021,
+      "totalBytes": 32035470,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -30151,7 +30283,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "a547abfcb1068788192d73de9d5e0f3f47b5b88e6e6603a6286932bf126c8e37",
         "evidenceGapsReport": "b7677ceec1436af1173b14ff62ee009bab55605c267a2492a5104d5f39da8e0b",
-        "handoffReport": "35a938fa808e4b96886dc99c4f49cd7f76872027cd1739526d2b9497d7b61e2a"
+        "handoffReport": "4797863e5e2d2f9c572c9b2ad53bdac437ece18eadb0d43d1da74b2bab5e79d6"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
