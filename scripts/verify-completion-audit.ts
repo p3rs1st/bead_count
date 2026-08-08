@@ -6032,6 +6032,13 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     result: string;
     reason: string;
   };
+  afterTargetSignalActions: Array<{
+    id: string;
+    command: string;
+    evidence: string;
+    executableNow: boolean;
+  }>;
+  verificationCommandsAfterNewSignal: string[];
   nextActions: string[];
   limitation: string;
 };
@@ -11076,6 +11083,29 @@ assert(
 assert(
   nativeUnblockerReport.nextActions.every((action) => nativeTargetGateMarkdown.includes(action)),
   "native target gate markdown must include every native unblocker next action",
+);
+assert.deepEqual(
+  nativeUnblockerReport.verificationCommandsAfterNewSignal.slice(0, 5),
+  [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-readiness",
+    "npm run test:native-manual-handoff",
+    "npm run test:native-manual-session-preflight",
+  ],
+  "native unblocker report must expose the machine-readable post-signal verification entry sequence",
+);
+assert(
+  nativeUnblockerReport.afterTargetSignalActions.every((action) =>
+    nativeUnblockerReport.verificationCommandsAfterNewSignal.includes(action.command),
+  ),
+  "native unblocker structured post-signal actions must be included in the full post-signal command sequence",
+);
+assert(
+  nativeUnblockerReport.verificationCommandsAfterNewSignal.every((command) =>
+    nativeTargetGateMarkdown.includes(`- \`${command}\``),
+  ),
+  "native target gate markdown must mirror every native unblocker post-signal verification command",
 );
 assert(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ||
@@ -28475,6 +28505,30 @@ for (const action of afterTargetSignalActions) {
     `${action.id} executable flag must mirror current target-signal rerun permission`,
   );
 }
+const verificationCommandsAfterNewSignal = nativeUnblockerReport.verificationCommandsAfterNewSignal;
+for (const command of verificationCommandsAfterNewSignal) {
+  assertKnownUnblockCommand(command, "completion audit full post-signal verification sequence");
+}
+for (const command of requiredAfterTargetSignalCommands) {
+  assert(
+    verificationCommandsAfterNewSignal.includes(command),
+    `completion audit full post-signal verification sequence must include ${command}`,
+  );
+}
+assert(
+  verificationCommandsAfterNewSignal.includes("npm run test:native-manual-result-entry-checklist") &&
+    verificationCommandsAfterNewSignal.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    ) &&
+    verificationCommandsAfterNewSignal.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    ) &&
+    verificationCommandsAfterNewSignal.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    ) &&
+    verificationCommandsAfterNewSignal.includes("npm run test:completion-audit"),
+  "completion audit full post-signal verification sequence must include result-entry, candidate, apply, and final audit commands",
+);
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
   objectiveRestatement: {
@@ -28545,6 +28599,7 @@ const finalCompletionDecisionAudit = {
     evidence: firstBlockedExitCriterion?.evidence ?? "none",
     currentWaitAction,
     afterTargetSignalActions,
+    verificationCommandsAfterNewSignal,
     detail: firstBlockedExitCriterion?.detail ?? "none",
   },
   decision:
@@ -28588,6 +28643,7 @@ const report = {
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
+  verificationCommandsAfterNewSignal: finalCompletionDecisionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
   blockerGroups,
   blockerCategorySummary,
   blockerCategories,
@@ -29151,6 +29207,15 @@ assert(
   report.afterTargetSignalActions.every((action) => action.command !== nativeTargetWaitCommand),
   "post-signal actions must not duplicate the current wait helper",
 );
+assert.deepEqual(
+  report.verificationCommandsAfterNewSignal,
+  nativeUnblockerReport.verificationCommandsAfterNewSignal,
+  "completion audit report top-level full post-signal verification commands must mirror native unblocker",
+);
+assert(
+  report.verificationCommandsAfterNewSignal.every((command) => command !== nativeTargetWaitCommand),
+  "full post-signal verification commands must not duplicate the current wait helper",
+);
 if (!report.completionAchieved) {
   assert.notEqual(
     report.nextRequiredGate.id,
@@ -29203,6 +29268,8 @@ const completionAuditMarkdown = [
   `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "- After target signal actions:",
   formatMarkdownCommands(afterTargetSignalActions.map((action) => action.command)),
+  "- Full post-signal verification sequence:",
+  formatMarkdownCommands(verificationCommandsAfterNewSignal),
   "",
   "## Final Completion Decision Audit",
   "",
@@ -29238,6 +29305,8 @@ const completionAuditMarkdown = [
   `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "  - After target signal actions:",
   formatMarkdownCommands(afterTargetSignalActions.map((action) => action.command)),
+  "  - Full post-signal verification sequence:",
+  formatMarkdownCommands(verificationCommandsAfterNewSignal),
   `  - Detail: ${finalCompletionDecisionAudit.nextRequiredGate.detail}`,
   `- Decision: ${finalCompletionDecisionAudit.decision}`,
   "",
@@ -29924,6 +29993,10 @@ assert(
 assert(
   requiredAfterTargetSignalCommands.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
   "completion audit markdown summary must expose the post-signal verification sequence",
+);
+assert(
+  verificationCommandsAfterNewSignal.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
+  "completion audit markdown summary must expose the full post-signal verification sequence",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${finalCompletionDecisionAudit.status}`) &&
