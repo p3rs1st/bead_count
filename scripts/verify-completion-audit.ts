@@ -28854,6 +28854,36 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "test-evidence-integrity-passed",
+      value: testEvidenceIntegrityReport.passed,
+      reason: testEvidenceIntegrityReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-manual-clean-state-passed",
+      value: nativeManualCleanStateReport.passed,
+      reason: nativeManualCleanStateReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-result-readiness-negative-passed",
+      value: nativeManualResultReadinessNegativeReport.passed,
+      reason: nativeManualResultReadinessNegativeReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-result-apply-negative-passed",
+      value: nativeManualResultApplyNegativeReport.passed,
+      reason: nativeManualResultApplyNegativeReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "native-session-preflight-negative-passed",
+      value: nativeManualSessionPreflightNegativeReport.passed,
+      reason: nativeManualSessionPreflightNegativeReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "result-entry-checklist-ready",
       value: nativeManualResultEntryChecklistReport.completionBoundary.isCompletionEvidence,
       reason: "The result-entry checklist is a handoff aid only; completion requires real capture artifacts, completed notes, readiness, apply, and zero blockers.",
@@ -28896,7 +28926,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 15, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 20, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -28999,6 +29029,51 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report handoff synchronization separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "test-evidence-integrity-passed" &&
+      signal.value === testEvidenceIntegrityReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report test evidence integrity separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-clean-state-passed" &&
+      signal.value === nativeManualCleanStateReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native manual clean-state separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-result-readiness-negative-passed" &&
+      signal.value === nativeManualResultReadinessNegativeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report readiness negative guardrails separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-result-apply-negative-passed" &&
+      signal.value === nativeManualResultApplyNegativeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report apply negative guardrails separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-session-preflight-negative-passed" &&
+      signal.value === nativeManualSessionPreflightNegativeReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report session preflight negative guardrails separately from completion evidence",
 );
 if (blockerCount > 0) {
   assert.equal(finalCompletionDecisionAudit.status, "not_achieved", "final completion decision audit must remain not achieved while blockers exist");

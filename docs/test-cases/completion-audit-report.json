@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T13:35:07.000Z",
+  "generatedAt": "2026-08-08T13:37:51.151Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "978f3fa94983293627f845b9c44eda02508cac8823fea7325a39f0b06b8715e0"
+      "sha256": "e09dddff8ef37c408f7fccba63a86a14d8faf4b5d2af7ef791bdef163895011d"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -287,7 +287,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "bc8c5cdf6aee26e86cf4108e0cfa2a8e863060d027cb1cb2045bf1cada8e81d1"
+      "sha256": "93ff03982d47180b5d53232560e28a0f98b10a3cb19ab82118630ab77e2d67ba"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -379,11 +379,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "f074b17e82fca8fa3b55c2569b188022b3db95ba8cc993d280be5f4c8ac3c79c"
+      "sha256": "7342399ae3cf64aefa218a3127b7ef0db97e2421d83fcca73cc7c91fe025d2c7"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "9f3ccbb1ad0da8f628b8530c3241d5755350ec9d44fc6561ece45d769a12974d"
+      "sha256": "4d2e4d4a6ccea9c6f8ac69c7ad4ca41a841ca80e12c05b0f24eea52c205a3448"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -403,7 +403,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "4d4f25072f70099aa653c91fa3113ee3e15d47fab6ce6c322e1e8e8dca3aea3b"
+      "sha256": "30b2cee4ccdb6932d8b932888dad2fe4e33a97c1005fc2eda8be4b8274dc6668"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7628,7 +7628,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 715,
-      "totalBytes": 32091457,
+      "totalBytes": 32106233,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -7751,6 +7751,36 @@
         "signal": "native-manual-handoff-synchronized",
         "value": true,
         "reason": "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "test-evidence-integrity-passed",
+        "value": true,
+        "reason": "This verifier checks saved evidence integrity and signatures. It does not execute native/manual workflows or judge whether blocked native evidence is complete.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-manual-clean-state-passed",
+        "value": true,
+        "reason": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-result-readiness-negative-passed",
+        "value": true,
+        "reason": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, candidate-init/apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result, blank-result-tester, blank-result-executedAt, result-executedAt-outside-summary-window, blank-result-environment, blank-result-observations, duplicate result evidence paths, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with duplicate capture commands, passed evidence with mismatched capture commands, passed evidence with environment missing app package, passed invalid capture provenance evidence, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence file paths, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review account/export UI status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-result-apply-negative-passed",
+        "value": true,
+        "reason": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, candidate-init/apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result, blank-result-tester, blank-result-executedAt, result-executedAt-outside-summary-window, blank-result-environment, blank-result-observations, duplicate result evidence paths, wrong completion blocker coverage, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with duplicate capture commands, passed evidence with mismatched capture commands, passed evidence with environment missing app package, passed invalid capture provenance evidence, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence file paths, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed wrong output video status evidence, passed serial mismatch video status evidence, passed pull serial mismatch video status evidence, passed stale video status evidence, passed missing human review native screen evidence, passed human review notes missing reviewed Web report evidence, passed missing human review account/export UI status evidence, passed invalid gfxinfo evidence, passed invalid UI hierarchy evidence, passed invalid device props evidence, passed stale base screenshot status evidence, passed stale base UI hierarchy status evidence, passed stale case screenshot status evidence, passed wrong output case screenshot status evidence, passed serial mismatch case screenshot status evidence, passed wrong app foreground evidence, passed missing foreground focus evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+        "completionEvidence": false
+      },
+      {
+        "signal": "native-session-preflight-negative-passed",
+        "value": true,
+        "reason": "This negative verifier mutates only temporary in-place report contents, restores them, and confirms the native/manual session preflight rejects unsafe inputs. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence.",
         "completionEvidence": false
       },
       {
@@ -27584,7 +27614,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "978f3fa94983293627f845b9c44eda02508cac8823fea7325a39f0b06b8715e0"
+          "sha256": "e09dddff8ef37c408f7fccba63a86a14d8faf4b5d2af7ef791bdef163895011d"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -27812,7 +27842,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "9f3ccbb1ad0da8f628b8530c3241d5755350ec9d44fc6561ece45d769a12974d"
+          "sha256": "4d2e4d4a6ccea9c6f8ac69c7ad4ca41a841ca80e12c05b0f24eea52c205a3448"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -29712,7 +29742,7 @@
         ".jpg": 9,
         ".webp": 1
       },
-      "totalBytes": 32091457,
+      "totalBytes": 32106233,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -30518,7 +30548,7 @@
         "candidateSkeleton": "2059cce3fa5a25cc23c892676a2954d4010d6b5fff3a22e9db97073c5cb5b9e3",
         "draftReport": "c3cc93e81cf0c97ac3fad5bb1779a3660db6969f9f86fe63f250b7d6ff5cd5d7",
         "evidenceGapsReport": "abdb0181a0dbb7d3898f1091244a9edb84557b506b1cfb1e10dbc42472dcf560",
-        "handoffReport": "9f3ccbb1ad0da8f628b8530c3241d5755350ec9d44fc6561ece45d769a12974d"
+        "handoffReport": "4d2e4d4a6ccea9c6f8ac69c7ad4ca41a841ca80e12c05b0f24eea52c205a3448"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
