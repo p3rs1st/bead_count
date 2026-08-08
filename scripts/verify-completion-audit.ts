@@ -16267,6 +16267,8 @@ assert(
   /read-only verifier/.test(nativeManualResultReadinessReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultReadinessReport.limitation) &&
     /current filesystem checks/.test(nativeManualResultReadinessReport.limitation) &&
+    /rejects symlink or directory candidates/.test(nativeManualResultReadinessReport.limitation) &&
+    /candidate-init\/apply\/queue\/readiness report-shaped files/.test(nativeManualResultReadinessReport.limitation) &&
     /does not edit manual-native-results\.json/.test(nativeManualResultReadinessReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualResultReadinessReport.limitation),
   "native manual result readiness limitation must keep result-entry boundary explicit",
@@ -17730,7 +17732,7 @@ assert(
     /queue has no missing evidence/.test(nativeManualResultApplyReport.limitation) &&
     /referenced capture artifact exists in the current filesystem/.test(nativeManualResultApplyReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
-    /rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects/.test(
+    /rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, candidate-init\/apply\/queue\/readiness report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects/.test(
       nativeManualResultApplyReport.limitation,
     ),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",

@@ -1451,7 +1451,7 @@ const writeReport = (
     validationStdoutTail: fields.validationStdout ? commandTail(fields.validationStdout) : [],
     validationStderrTail: fields.validationStderr ? commandTail(fields.validationStderr) : [],
     limitation:
-      "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper, including current filesystem checks for every capture artifact referenced by the execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
+      "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper, including current filesystem checks for every capture artifact referenced by the execution queue. It rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, and candidate-init/apply/queue/readiness report-shaped files. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };

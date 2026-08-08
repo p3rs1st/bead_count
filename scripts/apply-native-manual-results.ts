@@ -335,7 +335,7 @@ const writeReport = (
     postApplyStderrTail: fields.postApplyStderr ? commandTail(fields.postApplyStderr) : [],
     appliedSha256: fields.appliedSha256,
     limitation:
-      "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, readiness/apply/queue report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects.",
+      "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, candidate-init/apply/queue/readiness report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };

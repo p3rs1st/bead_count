@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T01:44:48.806Z",
+  "generatedAt": "2026-08-08T01:54:08.008Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "f08d520aba17de7067aed494e32a0dfb4d46704cb662a6d6e46268bf52a14986"
+      "sha256": "9917012d6311217d064fd134941930a218053f45802e89d4ce44c0d8dd1324c0"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "8f2b5198bab2e38ae71c181d24b9412f01a5a9c0ce5f06d8b6558fd9d2c66f17"
+      "sha256": "402c7514b172aafac317f5ce0745c6b22352812df9b80f981ee399bebae0b47e"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -173,5 +173,5 @@
   },
   "validationStdoutTail": [],
   "validationStderrTail": [],
-  "limitation": "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper, including current filesystem checks for every capture artifact referenced by the execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
+  "limitation": "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper, including current filesystem checks for every capture artifact referenced by the execution queue. It rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, and candidate-init/apply/queue/readiness report-shaped files. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
 }

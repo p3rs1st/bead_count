@@ -2124,6 +2124,7 @@ assert(
 assert(
   /rejects symlink or directory candidates/.test(applyReport.limitation) &&
     /generated template, device draft, candidate skeleton/.test(applyReport.limitation) &&
+    /candidate-init\/apply\/queue\/readiness report-shaped files/.test(applyReport.limitation) &&
     /queue-incomplete candidates/.test(applyReport.limitation),
   "apply report limitation must document rejected candidate sources",
 );

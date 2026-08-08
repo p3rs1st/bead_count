@@ -1738,7 +1738,7 @@ assert(
 assert(
   /only applies a tester-supplied candidate result file/.test(applyReport.limitation) &&
     /queue has no missing evidence/.test(applyReport.limitation) &&
-    /rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects/.test(
+    /rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, candidate-init\/apply\/queue\/readiness report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects/.test(
       applyReport.limitation,
     ),
   "native manual result apply report limitation must keep the result write boundary explicit",
