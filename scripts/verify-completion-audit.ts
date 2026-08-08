@@ -29047,6 +29047,13 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "evidence-integrity-guardrail-passed",
+      value: evidenceIntegrityGuardrailAudit.status === "passed",
+      reason:
+        "Evidence-integrity guardrails verify source snapshots, completion-claim consistency, clean state, and QA/tooling boundaries; they do not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
       signal: "web-ui-run-passed",
       value: webUiRunReport.passed,
       reason: webUiRunReport.limitation,
@@ -29161,7 +29168,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 58, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 59, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29546,6 +29553,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report test evidence integrity separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "evidence-integrity-guardrail-passed" &&
+      signal.value === (evidenceIntegrityGuardrailAudit.status === "passed") &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report evidence integrity guardrails separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
