@@ -2131,6 +2131,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/native-manual-prompts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",

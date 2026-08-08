@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
   id: string;
@@ -115,6 +116,7 @@ const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/generate-native-manual-result-draft.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/native-manual-prompts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
@@ -485,7 +487,7 @@ assert(
   "draft generator must not target the live manual-native-results.json file",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   appSourceFingerprint: {
@@ -530,5 +532,6 @@ const report = {
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(TEMPLATE_PATH, `${JSON.stringify(template, null, 2)}\n`);
 writeFileSync(DRAFT_PATH, `${JSON.stringify(draft, null, 2)}\n`);
+report = reuseGeneratedAtWhenUnchanged(REPORT_PATH, report);
 writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native manual result draft generated: ${draft.results.length} pending cases and refreshed template.`);
