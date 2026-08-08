@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
@@ -19,8 +19,25 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeGateReport = {
+  rerunGate?: NativeRerunGate;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
+const NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
+const NATIVE_LAUNCH_ATTEMPT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-launch-attempt-report.json");
+const NATIVE_TARGET_SIGNAL_REPORT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-report.json");
+const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
@@ -98,6 +115,8 @@ const assertUnique = (label: string, values: readonly string[]) => {
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
 };
 const packageJson = JSON.parse(readFileSync(path.join(process.cwd(), "package.json"), "utf8")) as PackageJson;
+const readJsonIfExists = <T>(filePath: string): T | undefined =>
+  existsSync(filePath) ? (JSON.parse(readFileSync(filePath, "utf8")) as T) : undefined;
 const npmRunScriptName = (command: string) => {
   const match = /^npm run ([^\s]+)$/.exec(command);
   return match?.[1];
@@ -120,6 +139,21 @@ const assertStepCommandScriptsAreSnapshotted = (auditSteps: readonly Step[]) => 
   });
   assert.deepEqual(missingSnapshotScripts, [], "local audit npm-run script targets must be source-snapshotted");
 };
+const currentNativeRerunGate = () => {
+  const targetSignalReport = readJsonIfExists<NativeGateReport>(NATIVE_TARGET_SIGNAL_REPORT_PATH);
+  const unblockerReport = readJsonIfExists<NativeGateReport>(NATIVE_UNBLOCKER_REPORT_PATH);
+  return targetSignalReport?.rerunGate ?? unblockerReport?.rerunGate;
+};
+const shouldReuseNativeLaunchAttemptReport = () => {
+  const rerunGate = currentNativeRerunGate();
+  return (
+    existsSync(NATIVE_LAUNCH_ATTEMPT_REPORT_PATH) &&
+    rerunGate?.status === "blocked_until_new_native_target_signal" &&
+    rerunGate.shouldRepeatBlockedNativeAttempts === false
+  );
+};
+const shouldReuseNativeDirectBuildAttemptReport = () =>
+  shouldReuseNativeLaunchAttemptReport() && existsSync(NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH);
 
 const steps: Step[] = [
   {
@@ -246,14 +280,18 @@ const steps: Step[] = [
   {
     id: "native-direct-build-attempt",
     command: "npm run test:native-direct-build-attempt",
-    purpose: "Record direct Android prebuild and APK build feasibility.",
+    purpose:
+      "Record direct Android prebuild and APK build feasibility, reusing the saved report while the native rerun gate is closed.",
     requiredArtifacts: ["docs/test-cases/native-direct-build-attempt-report.json"],
+    reuseExistingArtifacts: shouldReuseNativeDirectBuildAttemptReport(),
   },
   {
     id: "native-launch-attempt",
     command: "npm run test:native-launch-attempt",
-    purpose: "Record the bounded Android emulator app launch attempt and its blocker result.",
+    purpose:
+      "Record the bounded Android emulator app launch attempt and its blocker result, reusing the saved report while the native rerun gate is closed.",
     requiredArtifacts: ["docs/test-cases/native-launch-attempt-report.json"],
+    reuseExistingArtifacts: shouldReuseNativeLaunchAttemptReport(),
   },
   {
     id: "native-unblocker",
