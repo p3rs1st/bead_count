@@ -211,6 +211,15 @@ type PatternActionDialogData = {
   hiddenShortageText: string;
   preview: PatternActionPreview;
 };
+
+const trimEndingPunctuation = (text: string) =>
+  text.replace(/[。；;]+$/u, '');
+
+const formatPatternDeductPreviewNotice = (dialogData: PatternActionDialogData) => {
+  const stockText = dialogData.shortageCount ? trimEndingPunctuation(dialogData.shortageSummaryText) : '当前库存满足该图纸';
+  return `${dialogData.preview.summaryText}；${stockText}`;
+};
+
 type PatternDetailData = {
   patternId: string;
   shortage: PatternShortageRows;
@@ -4118,7 +4127,7 @@ function AppContent() {
       const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);
       setPatternActionDialogData(dialogData);
       setPatternActionId(pattern.id);
-      notify('图纸扣减待确认', `${pattern.name} 已进入扣减预览，确认前不会扣减库存或标记图纸已扣减。`, 'info');
+      notify('图纸扣减待确认', `${pattern.name} 已进入扣减预览，${formatPatternDeductPreviewNotice(dialogData)}；确认前不会扣减库存或标记图纸已扣减。`, 'info');
     });
   };
 

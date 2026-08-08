@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T06:38:28.902Z",
+  "generatedAt": "2026-08-08T06:59:40.741Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "b813157a6e83b91cf99cb9d1e9ad5a9ff59a3972cd20235b5773827f87fa12ef"
+      "sha256": "cb9c9816d5a7e7dac606386da986932356c295e2d65700ea0f31b6b16da908b6"
     },
     {
       "file": "App.tsx",
-      "sha256": "839e4411f0809e8c56df71f3d55d4eae5ba09a587a8a2ffd220337c848857598"
+      "sha256": "439793d9c792532aec9d38d8102683ffc80ecda92e4567fc2263d139ea3290bc"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,13 +20,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51993b43c24ee31ebb93f71fba5572246ff9bc9d1727d09d23209535fa9dfa40"
+      "sha256": "d957c8a44e5c82d729aa8a328729ea0b53e46937a7cb65671ef1984f5f3e58b3"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1459,
+    "sourceCheckCount": 1465,
     "reportReferenceCount": 104,
     "checkedItemCount": 460
   },
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 275,
+      "sourceCheckCount": 277,
       "reportEvidence": [
         {
           "reports": [
@@ -454,7 +454,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 355,
+      "sourceCheckCount": 357,
       "reportEvidence": [
         {
           "reports": [
@@ -873,7 +873,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 37,
+      "sourceCheckCount": 39,
       "reportEvidence": [
         {
           "reports": [
