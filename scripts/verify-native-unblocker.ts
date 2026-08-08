@@ -88,6 +88,34 @@ const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
   commands.length ? commands.map((command) => `- \`${command}\``).join("\n") : `- ${empty}`;
+const withoutTopLevelGeneratedAt = (value: unknown) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return value;
+  }
+
+  const { generatedAt: _generatedAt, ...rest } = value as Record<string, unknown>;
+  return rest;
+};
+const reuseGeneratedAtWhenUnchanged = <T extends { generatedAt: string }>(outputPath: string, nextReport: T): T => {
+  if (!existsSync(outputPath)) {
+    return nextReport;
+  }
+
+  try {
+    const existingReport = JSON.parse(readFileSync(outputPath, "utf8")) as { generatedAt?: unknown };
+    if (
+      typeof existingReport.generatedAt === "string" &&
+      JSON.stringify(withoutTopLevelGeneratedAt(existingReport)) ===
+        JSON.stringify(withoutTopLevelGeneratedAt(nextReport))
+    ) {
+      return { ...nextReport, generatedAt: existingReport.generatedAt } as T;
+    }
+  } catch {
+    return nextReport;
+  }
+
+  return nextReport;
+};
 
 type NativeLaunchReport = {
   headlessPersistedUiProbeAttempt?: {
@@ -224,7 +252,7 @@ const afterTargetSignalActions = [
   },
 ];
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -302,6 +330,7 @@ const report = {
   limitation:
     "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation.",
 };
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
 assert.equal(report.currentEnvironment.adbExists, true, "adb must exist for native unblocker assessment");
 assert(report.currentEnvironment.recommendedAdbCommand.endsWith("/platform-tools/adb"), "native unblocker assessment must expose the fixed adb command");

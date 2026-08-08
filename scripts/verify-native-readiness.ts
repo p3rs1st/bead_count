@@ -127,6 +127,34 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const withoutTopLevelGeneratedAt = (value: unknown) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return value;
+  }
+
+  const { generatedAt: _generatedAt, ...rest } = value as Record<string, unknown>;
+  return rest;
+};
+const reuseGeneratedAtWhenUnchanged = <T extends { generatedAt: string }>(outputPath: string, nextReport: T): T => {
+  if (!existsSync(outputPath)) {
+    return nextReport;
+  }
+
+  try {
+    const existingReport = JSON.parse(readFileSync(outputPath, "utf8")) as { generatedAt?: unknown };
+    if (
+      typeof existingReport.generatedAt === "string" &&
+      JSON.stringify(withoutTopLevelGeneratedAt(existingReport)) ===
+        JSON.stringify(withoutTopLevelGeneratedAt(nextReport))
+    ) {
+      return { ...nextReport, generatedAt: existingReport.generatedAt } as T;
+    }
+  } catch {
+    return nextReport;
+  }
+
+  return nextReport;
+};
 const run = (cmd: string, args: string[]) =>
   spawnSync(cmd, args, {
     cwd: process.cwd(),
@@ -735,7 +763,7 @@ const blockers = [
     : []),
 ];
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   automatedNativeReady,
@@ -800,6 +828,7 @@ const report = {
   limitation:
     "This readiness report checks whether this machine can launch or support native validation and mirrors the current native/manual execution queue. It does not execute picker, share-sheet, gesture, responsiveness, or visual-review cases.",
 };
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

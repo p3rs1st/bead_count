@@ -640,6 +640,34 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const withoutTopLevelGeneratedAt = (value: unknown) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return value;
+  }
+
+  const { generatedAt: _generatedAt, ...rest } = value as Record<string, unknown>;
+  return rest;
+};
+const reuseGeneratedAtWhenUnchanged = <T extends { generatedAt: string }>(outputPath: string, nextReport: T): T => {
+  if (!existsSync(outputPath)) {
+    return nextReport;
+  }
+
+  try {
+    const existingReport = JSON.parse(readFileSync(outputPath, "utf8")) as { generatedAt?: unknown };
+    if (
+      typeof existingReport.generatedAt === "string" &&
+      JSON.stringify(withoutTopLevelGeneratedAt(existingReport)) ===
+        JSON.stringify(withoutTopLevelGeneratedAt(nextReport))
+    ) {
+      return { ...nextReport, generatedAt: existingReport.generatedAt } as T;
+    }
+  } catch {
+    return nextReport;
+  }
+
+  return nextReport;
+};
 const isRepoRelativePath = (value: string) =>
   value.length > 0 && !path.isAbsolute(value) && !value.split(/[\\/]/).includes("..");
 const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
@@ -2768,7 +2796,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
 };
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -2935,6 +2963,7 @@ const report = {
   limitation:
     "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
 };
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 const handoffMarkdown = [
   "# Native Manual Handoff",
   "",
