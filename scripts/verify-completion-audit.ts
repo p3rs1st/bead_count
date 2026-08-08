@@ -313,6 +313,58 @@ type NativeManualTargetSignalIntakeAudit = {
   limitation: string;
 };
 
+type NativeTargetWaitReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "native_target_signal_available" | "still_blocked";
+  attemptCount: number;
+  maxAttempts: number;
+  intervalSeconds: number;
+  finalProbe: {
+    adb: {
+      onlineDeviceCount: number;
+    };
+    acceleration: {
+      devKvmExists: boolean;
+      hardwareAcceleratedEmulatorAvailable: boolean;
+    };
+    localTargetSignalAvailable: boolean;
+  };
+  attempts: unknown[];
+  nextCommands: string[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+  limitation: string;
+};
+
+type NativeTargetWaitVerifierReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  waitScript: string;
+  waitReport: string;
+  singleProbe: {
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  invalidAttempts: {
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  invalidInterval: {
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  assertions: string[];
+  limitation: string;
+};
+
 type ExitCriterionUnblockPlan = {
   id: string;
   status: "blocked" | "satisfied";
@@ -4623,6 +4675,8 @@ const requiredFiles = [
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-target-signal.md",
+  "docs/test-cases/native-target-signal-wait-report.json",
+  "docs/test-cases/native-target-wait-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -5987,6 +6041,12 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
   };
   limitation: string;
 };
+const nativeTargetSignalWaitReport = JSON.parse(
+  readText("docs/test-cases/native-target-signal-wait-report.json"),
+) as NativeTargetWaitReport;
+const nativeTargetWaitVerifierReport = JSON.parse(
+  readText("docs/test-cases/native-target-wait-report.json"),
+) as NativeTargetWaitVerifierReport;
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
@@ -11120,6 +11180,104 @@ assert.deepEqual(
 assert(
   /does not install or launch the app/.test(nativeTargetSignalReport.limitation),
   "native target signal limitation must keep runtime validation gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native target signal wait report",
+  nativeTargetSignalWaitReport.sourceSnapshots,
+  ["scripts/wait-native-target-signal.ts"],
+);
+assert.equal(nativeTargetSignalWaitReport.passed, true, "native target signal wait report must pass");
+assert.equal(
+  nativeTargetSignalWaitReport.attemptCount,
+  nativeTargetSignalWaitReport.attempts.length,
+  "native target signal wait report attempt count must match listed probes",
+);
+assert(nativeTargetSignalWaitReport.attemptCount >= 1, "native target signal wait report must include at least one probe");
+assert.equal(
+  nativeTargetSignalWaitReport.status,
+  nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable ? "native_target_signal_available" : "still_blocked",
+  "native target signal wait status must follow final probe availability",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+  nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount > 0 ||
+    nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+  "native target signal wait availability must come only from online adb or accelerated emulator",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
+  "native target signal wait final probe must mirror the target-signal availability",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
+  nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
+  "native target signal wait adb count must mirror the target-signal report",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
+  nativeTargetSignalReport.observedSignals.devKvmExists,
+  "native target signal wait KVM state must mirror the target-signal report",
+);
+assert.deepEqual(
+  nativeTargetSignalWaitReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    launchesApp: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+  },
+  "native target signal wait report must keep the completion boundary explicit",
+);
+assert(
+  /does not install or launch the app/.test(nativeTargetSignalWaitReport.limitation) &&
+    /replace native\/manual evidence/.test(nativeTargetSignalWaitReport.limitation),
+  "native target signal wait limitation must keep native/manual evidence boundary explicit",
+);
+assert(
+  nativeTargetSignalWaitReport.nextCommands.some((command) => command.includes("NATIVE_TARGET_WAIT_ATTEMPTS")) &&
+    nativeTargetSignalWaitReport.nextCommands.some((command) => command.includes("npm run test:native-target-signal")),
+  "native target signal wait report must explain how to continue after a real target signal appears",
+);
+assertSourceSnapshotsCurrent(
+  "native target wait verifier report",
+  nativeTargetWaitVerifierReport.sourceSnapshots,
+  ["scripts/verify-native-target-wait.ts", "scripts/wait-native-target-signal.ts"],
+);
+assert.equal(nativeTargetWaitVerifierReport.passed, true, "native target wait verifier report must pass");
+assert.equal(
+  nativeTargetWaitVerifierReport.waitScript,
+  "scripts/wait-native-target-signal.ts",
+  "native target wait verifier must point to the wait helper",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.waitReport,
+  "docs/test-cases/native-target-signal-wait-report.json",
+  "native target wait verifier must point to the generated wait report",
+);
+assert.equal(nativeTargetWaitVerifierReport.singleProbe.exitCode, 0, "native target wait verifier single probe must pass");
+assert.notEqual(
+  nativeTargetWaitVerifierReport.invalidAttempts.exitCode,
+  0,
+  "native target wait verifier must reject invalid attempt counts",
+);
+assert.notEqual(
+  nativeTargetWaitVerifierReport.invalidInterval.exitCode,
+  0,
+  "native target wait verifier must reject invalid polling intervals",
+);
+assert(
+  nativeTargetWaitVerifierReport.assertions.some(
+    (assertionText) =>
+      assertionText.includes("not completion evidence") &&
+      assertionText.includes("does not replace native/manual capture"),
+  ),
+  "native target wait verifier assertions must preserve the non-completion boundary",
+);
+assert(
+  /does not wait for or create a native target/.test(nativeTargetWaitVerifierReport.limitation) &&
+    /collect native\/manual evidence/.test(nativeTargetWaitVerifierReport.limitation),
+  "native target wait verifier limitation must keep native/manual evidence boundary explicit",
 );
 const nativeRerunGateOutputFiles = [
   ...collectNativeRerunGateOutputFiles("scripts"),
@@ -28533,6 +28691,20 @@ const report = {
     },
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerRerunGate: nativeUnblockerReport.rerunGate,
+    nativeTargetWait: {
+      status: nativeTargetSignalWaitReport.status,
+      attemptCount: nativeTargetSignalWaitReport.attemptCount,
+      maxAttempts: nativeTargetSignalWaitReport.maxAttempts,
+      intervalSeconds: nativeTargetSignalWaitReport.intervalSeconds,
+      onlineAdbDeviceCount: nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
+      devKvmExists: nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
+      hardwareAcceleratedEmulatorAvailable:
+        nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+      localTargetSignalAvailable: nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+      completionBoundary: nativeTargetSignalWaitReport.completionBoundary,
+      verifierPassed: nativeTargetWaitVerifierReport.passed,
+      limitation: nativeTargetSignalWaitReport.limitation,
+    },
     nativeRerunGateOutputFiles,
     nativeRerunGateStdoutTailGapCount: nativeRerunGateStdoutTailGaps.length,
     nativeAcceptableSignalMismatchCount: nativeAcceptableSignalMismatches.length,
