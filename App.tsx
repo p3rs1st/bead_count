@@ -2015,6 +2015,13 @@ function AppContent() {
   const notifyFileSelectionCanceled = (target: string) => {
     notify('已取消选择文件', `已取消选择文件，${target}未执行，数据未改变。`, 'info');
   };
+  const notifyPatternRecognitionStarted = (patternName: string, accountName: string, isRerun = false) => {
+    notify(
+      isRerun ? '图纸重新识别已开始' : '图纸识别已开始',
+      `${patternName} 已开始后台识别；会优先读取色号用量栏，无法可信读取时按格取色统计。识别只统计 ${accountName} 的图纸用量，不会扣减库存；完成或失败都会提示。`,
+      'info',
+    );
+  };
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
@@ -3977,6 +3984,7 @@ function AppContent() {
       busyRef.current = '识别图纸';
       setBusy('识别图纸');
       await waitForUiPaint();
+      notifyPatternRecognitionStarted(patternDisplayName, activeAccountName);
       await waitForFileStageDelayForTesting();
       const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
       const recognition = recognitionBase64
@@ -4287,6 +4295,7 @@ function AppContent() {
       replaceAccountPatternsLocally(accountId, recognizingPatterns);
       markedRecognizing = true;
       await waitForUiPaint();
+      notifyPatternRecognitionStarted(pattern.name, activeAccountName, true);
       await waitForFileStageDelayForTesting();
       const recognition = await recognizeStoredPatternImage(pattern.imageUri);
       const recognitionMethod = recognitionMethodLabel(recognition.method);

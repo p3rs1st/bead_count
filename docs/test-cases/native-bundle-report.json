@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-08T06:59:58.388Z",
+  "generatedAt": "2026-08-08T07:27:12.439Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "439793d9c792532aec9d38d8102683ffc80ecda92e4567fc2263d139ea3290bc"
+      "sha256": "8d0b1a5b9bdd58383168c8cddb68d7b82bc70374b5775ee9d2a16843b3faf42b"
     },
     {
       "file": "index.ts",
@@ -58,61 +58,61 @@
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-Ra1f0h",
-      "startedAt": "2026-08-08T06:59:43.500Z",
-      "finishedAt": "2026-08-08T06:59:50.928Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-qPoAeH",
+      "startedAt": "2026-08-08T07:26:57.373Z",
+      "finishedAt": "2026-08-08T07:27:04.977Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-Ra1f0h",
+      "outputDir": "/tmp/bead-count-native-android-bundle-qPoAeH",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-70dcef65bc2c380f3815f279983d3d00.hbc",
+        "bundle": "_expo/static/js/android/index-56a2414893e688a6d360b44da80d2bf7.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-70dcef65bc2c380f3815f279983d3d00.hbc",
-        "bytes": 3432047
+        "file": "_expo/static/js/android/index-56a2414893e688a6d360b44da80d2bf7.hbc",
+        "bytes": 3432499
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "Android Bundled 6323ms index.ts (629 modules)",
+        "Android Bundled 6505ms index.ts (629 modules)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-70dcef65bc2c380f3815f279983d3d00.hbc (3.4MB)",
+        "_expo/static/js/android/index-56a2414893e688a6d360b44da80d2bf7.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-Ra1f0h"
+        "Exported: /tmp/bead-count-native-android-bundle-qPoAeH"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-nOtOsd",
-      "startedAt": "2026-08-08T06:59:50.930Z",
-      "finishedAt": "2026-08-08T06:59:58.387Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-dGm7Oc",
+      "startedAt": "2026-08-08T07:27:04.979Z",
+      "finishedAt": "2026-08-08T07:27:12.438Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-nOtOsd",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-dGm7Oc",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-a72028fbeb5dd05e5523833183770c5b.hbc",
+        "bundle": "_expo/static/js/ios/index-69af17fd2d179c7d6da7bbc5b9750349.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-a72028fbeb5dd05e5523833183770c5b.hbc",
-        "bytes": 3426373
+        "file": "_expo/static/js/ios/index-69af17fd2d179c7d6da7bbc5b9750349.hbc",
+        "bytes": 3426848
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "iOS Bundled 6371ms index.ts (631 modules)",
+        "iOS Bundled 6351ms index.ts (631 modules)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-a72028fbeb5dd05e5523833183770c5b.hbc (3.4MB)",
+        "_expo/static/js/ios/index-69af17fd2d179c7d6da7bbc5b9750349.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-nOtOsd"
+        "Exported: /tmp/bead-count-native-ios-bundle-dGm7Oc"
       ],
       "stderrTail": []
     }

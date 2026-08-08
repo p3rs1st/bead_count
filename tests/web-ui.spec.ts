@@ -3516,6 +3516,10 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸重新识别已开始");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已开始后台识别");
+  await expect(operationNotice(page)).toContainText("会优先读取色号用量栏，无法可信读取时按格取色统计");
+  await expect(operationNotice(page)).toContainText("识别只统计 图纸账号 的图纸用量，不会扣减库存；完成或失败都会提示。");
   await expect(patternActionButton(page, "库存充足图纸", "明细")).toHaveAttribute("aria-label", "库存充足图纸 明细，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-label", "库存充足图纸 扣减，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
@@ -3561,6 +3565,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "pattern re-recognition button recovers after save failure",
         "pattern re-recognition succeeds after save failure retry",
         "pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "pattern re-recognition start notice explains background recognition, account scope, and no inventory deduction",
         "recognizing pattern action buttons explain pending recognition",
         "pattern re-recognition completion notice summarizes recognized color count",
         "pattern re-recognition completion notice shows recognition method",
@@ -3600,6 +3605,9 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await patternActionButton(page, "待恢复失败图纸", "重新识别").click();
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("待恢复失败图纸 正在识别色号用量")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸重新识别已开始");
+  await expect(operationNotice(page)).toContainText("待恢复失败图纸 已开始后台识别");
+  await expect(operationNotice(page)).toContainText("识别只统计 失败图纸账号 的图纸用量，不会扣减库存；完成或失败都会提示。");
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toHaveAttribute("aria-label", "待恢复失败图纸 明细，处理中");
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toContainText("待识别");
   await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toHaveAttribute("aria-label", "待恢复失败图纸 扣减，处理中");
@@ -3647,6 +3655,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
         "failed pattern keeps detail and deduct disabled before recovery",
         "failed pattern exposes a re-recognition recovery action",
         "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "failed pattern re-recognition start notice explains account-scoped background recognition",
         "failed pattern recovery completion notice shows recognition method",
         "failed pattern recovery completion notice summarizes recognized color and bead totals",
         "failed pattern recovery removes the pattern from the recognition anomaly filter",
@@ -4150,6 +4159,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(patternImportButton).toContainText("识别中");
   await expect(page.getByLabel("Busy 图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸识别已开始");
+  await expect(operationNotice(page)).toContainText("Busy 图纸 已开始后台识别");
+  await expect(operationNotice(page)).toContainText("识别只统计 主账号 的图纸用量，不会扣减库存；完成或失败都会提示。");
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("取消图纸");
@@ -4242,6 +4254,7 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import busy state is checked through the explicit image-recognition action label",
         "pattern import shows recognition busy live region after fixture selection",
         "pattern setup controls explain global busy state",
+        "pattern import start notice explains account-scoped background recognition before completion",
         "pattern filters are disabled while image selection is pending",
         "filtered pattern shortage fill button is disabled while image selection is pending",
         "pattern anomaly filter button is disabled while image selection is pending",

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T06:59:40.741Z",
+  "generatedAt": "2026-08-08T07:26:54.600Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "cb9c9816d5a7e7dac606386da986932356c295e2d65700ea0f31b6b16da908b6"
+      "sha256": "a6d6e65e40d30651f6fd4bf5aff2a1ac39bcf70194e9573f93f0379e487ddc5f"
     },
     {
       "file": "App.tsx",
-      "sha256": "439793d9c792532aec9d38d8102683ffc80ecda92e4567fc2263d139ea3290bc"
+      "sha256": "8d0b1a5b9bdd58383168c8cddb68d7b82bc70374b5775ee9d2a16843b3faf42b"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d957c8a44e5c82d729aa8a328729ea0b53e46937a7cb65671ef1984f5f3e58b3"
+      "sha256": "51afd7111c4a62e6b89ab61660cdd005081b5921f9e3f149c987daf201a4a020"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1465,
+    "sourceCheckCount": 1472,
     "reportReferenceCount": 104,
-    "checkedItemCount": 460
+    "checkedItemCount": 464
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 277,
+      "sourceCheckCount": 279,
       "reportEvidence": [
         {
           "reports": [
@@ -317,7 +317,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 54,
+      "sourceCheckCount": 57,
       "reportEvidence": [
         {
           "reports": [
@@ -375,6 +375,7 @@
             "pattern import button explains selection, preparation, and recognition busy phases",
             "pattern import button is disabled during image preparation",
             "pattern import shows recognition busy live region after fixture selection",
+            "pattern import start notice explains account-scoped background recognition before completion",
             "filtered pattern shortage fill button is disabled while image selection is pending",
             "pattern anomaly filter button is disabled while image selection is pending",
             "busy pattern anomaly filter does not change the active pattern list",
@@ -805,7 +806,7 @@
     {
       "id": "pattern-import",
       "label": "选择图纸图片并识别",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -824,7 +825,8 @@
           ],
           "checkedItems": [
             "pattern import shows busy live region before image selection completes",
-            "pattern import shows preparation and recognition busy phases after fixture selection"
+            "pattern import shows preparation and recognition busy phases after fixture selection",
+            "pattern import start notice explains account-scoped background recognition before completion"
           ],
           "reportCount": 2
         }
@@ -917,7 +919,7 @@
     {
       "id": "pattern-rerun-recognition",
       "label": "图纸重新识别",
-      "sourceCheckCount": 17,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -931,6 +933,7 @@
             "pattern re-recognition button recovers after save failure",
             "pattern re-recognition succeeds after save failure retry",
             "pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "pattern re-recognition start notice explains background recognition, account scope, and no inventory deduction",
             "recognizing pattern action buttons explain pending recognition",
             "pattern re-recognition completion notice summarizes recognized color count",
             "pattern re-recognition completion notice shows recognition method",
@@ -948,6 +951,7 @@
             "failed pattern keeps detail and deduct disabled before recovery",
             "failed pattern exposes a re-recognition recovery action",
             "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "failed pattern re-recognition start notice explains account-scoped background recognition",
             "failed pattern recovery completion notice shows recognition method",
             "failed pattern recovery completion notice summarizes recognized color and bead totals",
             "failed pattern recovery removes the pattern from the recognition anomaly filter",
