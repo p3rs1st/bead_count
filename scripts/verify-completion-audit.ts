@@ -2001,6 +2001,7 @@ const expectedLocalAuditSteps = [
 const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedQaToolingSourceSnapshotFiles = [
   "scripts/verify-qa-tooling.ts",
+  "scripts/stableGeneratedReport.ts",
   "package.json",
   "docs/verification.md",
 ] as const;
@@ -2019,6 +2020,7 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 ] as const;
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
@@ -2588,6 +2590,7 @@ const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
 ] as const;
 const expectedNativeNotesTemplateSourceSnapshotFiles = [
   "scripts/verify-native-notes-templates.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/nativeManualCaptureProvenance.ts",

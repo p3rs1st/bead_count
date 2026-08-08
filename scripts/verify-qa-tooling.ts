@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandProbe = {
   command: string;
@@ -18,7 +19,12 @@ type AitestUnavailableReason = "bytedcli_missing" | "help_returned_generic_byted
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "qa-tooling-report.json");
-const sourceSnapshotPaths = ["scripts/verify-qa-tooling.ts", "package.json", "docs/verification.md"] as const;
+const sourceSnapshotPaths = [
+  "scripts/verify-qa-tooling.ts",
+  "scripts/stableGeneratedReport.ts",
+  "package.json",
+  "docs/verification.md",
+] as const;
 const bytedcliCandidatePaths = [
   path.join(process.env.HOME ?? "", ".npm-global", "bin", "bytedcli"),
   "/home/liucaiyu/.npm-global/bin/bytedcli",
@@ -122,7 +128,7 @@ assert(
   "QA tooling report must expose structured aitest unavailable reasons whenever aitest cannot be used",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -170,5 +176,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`QA tooling verification recorded: ${status}.`);

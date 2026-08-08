@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { TextDecoder } from "node:util";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type EvidenceFile = {
   file: string;
@@ -64,6 +65,7 @@ const NATIVE_TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-r
 const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/stableGeneratedReport.ts",
   PIXELBEADS_METADATA_PATH,
 ] as const;
 const allowedEmptyEvidenceFiles = [
@@ -365,7 +367,7 @@ assert.deepEqual(
   "saved test evidence extension matrix changed unexpectedly",
 );
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -420,5 +422,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Test evidence integrity verification passed: ${evidenceFiles.length} files.`);
