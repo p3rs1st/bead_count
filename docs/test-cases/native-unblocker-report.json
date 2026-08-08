@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-08T11:45:47.724Z",
+  "generatedAt": "2026-08-08T12:05:27.497Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "6a22433d0c862edd1a0e068bca1a78116f5442054a745b947a6fb48ea2920f6c"
+      "sha256": "47bc2124bede4864047d5cda7ef2f3af99a40c105996093c2d89053efc006310"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "7d681c48c36f7e5ba59cf7ee82f5e47bc28285477cf942c3cd46588a1cd4f692"
+      "sha256": "75e6d55d1f58a9af07771c464cdedb15aa30f50230b2283ac790094bd86220cb"
     }
   ],
   "passed": true,
@@ -100,6 +100,54 @@
     "result": "no_current_local_native_unblocker_available",
     "reason": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI."
   },
+  "afterTargetSignalActions": [
+    {
+      "id": "refresh-target-signal",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-unblocker",
+      "command": "npm run test:native-unblocker",
+      "evidence": "docs/test-cases/native-unblocker-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-readiness",
+      "command": "npm run test:native-readiness",
+      "evidence": "docs/test-cases/native-readiness-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-manual-handoff",
+      "command": "npm run test:native-manual-handoff",
+      "evidence": "docs/test-cases/native-manual-handoff-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "run-native-manual-session-preflight",
+      "command": "npm run test:native-manual-session-preflight",
+      "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+      "executableNow": false
+    }
+  ],
+  "verificationCommandsAfterNewSignal": [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-readiness",
+    "npm run test:native-manual-handoff",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-result-entry-checklist",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    "npm run test:completion-audit"
+  ],
   "nextActions": [
     "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",

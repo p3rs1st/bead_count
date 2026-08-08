@@ -175,6 +175,54 @@ const rerunGate = {
     ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
     : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
 };
+const verificationCommandsAfterNewSignal = [
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:native-readiness",
+  "npm run test:native-manual-handoff",
+  "npm run test:native-manual-session-preflight",
+  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-session-preflight",
+  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-result-entry-checklist",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "npm run test:completion-audit",
+];
+const afterTargetSignalActions = [
+  {
+    id: "refresh-target-signal",
+    command: "npm run test:native-target-signal",
+    evidence: "docs/test-cases/native-target-signal-report.json",
+    executableNow: localUnblockerAvailable,
+  },
+  {
+    id: "refresh-native-unblocker",
+    command: "npm run test:native-unblocker",
+    evidence: NATIVE_UNBLOCKER_REPORT_ARTIFACT,
+    executableNow: localUnblockerAvailable,
+  },
+  {
+    id: "refresh-native-readiness",
+    command: "npm run test:native-readiness",
+    evidence: NATIVE_READINESS_REPORT_ARTIFACT,
+    executableNow: localUnblockerAvailable,
+  },
+  {
+    id: "refresh-native-manual-handoff",
+    command: "npm run test:native-manual-handoff",
+    evidence: "docs/test-cases/native-manual-handoff-report.json",
+    executableNow: localUnblockerAvailable,
+  },
+  {
+    id: "run-native-manual-session-preflight",
+    command: "npm run test:native-manual-session-preflight",
+    evidence: "docs/test-cases/native-manual-session-preflight-report.json",
+    executableNow: localUnblockerAvailable,
+  },
+];
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -230,6 +278,8 @@ const report = {
       ? "At least one adb device is online or the emulator reports hardware acceleration."
       : "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
   },
+  afterTargetSignalActions,
+  verificationCommandsAfterNewSignal,
   nextActions: localUnblockerAvailable
     ? [
         "Run the optimized Android APK or Expo app on the available native target.",
@@ -303,6 +353,25 @@ assert(
     ),
   "native unblocker next actions must route result entry through the completed candidate and apply helper",
 );
+assert.deepEqual(
+  report.verificationCommandsAfterNewSignal.slice(0, 5),
+  [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-readiness",
+    "npm run test:native-manual-handoff",
+    "npm run test:native-manual-session-preflight",
+  ],
+  "native unblocker report must expose the machine-readable post-signal verification entry sequence",
+);
+assert(
+  report.afterTargetSignalActions.every((action) => action.executableNow === report.assessment.localUnblockerAvailable),
+  "native unblocker post-signal action executable flags must mirror local target availability",
+);
+assert(
+  report.afterTargetSignalActions.every((action) => report.verificationCommandsAfterNewSignal.includes(action.command)),
+  "native unblocker structured post-signal actions must be present in the full verification command sequence",
+);
 const nativeTargetGateMarkdown = [
   "# Native Target Gate",
   "",
@@ -363,22 +432,7 @@ const nativeTargetGateMarkdown = [
   "",
   "## Verification Commands After A New Signal",
   "",
-  formatMarkdownCommands([
-    "npm run test:native-target-signal",
-    "npm run test:native-unblocker",
-    "npm run test:native-readiness",
-    "npm run test:native-manual-handoff",
-    "npm run test:native-manual-session-preflight",
-    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "npm run test:native-manual-session-preflight",
-    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "npm run test:native-manual-result-entry-checklist",
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-    "npm run test:completion-audit",
-  ]),
+  formatMarkdownCommands(report.verificationCommandsAfterNewSignal),
   "",
   "## Completion Boundary",
   "",
@@ -428,6 +482,10 @@ assert(
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     ),
   "native target gate markdown must include completed-candidate init, readiness, and apply commands before completion audit",
+);
+assert(
+  report.verificationCommandsAfterNewSignal.every((command) => nativeTargetGateMarkdown.includes(`- \`${command}\``)),
+  "native target gate markdown must mirror every machine-readable post-signal verification command",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
