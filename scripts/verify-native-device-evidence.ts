@@ -364,12 +364,13 @@ const fileFingerprintLines = (relativePath: string) => {
   return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256File(relativePath)}`];
 };
 const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const formatCommandArtifact = (lines: string[]) => `${lines.join("\n").replace(/\n+$/u, "")}\n`;
 
 const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
   writeFileSync(
     filePath,
-    [
+    formatCommandArtifact([
       `$ ${result.command}`,
       `exitCode=${result.exitCode ?? "null"}`,
       `signal=${result.signal ?? "null"}`,
@@ -380,8 +381,7 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
       "",
       "stderr:",
       result.stderr.trim(),
-      "",
-    ].join("\n"),
+    ]),
   );
   return path.relative(process.cwd(), filePath);
 };
