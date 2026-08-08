@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T03:18:14.220Z",
+  "generatedAt": "2026-08-08T03:34:56.524Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "bea113b75d2fdb9949c68fecf17ade1a03000b97e34b56e83471aefee8803de2"
+      "sha256": "81bd1bdd8f00f0d268c6d9b702a2b0cdbcdbbcd4704f1dffaa0da69c531decbf"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "38042f16c856163af488fa27bc7a550132ac67957639ede745ae38ab4755fa9d"
+      "sha256": "1da15c71b92fa4e9c9248513bb0796d3fda48a0553d69b626f55994832b858e9"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -91,7 +91,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1aaa479300af607d8aec9639130cd531472babc5c63577eb0f1b9fb629f938a0"
+      "sha256": "fefb58a6da91a5915ef0185629c80ffcde609d6fb73435d8534d1eda53f13d51"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -99,15 +99,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a3f611e091a47b962e0a1188cb2909783bcefe427c6489cef8728f37f1eb475b"
+      "sha256": "5f69ed842902f26c2b10cea59b553c4e219406b9d4c61c87b44aef9fe3c576f4"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "97c614e392ec16fd7b0de330969504225a42c70f34cfee2d2c220b3609c383fc"
+      "sha256": "b126966342be67b3aa343f7c689e006487e47ea685d75534cc62f1463f6f3371"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "c1f3a923ac8bbc22d2dd1f6434646c197e4c14c841a634beb98010c14c4091f5"
+      "sha256": "9f806603805107d912b39e2370d4668a547c314edcf78986ea3fa0112bfe46d9"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -238,7 +238,30 @@
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
       "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
-    }
+    },
+    "unblockSequence": [
+      {
+        "id": "wait-for-native-target",
+        "action": "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
+        "command": "none",
+        "evidence": "docs/test-cases/native-target-signal-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "refresh-native-unblocker",
+        "action": "After a target signal appears, refresh the full native unblocker gate.",
+        "command": "npm run test:native-unblocker",
+        "evidence": "docs/test-cases/native-unblocker-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "confirm-target-signal",
+        "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+        "command": "npm run test:native-target-signal",
+        "evidence": "docs/test-cases/native-target-signal-report.json",
+        "executableNow": false
+      }
+    ]
   },
   "recommendedSession": {
     "helper": {

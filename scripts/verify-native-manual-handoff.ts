@@ -35,6 +35,14 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeTargetUnblockStep = {
+  id: string;
+  action: string;
+  command: string;
+  evidence: string;
+  executableNow: boolean;
+};
+
 type CaseNextStepSummary = {
   caseCount: number;
   blockedCaseCount: number;
@@ -719,6 +727,7 @@ const nextActionsReport = readJson<{
       recommendedAdbCommandSource: string;
       diagnosticAdbCommand: string;
       rerunGate: NativeRerunGate;
+      unblockSequence: NativeTargetUnblockStep[];
     },
     ...unknown[],
   ];
@@ -2728,6 +2737,7 @@ const report = {
     recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
     rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
+    unblockSequence: nextActionsReport.recommendedSequence[0].unblockSequence,
   },
   recommendedSession: nextActionsReport.recommendedSession,
   connectedDeviceQuickStart,
@@ -2889,6 +2899,14 @@ const handoffMarkdown = [
   `- Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   `- Connect target status: ${report.connectTarget.status}`,
   `- Recommended adb command: \`${report.connectTarget.recommendedAdbCommand}\` (${report.connectTarget.recommendedAdbCommandSource})`,
+  "",
+  "Connect target unblock sequence:",
+  ...report.connectTarget.unblockSequence.flatMap((step) => [
+    `- ${step.id}: executableNow=${step.executableNow}`,
+    `  - Action: ${step.action}`,
+    `  - Command: \`${step.command}\``,
+    `  - Evidence: \`${step.evidence}\``,
+  ]),
   "",
   "Acceptable new native target signals:",
   formatMarkdownList(report.rerunGate.acceptableNewSignals),

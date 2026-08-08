@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T03:18:08.671Z",
+  "generatedAt": "2026-08-08T03:34:50.879Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "2c469620f3afb79b7df476f672ba9edffbeb7531123bb2c33de0cfb4ede9419a"
+      "sha256": "fb9b46be645891dcf37ec5c8f8f949202c3c5d080f8173d8af74eb087454467c"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,35 +23,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "b12d5c2f49290908756b6557a73fd7aaf9fcf04e7cc4503fafd81d3b12e9440a"
+      "sha256": "050afd2596044255d705c49adcc1ce743020f961bb2694d05e8b34475a8e2cd7"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "97c614e392ec16fd7b0de330969504225a42c70f34cfee2d2c220b3609c383fc"
+      "sha256": "b126966342be67b3aa343f7c689e006487e47ea685d75534cc62f1463f6f3371"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a63786ec5923b0d01e9e5821db93fdffcf58ca72ce2b64240a3dc36ba1d77fbb"
+      "sha256": "3990da7f7f8ec3ebb98113e929aade3297a08f64a04e64081e01d91a3670c6af"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "71409b10410cd2676b6f0c97f462e9a96ec9ae006377e4d1a3fab072340d6ee7"
+      "sha256": "d1d90af7c2494be92f5d15fa5e721d4316e9d5722879a44e4ab1d0bedf5ea17f"
+    },
+    {
+      "file": "docs/test-cases/native-target-signal-report.json",
+      "sha256": "d01d7ddbc3d312f1d04bc5ffb5f33fef1a5d590528507e5fa3dfe8eaea31d763"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "e191e749669deed232d3518336dbbffad41bfd9f470d9d7e3310b0562542643b"
+      "sha256": "5b360c1b882285d0a2e61dae0e43b5c88f5d96a83123b51ab61b474dc4a27b23"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "e2496049325d7b3c9963fbc64e39860ca3ed0cac8e83ffa2befe2cd85f0e7658"
+      "sha256": "811706c7f20ad2fc7ec6f0485c9223f2cd7350dc55dc3cf8123ef5c4c08ac0b9"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "374d726156e0bea97574e92a0673e855cd98bf76f9dbb26cda8cb6bab057a40c"
+      "sha256": "33eb9d9e906a14eaf12bc3dc28cf0770aba8afddb319780457d13fc05a6e50a0"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "b43514e66acc17f106f644c4aeea623d0ebd2afe9a90e6b5491752f7f1c79956"
+      "sha256": "632abfb5859178ed44e415d24e431299fb793bd7c2b7bb643d65e12cdd9b68ca"
     }
   ],
   "manualPlanReport": {
@@ -376,7 +380,30 @@
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
         "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
-      }
+      },
+      "unblockSequence": [
+        {
+          "id": "wait-for-native-target",
+          "action": "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
+          "command": "none",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "refresh-native-unblocker",
+          "action": "After a target signal appears, refresh the full native unblocker gate.",
+          "command": "npm run test:native-unblocker",
+          "evidence": "docs/test-cases/native-unblocker-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "confirm-target-signal",
+          "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+          "command": "npm run test:native-target-signal",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "executableNow": false
+        }
+      ]
     },
     {
       "phase": "prepare-device",

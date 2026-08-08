@@ -2303,6 +2303,7 @@ const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -6124,6 +6125,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     recommendedAdbCommandSource: string;
     diagnosticAdbCommand: string;
     rerunGate: NativeRerunGate;
+    unblockSequence: NativeTargetUnblockStep[];
   };
   recommendedSession: NativeManualRecommendedSession;
   connectedDeviceQuickStart: {
@@ -7663,6 +7665,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       recommendedAdbCommandSource: string;
       diagnosticAdbCommand: string;
       rerunGate: NativeRerunGate;
+      unblockSequence: NativeTargetUnblockStep[];
     },
     {
       phase: "prepare-device";
@@ -19037,6 +19040,22 @@ assert.deepEqual(
   "native manual next-actions connect phase must mirror the native unblocker rerun gate",
 );
 assert.deepEqual(
+  nextActionConnectPhase.unblockSequence,
+  nativeTargetSignalReport.unblockSequence,
+  "native manual next-actions connect phase must mirror the native target-signal unblock sequence",
+);
+assert.equal(
+  nextActionConnectPhase.unblockSequence[0].id,
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ? "refresh-native-unblocker" : "wait-for-native-target",
+  "native manual next-actions connect phase must start with the current native target unblock step",
+);
+assert(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts
+    ? nextActionConnectPhase.unblockSequence.every((step) => step.executableNow)
+    : nextActionConnectPhase.unblockSequence.every((step) => !step.executableNow),
+  "native manual next-actions connect phase unblock sequence executable flags must mirror the rerun gate",
+);
+assert.deepEqual(
   nativeManualNextActionsReport.rerunGate,
   nextActionConnectPhase.rerunGate,
   "native manual next-actions top-level rerun gate must mirror connect phase",
@@ -19883,6 +19902,7 @@ assert.deepEqual(
     recommendedAdbCommandSource: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
     rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
+    unblockSequence: nativeManualNextActionsReport.recommendedSequence[0].unblockSequence,
   },
   "native manual handoff connect-target guidance must mirror next-actions adb handoff guidance",
 );

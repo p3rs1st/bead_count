@@ -164,6 +164,34 @@ type NativeUnblockerReport = {
   limitation: string;
 };
 
+type NativeTargetUnblockStep = {
+  id: string;
+  action: string;
+  command: string;
+  evidence: string;
+  executableNow: boolean;
+};
+
+type NativeTargetSignalReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: NativeUnblockerReport["rerunGate"]["status"];
+  mirrorsNativeUnblocker: boolean;
+  rerunGate: NativeUnblockerReport["rerunGate"];
+  observedSignals: {
+    onlineAdbDeviceCount: number;
+    devKvmExists: boolean;
+    localTargetSignalAvailable: boolean;
+  };
+  nextCommands: string[];
+  unblockSequence: NativeTargetUnblockStep[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+  limitation: string;
+};
+
 type BlockedNativeReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -246,6 +274,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -461,6 +490,7 @@ const staleSourceOnlyCapture = {
 } as const;
 const staleSourceOnlyCaseIdSet = new Set(staleSourceOnlyCapture.caseIds);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
+const nativeTargetSignalReport = readJson<NativeTargetSignalReport>("docs/test-cases/native-target-signal-report.json");
 const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
 const nativeFixtureStagingReport = readJson<BlockedNativeReport>("docs/test-cases/native-fixture-staging-report.json");
 const nativeAppLaunchPrepReport = readJson<BlockedNativeReport>("docs/test-cases/native-app-launch-prep-report.json");
@@ -583,6 +613,42 @@ assert(
 );
 
 assert.equal(nativeUnblockerReport.passed, true, "native unblocker report must pass before next-action summary");
+assert.equal(nativeTargetSignalReport.passed, true, "native target signal report must pass before next-action summary");
+assert.equal(
+  nativeTargetSignalReport.mirrorsNativeUnblocker,
+  true,
+  "native target signal report must mirror native unblocker before next-action summary",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native target signal rerun gate must mirror native unblocker before next-action summary",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
+  nativeUnblockerReport.adb.onlineDeviceCount,
+  "native target signal adb count must mirror native unblocker before next-action summary",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
+  nativeUnblockerReport.assessment.localUnblockerAvailable,
+  "native target signal availability must mirror native unblocker before next-action summary",
+);
+assert.equal(
+  nativeTargetSignalReport.unblockSequence.length,
+  3,
+  "native target signal report must expose a three-step unblock sequence before next-action summary",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
+  false,
+  "native target signal report must not be completion evidence before next-action summary",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native target signal report must keep real native/manual evidence requirement explicit",
+);
 assert.equal(
   nativeUnblockerReport.assessment.localUnblockerAvailable,
   nativeUnblockerReport.adb.onlineDeviceCount > 0 || nativeUnblockerReport.rerunGate.hasHardwareAcceleratedEmulator,
@@ -847,6 +913,7 @@ const recommendedSequence = [
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
     rerunGate: nativeUnblockerReport.rerunGate,
+    unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
   {
     phase: "prepare-device",
@@ -885,13 +952,30 @@ assert.deepEqual(
     recommendedAdbCommand: recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: recommendedSequence[0].diagnosticAdbCommand,
+    unblockSequence: recommendedSequence[0].unblockSequence,
   },
   {
     recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
   "connect phase must recommend bootstrapped adb while preserving the diagnostic absolute adb command",
+);
+assert.equal(
+  recommendedSequence[0].unblockSequence[0].id,
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ? "refresh-native-unblocker" : "wait-for-native-target",
+  "connect phase must start with the currently required native target unblock step",
+);
+assert(
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts
+    ? recommendedSequence[0].unblockSequence.every((step) => step.executableNow)
+    : recommendedSequence[0].unblockSequence.every((step) => !step.executableNow),
+  "connect phase unblock sequence executable flags must mirror the native rerun gate",
+);
+assert(
+  recommendedSequence[0].unblockSequence.every((step) => step.action && step.evidence),
+  "connect phase unblock sequence must expose an action and evidence artifact for every step",
 );
 assert.equal(
   recommendedSequence[2].deviceEvidenceGate,
