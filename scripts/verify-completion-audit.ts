@@ -28786,6 +28786,19 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-target-signal-available",
+      value: currentNativeTargetSignalStatus.localTargetSignalAvailable,
+      reason:
+        "A native target signal only opens the rerun gate; it does not install or launch the app, execute native/manual workflows, collect capture artifacts, complete notes, apply results, or clear the final audit.",
+      completionEvidence: false,
+    },
+    {
+      signal: "native-target-wait-generated",
+      value: nativeTargetSignalWaitReport.passed,
+      reason: nativeTargetSignalWaitReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-manual-handoff-synchronized",
       value: nativeManualHandoffReport.passed,
       reason: nativeManualHandoffReport.limitation,
@@ -28834,10 +28847,28 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 5, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 7, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-target-signal-available" &&
+      signal.value === currentNativeTargetSignalStatus.localTargetSignalAvailable &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native target availability separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-target-wait-generated" &&
+      signal.value === nativeTargetSignalWaitReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native target wait output separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
