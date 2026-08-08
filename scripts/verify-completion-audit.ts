@@ -28529,6 +28529,40 @@ assert(
     verificationCommandsAfterNewSignal.includes("npm run test:completion-audit"),
   "completion audit full post-signal verification sequence must include result-entry, candidate, apply, and final audit commands",
 );
+const currentNativeTargetSignalStatus = {
+  status: nativeTargetSignalReport.status,
+  rerunGateStatus: nativeUnblockerReport.rerunGate.status,
+  shouldRepeatBlockedNativeAttempts: nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
+  localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
+  waitReportStatus: nativeTargetSignalWaitReport.status,
+  waitReportGeneratedAt: nativeTargetSignalWaitReport.generatedAt,
+  waitReportAttemptCount: nativeTargetSignalWaitReport.attemptCount,
+  waitReportEvidence: "docs/test-cases/native-target-signal-wait-report.json",
+  onlineAdbDeviceCount: nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
+  devKvmExists: nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
+  hardwareAcceleratedEmulatorAvailable:
+    nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+  localTargetSignalAvailable: nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+  completionEvidence: nativeTargetSignalWaitReport.completionBoundary.isCompletionEvidence,
+  blockingSignals: nativeManualTargetSignalIntakeAudit.blockingSignals,
+  acceptableNewSignals: nativeUnblockerReport.rerunGate.acceptableNewSignals,
+};
+assert.equal(
+  currentNativeTargetSignalStatus.localTargetSignalAvailable,
+  currentNativeTargetSignalStatus.onlineAdbDeviceCount > 0 ||
+    currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable,
+  "current native target signal status must derive availability from adb or accelerated emulator",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.shouldRepeatBlockedNativeAttempts,
+  currentNativeTargetSignalStatus.localUnblockerAvailable,
+  "current native target signal status must mirror native unblocker rerun permission",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.completionEvidence,
+  false,
+  "current native target signal status must not claim completion evidence",
+);
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
   objectiveRestatement: {
@@ -28641,6 +28675,7 @@ const report = {
   rerunGate: completionRerunGate,
   blockerCount,
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
+  currentNativeTargetSignalStatus,
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
   verificationCommandsAfterNewSignal: finalCompletionDecisionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
@@ -29182,6 +29217,16 @@ assert.deepEqual(
   finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   "completion audit report top-level wait action must mirror final decision audit",
 );
+assert.deepEqual(
+  report.currentNativeTargetSignalStatus,
+  currentNativeTargetSignalStatus,
+  "completion audit report top-level native target signal status must mirror the audited status",
+);
+assert.equal(
+  report.currentNativeTargetSignalStatus.waitReportEvidence,
+  report.currentWaitAction.evidence,
+  "completion audit report native target signal status must point at the current wait evidence",
+);
 assert.equal(
   report.currentWaitAction.command,
   nativeTargetWaitCommand,
@@ -29264,6 +29309,9 @@ const completionAuditMarkdown = [
   `- Next required gate: ${report.nextRequiredGate.id}`,
   `- Next required command: \`${report.nextRequiredGate.command}\``,
   `- Next required evidence: \`${report.nextRequiredGate.evidence}\``,
+  `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
+  `- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
   `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "- After target signal actions:",
@@ -29301,6 +29349,8 @@ const completionAuditMarkdown = [
   `  - Id: ${finalCompletionDecisionAudit.nextRequiredGate.id}`,
   `  - Command: \`${finalCompletionDecisionAudit.nextRequiredGate.command}\``,
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
+  `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
+  `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "  - After target signal actions:",
@@ -29982,13 +30032,18 @@ assert(
     completionAuditMarkdown.includes(
       `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
     ) &&
+    completionAuditMarkdown.includes(`- Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
+    completionAuditMarkdown.includes(`- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`) &&
+    completionAuditMarkdown.includes(
+      `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
+    ) &&
     completionAuditMarkdown.includes(
       `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
     ),
-  "completion audit markdown summary must expose the bounded wait command in the top-level blocked status",
+  "completion audit markdown summary must expose the bounded wait command and native target signal status in the top-level blocked status",
 );
 assert(
   requiredAfterTargetSignalCommands.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
