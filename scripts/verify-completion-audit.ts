@@ -1674,6 +1674,7 @@ const expectedWebUiRunSourceSnapshotFiles = [
 ] as const;
 const expectedNativeContractSourceSnapshotFiles = [
   "scripts/verify-native-contracts.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "src/lib/files.ts",
   "src/lib/inventory.ts",

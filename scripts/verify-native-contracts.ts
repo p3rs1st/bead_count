@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-contract-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-contracts.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "src/lib/files.ts",
   "src/lib/inventory.ts",
@@ -213,7 +215,7 @@ const failed = checks.filter((check) => !check.pass);
 assert.deepEqual(failed, [], `Native contract checks failed: ${failed.map((check) => check.name).join(", ")}`);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   checkedCount: checks.length,
@@ -221,5 +223,6 @@ const report = {
   limitation: "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
 };
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native contract verification passed: ${checks.length} checks.`);
