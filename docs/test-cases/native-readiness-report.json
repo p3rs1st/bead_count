@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T02:22:44.844Z",
+  "generatedAt": "2026-08-08T02:33:21.732Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "f5340b6ff26203ec6829514711f364d0357f156b0223c60c6cf1a232183aa014"
+      "sha256": "5298375c14d825d1a40be4b33d0db76eae66e57a690617cd002a4936d9317278"
     },
     {
       "file": "package.json",
@@ -15,27 +15,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3d3dc75e5e6f662ccfd5562d6c7b2ee7e42ee87c9e7d84b739a019de643221f2"
+      "sha256": "d47056237a7cddc0a6f1c9fd6051309db573d7ad2f4c3b03f36a3d95c2d911d6"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "0c23bf45c921ea3752afe25e5eafacd2bfdafdc54172b742e2e1f70e42f30140"
+      "sha256": "da5a27c308e3e0c7e80e6c134f70dbfa84815486dc6171a74a2d1c3745df56af"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2c38ae6f3b3764381a055ff91428328521f12baa456027c9c914f77f40e033fb"
+      "sha256": "64846e1197b97454a0e7cc3e9f9a61b9fe742c12a9a871436e5c13c82671d80c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "22a2ead56ac2c7ba852f96f3030bcfe24e2c6e8fd137f586412970a396279f9e"
+      "sha256": "9cca3a0f94adee6a0f28d2126f123ad04ad152bb0a3ff5e27b39058959663e0b"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "cff42c2995eaad480b563eb74a57c4f85501b54e91e25026d2fead755d06c51a"
+      "sha256": "aa4a71480e45dc63b1e784bee6015a481e7605548cc1f7435a37a15cdbb8d265"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "57da9071c2bae1d5407dac6272de0a607f9354a2f0a19cd5de80dd28f039dde6"
+      "sha256": "beffd5a6f879929c80dd8987ec2c6fa4f0764f6a4e2d54195ca577629b30f48a"
     }
   ],
   "automatedNativeReady": false,
@@ -604,6 +604,7 @@
     "captureCommandCount": 31,
     "captureManifestReadyCommandCount": 0,
     "captureManifestMissingArtifactCount": 0,
+    "captureManifestInvalidArtifactCount": 31,
     "captureManifestAllCommandsReady": false,
     "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
     "defaultCandidateExists": false,

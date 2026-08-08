@@ -980,6 +980,7 @@ const report = {
     captureCommandCount: queueReport.totals.captureCommandCount,
     captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   },
   recommendedSession,
   recommendedSequence,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T02:22:26.280Z",
+  "generatedAt": "2026-08-08T02:33:03.185Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "5bb519aeed6f59badb703eed31d92b7ae2c9ff04f178bd0be3dc241972105332"
+      "sha256": "2c469620f3afb79b7df476f672ba9edffbeb7531123bb2c33de0cfb4ede9419a"
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
@@ -23,35 +23,35 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "948e2ea78432c11c5c9912370dc7e1b6770d839db06ceccb704bdd2a24e7450c"
+      "sha256": "6e33d6a088a0c06b569a1bd50de2bfe10a845fc5bc7674f53ee7a449c47c5544"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2c38ae6f3b3764381a055ff91428328521f12baa456027c9c914f77f40e033fb"
+      "sha256": "64846e1197b97454a0e7cc3e9f9a61b9fe742c12a9a871436e5c13c82671d80c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a29ab9d2337d1801cca1c22f36cb3162d905c5bf0d9ee7178a09ed56564b680a"
+      "sha256": "09eb54f38007cfd44f55dc3026671bb94de853cd8d59ab37ce49d3e468b0f118"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9b882d0dcb55e38566fd674838e805332f9d6521646bd5599e4080284fe91b9a"
+      "sha256": "f8178e16cb9e2221338a52a7b732801aa7b33c4c9e619682e5e0d9b0f0c4ce61"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "11616809c845eadc0b14ebac63ed846ccfe77da5c163a90b0c3dc86f9c3637c1"
+      "sha256": "c6e8c9b2f9d681aec3e03e66a2753dd032e52a6be983f14743d8a02d39bb81cc"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "cd17517ccac19d82fb8a5107b968a8f7988ca8c4e73caa7d00e3b7888f48a502"
+      "sha256": "603bfc0846e03d7981a70d6bc6816025306ad9b8956e31c60f7ccfada45f1677"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "cd5312f44941665c3777bb954371871ce7ca6ee364fedbc40a7968457c65b437"
+      "sha256": "e1a0eae8788a630c55e0afd89554d5d411785951f68364f2a0f2d0cda2e0ce16"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9a875c9e5ecd478476ad71489d14ec26258b9e2d8603924680041cc8cbfe06e5"
+      "sha256": "9e384c4b8651dc2eaf887cc076fe3e59bceb31bae99a1c65f999cd75852c86af"
     }
   ],
   "manualPlanReport": {
@@ -115,7 +115,8 @@
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "captureManifestReadyCommandCount": 0,
-    "captureManifestMissingArtifactCount": 0
+    "captureManifestMissingArtifactCount": 0,
+    "captureManifestInvalidArtifactCount": 31
   },
   "recommendedSession": {
     "helper": {

@@ -5432,6 +5432,7 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     captureCommandCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount: number;
     captureManifestAllCommandsReady: boolean;
     suggestedCandidate: string;
     defaultCandidateExists: boolean;
@@ -7640,6 +7641,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
     captureCommandCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount: number;
   };
   recommendedSession: NativeManualRecommendedSession;
   recommendedSequence: [
@@ -18859,6 +18861,7 @@ assert.deepEqual(
     captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
     captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
     captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+    captureManifestInvalidArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount,
   },
   "native manual next-actions totals must mirror the execution queue totals",
 );
@@ -20795,6 +20798,7 @@ assert.deepEqual(
     captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
     captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualNextActionsReport.totals.captureManifestInvalidArtifactCount,
     captureManifestAllCommandsReady: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady,
     suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
     defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
