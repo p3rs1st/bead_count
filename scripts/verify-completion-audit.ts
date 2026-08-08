@@ -2401,6 +2401,7 @@ const expectedNativeManualCleanStateAssertions = [
 ] as const;
 const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "scripts/verify-native-manual-next-actions.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
