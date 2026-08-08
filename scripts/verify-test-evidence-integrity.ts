@@ -59,6 +59,32 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json
 const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const SCRIPTS_DIR = path.join(process.cwd(), "scripts");
 const STABLE_GENERATED_REPORT_SOURCE_PATH = "scripts/stableGeneratedReport.ts";
+const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
+  "scripts/apply-native-manual-results.ts",
+  "scripts/capture-native-case-evidence.ts",
+  "scripts/init-native-manual-result-candidate.ts",
+  "scripts/prepare-native-app-launch.ts",
+  "scripts/stage-native-fixtures.ts",
+  "scripts/verify-android-emulator-probe.ts",
+  "scripts/verify-local-audit.ts",
+  "scripts/verify-manual-plan-negative.ts",
+  "scripts/verify-native-bundles.ts",
+  "scripts/verify-native-device-evidence.ts",
+  "scripts/verify-native-direct-build-attempt.ts",
+  "scripts/verify-native-launch-attempt.ts",
+  "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/verify-native-manual-result-apply-negative.ts",
+  "scripts/verify-native-manual-result-candidate-init.ts",
+  "scripts/verify-native-manual-result-readiness-negative.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/verify-native-manual-session-preflight-negative.ts",
+  "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/verify-native-manual-session-script.ts",
+  "scripts/verify-native-target-wait.ts",
+  "scripts/verify-ui-artifacts.ts",
+  "scripts/verify-web-ui-run.ts",
+  "scripts/wait-native-target-signal.ts",
+] as const;
 const forbiddenNativeManualEvidenceFiles = [
   "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
 ] as const;
@@ -144,19 +170,41 @@ const walkEntries = (directory: string): Array<{ absolutePath: string; name: str
     return [current];
   });
 
-const stableGeneratedReportUsages = readdirSync(SCRIPTS_DIR)
+const generatedAtReportScripts = readdirSync(SCRIPTS_DIR)
   .filter((fileName) => fileName.endsWith(".ts"))
   .map((fileName) => {
     const relativePath = path.join("scripts", fileName);
     const source = readFileSync(path.join(process.cwd(), relativePath), "utf8");
     return {
       file: relativePath,
+      hasGeneratedAt: source.includes("generatedAt: new Date().toISOString()"),
       importsHelper: /import\s+\{\s*reuseGeneratedAtWhenUnchanged\s*\}\s+from\s+["']\.\/stableGeneratedReport["'];/.test(source),
       snapshotsHelper: source.includes(`"${STABLE_GENERATED_REPORT_SOURCE_PATH}"`),
     };
   })
+  .filter((usage) => usage.hasGeneratedAt)
+  .sort((left, right) => left.file.localeCompare(right.file));
+const stableGeneratedReportUsages = generatedAtReportScripts
   .filter((usage) => usage.importsHelper)
   .sort((left, right) => left.file.localeCompare(right.file));
+const allowedVolatileGeneratedAtScriptSet = new Set<string>(GENERATED_AT_REPORT_SCRIPT_ALLOWLIST);
+const volatileGeneratedAtReportScripts = generatedAtReportScripts.filter((usage) => !usage.importsHelper);
+const unclassifiedGeneratedAtReportScripts = volatileGeneratedAtReportScripts
+  .filter((usage) => !allowedVolatileGeneratedAtScriptSet.has(usage.file))
+  .map((usage) => usage.file);
+const staleVolatileGeneratedAtAllowlistEntries = [...allowedVolatileGeneratedAtScriptSet]
+  .filter((file) => !volatileGeneratedAtReportScripts.some((usage) => usage.file === file))
+  .sort();
+assert.deepEqual(
+  unclassifiedGeneratedAtReportScripts,
+  [],
+  "generatedAt report scripts must either use stable generatedAt reuse or be explicitly allowed as volatile runtime evidence",
+);
+assert.deepEqual(
+  staleVolatileGeneratedAtAllowlistEntries,
+  [],
+  "volatile generatedAt allowlist entries must still be report scripts that do not use stable generatedAt reuse",
+);
 const missingStableGeneratedReportSnapshots = stableGeneratedReportUsages
   .filter((usage) => !usage.snapshotsHelper)
   .map((usage) => usage.file);
@@ -433,10 +481,15 @@ let report = {
   },
   stableGeneratedReportGuardrail: {
     helperFile: STABLE_GENERATED_REPORT_SOURCE_PATH,
+    generatedAtReportScriptCount: generatedAtReportScripts.length,
     checkedScriptCount: stableGeneratedReportUsages.length,
+    volatileScriptCount: volatileGeneratedAtReportScripts.length,
     missingSnapshotCount: missingStableGeneratedReportSnapshots.length,
     missingSnapshotFiles: missingStableGeneratedReportSnapshots,
+    unclassifiedGeneratedAtReportScripts,
+    staleVolatileAllowlistEntries: staleVolatileGeneratedAtAllowlistEntries,
     checkedScripts: stableGeneratedReportUsages.map((usage) => usage.file),
+    volatileScripts: volatileGeneratedAtReportScripts.map((usage) => usage.file),
   },
   files: evidenceFiles,
   assertions: [
@@ -447,6 +500,7 @@ let report = {
     "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
     "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
+    "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],
   limitation:

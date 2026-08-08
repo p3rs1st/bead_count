@@ -2048,6 +2048,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
+  "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
 const expectedAllowedEmptyEvidenceFiles = [
@@ -5271,10 +5272,15 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
   };
   stableGeneratedReportGuardrail: {
     helperFile: string;
+    generatedAtReportScriptCount: number;
     checkedScriptCount: number;
+    volatileScriptCount: number;
     missingSnapshotCount: number;
     missingSnapshotFiles: string[];
+    unclassifiedGeneratedAtReportScripts: string[];
+    staleVolatileAllowlistEntries: string[];
     checkedScripts: string[];
+    volatileScripts: string[];
   };
   files: Array<{
     file: string;
@@ -9765,16 +9771,27 @@ assert.deepEqual(
   testEvidenceIntegrityReport.stableGeneratedReportGuardrail,
   {
     helperFile: "scripts/stableGeneratedReport.ts",
+    generatedAtReportScriptCount:
+      testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts.length +
+      testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScripts.length,
     checkedScriptCount: testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts.length,
+    volatileScriptCount: testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScripts.length,
     missingSnapshotCount: 0,
     missingSnapshotFiles: [],
+    unclassifiedGeneratedAtReportScripts: [],
+    staleVolatileAllowlistEntries: [],
     checkedScripts: [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts].sort(),
+    volatileScripts: [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScripts].sort(),
   },
-  "test evidence integrity report must prove stable generatedAt helper users snapshot the helper source",
+  "test evidence integrity report must classify generatedAt report scripts as stable or explicitly volatile",
 );
 assert(
   testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScriptCount > 0,
   "test evidence integrity report must check at least one stable generatedAt helper user",
+);
+assert(
+  testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptCount > 0,
+  "test evidence integrity report must keep volatile generatedAt runtime reports explicit",
 );
 assert(
   testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts.includes("scripts/verify-test-evidence-integrity.ts"),
