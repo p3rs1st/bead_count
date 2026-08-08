@@ -270,6 +270,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onImportExcel = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('选择 Excel', async () =>",
       "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');",
+      "notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);",
       "busyRef.current = '保存库存';\n      setBusy('保存库存');",
       "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
       "const excelImportAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;",
@@ -284,6 +285,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "Excel import shows busy live region before file selection completes",
+          "Excel import start notice explains active-account inventory scope and unchanged data before save",
           "Excel import shows parsing and save busy phases after fixture selection",
         ],
       },
@@ -708,6 +710,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onImportBackup = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('选择备份', async () =>",
       "busyRef.current = '解析备份';\n        setBusy('解析备份');",
+      "notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`);",
       "busyRef.current = '保存数据';\n      setBusy('保存数据');",
       "const isBackupImportDisabled = isBusy;",
       "disabled={isBackupImportDisabled}",
@@ -725,6 +728,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "backup import shows busy live region before file selection completes",
+          "backup import start notice explains active-account merge scope and unchanged data before save",
           "backup import shows parsing sanitize restore and save busy phases after fixture selection",
         ],
       },
@@ -1502,6 +1506,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const waitForFileStageDelayForTesting = async () =>" },
       { file: "App.tsx", snippet: "window.localStorage.getItem('bead-count/test-file-stage-delay-ms')" },
       { file: "App.tsx", snippet: "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');" },
+      { file: "App.tsx", snippet: "notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);" },
       { file: "App.tsx", snippet: "await waitForFileStageDelayForTesting();" },
       { file: "App.tsx", snippet: "parseExcelDeltasBase64Responsive(browserFile.base64)" },
       { file: "App.tsx", snippet: "const firstPickedAsset = (assets: PickedAsset[] | null | undefined, target: string): PickedAsset & { uri: string }" },
@@ -1538,6 +1543,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "Excel import shows busy live region before file selection completes",
+          "Excel import start notice explains active-account inventory scope and unchanged data before save",
           "Excel import shows parsing and save busy phases after fixture selection",
           "Excel import button is disabled while the file picker is pending",
           "Excel import button explains selection and import busy phases",
@@ -1683,6 +1689,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const backupExportActionText = backupExportBusyLabels.has(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';" },
       { file: "App.tsx", snippet: "await runBusy('选择备份', async () =>" },
       { file: "App.tsx", snippet: "busyRef.current = '解析备份';\n        setBusy('解析备份');" },
+      { file: "App.tsx", snippet: "notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`);" },
       { file: "App.tsx", snippet: "await waitForFileStageDelayForTesting();" },
       { file: "App.tsx", snippet: "parseBackupZipBase64(backupFile.base64)" },
       { file: "App.tsx", snippet: "parseBackupZip(firstPickedAsset(file.assets, '完整备份导入').uri)" },
@@ -1760,6 +1767,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "backup import shows busy live region before file selection completes",
+          "backup import start notice explains active-account merge scope and unchanged data before save",
           "backup import shows parsing sanitize restore and save busy phases after fixture selection",
           "backup import disables data action buttons while the file picker is pending",
           "backup import and export buttons explain selection, import, and blocked busy phases",

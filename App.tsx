@@ -2029,6 +2029,13 @@ function AppContent() {
       'info',
     );
   };
+  const notifyImportStarted = (title: string, detail: string) => {
+    notify(
+      `${title}已开始`,
+      `${detail}；导入会先解析文件，保存前不会修改库存、图纸或账号数据，完成或失败都会提示。`,
+      'info',
+    );
+  };
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
@@ -3871,6 +3878,7 @@ function AppContent() {
           }
           busyRef.current = '解析 Excel';
           setBusy('解析 Excel');
+          notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);
           await waitForUiPaint();
           await waitForFileStageDelayForTesting();
           return parseExcelDeltasBase64Responsive(browserFile.base64);
@@ -3892,6 +3900,7 @@ function AppContent() {
           }
           busyRef.current = '解析 Excel';
           setBusy('解析 Excel');
+          notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);
           await waitForUiPaint();
           await waitForFileStageDelayForTesting();
           return parseExcelDeltas(firstPickedAsset(file.assets, 'Excel 导入').uri);
@@ -4539,6 +4548,7 @@ function AppContent() {
         }
         busyRef.current = '解析备份';
         setBusy('解析备份');
+        notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`);
         await waitForUiPaint();
         await waitForFileStageDelayForTesting();
         parsedBackup = await parseBackupZipBase64(backupFile.base64);
@@ -4556,6 +4566,7 @@ function AppContent() {
         }
         busyRef.current = '解析备份';
         setBusy('解析备份');
+        notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`);
         await waitForUiPaint();
         await waitForFileStageDelayForTesting();
         parsedBackup = await parseBackupZip(firstPickedAsset(file.assets, '完整备份导入').uri);

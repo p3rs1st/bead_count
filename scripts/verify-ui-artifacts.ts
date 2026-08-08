@@ -768,6 +768,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern picker cancellation restores the import button",
     "pattern picker cancellation preserves active account data snapshot",
     "long file-based actions still show completion notices after fixture selection",
+    "Excel import start notice explains active-account inventory scope and unchanged data before save",
+    "backup import start notice explains active-account merge scope and unchanged data before save",
     "Excel import shows parsing and save busy phases after fixture selection",
     "backup import shows parsing sanitize restore and save busy phases after fixture selection",
     "pattern import shows preparation and recognition busy phases after fixture selection",

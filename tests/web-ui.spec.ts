@@ -4049,6 +4049,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(page.getByLabel("正在处理：解析 Excel")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("Excel 导入已开始");
+  await expect(operationNotice(page)).toContainText("主账号 的库存增删记录已开始解析，只会应用到当前账号库存");
+  await expect(operationNotice(page)).toContainText("保存前不会修改库存、图纸或账号数据");
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录，导入中");
   await expect(excelImportButton).toContainText("导入中");
@@ -4103,6 +4106,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(page.getByLabel("正在处理：解析备份")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("完整备份导入已开始");
+  await expect(operationNotice(page)).toContainText("主账号 的完整备份已开始解析，只会合并到当前账号");
+  await expect(operationNotice(page)).toContainText("保存前不会修改库存、图纸或账号数据");
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，导入中");
   await expect(backupImportButton).toContainText("导入中");
@@ -4279,6 +4285,8 @@ test("busy states disable long-action controls before file selection completes",
         "pattern picker cancellation restores the import button",
         "pattern picker cancellation preserves active account data snapshot",
         "long file-based actions still show completion notices after fixture selection",
+        "Excel import start notice explains active-account inventory scope and unchanged data before save",
+        "backup import start notice explains active-account merge scope and unchanged data before save",
         "Excel import shows parsing and save busy phases after fixture selection",
         "backup import shows parsing sanitize restore and save busy phases after fixture selection",
         "pattern import shows preparation and recognition busy phases after fixture selection",

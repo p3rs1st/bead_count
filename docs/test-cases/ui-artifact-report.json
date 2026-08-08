@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-08T07:56:44.058Z",
+  "generatedAt": "2026-08-08T08:20:53.001Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "52e5b30dc17d7040645adb2ba6f3be08be3ddd72e2e27bc35f71e7809808079b"
+      "sha256": "f584cc1661859e421f4a29246da307bdac1a79161ca12e8ff999d67240649a11"
     },
     {
       "file": "App.tsx",
-      "sha256": "74259a4340d9d773b999b277b2cfad590e7b7c29ebd5019c31c36c8a359b5ca1"
+      "sha256": "b79353498ef4d7b5f15c14bda36ba60ebcced7eb9e825dbb6385c58525675465"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "abe26fe6157db77fba604c865058de95995b6d60e29a5e0c61ce0813e2097bbd"
+      "sha256": "4756b22504f37e9745112e3d9ae34c98bd06dd045dc75433fe26f466fd2490b3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35357,
+      "bytes": 35352,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37136,
+      "bytes": 37013,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84973,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 71548,
+      "bytes": 73441,
       "width": 1081,
       "height": 1999
     },
@@ -307,7 +307,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 91,
+      "checkedCount": 93,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -447,7 +447,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 91,
+      "checkedCount": 93,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1295,6 +1295,8 @@
           "pattern picker cancellation restores the import button",
           "pattern picker cancellation preserves active account data snapshot",
           "long file-based actions still show completion notices after fixture selection",
+          "Excel import start notice explains active-account inventory scope and unchanged data before save",
+          "backup import start notice explains active-account merge scope and unchanged data before save",
           "Excel import shows parsing and save busy phases after fixture selection",
           "backup import shows parsing sanitize restore and save busy phases after fixture selection",
           "pattern import shows preparation and recognition busy phases after fixture selection"

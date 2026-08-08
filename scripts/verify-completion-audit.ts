@@ -3607,6 +3607,8 @@ const expectedBusyInteractionReportEvidence = [
       "pattern picker cancellation restores the import button",
       "pattern picker cancellation preserves active account data snapshot",
       "long file-based actions still show completion notices after fixture selection",
+      "Excel import start notice explains active-account inventory scope and unchanged data before save",
+      "backup import start notice explains active-account merge scope and unchanged data before save",
       "Excel import shows parsing and save busy phases after fixture selection",
       "backup import shows parsing sanitize restore and save busy phases after fixture selection",
       "pattern import shows preparation and recognition busy phases after fixture selection",
@@ -4391,7 +4393,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 282,
+    sourceCheckCount: 284,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4433,10 +4435,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "excel-import-feedback",
-    sourceCheckCount: 22,
+    sourceCheckCount: 23,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 11,
+    checkedItemCount: 12,
   },
   {
     id: "pattern-import-feedback",
@@ -4447,10 +4449,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 55,
+    sourceCheckCount: 56,
     reportEvidenceCount: 3,
     reportCount: 6,
-    checkedItemCount: 34,
+    checkedItemCount: 35,
   },
   {
     id: "export-and-pattern-action-feedback",
@@ -4507,7 +4509,7 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 3,
   },
-  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 11, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   {
     id: "filtered-pattern-shortage-fill",
@@ -4527,7 +4529,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 15, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },

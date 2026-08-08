@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-08T07:56:45.867Z",
+  "generatedAt": "2026-08-08T08:20:54.764Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d4e1fbe2d481078e32004533fa6a8f2485944df4731e35ccd4d178762319505b"
+      "sha256": "b0dd659f074321ea1c20501166de2b62ed44536cad1826e67b129e30acff8295"
     },
     {
       "file": "App.tsx",
-      "sha256": "74259a4340d9d773b999b277b2cfad590e7b7c29ebd5019c31c36c8a359b5ca1"
+      "sha256": "b79353498ef4d7b5f15c14bda36ba60ebcced7eb9e825dbb6385c58525675465"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,15 +20,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "abe26fe6157db77fba604c865058de95995b6d60e29a5e0c61ce0813e2097bbd"
+      "sha256": "4756b22504f37e9745112e3d9ae34c98bd06dd045dc75433fe26f466fd2490b3"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1481,
+    "sourceCheckCount": 1487,
     "reportReferenceCount": 104,
-    "checkedItemCount": 471
+    "checkedItemCount": 475
   },
   "contracts": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 282,
+      "sourceCheckCount": 284,
       "reportEvidence": [
         {
           "reports": [
@@ -281,7 +281,7 @@
     {
       "id": "excel-import-feedback",
       "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
-      "sourceCheckCount": 22,
+      "sourceCheckCount": 23,
       "reportEvidence": [
         {
           "reports": [
@@ -306,6 +306,7 @@
           ],
           "checkedItems": [
             "Excel import shows busy live region before file selection completes",
+            "Excel import start notice explains active-account inventory scope and unchanged data before save",
             "Excel import shows parsing and save busy phases after fixture selection",
             "Excel import button is disabled while the file picker is pending",
             "Excel import button explains selection and import busy phases"
@@ -388,7 +389,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 55,
+      "sourceCheckCount": 56,
       "reportEvidence": [
         {
           "reports": [
@@ -438,6 +439,7 @@
           ],
           "checkedItems": [
             "backup import shows busy live region before file selection completes",
+            "backup import start notice explains active-account merge scope and unchanged data before save",
             "backup import shows parsing sanitize restore and save busy phases after fixture selection",
             "backup import disables data action buttons while the file picker is pending",
             "backup import and export buttons explain selection, import, and blocked busy phases",
@@ -782,7 +784,7 @@
     {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -801,6 +803,7 @@
           ],
           "checkedItems": [
             "Excel import shows busy live region before file selection completes",
+            "Excel import start notice explains active-account inventory scope and unchanged data before save",
             "Excel import shows parsing and save busy phases after fixture selection"
           ],
           "reportCount": 2
@@ -1105,7 +1108,7 @@
     {
       "id": "backup-import",
       "label": "导入完整数据备份到当前账号",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -1124,6 +1127,7 @@
           ],
           "checkedItems": [
             "backup import shows busy live region before file selection completes",
+            "backup import start notice explains active-account merge scope and unchanged data before save",
             "backup import shows parsing sanitize restore and save busy phases after fixture selection"
           ],
           "reportCount": 2
