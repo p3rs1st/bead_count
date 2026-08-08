@@ -3733,7 +3733,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-restore",
     operation: "backup import sanitizes rows and restores pattern images sequentially with UI yields",
     sourceFile: "App.tsx",
-    sourceCheckCount: 9,
+    sourceCheckCount: 14,
   },
   {
     id: "backup-sanitize",

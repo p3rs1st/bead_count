@@ -2547,6 +2547,7 @@ const fileTaskResponsivenessCoverage = [
     sourceFile: "App.tsx",
     sourceChecks: [
       "const { parseBackupZip, parseBackupZipBase64, sanitizeImportedDataResponsive } = await loadFileTools();",
+      "const waitForBackupImageRestoreYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
       "busyRef.current = '整理备份';",
       "setBusy('整理备份');",
       "const imported = await sanitizeImportedDataResponsive(manifest.data);",
@@ -2554,6 +2555,10 @@ const fileTaskResponsivenessCoverage = [
       "for (const pattern of imported.patterns)",
       "const restoredPatternId = createEntityId('pattern');",
       "await waitForUiPaint();",
+      "await waitForBackupImageRestoreYield();",
+      "const base64 = await zip.file(zipPath)?.async('base64');",
+      "const dataUri = `data:${imageMimeFromFileName(fileName)};base64,${base64}`;",
+      "const imagePath = await writePatternImageBase64(fileName, base64);",
       "restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });",
     ],
   },

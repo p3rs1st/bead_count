@@ -1373,6 +1373,7 @@ const buildCombinedPatternShortageBatchInputResponsive = async (
 };
 const backupImportMergeYieldInterval = 200;
 const waitForBackupImportMergeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const waitForBackupImageRestoreYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const buildImportedInventoryDeltasResponsive = async (inventory: AccountData['inventory']) => {
   const deltas: BeadDelta[] = [];
   let total = 0;
@@ -4540,7 +4541,9 @@ function AppContent() {
           restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: dataUriImage });
           continue;
         }
+        await waitForBackupImageRestoreYield();
         const base64 = await zip.file(zipPath)?.async('base64');
+        await waitForBackupImageRestoreYield();
         if (!base64) {
           skippedPatternImageCount += 1;
           restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: undefined });
@@ -4549,10 +4552,18 @@ function AppContent() {
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
         try {
           const imageUri = isWeb
-            ? `data:${imageMimeFromFileName(fileName)};base64,${base64}`
+            ? await (async () => {
+              await waitForBackupImageRestoreYield();
+              const dataUri = `data:${imageMimeFromFileName(fileName)};base64,${base64}`;
+              await waitForBackupImageRestoreYield();
+              return dataUri;
+            })()
             : await (async () => {
+              await waitForBackupImageRestoreYield();
               const { writePatternImageBase64 } = await loadPatternStorageTools();
-              return writePatternImageBase64(fileName, base64);
+              const imagePath = await writePatternImageBase64(fileName, base64);
+              await waitForBackupImageRestoreYield();
+              return imagePath;
             })();
           restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });
         } catch {
