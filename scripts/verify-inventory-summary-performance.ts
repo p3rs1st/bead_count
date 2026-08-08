@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -18,6 +19,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "inventory-summary-performance-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-inventory-summary-performance.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-interaction-feedback.ts",
@@ -462,7 +464,7 @@ assertIncludes(uiArtifactSource, "const isInventorySearchClearDisabled = !hasInv
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -471,5 +473,6 @@ const report = {
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Inventory summary performance verification passed: ${checks.length} checks.`);

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -18,6 +19,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "pattern-summary-performance-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-pattern-summary-performance.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
 ] as const;
@@ -639,7 +641,7 @@ assertIncludes(webTestSource, 'await expect(operationNotice(page)).toContainText
 assertIncludes(webTestSource, 'await page.getByLabel("长明细图纸 扣减").dispatchEvent("click");', "web pattern detail busy accessibility coverage");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -648,5 +650,6 @@ const report = {
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Pattern summary performance verification passed: ${checks.length} checks.`);

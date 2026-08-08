@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ResponsivenessCheck = {
   id: string;
@@ -13,6 +14,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "recognition-responsiveness-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-recognition-responsiveness.ts",
+  "scripts/stableGeneratedReport.ts",
   "src/lib/patternRecognition.ts",
   "App.tsx",
   "docs/test-cases/core-report.json",
@@ -141,7 +143,7 @@ for (const [key, method] of Object.entries(expectedRecognitionMethods)) {
 }
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -151,5 +153,6 @@ const report = {
     "This verifier pins cooperative-yield and visible-phase source contracts for local recognition work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Recognition responsiveness verification passed: ${verifiedChecks.length} checks.`);

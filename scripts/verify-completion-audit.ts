@@ -1507,6 +1507,7 @@ const expectedCoreSourceSnapshotFiles = [
 ] as const;
 const expectedRecognitionResponsivenessSourceSnapshotFiles = [
   "scripts/verify-recognition-responsiveness.ts",
+  "scripts/stableGeneratedReport.ts",
   "src/lib/patternRecognition.ts",
   "App.tsx",
   "docs/test-cases/core-report.json",
@@ -1543,6 +1544,7 @@ const expectedRecognitionResponsivenessMatrix = {
 } as const;
 const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-pattern-summary-performance.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
 ] as const;
@@ -1585,6 +1587,7 @@ const expectedPatternSummaryPerformanceMatrix = {
 } as const;
 const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-inventory-summary-performance.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-interaction-feedback.ts",
@@ -1624,6 +1627,7 @@ const expectedInventorySummaryPerformanceMatrix = {
 } as const;
 const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-account-summary-performance.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "scripts/verify-pattern-summary-performance.ts",
   "tests/web-ui.spec.ts",
