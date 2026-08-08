@@ -2377,6 +2377,7 @@ const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualCleanStateSourceSnapshotFiles = [
   "scripts/verify-native-manual-clean-state.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -62,6 +63,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.js
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
@@ -191,7 +193,7 @@ assert(applyReport.queue.missingEvidence > 0, "apply clean state must keep missi
 assert.equal(applyReport.queue.manualCasesStillRequired, true, "apply clean state must keep manual cases required");
 assert(/does not execute native picker/.test(applyReport.limitation), "apply limitation must preserve native execution boundary");
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -245,5 +247,6 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log("Native manual clean-state verification passed: no candidate or temporary result artifacts remain.");
