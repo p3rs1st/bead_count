@@ -2029,9 +2029,9 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 92,
+  ".json": 93,
   ".log": 8,
-  ".md": 7,
+  ".md": 8,
   ".mp4": 1,
   ".pid": 8,
   ".png": 70,
