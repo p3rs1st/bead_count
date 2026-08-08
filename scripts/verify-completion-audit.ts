@@ -2060,6 +2060,7 @@ const expectedDisabledStateConsistencySourceSnapshotFiles = [
 ] as const;
 const expectedTextInputDisabledConsistencySourceSnapshotFiles = [
   "scripts/verify-text-input-disabled-consistency.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
 ] as const;
 const expectedDesignSystemSourceSnapshotFiles = [
