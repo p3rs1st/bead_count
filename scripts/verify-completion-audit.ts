@@ -28782,6 +28782,7 @@ const completionAuditMarkdown = [
   `  - Completion achieved by local evidence: ${localEvidenceCoverageAudit.nativeBoundary.completionAchieved}`,
   `  - Required native/manual cases: ${localEvidenceCoverageAudit.nativeBoundary.requiredNativeManualCases}`,
   `  - Missing required evidence/steps/expected/outcome notes: ${localEvidenceCoverageAudit.nativeBoundary.missingRequiredEvidence}/${localEvidenceCoverageAudit.nativeBoundary.missingRequiredSteps}/${localEvidenceCoverageAudit.nativeBoundary.missingExpectedResults}/${localEvidenceCoverageAudit.nativeBoundary.missingRequiredOutcomeNotes}`,
+  `  - Missing/invalid capture artifacts: ${nativeManualBlockerSummary.captureManifestMissingArtifactCount}/${nativeManualBlockerSummary.captureManifestInvalidArtifactCount}`,
   `  - Rerun gate status: ${localEvidenceCoverageAudit.nativeBoundary.rerunGateStatus}`,
   `  - Can repeat blocked native attempts: ${localEvidenceCoverageAudit.nativeBoundary.canRepeatBlockedNativeAttempts}`,
   `- Limitation: ${localEvidenceCoverageAudit.limitation}`,
@@ -29477,6 +29478,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Required native/manual cases: ${localEvidenceCoverageAudit.nativeBoundary.requiredNativeManualCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Missing/invalid capture artifacts: ${nativeManualBlockerSummary.captureManifestMissingArtifactCount}/${nativeManualBlockerSummary.captureManifestInvalidArtifactCount}`,
     ) &&
     completionAuditMarkdown.includes(`- Limitation: ${localEvidenceCoverageAudit.limitation}`),
   "completion audit markdown summary must expose local evidence coverage and its native/manual boundary",
