@@ -127,6 +127,54 @@ const mirrorsNativeUnblocker = Object.values(nativeUnblockerConsistency)
 const refreshGuidance = mirrorsNativeUnblocker
   ? "The lightweight target signal currently matches the refreshed native-unblocker gate."
   : "Refresh npm run test:native-unblocker and then rerun npm run test:native-target-signal before starting native/manual execution.";
+const unblockSequence = localTargetSignalAvailable
+  ? [
+      {
+        id: "refresh-native-unblocker",
+        action: "Refresh the full native unblocker gate now that a target signal is available.",
+        command: "npm run test:native-unblocker",
+        evidence: NATIVE_UNBLOCKER_REPORT_ARTIFACT,
+        executableNow: true,
+      },
+      {
+        id: "confirm-target-signal",
+        action: "Confirm the lightweight target-signal report mirrors the refreshed unblocker gate.",
+        command: "npm run test:native-target-signal",
+        evidence: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+        executableNow: true,
+      },
+      {
+        id: "session-preflight",
+        action: "Run native/manual session preflight before preparing device fixtures.",
+        command: "npm run test:native-manual-session-preflight",
+        evidence: "docs/test-cases/native-manual-session-preflight-report.json",
+        executableNow: true,
+      },
+    ]
+  : [
+      {
+        id: "wait-for-native-target",
+        action:
+          "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
+        command: "none",
+        evidence: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+        executableNow: false,
+      },
+      {
+        id: "refresh-native-unblocker",
+        action: "After a target signal appears, refresh the full native unblocker gate.",
+        command: "npm run test:native-unblocker",
+        evidence: NATIVE_UNBLOCKER_REPORT_ARTIFACT,
+        executableNow: false,
+      },
+      {
+        id: "confirm-target-signal",
+        action: "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+        command: "npm run test:native-target-signal",
+        evidence: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+        executableNow: false,
+      },
+    ];
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -176,6 +224,7 @@ const report = {
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
         "Then run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so this signal report mirrors the refreshed unblocker gate.",
       ],
+  unblockSequence,
   completionBoundary: {
     isCompletionEvidence: false,
     launchesApp: false,
@@ -213,6 +262,22 @@ assert(report.rerunGate.acceptableNewSignals.some((signal) => /\/dev\/kvm|KVM/.t
 assert(
   report.rerunGate.acceptableNewSignals.some((signal) => /stable simulator/.test(signal)),
   "target signal check must cover stable simulator sessions",
+);
+assert.equal(report.unblockSequence.length, 3, "target signal report must expose a three-step unblock sequence");
+assert.equal(
+  report.unblockSequence[0].id,
+  report.observedSignals.localTargetSignalAvailable ? "refresh-native-unblocker" : "wait-for-native-target",
+  "target signal unblock sequence must start with the current required action",
+);
+assert(
+  report.unblockSequence.every((step) => step.evidence && typeof step.executableNow === "boolean"),
+  "target signal unblock sequence must expose evidence and executable-now state for every step",
+);
+assert(
+  report.observedSignals.localTargetSignalAvailable
+    ? report.unblockSequence.every((step) => step.executableNow)
+    : report.unblockSequence.every((step) => !step.executableNow),
+  "target signal unblock sequence executable flags must follow target availability",
 );
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "target signal check must not be completion evidence");
 assert(/does not install or launch the app/.test(report.limitation), "target signal limitation must keep app execution gap explicit");
@@ -266,6 +331,15 @@ const nativeTargetSignalMarkdown = [
   "",
   formatMarkdownCommands(report.nextCommands),
   "",
+  "## Unblock Sequence",
+  "",
+  ...report.unblockSequence.flatMap((step) => [
+    `- ${step.id}: executableNow=${step.executableNow}`,
+    `  - Action: ${step.action}`,
+    `  - Command: \`${step.command}\``,
+    `  - Evidence: \`${step.evidence}\``,
+  ]),
+  "",
   "## Completion Boundary",
   "",
   "- This target-signal check does not install or launch the app.",
@@ -283,6 +357,7 @@ assert(
     nativeTargetSignalMarkdown.includes("## Native Unblocker Consistency") &&
     nativeTargetSignalMarkdown.includes("## Acceptable New Native Target Signals") &&
     nativeTargetSignalMarkdown.includes("## Next Commands") &&
+    nativeTargetSignalMarkdown.includes("## Unblock Sequence") &&
     nativeTargetSignalMarkdown.includes("## Completion Boundary"),
   "native target signal markdown must expose signal, acceptable targets, next commands, and completion boundary sections",
 );
@@ -300,6 +375,15 @@ assert(
 assert(
   report.nextCommands.every((command) => nativeTargetSignalMarkdown.includes(command)),
   "native target signal markdown must include every next command",
+);
+assert(
+  report.unblockSequence.every(
+    (step) =>
+      nativeTargetSignalMarkdown.includes(`- ${step.id}: executableNow=${step.executableNow}`) &&
+      nativeTargetSignalMarkdown.includes(`  - Command: \`${step.command}\``) &&
+      nativeTargetSignalMarkdown.includes(`  - Evidence: \`${step.evidence}\``),
+  ),
+  "native target signal markdown must include every structured unblock step",
 );
 assert(
   report.rerunGate.shouldRepeatBlockedNativeAttempts

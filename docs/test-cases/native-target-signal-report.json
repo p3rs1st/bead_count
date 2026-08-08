@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-08T02:56:49.339Z",
+  "generatedAt": "2026-08-08T03:05:24.956Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "e8b9511cf7d385a5d8039ff36e412f607a6e07903b673aed1a5697408f18be92"
+      "sha256": "7c84d0646bffcad77147dd0dec787c051160d6df50f0d1de5c1f34c846876453"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "f46468afe909ae246e0dea4d4cefad290729efdb1f88af837eec25d25f2073c0"
+      "sha256": "4e38693f88df26e20617b7380ea39413830a43f795a96fbce9a8c71a3b12af13"
     }
   ],
   "passed": true,
@@ -62,6 +62,29 @@
     "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
     "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
     "Then run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so this signal report mirrors the refreshed unblocker gate."
+  ],
+  "unblockSequence": [
+    {
+      "id": "wait-for-native-target",
+      "action": "Connect a real Android device, move to a KVM-capable host, or provide a stable simulator session before repeating blocked native attempts.",
+      "command": "none",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-unblocker",
+      "action": "After a target signal appears, refresh the full native unblocker gate.",
+      "command": "npm run test:native-unblocker",
+      "evidence": "docs/test-cases/native-unblocker-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "confirm-target-signal",
+      "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    }
   ],
   "completionBoundary": {
     "isCompletionEvidence": false,
