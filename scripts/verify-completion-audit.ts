@@ -2025,7 +2025,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all JSON evidence files parse successfully",
   "all text evidence files are valid UTF-8",
   "all image and archive evidence files have expected signatures except named negative fixtures",
-  "default completed native/manual result candidate, forbidden native/manual evidence note files, and top-level temp entries are absent from saved evidence",
+  "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
@@ -2383,8 +2383,8 @@ const expectedNativeManualCleanStateSourceSnapshotFiles = [
 const expectedNativeManualCleanStateAssertions = [
   "the default completed native/manual result candidate is absent",
   "known native/manual negative-verifier temporary directories are absent",
-  "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
-  "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+  "no docs/test-cases .tmp-* entries remain after guardrail runs",
+  "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
   "forbidden native/manual evidence note files are absent until real execution creates them",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
@@ -19088,7 +19088,7 @@ assert.deepEqual(
 assert.deepEqual(
   nativeManualCleanStateReport.residualTempEntries,
   [],
-  "native manual clean-state report must reject residual top-level temp entries",
+  "native manual clean-state report must reject residual temp entries under docs/test-cases",
 );
 assert.deepEqual(
   nativeManualCleanStateReport.guardrailReports.candidateInit,
@@ -19152,7 +19152,9 @@ assert.deepEqual(
 );
 assert(
   /no default completed candidate/.test(nativeManualCleanStateReport.limitation) &&
-    /no temporary native\/manual result directories or apply files/.test(nativeManualCleanStateReport.limitation) &&
+    /no temporary native\/manual result directories or apply files anywhere under docs\/test-cases/.test(
+      nativeManualCleanStateReport.limitation,
+    ) &&
     /no forbidden native\/manual evidence note files/.test(nativeManualCleanStateReport.limitation) &&
     /does not execute native\/manual workflows/.test(nativeManualCleanStateReport.limitation) &&
     /must not be treated as native\/manual completion evidence/.test(nativeManualCleanStateReport.limitation),

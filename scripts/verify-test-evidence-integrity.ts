@@ -125,6 +125,20 @@ const walkFiles = (directory: string): string[] =>
     }
     return [];
   });
+const walkEntries = (directory: string): Array<{ absolutePath: string; name: string; isDirectory: boolean; isFile: boolean }> =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolutePath = path.join(directory, entry.name);
+    const current = {
+      absolutePath,
+      name: entry.name,
+      isDirectory: entry.isDirectory(),
+      isFile: entry.isFile(),
+    };
+    if (entry.isDirectory()) {
+      return [current, ...walkEntries(absolutePath)];
+    }
+    return [current];
+  });
 
 const assertSignature = (relativePath: string, buffer: Buffer) => {
   const extension = path.extname(relativePath).toLowerCase();
@@ -166,13 +180,12 @@ const forbiddenNativeManualEvidenceEntries = forbiddenNativeManualEvidenceFiles.
   path: relativePath,
   exists: existsSync(path.join(process.cwd(), relativePath)),
 }));
-const residualTempEntries = readdirSync(ARTIFACT_DIR, { withFileTypes: true })
+const residualTempEntries = walkEntries(ARTIFACT_DIR)
   .filter((entry) => entryIsResidualTemp(entry.name))
   .map((entry) => {
-    const absolutePath = path.join(ARTIFACT_DIR, entry.name);
     return {
-      path: repoRelative(absolutePath),
-      type: entry.isDirectory() ? "directory" : entry.isFile() ? "file" : "other",
+      path: repoRelative(entry.absolutePath),
+      type: entry.isDirectory ? "directory" : entry.isFile ? "file" : "other",
     };
   })
   .sort((left, right) => left.path.localeCompare(right.path));
@@ -186,7 +199,7 @@ assert.deepEqual(
   [],
   "forbidden native/manual evidence note files must remain absent until real native/manual execution",
 );
-assert.deepEqual(residualTempEntries, [], "saved test evidence must not include residual top-level native/manual temp entries");
+assert.deepEqual(residualTempEntries, [], "saved test evidence must not include residual native/manual temp entries");
 
 const evidenceFiles: EvidenceFile[] = [];
 for (const relativePath of relativeFiles) {
@@ -398,7 +411,7 @@ const report = {
     "all JSON evidence files parse successfully",
     "all text evidence files are valid UTF-8",
     "all image and archive evidence files have expected signatures except named negative fixtures",
-    "default completed native/manual result candidate, forbidden native/manual evidence note files, and top-level temp entries are absent from saved evidence",
+    "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
     "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],

@@ -87,8 +87,8 @@ const forbiddenNativeManualEvidenceEntries = [
 const assertions = [
   "the default completed native/manual result candidate is absent",
   "known native/manual negative-verifier temporary directories are absent",
-  "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
-  "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+  "no docs/test-cases .tmp-* entries remain after guardrail runs",
+  "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
   "forbidden native/manual evidence note files are absent until real execution creates them",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
@@ -106,6 +106,20 @@ const buildSourceSnapshots = () =>
   }));
 const entryIsResidualTemp = (entryName: string) =>
   entryName.startsWith(".tmp-") || /^manual-native-results\.json\.tmp-\d+$/.test(entryName);
+const walkDirEntries = (directory: string): Array<{ absolutePath: string; name: string; isDirectory: boolean; isFile: boolean }> =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolutePath = path.join(directory, entry.name);
+    const current = {
+      absolutePath,
+      name: entry.name,
+      isDirectory: entry.isDirectory(),
+      isFile: entry.isFile(),
+    };
+    if (entry.isDirectory()) {
+      return [current, ...walkDirEntries(absolutePath)];
+    }
+    return [current];
+  });
 
 const candidateInitReport = readJson<CandidateInitReport>("docs/test-cases/native-manual-result-candidate-init-report.json");
 const readinessReport = readJson<ReadinessReport>("docs/test-cases/native-manual-result-readiness-report.json");
@@ -125,14 +139,13 @@ const forbiddenEvidenceEntries = forbiddenNativeManualEvidenceEntries.map((relat
     exists: existsSync(absolutePath),
   };
 });
-const residualTempEntries = readdirSync(ARTIFACT_DIR, { withFileTypes: true })
+const residualTempEntries = walkDirEntries(ARTIFACT_DIR)
   .filter((entry) => entryIsResidualTemp(entry.name))
   .map((entry) => {
-    const absolutePath = path.join(ARTIFACT_DIR, entry.name);
     return {
-      path: repoRelative(absolutePath),
-      type: entry.isDirectory() ? "directory" : entry.isFile() ? "file" : "other",
-      bytes: entry.isFile() ? statSync(absolutePath).size : null,
+      path: repoRelative(entry.absolutePath),
+      type: entry.isDirectory ? "directory" : entry.isFile ? "file" : "other",
+      bytes: entry.isFile ? statSync(entry.absolutePath).size : null,
     };
   })
   .sort((left, right) => left.path.localeCompare(right.path));
@@ -148,7 +161,7 @@ assert.deepEqual(
   [],
   "forbidden native/manual evidence note files must not exist until real execution creates them",
 );
-assert.deepEqual(residualTempEntries, [], "native/manual clean state must not leave top-level temp entries");
+assert.deepEqual(residualTempEntries, [], "native/manual clean state must not leave temp entries under docs/test-cases");
 assert.equal(candidateInitReport.passed, true, "candidate init report must pass before clean-state verification");
 assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init report must record absent default candidate");
 assert.equal(
@@ -228,7 +241,7 @@ const report = {
   },
   assertions,
   limitation:
-    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
+    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

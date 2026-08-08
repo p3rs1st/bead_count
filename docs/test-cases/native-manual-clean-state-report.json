@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T12:59:53.480Z",
+  "generatedAt": "2026-08-08T13:11:41.128Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
-      "sha256": "fec987e7f4e0b2a67e9dbf9082d6b1788e09142813fc702952a12395b672a7d5"
+      "sha256": "d94b8085604d6092a8cbb3d23db64f031e9f7b19246c9a37a453562a21169209"
     },
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
@@ -35,23 +35,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "95a44a14b0f0986a42ee604b858ffe6ed4c08599d30ae9856d6ed90555d460d8"
+      "sha256": "7a654a45f186f01fca71e573c79ba720fd9e3be116a5cb4f240bb36d30dbd074"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "31ac5eddee5fb2e5c9244f0a4e0f479f94fba8fdf30246a9fe6a7fd388be380f"
+      "sha256": "c085a8bfe69e96dab36ea41e05861c9e417a7f12a0cd54d6088c322f3dde0545"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "f598a2c445fea41e31f9c093efe482551c31c2e6d3e29b433f67a9a1b4c447ab"
+      "sha256": "75a2e2eb147651d9f99cb62154ef6808646201e22c4738cf23f87de5ef703054"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "0733ef15bb156b22e010f0b4de55a1e0193361f3d1b26a9242bc25f7a1218fe4"
+      "sha256": "4b3199008b2bc4220af1d22d367efa7c735ec6f05b56e5a7ec892d12353a3f6d"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "af9dd5749a7ce19b39d5f93cd012acf8892d038acee32262d4e3c04480d2d109"
+      "sha256": "55e49c1a4bad0f0af341f15a9f5985b08f8632786628a5f29d07c9bb5009f6d6"
     }
   ],
   "passed": true,
@@ -124,12 +124,12 @@
   "assertions": [
     "the default completed native/manual result candidate is absent",
     "known native/manual negative-verifier temporary directories are absent",
-    "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
-    "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+    "no docs/test-cases .tmp-* entries remain after guardrail runs",
+    "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
     "forbidden native/manual evidence note files are absent until real execution creates them",
     "readiness remains a no-op and not ready for apply without a tester candidate",
     "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
     "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report"
   ],
-  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
+  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
 }
