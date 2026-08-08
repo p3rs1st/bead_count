@@ -505,7 +505,7 @@ fi
 
 COMMAND_22='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence'
 COMMAND_23='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence'
-COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=0 npm run test:native-case-evidence'
+COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
 if matches_filter "$COMMAND_22" || matches_filter "$COMMAND_23" || matches_filter "$COMMAND_24"; then
 echo "Case: native-runtime-responsiveness (3 commands)"
 echo "  Notes template: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt"
