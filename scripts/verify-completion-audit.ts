@@ -28856,6 +28856,48 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "prompt-checklist-generated",
+      value: promptToArtifactChecklist.length === objectiveTraceabilitySource.length,
+      reason:
+        "Prompt-to-artifact checklist generation maps requirements to evidence and gaps; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
+      signal: "objective-traceability-generated",
+      value: objectiveTraceability.length === objectiveTraceabilitySource.length,
+      reason:
+        "Objective traceability maps source prompt text to requirements and artifacts; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
+      signal: "deliverable-exit-criteria-audit-generated",
+      value: deliverableExitCriteriaCoverageSummary.deliverableCount === objectiveDeliverables.length,
+      reason:
+        "Deliverable exit-criteria auditing summarizes blocked deliverables and required gates; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
+      signal: "prompt-exit-criteria-audit-generated",
+      value: promptExitCriteriaCoverageSummary.promptCount === promptToArtifactChecklist.length,
+      reason:
+        "Prompt exit-criteria auditing summarizes prompt-item coverage and blocked gates; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
+      signal: "completion-evidence-boundary-audit-generated",
+      value: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total > 0,
+      reason:
+        "Completion evidence boundary auditing names the gates that still block completion; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
+      signal: "objective-completion-summary-generated",
+      value: objectiveCompletionSummary.promptChecklist.total === promptToArtifactChecklist.length,
+      reason:
+        "Objective completion summary aggregates local coverage and remaining blockers; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
+      completionEvidence: false,
+    },
+    {
       signal: "native-target-signal-available",
       value: currentNativeTargetSignalStatus.localTargetSignalAvailable,
       reason:
@@ -29182,7 +29224,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 61, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 67, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -29195,6 +29237,60 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target availability separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "prompt-checklist-generated" &&
+      signal.value === (promptToArtifactChecklist.length === objectiveTraceabilitySource.length) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report prompt checklist generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "objective-traceability-generated" &&
+      signal.value === (objectiveTraceability.length === objectiveTraceabilitySource.length) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report objective traceability generation separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "deliverable-exit-criteria-audit-generated" &&
+      signal.value === (deliverableExitCriteriaCoverageSummary.deliverableCount === objectiveDeliverables.length) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report deliverable exit-criteria audits separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "prompt-exit-criteria-audit-generated" &&
+      signal.value === (promptExitCriteriaCoverageSummary.promptCount === promptToArtifactChecklist.length) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report prompt exit-criteria audits separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "completion-evidence-boundary-audit-generated" &&
+      signal.value === (completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total > 0) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report completion evidence boundary audits separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "objective-completion-summary-generated" &&
+      signal.value === (objectiveCompletionSummary.promptChecklist.total === promptToArtifactChecklist.length) &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report objective completion summaries separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
