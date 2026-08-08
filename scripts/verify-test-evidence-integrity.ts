@@ -19,6 +19,8 @@ type DownloadedPatternMetadata = {
   sourcePage: string;
   sourceImage: string;
   localImage: string;
+  localImageSha256: string;
+  localImageBytes: number;
   downloadedAt: string;
   format: string;
   manualTestPurpose: string;
@@ -320,6 +322,16 @@ assert.equal(
   "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
   "downloaded pattern fixture local image path changed unexpectedly",
 );
+assert.equal(
+  downloadedPatternMetadata.localImageSha256,
+  "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+  "downloaded pattern fixture local image hash changed unexpectedly",
+);
+assert.equal(
+  downloadedPatternMetadata.localImageBytes,
+  290564,
+  "downloaded pattern fixture local image byte size changed unexpectedly",
+);
 assert.equal(downloadedPatternMetadata.format, "webp", "downloaded pattern fixture format must stay WebP");
 assert(
   !Number.isNaN(Date.parse(downloadedPatternMetadata.downloadedAt)),
@@ -365,6 +377,16 @@ assert(downloadedPatternImage, "downloaded pattern fixture image must be present
 assert(downloadedPatternMetadataFile, "downloaded pattern fixture metadata must be present in saved evidence");
 assert.equal(downloadedPatternImage.extension, ".webp", "downloaded pattern fixture image must be tracked as WebP evidence");
 assert.equal(downloadedPatternMetadataFile.extension, ".json", "downloaded pattern fixture metadata must be tracked as JSON evidence");
+assert.equal(
+  downloadedPatternImage.sha256,
+  downloadedPatternMetadata.localImageSha256,
+  "downloaded pattern fixture metadata hash must match the local WebP evidence file",
+);
+assert.equal(
+  downloadedPatternImage.bytes,
+  downloadedPatternMetadata.localImageBytes,
+  "downloaded pattern fixture metadata byte size must match the local WebP evidence file",
+);
 
 const nativeTargetSignalReport = JSON.parse(
   readFileSync(path.join(process.cwd(), NATIVE_TARGET_SIGNAL_REPORT_PATH), "utf8"),
@@ -464,6 +486,8 @@ let report = {
     sourcePage: downloadedPatternMetadata.sourcePage,
     sourceImage: downloadedPatternMetadata.sourceImage,
     format: downloadedPatternMetadata.format,
+    localImageSha256: downloadedPatternMetadata.localImageSha256,
+    localImageBytes: downloadedPatternMetadata.localImageBytes,
     totalBeads: downloadedPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
     colorCount: downloadedPatternMetadata.expectedSummaryFromSourcePage.colorCount,
     gridSize: downloadedPatternMetadata.expectedSummaryFromSourcePage.gridSize,
@@ -499,6 +523,7 @@ let report = {
     "all image and archive evidence files have expected signatures except named negative fixtures",
     "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
     "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
+    "downloaded Pixelbeads WebP fixture metadata pins the local image sha256 and byte size",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
     "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",

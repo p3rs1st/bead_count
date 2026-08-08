@@ -518,6 +518,8 @@ type PixelbeadsPatternMetadata = {
   sourcePage: string;
   sourceImage: string;
   localImage: string;
+  localImageSha256: string;
+  localImageBytes: number;
   downloadedAt: string;
   format: "webp";
   manualTestPurpose: string;
@@ -2047,6 +2049,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all image and archive evidence files have expected signatures except named negative fixtures",
   "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
+  "downloaded Pixelbeads WebP fixture metadata pins the local image sha256 and byte size",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
   "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
@@ -5264,6 +5267,8 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
     sourcePage: string;
     sourceImage: string;
     format: string;
+    localImageSha256: string;
+    localImageBytes: number;
     totalBeads: number;
     colorCount: number;
     gridSize: string;
@@ -9759,6 +9764,8 @@ assert.deepEqual(
     sourcePage: "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
     sourceImage: pixelbeadsPatternMetadata.sourceImage,
     format: "webp",
+    localImageSha256: pixelbeadsPatternMetadata.localImageSha256,
+    localImageBytes: pixelbeadsPatternMetadata.localImageBytes,
     totalBeads: 680,
     colorCount: 15,
     gridSize: "28 x 32",
@@ -21745,6 +21752,16 @@ assert.equal(
   "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
   "Pixelbeads fixture local image path changed unexpectedly",
 );
+assert.equal(
+  pixelbeadsPatternMetadata.localImageSha256,
+  "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+  "Pixelbeads fixture local image hash changed unexpectedly",
+);
+assert.equal(
+  pixelbeadsPatternMetadata.localImageBytes,
+  290564,
+  "Pixelbeads fixture local image byte size changed unexpectedly",
+);
 assert.equal(pixelbeadsPatternMetadata.format, "webp", "Pixelbeads fixture format must stay WebP");
 assert(fileExists(pixelbeadsPatternMetadata.localImage), "Pixelbeads fixture local image is missing");
 assert(isWebpArtifact(pixelbeadsPatternMetadata.localImage), "Pixelbeads fixture local image must be a valid WebP");
@@ -30260,6 +30277,8 @@ let report = {
       sourcePage: pixelbeadsPatternMetadata.sourcePage,
       sourceImage: pixelbeadsPatternMetadata.sourceImage,
       localImage: pixelbeadsPatternMetadata.localImage,
+      localImageSha256: pixelbeadsPatternMetadata.localImageSha256,
+      localImageBytes: pixelbeadsPatternMetadata.localImageBytes,
       format: pixelbeadsPatternMetadata.format,
       totalBeads: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
       colorCount: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.colorCount,
