@@ -653,6 +653,12 @@ type NativeCompletionClaimMismatch = {
   expected: unknown[];
   actual: unknown;
 };
+type NativeTargetWaitStepMismatch = {
+  file: string;
+  path: string;
+  reason: string;
+  actual: unknown;
+};
 type SourceSnapshotAuditArray = {
   file: string;
   path: string;
@@ -793,6 +799,41 @@ const collectNativeCompletionClaimMismatches = (
         ...collectNativeCompletionClaimMismatches(item, file, expectedClaims, pathToItem),
       ];
     });
+  }
+  return [];
+};
+const collectNativeTargetWaitStepMismatches = (
+  value: unknown,
+  file: string,
+  expectedStep: NativeTargetUnblockStep,
+  valuePath = "",
+): NativeTargetWaitStepMismatch[] => {
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) =>
+      collectNativeTargetWaitStepMismatches(item, file, expectedStep, `${valuePath}[${index}]`),
+    );
+  }
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value);
+    const current =
+      (value as { id?: unknown }).id === "wait-for-native-target"
+        ? JSON.stringify(value) === JSON.stringify(expectedStep)
+          ? []
+          : [
+              {
+                file,
+                path: valuePath || "(root)",
+                reason: "wait_for_native_target_step_mismatch",
+                actual: value,
+              },
+            ]
+        : [];
+    return [
+      ...current,
+      ...entries.flatMap(([key, item]) =>
+        collectNativeTargetWaitStepMismatches(item, file, expectedStep, valuePath ? `${valuePath}.${key}` : key),
+      ),
+    ];
   }
   return [];
 };
@@ -11181,6 +11222,34 @@ assert(
       nativeTargetSignalReport.unblockSequence[0].command === nativeTargetWaitCommand &&
       nativeTargetSignalReport.unblockSequence[0].evidence === "docs/test-cases/native-target-signal-wait-report.json"),
   "native target signal report must expose the bounded wait helper as the blocked target-signal step",
+);
+const expectedNativeTargetWaitStep = {
+  id: "wait-for-native-target",
+  action:
+    "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+  command: nativeTargetWaitCommand,
+  evidence: "docs/test-cases/native-target-signal-wait-report.json",
+  executableNow: false,
+} as const;
+const nativeTargetWaitStepAuditInputFiles = listExternalJsonArtifacts();
+const nativeTargetWaitStepMismatches = nativeTargetWaitStepAuditInputFiles.flatMap((relativePath) =>
+  collectNativeTargetWaitStepMismatches(parseJsonArtifact(relativePath), relativePath, expectedNativeTargetWaitStep),
+);
+const nativeTargetWaitStepFiles = nativeTargetWaitStepAuditInputFiles.filter((relativePath) =>
+  JSON.stringify(parseJsonArtifact(relativePath)).includes('"wait-for-native-target"'),
+);
+assert.deepEqual(
+  nativeTargetWaitStepMismatches,
+  [],
+  "all saved wait-for-native-target steps must use the bounded wait helper and wait report",
+);
+assert(
+  [
+    "docs/test-cases/native-target-signal-report.json",
+    "docs/test-cases/native-manual-next-actions-report.json",
+    "docs/test-cases/native-manual-handoff-report.json",
+  ].every((relativePath) => nativeTargetWaitStepFiles.includes(relativePath)),
+  "native target wait-step audit must cover target signal, next-actions, and handoff reports",
 );
 assert.deepEqual(
   nativeTargetSignalReport.completionBoundary,
