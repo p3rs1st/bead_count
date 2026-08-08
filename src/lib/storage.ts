@@ -6,6 +6,7 @@ const STORAGE_KEY = "bead-count/state/v1";
 const storageNormalizeYieldInterval = 10;
 const waitForStorageNormalizeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const waitForStorageSaveYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const waitForStorageFileYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const loadFileSystem = () => import("expo-file-system/legacy");
 const writableFileRoot = (FileSystem: Awaited<ReturnType<typeof loadFileSystem>>) => {
@@ -148,30 +149,39 @@ export const copyPatternImage = async (uri: string, extension = "jpg") => {
   const patternDir = await ensurePatternDirForFileSystem(FileSystem);
   const normalizedExt = extension.replace(/^\./, "") || "jpg";
   const target = `${patternDir}${createId("pattern_img")}.${normalizedExt}`;
+  await waitForStorageFileYield();
   await FileSystem.copyAsync({ from: uri, to: target });
+  await waitForStorageFileYield();
   return target;
 };
 
 export const readFileAsBase64 = async (uri: string) => {
   const FileSystem = await loadFileSystem();
-  return FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+  await waitForStorageFileYield();
+  const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+  await waitForStorageFileYield();
+  return base64;
 };
 
 export const writeTextFile = async (fileName: string, text: string) => {
   const FileSystem = await loadFileSystem();
   const target = `${writableFileRoot(FileSystem)}${fileName}`;
+  await waitForStorageFileYield();
   await FileSystem.writeAsStringAsync(target, text, {
     encoding: FileSystem.EncodingType.UTF8,
   });
+  await waitForStorageFileYield();
   return target;
 };
 
 export const writeBase64File = async (fileName: string, base64: string) => {
   const FileSystem = await loadFileSystem();
   const target = `${writableFileRoot(FileSystem)}${fileName}`;
+  await waitForStorageFileYield();
   await FileSystem.writeAsStringAsync(target, base64, {
     encoding: FileSystem.EncodingType.Base64,
   });
+  await waitForStorageFileYield();
   return target;
 };
 
@@ -180,8 +190,10 @@ export const writePatternImageBase64 = async (fileName: string, base64: string) 
   const patternDir = await ensurePatternDirForFileSystem(FileSystem);
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
   const target = `${patternDir}${safeName}`;
+  await waitForStorageFileYield();
   await FileSystem.writeAsStringAsync(target, base64, {
     encoding: FileSystem.EncodingType.Base64,
   });
+  await waitForStorageFileYield();
   return target;
 };
