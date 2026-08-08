@@ -91,6 +91,7 @@ assert(
 assertBeforeInFinal("test:manual-plan", "test:native-result-draft");
 assertBeforeInFinal("test:native-result-draft", "test:native-manual-execution-queue");
 assertBeforeInFinal("test:native-unblocker", "test:native-target-signal");
+assertBeforeInFinal("test:native-target-signal", "test:native-device-evidence");
 assertBeforeInFinal("test:native-unblocker", "test:native-manual-execution-queue");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-capture-commands");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-case-evidence-queue-preflight");
@@ -120,12 +121,28 @@ assert.deepEqual(
   [],
   "only upstream reset producers may intentionally appear in both phases",
 );
+assert(
+  refreshSource.includes('afterScript: "test:native-target-signal"') &&
+    refreshSource.includes('args: ["tsx", "scripts/verify-native-target-wait.ts"]') &&
+    refreshSource.includes('report: "docs/test-cases/native-target-wait-report.json"'),
+  "refresh script must define the native target wait verifier hook after target-signal refresh",
+);
+assert(
+  refreshSource.includes("scriptName === nativeTargetWaitVerifier.afterScript") &&
+    refreshSource.includes("spawnSync(nativeTargetWaitVerifier.command, nativeTargetWaitVerifier.args"),
+  "refresh script must execute the native target wait verifier hook during the final refresh sequence",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   refreshScript: REFRESH_SCRIPT,
+  nativeTargetWaitVerifier: {
+    afterScript: "test:native-target-signal",
+    command: "npx tsx scripts/verify-native-target-wait.ts",
+    report: "docs/test-cases/native-target-wait-report.json",
+  },
   guardrailCommandCount: guardrailCommands.length,
   finalSnapshotCommandCount: finalSnapshotCommands.length,
   totalCommandCount: allCommands.length,
@@ -134,6 +151,7 @@ const report = {
     "readiness and apply negative guardrails are excluded from the final rebuild phase",
     "manual plan and native result draft are rebuilt before downstream native/manual reports",
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
+    "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
     "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",

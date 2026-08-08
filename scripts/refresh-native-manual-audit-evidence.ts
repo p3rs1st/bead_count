@@ -31,6 +31,13 @@ type NativeManualExecutionQueueReport = {
 };
 
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
+const npxCommand = process.platform === "win32" ? "npx.cmd" : "npx";
+const nativeTargetWaitVerifier = {
+  afterScript: "test:native-target-signal",
+  command: npxCommand,
+  args: ["tsx", "scripts/verify-native-target-wait.ts"],
+  report: "docs/test-cases/native-target-wait-report.json",
+} as const;
 
 // Some guardrail verifiers intentionally reset upstream reports while testing
 // rejected candidates. Run those first, then rebuild every downstream snapshot.
@@ -104,6 +111,23 @@ for (const scriptName of commands) {
 
   if (result.status !== 0) {
     process.exit(result.status ?? 1);
+  }
+
+  if (scriptName === nativeTargetWaitVerifier.afterScript) {
+    console.log(`\n> ${nativeTargetWaitVerifier.command} ${nativeTargetWaitVerifier.args.join(" ")}`);
+    const waitVerifierResult = spawnSync(nativeTargetWaitVerifier.command, nativeTargetWaitVerifier.args, {
+      cwd: process.cwd(),
+      env: process.env,
+      stdio: "inherit",
+    });
+
+    if (waitVerifierResult.error) {
+      throw waitVerifierResult.error;
+    }
+
+    if (waitVerifierResult.status !== 0) {
+      process.exit(waitVerifierResult.status ?? 1);
+    }
   }
 }
 
