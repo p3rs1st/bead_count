@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 import {
   parseBackupZipFromReader,
   parseExcelDeltasFromReader,
@@ -15,6 +16,7 @@ const NATIVE_URI_FIXTURE_DIR = path.join(ARTIFACT_DIR, "native-file-uri-fixtures
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-file-helper-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-file-helpers.ts",
+  "scripts/stableGeneratedReport.ts",
   "src/lib/files.ts",
   "docs/test-cases/ui/web-import-deltas.xlsx",
   "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
@@ -192,7 +194,7 @@ const main = async () => {
     "备份文件内容不完整，请重新导出完整备份后再导入。",
   );
 
-  const report = {
+  let report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
     passed: true,
@@ -310,6 +312,7 @@ const main = async () => {
   };
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
+  report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
   console.log("Native file helper verification passed: Excel and backup file:// fixtures parsed.");
 };

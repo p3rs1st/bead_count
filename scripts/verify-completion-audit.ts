@@ -1775,6 +1775,7 @@ const expectedNativeContractChecks = [
 ] as const;
 const expectedNativeFileHelperSourceSnapshotFiles = [
   "scripts/verify-native-file-helpers.ts",
+  "scripts/stableGeneratedReport.ts",
   "src/lib/files.ts",
   "docs/test-cases/ui/web-import-deltas.xlsx",
   "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
