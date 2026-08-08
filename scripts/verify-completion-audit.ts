@@ -1071,8 +1071,8 @@ const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/web-import-deltas.xlsx", bytes: 16224 },
   { file: "docs/test-cases/ui/web-missing-amount-deltas.xlsx", bytes: 16333 },
   { file: "docs/test-cases/ui/web-empty-deltas.xlsx", bytes: 15909 },
-  { file: "docs/test-cases/ui/web-import-backup.zip", bytes: 112594 },
-  { file: "docs/test-cases/ui/web-dirty-backup.zip", bytes: 225035 },
+  { file: "docs/test-cases/ui/web-import-backup.zip", bytes: 112054 },
+  { file: "docs/test-cases/ui/web-dirty-backup.zip", bytes: 223845 },
   { file: "docs/test-cases/ui/web-missing-pattern-image-backup.zip", bytes: 1298 },
   { file: "docs/test-cases/ui/web-invalid-backup.zip", bytes: 16 },
   { file: "docs/test-cases/ui/web-corrupt-manifest-backup.zip", bytes: 157 },
@@ -3468,7 +3468,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 213,
+    sourceCheckCount: 217,
   },
   {
     id: "backup-export",
@@ -4418,7 +4418,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 203,
+    sourceCheckCount: 208,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,

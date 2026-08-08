@@ -3474,10 +3474,14 @@ function AppContent() {
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
+  const batchPreviewScopeText = batchPreview.hasMoreLines ? '预览窗口内 ' : '';
+  const batchPreviewTotalEffectText = batchPreview.hasMoreLines ? '预览内会使' : '原本会使';
+  const batchHiddenReplacementText = batchPreview.hasMoreLines ? '后续行未预览但已一并替换。' : '';
+  const batchHiddenResetText = batchPreview.hasMoreLines ? '后续行未预览但已一并清空。' : '';
   const batchReplacementNoticeText = hasBatchInput
     ? batchPreview.count
-      ? `已替换原有${batchDraftInputText}：${batchPreview.count} 种有效草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。`
-      : `已替换原有${batchDraftInputText}，原草稿没有可应用的有效颜色或数量。`
+      ? `已替换原有${batchDraftInputText}：${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。${batchHiddenReplacementText}`
+      : `已替换原有${batchDraftInputText}，${batchPreview.hasMoreLines ? '预览窗口内' : '原草稿'}没有可应用的有效颜色或数量。${batchHiddenReplacementText}`
     : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
@@ -3547,8 +3551,8 @@ function AppContent() {
       return;
     }
     const resetNoticeDetail = batchPreview.count
-      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreview.count} 种有效草稿，原本会使库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；库存数量未改变。`
-      : `已清空${batchDraftInputText}，原草稿没有可应用的有效颜色或数量；库存数量未改变。`;
+      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；${batchHiddenResetText}库存数量未改变。`
+      : `已清空${batchDraftInputText}，${batchPreview.hasMoreLines ? '预览窗口内' : '原草稿'}没有可应用的有效颜色或数量；${batchHiddenResetText}库存数量未改变。`;
     closeColorSuggestionMenu();
     setBatchCodes('');
     setBatchDelta('');

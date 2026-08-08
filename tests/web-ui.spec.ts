@@ -1995,7 +1995,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("当前预览窗口没有有效记录");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 300 行 · F2 C02 0");
-  await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，还有 1 行会在应用时完整解析。");
+  await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，后续行会在应用时完整解析。");
   await expect(page.getByLabel("应用批量库存")).toContainText("完整解析并应用");
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("批量库存已更新");
@@ -2465,7 +2465,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill(longBatchRows);
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +300");
-  await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，还有 1 行会在应用时完整解析。");
+  await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，后续行会在应用时完整解析。");
   await expect(page.getByLabel("批量预览")).toContainText("库存总数 2 → 302");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M F2 / C C02 当前 0 · +300 → 300");
   await page.getByLabel("应用批量库存").click();
@@ -2474,6 +2474,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("长需求账号 · 2 色 · 303 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
+
+  await batchCodesInput(page).fill(longBatchRows);
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +300");
+  await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
+  await expect(operationNotice(page)).toContainText("已替换原有批量颜色草稿：预览窗口内 1 种有效草稿，预览内会使库存总数 303 → 603（+300）。后续行未预览但已一并替换。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 34");
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
