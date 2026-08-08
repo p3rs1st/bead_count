@@ -28157,6 +28157,7 @@ const report = {
   completionAchieved: blockerCount === 0,
   rerunGate: completionRerunGate,
   blockerCount,
+  nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
   blockerGroups,
   blockerCategorySummary,
   blockerCategories,
@@ -28671,6 +28672,18 @@ assert.deepEqual(
   [...requiredExportedSourceSnapshotKeys].sort(),
   "completion audit report must export every verified report source snapshot set",
 );
+assert.deepEqual(
+  report.nextRequiredGate,
+  finalCompletionDecisionAudit.nextRequiredGate,
+  "completion audit report top-level next required gate must mirror final decision audit",
+);
+if (!report.completionAchieved) {
+  assert.notEqual(
+    report.nextRequiredGate.id,
+    "none",
+    "incomplete completion audit report must expose a top-level next required gate",
+  );
+}
 
 const formatMarkdownList = (items: string[], empty = "None") =>
   items.length ? items.map((item) => `  - ${item}`).join("\n") : `  - ${empty}`;
@@ -28709,6 +28722,9 @@ const completionAuditMarkdown = [
   `- First blocked step: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.id}`,
   `- First blocked command: \`${nativeManualFinalizationSequenceAudit.firstBlockedStep.command}\``,
   `- First blocked detail: ${nativeManualFinalizationSequenceAudit.firstBlockedStep.detail}`,
+  `- Next required gate: ${report.nextRequiredGate.id}`,
+  `- Next required command: \`${report.nextRequiredGate.command}\``,
+  `- Next required evidence: \`${report.nextRequiredGate.evidence}\``,
   "",
   "## Final Completion Decision Audit",
   "",
