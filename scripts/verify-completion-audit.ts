@@ -281,6 +281,14 @@ type PromptToArtifactChecklistItem = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type NativeTargetUnblockStep = {
+  id: string;
+  action: string;
+  command: string;
+  evidence: string;
+  executableNow: boolean;
+};
+
 type NativeManualTargetSignalIntakeAudit = {
   status: "blocked" | "ready";
   rerunGateStatus: string;
@@ -289,6 +297,7 @@ type NativeManualTargetSignalIntakeAudit = {
   firstCommand: string;
   verificationCommands: string[];
   evidenceArtifacts: string[];
+  unblockSequence: NativeTargetUnblockStep[];
   acceptableNewSignals: string[];
   observedSignals: {
     onlineAdbDeviceCount: number;
@@ -5947,6 +5956,7 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     localTargetSignalAvailable: boolean;
   };
   nextCommands: string[];
+  unblockSequence: NativeTargetUnblockStep[];
   completionBoundary: {
     isCompletionEvidence: boolean;
     launchesApp: boolean;
@@ -24929,6 +24939,7 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
     "npm run test:native-target-signal",
   ],
   evidenceArtifacts: ["docs/test-cases/native-target-signal-report.json", "docs/test-cases/native-unblocker-report.json"],
+  unblockSequence: nativeTargetSignalReport.unblockSequence,
   acceptableNewSignals: nativeManualRerunTargetGateAudit.acceptableNewSignals,
   observedSignals: {
     onlineAdbDeviceCount: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.onlineAdbDeviceCount,
@@ -24981,11 +24992,39 @@ assert.equal(
   false,
   "native manual target signal intake audit must not claim completion evidence",
 );
+assert.equal(
+  nativeManualTargetSignalIntakeAudit.unblockSequence.length,
+  3,
+  "native manual target signal intake audit must expose the structured target-signal unblock sequence",
+);
+assert.equal(
+  nativeManualTargetSignalIntakeAudit.unblockSequence[0].id,
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts
+    ? "refresh-native-unblocker"
+    : "wait-for-native-target",
+  "native manual target signal intake audit must start with the currently required unblock step",
+);
+assert(
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts
+    ? nativeManualTargetSignalIntakeAudit.unblockSequence.every((step) => step.executableNow)
+    : nativeManualTargetSignalIntakeAudit.unblockSequence.every((step) => !step.executableNow),
+  "native manual target signal intake audit executable flags must mirror rerun permission",
+);
+assert(
+  nativeManualTargetSignalIntakeAudit.unblockSequence.every((step) => step.action && step.evidence),
+  "native manual target signal intake audit unblock steps must expose action and evidence",
+);
 for (const command of nativeManualTargetSignalIntakeAudit.verificationCommands) {
   assertKnownUnblockCommand(command, "native manual target signal intake audit");
 }
 for (const artifact of nativeManualTargetSignalIntakeAudit.evidenceArtifacts) {
   assertArtifactReadyOrGeneratedByCompletionAudit(artifact, "native manual target signal intake audit");
+}
+for (const step of nativeManualTargetSignalIntakeAudit.unblockSequence) {
+  if (step.command !== "none") {
+    assertKnownUnblockCommand(step.command, "native manual target signal intake unblock sequence");
+  }
+  assertArtifactReadyOrGeneratedByCompletionAudit(step.evidence, "native manual target signal intake unblock sequence");
 }
 const nativeManualSessionPreflightReady =
   nativeManualSessionPreflightReport.status === "ready_for_native_manual_capture" &&
@@ -29017,6 +29056,13 @@ const completionAuditMarkdown = [
   nativeManualTargetSignalIntakeAudit.verificationCommands.map((command) => `  - \`${command}\``).join("\n"),
   "- Evidence artifacts:",
   formatMarkdownArtifacts(nativeManualTargetSignalIntakeAudit.evidenceArtifacts),
+  "- Unblock sequence:",
+  ...nativeManualTargetSignalIntakeAudit.unblockSequence.flatMap((step) => [
+    `  - ${step.id}: executableNow=${step.executableNow}`,
+    `    - Action: ${step.action}`,
+    `    - Command: \`${step.command}\``,
+    `    - Evidence: \`${step.evidence}\``,
+  ]),
   "- Acceptable new native target signals:",
   formatMarkdownList(nativeManualTargetSignalIntakeAudit.acceptableNewSignals),
   "- Observed target signals:",
@@ -29869,6 +29915,12 @@ assert(
   ) &&
     nativeManualTargetSignalIntakeAudit.evidenceArtifacts.every((artifact) =>
       completionAuditMarkdown.includes(`  - \`${artifact}\``),
+    ) &&
+    nativeManualTargetSignalIntakeAudit.unblockSequence.every(
+      (step) =>
+        completionAuditMarkdown.includes(`  - ${step.id}: executableNow=${step.executableNow}`) &&
+        completionAuditMarkdown.includes(`    - Command: \`${step.command}\``) &&
+        completionAuditMarkdown.includes(`    - Evidence: \`${step.evidence}\``),
     ) &&
     nativeManualTargetSignalIntakeAudit.acceptableNewSignals.every((signal) =>
       completionAuditMarkdown.includes(`  - ${signal}`),
