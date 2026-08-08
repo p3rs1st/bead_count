@@ -29081,6 +29081,8 @@ const completionAuditMarkdown = [
   `- Next required gate: ${report.nextRequiredGate.id}`,
   `- Next required command: \`${report.nextRequiredGate.command}\``,
   `- Next required evidence: \`${report.nextRequiredGate.evidence}\``,
+  `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
+  `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "",
   "## Final Completion Decision Audit",
   "",
@@ -29112,6 +29114,8 @@ const completionAuditMarkdown = [
   `  - Id: ${finalCompletionDecisionAudit.nextRequiredGate.id}`,
   `  - Command: \`${finalCompletionDecisionAudit.nextRequiredGate.command}\``,
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
+  `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
+  `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   `  - Detail: ${finalCompletionDecisionAudit.nextRequiredGate.detail}`,
   `- Decision: ${finalCompletionDecisionAudit.decision}`,
   "",
@@ -29781,6 +29785,19 @@ assert(
     completionAuditMarkdown.includes("## Completion Guardrails") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(`- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``) &&
+    completionAuditMarkdown.includes(
+      `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
+    ),
+  "completion audit markdown summary must expose the bounded wait command in the top-level blocked status",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${finalCompletionDecisionAudit.status}`) &&
