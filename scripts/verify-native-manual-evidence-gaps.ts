@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
   id: string;
@@ -70,6 +71,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -381,7 +383,7 @@ for (const manualCase of caseGaps) {
   }
 }
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -450,6 +452,7 @@ assert.equal(
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native rerun gate: ${report.rerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);

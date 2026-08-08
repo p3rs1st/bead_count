@@ -2137,6 +2137,7 @@ const expectedNativeManualDraftSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
