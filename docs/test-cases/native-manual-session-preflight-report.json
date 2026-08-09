@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T02:59:27.638Z",
+  "generatedAt": "2026-08-09T03:20:46.369Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "b2d30833a6d0792cb2704992f8d7fa5314b8bce7248aedf10e427bb0ab532f48"
+      "sha256": "3841ea49085b9970e44b370586a68215a6cd32039944cd4f202ca9e4fa34c2e3"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "79ecc548bc92be3ca44c3911aaf26be38cb9eeb246a59b9c8d890adff47d6ec4"
+      "sha256": "2b38f0d9f22290298ae9ed2292e3a2224809479266eb5dfad51312346c4c9f59"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "1ed03b7772947476cb9d2cd60d7eaa51025b8bd579ac1e85a44dde703b3bda00"
+      "sha256": "430aa64bb1cba7a6d949bc9ca1d9022565120359bf5184e40572666ae20330ed"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "d190ef3ef463814c85bf3fc864bcb764fd5579788d2a950e845908d48f9f04aa"
+      "sha256": "23da160081c1a79ab299c1777f6e4203b0a41ff0955ab8b7f04d90c01e051a64"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "4debfd14b11b3a38fa884d11b02670ac2c064e8afa72d39932675141def15a19"
+      "sha256": "9a3d9569fe4c72d4b8d3d5ec33e7dfd9eaf8373318030b4fc6885458b7062589"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -39,19 +39,19 @@
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b1f8ae5922fc16cebf2fcd633f234d7daba0db9bf7d4e081f0c675a0ba8dcf85"
+      "sha256": "d95b1d3363e0d5eef3afb93df66f4de6f02e1cc002068ca9273596faeb747688"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "eff898fd4c4235d3f4f58bf741f37ac8b717594448495a14d1ee91a131d87b7b"
+      "sha256": "5b2a050e9077f28ec792ee59fcabc2aa0d836c6557bfe841e120446287ae92fa"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "4e487967b121ced62ebaab0d87cd89d3cb1b04489e27c4895ffab121316ed4c0"
+      "sha256": "20ebeb7aaabfe44d7c4a3f29d4b9c93326ec05966e625148b1b42f10731b3fdd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "753df43a873fae654804a69cbd18d196e7a33ed48285e0dfd9d93f6056507691"
+      "sha256": "718d4ee9e8e477359c4a3de62bc2868d4b00fa75347eb786a8c32a17416d163d"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -783,8 +783,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "1ed03b7772947476cb9d2cd60d7eaa51025b8bd579ac1e85a44dde703b3bda00",
-      "lineCount": 619,
+      "sha256": "430aa64bb1cba7a6d949bc9ca1d9022565120359bf5184e40572666ae20330ed",
+      "lineCount": 636,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -837,7 +837,8 @@
           "Acceptable new native target signals:",
           "- An adb device reports state=device and can launch the app UI.",
           "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-          "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+          "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+          "Refresh command: npm run test:native-target-signal"
         ],
         "stderrIncludesClosedGateReason": true,
         "stoppedBeforePrepareMessage": true,

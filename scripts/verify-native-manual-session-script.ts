@@ -358,6 +358,7 @@ type PackageJson = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-script-report.json");
 const SESSION_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-device-session.sh");
+const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS_PATH = `${SDK_ROOT}/platform-tools`;
 const APP_SOURCE_FINGERPRINT_FILES = [
@@ -1029,15 +1030,34 @@ const sessionLines = [
   "}",
   "",
   "require_native_rerun_gate_open() {",
-  `  local gate_status=${shellQuote(deviceReadinessSummary.rerunGate.status)}`,
-  `  local should_repeat=${shellQuote(String(deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts))}`,
-  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" == \"1\" && \"$should_repeat\" != \"true\" ]]; then",
-  "    echo \"Native rerun gate is closed: $gate_status\" >&2",
-  `    echo ${shellQuote(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`)} >&2`,
-  "    echo \"Acceptable new native target signals:\" >&2",
-  ...deviceReadinessSummary.rerunGate.acceptableNewSignals.map((signal) => `    echo ${shellQuote(`- ${signal}`)} >&2`),
-  "    return 1",
+  "  if [[ \"${RUN_NATIVE_SESSION:-0}\" != \"1\" ]]; then",
+  "    return 0",
   "  fi",
+  `  node - ${shellQuote(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT)} <<'NODE'`,
+  "const fs = require('node:fs');",
+  "const reportPath = process.argv[2];",
+  "let report;",
+  "try {",
+  "  report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));",
+  "} catch (error) {",
+  "  console.error(`Native rerun gate report is unreadable: ${reportPath}`);",
+  "  console.error(error instanceof Error ? error.message : String(error));",
+  "  process.exit(1);",
+  "}",
+  "const gate = report.rerunGate || {};",
+  "if (gate.shouldRepeatBlockedNativeAttempts === true) {",
+  "  process.exit(0);",
+  "}",
+  "console.error(`Native rerun gate is closed: ${gate.status || 'unknown'}`);",
+  "console.error(`Native rerun gate reason: ${gate.reason || 'Refresh npm run test:native-target-signal before native/manual execution.'}`);",
+  "console.error('Acceptable new native target signals:');",
+  "const signals = Array.isArray(gate.acceptableNewSignals) ? gate.acceptableNewSignals : [];",
+  "for (const signal of signals) {",
+  "  console.error(`- ${signal}`);",
+  "}",
+  "console.error(`Refresh command: npm run test:native-target-signal`);",
+  "process.exit(1);",
+  "NODE",
   "}",
   "",
   "print_plan() {",
@@ -1326,6 +1346,12 @@ assert(sessionScript.includes(resultEntryChecklist.markdown), "session script mu
 assert(sessionScript.includes(resultEntryChecklist.report), "session script must print the result-entry checklist report path");
 assert(sessionScript.includes("must not be treated as completion evidence"), "session script must keep completion boundary visible");
 assert(sessionScript.includes("run_parsed_command"), "session script must parse known command forms before execution");
+assert(
+  sessionScript.includes(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT) &&
+    sessionScript.includes("Refresh command: npm run test:native-target-signal") &&
+    sessionScript.includes("gate.shouldRepeatBlockedNativeAttempts === true"),
+  "session script must read the current native target signal report at execution time",
+);
 assert(sessionScript.includes(`ANDROID_SDK_ROOT="\${ANDROID_SDK_ROOT:-${SDK_ROOT}}"`), "session script must default Android SDK root");
 assert(
   sessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"'),
@@ -1769,9 +1795,10 @@ const rerunGateExecutionBlockCheck = deviceReadinessSummary.rerunGate.shouldRepe
           result.stderr.includes("Native rerun gate is closed") &&
           result.stderr.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`),
         stoppedBeforePrepareMessage: !result.stdout.includes("Preparing connected native target."),
-        acceptableNewSignalsPrinted: deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
-          result.stderr.includes(`- ${signal}`),
-        ),
+        acceptableNewSignalsPrinted:
+          deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
+            result.stderr.includes(`- ${signal}`),
+          ) && result.stderr.includes("Refresh command: npm run test:native-target-signal"),
       };
     })();
 if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
@@ -1892,6 +1919,13 @@ const report = {
     executionGate: "RUN_NATIVE_SESSION=1",
     phaseVariable: "NATIVE_SESSION_PHASE",
     commandExecution: "parse session commands and run npm/bash/git directly without bash -lc",
+    runtimeRerunGate: {
+      report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+      commandBeforeExecution: "npm run test:native-target-signal",
+      field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+      behavior:
+        "adb-backed session phases read the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+    },
     androidSdkPathBootstrap: {
       defaultAndroidSdkRoot: SDK_ROOT,
       defaultPlatformToolsPath: PLATFORM_TOOLS_PATH,

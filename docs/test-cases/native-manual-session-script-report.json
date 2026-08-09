@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T02:59:23.207Z",
+  "generatedAt": "2026-08-09T03:20:41.912Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "f43d4d87f14bf0f88c91439825bd71b3ead4d93ef10132eb258e9397eab55980"
+      "sha256": "59086459b4718521900f8f1e25a8f71511c525f2e295031ff14ee891baa7434f"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "79ecc548bc92be3ca44c3911aaf26be38cb9eeb246a59b9c8d890adff47d6ec4"
+      "sha256": "2b38f0d9f22290298ae9ed2292e3a2224809479266eb5dfad51312346c4c9f59"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "4debfd14b11b3a38fa884d11b02670ac2c064e8afa72d39932675141def15a19"
+      "sha256": "9a3d9569fe4c72d4b8d3d5ec33e7dfd9eaf8373318030b4fc6885458b7062589"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "be1b393949c2f9f7799612dfaec919951294edabf57bf87f74690e4d5cd77faf"
+      "sha256": "476af6b4a28e22e2b4fb7cbc3bb491c0c18cf1ae910b39303ef411efded90ae5"
     }
   ],
   "passed": true,
@@ -73,12 +73,18 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "1ed03b7772947476cb9d2cd60d7eaa51025b8bd579ac1e85a44dde703b3bda00",
-    "lineCount": 619,
+    "sha256": "430aa64bb1cba7a6d949bc9ca1d9022565120359bf5184e40572666ae20330ed",
+    "lineCount": 636,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
     "commandExecution": "parse session commands and run npm/bash/git directly without bash -lc",
+    "runtimeRerunGate": {
+      "report": "docs/test-cases/native-target-signal-report.json",
+      "commandBeforeExecution": "npm run test:native-target-signal",
+      "field": "rerunGate.shouldRepeatBlockedNativeAttempts",
+      "behavior": "adb-backed session phases read the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot"
+    },
     "androidSdkPathBootstrap": {
       "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
       "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
@@ -287,7 +293,8 @@
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+      "Refresh command: npm run test:native-target-signal"
     ],
     "stderrIncludesClosedGateReason": true,
     "stoppedBeforePrepareMessage": true,

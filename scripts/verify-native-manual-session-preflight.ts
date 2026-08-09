@@ -174,6 +174,12 @@ type SessionScriptReport = {
     };
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
+    runtimeRerunGate: {
+      report: string;
+      commandBeforeExecution: string;
+      field: string;
+      behavior: string;
+    };
     phases: string[];
     appSourceFingerprint: {
       algorithm: "sha256";
@@ -405,6 +411,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
 const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS = path.join(SDK_ROOT, "platform-tools");
 const ADB = path.join(PLATFORM_TOOLS, "adb");
@@ -870,6 +877,9 @@ assert(
     sessionShell.includes("NATIVE_SESSION_PHASE") &&
     sessionShell.includes("validate_session_gates") &&
     sessionShell.includes("validate_optional_session_gate RUN_NATIVE_SESSION") &&
+    sessionShell.includes(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT) &&
+    sessionShell.includes("Refresh command: npm run test:native-target-signal") &&
+    sessionShell.includes("gate.shouldRepeatBlockedNativeAttempts === true") &&
     sessionShell.includes("validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     sessionShell.includes("Native/manual session gate must be unset, 0, or 1") &&
     sessionShell.includes("manual-native-results.json") &&
@@ -901,6 +911,17 @@ assert.equal(
   sessionScriptReport.script.executionGate,
   "RUN_NATIVE_SESSION=1",
   "session preflight requires session script execution gate to remain RUN_NATIVE_SESSION=1",
+);
+assert.deepEqual(
+  sessionScriptReport.script.runtimeRerunGate,
+  {
+    report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    behavior:
+      "adb-backed session phases read the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+  },
+  "session preflight requires session execution to read the current native target signal report",
 );
 assert.equal(sessionScriptReport.script.phaseVariable, "NATIVE_SESSION_PHASE");
 assert.deepEqual(sessionScriptReport.script.phases, [

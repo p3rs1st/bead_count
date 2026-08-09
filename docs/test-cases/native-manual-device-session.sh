@@ -181,17 +181,34 @@ require_all_phase_finalization_confirmation() {
 }
 
 require_native_rerun_gate_open() {
-  local gate_status='blocked_until_new_native_target_signal'
-  local should_repeat='false'
-  if [[ "${RUN_NATIVE_SESSION:-0}" == "1" && "$should_repeat" != "true" ]]; then
-    echo "Native rerun gate is closed: $gate_status" >&2
-    echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.' >&2
-    echo "Acceptable new native target signals:" >&2
-    echo '- An adb device reports state=device and can launch the app UI.' >&2
-    echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.' >&2
-    echo '- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.' >&2
-    return 1
+  if [[ "${RUN_NATIVE_SESSION:-0}" != "1" ]]; then
+    return 0
   fi
+  node - 'docs/test-cases/native-target-signal-report.json' <<'NODE'
+const fs = require('node:fs');
+const reportPath = process.argv[2];
+let report;
+try {
+  report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+} catch (error) {
+  console.error(`Native rerun gate report is unreadable: ${reportPath}`);
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
+}
+const gate = report.rerunGate || {};
+if (gate.shouldRepeatBlockedNativeAttempts === true) {
+  process.exit(0);
+}
+console.error(`Native rerun gate is closed: ${gate.status || 'unknown'}`);
+console.error(`Native rerun gate reason: ${gate.reason || 'Refresh npm run test:native-target-signal before native/manual execution.'}`);
+console.error('Acceptable new native target signals:');
+const signals = Array.isArray(gate.acceptableNewSignals) ? gate.acceptableNewSignals : [];
+for (const signal of signals) {
+  console.error(`- ${signal}`);
+}
+console.error(`Refresh command: npm run test:native-target-signal`);
+process.exit(1);
+NODE
 }
 
 print_plan() {
