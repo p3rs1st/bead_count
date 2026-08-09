@@ -28807,6 +28807,72 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeReadiness",
 ] as const;
 
+const verifiedArtifactReportPaths = {
+  localAudit: "docs/test-cases/local-audit-report.json",
+  qaTooling: "docs/test-cases/qa-tooling-report.json",
+  core: "docs/test-cases/core-report.json",
+  recognitionResponsiveness: "docs/test-cases/recognition-responsiveness-report.json",
+  patternSummaryPerformance: "docs/test-cases/pattern-summary-performance-report.json",
+  inventorySummaryPerformance: "docs/test-cases/inventory-summary-performance-report.json",
+  accountSummaryPerformance: "docs/test-cases/account-summary-performance-report.json",
+  webUiRun: "docs/test-cases/web-ui-run-report.json",
+  uiArtifacts: "docs/test-cases/ui-artifact-report.json",
+  visualReview: "docs/test-cases/visual-review-report.json",
+  webVisualReview: "docs/test-cases/web-visual-review-report.json",
+  interactionFeedback: "docs/test-cases/interaction-feedback-report.json",
+  interactiveAccessibility: "docs/test-cases/interactive-accessibility-report.json",
+  testEvidenceIntegrity: "docs/test-cases/test-evidence-integrity-report.json",
+  disabledStateConsistency: "docs/test-cases/disabled-state-consistency-report.json",
+  textInputDisabledConsistency: "docs/test-cases/text-input-disabled-consistency-report.json",
+  designSystem: "docs/test-cases/design-system-report.json",
+  manualPlan: "docs/test-cases/manual-native-plan-report.json",
+  manualPlanNegative: "docs/test-cases/manual-native-plan-negative-report.json",
+  nativeManualRunbook: "docs/test-cases/native-manual-runbook-report.json",
+  nativeManualHandoff: "docs/test-cases/native-manual-handoff-report.json",
+  nativeManualEvidenceGaps: "docs/test-cases/native-manual-evidence-gaps-report.json",
+  nativeManualExecutionQueue: "docs/test-cases/native-manual-execution-queue-report.json",
+  nativeManualCaptureCommands: "docs/test-cases/native-manual-capture-commands-report.json",
+  nativeManualExecutionQueueNegative: "docs/test-cases/native-manual-execution-queue-negative-report.json",
+  nativeManualNextActions: "docs/test-cases/native-manual-next-actions-report.json",
+  nativeManualResultEntryChecklist: "docs/test-cases/native-manual-result-entry-checklist-report.json",
+  nativeManualSessionScript: "docs/test-cases/native-manual-session-script-report.json",
+  nativeManualSessionPreflight: "docs/test-cases/native-manual-session-preflight-report.json",
+  nativeManualSessionPreflightNegative: "docs/test-cases/native-manual-session-preflight-negative-report.json",
+  nativeManualResultDraft: "docs/test-cases/native-manual-result-draft-report.json",
+  nativeManualResultCandidateInit: "docs/test-cases/native-manual-result-candidate-init-report.json",
+  nativeManualResultApply: "docs/test-cases/native-manual-result-apply-report.json",
+  nativeManualResultReadiness: "docs/test-cases/native-manual-result-readiness-report.json",
+  nativeManualResultReadinessNegative: "docs/test-cases/native-manual-result-readiness-negative-report.json",
+  nativeManualResultApplyNegative: "docs/test-cases/native-manual-result-apply-negative-report.json",
+  nativeManualCleanState: "docs/test-cases/native-manual-clean-state-report.json",
+  nativeContract: "docs/test-cases/native-contract-report.json",
+  nativeUnblocker: "docs/test-cases/native-unblocker-report.json",
+  nativeTargetSignal: "docs/test-cases/native-target-signal-report.json",
+  nativeHostCapability: "docs/test-cases/native-host-capability-report.json",
+  nativeDeviceEvidence: "docs/test-cases/native-device-evidence-report.json",
+  nativeFixtureStaging: "docs/test-cases/native-fixture-staging-report.json",
+  nativeAppLaunchPrep: "docs/test-cases/native-app-launch-prep-report.json",
+  nativeFileHelper: "docs/test-cases/native-file-helper-report.json",
+  nativeBundle: "docs/test-cases/native-bundle-report.json",
+  nativeLaunchAttempt: "docs/test-cases/native-launch-attempt-report.json",
+  nativeDirectBuildAttempt: "docs/test-cases/native-direct-build-attempt-report.json",
+  androidEmulatorProbe: "docs/test-cases/android-emulator-probe-report.json",
+  nativeCaseEvidenceCapture: "docs/test-cases/native-case-evidence-capture-report.json",
+  nativeCaseEvidenceNegative: "docs/test-cases/native-case-evidence-negative-report.json",
+  nativeCaseEvidenceQueuePreflight: "docs/test-cases/native-case-evidence-queue-preflight-report.json",
+  nativeNotesTemplates: "docs/test-cases/native-notes-template-report.json",
+  nativeReadiness: "docs/test-cases/native-readiness-report.json",
+} satisfies Record<(typeof requiredExportedSourceSnapshotKeys)[number], string>;
+
+assert.deepEqual(
+  Object.keys(verifiedArtifactReportPaths).sort(),
+  [...requiredExportedSourceSnapshotKeys].sort(),
+  "verified artifact report path map must cover every exported source snapshot group",
+);
+for (const [artifactGroup, reportPath] of Object.entries(verifiedArtifactReportPaths)) {
+  assertArtifactReadyOrGeneratedByCompletionAudit(reportPath, `${artifactGroup} verified artifact report path`);
+}
+
 const evidenceIntegrityGuardrailAudit = {
   status:
     sourceSnapshotAuditMismatches.length === 0 &&
@@ -30375,6 +30441,12 @@ let report = {
     localAuditRequiredArtifactCount,
     localAuditMissingArtifactCount,
     localAuditLimitation: localAuditReport.limitation,
+    localAuditRequiredArtifacts: localAuditReport.steps.map((step) => ({
+      id: step.id,
+      command: step.command,
+      requiredArtifacts: step.requiredArtifacts,
+    })),
+    reportPaths: verifiedArtifactReportPaths,
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
       qaTooling: qaToolingReport.sourceSnapshots,
@@ -30882,6 +30954,16 @@ assert.deepEqual(
   Object.keys(report.verifiedArtifacts.sourceSnapshots).sort(),
   [...requiredExportedSourceSnapshotKeys].sort(),
   "completion audit report must export every verified report source snapshot set",
+);
+assert.deepEqual(
+  Object.keys(report.verifiedArtifacts.reportPaths).sort(),
+  [...requiredExportedSourceSnapshotKeys].sort(),
+  "completion audit report must export every verified report path",
+);
+assert.equal(
+  report.verifiedArtifacts.localAuditRequiredArtifacts.length,
+  report.localAuditSteps,
+  "completion audit report must export every local audit step required artifact list",
 );
 assert.deepEqual(
   report.nextRequiredGate,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T03:01:06.915Z",
+  "generatedAt": "2026-08-09T03:06:50.981Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "cbb4c99e667c7eb764b3c4fc9fbcda32cd87bbe0a30340a4625750ba6ede5a7e"
+      "sha256": "f331c9e2659f2df89784cdd1e146890ef59dc651139c1552b5bb5a7e78ea27c6"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -395,11 +395,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "a199bd686b561dff4b64e7ad1755f7d35b054ba2cf6feb997683a6b5d7dca098"
+      "sha256": "acfc37d61382b87fcc04cc45d822709b5a7e289cbb5abfd8599235d1fb0a986e"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "b17ecd798c41b5b2daa20914c934102de4cfbfeb505af8fcc38e68db51bfbc19"
+      "sha256": "91ce3f27ecdf986862552cc5edc37db237a69ae6fcb671a93f9efa03a9940050"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -419,7 +419,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "31b7e6e0e99b620aa2d6cfa9e9ef0e33361e12dc61881eb146c92753923a7e74"
+      "sha256": "0dcac2eddb1a5501e8f0b87b24880db18d0802709ab585cb141ff0201a5d69c3"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -27773,6 +27773,621 @@
     "localAuditRequiredArtifactCount": 102,
     "localAuditMissingArtifactCount": 0,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It records optional QA tooling availability, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+    "localAuditRequiredArtifacts": [
+      {
+        "id": "typecheck",
+        "command": "npm run typecheck",
+        "requiredArtifacts": []
+      },
+      {
+        "id": "qa-tooling",
+        "command": "npm run test:qa-tooling",
+        "requiredArtifacts": [
+          "docs/test-cases/qa-tooling-report.json"
+        ]
+      },
+      {
+        "id": "core",
+        "command": "npm run test:core",
+        "requiredArtifacts": [
+          "docs/test-cases/core-report.json",
+          "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
+        ]
+      },
+      {
+        "id": "recognition-responsiveness",
+        "command": "npm run test:recognition-responsiveness",
+        "requiredArtifacts": [
+          "docs/test-cases/recognition-responsiveness-report.json"
+        ]
+      },
+      {
+        "id": "pattern-summary-performance",
+        "command": "npm run test:pattern-summary-performance",
+        "requiredArtifacts": [
+          "docs/test-cases/pattern-summary-performance-report.json"
+        ]
+      },
+      {
+        "id": "inventory-summary-performance",
+        "command": "npm run test:inventory-summary-performance",
+        "requiredArtifacts": [
+          "docs/test-cases/inventory-summary-performance-report.json"
+        ]
+      },
+      {
+        "id": "account-summary-performance",
+        "command": "npm run test:account-summary-performance",
+        "requiredArtifacts": [
+          "docs/test-cases/account-summary-performance-report.json"
+        ]
+      },
+      {
+        "id": "ui-artifacts",
+        "command": "npm run test:ui-artifacts",
+        "requiredArtifacts": [
+          "docs/test-cases/ui-artifact-report.json"
+        ]
+      },
+      {
+        "id": "visual-review",
+        "command": "npm run test:visual-review",
+        "requiredArtifacts": [
+          "docs/test-cases/visual-review-report.json"
+        ]
+      },
+      {
+        "id": "web-visual-review",
+        "command": "npm run test:web-visual-review",
+        "requiredArtifacts": [
+          "docs/test-cases/web-visual-review.json",
+          "docs/test-cases/web-visual-review-report.json"
+        ]
+      },
+      {
+        "id": "interaction-feedback",
+        "command": "npm run test:interaction-feedback",
+        "requiredArtifacts": [
+          "docs/test-cases/interaction-feedback-report.json"
+        ]
+      },
+      {
+        "id": "interactive-accessibility",
+        "command": "npm run test:interactive-accessibility",
+        "requiredArtifacts": [
+          "docs/test-cases/interactive-accessibility-report.json"
+        ]
+      },
+      {
+        "id": "test-evidence-integrity",
+        "command": "npm run test:test-evidence-integrity",
+        "requiredArtifacts": [
+          "docs/test-cases/test-evidence-integrity-report.json"
+        ]
+      },
+      {
+        "id": "disabled-state-consistency",
+        "command": "npm run test:disabled-state-consistency",
+        "requiredArtifacts": [
+          "docs/test-cases/disabled-state-consistency-report.json"
+        ]
+      },
+      {
+        "id": "text-input-disabled-consistency",
+        "command": "npm run test:text-input-disabled-consistency",
+        "requiredArtifacts": [
+          "docs/test-cases/text-input-disabled-consistency-report.json"
+        ]
+      },
+      {
+        "id": "design-system",
+        "command": "npm run test:design-system",
+        "requiredArtifacts": [
+          "docs/test-cases/design-system-report.json"
+        ]
+      },
+      {
+        "id": "native-contracts",
+        "command": "npm run test:native-contracts",
+        "requiredArtifacts": [
+          "docs/test-cases/native-contract-report.json"
+        ]
+      },
+      {
+        "id": "native-file-helpers",
+        "command": "npm run test:native-file-helpers",
+        "requiredArtifacts": [
+          "docs/test-cases/native-file-helper-report.json"
+        ]
+      },
+      {
+        "id": "native-bundles",
+        "command": "npm run test:native-bundles",
+        "requiredArtifacts": [
+          "docs/test-cases/native-bundle-report.json"
+        ]
+      },
+      {
+        "id": "native-direct-build-attempt",
+        "command": "npm run test:native-direct-build-attempt",
+        "requiredArtifacts": [
+          "docs/test-cases/native-direct-build-attempt-report.json"
+        ]
+      },
+      {
+        "id": "native-launch-attempt",
+        "command": "npm run test:native-launch-attempt",
+        "requiredArtifacts": [
+          "docs/test-cases/native-launch-attempt-report.json"
+        ]
+      },
+      {
+        "id": "native-unblocker",
+        "command": "npm run test:native-unblocker",
+        "requiredArtifacts": [
+          "docs/test-cases/native-unblocker-report.json",
+          "docs/test-cases/native-target-gate.md"
+        ]
+      },
+      {
+        "id": "native-target-signal",
+        "command": "npm run test:native-target-signal",
+        "requiredArtifacts": [
+          "docs/test-cases/native-target-signal-report.json",
+          "docs/test-cases/native-target-signal.md"
+        ]
+      },
+      {
+        "id": "native-target-wait",
+        "command": "npx tsx scripts/verify-native-target-wait.ts",
+        "requiredArtifacts": [
+          "docs/test-cases/native-target-signal-wait-report.json",
+          "docs/test-cases/native-target-wait-report.json"
+        ]
+      },
+      {
+        "id": "manual-plan",
+        "command": "npm run test:manual-plan",
+        "requiredArtifacts": [
+          "docs/test-cases/manual-native-plan-report.json",
+          "docs/test-cases/manual-native-results.json"
+        ]
+      },
+      {
+        "id": "manual-plan-negative",
+        "command": "npm run test:manual-plan-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/manual-native-plan-negative-report.json"
+        ]
+      },
+      {
+        "id": "native-device-evidence",
+        "command": "npm run test:native-device-evidence",
+        "requiredArtifacts": [
+          "docs/test-cases/native-device-evidence-report.json"
+        ]
+      },
+      {
+        "id": "native-fixture-staging",
+        "command": "npm run test:native-fixture-staging",
+        "requiredArtifacts": [
+          "docs/test-cases/native-fixture-staging-report.json"
+        ]
+      },
+      {
+        "id": "native-app-launch-prep",
+        "command": "npm run test:native-app-launch-prep",
+        "requiredArtifacts": [
+          "docs/test-cases/native-app-launch-prep-report.json"
+        ]
+      },
+      {
+        "id": "native-result-draft",
+        "command": "npm run test:native-result-draft",
+        "requiredArtifacts": [
+          "docs/test-cases/manual-native-results.device-draft.json",
+          "docs/test-cases/native-manual-result-draft-report.json"
+        ]
+      },
+      {
+        "id": "manual-plan-post-draft",
+        "command": "npm run test:manual-plan",
+        "requiredArtifacts": [
+          "docs/test-cases/manual-native-plan-report.json",
+          "docs/test-cases/manual-native-results.json"
+        ]
+      },
+      {
+        "id": "native-case-evidence",
+        "command": "npm run test:native-case-evidence",
+        "requiredArtifacts": [
+          "docs/test-cases/native-case-evidence-capture-report.json"
+        ]
+      },
+      {
+        "id": "native-case-evidence-negative",
+        "command": "npm run test:native-case-evidence-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-case-evidence-negative-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-evidence-gaps",
+        "command": "npm run test:native-manual-evidence-gaps",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-evidence-gaps-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-runbook",
+        "command": "npm run test:native-manual-runbook",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-runbook-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-handoff-bootstrap",
+        "command": "npm run test:native-manual-handoff",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-handoff-report.json",
+          "docs/test-cases/native-manual-handoff.md"
+        ]
+      },
+      {
+        "id": "native-result-apply-noop",
+        "command": "npm run test:native-result-apply",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-apply-report.json"
+        ]
+      },
+      {
+        "id": "native-result-apply-negative",
+        "command": "npm run test:native-result-apply-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-apply-negative-report.json",
+          "docs/test-cases/native-manual-result-apply-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-execution-queue-bootstrap",
+        "command": "npm run test:native-manual-execution-queue",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-execution-queue-report.json",
+          "docs/test-cases/native-manual-execution-queue.md",
+          "docs/test-cases/manual-native-results.completed-candidate.skeleton.json"
+        ]
+      },
+      {
+        "id": "native-manual-execution-queue",
+        "command": "npm run test:native-manual-execution-queue",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-execution-queue-report.json"
+        ]
+      },
+      {
+        "id": "native-result-apply-final-noop",
+        "command": "npm run test:native-result-apply",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-apply-report.json"
+        ]
+      },
+      {
+        "id": "native-result-apply-final-negative",
+        "command": "npm run test:native-result-apply-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-apply-negative-report.json",
+          "docs/test-cases/native-manual-result-apply-report.json"
+        ]
+      },
+      {
+        "id": "native-result-readiness-negative",
+        "command": "npm run test:native-result-readiness-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-readiness-negative-report.json",
+          "docs/test-cases/native-manual-result-readiness-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-evidence-gaps-post-final-negative",
+        "command": "npm run test:native-manual-evidence-gaps",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-evidence-gaps-report.json"
+        ]
+      },
+      {
+        "id": "native-result-candidate-init-verify",
+        "command": "npm run test:native-result-candidate-init-verify",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-candidate-init-report.json"
+        ]
+      },
+      {
+        "id": "native-result-readiness-noop",
+        "command": "npm run test:native-result-readiness",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-readiness-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-clean-state",
+        "command": "npm run test:native-manual-clean-state",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-clean-state-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-capture-commands",
+        "command": "npm run test:native-manual-capture-commands",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-capture-commands-report.json",
+          "docs/test-cases/native-manual-capture-commands.sh"
+        ]
+      },
+      {
+        "id": "native-manual-next-actions",
+        "command": "npm run test:native-manual-next-actions",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-next-actions-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-result-entry-checklist",
+        "command": "npm run test:native-manual-result-entry-checklist",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-entry-checklist-report.json",
+          "docs/test-cases/native-manual-result-entry-checklist.md"
+        ]
+      },
+      {
+        "id": "native-manual-session-script",
+        "command": "npm run test:native-manual-session-script",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-device-session.sh",
+          "docs/test-cases/native-manual-session-script-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-session-preflight",
+        "command": "npm run test:native-manual-session-preflight",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-session-preflight-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-session-preflight-negative",
+        "command": "npm run test:native-manual-session-preflight-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-session-preflight-negative-report.json",
+          "docs/test-cases/native-manual-session-preflight-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-handoff",
+        "command": "npm run test:native-manual-handoff",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-handoff-report.json",
+          "docs/test-cases/native-manual-handoff.md"
+        ]
+      },
+      {
+        "id": "native-manual-execution-queue-final",
+        "command": "npm run test:native-manual-execution-queue",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-execution-queue-report.json",
+          "docs/test-cases/native-manual-execution-queue.md"
+        ]
+      },
+      {
+        "id": "native-device-evidence-final",
+        "command": "npm run test:native-device-evidence",
+        "requiredArtifacts": [
+          "docs/test-cases/native-device-evidence-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-capture-commands-final",
+        "command": "npm run test:native-manual-capture-commands",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-capture-commands-report.json",
+          "docs/test-cases/native-manual-capture-commands.sh"
+        ]
+      },
+      {
+        "id": "native-manual-next-actions-final",
+        "command": "npm run test:native-manual-next-actions",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-next-actions-report.json"
+        ]
+      },
+      {
+        "id": "native-result-candidate-init-final-verify",
+        "command": "npm run test:native-result-candidate-init-verify",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-candidate-init-report.json"
+        ]
+      },
+      {
+        "id": "native-result-readiness-final-noop",
+        "command": "npm run test:native-result-readiness",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-readiness-report.json"
+        ]
+      },
+      {
+        "id": "native-result-apply-post-queue-noop",
+        "command": "npm run test:native-result-apply",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-apply-report.json"
+        ]
+      },
+      {
+        "id": "native-result-apply-negative-post-queue",
+        "command": "npm run test:native-result-apply-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-apply-negative-report.json",
+          "docs/test-cases/native-manual-result-apply-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-evidence-gaps-post-queue-negative",
+        "command": "npm run test:native-manual-evidence-gaps",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-evidence-gaps-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-clean-state-final",
+        "command": "npm run test:native-manual-clean-state",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-clean-state-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-next-actions-clean-state-final",
+        "command": "npm run test:native-manual-next-actions",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-next-actions-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-result-entry-checklist-final",
+        "command": "npm run test:native-manual-result-entry-checklist",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-result-entry-checklist-report.json",
+          "docs/test-cases/native-manual-result-entry-checklist.md"
+        ]
+      },
+      {
+        "id": "native-manual-session-script-final",
+        "command": "npm run test:native-manual-session-script",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-device-session.sh",
+          "docs/test-cases/native-manual-session-script-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-session-preflight-final",
+        "command": "npm run test:native-manual-session-preflight",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-session-preflight-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-session-preflight-negative-final",
+        "command": "npm run test:native-manual-session-preflight-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-session-preflight-negative-report.json",
+          "docs/test-cases/native-manual-session-preflight-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-handoff-final",
+        "command": "npm run test:native-manual-handoff",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-handoff-report.json",
+          "docs/test-cases/native-manual-handoff.md"
+        ]
+      },
+      {
+        "id": "native-manual-execution-queue-negative",
+        "command": "npm run test:native-manual-execution-queue-negative",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-execution-queue-negative-report.json"
+        ]
+      },
+      {
+        "id": "native-manual-audit-refresh",
+        "command": "npm run test:native-manual-audit-refresh",
+        "requiredArtifacts": [
+          "docs/test-cases/native-manual-audit-refresh-report.json"
+        ]
+      },
+      {
+        "id": "native-case-evidence-queue-preflight",
+        "command": "npm run test:native-case-evidence-queue-preflight",
+        "requiredArtifacts": [
+          "docs/test-cases/native-case-evidence-queue-preflight-report.json"
+        ]
+      },
+      {
+        "id": "native-notes-templates",
+        "command": "npm run test:native-notes-templates",
+        "requiredArtifacts": [
+          "docs/test-cases/native-notes-template-report.json"
+        ]
+      },
+      {
+        "id": "android-emulator-probe",
+        "command": "npm run test:android-emulator-probe",
+        "requiredArtifacts": [
+          "docs/test-cases/android-emulator-probe-report.json"
+        ]
+      },
+      {
+        "id": "native-readiness",
+        "command": "npm run test:native-readiness",
+        "requiredArtifacts": [
+          "docs/test-cases/native-readiness-report.json"
+        ]
+      }
+    ],
+    "reportPaths": {
+      "localAudit": "docs/test-cases/local-audit-report.json",
+      "qaTooling": "docs/test-cases/qa-tooling-report.json",
+      "core": "docs/test-cases/core-report.json",
+      "recognitionResponsiveness": "docs/test-cases/recognition-responsiveness-report.json",
+      "patternSummaryPerformance": "docs/test-cases/pattern-summary-performance-report.json",
+      "inventorySummaryPerformance": "docs/test-cases/inventory-summary-performance-report.json",
+      "accountSummaryPerformance": "docs/test-cases/account-summary-performance-report.json",
+      "webUiRun": "docs/test-cases/web-ui-run-report.json",
+      "uiArtifacts": "docs/test-cases/ui-artifact-report.json",
+      "visualReview": "docs/test-cases/visual-review-report.json",
+      "webVisualReview": "docs/test-cases/web-visual-review-report.json",
+      "interactionFeedback": "docs/test-cases/interaction-feedback-report.json",
+      "interactiveAccessibility": "docs/test-cases/interactive-accessibility-report.json",
+      "testEvidenceIntegrity": "docs/test-cases/test-evidence-integrity-report.json",
+      "disabledStateConsistency": "docs/test-cases/disabled-state-consistency-report.json",
+      "textInputDisabledConsistency": "docs/test-cases/text-input-disabled-consistency-report.json",
+      "designSystem": "docs/test-cases/design-system-report.json",
+      "manualPlan": "docs/test-cases/manual-native-plan-report.json",
+      "manualPlanNegative": "docs/test-cases/manual-native-plan-negative-report.json",
+      "nativeManualRunbook": "docs/test-cases/native-manual-runbook-report.json",
+      "nativeManualHandoff": "docs/test-cases/native-manual-handoff-report.json",
+      "nativeManualEvidenceGaps": "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "nativeManualExecutionQueue": "docs/test-cases/native-manual-execution-queue-report.json",
+      "nativeManualCaptureCommands": "docs/test-cases/native-manual-capture-commands-report.json",
+      "nativeManualExecutionQueueNegative": "docs/test-cases/native-manual-execution-queue-negative-report.json",
+      "nativeManualNextActions": "docs/test-cases/native-manual-next-actions-report.json",
+      "nativeManualResultEntryChecklist": "docs/test-cases/native-manual-result-entry-checklist-report.json",
+      "nativeManualSessionScript": "docs/test-cases/native-manual-session-script-report.json",
+      "nativeManualSessionPreflight": "docs/test-cases/native-manual-session-preflight-report.json",
+      "nativeManualSessionPreflightNegative": "docs/test-cases/native-manual-session-preflight-negative-report.json",
+      "nativeManualResultDraft": "docs/test-cases/native-manual-result-draft-report.json",
+      "nativeManualResultCandidateInit": "docs/test-cases/native-manual-result-candidate-init-report.json",
+      "nativeManualResultApply": "docs/test-cases/native-manual-result-apply-report.json",
+      "nativeManualResultReadiness": "docs/test-cases/native-manual-result-readiness-report.json",
+      "nativeManualResultReadinessNegative": "docs/test-cases/native-manual-result-readiness-negative-report.json",
+      "nativeManualResultApplyNegative": "docs/test-cases/native-manual-result-apply-negative-report.json",
+      "nativeManualCleanState": "docs/test-cases/native-manual-clean-state-report.json",
+      "nativeContract": "docs/test-cases/native-contract-report.json",
+      "nativeUnblocker": "docs/test-cases/native-unblocker-report.json",
+      "nativeTargetSignal": "docs/test-cases/native-target-signal-report.json",
+      "nativeHostCapability": "docs/test-cases/native-host-capability-report.json",
+      "nativeDeviceEvidence": "docs/test-cases/native-device-evidence-report.json",
+      "nativeFixtureStaging": "docs/test-cases/native-fixture-staging-report.json",
+      "nativeAppLaunchPrep": "docs/test-cases/native-app-launch-prep-report.json",
+      "nativeFileHelper": "docs/test-cases/native-file-helper-report.json",
+      "nativeBundle": "docs/test-cases/native-bundle-report.json",
+      "nativeLaunchAttempt": "docs/test-cases/native-launch-attempt-report.json",
+      "nativeDirectBuildAttempt": "docs/test-cases/native-direct-build-attempt-report.json",
+      "androidEmulatorProbe": "docs/test-cases/android-emulator-probe-report.json",
+      "nativeCaseEvidenceCapture": "docs/test-cases/native-case-evidence-capture-report.json",
+      "nativeCaseEvidenceNegative": "docs/test-cases/native-case-evidence-negative-report.json",
+      "nativeCaseEvidenceQueuePreflight": "docs/test-cases/native-case-evidence-queue-preflight-report.json",
+      "nativeNotesTemplates": "docs/test-cases/native-notes-template-report.json",
+      "nativeReadiness": "docs/test-cases/native-readiness-report.json"
+    },
     "sourceSnapshots": {
       "localAudit": [
         {
@@ -28465,7 +29080,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "cbb4c99e667c7eb764b3c4fc9fbcda32cd87bbe0a30340a4625750ba6ede5a7e"
+          "sha256": "f331c9e2659f2df89784cdd1e146890ef59dc651139c1552b5bb5a7e78ea27c6"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -28705,7 +29320,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "b17ecd798c41b5b2daa20914c934102de4cfbfeb505af8fcc38e68db51bfbc19"
+          "sha256": "91ce3f27ecdf986862552cc5edc37db237a69ae6fcb671a93f9efa03a9940050"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31635,7 +32250,7 @@
         "candidateSkeleton": "74fd8833ba1952824dc54e1af0365287fe20a5cfd5350a137bdb852f185dc9d1",
         "draftReport": "a865380075fc05c192cf0e1d0e0ec7a27243441a8e90fb100ecec57df6b2a4e6",
         "evidenceGapsReport": "8423748ca6588719663c95f67fc63eb69a33bd9067c6568a54c65890ef8c8dd0",
-        "handoffReport": "b17ecd798c41b5b2daa20914c934102de4cfbfeb505af8fcc38e68db51bfbc19"
+        "handoffReport": "91ce3f27ecdf986862552cc5edc37db237a69ae6fcb671a93f9efa03a9940050"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
