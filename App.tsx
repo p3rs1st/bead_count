@@ -3596,9 +3596,15 @@ function AppContent() {
   const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';
   const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
   const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;
-  const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget ? isBusy ? '重置补货目标，处理中' : '重置补货目标' : '补货目标已是默认值';
+  const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget
+    ? isBusy
+      ? lowStockTargetInputInvalid ? '重置无效补货目标，处理中' : '重置补货目标，处理中'
+      : lowStockTargetInputInvalid ? '重置无效补货目标' : '重置补货目标'
+    : '补货目标已是默认值';
   const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget
-    ? `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`
+    ? lowStockTargetInputInvalid
+      ? `会清除无效补货目标输入，并恢复为默认 ${defaultLowStockTarget} 个统计；不会修改库存数量。`
+      : `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`
     : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
@@ -3879,10 +3885,13 @@ function AppContent() {
       return;
     }
     const defaultInventorySummary = summarizeInventory(activeData.inventory, defaultLowStockTarget);
+    const resetPrefix = lowStockTargetInputInvalid
+      ? `已清除无效补货目标“${trimmedLowStockTargetText}”，恢复默认 ${defaultLowStockTarget} 个`
+      : `已恢复默认 ${defaultLowStockTarget} 个`;
     setLowStockTargetText(String(defaultLowStockTarget));
     notify(
       '补货目标已重置',
-      `已恢复默认 ${defaultLowStockTarget} 个，只调整补货目标；低库存统计从 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个调整为 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个；库存数量未改变。`,
+      `${resetPrefix}，只调整补货目标；低库存统计从 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个调整为 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个；库存数量未改变。`,
       'info',
     );
   };
