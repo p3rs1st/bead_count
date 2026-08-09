@@ -307,6 +307,7 @@ const assertions = [
   "next action report preserves the generated native/manual execution queue case order",
   "every capture command in the next action report comes from the generated queue",
   "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
+  "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -1067,6 +1068,16 @@ assert(
   recommendedSequence[0].unblockSequence.every((step) => step.action && step.evidence),
   "connect phase unblock sequence must expose an action and evidence artifact for every step",
 );
+const nativeTargetConnectCommands = recommendedSequence[0].unblockSequence.map((step) => step.command);
+assert.deepEqual(
+  nativeTargetConnectCommands,
+  nativeTargetSignalReport.unblockSequence.map((step) => step.command),
+  "recommended native target connect commands must mirror the target-signal unblock sequence",
+);
+assert(
+  nativeTargetConnectCommands.includes("NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait"),
+  "recommended native target connect commands must include the long-running native-target wait helper",
+);
 assert.equal(
   recommendedSequence[2].deviceEvidenceGate,
   captureCommandsReport.script.deviceEvidenceGate,
@@ -1094,7 +1105,7 @@ const recommendedSession = {
   },
   commands: sessionCommands,
   recommendedConnectedDeviceSequence: [
-    "npm run test:native-target-signal",
+    ...nativeTargetConnectCommands,
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
     sessionCommands[1].command,
@@ -1123,7 +1134,7 @@ const recommendedSession = {
   candidateApply,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
-    "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
+    "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
 } as const;
 
 let report = {

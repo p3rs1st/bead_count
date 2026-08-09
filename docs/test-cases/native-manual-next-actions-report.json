@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T23:05:36.090Z",
+  "generatedAt": "2026-08-09T23:25:19.773Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "fd1ba68272cbe3b2edcf2e0debce0531f2a452e0eb4696accf97ae1632413fe7"
+      "sha256": "2975e7726082b5cbe653b23c06982743bf8ae2155354c02f645abd0b67094dfa"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "14d6f1ea013d45a4fd70ae37f3708c96b65c01875468089643c6195d6bb61e4c"
+      "sha256": "bbce4016b899c16cfd5ba87f7fc7362e934f0f519a7c4a75f5a7a318555b9e82"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -47,19 +47,19 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "bd22c017e9b4f7103cb606de6c62e572e2ed586e656b70eb70a8e8b6000bc3b2"
+      "sha256": "c14b07765939a25244a810fec93ffd28b7d133ebb37be4293a9901ee541a280a"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "1b2d65ac90d8e27e88be7228b87d8334b5c903f863552c4c2f4937ffe45a53db"
+      "sha256": "7b5582d3f78bd09e947ca6251e0927faabb6747d90b3246ec6ed2af6f85b4b4f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "6548e485187a4b81c22abbdaddc74cbbdb128918cafb1e7c230ca67a89ea4861"
+      "sha256": "1181692678b7c7edf937e934d27abfdf5ca39e4502f53efb752ec9b72c098e8b"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9a1d6872f30693d72becbd3ab7e398ad6419f92a6a393226d5c5e080edc4d591"
+      "sha256": "f5ecc36593f918c07a9e64dab681111287603f02aba252bb39ca562c7ec2aa06"
     }
   ],
   "manualPlanReport": {
@@ -175,6 +175,8 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
+      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
@@ -391,7 +393,7 @@
       "requiresRealNativeManualEvidence": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
-    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "recommendedSequence": [
     {
@@ -948,6 +950,7 @@
     "next action report preserves the generated native/manual execution queue case order",
     "every capture command in the next action report comes from the generated queue",
     "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
+    "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
     "preparation, capture, and finalization npm scripts exist in package.json",
     "capture command shell helper remains dry-run gated before adb-backed execution",
     "capture provenance checklist is surfaced in the capture phase before connected-device execution",

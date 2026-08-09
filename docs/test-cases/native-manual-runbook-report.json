@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:47:46.336Z",
+  "generatedAt": "2026-08-09T23:12:34.797Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -793,6 +793,8 @@
     "commandCount": 6,
     "requiresConnectedDeviceCommandCount": 4,
     "recommendedConnectedDeviceSequence": [
+      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run test:native-manual-session-preflight",
@@ -871,7 +873,7 @@
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "isCompletionEvidence": false,
-    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Run the session preflight before prepare as a local/session gate, then rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
+    "limitation": "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",

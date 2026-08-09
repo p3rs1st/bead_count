@@ -86,6 +86,7 @@ type NextActionsReport = {
   recommendedSession: {
     preflightCommand: string;
     guardedAllInOneCommand: string;
+    recommendedConnectedDeviceSequence: string[];
     finalizationHandoff: {
       candidatePath: string;
       candidatePathPlaceholder: string;
@@ -137,6 +138,13 @@ type NextActionsReport = {
         acceptableNewSignals: string[];
         reason: string;
       };
+      unblockSequence: Array<{
+        id: string;
+        action: string;
+        command: string;
+        evidence: string;
+        executableNow: boolean;
+      }>;
     },
     {
       phase: "prepare-device";
@@ -609,11 +617,23 @@ const deviceReadinessSummary = {
   deviceEvidenceStatus: nextActionsReport.currentBlockers.deviceEvidenceStatus,
   fixtureStagingStatus: nextActionsReport.currentBlockers.fixtureStagingStatus,
   appLaunchPrepStatus: nextActionsReport.currentBlockers.appLaunchPrepStatus,
+  connectTargetCommands: nextActionsReport.recommendedSequence[0].unblockSequence.map((step) => step.command),
   preflightCommand: nextActionsReport.recommendedSession.preflightCommand,
   captureDeviceEvidenceGate: capturePhase.deviceEvidenceGate,
   captureDeviceEvidenceReadyCheck: capturePhase.deviceEvidenceReadyCheck,
   rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
 };
+assert.deepEqual(
+  deviceReadinessSummary.connectTargetCommands,
+  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence.slice(0, 3),
+  "session script connect-target commands must lead the recommended connected-device sequence",
+);
+assert(
+  deviceReadinessSummary.connectTargetCommands.includes(
+    "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+  ),
+  "session script connect-target commands must include the native-target wait helper",
+);
 const resultEntrySummary = {
   status: resultEntryChecklistReport.status,
   caseCount: resultEntryChecklistReport.summary.caseCount,
@@ -1089,16 +1109,18 @@ const sessionLines = [
   "  echo",
   "  echo \"Connected-device quick start:\"",
   "  echo \"  1. Connect a real Android device or stable simulator that can launch the app UI.\"",
-  "  echo \"  2. Run npm run test:native-target-signal; continue only when it reports a native target signal.\"",
-  `  echo ${shellQuote(`  3. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`)}`,
-  "  echo \"  4. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
-  "  echo \"  5. Rerun npm run test:native-manual-session-preflight after prepare.\"",
-  "  echo \"  6. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
-  "  echo \"  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
-  `  echo ${shellQuote(`  8. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`)}`,
-  `  echo ${shellQuote(`  9. Run ${candidateReadiness.command}.`)}`,
-  `  echo ${shellQuote(`  10. Run ${candidateApply.command}.`)}`,
-  "  echo \"  11. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.\"",
+  `  echo ${shellQuote(`  2. Run ${deviceReadinessSummary.connectTargetCommands[0]} while connecting the target; it is wait evidence only, not completion evidence.`)}`,
+  `  echo ${shellQuote(`  3. Run ${deviceReadinessSummary.connectTargetCommands[1]} after a target signal appears.`)}`,
+  `  echo ${shellQuote(`  4. Run ${deviceReadinessSummary.connectTargetCommands[2]}; continue only when it reports a native target signal.`)}`,
+  `  echo ${shellQuote(`  5. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`)}`,
+  "  echo \"  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  7. Rerun npm run test:native-manual-session-preflight after prepare.\"",
+  "  echo \"  8. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  "  echo \"  9. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
+  `  echo ${shellQuote(`  10. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`)}`,
+  `  echo ${shellQuote(`  11. Run ${candidateReadiness.command}.`)}`,
+  `  echo ${shellQuote(`  12. Run ${candidateApply.command}.`)}`,
+  "  echo \"  13. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.\"",
   "  echo \"  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.\"",
   "  echo",
   "  echo \"Next recommended capture:\"",
@@ -1418,12 +1440,14 @@ assert(
     dryRun.stdout.includes(`Capture device-evidence ready check: ${deviceReadinessSummary.captureDeviceEvidenceReadyCheck}`) &&
     dryRun.stdout.includes("Connected-device quick start:") &&
     dryRun.stdout.includes("  1. Connect a real Android device or stable simulator that can launch the app UI.") &&
-    dryRun.stdout.includes("  2. Run npm run test:native-target-signal; continue only when it reports a native target signal.") &&
-    dryRun.stdout.includes(`  3. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`) &&
-    dryRun.stdout.includes("  4. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
-    dryRun.stdout.includes("  5. Rerun npm run test:native-manual-session-preflight after prepare.") &&
-    dryRun.stdout.includes("  6. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
-    dryRun.stdout.includes("  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
+    dryRun.stdout.includes(`  2. Run ${deviceReadinessSummary.connectTargetCommands[0]} while connecting the target; it is wait evidence only, not completion evidence.`) &&
+    dryRun.stdout.includes(`  3. Run ${deviceReadinessSummary.connectTargetCommands[1]} after a target signal appears.`) &&
+    dryRun.stdout.includes(`  4. Run ${deviceReadinessSummary.connectTargetCommands[2]}; continue only when it reports a native target signal.`) &&
+    dryRun.stdout.includes(`  5. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`) &&
+    dryRun.stdout.includes("  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
+    dryRun.stdout.includes("  7. Rerun npm run test:native-manual-session-preflight after prepare.") &&
+    dryRun.stdout.includes("  8. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
+    dryRun.stdout.includes("  9. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
     dryRun.stdout.includes(
       "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
     ) &&
@@ -1434,12 +1458,12 @@ assert(
       "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     ) &&
     dryRun.stdout.includes(
-      `  8. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`,
+      `  10. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`,
     ) &&
-    dryRun.stdout.includes(`  9. Run ${candidateReadiness.command}.`) &&
-    dryRun.stdout.includes(`  10. Run ${candidateApply.command}.`) &&
+    dryRun.stdout.includes(`  11. Run ${candidateReadiness.command}.`) &&
+    dryRun.stdout.includes(`  12. Run ${candidateApply.command}.`) &&
     dryRun.stdout.includes(
-      "  11. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.",
+      "  13. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.",
     ) &&
     dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     dryRun.stdout.includes("Next recommended capture:") &&

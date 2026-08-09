@@ -2486,6 +2486,7 @@ const expectedNativeManualNextActionsAssertions = [
   "next action report preserves the generated native/manual execution queue case order",
   "every capture command in the next action report comes from the generated queue",
   "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
+  "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -15350,6 +15351,7 @@ assert.deepEqual(
     deviceEvidenceStatus: nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus,
     fixtureStagingStatus: nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus,
     appLaunchPrepStatus: nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus,
+    connectTargetCommands: nativeManualNextActionsReport.recommendedSequence[0].unblockSequence.map((step) => step.command),
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     captureDeviceEvidenceGate: nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
     captureDeviceEvidenceReadyCheck: nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
@@ -16082,6 +16084,8 @@ assert.deepEqual(
 assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands.recommendedConnectedDeviceSequence,
   [
+    nativeTargetWaitCommand,
+    "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
@@ -19636,6 +19640,8 @@ assert(
 assert.deepEqual(
   nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
   [
+    nativeTargetWaitCommand,
+    "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
@@ -20516,6 +20522,8 @@ assert.deepEqual(
     title: "Connected-Device Quick Start",
     steps: [
       "Connect a real Android device or stable simulator that can launch the app UI.",
+      `Run \`${nativeTargetWaitCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
+      "Run `npm run test:native-unblocker` after a target signal appears.",
       "Run `npm run test:native-target-signal`; continue only when it reports a native target signal.",
       "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
       "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
@@ -23496,6 +23504,8 @@ assert.equal(
 assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,
   [
+    nativeTargetWaitCommand,
+    "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run test:native-manual-session-preflight",
@@ -24786,7 +24796,7 @@ const nativeManualExecutionBucketAudit: NativeManualExecutionBucketAudit = {
   bucketCount: 2,
   connectTargetFirst: nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts === false,
   allCasesAssigned: true,
-  firstCommand: "npm run test:native-target-signal",
+  firstCommand: nativeTargetWaitCommand,
   buckets: [
     {
       id: "stale-source-recapture",
@@ -25829,8 +25839,9 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
   rerunGateStatus: nativeManualRerunTargetGateAudit.status,
   gateClosed: nativeManualRerunTargetGateAudit.gateClosed,
   canRepeatBlockedNativeAttempts: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
-  firstCommand: "npm run test:native-target-signal",
+  firstCommand: nativeTargetWaitCommand,
   verificationCommands: [
+    nativeTargetWaitCommand,
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
@@ -25866,13 +25877,13 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualTargetSignalIntakeAudit.verificationCommands,
-  ["npm run test:native-target-signal", "npm run test:native-unblocker", "npm run test:native-target-signal"],
+  [nativeTargetWaitCommand, "npm run test:native-target-signal", "npm run test:native-unblocker", "npm run test:native-target-signal"],
   "native manual target signal intake audit must expose the target signal refresh chain",
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.firstCommand,
-  "npm run test:native-target-signal",
-  "native manual target signal intake audit first command must be the target signal check",
+  nativeTargetWaitCommand,
+  "native manual target signal intake audit first command must be the native-target wait helper",
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,

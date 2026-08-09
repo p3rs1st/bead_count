@@ -236,16 +236,18 @@ print_plan() {
   echo
   echo "Connected-device quick start:"
   echo "  1. Connect a real Android device or stable simulator that can launch the app UI."
-  echo "  2. Run npm run test:native-target-signal; continue only when it reports a native target signal."
-  echo '  3. Run npm run test:native-manual-session-preflight; continue only when it reports a native target signal.'
-  echo "  4. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo "  5. Rerun npm run test:native-manual-session-preflight after prepare."
-  echo "  6. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo "  7. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo '  8. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.'
-  echo '  9. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.'
-  echo '  10. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.'
-  echo "  11. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check."
+  echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'
+  echo '  3. Run npm run test:native-unblocker after a target signal appears.'
+  echo '  4. Run npm run test:native-target-signal; continue only when it reports a native target signal.'
+  echo '  5. Run npm run test:native-manual-session-preflight; continue only when it reports a native target signal.'
+  echo "  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  7. Rerun npm run test:native-manual-session-preflight after prepare."
+  echo "  8. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo "  9. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo '  10. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.'
+  echo '  11. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.'
+  echo '  12. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.'
+  echo "  13. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check."
   echo "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
   echo
   echo "Next recommended capture:"
