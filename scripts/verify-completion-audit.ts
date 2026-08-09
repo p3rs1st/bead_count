@@ -31186,6 +31186,17 @@ const completionAuditMarkdown = [
   `  - Can repeat blocked native attempts: ${localEvidenceCoverageAudit.nativeBoundary.canRepeatBlockedNativeAttempts}`,
   `- Limitation: ${localEvidenceCoverageAudit.limitation}`,
   "",
+  "## Verified Artifact Paths",
+  "",
+  `- Report path count: ${Object.keys(report.verifiedArtifacts.reportPaths).length}`,
+  `- Source snapshot group count: ${Object.keys(report.verifiedArtifacts.sourceSnapshots).length}`,
+  `- Local audit required artifact rows: ${report.verifiedArtifacts.localAuditRequiredArtifacts.length}`,
+  `- Local audit required artifact count: ${report.verifiedArtifacts.localAuditRequiredArtifactCount}`,
+  "- Key traceable paths:",
+  "  - `docs/test-cases/native-manual-audit-refresh-report.json` (local audit required artifact)",
+  "  - `docs/test-cases/native-manual-session-preflight-negative-report.json` (exported report path)",
+  "  - `docs/test-cases/native-notes-template-report.json` (exported report path)",
+  "",
   "## Remaining Blocker Overview",
   "",
   `- App/feature/UX/runtime blocker groups: ${blockerCategorySummary.appFeatureUxRuntime}`,
@@ -31809,6 +31820,7 @@ assert(
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Final Completion Decision Audit") &&
     completionAuditMarkdown.includes("## Local Evidence Coverage") &&
+    completionAuditMarkdown.includes("## Verified Artifact Paths") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
     completionAuditMarkdown.includes("## Objective Traceability Matrix") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
@@ -31902,6 +31914,18 @@ assert(
     completionAuditMarkdown.includes(`  - Id: ${finalCompletionDecisionAudit.nextRequiredGate.id}`) &&
     completionAuditMarkdown.includes(`- Decision: ${finalCompletionDecisionAudit.decision}`),
   "completion audit markdown summary must expose the final completion decision audit and proxy-signal rejection",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Report path count: ${Object.keys(report.verifiedArtifacts.reportPaths).length}`,
+  ) &&
+    completionAuditMarkdown.includes(
+      `- Local audit required artifact rows: ${report.verifiedArtifacts.localAuditRequiredArtifacts.length}`,
+    ) &&
+    completionAuditMarkdown.includes("`docs/test-cases/native-manual-audit-refresh-report.json`") &&
+    completionAuditMarkdown.includes("`docs/test-cases/native-manual-session-preflight-negative-report.json`") &&
+    completionAuditMarkdown.includes("`docs/test-cases/native-notes-template-report.json`"),
+  "completion audit markdown summary must expose verified artifact path coverage",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${localEvidenceCoverageAudit.status}`) &&
