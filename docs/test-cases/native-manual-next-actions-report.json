@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T17:34:05.520Z",
+  "generatedAt": "2026-08-09T17:45:43.666Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "5ca8d3039ae8febac2ae0aefcf8fa2554819d9c7413e38d4be288b453e779e4f"
+      "sha256": "fd1ba68272cbe3b2edcf2e0debce0531f2a452e0eb4696accf97ae1632413fe7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "f56754f9cb068e4446647e2967e048800ed1473308ed6eafce9d54868c494536"
+      "sha256": "d8f0a0d8d1f79820b1b685c80dcdfb36b70579493bb2f142d8c0f29386f0800c"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -47,19 +47,19 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "736dce0f66b0c8e508e1c8c05d2bbeefca0da5a44d9455615e9d9600e498b552"
+      "sha256": "301091c39051f07e61f01813ae734be1a519dcc91b605ed447c8c59bb5920c74"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "0d24c277209519d5c7623e7d80cfaedcd9a22d662079b1042f8255e7e2e88e21"
+      "sha256": "6ec6fc50436f2e8685a69a1ed62a19b2d2c1cc84ba34a03d75e55e28d52cc802"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "f34e429c7cf6224a6538c561fa5c5c6dcac5408410889b5c32a77f6b2e15ea99"
+      "sha256": "037b9b586174d9ce97d61c221225902b826c780a5f6b99a4a2fb5ace6968da21"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "e2bea4f5c4f18698748f39064b34e1914a1616b6d986d154d5854622e3ee425c"
+      "sha256": "9ee9cc5505663ccccdabf37e3077ecc768097fdf6d8f0097883253bfcbd4cd92"
     }
   ],
   "manualPlanReport": {
@@ -198,6 +198,7 @@
       "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "finalizeSessionCommand": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "allInOneSessionCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "completionAuditCommand": "npm run test:completion-audit",
       "preFinalizeChecklist": [
         "Run the result-entry checklist while reviewing every native/manual case.",
         "Create docs/test-cases/manual-native-results.completed-candidate.json only with the candidate initialization command after all capture artifacts and canonical notes exist.",
@@ -901,6 +902,7 @@
         "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
         "finalizeSessionCommand": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
         "allInOneSessionCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+        "completionAuditCommand": "npm run test:completion-audit",
         "preFinalizeChecklist": [
           "Run the result-entry checklist while reviewing every native/manual case.",
           "Create docs/test-cases/manual-native-results.completed-candidate.json only with the candidate initialization command after all capture artifacts and canonical notes exist.",

@@ -301,6 +301,7 @@ print_plan() {
   echo '  Candidate apply command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply'
   echo '  Finalize session command: NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh'
   echo '  All-in-one session command: NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh'
+  echo '  Completion audit command: npm run test:completion-audit'
   echo "  Pre-finalize checklist:"
   echo '    - Run the result-entry checklist while reviewing every native/manual case.'
   echo '    - Create docs/test-cases/manual-native-results.completed-candidate.json only with the candidate initialization command after all capture artifacts and canonical notes exist.'

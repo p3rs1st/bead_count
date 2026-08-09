@@ -94,6 +94,7 @@ type NextActionsReport = {
       candidateApplyCommand: string;
       finalizeSessionCommand: string;
       allInOneSessionCommand: string;
+      completionAuditCommand: string;
       preFinalizeChecklist: string[];
       guardrails: {
         candidateMustExist: boolean;
@@ -702,6 +703,7 @@ assert.deepEqual(
     finalizeSessionCommand:
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     allInOneSessionCommand: nextActionsReport.recommendedSession.guardedAllInOneCommand,
+    completionAuditCommand: "npm run test:completion-audit",
     preFinalizeChecklist: finalizationHandoff.preFinalizeChecklist,
     guardrails: {
       candidateMustExist: true,
@@ -1154,6 +1156,7 @@ const sessionLines = [
   `  echo ${shellQuote(`  Candidate apply command: ${finalizationHandoff.candidateApplyCommand}`)}`,
   `  echo ${shellQuote(`  Finalize session command: ${finalizationHandoff.finalizeSessionCommand}`)}`,
   `  echo ${shellQuote(`  All-in-one session command: ${finalizationHandoff.allInOneSessionCommand}`)}`,
+  `  echo ${shellQuote(`  Completion audit command: ${finalizationHandoff.completionAuditCommand}`)}`,
   "  echo \"  Pre-finalize checklist:\"",
   ...finalizationHandoff.preFinalizeChecklist.map((item) => `  echo ${shellQuote(`    - ${item}`)}`),
   `  echo ${shellQuote(`  Candidate must exist: ${String(finalizationHandoff.guardrails.candidateMustExist)}`)}`,
@@ -1383,6 +1386,7 @@ assert(
     dryRun.stdout.includes(`  Candidate apply command: ${finalizationHandoff.candidateApplyCommand}`) &&
     dryRun.stdout.includes(`  Finalize session command: ${finalizationHandoff.finalizeSessionCommand}`) &&
     dryRun.stdout.includes(`  All-in-one session command: ${finalizationHandoff.allInOneSessionCommand}`) &&
+    dryRun.stdout.includes(`  Completion audit command: ${finalizationHandoff.completionAuditCommand}`) &&
     finalizationHandoff.preFinalizeChecklist.every((item) => dryRun.stdout.includes(`    - ${item}`)) &&
     dryRun.stdout.includes(`  Candidate must exist: ${String(finalizationHandoff.guardrails.candidateMustExist)}`) &&
     dryRun.stdout.includes(

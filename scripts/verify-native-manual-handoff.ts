@@ -165,6 +165,7 @@ type RecommendedSession = {
     candidateApplyCommand: string;
     finalizeSessionCommand: string;
     allInOneSessionCommand: string;
+    completionAuditCommand: string;
     preFinalizeChecklist: string[];
     guardrails: {
       candidateMustExist: boolean;
@@ -1236,6 +1237,7 @@ assert.deepEqual(
     finalizeSessionCommand:
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     allInOneSessionCommand: nextActionsReport.recommendedSession.guardedAllInOneCommand,
+    completionAuditCommand: "npm run test:completion-audit",
     preFinalizeChecklist: nextActionsReport.recommendedSession.finalizationHandoff.preFinalizeChecklist,
     guardrails: {
       candidateMustExist: true,
@@ -2752,7 +2754,7 @@ const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
 const formatMarkdownNumberedList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownTableRow = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
-const finalCompletionAuditCommand = "npm run test:completion-audit";
+const finalCompletionAuditCommand = nextActionsReport.recommendedSession.finalizationHandoff.completionAuditCommand;
 
 const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",
@@ -3028,7 +3030,7 @@ const handoffMarkdown = [
   `- Candidate apply command: \`${report.recommendedSession.finalizationHandoff.candidateApplyCommand}\``,
   `- Finalize session command: \`${report.recommendedSession.finalizationHandoff.finalizeSessionCommand}\``,
   `- All-in-one session command: \`${report.recommendedSession.finalizationHandoff.allInOneSessionCommand}\``,
-  `- Final completion audit command: \`${finalCompletionAuditCommand}\``,
+  `- Final completion audit command: \`${report.recommendedSession.finalizationHandoff.completionAuditCommand}\``,
   "- Pre-finalize checklist:",
   ...report.recommendedSession.finalizationHandoff.preFinalizeChecklist.map((item) => `  - ${item}`),
   "- Guardrails:",
@@ -3303,7 +3305,7 @@ assert(
     report.recommendedSession.finalizationHandoff.candidateApplyCommand,
     report.recommendedSession.finalizationHandoff.finalizeSessionCommand,
     report.recommendedSession.finalizationHandoff.allInOneSessionCommand,
-    `Final completion audit command: \`${finalCompletionAuditCommand}\``,
+    `Final completion audit command: \`${report.recommendedSession.finalizationHandoff.completionAuditCommand}\``,
     `Candidate must exist: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustExist}`,
     `Candidate separate from live results: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults}`,
     `Candidate must not be placeholder: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustNotBePlaceholder}`,

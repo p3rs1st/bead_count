@@ -238,6 +238,7 @@ type FinalizationHandoff = {
   candidateApplyCommand: string;
   finalizeSessionCommand: string;
   allInOneSessionCommand: string;
+  completionAuditCommand: string;
   preFinalizeChecklist: string[];
   guardrails: {
     candidateMustExist: boolean;
@@ -935,6 +936,7 @@ const finalizationHandoff: FinalizationHandoff = {
   candidateApplyCommand: candidateApply.command,
   finalizeSessionCommand: sessionCommands[4].command,
   allInOneSessionCommand: sessionCommands[5].command,
+  completionAuditCommand,
   preFinalizeChecklist: [
     "Run the result-entry checklist while reviewing every native/manual case.",
     `Create ${candidateInitialization.candidate} only with the candidate initialization command after all capture artifacts and canonical notes exist.`,
@@ -977,6 +979,11 @@ assert(
   finalizationHandoff.finalizeSessionCommand.includes(finalizationHandoff.candidatePathPlaceholder) &&
     finalizationHandoff.allInOneSessionCommand.includes(finalizationHandoff.candidatePathPlaceholder),
   "finalization handoff session commands must keep the candidate path placeholder visible",
+);
+assert.equal(
+  finalizationHandoff.completionAuditCommand,
+  completionAuditCommand,
+  "finalization handoff must expose the completion audit command",
 );
 assert(
   finalizationHandoff.preFinalizeChecklist.every((item) => item.length > 0) &&

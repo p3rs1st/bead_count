@@ -5684,6 +5684,7 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
       candidateApplyCommand: string;
       finalizeSessionCommand: string;
       allInOneSessionCommand: string;
+      completionAuditCommand: string;
       preFinalizeChecklist: string[];
       guardrails: {
         candidateMustExist: boolean;
@@ -19932,6 +19933,7 @@ assert.deepEqual(
     finalizeSessionCommand:
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     allInOneSessionCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+    completionAuditCommand: "npm run test:completion-audit",
     preFinalizeChecklist: nativeManualFinalizationHandoff.preFinalizeChecklist,
     guardrails: {
       candidateMustExist: true,
@@ -19952,9 +19954,10 @@ assert(
     ) &&
     nativeManualFinalizationHandoff.preFinalizeChecklist.some((item) => item.includes("MANUAL_NATIVE_RESULTS_PATH")) &&
     nativeManualFinalizationHandoff.preFinalizeChecklist.some((item) => item.includes("zero-blocker completion audit")) &&
+    nativeManualFinalizationHandoff.completionAuditCommand === "npm run test:completion-audit" &&
     nativeManualFinalizationHandoff.finalizeSessionCommand.includes(nativeManualFinalizationHandoff.candidatePathPlaceholder) &&
     nativeManualFinalizationHandoff.allInOneSessionCommand.includes(nativeManualFinalizationHandoff.candidatePathPlaceholder),
-  "native manual finalization handoff must expose candidate path, env var replacement, placeholder guard, and zero-blocker audit boundary",
+  "native manual finalization handoff must expose candidate path, env var replacement, placeholder guard, completion audit command, and zero-blocker audit boundary",
 );
 assert.deepEqual(
   nextActionFinalizePhase.resultEntryCompletionBoundary,
@@ -31354,6 +31357,7 @@ const completionAuditMarkdown = [
   `- Finalization candidate readiness: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateReadinessCommand}\``,
   `- Finalization candidate apply: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateApplyCommand}\``,
   `- Finalization session command: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.finalizeSessionCommand}\``,
+  `- Final completion audit command: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.completionAuditCommand}\``,
   "- Pre-finalize checklist:",
   ...nativeManualFinalizationSequenceAudit.finalizationHandoff.preFinalizeChecklist.map((item) => `  - ${item}`),
   "- Finalization guardrails:",
@@ -32202,6 +32206,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `- Finalization session command: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.finalizeSessionCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Final completion audit command: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.completionAuditCommand}\``,
     ) &&
     nativeManualFinalizationSequenceAudit.finalizationHandoff.preFinalizeChecklist.every((item) =>
       completionAuditMarkdown.includes(`  - ${item}`),
