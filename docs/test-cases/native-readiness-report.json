@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T17:02:45.537Z",
+  "generatedAt": "2026-08-09T17:34:24.144Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "494894480adf14bdbd46ad6a3b73b16e9ad0336631e2c7f5d3ea227ab2010459"
+      "sha256": "11ca8bdc0e0e43daee234aefd580d44cf4f89d485496af903bb01b40193876bc"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "fd420ec1439246c914e3ba3d8cc1387db49b35caf91d6004d65196d73a7967f4"
+      "sha256": "7957ece938d400fc77008baf40faa47e5f4d2ee1304faf14030cfd107139d5ed"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "bc9d4fa82a3ddc46691f0c3a50d938de2d599760977035c94f997da70ec90c32"
+      "sha256": "1ade33f978d097016fd4a566ff59e28dfe1cb798e32adb806b8e96902c09a1a0"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "e69661d279076547f43a47e157b44dbb39ac280cfd9cc98d0f16294c567e2cbd"
+      "sha256": "d7e632ec9b42de36a9dc322481823d0f83a796afa5689caafc8eeda2956c309d"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "23a6ce863bb6d0a2447a5ac90e0b99d2ef0ae103b39724e09f799a9636f29496"
+      "sha256": "850bb348994394a51ef3c0868681242c9e61775491752a8a2d6e656da359f164"
     }
   ],
   "automatedNativeReady": false,
@@ -942,7 +942,8 @@
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      "npm run test:completion-audit"
     ],
     "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     "resultEntryChecklist": {

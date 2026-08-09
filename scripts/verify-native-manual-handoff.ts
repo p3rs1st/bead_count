@@ -1218,8 +1218,9 @@ assert.deepEqual(
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:completion-audit",
   ],
-  "native manual handoff must consume the two-step session preflight and candidate initialization sequence from next-actions",
+  "native manual handoff must consume the two-step session preflight, candidate initialization, and completion audit sequence from next-actions",
 );
 assert.deepEqual(
   nextActionsReport.recommendedSession.finalizationHandoff,
@@ -3016,7 +3017,7 @@ const handoffMarkdown = [
   "",
   "## Connected-Device Sequence",
   "",
-  formatMarkdownCommands([...report.recommendedSession.recommendedConnectedDeviceSequence, finalCompletionAuditCommand]),
+  formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
   "",
   "## Finalization Handoff",
   "",

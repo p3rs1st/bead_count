@@ -16059,8 +16059,9 @@ assert.deepEqual(
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:completion-audit",
   ],
-  "native manual session preflight must expose the phase-by-phase connected-device and candidate initialization sequence",
+  "native manual session preflight must expose the phase-by-phase connected-device, candidate initialization, and completion audit sequence",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands.resultEntryChecklist,
@@ -19612,8 +19613,9 @@ assert.deepEqual(
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:completion-audit",
   ],
-  "native manual next-actions session sequence must provide copy-pasteable phase-by-phase and candidate initialization commands",
+  "native manual next-actions session sequence must provide copy-pasteable phase-by-phase, candidate initialization, and completion audit commands",
 );
 assert.equal(
   nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence.indexOf(
@@ -23469,8 +23471,9 @@ assert.deepEqual(
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:completion-audit",
   ],
-  "native manual blocker summary must keep the two-step session preflight and candidate initialization sequence visible",
+  "native manual blocker summary must keep the two-step session preflight, candidate initialization, and completion audit sequence visible",
 );
 assert(
   /before prepare as a local\/session gate/.test(nativeManualBlockerSummary.recommendedSession.limitation) &&

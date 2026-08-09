@@ -344,6 +344,7 @@ const candidateApply = {
   report: "docs/test-cases/native-manual-result-apply-report.json",
   purpose: "Apply the readiness-accepted completed candidate to the live manual-native-results.json file.",
 } as const;
+const completionAuditCommand = "npm run test:completion-audit";
 const candidatePathPlaceholder = "/absolute/path/to/completed-manual-native-results.json";
 const requiredCaseIds = [
   "native-pattern-generated-grid",
@@ -1098,6 +1099,7 @@ const recommendedSession = {
     candidateReadiness.command,
     candidateApply.command,
     sessionCommands[4].command,
+    completionAuditCommand,
   ],
   guardedAllInOneCommand: sessionCommands[5].command,
   finalizationHandoff,

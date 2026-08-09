@@ -771,8 +771,9 @@ assert.deepEqual(
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:completion-audit",
   ],
-  "session preflight requires next-actions to expose the phase-by-phase connected-device and candidate initialization sequence",
+  "session preflight requires next-actions to expose the phase-by-phase connected-device, candidate initialization, and completion audit sequence",
 );
 assert.deepEqual(
   nextActionsReport.recommendedSession.resultEntryChecklist,
