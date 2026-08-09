@@ -1334,7 +1334,7 @@ const busyProtectedActionCoverage = [
       "const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);",
       "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",
       "notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",
-      "const waitForUiPaint = () =>\n  new Promise<void>((resolve) => {\n    if (typeof requestAnimationFrame === 'function') {\n      requestAnimationFrame(() => resolve());\n      return;\n    }\n    setTimeout(resolve, 0);\n  });",
+      "const waitForUiPaint = () =>\n  new Promise<void>((resolve) => {\n    const resolveAfterPaint = () => setTimeout(resolve, 0);\n    if (typeof requestAnimationFrame === 'function') {\n      requestAnimationFrame(() => requestAnimationFrame(resolveAfterPaint));\n      return;\n    }\n    resolveAfterPaint();\n  });",
       "await waitForUiPaint();",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "accessibilityLabel={patternImportAccessibilityLabel}",
@@ -2390,7 +2390,8 @@ const accessibilityStateCoverage = [
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
     sourceChecks: [
-      "setNotice({ kind, title, message });",
+      "const nextNotice = { kind, title, message };",
+      "setNotice(nextNotice);",
       "const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';",
       'accessibilityLabel="操作通知"',
       "accessibilityHint={noticeAccessibilityHint}",

@@ -24,6 +24,7 @@ import { applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltasResponsi
 import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
+import { flushSyncForPlatform } from './src/lib/flushSync';
 
 type Tab = 'inventory' | 'patterns' | 'data' | 'accounts';
 type InventoryFilter = 'all' | 'empty' | 'low' | 'enough';
@@ -1254,11 +1255,12 @@ const firstPickedAsset = (assets: PickedAsset[] | null | undefined, target: stri
 };
 const waitForUiPaint = () =>
   new Promise<void>((resolve) => {
+    const resolveAfterPaint = () => setTimeout(resolve, 0);
     if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(() => resolve());
+      requestAnimationFrame(() => requestAnimationFrame(resolveAfterPaint));
       return;
     }
-    setTimeout(resolve, 0);
+    resolveAfterPaint();
   });
 const patternListTaskYieldInterval = 200;
 const waitForPatternListTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -1983,8 +1985,16 @@ function AppContent() {
     setVisiblePatternDetailCount(patternDetailInitialVisibleCount);
   };
 
-  const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
-    setNotice({ kind, title, message });
+  const flushNoticeForWeb = (nextNotice: Notice) => {
+    flushSyncForPlatform(() => setNotice(nextNotice));
+  };
+  const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success', syncForWeb = false) => {
+    const nextNotice = { kind, title, message };
+    if (syncForWeb) {
+      flushNoticeForWeb(nextNotice);
+      return;
+    }
+    setNotice(nextNotice);
   };
   const notifyWindowedListRangeChange = (
     title: string,
@@ -2051,11 +2061,12 @@ function AppContent() {
       'info',
     );
   };
-  const notifyInventorySaveStarted = (title: string, detail: string) => {
+  const notifyInventorySaveStarted = (title: string, detail: string, syncForWeb = false) => {
     notify(
       `${title}已开始`,
       `${detail}；正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。`,
       'info',
+      syncForWeb,
     );
   };
 
@@ -3603,6 +3614,9 @@ function AppContent() {
     await runBusy(
       '保存库存',
       async () => {
+        notifyInventorySaveStarted('批量库存保存', '正在完整解析批量输入，解析完成后会保存当前账号库存', true);
+        await waitForUiPaint();
+        await waitForBusyStageDelayForTesting();
         const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);
         const invalidSharedAmountDetail = preview.invalidSharedAmount ? '共享数量需填写非 0 整数。' : '';
         const ignoredDetail = preview.ignored
@@ -3613,7 +3627,7 @@ function AppContent() {
           return;
         }
         const recordCountText = await describeInventoryDeltaRecordCountResponsive(preview.deltas);
-        notifyInventorySaveStarted('批量库存保存', `将应用 ${recordCountText} 的批量库存变化`);
+        notifyInventorySaveStarted('批量库存保存', `已完成完整解析，将应用 ${recordCountText} 的批量库存变化`);
         await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
         setBatchCodes('');
         setBatchDelta('');
