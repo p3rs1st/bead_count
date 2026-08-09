@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:06:14.550Z",
+  "generatedAt": "2026-08-09T22:17:27.460Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "282686c42e17d019e14de5637f661725e4796de929d3435e7e936b84814bb830"
+      "sha256": "77afe749a66838dc1c41487eab8d7d625d8dcbb8082af06a5022374d3859af66"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "7607812a67af192244104bc4528170aa1f5850513acfceabfac8bfab140c4233"
+      "sha256": "e975dc75f703738a623e6d39e1c219fab6de537136b6b3ed66ada59eb8909022"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "532f431ee315936ba92ad073f70a28bba101ceb71f662eb5127bd5e1a4442567"
+      "sha256": "0346f74512bd7fcfd837ad1f9e35c6e9bb68cc5c3f68b74dd450a4bd01d99cbc"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -39,19 +39,19 @@
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "360e54b86d8912fe00a61a633576e0ba52fbc34b01baf6e88f258281947e443b"
+      "sha256": "c70eed7226396cdc9f680038115aa88fecce351a185c1e6a41b28c6d92faf379"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "4e88993d0597bb97d40d353481aaee1992abbfaaeec56295912f428a95b92fb9"
+      "sha256": "cc6d4e16968b406635d2f72653512a12ea32299506df1d804701a4190eedc043"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "588a1324871bc8c30845b6bdb4f00c44b1a9236b07952f69896cb814452ab5dc"
+      "sha256": "108d7b5446766e6fdbf1cff096991eb9cd54cf7e160897597673513e2fc0e043"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "aa93d1a82a586bda5f4acac8f1bfba73b461de7619216692ded16f8cb69aeeda"
+      "sha256": "9f16744dc7f1d93a8e51c6ba060fa54a21f4b7ad5337f4ed39e39647dc95cf5a"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -617,7 +617,7 @@
       "bytesInReport": 140444258,
       "bytesNow": 140444258
     },
-    "localFixtureCount": 13,
+    "localFixtureCount": 14,
     "localFixtures": [
       {
         "id": "generated-grid-pattern",
@@ -640,6 +640,17 @@
         "bytesNow": 290564,
         "sha256InReport": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
         "sha256Now": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6"
+      },
+      {
+        "id": "pixelbeads-spongebob-webp",
+        "localPath": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+        "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-spongebob.webp",
+        "presentInReport": true,
+        "presentNow": true,
+        "bytesInReport": 171314,
+        "bytesNow": 171314,
+        "sha256InReport": "580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa",
+        "sha256Now": "580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa"
       },
       {
         "id": "web-import-deltas",

@@ -11984,6 +11984,7 @@ assert.deepEqual(
   [
     "generated-grid-pattern",
     "pixelbeads-cute-cat-webp",
+    "pixelbeads-spongebob-webp",
     "web-import-deltas",
     "web-missing-amount-deltas",
     "web-empty-deltas",

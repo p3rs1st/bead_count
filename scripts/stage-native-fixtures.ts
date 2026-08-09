@@ -55,6 +55,12 @@ const fixtures: Fixture[] = [
     purpose: "Native ImagePicker downloaded Pixelbeads WebP fixture.",
   },
   {
+    id: "pixelbeads-spongebob-webp",
+    localPath: "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+    deviceFileName: "pixelbeads-spongebob.webp",
+    purpose: "Native ImagePicker second downloaded Pixelbeads WebP fixture.",
+  },
+  {
     id: "web-import-deltas",
     localPath: "docs/test-cases/ui/web-import-deltas.xlsx",
     deviceFileName: "web-import-deltas.xlsx",
