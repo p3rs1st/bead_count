@@ -1294,7 +1294,7 @@ const expectedDynamicDisabledReasonLabels = [
   { id: "single-clear", actionLabel: "清空单色编辑", disabledReasonLabel: "单色编辑暂无内容可清空", variableName: "singleClearAccessibilityLabel" },
   { id: "query-clear", actionLabel: "清空查询颜色", disabledReasonLabel: "查询颜色暂无内容可清空", variableName: "queryClearAccessibilityLabel" },
   { id: "batch-reset", actionLabel: "重置批量输入", disabledReasonLabel: "批量输入暂无内容可重置", variableName: "batchResetAccessibilityLabel" },
-  { id: "low-stock-target-reset", actionLabel: "重置补货目标", disabledReasonLabel: "补货目标已是默认值", variableName: "lowStockTargetResetAccessibilityLabel" },
+  { id: "low-stock-target-reset", actionLabel: "重置补货目标 / 重置无效补货目标", disabledReasonLabel: "补货目标已是默认值", variableName: "lowStockTargetResetAccessibilityLabel" },
   { id: "inventory-search-clear", actionLabel: "清空库存搜索", disabledReasonLabel: "库存搜索暂无内容可清空", variableName: "inventorySearchClearAccessibilityLabel" },
   { id: "inventory-list-reset", actionLabel: "恢复全部库存筛选和搜索", disabledReasonLabel: "库存已显示全部筛选和搜索", variableName: "inventoryListViewResetAccessibilityLabel" },
   { id: "pattern-name-clear", actionLabel: "清空图纸名称", disabledReasonLabel: "图纸名称暂无内容可清空", variableName: "patternNameClearAccessibilityLabel" },
@@ -3869,7 +3869,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceCheckCount: 13,
+    sourceCheckCount: 14,
   },
   {
     id: "color-suggestion-menu",
@@ -3974,7 +3974,7 @@ const expectedLowStockTargetValidationEvidence = [
       "empty low stock replenishment target explains default-value fallback",
       "fractional low stock replenishment target shows default-value hint",
     ],
-    sourceCheckCount: 34,
+    sourceCheckCount: 40,
     reportCount: 2,
   },
   {
@@ -4581,7 +4581,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 289,
+    sourceCheckCount: 290,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4616,7 +4616,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 209,
+    sourceCheckCount: 213,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -4678,7 +4678,7 @@ const expectedLongActionEntryPointIds = [
 ] as const;
 const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
-  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   {

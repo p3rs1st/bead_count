@@ -280,7 +280,7 @@ assertExcludes(appSource, "const canResetLowStockTarget = trimmedLowStockTargetT
 assertExcludes(appSource, "const hasCustomLowStockTarget = trimmedLowStockTargetText !== String(defaultLowStockTarget);", "empty low stock target reset state");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';", "empty low stock target action labels");
-assertIncludes(appSource, "const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget\n    ? `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`\n    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;", "low stock target reset accessibility hint");
+assertIncludes(appSource, "const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget\n    ? lowStockTargetInputInvalid\n      ? `会清除无效补货目标输入，并恢复为默认 ${defaultLowStockTarget} 个统计；不会修改库存数量。`\n      : `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`\n    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;", "low stock target reset accessibility hint");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory search action labels");
 assertIncludes(appSource, "const hasHiddenInventoryRows = hiddenFilteredInventoryCount > 0;", "precomputed inventory window visibility state");
