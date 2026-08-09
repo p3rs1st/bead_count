@@ -63,6 +63,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/wait-native-target-signal.ts",
+  "scripts/verify-native-target-wait.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/stage-native-fixtures.ts",
@@ -121,18 +123,26 @@ const npmRunScriptName = (command: string) => {
   const match = /^npm run ([^\s]+)$/.exec(command);
   return match?.[1];
 };
+const npxTsxScriptPath = (command: string) => /^npx tsx (scripts\/[^\s]+\.ts)$/.exec(command)?.[1];
+const commandScriptPath = (command: string) => {
+  const scriptName = npmRunScriptName(command);
+  if (scriptName) {
+    assert(packageJson.scripts[scriptName], `command is missing from package.json scripts: ${command}`);
+    return tsxScriptPath(packageJson.scripts[scriptName]);
+  }
+  return npxTsxScriptPath(command);
+};
 const assertRunnableStepCommands = (auditSteps: readonly Step[]) => {
   for (const step of auditSteps) {
     const scriptName = npmRunScriptName(step.command);
-    assert(scriptName, `${step.id} command must be an npm run script: ${step.command}`);
-    assert(packageJson.scripts[scriptName], `${step.id} command is missing from package.json scripts: ${step.command}`);
+    const scriptPath = commandScriptPath(step.command);
+    assert(scriptName || scriptPath, `${step.id} command must be an npm run script or npx tsx script: ${step.command}`);
   }
 };
 const tsxScriptPath = (scriptCommand: string) => /^tsx (scripts\/[^\s]+\.ts)\b/.exec(scriptCommand)?.[1];
 const assertStepCommandScriptsAreSnapshotted = (auditSteps: readonly Step[]) => {
   const missingSnapshotScripts = auditSteps.flatMap((step) => {
-    const scriptName = npmRunScriptName(step.command);
-    const scriptPath = scriptName ? tsxScriptPath(packageJson.scripts[scriptName] ?? "") : undefined;
+    const scriptPath = commandScriptPath(step.command);
     return scriptPath && !sourceSnapshotPaths.includes(scriptPath as (typeof sourceSnapshotPaths)[number])
       ? [`${step.id}: ${scriptPath}`]
       : [];
@@ -310,6 +320,16 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/native-target-signal-report.json",
       "docs/test-cases/native-target-signal.md",
+    ],
+  },
+  {
+    id: "native-target-wait",
+    command: "npx tsx scripts/verify-native-target-wait.ts",
+    purpose:
+      "Verify the native target wait helper without overwriting the saved 120-attempt target-wait evidence.",
+    requiredArtifacts: [
+      "docs/test-cases/native-target-signal-wait-report.json",
+      "docs/test-cases/native-target-wait-report.json",
     ],
   },
   {
@@ -777,7 +797,8 @@ const runStep = (step: Step) => {
   const startedAtMs = Date.now();
   const startedAt = new Date().toISOString();
   const scriptName = npmRunScriptName(step.command);
-  assert(scriptName, `${step.id} command must be an npm run script: ${step.command}`);
+  const directTsxScriptPath = npxTsxScriptPath(step.command);
+  assert(scriptName || directTsxScriptPath, `${step.id} command must be an npm run script or npx tsx script: ${step.command}`);
   console.log(`[local-audit] start ${step.id}: ${step.command}`);
   const result = step.reuseExistingArtifacts
     ? {
@@ -786,7 +807,17 @@ const runStep = (step: Step) => {
         stdout: `Reused existing artifacts for ${step.id}; command was not executed.\n`,
         stderr: "",
       }
-    : spawnSync("npm", ["run", scriptName], {
+    : scriptName
+      ? spawnSync("npm", ["run", scriptName], {
+          cwd: process.cwd(),
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            ...step.env,
+          },
+          timeout: step.timeoutMs ?? 120000,
+        })
+      : spawnSync("npx", ["tsx", directTsxScriptPath as string], {
         cwd: process.cwd(),
         encoding: "utf8",
         env: {
