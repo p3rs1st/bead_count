@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-08-09T00:45:48.577Z",
+  "generatedAt": "2026-08-09T01:10:08.177Z",
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "a9265a9d681768fc10439d43afc43363bf161c8dba380135b4432081b6f5389d"
+      "sha256": "8be0174d298a5ece0d8d7e120119d286c7040ceeefb1ccea2a68bb97a6626a23"
     }
   ],
   "passed": true,
   "status": "still_blocked",
-  "attemptCount": 1,
-  "maxAttempts": 1,
-  "intervalSeconds": 1,
+  "attemptCount": 120,
+  "maxAttempts": 120,
+  "intervalSeconds": 5,
   "finalProbe": {
-    "checkedAt": "2026-08-09T00:45:48.577Z",
+    "checkedAt": "2026-08-09T01:10:08.177Z",
     "adb": {
       "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
       "exitCode": 0,
@@ -42,7 +42,3458 @@
   },
   "attempts": [
     {
-      "checkedAt": "2026-08-09T00:45:48.577Z",
+      "checkedAt": "2026-08-09T01:00:09.657Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:14.687Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:19.721Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:24.754Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:29.784Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:34.815Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:39.847Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:44.877Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:49.901Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:54.931Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:00:59.962Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:04.989Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:10.019Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:15.048Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:20.075Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:25.105Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:30.138Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:35.166Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:40.197Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:45.226Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:50.254Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:01:55.284Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:00.314Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:05.343Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:10.374Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:15.405Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:20.437Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:25.466Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:30.495Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:35.525Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:40.554Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:45.583Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:50.613Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:02:55.644Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:00.673Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:05.703Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:10.733Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:15.764Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:20.794Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:25.819Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:30.847Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:35.872Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:40.902Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:45.929Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:50.959Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:03:55.987Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:01.022Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:06.055Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:11.085Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:16.111Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:21.141Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:26.173Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:31.201Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:36.231Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:41.258Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:46.287Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:51.317Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:04:56.348Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:01.377Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:06.408Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:11.439Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:16.465Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:21.502Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:26.533Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:31.563Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:36.593Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:41.623Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:46.652Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:51.682Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:05:56.708Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:01.738Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:06.768Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:11.798Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:16.828Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:21.857Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:26.890Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:31.920Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:36.951Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:41.981Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:47.011Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:52.042Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:06:57.071Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:02.101Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:07.131Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:12.161Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:17.190Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:22.215Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:27.243Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:32.273Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:37.303Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:42.332Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:47.360Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:52.389Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:07:57.418Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:02.446Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:07.477Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:12.506Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:17.535Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:22.564Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:27.592Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:32.623Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:37.650Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:42.679Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:47.711Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:52.742Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:08:57.771Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:02.800Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:07.830Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:12.861Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:17.889Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:22.918Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:27.948Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:32.977Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:38.006Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:43.031Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:48.057Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:53.088Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:09:58.117Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:10:03.148Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    {
+      "checkedAt": "2026-08-09T01:10:08.177Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,

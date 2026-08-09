@@ -26,7 +26,10 @@ type ProbeResult = {
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
-const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
+const DEFAULT_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
+const OUTPUT_PATH = process.env.NATIVE_TARGET_WAIT_REPORT_PATH
+  ? path.resolve(process.env.NATIVE_TARGET_WAIT_REPORT_PATH)
+  : DEFAULT_OUTPUT_PATH;
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
