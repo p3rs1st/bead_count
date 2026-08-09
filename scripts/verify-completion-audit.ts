@@ -20487,6 +20487,7 @@ assert.deepEqual(
       "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`.",
       "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`.",
       "Optionally run `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh` as the session-wrapper finalization check.",
+      "Run `npm run test:completion-audit`; completion is only achieved when it reports zero blockers.",
     ],
     rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
   },
@@ -20498,6 +20499,7 @@ assert(
     nativeManualHandoffMarkdown.includes("continue only when it reports a native target signal") &&
     nativeManualHandoffMarkdown.includes("npm run test:native-result-readiness") &&
     nativeManualHandoffMarkdown.includes("npm run test:native-result-apply") &&
+    nativeManualHandoffMarkdown.includes("npm run test:completion-audit") &&
     nativeManualHandoffMarkdown.includes("session-wrapper finalization check"),
   "native manual handoff markdown must include every connected-device quick-start line",
 );

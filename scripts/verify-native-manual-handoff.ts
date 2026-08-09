@@ -2751,6 +2751,7 @@ const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
 const formatMarkdownNumberedList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownTableRow = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
+const finalCompletionAuditCommand = "npm run test:completion-audit";
 
 const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",
@@ -2766,6 +2767,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
     "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`.",
     "Run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`.",
     "Optionally run `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh` as the session-wrapper finalization check.",
+    `Run \`${finalCompletionAuditCommand}\`; completion is only achieved when it reports zero blockers.`,
   ],
   rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
 };
@@ -3014,7 +3016,7 @@ const handoffMarkdown = [
   "",
   "## Connected-Device Sequence",
   "",
-  formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
+  formatMarkdownCommands([...report.recommendedSession.recommendedConnectedDeviceSequence, finalCompletionAuditCommand]),
   "",
   "## Finalization Handoff",
   "",
@@ -3025,6 +3027,7 @@ const handoffMarkdown = [
   `- Candidate apply command: \`${report.recommendedSession.finalizationHandoff.candidateApplyCommand}\``,
   `- Finalize session command: \`${report.recommendedSession.finalizationHandoff.finalizeSessionCommand}\``,
   `- All-in-one session command: \`${report.recommendedSession.finalizationHandoff.allInOneSessionCommand}\``,
+  `- Final completion audit command: \`${finalCompletionAuditCommand}\``,
   "- Pre-finalize checklist:",
   ...report.recommendedSession.finalizationHandoff.preFinalizeChecklist.map((item) => `  - ${item}`),
   "- Guardrails:",
@@ -3286,6 +3289,7 @@ assert(
     handoffMarkdown.includes("continue only when it reports a native target signal") &&
     handoffMarkdown.includes("npm run test:native-result-readiness") &&
     handoffMarkdown.includes("npm run test:native-result-apply") &&
+    handoffMarkdown.includes(finalCompletionAuditCommand) &&
     handoffMarkdown.includes("session-wrapper finalization check"),
   "native manual handoff markdown must include the concise connected-device quick start",
 );
@@ -3298,6 +3302,7 @@ assert(
     report.recommendedSession.finalizationHandoff.candidateApplyCommand,
     report.recommendedSession.finalizationHandoff.finalizeSessionCommand,
     report.recommendedSession.finalizationHandoff.allInOneSessionCommand,
+    `Final completion audit command: \`${finalCompletionAuditCommand}\``,
     `Candidate must exist: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustExist}`,
     `Candidate separate from live results: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults}`,
     `Candidate must not be placeholder: ${report.recommendedSession.finalizationHandoff.guardrails.candidateMustNotBePlaceholder}`,
