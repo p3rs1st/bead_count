@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-09T17:40:38.835Z",
+  "generatedAt": "2026-08-09T18:14:24.860Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "832ea7ff337c5dc4c197ab9f4b9ba4037e5c7152047e34c6481e278ba2de88a8"
+      "sha256": "858577289450b077cdc3d7460e520776cb4608f08c6f5cb59002e08dc37dbe56"
     },
     {
       "file": "App.tsx",
-      "sha256": "647c6a23dfc9338455bd10804e2da61cb23cf225c7d724837a3909abbaf0a25b"
+      "sha256": "aeda4d22d0f5bf08777b4b8404bc044f1f838db760e494080fa45de607b8e921"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a539587da6403a40ab3d5e4fa925cf6dcf33461b55d272661e11fd243e0998d4"
+      "sha256": "179680a856bea8b28223a18fb94438b42dbe962b37709c06119c6ecb74021411"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33762,
+      "bytes": 33052,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38164,
+      "bytes": 38162,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 71548,
+      "bytes": 73441,
       "width": 1081,
       "height": 1999
     },
@@ -307,7 +307,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 93,
+      "checkedCount": 94,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -447,7 +447,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 93,
+      "checkedCount": 94,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1153,7 +1153,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 33
+        "sourceCheckCount": 36
       },
       {
         "id": "pattern-export",
@@ -1302,6 +1302,7 @@
           "backup import start notice explains active-account merge scope and unchanged data before save",
           "Excel import shows parsing and save busy phases after fixture selection",
           "backup import shows parsing sanitize restore and save busy phases after fixture selection",
+          "backup import restore phase exposes restored pattern count progress",
           "pattern import shows preparation and recognition busy phases after fixture selection"
         ],
         "reportCount": 2
@@ -1435,7 +1436,7 @@
         "id": "backup-restore",
         "operation": "backup import sanitizes rows and restores pattern images sequentially with UI yields",
         "sourceFile": "App.tsx",
-        "sourceCheckCount": 14
+        "sourceCheckCount": 17
       },
       {
         "id": "backup-sanitize",

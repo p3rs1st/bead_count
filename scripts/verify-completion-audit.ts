@@ -3672,7 +3672,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 33,
+    sourceCheckCount: 36,
   },
   {
     id: "pattern-export",
@@ -3797,6 +3797,7 @@ const expectedBusyInteractionReportEvidence = [
       "backup import start notice explains active-account merge scope and unchanged data before save",
       "Excel import shows parsing and save busy phases after fixture selection",
       "backup import shows parsing sanitize restore and save busy phases after fixture selection",
+      "backup import restore phase exposes restored pattern count progress",
       "pattern import shows preparation and recognition busy phases after fixture selection",
     ],
     reportCount: 2,
@@ -3924,7 +3925,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-restore",
     operation: "backup import sanitizes rows and restores pattern images sequentially with UI yields",
     sourceFile: "App.tsx",
-    sourceCheckCount: 14,
+    sourceCheckCount: 17,
   },
   {
     id: "backup-sanitize",
@@ -4579,7 +4580,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 286,
+    sourceCheckCount: 288,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4635,10 +4636,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 56,
+    sourceCheckCount: 60,
     reportEvidenceCount: 3,
     reportCount: 6,
-    checkedItemCount: 35,
+    checkedItemCount: 36,
   },
   {
     id: "export-and-pattern-action-feedback",
@@ -4715,7 +4716,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 15, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
+  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },

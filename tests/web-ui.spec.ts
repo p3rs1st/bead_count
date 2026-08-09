@@ -4181,7 +4181,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，导入中");
   await expect(backupImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：整理备份")).toBeVisible();
-  await expect(page.getByLabel("正在处理：还原图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：还原图纸 0/1")).toBeVisible();
+  await expect(page.getByLabel("正在处理：还原图纸 1/1")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存数据")).toBeVisible();
   await expect(operationNotice(page)).toContainText("数据已导入");
 
@@ -4357,6 +4358,7 @@ test("busy states disable long-action controls before file selection completes",
         "backup import start notice explains active-account merge scope and unchanged data before save",
         "Excel import shows parsing and save busy phases after fixture selection",
         "backup import shows parsing sanitize restore and save busy phases after fixture selection",
+        "backup import restore phase exposes restored pattern count progress",
         "pattern import shows preparation and recognition busy phases after fixture selection",
       ],
       dialogMessages,

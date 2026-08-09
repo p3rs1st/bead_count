@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-09T02:10:24.224Z",
+  "generatedAt": "2026-08-09T17:51:45.717Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f91ea766b82f4491eea904bce232ddb95d2790bebc7abcbf106c447e6c667fdc"
+      "sha256": "24666a9c3e0fe792c3989ac54df5425384e1dbb96888ddd9a8faf2973fc50b1c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "647c6a23dfc9338455bd10804e2da61cb23cf225c7d724837a3909abbaf0a25b"
+      "sha256": "aeda4d22d0f5bf08777b4b8404bc044f1f838db760e494080fa45de607b8e921"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a539587da6403a40ab3d5e4fa925cf6dcf33461b55d272661e11fd243e0998d4"
+      "sha256": "179680a856bea8b28223a18fb94438b42dbe962b37709c06119c6ecb74021411"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1496,
+    "sourceCheckCount": 1504,
     "reportReferenceCount": 104,
-    "checkedItemCount": 481
+    "checkedItemCount": 483
   },
   "contracts": [
     {
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 286,
+      "sourceCheckCount": 288,
       "reportEvidence": [
         {
           "reports": [
@@ -393,7 +393,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 56,
+      "sourceCheckCount": 60,
       "reportEvidence": [
         {
           "reports": [
@@ -445,6 +445,7 @@
             "backup import shows busy live region before file selection completes",
             "backup import start notice explains active-account merge scope and unchanged data before save",
             "backup import shows parsing sanitize restore and save busy phases after fixture selection",
+            "backup import restore phase exposes restored pattern count progress",
             "backup import disables data action buttons while the file picker is pending",
             "backup import and export buttons explain selection, import, and blocked busy phases",
             "backup import button is disabled during backup import selection",
@@ -1118,7 +1119,7 @@
     {
       "id": "backup-import",
       "label": "导入完整数据备份到当前账号",
-      "sourceCheckCount": 15,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -1138,7 +1139,8 @@
           "checkedItems": [
             "backup import shows busy live region before file selection completes",
             "backup import start notice explains active-account merge scope and unchanged data before save",
-            "backup import shows parsing sanitize restore and save busy phases after fixture selection"
+            "backup import shows parsing sanitize restore and save busy phases after fixture selection",
+            "backup import restore phase exposes restored pattern count progress"
           ],
           "reportCount": 2
         }
