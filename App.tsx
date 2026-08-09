@@ -1696,6 +1696,12 @@ type ColorCodeInputProps = {
 
 function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
   const isSuggestionOpen = focused && !disabled;
+  const handleChangeText = (nextValue: string) => {
+    if (!disabled) {
+      onFocus();
+    }
+    onChangeText(nextValue);
+  };
   const suggestions = isSuggestionOpen
     ? (() => {
       const trimmedValue = value.trim();
@@ -1716,7 +1722,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
         placeholder={label}
         placeholderTextColor={inputPlaceholderColor}
         value={value}
-        onChangeText={onChangeText}
+        onChangeText={handleChangeText}
         editable={!disabled}
         accessibilityLabel={accessibilityLabel}
         accessibilityHint={accessibilityHint}
@@ -1739,7 +1745,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
             placeholder={`输入或搜索 ${label}`}
             placeholderTextColor={inputPlaceholderColor}
             value={value}
-            onChangeText={onChangeText}
+            onChangeText={handleChangeText}
             editable={!disabled}
             accessibilityLabel={`${accessibilityLabel}搜索`}
             accessibilityHint={accessibilityHint}
