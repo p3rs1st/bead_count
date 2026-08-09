@@ -2622,6 +2622,7 @@ const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-target-signal-report.json",
 ] as const;
 const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-negative.ts",
@@ -8265,6 +8266,13 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
   selectedCaseId: string;
   captureLabel: string;
   rerunGate: NativeRerunGate;
+  runtimeRerunGate: {
+    report: string;
+    commandBeforeExecution: string;
+    field: string;
+    mirrorsNativeUnblocker: boolean;
+    behavior: string;
+  };
   adb: {
     adbExists: boolean;
     onlineDeviceCount: number;
@@ -12125,6 +12133,23 @@ assert.deepEqual(
   nativeUnblockerReport.rerunGate,
   "native case evidence capture rerun gate must match native unblocker report",
 );
+assert.deepEqual(
+  nativeCaseEvidenceCaptureReport.rerunGate,
+  nativeTargetSignalReport.rerunGate,
+  "native case evidence capture rerun gate must match native target signal report",
+);
+assert.deepEqual(
+  nativeCaseEvidenceCaptureReport.runtimeRerunGate,
+  {
+    report: "docs/test-cases/native-target-signal-report.json",
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    mirrorsNativeUnblocker: true,
+    behavior:
+      "native case capture reads the current native target signal report at execution time instead of relying on a stale native-unblocker gate snapshot",
+  },
+  "native case evidence capture must expose the runtime native target signal gate",
+);
 assert.equal(
   nativeCaseEvidenceCaptureReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
@@ -12168,6 +12193,8 @@ assert(
     nativeCaseEvidenceCaptureSource.includes("Native rerun gate:") &&
     nativeCaseEvidenceCaptureSource.includes("Repeat blocked native attempts:") &&
     nativeCaseEvidenceCaptureSource.includes("Native rerun gate reason:") &&
+    nativeCaseEvidenceCaptureSource.includes("NATIVE_TARGET_SIGNAL_REPORT_PATH") &&
+    nativeCaseEvidenceCaptureSource.includes("runtimeRerunGate") &&
     nativeCaseEvidenceCaptureSource.includes("native_rerun_gate_closed_for_case_capture") &&
     nativeCaseEvidenceCaptureSource.includes("skippedCommandResult(ADB") &&
     nativeCaseEvidenceCaptureSource.includes("adb-backed native case capture is blocked until a new native target signal is available"),

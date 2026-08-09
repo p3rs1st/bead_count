@@ -69,6 +69,12 @@ type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
 };
 
+type NativeTargetSignalReport = {
+  passed: boolean;
+  mirrorsNativeUnblocker: boolean;
+  rerunGate: NativeRerunGate;
+};
+
 type NativeManualEvidenceGapsReport = {
   caseGaps: Array<{
     id: string;
@@ -136,6 +142,13 @@ type NativeCaseEvidenceCaptureReport = {
   selectedCaseId: string;
   captureLabel: string;
   rerunGate: NativeRerunGate;
+  runtimeRerunGate: {
+    report: string;
+    commandBeforeExecution: string;
+    field: string;
+    mirrorsNativeUnblocker: boolean;
+    behavior: string;
+  };
   adb: {
     adbExists: boolean;
     devices: AdbDevice[];
@@ -193,6 +206,7 @@ const DRAFT_RESULT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
+const NATIVE_TARGET_SIGNAL_REPORT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const FFMPEG = "/opt/tiger/ss_bin/ffmpeg";
@@ -206,6 +220,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-target-signal-report.json",
 ] as const;
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
@@ -881,6 +896,7 @@ const performanceIsSubstantive = (artifact?: TextArtifact) =>
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
+assert(existsSync(NATIVE_TARGET_SIGNAL_REPORT_PATH), "native-target-signal-report.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const draftResultFile = readJson<ManualResultDraft>(DRAFT_RESULT_PATH);
 const evidenceGapsReport = existsSync(EVIDENCE_GAPS_REPORT_PATH)
@@ -888,7 +904,8 @@ const evidenceGapsReport = existsSync(EVIDENCE_GAPS_REPORT_PATH)
   : null;
 const manualPlanReport = readJson<ManualPlanReport>(PLAN_REPORT_PATH);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
-const nativeRerunGate = nativeUnblockerReport.rerunGate;
+const nativeTargetSignalReport = readJson<NativeTargetSignalReport>(NATIVE_TARGET_SIGNAL_REPORT_PATH);
+const nativeRerunGate = nativeTargetSignalReport.rerunGate;
 const manualPlanReportGate: ManualPlanReportGate = {
   path: path.relative(process.cwd(), PLAN_REPORT_PATH),
   appSourceFingerprint: manualPlanReport.appSourceFingerprint,
@@ -908,6 +925,17 @@ assert(
   "native case capture requires current manual-native-plan-report.json source snapshots before collecting evidence",
 );
 assert.equal(nativeUnblockerReport.passed, true, "native case capture requires a passing native unblocker report");
+assert.equal(nativeTargetSignalReport.passed, true, "native case capture requires a passing native target signal report");
+assert.equal(
+  nativeTargetSignalReport.mirrorsNativeUnblocker,
+  true,
+  "native case capture requires native target signal report to mirror the native unblocker gate",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.rerunGate,
+  nativeUnblockerReport.rerunGate,
+  "native case capture requires target-signal and unblocker rerun gates to match before collecting evidence",
+);
 assert.equal(
   nativeRerunGate.shouldRepeatBlockedNativeAttempts,
   nativeRerunGate.status === "native_target_signal_available",
@@ -1012,6 +1040,14 @@ const baseReport = {
   selectedCaseId,
   captureLabel,
   rerunGate: nativeRerunGate,
+  runtimeRerunGate: {
+    report: path.relative(process.cwd(), NATIVE_TARGET_SIGNAL_REPORT_PATH),
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    mirrorsNativeUnblocker: nativeTargetSignalReport.mirrorsNativeUnblocker,
+    behavior:
+      "native case capture reads the current native target signal report at execution time instead of relying on a stale native-unblocker gate snapshot",
+  },
   adb: {
     adbExists,
     devices: adbDevices,
@@ -1284,11 +1320,24 @@ if (!selectedCaseId) {
 assert.equal(report.passed, true, "native case evidence capture report must pass");
 assert.equal(report.plan, "docs/test-cases/manual-native-plan.json", "native case capture plan path changed unexpectedly");
 assert.equal(report.caseCount, plan.cases.length, "native case capture case count mismatch");
+assert.deepEqual(report.rerunGate, nativeTargetSignalReport.rerunGate, "native case capture report rerun gate must match native target signal report");
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native case capture report rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
   report.rerunGate.status === "native_target_signal_available",
   "native case capture report rerun flag must follow current target availability",
+);
+assert.deepEqual(
+  report.runtimeRerunGate,
+  {
+    report: "docs/test-cases/native-target-signal-report.json",
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    mirrorsNativeUnblocker: true,
+    behavior:
+      "native case capture reads the current native target signal report at execution time instead of relying on a stale native-unblocker gate snapshot",
+  },
+  "native case capture report must expose the runtime target-signal gate",
 );
 assert.deepEqual(
   report.appSourceFingerprint,
