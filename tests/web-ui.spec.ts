@@ -1190,6 +1190,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(operationNotice(page)).toContainText("导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：打包备份")).toBeVisible();
   await expect(page.getByLabel("正在处理：打包备份")).toHaveAttribute("role", "progressbar");
+  await expect(page.getByLabel("正在处理：打包图纸 0/1")).toBeVisible();
+  await expect(page.getByLabel("正在处理：打包图纸 1/1")).toBeVisible();
   await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出中");
@@ -1320,6 +1322,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "full backup downloaded content contains account, inventory, pattern, and image",
         "full backup export start notice explains account scope and unchanged data",
         "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
+        "full backup export shows packed pattern count progress while preparing ZIP",
         "full backup export completion summarizes inventory and pattern totals",
         "full backup export completion confirms account data is unchanged",
         "full backup export download failure shows error notice and clears busy state",

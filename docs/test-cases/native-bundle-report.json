@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T18:14:44.389Z",
+  "generatedAt": "2026-08-09T18:33:35.535Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "aeda4d22d0f5bf08777b4b8404bc044f1f838db760e494080fa45de607b8e921"
+      "sha256": "5f888f1fbb09b6519db6ba3b62fc6fae8042f653dc2ad57355630e659ea70dde"
     },
     {
       "file": "index.ts",
@@ -32,7 +32,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "98efa8cd1438487d2941b6251fb370644eccd4c956ef7889c9ae52fd44e559e7"
+      "sha256": "669cd5f190a89b7859ebd8429079a6049a4a93e085536072f21ae522761b58b9"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -58,61 +58,61 @@
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-Eirn0W",
-      "startedAt": "2026-08-09T18:14:29.464Z",
-      "finishedAt": "2026-08-09T18:14:36.954Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-zr2C0i",
+      "startedAt": "2026-08-09T18:33:20.834Z",
+      "finishedAt": "2026-08-09T18:33:28.175Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-Eirn0W",
+      "outputDir": "/tmp/bead-count-native-android-bundle-zr2C0i",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-bc064ad3af052c0c943bb27842a71067.hbc",
+        "bundle": "_expo/static/js/android/index-d15d1f5401faf743e246628547c95afb.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-bc064ad3af052c0c943bb27842a71067.hbc",
-        "bytes": 3436983
+        "file": "_expo/static/js/android/index-d15d1f5401faf743e246628547c95afb.hbc",
+        "bytes": 3437593
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "Android Bundled 6374ms index.ts (629 modules)",
+        "Android Bundled 6248ms index.ts (629 modules)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-bc064ad3af052c0c943bb27842a71067.hbc (3.4MB)",
+        "_expo/static/js/android/index-d15d1f5401faf743e246628547c95afb.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-Eirn0W"
+        "Exported: /tmp/bead-count-native-android-bundle-zr2C0i"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-3sbrno",
-      "startedAt": "2026-08-09T18:14:36.956Z",
-      "finishedAt": "2026-08-09T18:14:44.388Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-ldAz3M",
+      "startedAt": "2026-08-09T18:33:28.177Z",
+      "finishedAt": "2026-08-09T18:33:35.534Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-3sbrno",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-ldAz3M",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-753e0a96ffc998c068d01b04bc49863d.hbc",
+        "bundle": "_expo/static/js/ios/index-967f30cd1a27dbd71c62b9c380fa7feb.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-753e0a96ffc998c068d01b04bc49863d.hbc",
-        "bytes": 3431323
+        "file": "_expo/static/js/ios/index-967f30cd1a27dbd71c62b9c380fa7feb.hbc",
+        "bytes": 3431930
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "iOS Bundled 6348ms index.ts (631 modules)",
+        "iOS Bundled 6250ms index.ts (631 modules)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-753e0a96ffc998c068d01b04bc49863d.hbc (3.4MB)",
+        "_expo/static/js/ios/index-967f30cd1a27dbd71c62b9c380fa7feb.hbc (3.4MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-3sbrno"
+        "Exported: /tmp/bead-count-native-ios-bundle-ldAz3M"
       ],
       "stderrTail": []
     }

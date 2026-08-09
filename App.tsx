@@ -110,6 +110,7 @@ const accountListInitialVisibleCount = 12;
 const accountListVisibleBatchSize = 12;
 const inventoryExportBusyLabels = new Set(['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件']);
 const backupExportBusyLabels = new Set(['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份']);
+const backupExportPatternProgressLabelPrefix = '打包图纸 ';
 const backupImportProgressBusyLabels = new Set(['解析备份', '整理备份', '还原图纸', '保存数据']);
 const backupImportRestoreProgressLabel = (restoredCount: number, totalCount: number) => `还原图纸 ${restoredCount}/${totalCount}`;
 const appendCompletionFeedbackHint = (text: string) => `${text}完成或失败都会提示。`;
@@ -3021,7 +3022,8 @@ function AppContent() {
   const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : isBusy ? '处理中' : '从 Excel 导入增删记录';
   const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : isBusy ? '处理中' : '选择图片并识别';
   const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : isBusy ? '处理中' : '导出库存 Excel';
-  const backupExportActionText = backupExportBusyLabels.has(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
+  const isBackupExportProgressBusy = backupExportBusyLabels.has(busy) || busy.startsWith(backupExportPatternProgressLabelPrefix);
+  const backupExportActionText = isBackupExportProgressBusy ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
   const isBackupImportProgressBusy = backupImportProgressBusyLabels.has(busy) || busy.startsWith('还原图纸 ');
   const backupImportActionText = busy === '选择备份' ? '选择中' : isBackupImportProgressBusy ? '导入中' : isBusy ? '处理中' : '导入完整数据到当前账号';
   const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';

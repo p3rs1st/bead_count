@@ -48,6 +48,7 @@
     "full backup downloaded content contains account, inventory, pattern, and image",
     "full backup export start notice explains account scope and unchanged data",
     "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
+    "full backup export shows packed pattern count progress while preparing ZIP",
     "full backup export completion summarizes inventory and pattern totals",
     "full backup export completion confirms account data is unchanged",
     "full backup export download failure shows error notice and clears busy state",
@@ -66,7 +67,7 @@
   "consoleWarnings": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1786298926211.xlsx",
+      "fileName": "bead_inventory_1786300747209.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -86,7 +87,7 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1786298927296.zip",
+      "fileName": "bead_count_backup_1786300749231.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,
@@ -96,7 +97,7 @@
       }
     },
     "retryBackupZip": {
-      "fileName": "bead_count_backup_1786298927653.zip",
+      "fileName": "bead_count_backup_1786300749682.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,

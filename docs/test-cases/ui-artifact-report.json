@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-09T18:14:24.860Z",
+  "generatedAt": "2026-08-09T18:33:16.210Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "858577289450b077cdc3d7460e520776cb4608f08c6f5cb59002e08dc37dbe56"
+      "sha256": "c2dfbe08fa0349d77c252981048dbc69994912a07f1b982550206d303d91e4f5"
     },
     {
       "file": "App.tsx",
-      "sha256": "aeda4d22d0f5bf08777b4b8404bc044f1f838db760e494080fa45de607b8e921"
+      "sha256": "5f888f1fbb09b6519db6ba3b62fc6fae8042f653dc2ad57355630e659ea70dde"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "179680a856bea8b28223a18fb94438b42dbe962b37709c06119c6ecb74021411"
+      "sha256": "d6b788c16c1fc530b746e018bb6888f447ac13eaa75f5dc0029160f2a339ac5a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "98efa8cd1438487d2941b6251fb370644eccd4c956ef7889c9ae52fd44e559e7"
+      "sha256": "669cd5f190a89b7859ebd8429079a6049a4a93e085536072f21ae522761b58b9"
     },
     {
       "file": "src/lib/storage.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 35223,
+      "bytes": 36085,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81802,
+      "bytes": 85062,
       "width": 1081,
       "height": 1999
     },
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 56,
+      "checkedCount": 57,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -337,7 +337,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 56,
+      "checkedCount": 57,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -1140,7 +1140,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 26
+        "sourceCheckCount": 31
       },
       {
         "id": "backup-import",
@@ -1153,7 +1153,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 36
+        "sourceCheckCount": 37
       },
       {
         "id": "pattern-export",
@@ -1430,7 +1430,7 @@
         "id": "backup-zip",
         "operation": "backup zip creation and parsing yield between heavy zip steps",
         "sourceFile": "src/lib/files.ts",
-        "sourceCheckCount": 14
+        "sourceCheckCount": 17
       },
       {
         "id": "backup-restore",

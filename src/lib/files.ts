@@ -354,11 +354,19 @@ export const createBackupZipBase64 = async (
   account: Account,
   data: AccountData,
   readPatternImageBase64?: (pattern: Pattern) => Promise<{ fileName: string; base64: string } | null>,
+  onProgress?: FileProgress,
 ) => {
   const zip = new JSZip();
   const patternImages: Record<string, string> = {};
-  for (const pattern of data.patterns) {
+  const patternCount = data.patterns.length;
+  if (patternCount) {
+    await onProgress?.(`打包图纸 0/${patternCount}`);
+  }
+  for (const [patternIndex, pattern] of data.patterns.entries()) {
     await waitForFileTaskYield();
+    if (patternCount) {
+      await onProgress?.(`打包图纸 ${patternIndex + 1}/${patternCount}`);
+    }
     if (!pattern.imageUri && !readPatternImageBase64) {
       continue;
     }
@@ -404,7 +412,7 @@ export const createBackupZipBase64 = async (
 
 export const buildBackupZip = async (account: Account, data: AccountData, onProgress?: FileProgress) => {
   await onProgress?.("打包备份");
-  const base64 = await createBackupZipBase64(account, data);
+  const base64 = await createBackupZipBase64(account, data, undefined, onProgress);
   await waitForFileTaskYield();
   await onProgress?.("准备备份文件");
   const fileName = `bead_count_backup_${Date.now()}.zip`;

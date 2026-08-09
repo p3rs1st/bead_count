@@ -3664,7 +3664,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 26,
+    sourceCheckCount: 31,
   },
   {
     id: "backup-import",
@@ -3672,7 +3672,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 36,
+    sourceCheckCount: 37,
   },
   {
     id: "pattern-export",
@@ -3919,7 +3919,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-zip",
     operation: "backup zip creation and parsing yield between heavy zip steps",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 14,
+    sourceCheckCount: 17,
   },
   {
     id: "backup-restore",
@@ -4580,7 +4580,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 288,
+    sourceCheckCount: 289,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 9,
@@ -4636,7 +4636,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 60,
+    sourceCheckCount: 65,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -4715,7 +4715,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
