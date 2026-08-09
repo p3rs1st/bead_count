@@ -4877,6 +4877,16 @@ assert.equal(
   "tsx scripts/verify-native-target-wait.ts",
   "package.json must expose the native target wait verifier as an npm script",
 );
+assert.equal(
+  packageJson.scripts["native-manual-audit-refresh"],
+  "tsx scripts/refresh-native-manual-audit-evidence.ts",
+  "package.json must expose the full native/manual audit refresh runner as an npm script",
+);
+assert.equal(
+  packageJson.scripts["test:native-manual-audit-refresh"],
+  "tsx scripts/verify-native-manual-audit-refresh.ts",
+  "package.json must expose the native/manual audit refresh verifier as an npm script",
+);
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;

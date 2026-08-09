@@ -10,6 +10,10 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-audit-refresh-report.json");
 const REFRESH_SCRIPT = "scripts/refresh-native-manual-audit-evidence.ts";
@@ -30,6 +34,7 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
 const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
 
 const refreshSource = readText(REFRESH_SCRIPT);
+const packageJson = JSON.parse(readText("package.json")) as PackageJson;
 const sourceFile = ts.createSourceFile(REFRESH_SCRIPT, refreshSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 
 const readStringArrayConst = (name: string) => {
@@ -95,19 +100,36 @@ assert(
 );
 assertBeforeInFinal("test:manual-plan", "test:native-result-draft");
 assertBeforeInFinal("test:native-result-draft", "test:native-manual-execution-queue");
+assertBeforeInFinal("test:native-launch-attempt", "test:native-unblocker");
 assertBeforeInFinal("test:native-unblocker", "test:native-target-signal");
+assertBeforeInFinal("test:native-unblocker", "test:native-fixture-staging");
+assertBeforeInFinal("test:native-unblocker", "test:native-app-launch-prep");
+assertBeforeInFinal("test:native-unblocker", "test:native-case-evidence");
+assertBeforeInFinal("test:native-target-signal", "test:native-case-evidence");
 assertBeforeInFinal("test:native-unblocker", "test:native-manual-execution-queue");
+assertBeforeInFinal("test:native-case-evidence", "test:native-manual-evidence-gaps");
 assertBeforeInFinal("test:native-target-signal", "test:native-device-evidence");
 assertBeforeInFinal("test:native-case-evidence", "test:native-device-evidence");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-device-evidence");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-capture-commands");
+assertBeforeInFinal("test:native-unblocker", "test:native-manual-capture-commands");
+assertBeforeInFinal("test:native-case-evidence", "test:native-case-evidence-negative");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-case-evidence-queue-preflight");
+assertBeforeInFinal("test:native-case-evidence", "test:native-case-evidence-queue-preflight");
 assertBeforeInFinal("test:native-manual-execution-queue", "test:native-notes-templates");
+assertBeforeInFinal("test:native-case-evidence", "test:native-notes-templates");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-result-candidate-init-verify");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-result-readiness");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-readiness");
 assertBeforeInFinal("test:native-manual-clean-state", "test:native-manual-next-actions");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-next-actions");
+assertBeforeInFinal("test:native-target-signal", "test:native-manual-next-actions");
 assertBeforeInFinal("test:native-manual-next-actions", "test:native-manual-result-entry-checklist");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-result-entry-checklist");
 assertBeforeInFinal("test:native-manual-result-entry-checklist", "test:native-manual-session-script");
 assertBeforeInFinal("test:native-manual-session-script", "test:native-manual-session-preflight");
 assertBeforeInFinal("test:native-manual-session-preflight", "test:native-manual-handoff");
+assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-handoff");
 assertBeforeInFinal("test:native-manual-handoff", "test:native-manual-execution-queue-negative");
 assertBeforeInFinal("test:native-manual-execution-queue-negative", "test:web-run-report");
 assertBeforeInFinal("test:web-run-report", "test:local-audit");
@@ -139,12 +161,24 @@ assert(
     refreshSource.includes("spawnSync(nativeTargetWaitVerifier.command, nativeTargetWaitVerifier.args"),
   "refresh script must execute the native target wait verifier hook during the final refresh sequence",
 );
+assert.equal(
+  packageJson.scripts["native-manual-audit-refresh"],
+  "tsx scripts/refresh-native-manual-audit-evidence.ts",
+  "package.json must expose the full native/manual audit refresh runner as an npm script",
+);
+assert.equal(
+  packageJson.scripts["test:native-manual-audit-refresh"],
+  "tsx scripts/verify-native-manual-audit-refresh.ts",
+  "package.json must keep the native/manual audit refresh verifier as a separate npm script",
+);
 
 let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   refreshScript: REFRESH_SCRIPT,
+  refreshCommand: "npm run native-manual-audit-refresh",
+  verifierCommand: "npm run test:native-manual-audit-refresh",
   nativeTargetWaitVerifier: {
     afterScript: "test:native-target-signal",
     command: "npm run test:native-target-wait",
@@ -157,14 +191,17 @@ let report = {
     "guardrail commands run before final sourceSnapshot rebuild",
     "readiness and apply negative guardrails are excluded from the final rebuild phase",
     "manual plan and native result draft are rebuilt before downstream native/manual reports",
+    "native launch attempt is rebuilt before native unblocker",
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
+    "native case evidence is rebuilt after unblocker and target-signal, then before case-evidence consumers",
     "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
     "native device evidence is rebuilt after case-capture and execution-queue producers",
-    "execution queue is rebuilt before capture-command, queue-preflight, and notes-template consumers",
+    "execution queue is rebuilt before capture-command, queue-preflight, notes-template, candidate-init, readiness, next-actions, result-entry, and handoff consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",
     "local audit is refreshed immediately before completion audit",
     "completion audit is the final command",
+    "package.json exposes separate commands for running and verifying the native/manual audit refresh sequence",
   ],
   completionBoundary: {
     isCompletionEvidence: false,
