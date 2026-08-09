@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T21:34:30.787Z",
+  "generatedAt": "2026-08-09T22:22:12.954Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "006d9081cbfbe05ca2c05e918af8f2216083a3bec0870e645110c0a49cd1ee8c"
+      "sha256": "c5a18e680db385751a871f0dce6e2c8ca237cad79b5d9f1655c4709cf2b09c83"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -68,7 +68,7 @@
     "missingEvidence": 1,
     "missingEvidenceRecoveryInstructionCount": 1,
     "missingRequiredEvidence": 54,
-    "missingRequiredSteps": 46,
+    "missingRequiredSteps": 47,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
@@ -1396,6 +1396,12 @@
           "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
           "required": true,
           "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+        },
+        {
+          "id": "pixelbeads-spongebob-webp",
+          "path": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+          "required": true,
+          "purpose": "Second downloaded real-world Pixelbeads WebP fixture for broader native picker and image normalization validation."
         }
       ],
       "fixtureStagingDetails": [
@@ -1408,12 +1414,22 @@
           "bytes": 290564,
           "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
+        },
+        {
+          "id": "pixelbeads-spongebob-webp",
+          "localPath": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+          "deviceFileName": "pixelbeads-spongebob.webp",
+          "purpose": "Native ImagePicker second downloaded Pixelbeads WebP fixture.",
+          "present": true,
+          "bytes": 171314,
+          "sha256": "580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-spongebob.webp"
         }
       ],
       "missingEvidenceCount": 0,
       "missingEvidenceRecoveryInstructions": [],
       "missingRequiredEvidenceCount": 5,
-      "missingRequiredStepCount": 4,
+      "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 4,
       "completionBlockersCoveredWhenPassed": [
@@ -1428,19 +1444,20 @@
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of picker WebP state",
         "E3: Screenshot and UI hierarchy of success or user-visible failure",
-        "E4: Notes on picker WebP behavior",
+        "E4: Notes on cute-cat and SpongeBob picker WebP behavior",
         "E5: Tester notes on responsiveness"
       ],
       "requiredStepChecklist": [
         "S1: Run the Expo app on a native simulator or real device.",
-        "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
-        "S4: Open the imported pattern detail if recognition succeeds."
+        "S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
+        "S5: Open the imported pattern detail if recognition succeeds."
       ],
       "expectedResultChecklist": [
-        "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
-        "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
-        "R3: No silent hang occurs during native image normalization."
+        "R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "R3: No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",
@@ -3831,11 +3848,11 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2187,
+    "lineCount": 2198,
     "caseCount": 8,
     "missingEvidence": 1,
     "missingRequiredEvidence": 54,
-    "missingRequiredSteps": 46,
+    "missingRequiredSteps": 47,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
@@ -3878,7 +3895,7 @@
       "native-zoom-gesture": 6,
       "human-visual-review": 6
     },
-    "sha256": "6bb10b2b74a73373107e0a788e51f9e2ee1d5a51681b3b28dbfa149f402a0217",
+    "sha256": "0545bcf1df7b417b221a711bc1896c0f1928d2989503ec2517124cf80247a842",
     "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. Initialize docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init, then complete that candidate with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
@@ -4127,7 +4144,8 @@
       "title": "Native import of downloaded Pixelbeads WebP",
       "category": "native-pattern-import",
       "fixtures": [
-        "pixelbeads-cute-cat-webp"
+        "pixelbeads-cute-cat-webp",
+        "pixelbeads-spongebob-webp"
       ],
       "fixtureDetails": [
         {
@@ -4135,6 +4153,12 @@
           "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
           "required": true,
           "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+        },
+        {
+          "id": "pixelbeads-spongebob-webp",
+          "path": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+          "required": true,
+          "purpose": "Second downloaded real-world Pixelbeads WebP fixture for broader native picker and image normalization validation."
         }
       ],
       "fixtureStagingDetails": [
@@ -4147,6 +4171,16 @@
           "bytes": 290564,
           "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
           "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
+        },
+        {
+          "id": "pixelbeads-spongebob-webp",
+          "localPath": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+          "deviceFileName": "pixelbeads-spongebob.webp",
+          "purpose": "Native ImagePicker second downloaded Pixelbeads WebP fixture.",
+          "present": true,
+          "bytes": 171314,
+          "sha256": "580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-spongebob.webp"
         }
       ],
       "codePaths": [
@@ -4157,33 +4191,35 @@
       ],
       "steps": [
         "Run the Expo app on a native simulator or real device.",
-        "Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
+        "Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
         "Open the imported pattern detail if recognition succeeds."
       ],
       "expectedResults": [
-        "The picker path either imports successfully or produces a documented, user-visible failure.",
-        "If imported, recognition completes and the detail view shows the recognition method or note.",
-        "No silent hang occurs during native image normalization."
+        "Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "requiredEvidenceCount": 5,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of picker WebP state",
         "E3: Screenshot and UI hierarchy of success or user-visible failure",
-        "E4: Notes on picker WebP behavior",
+        "E4: Notes on cute-cat and SpongeBob picker WebP behavior",
         "E5: Tester notes on responsiveness"
       ],
       "requiredStepChecklist": [
         "S1: Run the Expo app on a native simulator or real device.",
-        "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
-        "S4: Open the imported pattern detail if recognition succeeds."
+        "S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
+        "S5: Open the imported pattern detail if recognition succeeds."
       ],
       "expectedResultChecklist": [
-        "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
-        "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
-        "R3: No silent hang occurs during native image normalization."
+        "R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "R3: No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",
@@ -4196,7 +4232,7 @@
       "missingEvidenceCount": 0,
       "missingEvidenceRecoveryInstructions": [],
       "missingRequiredEvidenceCount": 5,
-      "missingRequiredStepCount": 4,
+      "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 4,
       "completionBlockersCoveredWhenPassed": [

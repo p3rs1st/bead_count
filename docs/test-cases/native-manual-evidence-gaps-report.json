@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:17:21.630Z",
+  "generatedAt": "2026-08-09T22:39:30.704Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -23,27 +23,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "77afe749a66838dc1c41487eab8d7d625d8dcbb8082af06a5022374d3859af66"
+      "sha256": "03c473018e0c1d649c3839a5407be5dbfebc2ac6a85e88eb7721d64177916786"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "006d9081cbfbe05ca2c05e918af8f2216083a3bec0870e645110c0a49cd1ee8c"
+      "sha256": "c5a18e680db385751a871f0dce6e2c8ca237cad79b5d9f1655c4709cf2b09c83"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "90de635f3a0ae831b697b6c3f63e5b95f4430742a0e5a5060c7f1881d2834f57"
+      "sha256": "374d33cbef16077441d283130a1d7ba707644a84fb4d723e9fe9a08c067f010d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "c70eed7226396cdc9f680038115aa88fecce351a185c1e6a41b28c6d92faf379"
+      "sha256": "5818b3482284d36fd820b5a0b0e0cf6c92e79c46c07245e2a42f16379952309b"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "cc6d4e16968b406635d2f72653512a12ea32299506df1d804701a4190eedc043"
+      "sha256": "2181861d4a98c1c44b66ad407f0fcd5be38e0244f99d3d113dad3b1ea2fae9c3"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -90,7 +90,7 @@
     "presentEvidence": 277,
     "missingEvidence": 1,
     "missingRequiredEvidence": 54,
-    "missingRequiredSteps": 46,
+    "missingRequiredSteps": 47,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "staleAppSourceFingerprintEvidence": 38,
@@ -580,7 +580,7 @@
           "status": "needs_manual_observation"
         },
         {
-          "checklistItem": "E4: Notes on picker WebP behavior",
+          "checklistItem": "E4: Notes on cute-cat and SpongeBob picker WebP behavior",
           "status": "needs_manual_observation"
         },
         {
@@ -594,29 +594,33 @@
           "status": "needs_manual_observation"
         },
         {
-          "checklistItem": "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
+          "checklistItem": "S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
           "status": "needs_manual_observation"
         },
         {
-          "checklistItem": "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
+          "checklistItem": "S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
           "status": "needs_manual_observation"
         },
         {
-          "checklistItem": "S4: Open the imported pattern detail if recognition succeeds.",
+          "checklistItem": "S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S5: Open the imported pattern detail if recognition succeeds.",
           "status": "needs_manual_observation"
         }
       ],
       "missingExpectedResults": [
         {
-          "checklistItem": "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
+          "checklistItem": "R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
           "status": "needs_manual_observation"
         },
         {
-          "checklistItem": "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
+          "checklistItem": "R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
           "status": "needs_manual_observation"
         },
         {
-          "checklistItem": "R3: No silent hang occurs during native image normalization.",
+          "checklistItem": "R3: No silent hang occurs during native image normalization for either downloaded WebP fixture.",
           "status": "needs_manual_observation"
         }
       ],

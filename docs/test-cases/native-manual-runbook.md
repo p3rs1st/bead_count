@@ -103,7 +103,7 @@ This collector records adb, device, package, foreground, screenshot, UI hierarch
 npm run test:native-fixture-staging
 ```
 
-When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-deltas.xlsx`, `web-missing-amount-deltas.xlsx`, `web-empty-deltas.xlsx`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, `web-dirty-backup.zip`, `web-invalid-backup.zip`, `web-corrupt-manifest-backup.zip`, `web-missing-manifest-backup.zip`, and `web-incompatible-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
+When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `pixelbeads-spongebob.webp`, `web-import-deltas.xlsx`, `web-missing-amount-deltas.xlsx`, `web-empty-deltas.xlsx`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, `web-dirty-backup.zip`, `web-invalid-backup.zip`, `web-corrupt-manifest-backup.zip`, `web-missing-manifest-backup.zip`, and `web-incompatible-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
 
 7. Regenerate the pending result-entry draft:
 
@@ -309,7 +309,9 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 - Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `导入拼豆图纸并自动识别数量`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`.
 - Import `docs/test-cases/patterns/pixelbeads-cute-cat.webp` through the native image picker.
-- Record whether the picker accepts WebP directly or returns a normalized asset.
+- Record whether the picker accepts the cute-cat WebP directly or returns a normalized asset.
+- Repeat the native picker import with `docs/test-cases/patterns/pixelbeads-spongebob.webp`.
+- Record whether the picker accepts the SpongeBob WebP directly or returns a normalized asset.
 - Suggested capture commands: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence` and `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`.
 - Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for both picker and result states.
 - Capture success or the user-visible failure state; a silent hang is a failure.

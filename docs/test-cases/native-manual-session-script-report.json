@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T22:17:23.016Z",
+  "generatedAt": "2026-08-09T22:39:32.092Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "1548c1bfdbc40f332ea3f369d42aea5aaa0bbe811f726776a6b13a9237f7e5e1"
+      "sha256": "3fccfc588336062541562310ea9d910155b48783060c83c263c1146e8a17bd4f"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "77afe749a66838dc1c41487eab8d7d625d8dcbb8082af06a5022374d3859af66"
+      "sha256": "03c473018e0c1d649c3839a5407be5dbfebc2ac6a85e88eb7721d64177916786"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0346f74512bd7fcfd837ad1f9e35c6e9bb68cc5c3f68b74dd450a4bd01d99cbc"
+      "sha256": "836c6d21cbdd6a43f6fa15a997e419dc5537bcae8c7584138738952fab8cfb37"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "0e9b2253312151842564056a9a8c28283fdc9ca9096ef961b202fd712e9941a9"
+      "sha256": "bca95f7df9be4cf91954dccb097155d9297930994199be1aacedebb9464f9ea8"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "6f23805389966cb977b3407cb4b2fa11fb43aff1ff8aba8b1739f585d07ede4a"
+      "sha256": "2518b0916a373d905bc7cd13a896dc1bff18af4ea436f0d1658c65fc7d879ef8"
     }
   ],
   "passed": true,
@@ -73,7 +73,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "a1f82a29cc8e7465b6caaa57bc7316e133560b3ffe550cf1c79e0567ae669004",
+    "sha256": "1ab0ef3a06b5947006de3eca44b38ed31c405c0e018744c2efe063511b23b0c8",
     "lineCount": 637,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -307,7 +307,7 @@
     "blockedResultEntryCaseCount": 8,
     "requiredFieldCount": 12,
     "requiredEvidencePromptCount": 54,
-    "requiredStepPromptCount": 46,
+    "requiredStepPromptCount": 47,
     "expectedResultPromptCount": 38,
     "requiredOutcomeNoteCount": 44,
     "completionBlockerReferenceCount": 47,
@@ -672,7 +672,7 @@
     "Result-entry blocked cases: 8",
     "Result-entry required fields to update: 12",
     "Result-entry required evidence prompts: 54",
-    "Result-entry required step prompts: 46",
+    "Result-entry required step prompts: 47",
     "Result-entry expected result prompts: 38",
     "Result-entry required outcome notes: 44",
     "Result-entry evidence paths to list: 278",

@@ -333,7 +333,7 @@ print_plan() {
   echo "Result-entry blocked cases: 8"
   echo "Result-entry required fields to update: 12"
   echo "Result-entry required evidence prompts: 54"
-  echo "Result-entry required step prompts: 46"
+  echo "Result-entry required step prompts: 47"
   echo "Result-entry expected result prompts: 38"
   echo "Result-entry required outcome notes: 44"
   echo "Result-entry evidence paths to list: 278"

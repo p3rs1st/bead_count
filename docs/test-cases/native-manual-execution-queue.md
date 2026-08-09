@@ -6,7 +6,7 @@ Status: missing_native_manual_evidence
 Required cases: 8
 Missing evidence files: 1
 Missing E prompts: 54
-Missing S prompts: 46
+Missing S prompts: 47
 Missing R prompts: 38
 Missing Q prompts: 44
 Capture commands: 31
@@ -79,12 +79,14 @@ Acceptable new native target signals:
    - Category: native-pattern-import
    - Fixtures:
      - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
+     - pixelbeads-spongebob-webp: docs/test-cases/patterns/pixelbeads-spongebob.webp (Second downloaded real-world Pixelbeads WebP fixture for broader native picker and image normalization validation.)
    - Device fixture targets:
      - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
+     - pixelbeads-spongebob-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-spongebob.webp (171314 bytes, sha256 580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa)
    - Missing evidence: 0
    - Missing evidence recovery: none
    - Missing E prompts: 5
-   - Missing S prompts: 4
+   - Missing S prompts: 5
    - Missing R prompts: 3
    - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
@@ -111,17 +113,18 @@ Acceptable new native target signals:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of picker WebP state
      - E3: Screenshot and UI hierarchy of success or user-visible failure
-     - E4: Notes on picker WebP behavior
+     - E4: Notes on cute-cat and SpongeBob picker WebP behavior
      - E5: Tester notes on responsiveness
    - Steps to execute:
      - S1: Run the Expo app on a native simulator or real device.
-     - S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.
-     - S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
-     - S4: Open the imported pattern detail if recognition succeeds.
+     - S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.
+     - S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.
+     - S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.
+     - S5: Open the imported pattern detail if recognition succeeds.
    - Expected results:
-     - R1: The picker path either imports successfully or produces a documented, user-visible failure.
-     - R2: If imported, recognition completes and the detail view shows the recognition method or note.
-     - R3: No silent hang occurs during native image normalization.
+     - R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.
+     - R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.
+     - R3: No silent hang occurs during native image normalization for either downloaded WebP fixture.
    - Outcome notes to fill:
      - Describe the native picker WebP behavior.
      - Record the user-visible success or failure state.
@@ -627,6 +630,11 @@ Fixtures ready on device: no
   - Device: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp
   - Bytes: 290564
   - SHA-256: c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6
+- pixelbeads-spongebob-webp
+  - Local: docs/test-cases/patterns/pixelbeads-spongebob.webp
+  - Device: /sdcard/Download/bead-count-test-fixtures/pixelbeads-spongebob.webp
+  - Bytes: 171314
+  - SHA-256: 580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa
 
 ### native-excel-import
 
@@ -1674,11 +1682,13 @@ CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-c
 
 Title: Native import of downloaded Pixelbeads WebP
 Category: native-pattern-import
-Fixtures: pixelbeads-cute-cat-webp
+Fixtures: pixelbeads-cute-cat-webp, pixelbeads-spongebob-webp
 Fixture files:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
+- pixelbeads-spongebob-webp: docs/test-cases/patterns/pixelbeads-spongebob.webp (Second downloaded real-world Pixelbeads WebP fixture for broader native picker and image normalization validation.)
 Fixture staging targets:
 - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
+- pixelbeads-spongebob-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-spongebob.webp (171314 bytes, sha256 580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa)
 Missing evidence: 0
 Missing evidence recovery: none
 Capture manifest ready: 0/2
@@ -1702,20 +1712,21 @@ Code paths:
 
 Execution steps:
 - S1: Run the Expo app on a native simulator or real device.
-- S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.
-- S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
-- S4: Open the imported pattern detail if recognition succeeds.
+- S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.
+- S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.
+- S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.
+- S5: Open the imported pattern detail if recognition succeeds.
 
 Expected results:
-- R1: The picker path either imports successfully or produces a documented, user-visible failure.
-- R2: If imported, recognition completes and the detail view shows the recognition method or note.
-- R3: No silent hang occurs during native image normalization.
+- R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.
+- R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.
+- R3: No silent hang occurs during native image normalization for either downloaded WebP fixture.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
 - E2: Screenshot and UI hierarchy of picker WebP state
 - E3: Screenshot and UI hierarchy of success or user-visible failure
-- E4: Notes on picker WebP behavior
+- E4: Notes on cute-cat and SpongeBob picker WebP behavior
 - E5: Tester notes on responsiveness
 
 Required outcome notes:

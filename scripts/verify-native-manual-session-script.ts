@@ -1473,10 +1473,10 @@ assert(
       "Completed-candidate initialization: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
     ) &&
     dryRun.stdout.includes("Completed-candidate initialization report: docs/test-cases/native-manual-result-candidate-init-report.json") &&
-    dryRun.stdout.includes("Result-entry required evidence prompts: 54") &&
-    dryRun.stdout.includes("Result-entry required step prompts: 46") &&
-    dryRun.stdout.includes("Result-entry expected result prompts: 38") &&
-    dryRun.stdout.includes("Result-entry required outcome notes: 44") &&
+    dryRun.stdout.includes(`Result-entry required evidence prompts: ${resultEntrySummary.requiredEvidencePromptCount}`) &&
+    dryRun.stdout.includes(`Result-entry required step prompts: ${resultEntrySummary.requiredStepPromptCount}`) &&
+    dryRun.stdout.includes(`Result-entry expected result prompts: ${resultEntrySummary.expectedResultPromptCount}`) &&
+    dryRun.stdout.includes(`Result-entry required outcome notes: ${resultEntrySummary.requiredOutcomeNoteCount}`) &&
     dryRun.stdout.includes(`Result-entry missing capture artifacts: ${resultEntrySummary.captureManifestMissingArtifactCount}`) &&
     dryRun.stdout.includes(`Result-entry invalid capture artifacts: ${resultEntrySummary.captureManifestInvalidArtifactCount}`) &&
     dryRun.stdout.includes("Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture") &&

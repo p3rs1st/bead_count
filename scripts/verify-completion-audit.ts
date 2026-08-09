@@ -2676,6 +2676,7 @@ const expectedNativeDeviceCaseIds = [
 const expectedManualNativeFixtureIds = [
   "generated-grid-pattern",
   "pixelbeads-cute-cat-webp",
+  "pixelbeads-spongebob-webp",
   "web-import-deltas",
   "web-missing-amount-deltas",
   "web-empty-deltas",
@@ -2723,7 +2724,7 @@ const expectedNativeManualRunbookCaseCoverage = {
       "测试所有 UI",
       "测试用例尽可能覆盖",
     ],
-    fixtureCount: 1,
+    fixtureCount: 2,
     requiredEvidenceCount: 5,
     runbookOccurrences: 10,
   },
@@ -2889,7 +2890,7 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     presentEvidenceCount: 21,
     missingEvidenceCount: 0,
     missingRequiredEvidenceCount: 5,
-    missingRequiredStepCount: 4,
+    missingRequiredStepCount: 5,
     missingExpectedResultCount: 3,
     missingRequiredOutcomeNoteCount: 4,
     captureCommandCount: 2,
@@ -15489,10 +15490,18 @@ assert(
     nativeManualSessionScript.includes(
       `Capture device-evidence ready check: ${nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck}`,
     ) &&
-    nativeManualSessionScript.includes("Result-entry required evidence prompts: 54") &&
-    nativeManualSessionScript.includes("Result-entry required step prompts: 46") &&
-    nativeManualSessionScript.includes("Result-entry expected result prompts: 38") &&
-    nativeManualSessionScript.includes("Result-entry required outcome notes: 44") &&
+    nativeManualSessionScript.includes(
+      `Result-entry required evidence prompts: ${nativeManualSessionScriptReport.resultEntrySummary.requiredEvidencePromptCount}`,
+    ) &&
+    nativeManualSessionScript.includes(
+      `Result-entry required step prompts: ${nativeManualSessionScriptReport.resultEntrySummary.requiredStepPromptCount}`,
+    ) &&
+    nativeManualSessionScript.includes(
+      `Result-entry expected result prompts: ${nativeManualSessionScriptReport.resultEntrySummary.expectedResultPromptCount}`,
+    ) &&
+    nativeManualSessionScript.includes(
+      `Result-entry required outcome notes: ${nativeManualSessionScriptReport.resultEntrySummary.requiredOutcomeNoteCount}`,
+    ) &&
     nativeManualSessionScript.includes(
       `Result-entry ready capture commands: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestReadyCommandCount}`,
     ) &&
@@ -15529,7 +15538,9 @@ assert(
       line.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json"),
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.some((line) =>
-      line.includes("Result-entry required evidence prompts: 54"),
+      line.includes(
+        `Result-entry required evidence prompts: ${nativeManualSessionScriptReport.resultEntrySummary.requiredEvidencePromptCount}`,
+      ),
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.some((line) =>
       line.includes(
@@ -15581,10 +15592,18 @@ assert(
     nativeManualSessionScriptReport.planSummaryLines.includes(
       "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     ) &&
-    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required evidence prompts: 54") &&
-    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required step prompts: 46") &&
-    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry expected result prompts: 38") &&
-    nativeManualSessionScriptReport.planSummaryLines.includes("Result-entry required outcome notes: 44") &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Result-entry required evidence prompts: ${nativeManualSessionScriptReport.resultEntrySummary.requiredEvidencePromptCount}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Result-entry required step prompts: ${nativeManualSessionScriptReport.resultEntrySummary.requiredStepPromptCount}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Result-entry expected result prompts: ${nativeManualSessionScriptReport.resultEntrySummary.expectedResultPromptCount}`,
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Result-entry required outcome notes: ${nativeManualSessionScriptReport.resultEntrySummary.requiredOutcomeNoteCount}`,
+    ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Result-entry ready capture commands: ${nativeManualSessionScriptReport.resultEntrySummary.captureManifestReadyCommandCount}`,
     ) &&

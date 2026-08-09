@@ -22,6 +22,12 @@
       "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
     },
     {
+      "id": "pixelbeads-spongebob-webp",
+      "path": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+      "required": true,
+      "purpose": "Second downloaded real-world Pixelbeads WebP fixture for broader native picker and image normalization validation."
+    },
+    {
       "id": "web-import-deltas",
       "path": "docs/test-cases/ui/web-import-deltas.xlsx",
       "required": true,
@@ -130,7 +136,7 @@
       "category": "native-pattern-import",
       "title": "Native import of downloaded Pixelbeads WebP",
       "required": true,
-      "fixtures": ["pixelbeads-cute-cat-webp"],
+      "fixtures": ["pixelbeads-cute-cat-webp", "pixelbeads-spongebob-webp"],
       "codePaths": [
         "App.tsx:onImportPattern",
         "src/lib/patternRecognition.ts:recognizePatternImage",
@@ -139,20 +145,21 @@
       ],
       "steps": [
         "Run the Expo app on a native simulator or real device.",
-        "Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
+        "Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
         "Open the imported pattern detail if recognition succeeds."
       ],
       "expectedResults": [
-        "The picker path either imports successfully or produces a documented, user-visible failure.",
-        "If imported, recognition completes and the detail view shows the recognition method or note.",
-        "No silent hang occurs during native image normalization."
+        "Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "requiredEvidence": [
         "Device or simulator platform and OS version",
         "Screenshot and UI hierarchy of picker WebP state",
         "Screenshot and UI hierarchy of success or user-visible failure",
-        "Notes on picker WebP behavior",
+        "Notes on cute-cat and SpongeBob picker WebP behavior",
         "Tester notes on responsiveness"
       ]
     },

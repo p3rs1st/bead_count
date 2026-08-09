@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:11:41.528Z",
+  "generatedAt": "2026-08-09T22:23:12.864Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7295cc4375c1ec03e2251b16b97dbaef4c041b654fae85a23315b57bd3f30bfb"
+      "sha256": "35503e68622c8989354f2983c815623089d76b54f903de3611244e3cb773427f"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,15 +23,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "7edd98a71cad929fc8cd101456c43f801420d93268f6f53156eeb5c1fbf9cc31"
+      "sha256": "683c18f7375bb99f4dac1e0d1d23e40bcfedce36904d823c430afa7420021b84"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "006d9081cbfbe05ca2c05e918af8f2216083a3bec0870e645110c0a49cd1ee8c"
+      "sha256": "c5a18e680db385751a871f0dce6e2c8ca237cad79b5d9f1655c4709cf2b09c83"
     }
   ],
   "passed": true,
@@ -61,7 +61,7 @@
     "manualCompletionAchieved": false
   },
   "caseCount": 8,
-  "fixtureCount": 14,
+  "fixtureCount": 15,
   "categories": [
     "manual-visual-review",
     "native-backup",
@@ -98,7 +98,7 @@
         "测试所有 UI",
         "测试用例尽可能覆盖"
       ],
-      "fixtureCount": 1,
+      "fixtureCount": 2,
       "requiredEvidenceCount": 5,
       "runbookOccurrences": 10
     },
@@ -225,6 +225,7 @@
     "fixturePaths": [
       "docs/test-cases/patterns/generated-grid-pattern.jpg",
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "docs/test-cases/patterns/pixelbeads-spongebob.webp",
       "docs/test-cases/ui/web-import-deltas.xlsx",
       "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
       "docs/test-cases/ui/web-empty-deltas.xlsx",
@@ -445,7 +446,7 @@
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of picker WebP state",
         "E3: Screenshot and UI hierarchy of success or user-visible failure",
-        "E4: Notes on picker WebP behavior",
+        "E4: Notes on cute-cat and SpongeBob picker WebP behavior",
         "E5: Tester notes on responsiveness"
       ],
       "native-excel-import": [
@@ -515,9 +516,10 @@
       ],
       "native-pattern-downloaded-webp": [
         "S1: Run the Expo app on a native simulator or real device.",
-        "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
-        "S4: Open the imported pattern detail if recognition succeeds."
+        "S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
+        "S5: Open the imported pattern detail if recognition succeeds."
       ],
       "native-excel-import": [
         "S1: Run the Expo app on a native simulator or real device.",
@@ -578,9 +580,9 @@
         "R4: Recognized counts include F2=40, B2=30, and C5=15."
       ],
       "native-pattern-downloaded-webp": [
-        "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
-        "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
-        "R3: No silent hang occurs during native image normalization."
+        "R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "R3: No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "native-excel-import": [
         "R1: A visible busy label appears while selecting or parsing Excel.",

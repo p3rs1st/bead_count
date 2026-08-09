@@ -92,6 +92,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 const EXPECTED_MANUAL_FIXTURE_IDS = [
   "generated-grid-pattern",
   "pixelbeads-cute-cat-webp",
+  "pixelbeads-spongebob-webp",
   "web-import-deltas",
   "web-missing-amount-deltas",
   "web-empty-deltas",

@@ -124,19 +124,20 @@
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of picker WebP state",
         "E3: Screenshot and UI hierarchy of success or user-visible failure",
-        "E4: Notes on picker WebP behavior",
+        "E4: Notes on cute-cat and SpongeBob picker WebP behavior",
         "E5: Tester notes on responsiveness"
       ],
       "requiredStepChecklist": [
         "S1: Run the Expo app on a native simulator or real device.",
-        "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
-        "S4: Open the imported pattern detail if recognition succeeds."
+        "S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
+        "S5: Open the imported pattern detail if recognition succeeds."
       ],
       "expectedResultChecklist": [
-        "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
-        "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
-        "R3: No silent hang occurs during native image normalization."
+        "R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "R3: No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",

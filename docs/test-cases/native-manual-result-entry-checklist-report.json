@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:17:22.512Z",
+  "generatedAt": "2026-08-09T22:39:31.585Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -35,31 +35,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "77afe749a66838dc1c41487eab8d7d625d8dcbb8082af06a5022374d3859af66"
+      "sha256": "03c473018e0c1d649c3839a5407be5dbfebc2ac6a85e88eb7721d64177916786"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "31f7a0f6b514223e25867b4b762272b31a890c4d6519d4bcddff8542360d2349"
+      "sha256": "ac313776dfc28a55e7f745b8418492b917017e64e12e42f9d2beda724cf0fb0d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0346f74512bd7fcfd837ad1f9e35c6e9bb68cc5c3f68b74dd450a4bd01d99cbc"
+      "sha256": "836c6d21cbdd6a43f6fa15a997e419dc5537bcae8c7584138738952fab8cfb37"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "6bb10b2b74a73373107e0a788e51f9e2ee1d5a51681b3b28dbfa149f402a0217"
+      "sha256": "0545bcf1df7b417b221a711bc1896c0f1928d2989503ec2517124cf80247a842"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "8c72681d1f6a7c941ef07ffdf4474b6ce6967062e70018e35ad2c7d9aefff4aa"
+      "sha256": "503d6c5e71155ba6570b5359272134b4e8d6a2f9102b4eb4da622df5e701f30b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "9ce16a4ed98675aba269d5b4cb787da7b8539d218bbde9a4ea9a7da59eadfd2a"
+      "sha256": "61ad314f5b46318beb2e0acd31c99c9d41c144ed09ba3acd2f1e5ac4729baf81"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9f16744dc7f1d93a8e51c6ba060fa54a21f4b7ad5337f4ed39e39647dc95cf5a"
+      "sha256": "7e6ade082f2583f17d7f62bf3171675825f283bee448451d383fb191bfd14e07"
     }
   ],
   "passed": true,
@@ -135,7 +135,7 @@
     "blockedResultEntryCaseCount": 8,
     "requiredFieldCount": 12,
     "requiredEvidencePromptCount": 54,
-    "requiredStepPromptCount": 46,
+    "requiredStepPromptCount": 47,
     "expectedResultPromptCount": 38,
     "requiredOutcomeNoteCount": 44,
     "completionBlockerReferenceCount": 47,
@@ -911,7 +911,7 @@
       "missingEvidenceCount": 0,
       "missingEvidenceRecoveryInstructions": [],
       "missingRequiredEvidenceCount": 5,
-      "missingRequiredStepCount": 4,
+      "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
       "missingRequiredOutcomeNoteCount": 4,
       "captureCommandCount": 2,
@@ -958,19 +958,20 @@
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of picker WebP state",
         "E3: Screenshot and UI hierarchy of success or user-visible failure",
-        "E4: Notes on picker WebP behavior",
+        "E4: Notes on cute-cat and SpongeBob picker WebP behavior",
         "E5: Tester notes on responsiveness"
       ],
       "requiredStepChecklist": [
         "S1: Run the Expo app on a native simulator or real device.",
-        "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
-        "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
-        "S4: Open the imported pattern detail if recognition succeeds."
+        "S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.",
+        "S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.",
+        "S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.",
+        "S5: Open the imported pattern detail if recognition succeeds."
       ],
       "expectedResultChecklist": [
-        "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
-        "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
-        "R3: No silent hang occurs during native image normalization."
+        "R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.",
+        "R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.",
+        "R3: No silent hang occurs during native image normalization for either downloaded WebP fixture."
       ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",

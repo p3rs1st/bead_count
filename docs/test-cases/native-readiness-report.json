@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:17:40.753Z",
+  "generatedAt": "2026-08-09T22:39:49.781Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "77afe749a66838dc1c41487eab8d7d625d8dcbb8082af06a5022374d3859af66"
+      "sha256": "03c473018e0c1d649c3839a5407be5dbfebc2ac6a85e88eb7721d64177916786"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "ed719a91bbfd71c35c23f78a43e82ed6bfdd0c636e699d7ee85c8331508f7a70"
+      "sha256": "3b9afe76cd826078c92ec99e5f92a3bfdb37a8175658c31e7fe7e749dc250717"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "31f7a0f6b514223e25867b4b762272b31a890c4d6519d4bcddff8542360d2349"
+      "sha256": "ac313776dfc28a55e7f745b8418492b917017e64e12e42f9d2beda724cf0fb0d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0346f74512bd7fcfd837ad1f9e35c6e9bb68cc5c3f68b74dd450a4bd01d99cbc"
+      "sha256": "836c6d21cbdd6a43f6fa15a997e419dc5537bcae8c7584138738952fab8cfb37"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "7964895492c9a23727bda4e37bb43aad089925809e1892206408a66be4023ee6"
+      "sha256": "7a12162f9a3f2948868a78816d44e5cc2b208614fdc9edc5445888e7542105c1"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "6f23805389966cb977b3407cb4b2fa11fb43aff1ff8aba8b1739f585d07ede4a"
+      "sha256": "2518b0916a373d905bc7cd13a896dc1bff18af4ea436f0d1658c65fc7d879ef8"
     }
   ],
   "automatedNativeReady": false,
@@ -497,6 +497,12 @@
       "present": true
     },
     {
+      "id": "pixelbeads-spongebob-webp",
+      "path": "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+      "required": true,
+      "present": true
+    },
+    {
       "id": "web-import-deltas",
       "path": "docs/test-cases/ui/web-import-deltas.xlsx",
       "required": true,
@@ -602,7 +608,7 @@
     "manualCompletionAchieved": false,
     "missingEvidence": 1,
     "missingRequiredEvidence": 54,
-    "missingRequiredSteps": 46,
+    "missingRequiredSteps": 47,
     "missingExpectedResults": 38,
     "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,

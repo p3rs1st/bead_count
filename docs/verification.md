@@ -11,7 +11,7 @@ Updated: 2026-07-29
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
 | Convenient common workflows | `tests/web-ui.spec.ts` verifies query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment from the inventory panel, data overview, and active account card, MARD/COCO paired suggestions, batch palette fill/reset, account summaries, inline account rename labels, delete impact summaries, and visible busy/completion feedback; `scripts/verify-interactive-accessibility.ts` verifies interactive controls expose stable labels, roles, input states, and progress semantics. Native picker, share-sheet, gesture, and runtime usability still need device or simulator observation before app-level convenience is fully verified. | Covered by web UI + interaction/accessibility tests; native/manual usability pending |
-| Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus a downloaded Pixelbeads WebP fixture and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
+| Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus two downloaded Pixelbeads WebP fixtures and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates two-color, extended-prefix, and five-color legend fixtures plus a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins for supported single-letter MARD prefixes plus the palette-backed ZG series. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid, a non-29px rectangular-cell grid, and a single-color grid; it verifies `grid-color-count` returns all detected cell counts, including one-cell rare colors. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
@@ -26,7 +26,7 @@ Updated: 2026-07-29
 | Test all functions | Core, Web UI, native-contract, and manual-plan reports cover all function groups, but native picker, document picker, share sheet, gesture, and runtime responsiveness still need execution. | Partial until native/manual pass |
 | Test all UI | Desktop/mobile Web screenshots, layout audits, visual review, and Web visual review are saved; native screens and touch gesture review still need device evidence. | Partial until native/manual pass |
 | Maximize test coverage | Generated fixtures, downloaded pattern fixture, local audit, manual/native plan, negative-result validation, and completion audit are saved; coverage remains incomplete while native/manual cases are blocked. | Broad local coverage; native/manual coverage pending |
-| Use downloaded pattern test cases | `docs/test-cases/patterns/pixelbeads-cute-cat.webp` is a downloaded Pixelbeads WebP fixture; `pixelbeads-cute-cat.json` stores the source page, source image, expected source summary, and expected counts; `tests/web-ui.spec.ts` imports it through the Web picker. | Covered by saved fixture + web UI test; native picker device test pending |
+| Use downloaded pattern test cases | `docs/test-cases/patterns/pixelbeads-cute-cat.webp` and `docs/test-cases/patterns/pixelbeads-spongebob.webp` are downloaded Pixelbeads WebP fixtures; their JSON metadata stores source pages, source images, expected source summaries, and expected counts; `tests/web-ui.spec.ts` imports both through the Web picker. | Covered by saved fixtures + web UI test; native picker device test pending |
 
 ## Automated Core Test
 
@@ -278,7 +278,7 @@ Generated cases in `scripts/verify-core.ts`:
 10. Web UI real-pattern-import test:
    - Starts from an empty default account.
    - Opens the browser file picker from the Patterns tab.
-   - Imports the downloaded Pixelbeads WebP fixture `docs/test-cases/patterns/pixelbeads-cute-cat.webp`.
+   - Imports the downloaded Pixelbeads WebP fixtures `docs/test-cases/patterns/pixelbeads-cute-cat.webp` and `docs/test-cases/patterns/pixelbeads-spongebob.webp`.
    - Verifies the browser image conversion path feeds the WebP content into recognition.
    - Verifies the imported pattern reaches grid-color recognition, records the actual recognized color count, and checks it does not exceed the source page's 15 listed colors.
    - Opens pattern detail and verifies the fallback grid-color recognition note plus H7 recognized count.
@@ -444,7 +444,7 @@ Generated cases in `scripts/verify-core.ts`:
 
 28. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
-   - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
+   - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixtures.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
    - Records required fixtures, code paths, execution steps, expected results, and evidence fields.
    - Provides a device execution runbook in `docs/test-cases/native-manual-runbook.md` with adb preflight, evidence naming, case-by-case capture expectations, result-filling rules, and final verification commands.
@@ -504,7 +504,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the QA tooling report before relying on external test-tool availability claims.
    - Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.
    - Records 9 remaining blocker groups while native/manual execution is unavailable: 5 app feature/UX/runtime blockers and 4 testing-coverage blockers derived from those missing native/manual cases.
-   - Exposes a top-level native manual blocker summary with 8 required cases, 1 missing evidence entry, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, 0 missing capture artifacts, 31 invalid capture artifacts, and 38 stale app-source fingerprint evidence files that cannot count toward completion.
+   - Exposes a top-level native manual blocker summary with 8 required cases, 1 missing evidence entry, including 54 required evidence items, 47 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, 0 missing capture artifacts, 31 invalid capture artifacts, and 38 stale app-source fingerprint evidence files that cannot count toward completion.
    - Exposes a 7-item exit-criteria unblock plan that maps each blocked completion gate to its next gate, command, evidence artifact, prerequisite criteria, native/manual dependency, and closure-phase link.
    - Exposes a deliverable-to-exit-criteria coverage matrix that maps each concrete deliverable to the blocked completion gates still preventing final completion.
    - Exposes a prompt-to-exit-criteria coverage matrix that maps each explicit objective phrase to the blocked completion gates still preventing final completion.
@@ -517,7 +517,7 @@ These items still need a device, simulator, or direct manual run before final co
 
 The executable plan is saved in `docs/test-cases/manual-native-plan.json`. The execution checklist for a real device or stable simulator is saved in `docs/test-cases/native-manual-runbook.md`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted live result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because the available Android emulator evidence still does not allow reliable native interaction. Do not edit that live result file directly after device execution. Instead, initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, fill that completed-candidate file with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, observations, and passed status for each completed case, then run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` followed by `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`. The initializer refuses to overwrite files, symlinks, or directories, the readiness helper checks the candidate before live writes, and the apply helper verifies the candidate with `npm run test:manual-plan` before replacing the live result file while rejecting the template, generated draft, candidate skeleton, live result file, symlink or directory candidates, and candidate-init/apply/queue/readiness reports as direct sources. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
-Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. The readiness report now mirrors the native/manual execution queue and records 8 required cases, 1 missing evidence entry, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, 0 missing capture artifacts, and 31 invalid capture artifacts. It also records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands, while confirming `docs/test-cases/manual-native-results.completed-candidate.json` is absent and default candidate initialization is blocked until capture artifacts and canonical notes exist. Re-run `npm run test:native-readiness` before starting native/manual execution.
+Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. The readiness report now mirrors the native/manual execution queue and records 8 required cases, 1 missing evidence entry, including 54 required evidence items, 47 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, 0 missing capture artifacts, and 31 invalid capture artifacts. It also records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands, while confirming `docs/test-cases/manual-native-results.completed-candidate.json` is absent and default candidate initialization is blocked until capture artifacts and canonical notes exist. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
 Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`, with a generated gate summary in `docs/test-cases/native-target-gate.md`. The fast target-signal check is saved in `docs/test-cases/native-target-signal-report.json`; it only reads adb and KVM/emulator acceleration state, does not install or launch the app, and should be rerun when a device or KVM-capable host becomes available. Current reports record that no adb device is online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
 
@@ -587,13 +587,17 @@ A quick UI capture retry then targeted the earlier successful direct-start shape
 
 ## External Pattern Cases
 
-The automated test suite uses locally generated JPEG fixtures and the downloaded real-world WebP fixture.
+The automated test suite uses locally generated JPEG fixtures and downloaded real-world WebP fixtures.
 
-Downloaded real-world fixture:
+Downloaded real-world fixtures:
 
 - Source: `https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern`
 - Local image: `docs/test-cases/patterns/pixelbeads-cute-cat.webp`
 - Metadata and expected counts: `docs/test-cases/patterns/pixelbeads-cute-cat.json`
 - Source page summary: total beads 680, color count 15, grid size 28 x 32.
+- Source: `https://pixelbeads.org/patterns/spongebob-perler-bead-pattern`
+- Local image: `docs/test-cases/patterns/pixelbeads-spongebob.webp`
+- Metadata and expected counts: `docs/test-cases/patterns/pixelbeads-spongebob.json`
+- Source page summary: total beads 2420, color count 28, grid size 55 x 55.
 
-This real fixture is imported through the Web UI test path, where the browser normalizes WebP content before recognition. Native device import still needs direct simulator or real-device validation because the native path uses Expo image tooling and platform picker behavior.
+These real fixtures are imported through the Web UI test path, where the browser normalizes WebP content before recognition. Native device import still needs direct simulator or real-device validation because the native path uses Expo image tooling and platform picker behavior.

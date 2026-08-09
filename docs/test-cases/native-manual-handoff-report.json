@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:17:27.793Z",
+  "generatedAt": "2026-08-09T22:39:36.837Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "cc2df1635abace5791079b7da20ec84169247a7945ba533592e4e025091028bc"
+      "sha256": "c52e058086678e9b277573a32ba750aec8732c08638862b4460d7280131632dd"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -39,7 +39,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7295cc4375c1ec03e2251b16b97dbaef4c041b654fae85a23315b57bd3f30bfb"
+      "sha256": "35503e68622c8989354f2983c815623089d76b54f903de3611244e3cb773427f"
     },
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
@@ -91,31 +91,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "77afe749a66838dc1c41487eab8d7d625d8dcbb8082af06a5022374d3859af66"
+      "sha256": "03c473018e0c1d649c3839a5407be5dbfebc2ac6a85e88eb7721d64177916786"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "7edd98a71cad929fc8cd101456c43f801420d93268f6f53156eeb5c1fbf9cc31"
+      "sha256": "683c18f7375bb99f4dac1e0d1d23e40bcfedce36904d823c430afa7420021b84"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0346f74512bd7fcfd837ad1f9e35c6e9bb68cc5c3f68b74dd450a4bd01d99cbc"
+      "sha256": "836c6d21cbdd6a43f6fa15a997e419dc5537bcae8c7584138738952fab8cfb37"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "31f7a0f6b514223e25867b4b762272b31a890c4d6519d4bcddff8542360d2349"
+      "sha256": "ac313776dfc28a55e7f745b8418492b917017e64e12e42f9d2beda724cf0fb0d"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "50c1b850fa2ec3cfbfd680ecd5d12c64a3a9e09bd21d7856a2570b0ab3f4264c"
+      "sha256": "4fdf1bee9280058a0317763146f91881e99bca29dfa857f1eb707507eaeb764e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "006d9081cbfbe05ca2c05e918af8f2216083a3bec0870e645110c0a49cd1ee8c"
+      "sha256": "c5a18e680db385751a871f0dce6e2c8ca237cad79b5d9f1655c4709cf2b09c83"
     }
   ],
   "passed": true,
@@ -135,7 +135,7 @@
     "file": "docs/test-cases/manual-native-plan.json",
     "caseCount": 8,
     "requiredCaseCount": 8,
-    "fixtureCount": 14,
+    "fixtureCount": 15,
     "caseIds": [
       "native-pattern-generated-grid",
       "native-pattern-downloaded-webp",
@@ -149,6 +149,7 @@
     "requiredFixturePaths": [
       "docs/test-cases/patterns/generated-grid-pattern.jpg",
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "docs/test-cases/patterns/pixelbeads-spongebob.webp",
       "docs/test-cases/ui/web-import-deltas.xlsx",
       "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
       "docs/test-cases/ui/web-empty-deltas.xlsx",
@@ -2834,7 +2835,7 @@
       "blockedResultEntryCaseCount": 8,
       "requiredFieldCount": 12,
       "requiredEvidencePromptCount": 54,
-      "requiredStepPromptCount": 46,
+      "requiredStepPromptCount": 47,
       "expectedResultPromptCount": 38,
       "requiredOutcomeNoteCount": 44,
       "completionBlockerReferenceCount": 47,
@@ -3516,11 +3517,11 @@
         "测试所有 UI",
         "测试用例尽可能覆盖"
       ],
-      "fixtureCount": 1,
+      "fixtureCount": 2,
       "requiredEvidenceCount": 5,
       "draftEvidenceCount": 21,
       "requiredEvidenceChecklistCount": 5,
-      "requiredStepChecklistCount": 4,
+      "requiredStepChecklistCount": 5,
       "expectedResultChecklistCount": 3,
       "captureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "captureCommands": [

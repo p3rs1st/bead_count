@@ -128,23 +128,25 @@ Expected capture artifacts by label:
 
 Required fixtures from plan:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
+- pixelbeads-spongebob-webp: docs/test-cases/patterns/pixelbeads-spongebob.webp (Second downloaded real-world Pixelbeads WebP fixture for broader native picker and image normalization validation.)
 
 Required execution steps from plan:
 - TODO: S1: Run the Expo app on a native simulator or real device.
-- TODO: S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.
-- TODO: S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
-- TODO: S4: Open the imported pattern detail if recognition succeeds.
+- TODO: S2: Open Patterns and choose the downloaded cute-cat Pixelbeads WebP fixture.
+- TODO: S3: Record whether the platform picker accepts the cute-cat WebP directly or exposes a normalized asset.
+- TODO: S4: Repeat the native picker import with the downloaded SpongeBob Pixelbeads WebP fixture.
+- TODO: S5: Open the imported pattern detail if recognition succeeds.
 
 Expected results from plan:
-- TODO: R1: The picker path either imports successfully or produces a documented, user-visible failure.
-- TODO: R2: If imported, recognition completes and the detail view shows the recognition method or note.
-- TODO: R3: No silent hang occurs during native image normalization.
+- TODO: R1: Each downloaded WebP picker path either imports successfully or produces a documented, user-visible failure.
+- TODO: R2: If either WebP is imported, recognition completes and the detail view shows the recognition method or note.
+- TODO: R3: No silent hang occurs during native image normalization for either downloaded WebP fixture.
 
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy of picker WebP state
 - TODO: E3: Screenshot and UI hierarchy of success or user-visible failure
-- TODO: E4: Notes on picker WebP behavior
+- TODO: E4: Notes on cute-cat and SpongeBob picker WebP behavior
 - TODO: E5: Tester notes on responsiveness
 
 Required outcome notes:
