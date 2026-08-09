@@ -23,20 +23,22 @@ const GENERATED_GRID_PATTERN_PATH = path.join(
   "patterns",
   "generated-grid-pattern.jpg",
 );
-const REAL_WEBP_PATTERN_PATH = path.join(
-  process.cwd(),
-  "docs",
-  "test-cases",
-  "patterns",
-  "pixelbeads-cute-cat.webp",
-);
-const REAL_WEBP_PATTERN_METADATA_PATH = path.join(
-  process.cwd(),
-  "docs",
-  "test-cases",
-  "patterns",
-  "pixelbeads-cute-cat.json",
-);
+const REAL_WEBP_PATTERN_FIXTURES = [
+  {
+    id: "pixelbeads-cute-cat",
+    patternName: "真实猫咪图纸",
+    localImagePath: path.join(process.cwd(), "docs", "test-cases", "patterns", "pixelbeads-cute-cat.webp"),
+    metadataPath: path.join(process.cwd(), "docs", "test-cases", "patterns", "pixelbeads-cute-cat.json"),
+    expectedDetailRowText: "M H7 / C B09",
+  },
+  {
+    id: "pixelbeads-spongebob",
+    patternName: "真实海绵宝宝图纸",
+    localImagePath: path.join(process.cwd(), "docs", "test-cases", "patterns", "pixelbeads-spongebob.webp"),
+    metadataPath: path.join(process.cwd(), "docs", "test-cases", "patterns", "pixelbeads-spongebob.json"),
+    expectedDetailRowText: undefined,
+  },
+] as const;
 const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
 const WEB_MISSING_AMOUNT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-amount-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
@@ -54,7 +56,7 @@ const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   "base64",
 )}`;
 const TEST_GRID_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(GENERATED_GRID_PATTERN_PATH, "base64")}`;
-const realWebpPatternMetadata = JSON.parse(readFileSync(REAL_WEBP_PATTERN_METADATA_PATH, "utf8")) as {
+type RealWebpPatternMetadata = {
   name: string;
   sourcePage: string;
   sourceImage: string;
@@ -64,6 +66,11 @@ const realWebpPatternMetadata = JSON.parse(readFileSync(REAL_WEBP_PATTERN_METADA
     gridSize: string;
   };
 };
+
+const realWebpPatternFixtures = REAL_WEBP_PATTERN_FIXTURES.map((fixture) => ({
+  ...fixture,
+  metadata: JSON.parse(readFileSync(fixture.metadataPath, "utf8")) as RealWebpPatternMetadata,
+}));
 
 type ConsoleDiagnostics = {
   consoleErrors: string[];
@@ -643,6 +650,7 @@ const snapshotActiveAccountData = async (page: Page) => page.evaluate((storageKe
         name: pattern.name,
         status: pattern.status,
         imageUri: pattern.imageUri,
+        beadCount: pattern.beads?.length ?? 0,
         beadTotal: pattern.beads?.reduce((sum, bead) => sum + (bead.count ?? 0), 0) ?? 0,
       }))
       .sort((left, right) => String(left.name).localeCompare(String(right.name))),
@@ -3455,43 +3463,77 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
 
   await page.goto("/");
   await page.getByText("图纸", { exact: true }).click();
-  await page.getByPlaceholder("图纸名称").fill("真实猫咪图纸");
-  const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
-  const fileChooser = await fileChooserPromise;
-  await fileChooser.setFiles(REAL_WEBP_PATTERN_PATH);
+  const fixtureResults: Array<{
+    id: string;
+    patternName: string;
+    recognizedColorCount: number;
+    recognizedBeadTotal: number;
+    sourceFixture: {
+      name: string;
+      sourcePage: string;
+      sourceImage: string;
+      expectedSummaryFromSourcePage: RealWebpPatternMetadata["expectedSummaryFromSourcePage"];
+      localImage: string;
+    };
+  }> = [];
 
-  await expect(page.getByText("真实猫咪图纸", { exact: true })).toBeVisible();
-  const realPatternStatus = page.getByText(/识别成功 · 按格取色 · \d+ 色 · 未扣减/);
-  await expect(realPatternStatus).toBeVisible({ timeout: 30000 });
-  const realPatternStatusText = (await realPatternStatus.textContent()) ?? "";
-  const recognizedColorCount = Number(realPatternStatusText.match(/按格取色 · (\d+) 色/)?.[1] ?? 0);
-  expect(recognizedColorCount).toBeGreaterThan(0);
-  expect(recognizedColorCount).toBeLessThanOrEqual(realWebpPatternMetadata.expectedSummaryFromSourcePage.colorCount);
-  await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
-  const importedPatternSnapshot = (await snapshotActiveAccountData(page)).patterns.find(
-    (pattern) => pattern.name === "真实猫咪图纸",
-  );
-  const recognizedBeadTotal = importedPatternSnapshot?.beadTotal ?? 0;
-  expect(recognizedBeadTotal).toBeGreaterThan(0);
-  await expect(operationNotice(page)).toContainText("识别方式：按格取色");
-  await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
-  await page.getByLabel("真实猫咪图纸 明细").click();
-  await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
-  const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
-  expect(Number(realPatternDetailSummaryText.match(/(\d+) 色 \/ (\d+) 个/)?.[2] ?? 0)).toBe(recognizedBeadTotal);
-  await expect(operationNotice(page)).toContainText("图纸明细已打开");
-  await expect(operationNotice(page)).toContainText(
-    `真实猫咪图纸 已进入明细查看，共 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个，当前缺 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个；图纸和库存未改变。`,
-  );
-  await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
-  await expect(page.getByText("M H7 / C B09")).toBeVisible();
+  for (const fixture of realWebpPatternFixtures) {
+    await page.getByPlaceholder("图纸名称").fill(fixture.patternName);
+    const fileChooserPromise = page.waitForEvent("filechooser");
+    await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+    const fileChooser = await fileChooserPromise;
+    await fileChooser.setFiles(fixture.localImagePath);
 
-  await page.screenshot({
-    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-real-pattern-import.png`),
-    fullPage: true,
-  });
-  await page.getByLabel("关闭图纸明细").click();
+    await expect(page.getByText(fixture.patternName, { exact: true })).toBeVisible();
+    const realPatternStatus = page.getByText(new RegExp(`${escapeRegexText(fixture.patternName)}[\\s\\S]*识别成功 · 按格取色 · \\d+ 色 · 未扣减`));
+    await expect(realPatternStatus).toBeVisible({ timeout: 30000 });
+    await expect(operationNotice(page)).toContainText(`${fixture.patternName} 识别成功`);
+    const importedPatternSnapshot = (await snapshotActiveAccountData(page)).patterns.find(
+      (pattern) => pattern.name === fixture.patternName,
+    );
+    const recognizedColorCount = importedPatternSnapshot?.beadCount ?? 0;
+    expect(recognizedColorCount).toBeGreaterThan(0);
+    expect(recognizedColorCount).toBeLessThanOrEqual(fixture.metadata.expectedSummaryFromSourcePage.colorCount);
+    const recognizedBeadTotal = importedPatternSnapshot?.beadTotal ?? 0;
+    expect(recognizedBeadTotal).toBeGreaterThan(0);
+    await expect(operationNotice(page)).toContainText("识别方式：按格取色");
+    await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+    await patternActionButton(page, fixture.patternName, "明细").click();
+    await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
+    const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
+    expect(Number(realPatternDetailSummaryText.match(/(\d+) 色 \/ (\d+) 个/)?.[2] ?? 0)).toBe(recognizedBeadTotal);
+    await expect(operationNotice(page)).toContainText("图纸明细已打开");
+    await expect(operationNotice(page)).toContainText(
+      `${fixture.patternName} 已进入明细查看，共 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个，当前缺 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个；图纸和库存未改变。`,
+    );
+    await expect(page.getByText(`${fixture.patternName} 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。`)).toBeVisible();
+    if (fixture.expectedDetailRowText) {
+      await expect(page.getByText(fixture.expectedDetailRowText)).toBeVisible();
+    }
+
+    const screenshotName =
+      fixture.id === "pixelbeads-cute-cat"
+        ? `${testInfo.project.name}-real-pattern-import.png`
+        : `${testInfo.project.name}-real-pattern-import-${fixture.id}.png`;
+    await page.screenshot({
+      path: path.join(UI_ARTIFACT_DIR, screenshotName),
+      fullPage: true,
+    });
+    await page.getByLabel("关闭图纸明细").click();
+    fixtureResults.push({
+      id: fixture.id,
+      patternName: fixture.patternName,
+      recognizedColorCount,
+      recognizedBeadTotal,
+      sourceFixture: {
+        name: fixture.metadata.name,
+        sourcePage: fixture.metadata.sourcePage,
+        sourceImage: fixture.metadata.sourceImage,
+        expectedSummaryFromSourcePage: fixture.metadata.expectedSummaryFromSourcePage,
+        localImage: path.relative(process.cwd(), fixture.localImagePath),
+      },
+    });
+  }
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-real-pattern-import-report.json`),
@@ -3509,17 +3551,10 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
         "visible completion notice after real WebP pattern import",
         "real WebP import completion notice shows recognition method",
         "real WebP import completion notice summarizes recognized color and bead totals",
+        "second downloaded WebP fixture imports through the same browser picker flow",
       ],
-      recognizedColorCount,
-      recognizedBeadTotal,
+      fixtureResults,
       dialogMessages,
-      sourceFixture: {
-        name: realWebpPatternMetadata.name,
-        sourcePage: realWebpPatternMetadata.sourcePage,
-        sourceImage: realWebpPatternMetadata.sourceImage,
-        expectedSummaryFromSourcePage: realWebpPatternMetadata.expectedSummaryFromSourcePage,
-        localImage: path.relative(process.cwd(), REAL_WEBP_PATTERN_PATH),
-      },
     }, null, 2)}\n`,
   );
 });

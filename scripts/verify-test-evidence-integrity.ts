@@ -90,13 +90,34 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
 const forbiddenNativeManualEvidenceFiles = [
   "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
 ] as const;
-const PIXELBEADS_METADATA_PATH = "docs/test-cases/patterns/pixelbeads-cute-cat.json";
+const DOWNLOADED_PATTERN_FIXTURE_SPECS = [
+  {
+    metadataPath: "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+    expectedName: "Pixelbeads Cute Cat Perler Bead Pattern",
+    expectedSourcePage: "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
+    expectedSourceImagePattern: /^https:\/\/assets\.pixelbeads\.org\/patterns\/cute-cat-perler-bead-pattern\.webp\?/,
+    expectedLocalImage: "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+    expectedLocalImageSha256: "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+    expectedLocalImageBytes: 290564,
+    expectedSummaryFromSourcePage: { totalBeads: 680, colorCount: 15, gridSize: "28 x 32" },
+  },
+  {
+    metadataPath: "docs/test-cases/patterns/pixelbeads-spongebob.json",
+    expectedName: "Pixelbeads Mini Spongebob Perler Bead Pattern",
+    expectedSourcePage: "https://pixelbeads.org/patterns/spongebob-perler-bead-pattern",
+    expectedSourceImagePattern: /^https:\/\/assets\.pixelbeads\.org\/patterns\/mini-spongebob-perler-bead-pattern\.webp\?/,
+    expectedLocalImage: "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+    expectedLocalImageSha256: "580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa",
+    expectedLocalImageBytes: 171314,
+    expectedSummaryFromSourcePage: { totalBeads: 2420, colorCount: 28, gridSize: "55 x 55" },
+  },
+] as const;
 const NATIVE_TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-report.json";
 const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
   STABLE_GENERATED_REPORT_SOURCE_PATH,
-  PIXELBEADS_METADATA_PATH,
+  ...DOWNLOADED_PATTERN_FIXTURE_SPECS.map((fixture) => fixture.metadataPath),
 ] as const;
 const allowedEmptyEvidenceFiles = [
   "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
@@ -120,14 +141,14 @@ const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSig
 const expectedCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 93,
+  ".json": 94,
   ".log": 8,
   ".md": 8,
   ".pid": 8,
-  ".png": 70,
+  ".png": 72,
   ".sh": 2,
   ".txt": 461,
-  ".webp": 1,
+  ".webp": 2,
   ".xlsx": 4,
   ".xml": 33,
   ".zip": 9,
@@ -302,91 +323,81 @@ for (const relativePath of relativeFiles) {
   });
 }
 
-const downloadedPatternMetadata = JSON.parse(
-  readFileSync(path.join(process.cwd(), PIXELBEADS_METADATA_PATH), "utf8"),
-) as DownloadedPatternMetadata;
-assert.equal(downloadedPatternMetadata.name, "Pixelbeads Cute Cat Perler Bead Pattern", "downloaded pattern fixture name changed unexpectedly");
-assert.equal(
-  downloadedPatternMetadata.sourcePage,
-  "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
-  "downloaded pattern fixture source page changed unexpectedly",
-);
-assert(
-  /^https:\/\/assets\.pixelbeads\.org\/patterns\/cute-cat-perler-bead-pattern\.webp\?/.test(
-    downloadedPatternMetadata.sourceImage,
-  ),
-  "downloaded pattern fixture source image must stay tied to the Pixelbeads WebP asset",
-);
-assert.equal(
-  downloadedPatternMetadata.localImage,
-  "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
-  "downloaded pattern fixture local image path changed unexpectedly",
-);
-assert.equal(
-  downloadedPatternMetadata.localImageSha256,
-  "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
-  "downloaded pattern fixture local image hash changed unexpectedly",
-);
-assert.equal(
-  downloadedPatternMetadata.localImageBytes,
-  290564,
-  "downloaded pattern fixture local image byte size changed unexpectedly",
-);
-assert.equal(downloadedPatternMetadata.format, "webp", "downloaded pattern fixture format must stay WebP");
-assert(
-  !Number.isNaN(Date.parse(downloadedPatternMetadata.downloadedAt)),
-  "downloaded pattern fixture timestamp must be parseable",
-);
-assert(
-  /real public pattern image/.test(downloadedPatternMetadata.manualTestPurpose),
-  "downloaded pattern fixture purpose must describe real public pattern usage",
-);
-assert.deepEqual(
-  downloadedPatternMetadata.expectedSummaryFromSourcePage,
-  { totalBeads: 680, colorCount: 15, gridSize: "28 x 32" },
-  "downloaded pattern fixture source summary changed unexpectedly",
-);
-assert.equal(
-  downloadedPatternMetadata.expectedCountsFromSourcePage.length,
-  downloadedPatternMetadata.expectedSummaryFromSourcePage.colorCount,
-  "downloaded pattern fixture color-count summary must match count rows",
-);
-assert.equal(
-  downloadedPatternMetadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
-  downloadedPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
-  "downloaded pattern fixture bead total must match count rows",
-);
-assert.equal(
-  new Set(downloadedPatternMetadata.expectedCountsFromSourcePage.map((item) => item.mard)).size,
-  downloadedPatternMetadata.expectedCountsFromSourcePage.length,
-  "downloaded pattern fixture MARD rows must be unique",
-);
-for (const countRow of downloadedPatternMetadata.expectedCountsFromSourcePage) {
-  assert(/^[A-Z]\d+$/.test(countRow.mard), `downloaded pattern fixture MARD code is invalid: ${countRow.mard}`);
-  assert(/^#[0-9A-F]{6}$/.test(countRow.hex), `downloaded pattern fixture hex code is invalid: ${countRow.hex}`);
-  assert(Number.isInteger(countRow.count) && countRow.count > 0, `downloaded pattern fixture count must be positive: ${countRow.mard}`);
-}
-assert(
-  /Covered by Web UI automation/.test(downloadedPatternMetadata.automationStatus) &&
-    /Native device or simulator import still needs direct validation/.test(downloadedPatternMetadata.automationStatus),
-  "downloaded pattern fixture automation status must keep Web coverage and native gap explicit",
-);
-const downloadedPatternImage = evidenceFiles.find((file) => file.file === downloadedPatternMetadata.localImage);
-const downloadedPatternMetadataFile = evidenceFiles.find((file) => file.file === PIXELBEADS_METADATA_PATH);
-assert(downloadedPatternImage, "downloaded pattern fixture image must be present in saved evidence");
-assert(downloadedPatternMetadataFile, "downloaded pattern fixture metadata must be present in saved evidence");
-assert.equal(downloadedPatternImage.extension, ".webp", "downloaded pattern fixture image must be tracked as WebP evidence");
-assert.equal(downloadedPatternMetadataFile.extension, ".json", "downloaded pattern fixture metadata must be tracked as JSON evidence");
-assert.equal(
-  downloadedPatternImage.sha256,
-  downloadedPatternMetadata.localImageSha256,
-  "downloaded pattern fixture metadata hash must match the local WebP evidence file",
-);
-assert.equal(
-  downloadedPatternImage.bytes,
-  downloadedPatternMetadata.localImageBytes,
-  "downloaded pattern fixture metadata byte size must match the local WebP evidence file",
-);
+const downloadedPatternFixtures = DOWNLOADED_PATTERN_FIXTURE_SPECS.map((spec) => {
+  const metadata = JSON.parse(
+    readFileSync(path.join(process.cwd(), spec.metadataPath), "utf8"),
+  ) as DownloadedPatternMetadata;
+  assert.equal(metadata.name, spec.expectedName, `${spec.metadataPath} fixture name changed unexpectedly`);
+  assert.equal(metadata.sourcePage, spec.expectedSourcePage, `${spec.metadataPath} source page changed unexpectedly`);
+  assert(
+    spec.expectedSourceImagePattern.test(metadata.sourceImage),
+    `${spec.metadataPath} source image must stay tied to the expected Pixelbeads WebP asset`,
+  );
+  assert.equal(metadata.localImage, spec.expectedLocalImage, `${spec.metadataPath} local image path changed unexpectedly`);
+  assert.equal(metadata.localImageSha256, spec.expectedLocalImageSha256, `${spec.metadataPath} local image hash changed unexpectedly`);
+  assert.equal(metadata.localImageBytes, spec.expectedLocalImageBytes, `${spec.metadataPath} local image byte size changed unexpectedly`);
+  assert.equal(metadata.format, "webp", `${spec.metadataPath} format must stay WebP`);
+  assert(!Number.isNaN(Date.parse(metadata.downloadedAt)), `${spec.metadataPath} timestamp must be parseable`);
+  assert(
+    /real public pattern image/.test(metadata.manualTestPurpose),
+    `${spec.metadataPath} purpose must describe real public pattern usage`,
+  );
+  assert.deepEqual(
+    metadata.expectedSummaryFromSourcePage,
+    spec.expectedSummaryFromSourcePage,
+    `${spec.metadataPath} source summary changed unexpectedly`,
+  );
+  assert.equal(
+    metadata.expectedCountsFromSourcePage.length,
+    metadata.expectedSummaryFromSourcePage.colorCount,
+    `${spec.metadataPath} color-count summary must match count rows`,
+  );
+  assert.equal(
+    metadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
+    metadata.expectedSummaryFromSourcePage.totalBeads,
+    `${spec.metadataPath} bead total must match count rows`,
+  );
+  assert.equal(
+    new Set(metadata.expectedCountsFromSourcePage.map((item) => item.mard)).size,
+    metadata.expectedCountsFromSourcePage.length,
+    `${spec.metadataPath} MARD rows must be unique`,
+  );
+  for (const countRow of metadata.expectedCountsFromSourcePage) {
+    assert(/^[A-Z]\d+$/.test(countRow.mard), `${spec.metadataPath} MARD code is invalid: ${countRow.mard}`);
+    assert(/^#[0-9A-F]{6}$/.test(countRow.hex), `${spec.metadataPath} hex code is invalid: ${countRow.hex}`);
+    assert(Number.isInteger(countRow.count) && countRow.count > 0, `${spec.metadataPath} count must be positive: ${countRow.mard}`);
+  }
+  assert(
+    /Covered by Web UI automation/.test(metadata.automationStatus) &&
+      /Native device or simulator import still needs direct validation/.test(metadata.automationStatus),
+    `${spec.metadataPath} automation status must keep Web coverage and native gap explicit`,
+  );
+  const image = evidenceFiles.find((file) => file.file === metadata.localImage);
+  const metadataFile = evidenceFiles.find((file) => file.file === spec.metadataPath);
+  assert(image, `${spec.metadataPath} image must be present in saved evidence`);
+  assert(metadataFile, `${spec.metadataPath} metadata must be present in saved evidence`);
+  assert.equal(image.extension, ".webp", `${spec.metadataPath} image must be tracked as WebP evidence`);
+  assert.equal(metadataFile.extension, ".json", `${spec.metadataPath} metadata must be tracked as JSON evidence`);
+  assert.equal(image.sha256, metadata.localImageSha256, `${spec.metadataPath} metadata hash must match the local WebP evidence file`);
+  assert.equal(image.bytes, metadata.localImageBytes, `${spec.metadataPath} metadata byte size must match the local WebP evidence file`);
+  return {
+    metadataFile: spec.metadataPath,
+    imageFile: metadata.localImage,
+    imageSha256: image.sha256,
+    metadataSha256: metadataFile.sha256,
+    sourcePage: metadata.sourcePage,
+    sourceImage: metadata.sourceImage,
+    format: metadata.format,
+    localImageSha256: metadata.localImageSha256,
+    localImageBytes: metadata.localImageBytes,
+    totalBeads: metadata.expectedSummaryFromSourcePage.totalBeads,
+    colorCount: metadata.expectedSummaryFromSourcePage.colorCount,
+    gridSize: metadata.expectedSummaryFromSourcePage.gridSize,
+    countRowTotal: metadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
+    automationStatus: metadata.automationStatus,
+  };
+});
+const downloadedPatternFixture = downloadedPatternFixtures[0];
 
 const nativeTargetSignalReport = JSON.parse(
   readFileSync(path.join(process.cwd(), NATIVE_TARGET_SIGNAL_REPORT_PATH), "utf8"),
@@ -478,22 +489,8 @@ let report = {
     forbiddenNativeManualEvidenceEntries,
     residualTempEntries,
   },
-  downloadedPatternFixture: {
-    metadataFile: PIXELBEADS_METADATA_PATH,
-    imageFile: downloadedPatternMetadata.localImage,
-    imageSha256: downloadedPatternImage.sha256,
-    metadataSha256: downloadedPatternMetadataFile.sha256,
-    sourcePage: downloadedPatternMetadata.sourcePage,
-    sourceImage: downloadedPatternMetadata.sourceImage,
-    format: downloadedPatternMetadata.format,
-    localImageSha256: downloadedPatternMetadata.localImageSha256,
-    localImageBytes: downloadedPatternMetadata.localImageBytes,
-    totalBeads: downloadedPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
-    colorCount: downloadedPatternMetadata.expectedSummaryFromSourcePage.colorCount,
-    gridSize: downloadedPatternMetadata.expectedSummaryFromSourcePage.gridSize,
-    countRowTotal: downloadedPatternMetadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
-    automationStatus: downloadedPatternMetadata.automationStatus,
-  },
+  downloadedPatternFixture,
+  downloadedPatternFixtures,
   nativeTargetSignalIntegrity: {
     reportFile: NATIVE_TARGET_SIGNAL_REPORT_PATH,
     markdownFile: NATIVE_TARGET_SIGNAL_MARKDOWN_PATH,
@@ -522,8 +519,8 @@ let report = {
     "all text evidence files are valid UTF-8",
     "all image and archive evidence files have expected signatures except named negative fixtures",
     "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
-    "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
-    "downloaded Pixelbeads WebP fixture metadata pins the local image sha256 and byte size",
+    "downloaded Pixelbeads WebP fixture metadata entries match their local images, source URLs, expected color counts, and expected bead totals",
+    "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
     "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",

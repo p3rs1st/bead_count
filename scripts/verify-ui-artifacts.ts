@@ -650,6 +650,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "visible completion notice after real WebP pattern import",
     "real WebP import completion notice shows recognition method",
     "real WebP import completion notice summarizes recognized color and bead totals",
+    "second downloaded WebP fixture imports through the same browser picker flow",
   ],
   "backup-import-report": [
     "web file picker opens from the backup import button",
@@ -1119,6 +1120,7 @@ const completionNoticeCoverage = [
       "recognized H7 black bead row is visible in pattern detail",
       "real WebP import completion notice shows recognition method",
       "real WebP import completion notice summarizes recognized color and bead totals",
+      "second downloaded WebP fixture imports through the same browser picker flow",
     ],
   },
   {

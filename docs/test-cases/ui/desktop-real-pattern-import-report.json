@@ -11,20 +11,44 @@
     "recognized H7 black bead row is visible in pattern detail",
     "visible completion notice after real WebP pattern import",
     "real WebP import completion notice shows recognition method",
-    "real WebP import completion notice summarizes recognized color and bead totals"
+    "real WebP import completion notice summarizes recognized color and bead totals",
+    "second downloaded WebP fixture imports through the same browser picker flow"
   ],
-  "recognizedColorCount": 12,
-  "recognizedBeadTotal": 323,
-  "dialogMessages": [],
-  "sourceFixture": {
-    "name": "Pixelbeads Cute Cat Perler Bead Pattern",
-    "sourcePage": "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
-    "sourceImage": "https://assets.pixelbeads.org/patterns/cute-cat-perler-bead-pattern.webp?v=2026-05-19T06%3A18%3A46.646049%2B00%3A00",
-    "expectedSummaryFromSourcePage": {
-      "totalBeads": 680,
-      "colorCount": 15,
-      "gridSize": "28 x 32"
+  "fixtureResults": [
+    {
+      "id": "pixelbeads-cute-cat",
+      "patternName": "真实猫咪图纸",
+      "recognizedColorCount": 12,
+      "recognizedBeadTotal": 323,
+      "sourceFixture": {
+        "name": "Pixelbeads Cute Cat Perler Bead Pattern",
+        "sourcePage": "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
+        "sourceImage": "https://assets.pixelbeads.org/patterns/cute-cat-perler-bead-pattern.webp?v=2026-05-19T06%3A18%3A46.646049%2B00%3A00",
+        "expectedSummaryFromSourcePage": {
+          "totalBeads": 680,
+          "colorCount": 15,
+          "gridSize": "28 x 32"
+        },
+        "localImage": "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
+      }
     },
-    "localImage": "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
-  }
+    {
+      "id": "pixelbeads-spongebob",
+      "patternName": "真实海绵宝宝图纸",
+      "recognizedColorCount": 20,
+      "recognizedBeadTotal": 3660,
+      "sourceFixture": {
+        "name": "Pixelbeads Mini Spongebob Perler Bead Pattern",
+        "sourcePage": "https://pixelbeads.org/patterns/spongebob-perler-bead-pattern",
+        "sourceImage": "https://assets.pixelbeads.org/patterns/mini-spongebob-perler-bead-pattern.webp?v=2026-05-19T06%3A13%3A20.930505%2B00%3A00",
+        "expectedSummaryFromSourcePage": {
+          "totalBeads": 2420,
+          "colorCount": 28,
+          "gridSize": "55 x 55"
+        },
+        "localImage": "docs/test-cases/patterns/pixelbeads-spongebob.webp"
+      }
+    }
+  ],
+  "dialogMessages": []
 }

@@ -513,7 +513,7 @@ type QaToolingReport = {
   limitation: string;
 };
 
-type PixelbeadsPatternMetadata = {
+type DownloadedPatternMetadata = {
   name: string;
   sourcePage: string;
   sourceImage: string;
@@ -533,6 +533,23 @@ type PixelbeadsPatternMetadata = {
     hex: string;
     count: number;
   }>;
+  automationStatus: string;
+};
+
+type DownloadedPatternFixtureSummary = {
+  metadataFile: string;
+  imageFile: string;
+  imageSha256: string;
+  metadataSha256: string;
+  sourcePage: string;
+  sourceImage: string;
+  format: string;
+  localImageSha256: string;
+  localImageBytes: number;
+  totalBeads: number;
+  colorCount: number;
+  gridSize: string;
+  countRowTotal: number;
   automationStatus: string;
 };
 
@@ -2026,19 +2043,20 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/stableGeneratedReport.ts",
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+  "docs/test-cases/patterns/pixelbeads-spongebob.json",
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 93,
+  ".json": 94,
   ".log": 8,
   ".md": 8,
   ".mp4": 1,
   ".pid": 8,
-  ".png": 70,
+  ".png": 72,
   ".sh": 2,
   ".txt": 461,
-  ".webp": 1,
+  ".webp": 2,
   ".xlsx": 4,
   ".xml": 33,
   ".zip": 9,
@@ -2049,8 +2067,8 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all text evidence files are valid UTF-8",
   "all image and archive evidence files have expected signatures except named negative fixtures",
   "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
-  "downloaded Pixelbeads WebP fixture metadata matches its local image, source URL, expected color count, and expected bead total",
-  "downloaded Pixelbeads WebP fixture metadata pins the local image sha256 and byte size",
+  "downloaded Pixelbeads WebP fixture metadata entries match their local images, source URLs, expected color counts, and expected bead totals",
+  "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
   "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
@@ -3491,6 +3509,7 @@ const expectedCompletionNoticeEvidence = [
       "recognized H7 black bead row is visible in pattern detail",
       "real WebP import completion notice shows recognition method",
       "real WebP import completion notice summarizes recognized color and bead totals",
+      "second downloaded WebP fixture imports through the same browser picker flow",
     ],
     reportCount: 2,
   },
@@ -4811,6 +4830,8 @@ const requiredFiles = [
   "docs/test-cases/ui/mobile-real-pattern-import-report.json",
   "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+  "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+  "docs/test-cases/patterns/pixelbeads-spongebob.json",
 ];
 const auditInputSnapshotFiles = Array.from(new Set(requiredFiles));
 
@@ -5285,6 +5306,7 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
     countRowTotal: number;
     automationStatus: string;
   };
+  downloadedPatternFixtures: DownloadedPatternFixtureSummary[];
   stableGeneratedReportGuardrail: {
     helperFile: string;
     generatedAtReportScriptCount: number;
@@ -8594,7 +8616,10 @@ const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-nat
 };
 const pixelbeadsPatternMetadata = JSON.parse(
   readText("docs/test-cases/patterns/pixelbeads-cute-cat.json"),
-) as PixelbeadsPatternMetadata;
+) as DownloadedPatternMetadata;
+const spongebobPatternMetadata = JSON.parse(
+  readText("docs/test-cases/patterns/pixelbeads-spongebob.json"),
+) as DownloadedPatternMetadata;
 const webUiRunMatrixEvidence = `docs/test-cases/web-ui-run-report.json records a fresh ${webUiRunReport.testCount}-test desktop/mobile Playwright Web UI run`;
 
 const expectedPixelbeadsCounts = [
@@ -8613,6 +8638,36 @@ const expectedPixelbeadsCounts = [
   { mard: "G21", hex: "#B38561", count: 1 },
   { mard: "H10", hex: "#EBEBEB", count: 1 },
   { mard: "H12", hex: "#FDF6EE", count: 1 },
+];
+const expectedSpongebobCounts = [
+  { mard: "A21", hex: "#FAE393", count: 799 },
+  { mard: "H7", hex: "#010101", count: 476 },
+  { mard: "H2", hex: "#FBFBFB", count: 192 },
+  { mard: "G14", hex: "#8B684C", count: 134 },
+  { mard: "G11", hex: "#DAC898", count: 113 },
+  { mard: "H10", hex: "#EBEBEB", count: 102 },
+  { mard: "H16", hex: "#1B1213", count: 102 },
+  { mard: "A17", hex: "#FDE173", count: 70 },
+  { mard: "H18", hex: "#FCFFF6", count: 64 },
+  { mard: "A11", hex: "#FEDB99", count: 56 },
+  { mard: "H1", hex: "#FFFFFF", count: 56 },
+  { mard: "G9", hex: "#E4B685", count: 53 },
+  { mard: "H6", hex: "#2C2C2C", count: 42 },
+  { mard: "G4", hex: "#DCB387", count: 30 },
+  { mard: "M13", hex: "#C79266", count: 26 },
+  { mard: "A20", hex: "#F9D666", count: 24 },
+  { mard: "M9", hex: "#A68862", count: 20 },
+  { mard: "A13", hex: "#FEC667", count: 16 },
+  { mard: "H19", hex: "#F2EEE5", count: 15 },
+  { mard: "F11", hex: "#592323", count: 7 },
+  { mard: "H11", hex: "#CDCDCD", count: 7 },
+  { mard: "A5", hex: "#F0D83A", count: 4 },
+  { mard: "G8", hex: "#713D2F", count: 3 },
+  { mard: "H14", hex: "#CED7D4", count: 3 },
+  { mard: "G5", hex: "#E7B34E", count: 2 },
+  { mard: "M6", hex: "#B0AA86", count: 2 },
+  { mard: "A24", hex: "#F3F6A9", count: 1 },
+  { mard: "B23", hex: "#343B1A", count: 1 },
 ];
 
 assert.equal(localAuditReport.passed, true, "local audit report must pass");
@@ -9807,10 +9862,17 @@ const downloadedPatternEvidenceImage = testEvidenceIntegrityReport.files.find(
 const downloadedPatternEvidenceMetadata = testEvidenceIntegrityReport.files.find(
   (file) => file.file === "docs/test-cases/patterns/pixelbeads-cute-cat.json",
 );
+const downloadedSpongebobEvidenceImage = testEvidenceIntegrityReport.files.find(
+  (file) => file.file === "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+);
+const downloadedSpongebobEvidenceMetadata = testEvidenceIntegrityReport.files.find(
+  (file) => file.file === "docs/test-cases/patterns/pixelbeads-spongebob.json",
+);
 assert(downloadedPatternEvidenceImage, "test evidence integrity report must include downloaded WebP fixture image evidence");
 assert(downloadedPatternEvidenceMetadata, "test evidence integrity report must include downloaded WebP fixture metadata evidence");
-assert.deepEqual(
-  testEvidenceIntegrityReport.downloadedPatternFixture,
+assert(downloadedSpongebobEvidenceImage, "test evidence integrity report must include second downloaded WebP fixture image evidence");
+assert(downloadedSpongebobEvidenceMetadata, "test evidence integrity report must include second downloaded WebP fixture metadata evidence");
+const expectedDownloadedPatternFixtures = [
   {
     metadataFile: "docs/test-cases/patterns/pixelbeads-cute-cat.json",
     imageFile: "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
@@ -9827,7 +9889,32 @@ assert.deepEqual(
     countRowTotal: 680,
     automationStatus: pixelbeadsPatternMetadata.automationStatus,
   },
+  {
+    metadataFile: "docs/test-cases/patterns/pixelbeads-spongebob.json",
+    imageFile: "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+    imageSha256: downloadedSpongebobEvidenceImage.sha256,
+    metadataSha256: downloadedSpongebobEvidenceMetadata.sha256,
+    sourcePage: "https://pixelbeads.org/patterns/spongebob-perler-bead-pattern",
+    sourceImage: spongebobPatternMetadata.sourceImage,
+    format: "webp",
+    localImageSha256: spongebobPatternMetadata.localImageSha256,
+    localImageBytes: spongebobPatternMetadata.localImageBytes,
+    totalBeads: 2420,
+    colorCount: 28,
+    gridSize: "55 x 55",
+    countRowTotal: 2420,
+    automationStatus: spongebobPatternMetadata.automationStatus,
+  },
+];
+assert.deepEqual(
+  testEvidenceIntegrityReport.downloadedPatternFixture,
+  expectedDownloadedPatternFixtures[0],
   "test evidence integrity report must pin downloaded WebP fixture source metadata and local evidence hashes",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.downloadedPatternFixtures,
+  expectedDownloadedPatternFixtures,
+  "test evidence integrity report must pin every downloaded WebP fixture source metadata and local evidence hashes",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.stableGeneratedReportGuardrail,
@@ -21906,6 +21993,83 @@ assert(
     /Native device or simulator import still needs direct validation/.test(pixelbeadsPatternMetadata.automationStatus),
   "Pixelbeads fixture automation status must keep Web coverage and native gap explicit",
 );
+assert.equal(
+  spongebobPatternMetadata.name,
+  "Pixelbeads Mini Spongebob Perler Bead Pattern",
+  "second Pixelbeads fixture name changed unexpectedly",
+);
+assert.equal(
+  spongebobPatternMetadata.sourcePage,
+  "https://pixelbeads.org/patterns/spongebob-perler-bead-pattern",
+  "second Pixelbeads fixture source page changed unexpectedly",
+);
+assert.equal(
+  spongebobPatternMetadata.sourceImage,
+  "https://assets.pixelbeads.org/patterns/mini-spongebob-perler-bead-pattern.webp?v=2026-05-19T06%3A13%3A20.930505%2B00%3A00",
+  "second Pixelbeads fixture source image changed unexpectedly",
+);
+assert.equal(
+  spongebobPatternMetadata.localImage,
+  "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+  "second Pixelbeads fixture local image path changed unexpectedly",
+);
+assert.equal(
+  spongebobPatternMetadata.localImageSha256,
+  "580f160fb4cc6fb1213ad19759821891cc8b5f5e93afea58b098f96a768915aa",
+  "second Pixelbeads fixture local image hash changed unexpectedly",
+);
+assert.equal(
+  spongebobPatternMetadata.localImageBytes,
+  171314,
+  "second Pixelbeads fixture local image byte size changed unexpectedly",
+);
+assert.equal(spongebobPatternMetadata.format, "webp", "second Pixelbeads fixture format must stay WebP");
+assert(fileExists(spongebobPatternMetadata.localImage), "second Pixelbeads fixture local image is missing");
+assert(isWebpArtifact(spongebobPatternMetadata.localImage), "second Pixelbeads fixture local image must be a valid WebP");
+assert(!Number.isNaN(Date.parse(spongebobPatternMetadata.downloadedAt)), "second Pixelbeads fixture download timestamp must be parseable");
+assert(
+  /real public pattern image/.test(spongebobPatternMetadata.manualTestPurpose),
+  "second Pixelbeads fixture purpose must describe real public pattern usage",
+);
+assert.deepEqual(
+  spongebobPatternMetadata.expectedSummaryFromSourcePage,
+  {
+    totalBeads: 2420,
+    colorCount: 28,
+    gridSize: "55 x 55",
+  },
+  "second Pixelbeads fixture source summary changed unexpectedly",
+);
+assert.deepEqual(
+  spongebobPatternMetadata.expectedCountsFromSourcePage,
+  expectedSpongebobCounts,
+  "second Pixelbeads fixture source counts changed unexpectedly",
+);
+assert.equal(
+  spongebobPatternMetadata.expectedCountsFromSourcePage.length,
+  spongebobPatternMetadata.expectedSummaryFromSourcePage.colorCount,
+  "second Pixelbeads fixture color-count summary must match count rows",
+);
+assert.equal(
+  spongebobPatternMetadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
+  spongebobPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
+  "second Pixelbeads fixture bead-count summary must match count rows",
+);
+assert.equal(
+  new Set(spongebobPatternMetadata.expectedCountsFromSourcePage.map((item) => item.mard)).size,
+  spongebobPatternMetadata.expectedCountsFromSourcePage.length,
+  "second Pixelbeads fixture MARD rows must be unique",
+);
+for (const countRow of spongebobPatternMetadata.expectedCountsFromSourcePage) {
+  assert(/^[A-Z]\d+$/.test(countRow.mard), `second Pixelbeads fixture MARD code is invalid: ${countRow.mard}`);
+  assert(/^#[0-9A-F]{6}$/.test(countRow.hex), `second Pixelbeads fixture hex code is invalid: ${countRow.hex}`);
+  assert(countRow.count > 0, `second Pixelbeads fixture count must be positive: ${countRow.mard}`);
+}
+assert(
+  /Covered by Web UI automation/.test(spongebobPatternMetadata.automationStatus) &&
+    /Native device or simulator import still needs direct validation/.test(spongebobPatternMetadata.automationStatus),
+  "second Pixelbeads fixture automation status must keep Web coverage and native gap explicit",
+);
 if (manualPlanReport.manualCompletionAchieved) {
   assert.equal(manualPlanReport.blockers.length, 0, "passed manual/native plan cannot have blockers");
   assert.equal(
@@ -22462,12 +22626,16 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
       "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
-      "tests/web-ui.spec.ts imports the real WebP fixture through the Web UI",
+      "docs/test-cases/patterns/pixelbeads-spongebob.webp is a second downloaded Pixelbeads fixture",
+      "docs/test-cases/patterns/pixelbeads-spongebob.json stores source page, source image, and expected source summary",
+      "tests/web-ui.spec.ts imports both real WebP fixtures through the Web UI",
       "docs/test-cases/web-ui-run-report.json records a fresh real downloaded WebP import Playwright test",
     ],
     artifacts: [
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
       "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+      "docs/test-cases/patterns/pixelbeads-spongebob.webp",
+      "docs/test-cases/patterns/pixelbeads-spongebob.json",
       "tests/web-ui.spec.ts",
       "docs/test-cases/web-ui-run-report.json",
     ],
@@ -22610,8 +22778,8 @@ const expectedChecklistMatrix = {
   },
   "部分图纸测试用例来自网上下载": {
     status: "covered",
-    evidenceCount: 4,
-    artifactCount: 4,
+    evidenceCount: 6,
+    artifactCount: 6,
     commandCount: 2,
   },
 } as const;
@@ -28688,6 +28856,7 @@ const localEvidenceCoverageAudit = {
     legendPriorityMethod: coreReport.recognitionResults.legendPriority.method,
     backupSchema: coreReport.fileResults.backup.schema,
     downloadedPatternFixture: pixelbeadsPatternMetadata.localImage,
+    downloadedPatternFixtures: [pixelbeadsPatternMetadata.localImage, spongebobPatternMetadata.localImage],
   },
   webUiEvidence: {
     command: webUiRunReport.command,
@@ -28719,6 +28888,15 @@ const localEvidenceCoverageAudit = {
     downloadedPatternFormat: testEvidenceIntegrityReport.downloadedPatternFixture.format,
     downloadedPatternTotalBeads: testEvidenceIntegrityReport.downloadedPatternFixture.totalBeads,
     downloadedPatternColorCount: testEvidenceIntegrityReport.downloadedPatternFixture.colorCount,
+    downloadedPatternFixtureCount: testEvidenceIntegrityReport.downloadedPatternFixtures.length,
+    downloadedPatternTotalBeadsAll: testEvidenceIntegrityReport.downloadedPatternFixtures.reduce(
+      (total, fixture) => total + fixture.totalBeads,
+      0,
+    ),
+    downloadedPatternColorCountAll: testEvidenceIntegrityReport.downloadedPatternFixtures.reduce(
+      (total, fixture) => total + fixture.colorCount,
+      0,
+    ),
     allowedEmptyFileCount: testEvidenceIntegrityReport.allowedEmptyFiles.length,
     allowedInvalidSignatureFiles: testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
   },
@@ -30336,6 +30514,7 @@ let report = {
       allowedEmptyFileCount: testEvidenceIntegrityReport.allowedEmptyFiles.length,
       allowedInvalidSignatureFiles: testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
       downloadedPatternFixture: testEvidenceIntegrityReport.downloadedPatternFixture,
+      downloadedPatternFixtures: testEvidenceIntegrityReport.downloadedPatternFixtures,
       stableGeneratedReportGuardrail: testEvidenceIntegrityReport.stableGeneratedReportGuardrail,
       assertions: testEvidenceIntegrityReport.assertions,
       limitation: testEvidenceIntegrityReport.limitation,
@@ -30392,6 +30571,34 @@ let report = {
       gridSize: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.gridSize,
       automationStatus: pixelbeadsPatternMetadata.automationStatus,
     },
+    downloadedPatternFixtures: [
+      {
+        name: pixelbeadsPatternMetadata.name,
+        sourcePage: pixelbeadsPatternMetadata.sourcePage,
+        sourceImage: pixelbeadsPatternMetadata.sourceImage,
+        localImage: pixelbeadsPatternMetadata.localImage,
+        localImageSha256: pixelbeadsPatternMetadata.localImageSha256,
+        localImageBytes: pixelbeadsPatternMetadata.localImageBytes,
+        format: pixelbeadsPatternMetadata.format,
+        totalBeads: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
+        colorCount: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.colorCount,
+        gridSize: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.gridSize,
+        automationStatus: pixelbeadsPatternMetadata.automationStatus,
+      },
+      {
+        name: spongebobPatternMetadata.name,
+        sourcePage: spongebobPatternMetadata.sourcePage,
+        sourceImage: spongebobPatternMetadata.sourceImage,
+        localImage: spongebobPatternMetadata.localImage,
+        localImageSha256: spongebobPatternMetadata.localImageSha256,
+        localImageBytes: spongebobPatternMetadata.localImageBytes,
+        format: spongebobPatternMetadata.format,
+        totalBeads: spongebobPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
+        colorCount: spongebobPatternMetadata.expectedSummaryFromSourcePage.colorCount,
+        gridSize: spongebobPatternMetadata.expectedSummaryFromSourcePage.gridSize,
+        automationStatus: spongebobPatternMetadata.automationStatus,
+      },
+    ],
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerRerunGate: nativeUnblockerReport.rerunGate,
     nativeHostCapability: {
@@ -30840,7 +31047,7 @@ const completionAuditMarkdown = [
   `  - Grid recognition method: ${localEvidenceCoverageAudit.coreFunctionEvidence.gridRecognitionMethod}`,
   `  - Legend priority method: ${localEvidenceCoverageAudit.coreFunctionEvidence.legendPriorityMethod}`,
   `  - Backup schema: ${localEvidenceCoverageAudit.coreFunctionEvidence.backupSchema}`,
-  `  - Downloaded pattern fixture: \`${localEvidenceCoverageAudit.coreFunctionEvidence.downloadedPatternFixture}\``,
+  `  - Downloaded pattern fixtures: ${localEvidenceCoverageAudit.coreFunctionEvidence.downloadedPatternFixtures.map((fixture) => `\`${fixture}\``).join(", ")}`,
   "- Web and visual evidence:",
   `  - Command: \`${localEvidenceCoverageAudit.webUiEvidence.command}\``,
   `  - Projects/tests: ${localEvidenceCoverageAudit.webUiEvidence.projectCount}/${localEvidenceCoverageAudit.webUiEvidence.testCount}`,
@@ -31606,7 +31813,7 @@ assert(
       `  - Legend priority method: ${localEvidenceCoverageAudit.coreFunctionEvidence.legendPriorityMethod}`,
     ) &&
     completionAuditMarkdown.includes(
-      `  - Downloaded pattern fixture: \`${localEvidenceCoverageAudit.coreFunctionEvidence.downloadedPatternFixture}\``,
+      `  - Downloaded pattern fixtures: ${localEvidenceCoverageAudit.coreFunctionEvidence.downloadedPatternFixtures.map((fixture) => `\`${fixture}\``).join(", ")}`,
     ) &&
     completionAuditMarkdown.includes(`  - Command: \`${localEvidenceCoverageAudit.webUiEvidence.command}\``) &&
     completionAuditMarkdown.includes(
