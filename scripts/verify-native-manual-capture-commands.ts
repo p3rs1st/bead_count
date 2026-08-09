@@ -74,6 +74,7 @@ type NativeUnblockerReport = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-capture-commands-report.json");
 const COMMAND_SCRIPT_PATH = path.join(ARTIFACT_DIR, "native-manual-capture-commands.sh");
+const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS_PATH = `${SDK_ROOT}/platform-tools`;
 const APP_SOURCE_FINGERPRINT_FILES = [
@@ -534,14 +535,32 @@ const scriptLines = [
   "fi",
   "",
   "require_native_rerun_gate_open() {",
-  `  if [[ ${shellSingleQuote(String(nativeRerunGate.shouldRepeatBlockedNativeAttempts))} != "true" ]]; then`,
-  '    echo "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available." >&2',
-  `    echo ${shellSingleQuote(`Native rerun gate: ${nativeRerunGate.status}`)} >&2`,
-  `    echo ${shellSingleQuote(`Native rerun gate reason: ${nativeRerunGate.reason}`)} >&2`,
-  '    echo "Acceptable new native target signals:" >&2',
-  ...nativeRerunGate.acceptableNewSignals.map((signal) => `    echo ${shellSingleQuote(`- ${signal}`)} >&2`),
-  "    return 1",
-  "  fi",
+  `  node - ${shellSingleQuote(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT)} <<'NODE'`,
+  "const fs = require('node:fs');",
+  "const reportPath = process.argv[2];",
+  "let report;",
+  "try {",
+  "  report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));",
+  "} catch (error) {",
+  "  console.error(`Native rerun gate report is unreadable: ${reportPath}`);",
+  "  console.error(error instanceof Error ? error.message : String(error));",
+  "  process.exit(1);",
+  "}",
+  "const gate = report.rerunGate || {};",
+  "if (gate.shouldRepeatBlockedNativeAttempts === true) {",
+  "  process.exit(0);",
+  "}",
+  "console.error('Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.');",
+  "console.error(`Native rerun gate: ${gate.status || 'unknown'}`);",
+  "console.error(`Native rerun gate reason: ${gate.reason || 'Refresh npm run test:native-target-signal before native/manual capture.'}`);",
+  "console.error('Acceptable new native target signals:');",
+  "const signals = Array.isArray(gate.acceptableNewSignals) ? gate.acceptableNewSignals : [];",
+  "for (const signal of signals) {",
+  "  console.error(`- ${signal}`);",
+  "}",
+  "console.error('Refresh command: npm run test:native-target-signal');",
+  "process.exit(1);",
+  "NODE",
   "}",
   "",
   `echo "Native/manual capture commands from the generated queue: ${queueReport.allCaptureCommands.length}"`,
@@ -625,6 +644,9 @@ assert(
     scriptText.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     scriptText.includes("ensure_device_evidence_ready") &&
     scriptText.includes("require_native_rerun_gate_open") &&
+    scriptText.includes(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT) &&
+    scriptText.includes("gate.shouldRepeatBlockedNativeAttempts === true") &&
+    scriptText.includes("Refresh command: npm run test:native-target-signal") &&
     scriptText.includes("adb-backed native/manual capture is blocked until a new native target signal is available") &&
     scriptText.includes("npm run test:native-device-evidence") &&
     scriptText.includes("deviceEvidenceReady") &&
@@ -961,7 +983,7 @@ if (rerunGateExecutionBlockCheck) {
   assert(
     rerunGateExecutionBlockCheck.stderr.includes(
       "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
-    ),
+    ) && rerunGateExecutionBlockCheck.stderr.includes("Refresh command: npm run test:native-target-signal"),
     "closed native rerun gate block must explain why capture execution stopped",
   );
   assert(
@@ -1033,6 +1055,13 @@ let report = {
     executionPreflightOnlyGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     perCaptureConfirmationGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     commandExecution: "parse command env assignments and run env ... npm run test:native-case-evidence without bash -lc",
+    runtimeRerunGate: {
+      report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+      commandBeforeExecution: "npm run test:native-target-signal",
+      field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+      behavior:
+        "adb-backed capture execution reads the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+    },
     androidSdkPathBootstrap: {
       defaultAndroidSdkRoot: SDK_ROOT,
       defaultPlatformToolsPath: PLATFORM_TOOLS_PATH,
@@ -1119,7 +1148,7 @@ let report = {
         signal: rerunGateExecutionBlockCheck.signal,
         stderrIncludesClosedGateReason: rerunGateExecutionBlockCheck.stderr.includes(
           "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
-        ),
+        ) && rerunGateExecutionBlockCheck.stderr.includes("Refresh command: npm run test:native-target-signal"),
         stoppedBeforeDeviceEvidenceRefresh: !rerunGateExecutionBlockCheck.stdout.includes(
           "Refreshing base native device evidence before capture.",
         ),

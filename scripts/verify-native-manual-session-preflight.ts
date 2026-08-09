@@ -269,6 +269,12 @@ type CaptureCommandsReport = {
     executionGate: string;
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
+    runtimeRerunGate: {
+      report: string;
+      commandBeforeExecution: string;
+      field: string;
+      behavior: string;
+    };
     androidSdkPathBootstrap: {
       defaultAndroidSdkRoot: string;
       defaultPlatformToolsPath: string;
@@ -860,6 +866,12 @@ for (const [label, shellText] of [
     `${label} must bootstrap Android SDK platform-tools onto PATH`,
   );
 }
+assert(
+  captureShell.includes(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT) &&
+    captureShell.includes("Refresh command: npm run test:native-target-signal") &&
+    captureShell.includes("gate.shouldRepeatBlockedNativeAttempts === true"),
+  "session preflight requires capture helper execution to read the current native target signal report",
+);
 const adbBootstrapProbe = runCommand("adb", ["version"], 15000, bootstrappedAdbEnv);
 assert.equal(adbBootstrapProbe.status, 0, "bootstrapped adb version probe must succeed");
 assert.equal(adbBootstrapProbe.signal, null, "bootstrapped adb version probe must not be interrupted");
@@ -1006,6 +1018,17 @@ assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
 assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1");
 assert.equal(captureCommandsReport.script.executionPreflightOnlyGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1");
 assert.equal(captureCommandsReport.script.perCaptureConfirmationGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1");
+assert.deepEqual(
+  captureCommandsReport.script.runtimeRerunGate,
+  {
+    report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    behavior:
+      "adb-backed capture execution reads the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+  },
+  "session preflight requires capture helper execution to read the current native target signal report",
+);
 assert.equal(captureCommandsReport.script.deviceEvidenceGate, "npm run test:native-device-evidence");
 assert.equal(
   captureCommandsReport.script.deviceEvidenceReadyCheck,

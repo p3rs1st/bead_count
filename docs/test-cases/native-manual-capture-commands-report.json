@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T02:25:57.882Z",
+  "generatedAt": "2026-08-09T03:23:16.953Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "122bda63a305dda0c71692fe1fd59f995c6ba79208d756cd4ba522cb51974221"
+      "sha256": "e31a8ccaab23adfcf2da95ae6ad5c971bb68b7bd224b3e937e6596f45a0c2a8a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -69,13 +69,19 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "f158bccfff444ec384ddba45eec72d20327ba521b8369ec2e01d1ffa7f2b3659",
-    "lineCount": 628,
+    "sha256": "73aa1e5773b8cd7a24b7f16ac4dfb095f83b002d5b53262da2fdec47c0fe7c54",
+    "lineCount": 644,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     "perCaptureConfirmationGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
     "commandExecution": "parse command env assignments and run env ... npm run test:native-case-evidence without bash -lc",
+    "runtimeRerunGate": {
+      "report": "docs/test-cases/native-target-signal-report.json",
+      "commandBeforeExecution": "npm run test:native-target-signal",
+      "field": "rerunGate.shouldRepeatBlockedNativeAttempts",
+      "behavior": "adb-backed capture execution reads the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot"
+    },
     "androidSdkPathBootstrap": {
       "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
       "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
@@ -402,7 +408,8 @@
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+      "Refresh command: npm run test:native-target-signal"
     ]
   },
   "dryRunChecks": [
