@@ -63,6 +63,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/verify-native-host-capability.ts",
   "scripts/wait-native-target-signal.ts",
   "scripts/verify-native-target-wait.ts",
   "scripts/stableGeneratedReport.ts",
@@ -310,6 +311,16 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-target-gate.md",
+    ],
+  },
+  {
+    id: "native-host-capability",
+    command: "npx tsx scripts/verify-native-host-capability.ts",
+    purpose:
+      "Record host-level adb, KVM, and emulator acceleration signals that explain whether native/manual execution can proceed on this machine.",
+    requiredArtifacts: [
+      "docs/test-cases/native-host-capability-report.json",
+      "docs/test-cases/native-host-capability.md",
     ],
   },
   {
