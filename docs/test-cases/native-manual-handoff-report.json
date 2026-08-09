@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T18:48:59.290Z",
+  "generatedAt": "2026-08-09T19:19:17.298Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "b1a3eef152de96013b00ef0920df7ccdf189388eabc219089c85c654010594d9"
+      "sha256": "a06f8c1361d42dd9c12e71ab3012faffacf2a0b4cd4cbc2529e2871b7c604125"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "scripts/verify-test-evidence-integrity.ts",
-      "sha256": "cdb95f0b9dd57aeec9a44eba9f26ad2ccf26225893bca9938f2482711a5f537e"
+      "sha256": "694ce494db8cc717cc68b9ff23b3c04c1098fa0c58bf79f38859c4a02ba55d94"
     },
     {
       "file": "scripts/verify-disabled-state-consistency.ts",
@@ -95,7 +95,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "063e250c0af4bb01d07458a5612c6695a6f40b43db0807edba8110d9e8014168"
+      "sha256": "6c6b83e325938bbe11933d2c05280ae08df7f2825b9cd4e3b7a44fc55fc0c7af"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -103,15 +103,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "37c196b30549a74ccd2552843ab8ce296353e425f414280290dccf3878b901f0"
+      "sha256": "f296dac156a42361697513b9a460e68b10c2a55b40b3059254223b904d575bd6"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "d48aae31a5d428050c0bd87fdca6275888e56383987d0a41e417f56e577fe8aa"
+      "sha256": "545c75a3c847a22db0630d412a8cdbe56b2b0e129d25a20ac184dbad4453ffeb"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "426aec97a0e2d5eb6873d8c4b9e1791a033f13e12d979197e23d26886740c485"
+      "sha256": "e328e9fa7933c9a9089ab4502a45a4ebf183262048a52dddc4a3b14f95437d06"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2190,7 +2190,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

@@ -72,6 +72,7 @@ const reportKinds = [
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",
+  "windowed-lists-report",
   "persistence-report",
   "layout-audit-report",
 ] as const;

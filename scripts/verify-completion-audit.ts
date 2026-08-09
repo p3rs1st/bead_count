@@ -1160,6 +1160,7 @@ const expectedUiReportKinds = [
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",
+  "windowed-lists-report",
   "persistence-report",
   "layout-audit-report",
 ] as const;
@@ -2065,7 +2066,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 94,
+  ".json": 96,
   ".log": 8,
   ".md": 8,
   ".mp4": 1,
@@ -4590,7 +4591,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 94,
     reportEvidenceCount: 1,
     reportCount: 2,
-    checkedItemCount: 1,
+    checkedItemCount: 20,
   },
   {
     id: "notice-dismiss-feedback",

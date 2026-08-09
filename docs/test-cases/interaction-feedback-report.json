@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-09T18:24:50.134Z",
+  "generatedAt": "2026-08-09T18:56:21.744Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "375ebf8512d94a5a761643b1913bac439499afb71de005cc4113204dc9a568d8"
+      "sha256": "9ec6e8dba34cf20d1c4654ad1ef5e7fbbc8603984cf7fd15d2b0d24a4ac2dd4e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d6b788c16c1fc530b746e018bb6888f447ac13eaa75f5dc0029160f2a339ac5a"
+      "sha256": "82a16ddbe843a462319d2c2a2eebf239086e27b7fb31944bcc54ad1e20c0d7bf"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1511,
     "reportReferenceCount": 104,
-    "checkedItemCount": 483
+    "checkedItemCount": 502
   },
   "contracts": [
     {
@@ -90,11 +90,30 @@
       "reportEvidence": [
         {
           "reports": [
-            "desktop-report.json",
-            "mobile-report.json"
+            "desktop-windowed-lists-report.json",
+            "mobile-windowed-lists-report.json"
           ],
           "checkedItems": [
-            "inventory summary and swatches"
+            "inventory window shows initial mounted count and hidden color summary",
+            "inventory show-more control exposes busy text and processing aria label",
+            "inventory show-more expands hidden rows without changing inventory",
+            "inventory collapse control exposes busy text and processing aria label",
+            "inventory collapse hides extra rows without changing inventory",
+            "pattern list window shows initial mounted count and hidden pattern summary",
+            "pattern list show-more control exposes busy text and processing aria label",
+            "pattern list show-more expands hidden rows without changing patterns or inventory",
+            "pattern detail window shows initial mounted count and hidden color summary",
+            "pattern detail show-more control exposes busy text and processing aria label",
+            "pattern detail show-more expands hidden rows without changing patterns or inventory",
+            "pattern detail collapse control exposes busy text and processing aria label",
+            "pattern detail collapse hides extra rows without changing patterns or inventory",
+            "pattern list collapse control exposes busy text and processing aria label",
+            "pattern list collapse hides extra rows without changing patterns or inventory",
+            "account list window shows initial mounted count and hidden account summary",
+            "account show-more control exposes busy text and processing aria label",
+            "account show-more expands hidden rows without switching accounts",
+            "account collapse control exposes busy text and processing aria label",
+            "account collapse hides extra rows without switching accounts"
           ],
           "reportCount": 2
         }

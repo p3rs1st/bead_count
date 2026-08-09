@@ -51,6 +51,28 @@ const WEB_MISSING_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-missing
 const WEB_INCOMPATIBLE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-incompatible-backup.zip");
 const WEB_INCOMPLETE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-incomplete-backup.zip");
 const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
+const WINDOWED_LIST_CHECKED_ITEMS = [
+  "inventory window shows initial mounted count and hidden color summary",
+  "inventory show-more control exposes busy text and processing aria label",
+  "inventory show-more expands hidden rows without changing inventory",
+  "inventory collapse control exposes busy text and processing aria label",
+  "inventory collapse hides extra rows without changing inventory",
+  "pattern list window shows initial mounted count and hidden pattern summary",
+  "pattern list show-more control exposes busy text and processing aria label",
+  "pattern list show-more expands hidden rows without changing patterns or inventory",
+  "pattern detail window shows initial mounted count and hidden color summary",
+  "pattern detail show-more control exposes busy text and processing aria label",
+  "pattern detail show-more expands hidden rows without changing patterns or inventory",
+  "pattern detail collapse control exposes busy text and processing aria label",
+  "pattern detail collapse hides extra rows without changing patterns or inventory",
+  "pattern list collapse control exposes busy text and processing aria label",
+  "pattern list collapse hides extra rows without changing patterns or inventory",
+  "account list window shows initial mounted count and hidden account summary",
+  "account show-more control exposes busy text and processing aria label",
+  "account show-more expands hidden rows without switching accounts",
+  "account collapse control exposes busy text and processing aria label",
+  "account collapse hides extra rows without switching accounts",
+] as const;
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
   "base64",
@@ -1367,7 +1389,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   expect(consoleWarnings).toEqual([]);
 });
 
-test("long inventory and pattern lists render in expandable windows", async ({ page }) => {
+test("long inventory and pattern lists render in expandable windows", async ({ page }, testInfo) => {
   await seedPageState(page, windowedListState);
 
   await page.goto("/");
@@ -1472,6 +1494,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(patternDetailControls).toContainText("已显示 24 / 30 色");
   await expect(operationNotice(page)).toContainText("图纸明细已收起");
   await expect(operationNotice(page)).toContainText("已从 30 / 30 色调整为显示 24 / 30 色，图纸和库存未改变。");
+  await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toHaveCount(0);
   await showMorePatternDetailButton.click();
   await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
@@ -1553,6 +1576,15 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(operationNotice(page)).toContainText("账号列表已收起");
   await expect(operationNotice(page)).toContainText("已从 15 / 15 个账号调整为显示 12 / 15 个账号，账号数据未改变，当前账号未切换。");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-windowed-lists-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      viewport: page.viewportSize(),
+      checked: [...WINDOWED_LIST_CHECKED_ITEMS],
+    }, null, 2)}\n`,
+  );
 });
 
 test("single and batch inventory edits plus account creation work from UI controls", async ({ page }, testInfo) => {
