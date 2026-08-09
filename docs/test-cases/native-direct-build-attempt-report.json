@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T20:05:42.455Z",
+  "generatedAt": "2026-08-09T22:49:28.587Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "file": "package.json",
-      "sha256": "e0e21b0a561eca39594bf4063513aeaac0c5ded0f1188ad4d6269caebd9cb7ba"
+      "sha256": "97a8e98e8eb8d72db18e69b7e67c2a980e8931de85b2eb33653f4e3bcbaf6ecb"
     },
     {
       "file": "package-lock.json",
@@ -98,7 +98,7 @@
         "bytes": 140444258,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+          "value": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
           "files": [
             "App.tsx",
             "app.json",
@@ -151,14 +151,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Sun, 09 Aug 2026 20:05:21 GMT",
+            "Date: Sun, 09 Aug 2026 22:49:07 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2896009d88daef8-LAX"
+            "CF-RAY: a28a4fef291ead7f-LAX"
           ],
           "stderrTail": []
         },
@@ -170,8 +170,8 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.73.101",
-            "time_total=10.749175"
+            "remote_ip=104.16.72.101",
+            "time_total=10.744736"
           ],
           "stderrTail": [
             "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
@@ -209,7 +209,7 @@
         "bytes": 71836831,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+          "value": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
           "files": [
             "App.tsx",
             "app.json",

@@ -335,7 +335,7 @@ const steps: Step[] = [
   },
   {
     id: "native-target-wait",
-    command: "npx tsx scripts/verify-native-target-wait.ts",
+    command: "npm run test:native-target-wait",
     purpose:
       "Verify the native target wait helper without overwriting the saved 120-attempt target-wait evidence.",
     requiredArtifacts: [

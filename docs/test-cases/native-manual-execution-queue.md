@@ -44,8 +44,8 @@ Acceptable new native target signals:
      - busy: not ready (0 missing artifacts, 1 invalid artifacts)
      - detail: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - busy: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - detail: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - busy: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - detail: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -98,8 +98,8 @@ Acceptable new native target signals:
      - picker: not ready (0 missing artifacts, 1 invalid artifacts)
      - result: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - picker: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - result: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - picker: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - result: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -159,10 +159,10 @@ Acceptable new native target signals:
      - filtered-rows: not ready (0 missing artifacts, 1 invalid artifacts)
      - empty-failure: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - before: docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - after-main: docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - filtered-rows: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - empty-failure: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - before: docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - after-main: docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - filtered-rows: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - empty-failure: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -215,14 +215,14 @@ Acceptable new native target signals:
      - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
      - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
    - Device fixture targets:
-     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 7de3544465e71ced5221aa6c8e4689f0cffc663281dc471683edb7144c96451c)
-     - web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 e140d0403f0137311a90c275451ddf81980d1dfe558ec2739e41df8d3018cb34)
-     - web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 d321958148707de24fe64462fdcef196bf05f3fad9a1129ea24a9b1db9fc2a88)
-     - web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (223845 bytes, sha256 827833d9d46cad117b56a34ae826764ad844cf70eaa46fde5db35624d55b5399)
+     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 c6f0b9b00567e8e5b096dd4742881f191542011eb2bd9f3b03c2c867700ab1b0)
+     - web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 73a2da413e7358352337c180b3f6c649d4f212026a5a8930d58a338183385bb4)
+     - web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 cad0c349b22f1578c64dd7108ef82d87eae878a06121d147929488c41522ec74)
+     - web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (223845 bytes, sha256 a21f0c39684e81ed240acd76ea6c2b10b5fa22a0536a9fd4501ab0cc6c65a998)
      - web-invalid-backup: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip (16 bytes, sha256 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb)
-     - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 d2eb5858a7bbcd29502cb5c292719d627e9c36aa76b91b4028a8931f5e9a6ad0)
-     - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 c1566334d9ced6d8d0da74ab6b21cc2083e714904f426caa3bc59b919405f2fd)
-     - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 8ff30665643c4deb6a3df955422fe048a9610948ef53dd1c42c85bb62c2976b4)
+     - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 47407c6ca683eca2783d74968e3de658d78d48edfd90e23aea20fa7f80e28019)
+     - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 b66e89fac19cd0689eb6ffba91f552607360bd3940b993106018b078a51f6a79)
+     - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 34f79119d950b02932a609f8bb09d26460a8d9ad9ecf9c37cf052374997000ac)
    - Missing evidence: 0
    - Missing evidence recovery: none
    - Missing E prompts: 11
@@ -252,15 +252,15 @@ Acceptable new native target signals:
      - incompatible-version: not ready (0 missing artifacts, 1 invalid artifacts)
      - incomplete-failure: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - before: docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - after: docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - missing-image-warning: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - dirty-sanitized: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - invalid-nonzip: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - corrupt-manifest: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - missing-manifest: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - incompatible-version: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - incomplete-failure: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - before: docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - after: docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - missing-image-warning: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - dirty-sanitized: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - invalid-nonzip: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - corrupt-manifest: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - missing-manifest: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - incompatible-version: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - incomplete-failure: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -345,10 +345,10 @@ Acceptable new native target signals:
      - pattern-share-sheet: not ready (0 missing artifacts, 1 invalid artifacts)
      - completion: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - inventory-share-sheet: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - backup-share-sheet: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - pattern-share-sheet: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - completion: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - inventory-share-sheet: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - backup-share-sheet: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - pattern-share-sheet: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - completion: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -388,7 +388,7 @@ Acceptable new native target signals:
      - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 7de3544465e71ced5221aa6c8e4689f0cffc663281dc471683edb7144c96451c)
+     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 c6f0b9b00567e8e5b096dd4742881f191542011eb2bd9f3b03c2c867700ab1b0)
    - Missing evidence: 0
    - Missing evidence recovery: none
    - Missing E prompts: 8
@@ -406,9 +406,9 @@ Acceptable new native target signals:
      - backup-import: not ready (0 missing artifacts, 1 invalid artifacts)
      - backup-export: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - recognition: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - backup-import: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - backup-export: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - recognition: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - backup-import: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - backup-export: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -467,10 +467,10 @@ Acceptable new native target signals:
      - dragged-zoomed: not ready (0 missing artifacts, 1 invalid artifacts)
      - viewer-closed: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -523,9 +523,9 @@ Acceptable new native target signals:
      - native-visual-review-pattern-detail: not ready (0 missing artifacts, 1 invalid artifacts)
      - native-visual-review-account-export: not ready (0 missing artifacts, 1 invalid artifacts)
    - Invalid artifact reasons:
-     - native-visual-review-inventory: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - native-visual-review-pattern-detail: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
-     - native-visual-review-account-export: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+     - native-visual-review-inventory: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - native-visual-review-pattern-detail: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
+     - native-visual-review-account-export: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: stale_app_source_evidence_needs_recapture
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
@@ -660,22 +660,22 @@ Fixtures ready on device: no
   - Local: docs/test-cases/ui/web-import-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip
   - Bytes: 112054
-  - SHA-256: 7de3544465e71ced5221aa6c8e4689f0cffc663281dc471683edb7144c96451c
+  - SHA-256: c6f0b9b00567e8e5b096dd4742881f191542011eb2bd9f3b03c2c867700ab1b0
 - web-incomplete-backup
   - Local: docs/test-cases/ui/web-incomplete-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip
   - Bytes: 239
-  - SHA-256: e140d0403f0137311a90c275451ddf81980d1dfe558ec2739e41df8d3018cb34
+  - SHA-256: 73a2da413e7358352337c180b3f6c649d4f212026a5a8930d58a338183385bb4
 - web-missing-pattern-image-backup
   - Local: docs/test-cases/ui/web-missing-pattern-image-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip
   - Bytes: 1298
-  - SHA-256: d321958148707de24fe64462fdcef196bf05f3fad9a1129ea24a9b1db9fc2a88
+  - SHA-256: cad0c349b22f1578c64dd7108ef82d87eae878a06121d147929488c41522ec74
 - web-dirty-backup
   - Local: docs/test-cases/ui/web-dirty-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip
   - Bytes: 223845
-  - SHA-256: 827833d9d46cad117b56a34ae826764ad844cf70eaa46fde5db35624d55b5399
+  - SHA-256: a21f0c39684e81ed240acd76ea6c2b10b5fa22a0536a9fd4501ab0cc6c65a998
 - web-invalid-backup
   - Local: docs/test-cases/ui/web-invalid-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip
@@ -685,17 +685,17 @@ Fixtures ready on device: no
   - Local: docs/test-cases/ui/web-corrupt-manifest-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip
   - Bytes: 157
-  - SHA-256: d2eb5858a7bbcd29502cb5c292719d627e9c36aa76b91b4028a8931f5e9a6ad0
+  - SHA-256: 47407c6ca683eca2783d74968e3de658d78d48edfd90e23aea20fa7f80e28019
 - web-missing-manifest-backup
   - Local: docs/test-cases/ui/web-missing-manifest-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip
   - Bytes: 141
-  - SHA-256: c1566334d9ced6d8d0da74ab6b21cc2083e714904f426caa3bc59b919405f2fd
+  - SHA-256: b66e89fac19cd0689eb6ffba91f552607360bd3940b993106018b078a51f6a79
 - web-incompatible-backup
   - Local: docs/test-cases/ui/web-incompatible-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip
   - Bytes: 236
-  - SHA-256: 8ff30665643c4deb6a3df955422fe048a9610948ef53dd1c42c85bb62c2976b4
+  - SHA-256: 34f79119d950b02932a609f8bb09d26460a8d9ad9ecf9c37cf052374997000ac
 
 ### native-export-share-sheets
 
@@ -712,7 +712,7 @@ Fixtures ready on device: no
   - Local: docs/test-cases/ui/web-import-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip
   - Bytes: 112054
-  - SHA-256: 7de3544465e71ced5221aa6c8e4689f0cffc663281dc471683edb7144c96451c
+  - SHA-256: c6f0b9b00567e8e5b096dd4742881f191542011eb2bd9f3b03c2c867700ab1b0
 
 ### native-zoom-gesture
 
@@ -1140,7 +1140,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
   - Label: detail
   - Ready: no
@@ -1155,7 +1155,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### native-pattern-downloaded-webp
 
@@ -1173,7 +1173,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
   - Label: result
   - Ready: no
@@ -1188,7 +1188,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### native-excel-import
 
@@ -1206,7 +1206,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
   - Label: after-main
   - Ready: no
@@ -1221,7 +1221,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
   - Label: filtered-rows
   - Ready: no
@@ -1236,7 +1236,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
   - Label: empty-failure
   - Ready: no
@@ -1251,7 +1251,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### native-backup-import
 
@@ -1269,7 +1269,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
   - Label: after
   - Ready: no
@@ -1284,7 +1284,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`
   - Label: missing-image-warning
   - Ready: no
@@ -1299,7 +1299,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`
   - Label: dirty-sanitized
   - Ready: no
@@ -1314,7 +1314,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`
   - Label: invalid-nonzip
   - Ready: no
@@ -1329,7 +1329,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`
   - Label: corrupt-manifest
   - Ready: no
@@ -1344,7 +1344,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`
   - Label: missing-manifest
   - Ready: no
@@ -1359,7 +1359,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
   - Label: incompatible-version
   - Ready: no
@@ -1374,7 +1374,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
   - Label: incomplete-failure
   - Ready: no
@@ -1389,7 +1389,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### native-export-share-sheets
 
@@ -1407,7 +1407,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
   - Label: backup-share-sheet
   - Ready: no
@@ -1422,7 +1422,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
   - Label: pattern-share-sheet
   - Ready: no
@@ -1437,7 +1437,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
   - Label: completion
   - Ready: no
@@ -1452,7 +1452,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### native-runtime-responsiveness
 
@@ -1471,7 +1471,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
   - Label: backup-import
   - Ready: no
@@ -1487,7 +1487,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
   - Label: backup-export
   - Ready: no
@@ -1503,7 +1503,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### native-zoom-gesture
 
@@ -1521,7 +1521,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
   - Label: pinch-zoomed
   - Ready: no
@@ -1536,7 +1536,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
   - Label: dragged-zoomed
   - Ready: no
@@ -1551,7 +1551,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
   - Label: viewer-closed
   - Ready: no
@@ -1566,7 +1566,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 ### human-visual-review
 
@@ -1584,7 +1584,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
   - Label: native-visual-review-pattern-detail
   - Ready: no
@@ -1599,7 +1599,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 - Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence`
   - Label: native-visual-review-account-export
   - Ready: no
@@ -1614,7 +1614,7 @@ Each capture command below lists the evidence files the helper should create. Us
     - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
   - Missing artifacts: none
   - Invalid artifact reasons:
-    - docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt: capture provenance must include current App source fingerprint f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt: capture provenance must include current App source fingerprint 371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019
 
 
 ## Cases
@@ -1833,14 +1833,14 @@ Fixture files:
 - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
 - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
 Fixture staging targets:
-- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 7de3544465e71ced5221aa6c8e4689f0cffc663281dc471683edb7144c96451c)
-- web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 e140d0403f0137311a90c275451ddf81980d1dfe558ec2739e41df8d3018cb34)
-- web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 d321958148707de24fe64462fdcef196bf05f3fad9a1129ea24a9b1db9fc2a88)
-- web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (223845 bytes, sha256 827833d9d46cad117b56a34ae826764ad844cf70eaa46fde5db35624d55b5399)
+- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 c6f0b9b00567e8e5b096dd4742881f191542011eb2bd9f3b03c2c867700ab1b0)
+- web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 73a2da413e7358352337c180b3f6c649d4f212026a5a8930d58a338183385bb4)
+- web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 cad0c349b22f1578c64dd7108ef82d87eae878a06121d147929488c41522ec74)
+- web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (223845 bytes, sha256 a21f0c39684e81ed240acd76ea6c2b10b5fa22a0536a9fd4501ab0cc6c65a998)
 - web-invalid-backup: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip (16 bytes, sha256 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb)
-- web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 d2eb5858a7bbcd29502cb5c292719d627e9c36aa76b91b4028a8931f5e9a6ad0)
-- web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 c1566334d9ced6d8d0da74ab6b21cc2083e714904f426caa3bc59b919405f2fd)
-- web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 8ff30665643c4deb6a3df955422fe048a9610948ef53dd1c42c85bb62c2976b4)
+- web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 47407c6ca683eca2783d74968e3de658d78d48edfd90e23aea20fa7f80e28019)
+- web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 b66e89fac19cd0689eb6ffba91f552607360bd3940b993106018b078a51f6a79)
+- web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 34f79119d950b02932a609f8bb09d26460a8d9ad9ecf9c37cf052374997000ac)
 Missing evidence: 0
 Missing evidence recovery: none
 Capture manifest ready: 0/9
@@ -2003,7 +2003,7 @@ Fixture files:
 - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 7de3544465e71ced5221aa6c8e4689f0cffc663281dc471683edb7144c96451c)
+- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112054 bytes, sha256 c6f0b9b00567e8e5b096dd4742881f191542011eb2bd9f3b03c2c867700ab1b0)
 Missing evidence: 0
 Missing evidence recovery: none
 Capture manifest ready: 0/3

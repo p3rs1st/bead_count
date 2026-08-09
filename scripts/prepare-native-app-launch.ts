@@ -271,11 +271,13 @@ const runToFile = (command: string, args: string[], outputPath: string, timeout 
   }
 };
 
+const formatCommandArtifact = (lines: string[]) => `${lines.join("\n").replace(/\n+$/u, "")}\n`;
+
 const writeCommand = (fileName: string, result: RunResult) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
   writeFileSync(
     filePath,
-    [
+    formatCommandArtifact([
       `$ ${result.command}`,
       `exitCode=${result.exitCode ?? "null"}`,
       `signal=${result.signal ?? "null"}`,
@@ -285,8 +287,7 @@ const writeCommand = (fileName: string, result: RunResult) => {
       "",
       "stderr:",
       result.stderr.trim(),
-      "",
-    ].join("\n"),
+    ]),
   );
   return path.relative(process.cwd(), filePath);
 };

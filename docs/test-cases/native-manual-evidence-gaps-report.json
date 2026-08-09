@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-09T22:39:30.704Z",
+  "generatedAt": "2026-08-09T23:04:00.582Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -27,27 +27,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "03c473018e0c1d649c3839a5407be5dbfebc2ac6a85e88eb7721d64177916786"
+      "sha256": "240a594fbd0627ae298e9837b63cda1b7a3dadda6df0263471d4d1a78db3f759"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "c5a18e680db385751a871f0dce6e2c8ca237cad79b5d9f1655c4709cf2b09c83"
+      "sha256": "8120d9caf4391b6ac5d0faa877dfbae182b51a824544b844d736c6672ce7802b"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "374d33cbef16077441d283130a1d7ba707644a84fb4d723e9fe9a08c067f010d"
+      "sha256": "979ad717b130a44c0e6853b24775d9756e7e425696a6fcca6ba869b951360d71"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "5818b3482284d36fd820b5a0b0e0cf6c92e79c46c07245e2a42f16379952309b"
+      "sha256": "1b2d65ac90d8e27e88be7228b87d8334b5c903f863552c4c2f4937ffe45a53db"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "2181861d4a98c1c44b66ad407f0fcd5be38e0244f99d3d113dad3b1ea2fae9c3"
+      "sha256": "6548e485187a4b81c22abbdaddc74cbbdb128918cafb1e7c230ca67a89ea4861"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "30613e245b0b3ac19b14caded5791dea4045b31b8d9ade7856db29f7023f8499"
+      "sha256": "85f8a9db2416112a6e4a2bad9de6154141f57dedfec1f91e3c6fddc73afdab90"
     }
   ],
   "passed": true,
@@ -66,7 +66,7 @@
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+    "value": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
     "files": [
       "App.tsx",
       "app.json",
@@ -198,7 +198,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -304,7 +304,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 3,
@@ -428,7 +428,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -534,7 +534,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 3,
@@ -662,7 +662,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -838,7 +838,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 5,
@@ -1022,7 +1022,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1373,7 +1373,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 10,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 10,
@@ -1685,7 +1685,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1861,7 +1861,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 5,
@@ -2013,7 +2013,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2169,7 +2169,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,
@@ -2313,7 +2313,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2499,7 +2499,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,
@@ -2639,7 +2639,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2790,7 +2790,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "f23e9e00f1b4af311a98b8a3cfe59b3ef7e8725f5a0b2d4c460c8b5142ea3d94",
+        "currentFingerprint": "371162ff65c7fceef108694c677d7e064b27fe62f65c9a4c7199ae1ec9b71019",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,

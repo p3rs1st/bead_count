@@ -21,7 +21,7 @@ const NATIVE_TARGET_GATE_ARTIFACT = "docs/test-cases/native-target-gate.md";
 const NATIVE_READINESS_REPORT_ARTIFACT = "docs/test-cases/native-readiness-report.json";
 const NATIVE_MANUAL_HANDOFF_ARTIFACT = "docs/test-cases/native-manual-handoff.md";
 const NATIVE_TARGET_WAIT_COMMAND =
-  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");

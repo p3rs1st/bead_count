@@ -31,11 +31,10 @@ type NativeManualExecutionQueueReport = {
 };
 
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
-const npxCommand = process.platform === "win32" ? "npx.cmd" : "npx";
 const nativeTargetWaitVerifier = {
   afterScript: "test:native-target-signal",
-  command: npxCommand,
-  args: ["tsx", "scripts/verify-native-target-wait.ts"],
+  command: npmCommand,
+  args: ["run", "test:native-target-wait"],
   report: "docs/test-cases/native-target-wait-report.json",
 } as const;
 

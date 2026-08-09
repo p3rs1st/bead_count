@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-09T22:34:50.543Z",
+  "generatedAt": "2026-08-09T23:03:23.630Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "72f0becce086145e8c8f42fede06cda86240604dbb24888294b51f5eaf1a18b9"
+      "sha256": "32be97c0129434c1ab3e6cac70c5bb906f061b43405890b29ac47369e575fe94"
     },
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "8be0174d298a5ece0d8d7e120119d286c7040ceeefb1ccea2a68bb97a6626a23"
+      "sha256": "981a500fbc2f67e48ee813796f31badab38d3e3dda5989b24720737ddb8cf6cc"
     }
   ],
   "passed": true,
@@ -15,8 +15,8 @@
   "waitReport": "docs/test-cases/native-target-signal-wait-report.json",
   "verifierMode": {
     "id": "single-probe-verifier",
-    "command": "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npx tsx scripts/wait-native-target-signal.ts",
-    "recommendedWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts",
+    "command": "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npm run native-target-wait",
+    "recommendedWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
     "wroteWaitReport": "<temp>/native-target-signal-wait-report.json",
     "preservedWaitReport": "docs/test-cases/native-target-signal-wait-report.json",
     "mustNotBeTreatedAsRecommendedWaitRun": true
@@ -24,6 +24,8 @@
   "singleProbe": {
     "exitCode": 0,
     "stdoutTail": [
+      "> bead_count@1.0.0 native-target-wait",
+      "> tsx scripts/wait-native-target-signal.ts",
       "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false."
     ],
     "stderrTail": [],
@@ -35,15 +37,18 @@
   },
   "currentWaitReport": {
     "status": "still_blocked",
-    "attemptCount": 120,
-    "maxAttempts": 120,
+    "attemptCount": 1,
+    "maxAttempts": 1,
     "onlineAdbDeviceCount": 0,
     "devKvmExists": false,
     "hardwareAcceleratedEmulatorAvailable": false
   },
   "invalidAttempts": {
     "exitCode": 1,
-    "stdoutTail": [],
+    "stdoutTail": [
+      "> bead_count@1.0.0 native-target-wait",
+      "> tsx scripts/wait-native-target-signal.ts"
+    ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
       "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:86:3)",
@@ -66,7 +71,10 @@
   },
   "invalidInterval": {
     "exitCode": 1,
-    "stdoutTail": [],
+    "stdoutTail": [
+      "> bead_count@1.0.0 native-target-wait",
+      "> tsx scripts/wait-native-target-signal.ts"
+    ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
       "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:84:3)",

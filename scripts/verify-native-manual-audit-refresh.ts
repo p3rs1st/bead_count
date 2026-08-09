@@ -130,7 +130,7 @@ assert.deepEqual(
 );
 assert(
   refreshSource.includes('afterScript: "test:native-target-signal"') &&
-    refreshSource.includes('args: ["tsx", "scripts/verify-native-target-wait.ts"]') &&
+    refreshSource.includes('args: ["run", "test:native-target-wait"]') &&
     refreshSource.includes('report: "docs/test-cases/native-target-wait-report.json"'),
   "refresh script must define the native target wait verifier hook after target-signal refresh",
 );
@@ -147,7 +147,7 @@ let report = {
   refreshScript: REFRESH_SCRIPT,
   nativeTargetWaitVerifier: {
     afterScript: "test:native-target-signal",
-    command: "npx tsx scripts/verify-native-target-wait.ts",
+    command: "npm run test:native-target-wait",
     report: "docs/test-cases/native-target-wait-report.json",
   },
   guardrailCommandCount: guardrailCommands.length,

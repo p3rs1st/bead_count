@@ -146,7 +146,7 @@ const run = async () => {
           "npm run test:native-manual-session-preflight",
         ]
       : [
-          "Leave this helper running with NATIVE_TARGET_WAIT_ATTEMPTS and NATIVE_TARGET_WAIT_INTERVAL_SECONDS while connecting a device.",
+          "Leave npm run native-target-wait running with NATIVE_TARGET_WAIT_ATTEMPTS and NATIVE_TARGET_WAIT_INTERVAL_SECONDS while connecting a device.",
           "After a signal appears, run npm run test:native-target-signal and continue only when the rerun gate opens.",
         ],
     completionBoundary: {

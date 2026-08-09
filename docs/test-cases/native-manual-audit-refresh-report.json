@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-08T23:45:42.712Z",
+  "generatedAt": "2026-08-09T22:46:03.073Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "73931a95061375e0a5df4750805d6785339f53c4b3d257aaad2c5642c7f54b71"
+      "sha256": "4708bb8012f144f359c83e915ee75715da88f2269f944aed17b1fd8d12e72d57"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,14 +11,14 @@
     },
     {
       "file": "scripts/refresh-native-manual-audit-evidence.ts",
-      "sha256": "fd520374055863c7b16a3d54ec9aaecd6fa7fc718ae6a2a08898f165df6e459e"
+      "sha256": "48bdb8319e9819bdd93b91db8b4a7ffd817e8a5e8fb3ca30c937159e3cb50316"
     }
   ],
   "passed": true,
   "refreshScript": "scripts/refresh-native-manual-audit-evidence.ts",
   "nativeTargetWaitVerifier": {
     "afterScript": "test:native-target-signal",
-    "command": "npx tsx scripts/verify-native-target-wait.ts",
+    "command": "npm run test:native-target-wait",
     "report": "docs/test-cases/native-target-wait-report.json"
   },
   "guardrailCommandCount": 9,

@@ -388,7 +388,7 @@ type NativeTargetWaitVerifierReport = {
 };
 
 const nativeTargetWaitCommand =
-  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 
 type ExitCriterionUnblockPlan = {
   id: string;
@@ -1985,7 +1985,7 @@ const expectedLocalAuditSteps = [
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
   { id: "native-host-capability", command: "npx tsx scripts/verify-native-host-capability.ts" },
   { id: "native-target-signal", command: "npm run test:native-target-signal" },
-  { id: "native-target-wait", command: "npx tsx scripts/verify-native-target-wait.ts" },
+  { id: "native-target-wait", command: "npm run test:native-target-wait" },
   { id: "manual-plan", command: "npm run test:manual-plan" },
   { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
@@ -4866,6 +4866,16 @@ const appSource = readText("App.tsx");
 const webTestSource = readText("tests/web-ui.spec.ts");
 const verificationDoc = readText("docs/verification.md");
 const packageJson = JSON.parse(readText("package.json")) as PackageJson;
+assert.equal(
+  packageJson.scripts["native-target-wait"],
+  "tsx scripts/wait-native-target-signal.ts",
+  "package.json must expose the long-running native target wait helper as an npm script",
+);
+assert.equal(
+  packageJson.scripts["test:native-target-wait"],
+  "tsx scripts/verify-native-target-wait.ts",
+  "package.json must expose the native target wait verifier as an npm script",
+);
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -11710,7 +11720,7 @@ assert.deepEqual(
   {
     id: "single-probe-verifier",
     command:
-      "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npx tsx scripts/wait-native-target-signal.ts",
+      "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npm run native-target-wait",
     recommendedWaitCommand: nativeTargetWaitCommand,
     wroteWaitReport: "<temp>/native-target-signal-wait-report.json",
     preservedWaitReport: "docs/test-cases/native-target-signal-wait-report.json",

@@ -45,9 +45,9 @@ const VERIFIER_TEMP_DIR = mkdtempSync(path.join(os.tmpdir(), "bead-count-native-
 const VERIFIER_WAIT_REPORT_PATH = path.join(VERIFIER_TEMP_DIR, "native-target-signal-wait-report.json");
 const WAIT_SCRIPT = "scripts/wait-native-target-signal.ts";
 const SINGLE_PROBE_COMMAND =
-  "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npx tsx scripts/wait-native-target-signal.ts";
+  "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npm run native-target-wait";
 const RECOMMENDED_WAIT_COMMAND =
-  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npx tsx scripts/wait-native-target-signal.ts";
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const sourceSnapshotPaths = ["scripts/verify-native-target-wait.ts", WAIT_SCRIPT] as const;
 
 const sha256File = (relativePath: string) =>
@@ -60,7 +60,7 @@ const buildSourceSnapshots = () =>
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const outputTail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const runWait = (extraEnv: Record<string, string> = {}) =>
-  spawnSync("npx", ["tsx", WAIT_SCRIPT], {
+  spawnSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "native-target-wait"], {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout: 30000,
