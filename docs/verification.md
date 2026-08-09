@@ -54,6 +54,7 @@ npm run test:native-bundles
 npm run test:android-emulator-probe
 npm run test:native-readiness
 npm run test:native-unblocker
+npx tsx scripts/verify-native-host-capability.ts
 npm run test:native-target-signal
 npm run test:native-device-evidence
 npm run test:native-fixture-staging
@@ -411,6 +412,8 @@ Generated cases in `scripts/verify-core.ts`:
    - Cross-checks prior persisted-package reuse and quick UI capture evidence from `docs/test-cases/native-launch-attempt-report.json`.
    - Records the current blocker result: no adb device is online, hardware-accelerated emulator execution is unavailable on this host, and the prior package-reuse/quick-capture paths did not produce usable bead_count app UI.
    - Saves `docs/test-cases/native-unblocker-report.json` plus `docs/test-cases/native-target-gate.md`, a generated Markdown gate summary with the current adb/KVM/AVD signals, acceptable new native target signals, next actions, and completion boundary.
+   - The local audit also runs `npx tsx scripts/verify-native-host-capability.ts`, which saves `docs/test-cases/native-host-capability-report.json` and `docs/test-cases/native-host-capability.md` with the current online-adb, CPU virtualization, `/dev/kvm`, and emulator-acceleration diagnostics.
+   - The native host capability report is diagnostic only. It does not install or launch the app, execute picker/share-sheet/gesture/responsiveness flows, collect native case evidence, or count as completion evidence.
    - `npm run test:native-target-signal` saves `docs/test-cases/native-target-signal-report.json`, a read-only fast check for online adb devices and KVM/emulator acceleration that points to the connected-device sequence when a new target signal appears.
    - This does not execute picker, share-sheet, gesture, responsiveness, or native visual review cases; it only records whether there is a current local path worth using for those cases.
 
@@ -489,6 +492,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the current UI artifact manifest and native contract report before relying on them.
    - Verifies the native readiness report before relying on environment capability, native/manual queue, recommended session, or completed-candidate gate claims.
    - Verifies the native unblocker report before relying on current local blocker claims.
+   - Verifies the native host capability report and Markdown before relying on host-level adb/KVM/emulator diagnostics, while keeping them separate from native/manual completion evidence.
    - Verifies the native device evidence report before relying on connected-device artifact claims.
    - Verifies the native manual handoff report before relying on the runbook, draft, capture, fixture staging, and safe apply chain.
    - Verifies the native manual execution queue report before relying on the short real-device capture command queue.
@@ -516,6 +520,8 @@ The executable plan is saved in `docs/test-cases/manual-native-plan.json`. The e
 Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. The readiness report now mirrors the native/manual execution queue and records 8 required cases, 1 missing evidence entry, including 54 required evidence items, 46 required steps, 38 expected results, and 44 required outcome notes still missing, plus 31 capture commands, 0 ready capture commands, 0 missing capture artifacts, and 31 invalid capture artifacts. It also records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands, while confirming `docs/test-cases/manual-native-results.completed-candidate.json` is absent and default candidate initialization is blocked until capture artifacts and canonical notes exist. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
 Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`, with a generated gate summary in `docs/test-cases/native-target-gate.md`. The fast target-signal check is saved in `docs/test-cases/native-target-signal-report.json`; it only reads adb and KVM/emulator acceleration state, does not install or launch the app, and should be rerun when a device or KVM-capable host becomes available. Current reports record that no adb device is online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
+
+Current native host capability diagnostics are saved in `docs/test-cases/native-host-capability-report.json` and `docs/test-cases/native-host-capability.md`. The local audit runs `npx tsx scripts/verify-native-host-capability.ts` to record online adb devices, CPU virtualization flags, `/dev/kvm`, and emulator acceleration status. On this workstation it currently records no usable native target capability, so it is a routing diagnostic only and does not replace native picker, share-sheet, gesture, responsiveness, or visual-review evidence.
 
 Current native device evidence collection is saved in `docs/test-cases/native-device-evidence-report.json`. With no device connected, it records a blocked no-device result. After connecting a real Android device or stable emulator, run `npm run test:native-device-evidence` to capture device properties, package state, foreground focus, screenshot, and logcat artifacts under `docs/test-cases/native-device-evidence/`; then execute the manual cases, fill `docs/test-cases/manual-native-results.completed-candidate.json`, run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`, and only then run `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply` to update `docs/test-cases/manual-native-results.json`.
 
