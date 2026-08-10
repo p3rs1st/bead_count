@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, wri
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deflateSync } from "node:zlib";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualResult = {
   caseId: string;
@@ -135,6 +136,7 @@ const sha256File = (relativePath: string) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-manual-plan-negative.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/verify-manual-plan.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
@@ -3023,5 +3025,5 @@ const report = {
     "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent, placeholder, or semantically incomplete native/manual results.",
 };
 
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report), null, 2)}\n`);
 console.log(`Manual/native negative verification passed: ${caseResults.length} invalid result shapes rejected.`);

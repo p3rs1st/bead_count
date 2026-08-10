@@ -2647,6 +2647,7 @@ const expectedNativeManualSessionCommandSummaries = [
 ] as const;
 const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
