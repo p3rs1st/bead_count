@@ -66,8 +66,6 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
   "scripts/apply-native-manual-results.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/init-native-manual-result-candidate.ts",
-  "scripts/prepare-native-app-launch.ts",
-  "scripts/stage-native-fixtures.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-manual-plan-negative.ts",

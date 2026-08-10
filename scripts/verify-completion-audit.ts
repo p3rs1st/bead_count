@@ -2626,10 +2626,12 @@ const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
 ] as const;
 const expectedNativeFixtureStagingSourceSnapshotFiles = [
   "scripts/stage-native-fixtures.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
   "scripts/prepare-native-app-launch.ts",
+  "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;

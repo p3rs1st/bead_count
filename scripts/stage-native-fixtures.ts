@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type RunResult = {
   command: string;
@@ -39,7 +40,11 @@ const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-r
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const DEVICE_DIR = "/sdcard/Download/bead-count-test-fixtures";
-const sourceSnapshotPaths = ["scripts/stage-native-fixtures.ts", "docs/test-cases/native-unblocker-report.json"] as const;
+const sourceSnapshotPaths = [
+  "scripts/stage-native-fixtures.ts",
+  "scripts/stableGeneratedReport.ts",
+  "docs/test-cases/native-unblocker-report.json",
+] as const;
 
 const fixtures: Fixture[] = [
   {
@@ -249,7 +254,7 @@ if (!adbExists) {
       : `A device was selected (${selectedSerial}), but fixture staging failed.`;
 }
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -301,6 +306,7 @@ if (report.status === "staged") {
   assert(report.pushResults.every((push) => push.exitCode === 0), "staged fixtures must have successful push results");
 }
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native rerun gate: ${report.rerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);
