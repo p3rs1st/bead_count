@@ -169,6 +169,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "{collectionFillActionText(collection.label)}",
       "accessibilityHint={collectionFillAccessibilityHint(collection.label, collection.colors.length)}",
       "await runBusy('填入色卡', async () =>",
+      "notifyBatchDraftGenerationStarted('色卡填入', `${collection.label} 的 ${collection.colors.length} 种颜色正在整理到批量输入`);",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
       "notify('已填入色卡', appendBatchReplacementNotice(`${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。${batchPrefillNoInventoryChangeText}`), 'info');",
     ],
@@ -177,6 +178,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
           "batch palette shortcut fills all MARD/COCO rows",
+          "batch palette shortcut start notice explains batch draft generation and unchanged data",
           "batch palette shortcut closes pending color suggestions",
         ],
       },
@@ -196,6 +198,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';",
       "{dataLowStockFillActionText}",
       "await runBusy('生成补库存', async () =>",
+      "notifyBatchDraftGenerationStarted('低库存补货生成', `${lowStockRows.length} 种低库存颜色正在按补货目标 ${lowStockTarget} 个整理到批量输入`);",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
       "notify('已生成补库存记录', appendBatchReplacementNotice(",
     ],
@@ -204,6 +207,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
           "low stock warning can generate replenishment batch rows",
+          "low stock replenishment start notice explains batch draft generation and unchanged data",
           "low stock replenishment notice summarizes target and total amount",
           "low stock replenishment notice shows inventory total after replenishment",
           "low stock replenishment action exposes an explicit batch-fill label",
@@ -345,6 +349,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "accessibilityHint={filteredPatternShortageFillAccessibilityHint}",
       "{filteredPatternShortageFillText}",
       "await runBusy('生成筛选缺口', async () =>",
+      "notifyBatchDraftGenerationStarted('筛选图纸缺口生成', `${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸的合并缺口正在整理到批量输入`);",
       "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);",
       "notify(\n        '已填入筛选缺口',",
     ],
@@ -354,6 +359,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "combined pattern shortage can be copied into batch inventory input",
           "combined pattern shortage copy returns to inventory batch input",
+          "combined pattern shortage start notice explains batch draft generation and unchanged data",
           "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
           "combined pattern shortage copy notice shows inventory total after filling shortage",
         ],
@@ -454,6 +460,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const patternShortageFillAccessibilityHint = patternActionShortageCount\n    ? `会把 ${patternActionShortageCount} 色图纸缺口填入批量输入，共缺 ${patternActionData?.shortageTotal ?? 0} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${patternActionData?.afterRefillTotal ?? totalBeads} 个。`\n    : unavailableBatchInputAccessibilityHint;",
       "accessibilityHint={patternShortageFillAccessibilityHint}",
       "await runBusy('生成缺口', async () =>",
+      "notifyBatchDraftGenerationStarted('图纸缺口生成', `${pattern.name} 的 ${shortage.length} 种缺口正在整理到批量输入`);",
       "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);",
       "notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + shortageTotal} 个。`), 'info');",
     ],
@@ -463,6 +470,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "shortage can be copied into batch inventory input",
           "shortage copy closes dialog and returns to inventory batch input",
+          "shortage copy start notice explains batch draft generation and unchanged data",
           "shortage copy notice summarizes pattern name and total missing bead count",
           "shortage copy notice shows inventory total after filling shortage",
         ],

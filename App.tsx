@@ -2076,6 +2076,13 @@ function AppContent() {
       syncForWeb,
     );
   };
+  const notifyBatchDraftGenerationStarted = (title: string, detail: string) => {
+    notify(
+      `${title}已开始`,
+      `${detail}；只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。`,
+      'info',
+    );
+  };
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
@@ -3770,6 +3777,9 @@ function AppContent() {
       return;
     }
     await runBusy('填入色卡', async () => {
+      notifyBatchDraftGenerationStarted('色卡填入', `${collection.label} 的 ${collection.colors.length} 种颜色正在整理到批量输入`);
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);
       closeColorSuggestionMenu();
       setBatchCodes(batchCodes);
@@ -3913,6 +3923,9 @@ function AppContent() {
       return;
     }
     await runBusy('生成补库存', async () => {
+      notifyBatchDraftGenerationStarted('低库存补货生成', `${lowStockRows.length} 种低库存颜色正在按补货目标 ${lowStockTarget} 个整理到批量输入`);
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);
       closeColorSuggestionMenu();
       setBatchCodes(batchCodes);
@@ -4286,6 +4299,9 @@ function AppContent() {
       return;
     }
     await runBusy('生成缺口', async () => {
+      notifyBatchDraftGenerationStarted('图纸缺口生成', `${pattern.name} 的 ${shortage.length} 种缺口正在整理到批量输入`);
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);
       setBatchCodes(batchCodes);
       setBatchDelta('');
@@ -4307,6 +4323,9 @@ function AppContent() {
       return;
     }
     await runBusy('生成筛选缺口', async () => {
+      notifyBatchDraftGenerationStarted('筛选图纸缺口生成', `${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸的合并缺口正在整理到批量输入`);
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);
       if (!shortageBatch.colorCount) {
         notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，库存和图纸未改变。', 'info');

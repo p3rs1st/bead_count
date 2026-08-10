@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-10T12:52:41.517Z",
+  "generatedAt": "2026-08-10T13:47:15.361Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1ba87054e88ea3a1fddfe3aa7759a33a0b250f09b3758cd26e92363b66e4accd"
+      "sha256": "bfd9e245707e2b19985bc474d41d15dc172c6c6fa201270f3cae1cd89b999c69"
     },
     {
       "file": "App.tsx",
-      "sha256": "57738a360137f4c4632566e1a85466123be29ab316ae043a95c277895ed8c7e6"
+      "sha256": "ab322021e10d22a2728adff9e24461f26ab9cc8a80bc4c8d7c7bbfbef31f12dd"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0715254b9e9cc51504ff60cc853ac8303b853efff4ac9569ce6805247f2b0d05"
+      "sha256": "0c2fdeecdf4b01d4d04e57692ce1dd3f306221361e29d419e1dad09b6732fa0c"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37136,
+      "bytes": 37013,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34332,
+      "bytes": 34334,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33052,
+      "bytes": 31922,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38164,
+      "bytes": 38162,
       "width": 1280,
       "height": 900
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 159,
+      "checkedCount": 161,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -237,7 +237,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 156,
+      "checkedCount": 158,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -357,7 +357,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 159,
+      "checkedCount": 161,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -387,7 +387,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 156,
+      "checkedCount": 158,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1658,6 +1658,7 @@
           "low stock reset notice confirms default target without changing inventory",
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
+          "low stock replenishment start notice explains batch draft generation and unchanged data",
           "low stock replenishment notice summarizes target and total amount",
           "low stock replenishment notice shows inventory total after replenishment",
           "low stock replenishment action exposes an explicit batch-fill label",
@@ -1676,6 +1677,7 @@
           "inventory list search can be cleared",
           "inventory search clear notice confirms inventory is unchanged",
           "inventory filter and search restore notice confirms inventory is unchanged",
+          "batch palette shortcut start notice explains batch draft generation and unchanged data",
           "batch palette shortcut clears stale shared amount",
           "batch palette shortcut closes pending color suggestions",
           "batch palette shortcut notice summarizes inserted rows without changing inventory",
@@ -1918,6 +1920,7 @@
           "pattern filter summary excludes deducted and unavailable patterns from combined shortage",
           "combined pattern shortage can be copied into batch inventory input",
           "combined pattern shortage copy returns to inventory batch input",
+          "combined pattern shortage start notice explains batch draft generation and unchanged data",
           "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
           "combined pattern shortage copy notice shows inventory total after filling shortage",
           "combined pattern shortage fill is disabled when current pattern filter has no shortage",
@@ -2006,6 +2009,7 @@
           "pattern deduct dialog explains confirmation will update inventory and mark deducted",
           "pattern deduct dialog labels disabled normal deduct while shortages remain",
           "shortage can be copied into batch inventory input",
+          "shortage copy start notice explains batch draft generation and unchanged data",
           "shortage copy notice summarizes pattern name and total missing bead count",
           "shortage copy notice shows inventory total after filling shortage",
           "force pattern deduct button is disabled while local persistence is pending",

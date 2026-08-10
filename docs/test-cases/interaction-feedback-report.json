@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-10T12:30:37.995Z",
+  "generatedAt": "2026-08-10T13:17:40.653Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "569c7e4f8891d1d46e0692d5afdfb48fc3f8347c0e58993f7ed2fdba60721790"
+      "sha256": "03f8eb4cb40bb5493b853ce721cf8359985c2beed92ea94e72d2090f1c2a695d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "57738a360137f4c4632566e1a85466123be29ab316ae043a95c277895ed8c7e6"
+      "sha256": "ab322021e10d22a2728adff9e24461f26ab9cc8a80bc4c8d7c7bbfbef31f12dd"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0715254b9e9cc51504ff60cc853ac8303b853efff4ac9569ce6805247f2b0d05"
+      "sha256": "0c2fdeecdf4b01d4d04e57692ce1dd3f306221361e29d419e1dad09b6732fa0c"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1521,
+    "sourceCheckCount": 1529,
     "reportReferenceCount": 104,
-    "checkedItemCount": 503
+    "checkedItemCount": 507
   },
   "contracts": [
     {
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 290,
+      "sourceCheckCount": 294,
       "reportEvidence": [
         {
           "reports": [
@@ -729,7 +729,7 @@
     {
       "id": "batch-palette-fill",
       "label": "填入常用色卡到批量输入",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -738,6 +738,7 @@
           ],
           "checkedItems": [
             "batch palette shortcut fills all MARD/COCO rows",
+            "batch palette shortcut start notice explains batch draft generation and unchanged data",
             "batch palette shortcut closes pending color suggestions"
           ],
           "reportCount": 2
@@ -747,7 +748,7 @@
     {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -756,6 +757,7 @@
           ],
           "checkedItems": [
             "low stock warning can generate replenishment batch rows",
+            "low stock replenishment start notice explains batch draft generation and unchanged data",
             "low stock replenishment notice summarizes target and total amount",
             "low stock replenishment notice shows inventory total after replenishment",
             "low stock replenishment action exposes an explicit batch-fill label"
@@ -873,7 +875,7 @@
     {
       "id": "filtered-pattern-shortage-fill",
       "label": "填入当前筛选图纸合并缺口到批量输入",
-      "sourceCheckCount": 15,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
@@ -883,6 +885,7 @@
           "checkedItems": [
             "combined pattern shortage can be copied into batch inventory input",
             "combined pattern shortage copy returns to inventory batch input",
+            "combined pattern shortage start notice explains batch draft generation and unchanged data",
             "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
             "combined pattern shortage copy notice shows inventory total after filling shortage"
           ],
@@ -937,7 +940,7 @@
     {
       "id": "pattern-shortage-fill",
       "label": "填入图纸缺口到批量输入",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -947,6 +950,7 @@
           "checkedItems": [
             "shortage can be copied into batch inventory input",
             "shortage copy closes dialog and returns to inventory batch input",
+            "shortage copy start notice explains batch draft generation and unchanged data",
             "shortage copy notice summarizes pattern name and total missing bead count",
             "shortage copy notice shows inventory total after filling shortage"
           ],

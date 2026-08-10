@@ -2024,8 +2024,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await queryMardForLowStockFill.click();
   await queryMardForLowStockFill.fill("C");
   await expect(page.getByText("mard 色号")).toBeVisible();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await fillLowStockToBatchButton.click();
+  await expect(page.getByLabel("正在处理：生成补库存")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("低库存补货生成已开始");
+  await expect(operationNotice(page)).toContainText("2 种低库存颜色正在按补货目标 12 个整理到批量输入");
+  await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(operationNotice(page)).toContainText("已填入 2 种低库存颜色，补到 12 个共需 7 个。");
   await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(operationNotice(page)).toContainText("批量应用后当前账号库存 52 个。");
@@ -2135,8 +2141,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await singleMardInput.click();
   await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
+  await expect(page.getByLabel("正在处理：填入色卡")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("色卡填入已开始");
+  await expect(operationNotice(page)).toContainText("MARD/COCO 221色 的 221 种颜色正在整理到批量输入");
+  await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(operationNotice(page)).toContainText("已填入色卡");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(operationNotice(page)).toContainText("MARD/COCO 221色 · 221 种颜色已加入批量输入，共享数量已清空。仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(operationNotice(page)).toContainText("已替换原有共享数量草稿，原草稿没有可应用的有效颜色或数量。");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
@@ -2672,6 +2684,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock reset notice confirms default target without changing inventory",
         "fractional low stock replenishment target shows default-value hint",
         "low stock warning can generate replenishment batch rows",
+        "low stock replenishment start notice explains batch draft generation and unchanged data",
         "low stock replenishment notice summarizes target and total amount",
         "low stock replenishment notice shows inventory total after replenishment",
         "low stock replenishment action exposes an explicit batch-fill label",
@@ -2691,6 +2704,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory search clear notice confirms inventory is unchanged",
         "inventory filter and search restore notice confirms inventory is unchanged",
         "batch palette shortcut fills all MARD/COCO rows",
+        "batch palette shortcut start notice explains batch draft generation and unchanged data",
         "batch palette shortcut clears stale shared amount",
         "batch palette shortcut closes pending color suggestions",
         "batch palette shortcut notice summarizes inserted rows without changing inventory",
@@ -4749,8 +4763,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
   await expect(patternFilterSummary).toContainText("补齐后当前账号库存 80 个");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await fillFilteredPatternShortageButton.click();
+  await expect(page.getByLabel("正在处理：生成筛选缺口")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("筛选图纸缺口生成已开始");
+  await expect(operationNotice(page)).toContainText("1 张可制作图纸的合并缺口正在整理到批量输入");
+  await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(operationNotice(page)).toContainText("已填入筛选缺口");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(operationNotice(page)).toContainText("全部 · 不足 · 1 张可制作图纸，已生成 1 色、共 4 个缺少拼豆的批量补库存记录。");
   await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(operationNotice(page)).toContainText("批量应用后当前账号库存 80 个。");
@@ -4864,9 +4884,15 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("缺 1 色 / 4 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("补齐后当前账号库存 80 个");
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
+  await expect(page.getByLabel("正在处理：生成缺口")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸缺口生成已开始");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 的 1 种缺口正在整理到批量输入");
+  await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已填入缺口");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已生成 1 种、共 4 个缺少拼豆的批量补库存记录。");
   await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
@@ -5379,6 +5405,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern filter summary excludes deducted and unavailable patterns from combined shortage",
         "combined pattern shortage can be copied into batch inventory input",
         "combined pattern shortage copy returns to inventory batch input",
+        "combined pattern shortage start notice explains batch draft generation and unchanged data",
         "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
         "combined pattern shortage copy notice shows inventory total after filling shortage",
         "combined pattern shortage fill is disabled when current pattern filter has no shortage",
@@ -5485,6 +5512,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "shortage dialog caps long lists and summarizes hidden missing colors",
         "shortage can be copied into batch inventory input",
         "shortage copy closes dialog and returns to inventory batch input",
+        "shortage copy start notice explains batch draft generation and unchanged data",
         "shortage copy notice summarizes pattern name and total missing bead count",
         "shortage copy notice shows inventory total after filling shortage",
         "force pattern deduct clamps missing inventory through UI",
