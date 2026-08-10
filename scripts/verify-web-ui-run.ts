@@ -53,9 +53,14 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-ui-run-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-web-ui-run.ts",
+  "App.tsx",
   "tests/web-ui.spec.ts",
   "playwright.config.ts",
   "package.json",
+  "src/lib/inventory.ts",
+  "src/lib/files.ts",
+  "src/lib/storage.ts",
+  "src/lib/patternRecognition.ts",
 ] as const;
 
 const expectedProjects = ["desktop", "mobile"] as const;

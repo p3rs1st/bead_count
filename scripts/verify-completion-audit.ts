@@ -1710,9 +1710,14 @@ const expectedUiArtifactSourceSnapshotFiles = [
 ] as const;
 const expectedWebUiRunSourceSnapshotFiles = [
   "scripts/verify-web-ui-run.ts",
+  "App.tsx",
   "tests/web-ui.spec.ts",
   "playwright.config.ts",
   "package.json",
+  "src/lib/inventory.ts",
+  "src/lib/files.ts",
+  "src/lib/storage.ts",
+  "src/lib/patternRecognition.ts",
 ] as const;
 const expectedNativeContractSourceSnapshotFiles = [
   "scripts/verify-native-contracts.ts",
