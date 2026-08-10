@@ -1902,6 +1902,14 @@ const expectedWebVisualReviewSourceSnapshotFiles = [
   "docs/test-cases/ui/desktop-layout-audit-report.json",
   "docs/test-cases/ui/mobile-layout-audit-report.json",
 ] as const;
+const expectedVisualReviewSourceSnapshotFiles = [
+  "scripts/verify-visual-review.ts",
+  "scripts/stableGeneratedReport.ts",
+  "tests/web-ui.spec.ts",
+  "playwright.config.ts",
+  "docs/test-cases/ui-artifact-report.json",
+  ...expectedUiScreenshotIds.map((id) => `docs/test-cases/ui/${id}.png`),
+] as const;
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
@@ -10560,7 +10568,7 @@ assert.equal(
 assertSourceSnapshotsCurrent(
   "visual review report",
   visualReviewReport.sourceSnapshots,
-  ["scripts/verify-visual-review.ts", "scripts/stableGeneratedReport.ts", "tests/web-ui.spec.ts", "playwright.config.ts"],
+  expectedVisualReviewSourceSnapshotFiles,
 );
 assert.deepEqual(
   visualReviewReport.dimensionContracts,

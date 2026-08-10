@@ -21,12 +21,6 @@ type ScreenshotMetric = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "visual-review-report.json");
-const sourceSnapshotPaths = [
-  "scripts/verify-visual-review.ts",
-  "scripts/stableGeneratedReport.ts",
-  "tests/web-ui.spec.ts",
-  "playwright.config.ts",
-] as const;
 
 const projects = ["desktop", "mobile"] as const;
 const requiredViews = [
@@ -40,6 +34,14 @@ const requiredViews = [
   "pattern-rerun",
   "real-pattern-import",
   "backup-import",
+] as const;
+const sourceSnapshotPaths = [
+  "scripts/verify-visual-review.ts",
+  "scripts/stableGeneratedReport.ts",
+  "tests/web-ui.spec.ts",
+  "playwright.config.ts",
+  "docs/test-cases/ui-artifact-report.json",
+  ...projects.flatMap((project) => requiredViews.map((view) => `docs/test-cases/ui/${project}-${view}.png`)),
 ] as const;
 
 const pngSignature = "89504e470d0a1a0a";
