@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -36,6 +37,7 @@ const DEFAULT_CANDIDATE = path.join(ARTIFACT_DIR, "manual-native-results.complet
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
@@ -416,7 +418,7 @@ assert(
 );
 assert.equal(finalPreflight.manualCasesStillRequired, true, "session preflight reset must keep manual cases required");
 
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
@@ -480,5 +482,6 @@ assert(
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native manual session preflight negative verification passed: ${negativeCases.length} rejected inputs.`);

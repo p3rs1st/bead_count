@@ -2294,6 +2294,7 @@ const expectedNativeManualSessionScriptAssertions = [
 ] as const;
 const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
@@ -2331,6 +2332,7 @@ const expectedNativeManualSessionPreflightAssertions = [
 const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "package.json",
