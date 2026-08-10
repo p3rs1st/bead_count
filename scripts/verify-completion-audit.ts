@@ -298,6 +298,7 @@ type NativeManualTargetSignalIntakeAudit = {
   firstCommand: string;
   verificationCommands: string[];
   evidenceArtifacts: string[];
+  currentDiagnosticActions: NativeTargetUnblockStep[];
   unblockSequence: NativeTargetUnblockStep[];
   acceptableNewSignals: string[];
   observedSignals: {
@@ -389,6 +390,8 @@ type NativeTargetWaitVerifierReport = {
 
 const nativeTargetWaitCommand =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const nativeHostCapabilityCommand = "npm run test:native-host-capability";
+const nativeHostCapabilityEvidence = "docs/test-cases/native-host-capability-report.json";
 
 type ExitCriterionUnblockPlan = {
   id: string;
@@ -26349,6 +26352,7 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
   canRepeatBlockedNativeAttempts: nativeManualRerunTargetGateAudit.shouldRepeatBlockedNativeAttempts,
   firstCommand: nativeTargetWaitCommand,
   verificationCommands: [
+    nativeHostCapabilityCommand,
     nativeTargetWaitCommand,
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
@@ -26356,7 +26360,20 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
     "npm run test:native-manual-session-script",
     "npm run native-manual-post-signal-check",
   ],
-  evidenceArtifacts: ["docs/test-cases/native-target-signal-report.json", "docs/test-cases/native-unblocker-report.json"],
+  evidenceArtifacts: [
+    nativeHostCapabilityEvidence,
+    "docs/test-cases/native-target-signal-report.json",
+    "docs/test-cases/native-unblocker-report.json",
+  ],
+  currentDiagnosticActions: [
+    {
+      id: "check-native-host-capability",
+      action: "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
+      command: nativeHostCapabilityCommand,
+      evidence: nativeHostCapabilityEvidence,
+      executableNow: true,
+    },
+  ],
   unblockSequence: nativeTargetSignalReport.unblockSequence,
   acceptableNewSignals: nativeManualRerunTargetGateAudit.acceptableNewSignals,
   observedSignals: {
@@ -26390,6 +26407,7 @@ assert.deepEqual(
 assert.deepEqual(
   nativeManualTargetSignalIntakeAudit.verificationCommands,
   [
+    nativeHostCapabilityCommand,
     nativeTargetWaitCommand,
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
@@ -26418,6 +26436,19 @@ assert.equal(
   nativeManualTargetSignalIntakeAudit.completionBoundary.isCompletionEvidence,
   false,
   "native manual target signal intake audit must not claim completion evidence",
+);
+assert.deepEqual(
+  nativeManualTargetSignalIntakeAudit.currentDiagnosticActions,
+  [
+    {
+      id: "check-native-host-capability",
+      action: "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
+      command: nativeHostCapabilityCommand,
+      evidence: nativeHostCapabilityEvidence,
+      executableNow: true,
+    },
+  ],
+  "native manual target signal intake audit must expose host capability diagnostics as a current non-completion action",
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.unblockSequence.length,
@@ -26453,6 +26484,11 @@ for (const command of nativeManualTargetSignalIntakeAudit.verificationCommands) 
 }
 for (const artifact of nativeManualTargetSignalIntakeAudit.evidenceArtifacts) {
   assertArtifactReadyOrGeneratedByCompletionAudit(artifact, "native manual target signal intake audit");
+}
+for (const action of nativeManualTargetSignalIntakeAudit.currentDiagnosticActions) {
+  assertKnownUnblockCommand(action.command, `${action.id} current diagnostic action`);
+  assertArtifactReadyOrGeneratedByCompletionAudit(action.evidence, `${action.id} current diagnostic action`);
+  assert.equal(action.executableNow, true, `${action.id} current diagnostic action must remain executable while blocked`);
 }
 for (const step of nativeManualTargetSignalIntakeAudit.unblockSequence) {
   if (step.command !== "none") {
@@ -31689,6 +31725,10 @@ assert(
   report.afterTargetSignalActions.every((action) => action.command !== nativeTargetWaitCommand),
   "post-signal actions must not duplicate the current wait helper",
 );
+assert(
+  report.afterTargetSignalActions.every((action) => action.command !== nativeHostCapabilityCommand),
+  "post-signal actions must not duplicate the current host capability diagnostic",
+);
 assert.deepEqual(
   report.verificationCommandsAfterNewSignal,
   nativeUnblockerReport.verificationCommandsAfterNewSignal,
@@ -31697,6 +31737,10 @@ assert.deepEqual(
 assert(
   report.verificationCommandsAfterNewSignal.every((command) => command !== nativeTargetWaitCommand),
   "full post-signal verification commands must not duplicate the current wait helper",
+);
+assert(
+  report.verificationCommandsAfterNewSignal.every((command) => command !== nativeHostCapabilityCommand),
+  "full post-signal verification commands must not duplicate the current host capability diagnostic",
 );
 if (!report.completionAchieved) {
   assert.notEqual(
@@ -31756,6 +31800,8 @@ const completionAuditMarkdown = [
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
   `- Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
+  "- Current diagnostic actions:",
+  formatMarkdownCommandSequence(nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.map((action) => action.command)),
   `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "- After target signal actions:",
@@ -31806,6 +31852,8 @@ const completionAuditMarkdown = [
   `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `  - Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
+  "  - Current diagnostic actions:",
+  formatMarkdownCommandSequence(nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.map((action) => action.command)),
   `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "  - After target signal actions:",
@@ -32100,6 +32148,13 @@ const completionAuditMarkdown = [
   nativeManualTargetSignalIntakeAudit.verificationCommands.map((command) => `  - \`${command}\``).join("\n"),
   "- Evidence artifacts:",
   formatMarkdownArtifacts(nativeManualTargetSignalIntakeAudit.evidenceArtifacts),
+  "- Current diagnostic actions:",
+  ...nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.flatMap((action) => [
+    `  - ${action.id}: executableNow=${action.executableNow}`,
+    `    - Action: ${action.action}`,
+    `    - Command: \`${action.command}\``,
+    `    - Evidence: \`${action.evidence}\``,
+  ]),
   "- Unblock sequence:",
   ...nativeManualTargetSignalIntakeAudit.unblockSequence.flatMap((step) => [
     `  - ${step.id}: executableNow=${step.executableNow}`,
@@ -32517,6 +32572,8 @@ assert(
     completionAuditMarkdown.includes(
       `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
     ) &&
+    completionAuditMarkdown.includes(`  - \`${nativeHostCapabilityCommand}\``) &&
+    completionAuditMarkdown.includes(`    - Evidence: \`${nativeHostCapabilityEvidence}\``) &&
     completionAuditMarkdown.includes(`- Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
     completionAuditMarkdown.includes(`- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`) &&
     completionAuditMarkdown.includes(
@@ -33078,6 +33135,12 @@ assert(
   ) &&
     nativeManualTargetSignalIntakeAudit.evidenceArtifacts.every((artifact) =>
       completionAuditMarkdown.includes(`  - \`${artifact}\``),
+    ) &&
+    nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.every(
+      (action) =>
+        completionAuditMarkdown.includes(`  - ${action.id}: executableNow=${action.executableNow}`) &&
+        completionAuditMarkdown.includes(`    - Command: \`${action.command}\``) &&
+        completionAuditMarkdown.includes(`    - Evidence: \`${action.evidence}\``),
     ) &&
     nativeManualTargetSignalIntakeAudit.unblockSequence.every(
       (step) =>
